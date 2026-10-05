@@ -586,7 +586,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=167, StartingY=86
+	StartingX=89, StartingY=66
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -643,7 +643,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=152, StartingY=75
+	StartingX=66, StartingY=60
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -669,7 +669,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=131, StartingY=68
+	StartingX=75, StartingY=37
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -695,7 +695,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=147, StartingY=15
+	StartingX=146, StartingY=63
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -721,7 +721,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=98, StartingY=13
+	StartingX=99, StartingY=76
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -747,7 +747,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=95, StartingY=86
+	StartingX=116, StartingY=26
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -773,7 +773,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=114, StartingY=13
+	StartingX=143, StartingY=81
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -799,7 +799,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=56, StartingY=85
+	StartingX=97, StartingY=48
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -825,7 +825,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=102, StartingY=62
+	StartingX=92, StartingY=62
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -851,7 +851,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=150, StartingY=60
+	StartingX=104, StartingY=60
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -877,7 +877,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=75, StartingY=87
+	StartingX=98, StartingY=70
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -903,7 +903,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=111, StartingY=37
+	StartingX=87, StartingY=49
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -929,7 +929,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=151, StartingY=87
+	StartingX=99, StartingY=55
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -955,7 +955,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=96, StartingY=28
+	StartingX=107, StartingY=83
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -981,7 +981,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=132, StartingY=86
+	StartingX=153, StartingY=76
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -1008,7 +1008,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=113, StartingY=81
+	StartingX=112, StartingY=68
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -1034,7 +1034,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=131, StartingY=11
+	StartingX=103, StartingY=45
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -1061,7 +1061,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=34, StartingY=10
+	StartingX=86, StartingY=25
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -1087,7 +1087,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=42, StartingY=34
+	StartingX=93, StartingY=32
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -1113,7 +1113,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=71, StartingY=34
+	StartingX=99, StartingY=24
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -1139,7 +1139,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=94, StartingY=26
+	StartingX=146, StartingY=26
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -1165,7 +1165,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=70, StartingY=65
+	StartingX=110, StartingY=53
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -1191,7 +1191,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=28, StartingY=76
+	StartingX=91, StartingY=86
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -1217,7 +1217,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=32, StartingY=66
+	StartingX=112, StartingY=76
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -1243,7 +1243,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=48, StartingY=58
+	StartingX=124, StartingY=69
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -1295,7 +1295,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=64, StartingY=59
+	StartingX=141, StartingY=71
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -1347,7 +1347,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=103, StartingY=61
+	StartingX=141, StartingY=92
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -1373,7 +1373,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=102, StartingY=55
+	StartingX=156, StartingY=54
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -1399,7 +1399,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=104, StartingY=68
+	StartingX=88, StartingY=75
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -1478,6 +1478,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
+	StartingX=69, StartingY=54
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -1503,6 +1504,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
+	StartingX=119, StartingY=66
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -1528,6 +1530,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
+	StartingX=87, StartingY=61
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -1553,6 +1556,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
+	StartingX=86, StartingY=37
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM

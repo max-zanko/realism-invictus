@@ -630,6 +630,40 @@
 	<!-- MOD - START - RI - Civ Seafaring Flags -->
 	<ElementType name="bAISeafaring" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bAISeafaringUniques" content="textOnly" dt:type="boolean"/>
+	<!-- MOD - START - RI - Civ Start Bias -->
+	<ElementType name="TerrainType" content="textOnly"/>
+	<ElementType name="FeatureType" content="textOnly"/>
+	<ElementType name="BonusType" content="textOnly"/>
+	<ElementType name="iBias" content="textOnly" dt:type="int"/>
+	<ElementType name="TerrainStartBias" content="eltOnly">
+		<element type="TerrainType"/>
+		<element type="iBias"/>
+	</ElementType>
+	<ElementType name="TerrainStartBiases" content="eltOnly">
+		<element type="TerrainStartBias" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="FeatureStartBias" content="eltOnly">
+		<element type="FeatureType"/>
+		<element type="iBias"/>
+	</ElementType>
+	<ElementType name="FeatureStartBiases" content="eltOnly">
+		<element type="FeatureStartBias" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="BonusStartBias" content="eltOnly">
+		<element type="BonusType"/>
+		<element type="iBias"/>
+	</ElementType>
+	<ElementType name="BonusStartBiases" content="eltOnly">
+		<element type="BonusStartBias" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="iStartBiasHills" content="textOnly" dt:type="int"/>
+	<ElementType name="iStartBiasPeak" content="textOnly" dt:type="int"/>
+	<ElementType name="iStartBiasRiver" content="textOnly" dt:type="int"/>
+	<ElementType name="iStartBiasCoastal" content="textOnly" dt:type="int"/>
+	<ElementType name="StartAreaBonuses" content="eltOnly">
+		<element type="BonusType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<!-- MOD - END - RI - Civ Start Bias -->
 	<!-- MOD - END - RI - Civ Seafaring Flags -->
 	<ElementType name="LeaderName" content="textOnly"/>
 	<ElementType name="bLeaderAvailability" content="textOnly" dt:type="boolean"/>
@@ -662,6 +696,16 @@
 		<element type="bAISeafaring" minOccurs="0"/>
 		<element type="bAISeafaringUniques" minOccurs="0"/>
 		<!-- MOD - END - RI - Civ Seafaring Flags -->
+		<!-- MOD - START - RI - Civ Start Bias -->
+		<element type="TerrainStartBiases" minOccurs="0"/>
+		<element type="FeatureStartBiases" minOccurs="0"/>
+		<element type="BonusStartBiases" minOccurs="0"/>
+		<element type="iStartBiasHills" minOccurs="0"/>
+		<element type="iStartBiasPeak" minOccurs="0"/>
+		<element type="iStartBiasRiver" minOccurs="0"/>
+		<element type="iStartBiasCoastal" minOccurs="0"/>
+		<element type="StartAreaBonuses" minOccurs="0"/>
+		<!-- MOD - END - RI - Civ Start Bias -->
 		<element type="Cities"/>
 		<element type="Buildings"/>
 		<element type="Units"/>

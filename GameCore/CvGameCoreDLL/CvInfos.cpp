@@ -16416,6 +16416,16 @@ m_bAIPlayable(false),
 m_bAISeafaring(false),
 m_bAISeafaringUniques(false),
 // MOD - END - RI - Civ Seafaring Flags
+// MOD - START - RI - Civ Start Bias
+m_iStartBiasHills(0),
+m_iStartBiasPeak(0),
+m_iStartBiasRiver(0),
+m_iStartBiasCoastal(0),
+m_bAnyStartBias(false),
+m_piTerrainStartBias(NULL),
+m_piFeatureStartBias(NULL),
+m_piBonusStartBias(NULL),
+// MOD - END - RI - Civ Start Bias
 m_piCivilizationBuildings(NULL),
 m_piCivilizationUnits(NULL),
 m_piCivilizationFreeUnitsClass(NULL),
@@ -16437,6 +16447,11 @@ m_paszCityNames(NULL)
 //------------------------------------------------------------------------------------------------------
 CvCivilizationInfo::~CvCivilizationInfo()
 {
+	// MOD - START - RI - Civ Start Bias
+	SAFE_DELETE_ARRAY(m_piTerrainStartBias);
+	SAFE_DELETE_ARRAY(m_piFeatureStartBias);
+	SAFE_DELETE_ARRAY(m_piBonusStartBias);
+	// MOD - END - RI - Civ Start Bias
 	SAFE_DELETE_ARRAY(m_piCivilizationBuildings);
 	SAFE_DELETE_ARRAY(m_piCivilizationUnits);
 	SAFE_DELETE_ARRAY(m_piCivilizationFreeUnitsClass);
@@ -16519,6 +16534,66 @@ bool CvCivilizationInfo::isAISeafaringUniques() const
 	return m_bAISeafaringUniques;
 }
 // MOD - END - RI - Civ Seafaring Flags
+
+// MOD - START - RI - Civ Start Bias
+int CvCivilizationInfo::getTerrainStartBias(int i) const
+{
+	FAssertMsg(i < GC.getNumTerrainInfos(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	return m_piTerrainStartBias ? m_piTerrainStartBias[i] : 0;
+}
+
+int CvCivilizationInfo::getFeatureStartBias(int i) const
+{
+	FAssertMsg(i < GC.getNumFeatureInfos(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	return m_piFeatureStartBias ? m_piFeatureStartBias[i] : 0;
+}
+
+int CvCivilizationInfo::getBonusStartBias(int i) const
+{
+	FAssertMsg(i < GC.getNumBonusInfos(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	return m_piBonusStartBias ? m_piBonusStartBias[i] : 0;
+}
+
+int CvCivilizationInfo::getStartBiasHills() const
+{
+	return m_iStartBiasHills;
+}
+
+int CvCivilizationInfo::getStartBiasPeak() const
+{
+	return m_iStartBiasPeak;
+}
+
+int CvCivilizationInfo::getStartBiasRiver() const
+{
+	return m_iStartBiasRiver;
+}
+
+int CvCivilizationInfo::getStartBiasCoastal() const
+{
+	return m_iStartBiasCoastal;
+}
+
+bool CvCivilizationInfo::isAnyStartBias() const
+{
+	return m_bAnyStartBias;
+}
+
+int CvCivilizationInfo::getNumStartAreaBonuses() const
+{
+	return (int)m_aeStartAreaBonuses.size();
+}
+
+BonusTypes CvCivilizationInfo::getStartAreaBonus(int i) const
+{
+	FAssertMsg(i < getNumStartAreaBonuses(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	return m_aeStartAreaBonuses[i];
+}
+// MOD - END - RI - Civ Start Bias
 
 const wchar* CvCivilizationInfo::getShortDescription(uint uiForm)
 {
@@ -16959,6 +17034,51 @@ bool CvCivilizationInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bAISeafaring, "bAISeafaring");
 	pXML->GetChildXmlValByName(&m_bAISeafaringUniques, "bAISeafaringUniques");
 	// MOD - END - RI - Civ Seafaring Flags
+
+	// MOD - START - RI - Civ Start Bias
+	pXML->SetVariableListTagPair(&m_piTerrainStartBias, "TerrainStartBiases", sizeof(GC.getTerrainInfo((TerrainTypes)0)), GC.getNumTerrainInfos());
+	pXML->SetVariableListTagPair(&m_piFeatureStartBias, "FeatureStartBiases", sizeof(GC.getFeatureInfo((FeatureTypes)0)), GC.getNumFeatureInfos());
+	pXML->SetVariableListTagPair(&m_piBonusStartBias, "BonusStartBiases", sizeof(GC.getBonusInfo((BonusTypes)0)), GC.getNumBonusInfos());
+	pXML->GetChildXmlValByName(&m_iStartBiasHills, "iStartBiasHills");
+	pXML->GetChildXmlValByName(&m_iStartBiasPeak, "iStartBiasPeak");
+	pXML->GetChildXmlValByName(&m_iStartBiasRiver, "iStartBiasRiver");
+	pXML->GetChildXmlValByName(&m_iStartBiasCoastal, "iStartBiasCoastal");
+
+	m_bAnyStartBias = (m_iStartBiasHills != 0 || m_iStartBiasPeak != 0 || m_iStartBiasRiver != 0 || m_iStartBiasCoastal != 0);
+	for (int iI = 0; !m_bAnyStartBias && iI < GC.getNumTerrainInfos(); iI++)
+	{
+		m_bAnyStartBias = (m_piTerrainStartBias[iI] != 0);
+	}
+	for (int iI = 0; !m_bAnyStartBias && iI < GC.getNumFeatureInfos(); iI++)
+	{
+		m_bAnyStartBias = (m_piFeatureStartBias[iI] != 0);
+	}
+	for (int iI = 0; !m_bAnyStartBias && iI < GC.getNumBonusInfos(); iI++)
+	{
+		m_bAnyStartBias = (m_piBonusStartBias[iI] != 0);
+	}
+
+	// Resources guaranteed somewhere on the civ's starting landmass
+	m_aeStartAreaBonuses.clear();
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "StartAreaBonuses"))
+	{
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "BonusType"))
+		{
+			do
+			{
+				pXML->GetXmlVal(szTypeVal);
+				BonusTypes eBonus = (BonusTypes)pXML->FindInInfoClass(szTypeVal);
+				if (eBonus != NO_BONUS)
+				{
+					m_aeStartAreaBonuses.push_back(eBonus);
+				}
+			} while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "BonusType"));
+
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+	// MOD - END - RI - Civ Start Bias
 
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(),"Cities"))
 	{
@@ -17417,6 +17537,9 @@ CvHandicapInfo::CvHandicapInfo() :
 m_iFreeWinsVsBarbs(0),
 m_iAnimalAttackProb(0),
 m_iStartingLocationPercent(0),
+// MOD - START - RI - Civ Start Bias
+m_iStartingValuePercent(0),
+// MOD - END - RI - Civ Start Bias
 m_iAdvancedStartPointsMod(0),
 m_iStartingGold(0),
 m_iFreeUnits(0),
@@ -17515,6 +17638,13 @@ int CvHandicapInfo::getStartingLocationPercent() const
 {
 	return m_iStartingLocationPercent;
 }
+
+// MOD - START - RI - Civ Start Bias
+int CvHandicapInfo::getStartingValuePercent() const
+{
+	return m_iStartingValuePercent;
+}
+// MOD - END - RI - Civ Start Bias
 
 int CvHandicapInfo::getAdvancedStartPointsMod() const
 {
@@ -18033,6 +18163,9 @@ bool CvHandicapInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iFreeWinsVsBarbs, "iFreeWinsVsBarbs");
 	pXML->GetChildXmlValByName(&m_iAnimalAttackProb, "iAnimalAttackProb");
 	pXML->GetChildXmlValByName(&m_iStartingLocationPercent, "iStartingLocPercent");
+	// MOD - START - RI - Civ Start Bias
+	pXML->GetChildXmlValByName(&m_iStartingValuePercent, "iStartingValuePercent");
+	// MOD - END - RI - Civ Start Bias
 	pXML->GetChildXmlValByName(&m_iAdvancedStartPointsMod, "iAdvancedStartPointsMod");
 	pXML->GetChildXmlValByName(&m_iStartingGold, "iGold");
 	pXML->GetChildXmlValByName(&m_iFreeUnits, "iFreeUnits");

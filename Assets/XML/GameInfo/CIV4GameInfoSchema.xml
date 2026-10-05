@@ -329,6 +329,9 @@
 	<ElementType name="iFreeWinsVsBarbs" content="textOnly" dt:type="int"/>
 	<ElementType name="iAnimalAttackProb" content="textOnly" dt:type="int"/>
 	<ElementType name="iStartingLocPercent" content="textOnly" dt:type="int"/>
+	<!-- MOD - START - RI - Civ Start Bias -->
+	<ElementType name="iStartingValuePercent" content="textOnly" dt:type="int"/>
+	<!-- MOD - END - RI - Civ Start Bias -->
 	<ElementType name="iFreeUnits" content="textOnly" dt:type="int"/>
 	<ElementType name="iUnitCostPercent" content="textOnly" dt:type="int"/>
 	<ElementType name="iMaxNumCitiesMaintenance" content="textOnly" dt:type="int"/>
@@ -419,6 +422,9 @@
 		<element type="iFreeWinsVsBarbs"/>
 		<element type="iAnimalAttackProb"/>
 		<element type="iStartingLocPercent"/>
+		<!-- MOD - START - RI - Civ Start Bias -->
+		<element type="iStartingValuePercent" minOccurs="0"/>
+		<!-- MOD - END - RI - Civ Start Bias -->
 		<element type="iAdvancedStartPointsMod"/>
 		<element type="iGold"/>
 		<element type="iFreeUnits"/>

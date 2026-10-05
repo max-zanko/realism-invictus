@@ -75970,7 +75970,7 @@
 			<Type>ART_DEF_UNIT_GALLIOT_JAPAN</Type>
 			<Button>Art/Interface/Buttons/Units/galliot_japan.dds</Button>
 			<fScale>0.12</fScale>
-			<fInterfaceScale>1.3</fInterfaceScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Japan/tekkousen 2/tekkousen.nif</NIF>

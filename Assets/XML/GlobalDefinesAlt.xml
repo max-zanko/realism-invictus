@@ -1015,4 +1015,27 @@
 		<iDefineIntVal>16</iDefineIntVal>
 	</Define>
 	<!-- MOD - END - RI - Barbarian Stack Dispersal -->
+	<!-- MOD - START - RI - Civ Start Bias -->
+	<!-- Minimum plot distance from the reduced player's start that a resource moved out of a starting position lands at -->
+	<Define>
+		<DefineName>CIV_START_MOVED_BONUS_MIN_DISTANCE</DefineName>
+		<iDefineIntVal>8</iDefineIntVal>
+	</Define>
+	<!-- Rings beyond the city radius that still count towards a start's bias score, at half weight -->
+	<Define>
+		<DefineName>CIV_START_BIAS_OUTER_RANGE</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<!-- Each biased civ also gets its best-matching plot as an extra start candidate, if that plot's start value -->
+	<!-- is at least this percentage of the average map-script start value -->
+	<Define>
+		<DefineName>CIV_START_CANDIDATE_MIN_VALUE_PERCENT</DefineName>
+		<iDefineIntVal>75</iDefineIntVal>
+	</Define>
+	<!-- Cap on passes of the start plot set search (each pass tries every candidate swap once); bounds load time with many civs -->
+	<Define>
+		<DefineName>CIV_START_BIAS_MAX_SEARCH_PASSES</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - Civ Start Bias -->
 </Civ4Defines>

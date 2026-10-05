@@ -3198,9 +3198,23 @@ short CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarti
 	return AI_foundValue_bulk(iX, iY, kSet);
 }
 
+// MOD - START - RI - Civ Start Bias
+// Starting-location value of a plot as if it were already this player's start: no distance-to-other-starts
+// factor and no "not my start" penalties, so candidate plots compare directly with assigned starts.
+short CvPlayerAI::AI_foundValueAsStart(int iX, int iY) const
+{
+	CvFoundSettings kSet(*this, true);
+	kSet.bAsOwnStart = true;
+	return AI_foundValue_bulk(iX, iY, kSet);
+}
+// MOD - END - RI - Civ Start Bias
+
 CvPlayerAI::CvFoundSettings::CvFoundSettings(const CvPlayerAI& kPlayer, bool bStartingLoc) : bStartingLoc(bStartingLoc)
 {
 	iMinRivalRange = -1;
+	// MOD - START - RI - Civ Start Bias
+	bAsOwnStart = false;
+	// MOD - END - RI - Civ Start Bias
 	iGreed = 120;
 	bEasyCulture = bStartingLoc;
 	bAmbitious = false;
@@ -3855,7 +3869,10 @@ short CvPlayerAI::AI_foundValue_bulk(int iX, int iY, const CvFoundSettings& kSet
 				// (K-Mod note, I've moved the iSpecialFoodPlus adjustment elsewhere.)
 
 				//if (kSet.bStartingLoc && !pPlot->isStartingPlot())
-				if (kSet.bStartingLoc && getStartingPlot() != pPlot) // K-Mod
+				// MOD - START - RI - Civ Start Bias
+				//if (kSet.bStartingLoc && getStartingPlot() != pPlot) // K-Mod
+				if (kSet.bStartingLoc && getStartingPlot() != pPlot && !kSet.bAsOwnStart)
+				// MOD - END - RI - Civ Start Bias
 				{
 					// I'm pretty much forbidding starting 1 tile inland non-coastal.
 					// with more than a few coast tiles.
@@ -4096,7 +4113,10 @@ short CvPlayerAI::AI_foundValue_bulk(int iX, int iY, const CvFoundSettings& kSet
 			//let other penalties bring this down.
 			iValue += 500; // was 600
 			//if (!pPlot->isStartingPlot())
-			if (getStartingPlot() != pPlot) // K-Mod
+			// MOD - START - RI - Civ Start Bias
+			//if (getStartingPlot() != pPlot) // K-Mod
+			if (getStartingPlot() != pPlot && !kSet.bAsOwnStart)
+			// MOD - END - RI - Civ Start Bias
 			{
 				if (pArea->getNumStartingPlots() == 0)
 				{
@@ -4186,7 +4206,10 @@ short CvPlayerAI::AI_foundValue_bulk(int iX, int iY, const CvFoundSettings& kSet
 		}
 
 		//if (!pPlot->isStartingPlot())
-		if (getStartingPlot() != pPlot) // K-Mod
+		// MOD - START - RI - Civ Start Bias
+		//if (getStartingPlot() != pPlot) // K-Mod
+		if (getStartingPlot() != pPlot && !kSet.bAsOwnStart)
+		// MOD - END - RI - Civ Start Bias
 		{
 			/* original bts code
 			iGreaterBadTile /= 2;
@@ -4291,7 +4314,10 @@ short CvPlayerAI::AI_foundValue_bulk(int iX, int iY, const CvFoundSettings& kSet
 
 		//nice hacky way to avoid this messing with normalizer, use elsewhere?
 		//if (!pPlot->isStartingPlot())
-		if (getStartingPlot() != pPlot) // K-Mod. 'isStartingPlot' is not automatically set.
+		// MOD - START - RI - Civ Start Bias
+		//if (getStartingPlot() != pPlot) // K-Mod. 'isStartingPlot' is not automatically set.
+		if (getStartingPlot() != pPlot && !kSet.bAsOwnStart)
+		// MOD - END - RI - Civ Start Bias
 		{
 			int iMinDistanceFactor = MAX_INT;
 			int iMinRange = startingPlotRange();
@@ -4641,8 +4667,14 @@ short CvPlayerAI::AI_foundValue_bulk(int iX, int iY, const CvFoundSettings& kSet
 	}
 
 	iValue /= (std::max(0, (iBadTile - (NUM_CITY_PLOTS / 4))) + 3);
-	
+
+	// MOD - START - RI - Isthmus Start Value
+	// Isthmus value is strategic (canals, chokepoints); it should not decide or inflate starting positions
+	/*
 	if (pPlot->isIsthmus())
+	*/
+	if (!kSet.bStartingLoc && pPlot->isIsthmus())
+	// MOD - END - RI - Isthmus Start Value
 	{
 		iValue *=4;
 	}
@@ -6283,7 +6315,30 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bFreeTech, b
 
 	if (kTechInfo.isWaterWork())
 	{
+		// MOD - START - RI - Water Work Value
+		// In RI no city may work a water tile until this tech arrives. The stock estimate scaled with current
+		// population, but population is exactly what the missing tech holds down: a capital on a five-tile
+		// island valued it at almost nothing and went 250 turns without it. Count the water each city could
+		// work instead, weighted by how much of its radius is sea.
+		/*
 		iValue += 6 * iCoastalCities * getAveragePopulation();
+		*/
+		int iLoop;
+		for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+		{
+			int iWaterPlots = 0;
+			for (int iI = 1; iI < NUM_CITY_PLOTS; iI++)
+			{
+				CvPlot* pLoopPlot = pLoopCity->getCityIndexPlot(iI);
+				if (pLoopPlot != NULL && pLoopPlot->isWater())
+				{
+					iWaterPlots++;
+				}
+			}
+			iValue += 6 * pLoopCity->getPopulation() * iWaterPlots / (NUM_CITY_PLOTS - 1);
+			iValue += 100 * iWaterPlots * iWaterPlots / (NUM_CITY_PLOTS - 1);
+		}
+		// MOD - END - RI - Water Work Value
 	}
 
 	//iValue += (kTechInfo.getFeatureProductionModifier() * 2);
@@ -7757,6 +7812,12 @@ int CvPlayerAI::AI_techUnitValue(TechTypes eTech, int iPathLength, bool& bEnable
 	CvCity* pCapitalCity = getCapitalCity();
 
 	int iValue = 0;
+	// MOD - START - RI - Island Start Tech
+	// The way off a confined start must not shrink with the city count: K-Mod's per-city rescale at the end
+	// divides a one-city civ's unit values by 30, which turned the +2000 below into ~33, so an island civ
+	// never noticed Sailing. Added after that rescale instead.
+	int iUnscaledValue = 0;
+	// MOD - END - RI - Island Start Tech
 
 	bEnablesUnitWonder = false;
 	// MOD - START - Relation Caching
@@ -8203,7 +8264,7 @@ int CvPlayerAI::AI_techUnitValue(TechTypes eTech, int iPathLength, bool& bEnable
 
 							if (iBestAreaValue == 0)
 							{
-								iTotalUnitValue += 2000;
+								iUnscaledValue += 2000; // RI - Island Start Tech (was iTotalUnitValue)
 							}
 							else if (iBestAreaValue < iBestOtherValue)
 							{
@@ -8439,6 +8500,7 @@ int CvPlayerAI::AI_techUnitValue(TechTypes eTech, int iPathLength, bool& bEnable
 	iValue *= 4 * getNumCities();
 	iValue /= 120; // (was 100.) This entire calculation is quite arbitrary. :(
 	//
+	iValue += iUnscaledValue; // RI - Island Start Tech
 	return iValue;
 } // AI_techUnitValue
 

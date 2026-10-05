@@ -226,5 +226,15 @@
 		<English>Great people spawn in roughly chronological order instead of at random</English>
     	<German>Gro&#223;e Pers&#246;nlichkeiten werden in etwa chronologischer Reihenfolge benannt statt zuf&#228;llig</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_CIV_START_BIAS</Tag>
+		<English>Civilization Start Bias</English>
+		<German>Zivilisationsabh&#228;ngige Startpositionen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_CIV_START_BIAS_HELP</Tag>
+		<English>Civilizations are placed on starting positions that suit their terrain and resource preferences, and starting positions are evened out according to difficulty</English>
+		<German>Zivilisationen werden auf Startpositionen gesetzt, die ihren Gel&#228;nde- und Ressourcenvorlieben entsprechen, und die Startpositionen werden je nach Schwierigkeitsgrad angeglichen</German>
+	</TEXT>
 
 </Civ4GameText>

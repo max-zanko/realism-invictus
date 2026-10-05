@@ -20,6 +20,24 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<BonusStartBiases>
+				<BonusStartBias>
+					<BonusType>BONUS_COW</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_HORSE</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_PIG</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_SHEEP</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+			</BonusStartBiases>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_WASHINGTON</City>
 				<City>TXT_KEY_CITY_NAME_NEW_YORK</City>
@@ -767,6 +785,18 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<TerrainStartBiases>
+				<TerrainStartBias>
+					<TerrainType>TERRAIN_DESERT</TerrainType>
+					<iBias>1</iBias>
+				</TerrainStartBias>
+			</TerrainStartBiases>
+			<FeatureStartBiases>
+				<FeatureStartBias>
+					<FeatureType>FEATURE_OASIS</FeatureType>
+					<iBias>8</iBias>
+				</FeatureStartBias>
+			</FeatureStartBiases>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_MECCA</City>
 				<City>TXT_KEY_CITY_NAME_MEDINA</City>
@@ -1400,6 +1430,7 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<iStartBiasHills>2</iStartBiasHills>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_YEREVAN</City>
 				<City>TXT_KEY_CITY_NAME_ARMAVIR</City>
@@ -2024,6 +2055,25 @@
 			<bDerivative>1</bDerivative>
 			<bAISeafaring>1</bAISeafaring>
 			<bAISeafaringUniques>1</bAISeafaringUniques>
+			<BonusStartBiases>
+				<BonusStartBias>
+					<BonusType>BONUS_CLAM</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_CRAB</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_FISH</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_PEARLS</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+			</BonusStartBiases>
+			<iStartBiasCoastal>15</iStartBiasCoastal>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_JAKARTA</City>
 				<City>TXT_KEY_CITY_NAME_MAJAPAHIT</City>
@@ -2573,6 +2623,16 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<FeatureStartBiases>
+				<FeatureStartBias>
+					<FeatureType>FEATURE_SWAMP</FeatureType>
+					<iBias>4</iBias>
+				</FeatureStartBias>
+				<FeatureStartBias>
+					<FeatureType>FEATURE_JUNGLE</FeatureType>
+					<iBias>1</iBias>
+				</FeatureStartBias>
+			</FeatureStartBiases>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_TENOCHTITLAN</City>
 				<City>TXT_KEY_CITY_NAME_TEOTIHUACAN</City>
@@ -3082,6 +3142,18 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<TerrainStartBiases>
+				<TerrainStartBias>
+					<TerrainType>TERRAIN_DESERT</TerrainType>
+					<iBias>1</iBias>
+				</TerrainStartBias>
+			</TerrainStartBiases>
+			<FeatureStartBiases>
+				<FeatureStartBias>
+					<FeatureType>FEATURE_OASIS</FeatureType>
+					<iBias>8</iBias>
+				</FeatureStartBias>
+			</FeatureStartBiases>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_MARRAKECH</City>
 				<City>TXT_KEY_CITY_NAME_CIRTA</City>
@@ -3686,6 +3758,22 @@
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
 			<bAISeafaring>1</bAISeafaring>
+			<FeatureStartBiases>
+				<FeatureStartBias>
+					<FeatureType>FERTILE_SOIL_GRASS</FeatureType>
+					<iBias>1</iBias>
+				</FeatureStartBias>
+			</FeatureStartBiases>
+			<BonusStartBiases>
+				<BonusStartBias>
+					<BonusType>BONUS_DYE</BonusType>
+					<iBias>10</iBias>
+				</BonusStartBias>
+			</BonusStartBiases>
+			<iStartBiasCoastal>15</iStartBiasCoastal>
+			<StartAreaBonuses>
+				<BonusType>BONUS_DYE</BonusType>
+			</StartAreaBonuses>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_CARTHAGE</City>
 				<City>TXT_KEY_CITY_NAME_UTICA</City>
@@ -4328,6 +4416,13 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<FeatureStartBiases>
+				<FeatureStartBias>
+					<FeatureType>FEATURE_FOREST</FeatureType>
+					<iBias>1</iBias>
+				</FeatureStartBias>
+			</FeatureStartBiases>
+			<iStartBiasHills>2</iStartBiasHills>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_BIBRACTE</City>
 				<City>TXT_KEY_CITY_NAME_VIENNE</City>
@@ -4833,6 +4928,7 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<iStartBiasRiver>1</iStartBiasRiver>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_BEIJING</City>
 				<City>TXT_KEY_CITY_NAME_XIAN</City>
@@ -5535,6 +5631,26 @@
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
 			<bAISeafaring>1</bAISeafaring>
+			<FeatureStartBiases>
+				<FeatureStartBias>
+					<FeatureType>FERTILE_SOIL_PLAINS</FeatureType>
+					<iBias>1</iBias>
+				</FeatureStartBias>
+				<FeatureStartBias>
+					<FeatureType>FERTILE_SOIL_GRASS</FeatureType>
+					<iBias>1</iBias>
+				</FeatureStartBias>
+			</FeatureStartBiases>
+			<BonusStartBiases>
+				<BonusStartBias>
+					<BonusType>BONUS_SPICES</BonusType>
+					<iBias>10</iBias>
+				</BonusStartBias>
+			</BonusStartBiases>
+			<iStartBiasCoastal>8</iStartBiasCoastal>
+			<StartAreaBonuses>
+				<BonusType>BONUS_SPICES</BonusType>
+			</StartAreaBonuses>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_KAVERIPATTINAM</City>
 				<City>TXT_KEY_CITY_NAME_VIJAYANAGARA</City>
@@ -6161,6 +6277,13 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<FeatureStartBiases>
+				<FeatureStartBias>
+					<FeatureType>FEATURE_FLOOD_PLAINS</FeatureType>
+					<iBias>3</iBias>
+				</FeatureStartBias>
+			</FeatureStartBiases>
+			<iStartBiasRiver>1</iStartBiasRiver>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_THEBES</City>
 				<City>TXT_KEY_CITY_NAME_MEMPHIS</City>
@@ -6847,6 +6970,13 @@
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
 			<bAISeafaringUniques>1</bAISeafaringUniques>
+			<FeatureStartBiases>
+				<FeatureStartBias>
+					<FeatureType>FEATURE_REEF</FeatureType>
+					<iBias>8</iBias>
+				</FeatureStartBias>
+			</FeatureStartBiases>
+			<iStartBiasCoastal>15</iStartBiasCoastal>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_LONDON</City>
 				<City>TXT_KEY_CITY_NAME_YORK</City>
@@ -7558,6 +7688,21 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<FeatureStartBiases>
+				<FeatureStartBias>
+					<FeatureType>FERTILE_SOIL_GRASS</FeatureType>
+					<iBias>1</iBias>
+				</FeatureStartBias>
+			</FeatureStartBiases>
+			<BonusStartBiases>
+				<BonusStartBias>
+					<BonusType>BONUS_COFFEE</BonusType>
+					<iBias>10</iBias>
+				</BonusStartBias>
+			</BonusStartBiases>
+			<StartAreaBonuses>
+				<BonusType>BONUS_COFFEE</BonusType>
+			</StartAreaBonuses>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_AKSUM</City>
 				<City>TXT_KEY_CITY_NAME_GONDAR</City>
@@ -8097,6 +8242,21 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<FeatureStartBiases>
+				<FeatureStartBias>
+					<FeatureType>FERTILE_SOIL_PLAINS</FeatureType>
+					<iBias>1</iBias>
+				</FeatureStartBias>
+			</FeatureStartBiases>
+			<BonusStartBiases>
+				<BonusStartBias>
+					<BonusType>BONUS_WINE</BonusType>
+					<iBias>10</iBias>
+				</BonusStartBias>
+			</BonusStartBiases>
+			<StartAreaBonuses>
+				<BonusType>BONUS_WINE</BonusType>
+			</StartAreaBonuses>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_PARIS</City>
 				<City>TXT_KEY_CITY_NAME_TOURS</City>
@@ -8875,6 +9035,16 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<FeatureStartBiases>
+				<FeatureStartBias>
+					<FeatureType>FEATURE_HOTSPRINGS</FeatureType>
+					<iBias>8</iBias>
+				</FeatureStartBias>
+				<FeatureStartBias>
+					<FeatureType>FEATURE_FOREST</FeatureType>
+					<iBias>1</iBias>
+				</FeatureStartBias>
+			</FeatureStartBiases>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_BERLIN</City>
 				<City>TXT_KEY_CITY_NAME_HAMBURG</City>
@@ -9593,6 +9763,7 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<iStartBiasHills>2</iStartBiasHills>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_ATHENS</City>
 				<City>TXT_KEY_CITY_NAME_SPARTA</City>
@@ -10238,6 +10409,25 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<BonusStartBiases>
+				<BonusStartBias>
+					<BonusType>BONUS_CORN</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_RICE</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_WHEAT</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_POTATO</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+			</BonusStartBiases>
+			<iStartBiasRiver>1</iStartBiasRiver>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_DELHI</City>
 				<City>TXT_KEY_CITY_NAME_BOMBAY</City>
@@ -10931,6 +11121,21 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<TerrainStartBiases>
+				<TerrainStartBias>
+					<TerrainType>TERRAIN_PLAINS</TerrainType>
+					<iBias>1</iBias>
+				</TerrainStartBias>
+			</TerrainStartBiases>
+			<BonusStartBiases>
+				<BonusStartBias>
+					<BonusType>BONUS_HORSE</BonusType>
+					<iBias>10</iBias>
+				</BonusStartBias>
+			</BonusStartBiases>
+			<StartAreaBonuses>
+				<BonusType>BONUS_HORSE</BonusType>
+			</StartAreaBonuses>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_Esztergom</City>
 				<City>TXT_KEY_CITY_NAME_Szekesfehervar</City>
@@ -11569,6 +11774,7 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<iStartBiasHills>3</iStartBiasHills>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_CUZCO</City>
 				<City>TXT_KEY_CITY_NAME_TIWANAKU</City>
@@ -12111,6 +12317,17 @@
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
 			<bAISeafaringUniques>1</bAISeafaringUniques>
+			<FeatureStartBiases>
+				<FeatureStartBias>
+					<FeatureType>FEATURE_ISLAND</FeatureType>
+					<iBias>8</iBias>
+				</FeatureStartBias>
+				<FeatureStartBias>
+					<FeatureType>FEATURE_ISLAND_NORTH</FeatureType>
+					<iBias>8</iBias>
+				</FeatureStartBias>
+			</FeatureStartBiases>
+			<iStartBiasCoastal>15</iStartBiasCoastal>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_KYOTO</City>
 				<City>TXT_KEY_CITY_NAME_OSAKA</City>
@@ -12855,6 +13072,25 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<BonusStartBiases>
+				<BonusStartBias>
+					<BonusType>BONUS_CORN</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_RICE</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_WHEAT</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_POTATO</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+			</BonusStartBiases>
+			<iStartBiasRiver>1</iStartBiasRiver>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_SEOUL</City>
 				<City>TXT_KEY_CITY_NAME_PYONGYANG</City>
@@ -13426,6 +13662,12 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<FeatureStartBiases>
+				<FeatureStartBias>
+					<FeatureType>FEATURE_JUNGLE</FeatureType>
+					<iBias>2</iBias>
+				</FeatureStartBias>
+			</FeatureStartBiases>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_MUTAL</City>
 				<City>TXT_KEY_CITY_NAME_LAKAMHA</City>
@@ -13927,6 +14169,20 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<BonusStartBiases>
+				<BonusStartBias>
+					<BonusType>BONUS_HORSE</BonusType>
+					<iBias>6</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_COW</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_SHEEP</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+			</BonusStartBiases>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_KARAKORUM</City>
 				<City>TXT_KEY_CITY_NAME_BESHBALIK</City>
@@ -14517,6 +14773,26 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<FeatureStartBiases>
+				<FeatureStartBias>
+					<FeatureType>FEATURE_SAVANNA</FeatureType>
+					<iBias>1</iBias>
+				</FeatureStartBias>
+			</FeatureStartBiases>
+			<BonusStartBiases>
+				<BonusStartBias>
+					<BonusType>BONUS_COW</BonusType>
+					<iBias>6</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_HORSE</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_SHEEP</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+			</BonusStartBiases>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_ULUNDI</City>
 				<City>TXT_KEY_CITY_NAME_UMGUNGUNDLOVU</City>
@@ -15042,6 +15318,32 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<BonusStartBiases>
+				<BonusStartBias>
+					<BonusType>BONUS_DYE</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_INCENSE</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_SILK</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_SPICES</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_COFFEE</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_TOBACCO</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+			</BonusStartBiases>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_PERSEPOLIS</City>
 				<City>TXT_KEY_CITY_NAME_PASARGADAE</City>
@@ -15716,6 +16018,25 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<BonusStartBiases>
+				<BonusStartBias>
+					<BonusType>BONUS_CORN</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_RICE</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_WHEAT</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_POTATO</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+			</BonusStartBiases>
+			<iStartBiasRiver>1</iStartBiasRiver>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_KRAKOW</City>
 				<City>TXT_KEY_CITY_NAME_WARSZAWA</City>
@@ -16363,6 +16684,25 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<BonusStartBiases>
+				<BonusStartBias>
+					<BonusType>BONUS_CORN</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_RICE</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_WHEAT</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_POTATO</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+			</BonusStartBiases>
+			<iStartBiasRiver>1</iStartBiasRiver>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_ROME</City>
 				<City>TXT_KEY_CITY_NAME_ANTIUM</City>
@@ -17131,6 +17471,18 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<FeatureStartBiases>
+				<FeatureStartBias>
+					<FeatureType>FEATURE_FOREST</FeatureType>
+					<iBias>2</iBias>
+				</FeatureStartBias>
+			</FeatureStartBiases>
+			<BonusStartBiases>
+				<BonusStartBias>
+					<BonusType>BONUS_FUR</BonusType>
+					<iBias>5</iBias>
+				</BonusStartBias>
+			</BonusStartBiases>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_MOSCOW</City>
 				<City>TXT_KEY_CITY_NAME_STPETERSBURG</City>
@@ -17882,6 +18234,13 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<BonusStartBiases>
+				<BonusStartBias>
+					<BonusType>BONUS_SALT</BonusType>
+					<iBias>5</iBias>
+				</BonusStartBias>
+			</BonusStartBiases>
+			<iStartBiasRiver>2</iStartBiasRiver>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_TIMBUKTU</City>
 				<City>TXT_KEY_CITY_NAME_DJENNE</City>
@@ -18383,6 +18742,25 @@
 			<bDerivative>1</bDerivative>
 			<bAISeafaring>1</bAISeafaring>
 			<bAISeafaringUniques>1</bAISeafaringUniques>
+			<BonusStartBiases>
+				<BonusStartBias>
+					<BonusType>BONUS_WHALE</BonusType>
+					<iBias>10</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_CLAM</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_CRAB</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_FISH</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+			</BonusStartBiases>
+			<iStartBiasCoastal>15</iStartBiasCoastal>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_UPPSALA</City>
 				<City>TXT_KEY_CITY_NAME_NIDAROS</City>
@@ -18983,6 +19361,25 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<BonusStartBiases>
+				<BonusStartBias>
+					<BonusType>BONUS_RICE</BonusType>
+					<iBias>6</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_CORN</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_WHEAT</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_POTATO</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+			</BonusStartBiases>
+			<iStartBiasRiver>1</iStartBiasRiver>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_SHANGHAI</City>
 				<City>TXT_KEY_CITY_NAME_NANJING</City>
@@ -19624,6 +20021,20 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<BonusStartBiases>
+				<BonusStartBias>
+					<BonusType>BONUS_GEMS</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_GOLD</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_SILVER</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+			</BonusStartBiases>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_MADRID</City>
 				<City>TXT_KEY_CITY_NAME_BARCELONA</City>
@@ -20298,6 +20709,36 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<BonusStartBiases>
+				<BonusStartBias>
+					<BonusType>BONUS_DYE</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_INCENSE</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_SILK</BonusType>
+					<iBias>8</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_COTTON</BonusType>
+					<iBias>8</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_SPICES</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_COFFEE</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+				<BonusStartBias>
+					<BonusType>BONUS_TOBACCO</BonusType>
+					<iBias>4</iBias>
+				</BonusStartBias>
+			</BonusStartBiases>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_SAMARKAND</City>
 				<City>TXT_KEY_CITY_NAME_BUKHARA</City>
@@ -20887,6 +21328,12 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<TerrainStartBiases>
+				<TerrainStartBias>
+					<TerrainType>TERRAIN_PLAINS</TerrainType>
+					<iBias>1</iBias>
+				</TerrainStartBias>
+			</TerrainStartBiases>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_ISTANBUL</City>
 				<City>TXT_KEY_CITY_NAME_EDIRNE</City>

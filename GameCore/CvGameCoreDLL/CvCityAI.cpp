@@ -2072,6 +2072,16 @@ void CvCityAI::AI_chooseProduction()
 					iSettlerSeaNeeded = std::min(1, iSettlerSeaNeeded);
 				}
 				
+				// MOD - START - RI - Settler Berth
+				// With hostile ships about, a lone settler transport will not leave port (pathValid_source), and
+				// should not: one hull with the colony aboard is one lost colony. A second hull lets them sail as a
+				// pair (AI_settlerSeaMove takes it along as escort), so ask for two while settlers are waiting.
+				if (bWaterDanger && iNumSettlers > 0 && iNumWaterAreaCitySites > 0)
+				{
+					iSettlerSeaNeeded = std::max(iSettlerSeaNeeded, 2);
+				}
+				// MOD - END - RI - Settler Berth
+
 				// MOD - START - Multiple City Water Areas
 				//if (kPlayer.AI_totalWaterAreaUnitAIs(pWaterArea, UNITAI_SETTLER_SEA) < iSettlerSeaNeeded)
 				int iNumExistingSeaSettlers = plot()->plotCount(PUF_isUnitAIType, UNITAI_SETTLER_SEA, -1, getOwnerINLINE());

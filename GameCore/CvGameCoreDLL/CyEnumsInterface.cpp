@@ -656,6 +656,9 @@ void CyEnumsPythonInterface()
 // MOD - START - RI - Great people in order option
 		.value("GAMEOPTION_GREAT_PEOPLE_IN_ORDER", GAMEOPTION_GREAT_PEOPLE_IN_ORDER)
 // MOD - END - RI - Great people in order option
+// MOD - START - RI - Civ Start Bias
+		.value("GAMEOPTION_CIV_START_BIAS", GAMEOPTION_CIV_START_BIAS)
+// MOD - END - RI - Civ Start Bias
 		.value("NUM_GAMEOPTION_TYPES", NUM_GAMEOPTION_TYPES)
 		;
 

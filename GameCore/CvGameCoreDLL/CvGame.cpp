@@ -1220,6 +1220,838 @@ void CvGame::normalizeStartingPlotLocations()
 	}
 }
 
+// MOD - START - RI - Civ Start Bias
+// A civ's bias score as a percentage of its best score over all candidate plots, so that every civ counts
+// on the same 0-100 scale: civs whose biases count many tiles (rivers, forest) must not out-bid civs whose
+// biases are a few resources.
+static int civStartBiasPercent(int iScore, int iBest)
+{
+	return (iBest > 0) ? ((iScore * 100) / iBest) : 0;
+}
+
+// The per-tile part of a civ's bias for one plot (everything except the coastal bonus of the city plot)
+static int civStartBiasPlotWeight(const CvCivilizationInfo& kCiv, const CvPlot* pPlot)
+{
+	int iWeight = 0;
+	if (pPlot->getTerrainType() != NO_TERRAIN)
+	{
+		iWeight += kCiv.getTerrainStartBias(pPlot->getTerrainType());
+	}
+	if (pPlot->getFeatureType() != NO_FEATURE)
+	{
+		iWeight += kCiv.getFeatureStartBias(pPlot->getFeatureType());
+	}
+	if (pPlot->getBonusType() != NO_BONUS)
+	{
+		iWeight += kCiv.getBonusStartBias(pPlot->getBonusType());
+	}
+	if (pPlot->isHills())
+	{
+		iWeight += kCiv.getStartBiasHills();
+	}
+	if (pPlot->isPeak())
+	{
+		iWeight += kCiv.getStartBiasPeak();
+	}
+	if (pPlot->isRiver())
+	{
+		iWeight += kCiv.getStartBiasRiver();
+	}
+	return iWeight;
+}
+
+// Same result as CvGame::getCivStartBiasScore, but from per-plot weights precomputed for one civ (by plot
+// index), so scanning the whole map for candidates costs array additions instead of getter calls
+static int civStartBiasScoreFromWeights(const CvCivilizationInfo& kCiv, const CvPlot* pPlot, const std::vector<int>& aiWeight, int iMaxRange)
+{
+	int iHalfScore = 0;
+	for (int iDX = -iMaxRange; iDX <= iMaxRange; iDX++)
+	{
+		for (int iDY = -iMaxRange; iDY <= iMaxRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(pPlot->getX_INLINE(), pPlot->getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL)
+			{
+				continue;
+			}
+			int iDistance = plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
+			if (iDistance > iMaxRange)
+			{
+				continue;
+			}
+			int iWeight = aiWeight[GC.getMapINLINE().plotNumINLINE(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE())];
+			iHalfScore += (iDistance <= CITY_PLOTS_RADIUS) ? (2 * iWeight) : iWeight;
+		}
+	}
+	if (pPlot->isCoastalLand())
+	{
+		iHalfScore += 2 * kCiv.getStartBiasCoastal();
+	}
+	return iHalfScore / 2;
+}
+
+// Minimum-cost assignment of n rows to n columns (Hungarian algorithm, O(n^3)). aiAssign[row] = column.
+static int solveStartAssignment(const std::vector< std::vector<int> >& aaiCost, std::vector<int>& aiAssign)
+{
+	const int n = (int)aaiCost.size();
+	std::vector<int> u(n + 1, 0), v(n + 1, 0), p(n + 1, 0), way(n + 1, 0);
+	for (int i = 1; i <= n; i++)
+	{
+		p[0] = i;
+		int j0 = 0;
+		std::vector<int> minv(n + 1, MAX_INT);
+		std::vector<bool> used(n + 1, false);
+		do
+		{
+			used[j0] = true;
+			int i0 = p[j0];
+			int delta = MAX_INT;
+			int j1 = 0;
+			for (int j = 1; j <= n; j++)
+			{
+				if (!used[j])
+				{
+					int cur = aaiCost[i0 - 1][j - 1] - u[i0] - v[j];
+					if (cur < minv[j])
+					{
+						minv[j] = cur;
+						way[j] = j0;
+					}
+					if (minv[j] < delta)
+					{
+						delta = minv[j];
+						j1 = j;
+					}
+				}
+			}
+			for (int j = 0; j <= n; j++)
+			{
+				if (used[j])
+				{
+					u[p[j]] += delta;
+					v[j] -= delta;
+				}
+				else
+				{
+					minv[j] -= delta;
+				}
+			}
+			j0 = j1;
+		} while (p[j0] != 0);
+		do
+		{
+			int j1 = way[j0];
+			p[j0] = p[j1];
+			j0 = j1;
+		} while (j0 != 0);
+	}
+
+	aiAssign.assign(n, -1);
+	for (int j = 1; j <= n; j++)
+	{
+		if (p[j] != 0)
+		{
+			aiAssign[p[j] - 1] = j - 1;
+		}
+	}
+	int iTotal = 0;
+	for (int i = 0; i < n; i++)
+	{
+		iTotal += aaiCost[i][aiAssign[i]];
+	}
+	return iTotal;
+}
+
+// Chooses each civ's start among the map script's starting plots plus one extra candidate per biased civ
+// (its best-matching plot on a landmass that has a start, of comparable start value). The set of start plots
+// is searched by replacing one plot at a time with an unused candidate on the same landmass (so each landmass
+// keeps its number of starts) while keeping the original minimum start distance; for each set, civs are
+// assigned to plots optimally. Deterministic (no RNG), so it is MP-safe.
+void CvGame::applyCivStartBias()
+{
+	// Map scripts with fixed per-civ starts (e.g. the Earth maps) opt out with useCivStartBias() returning 0
+	long lResult = -1;
+	if (gDLL->getPythonIFace()->callFunction(gDLL->getPythonIFace()->getMapScriptModule(), "useCivStartBias", NULL, &lResult))
+	{
+		if (!gDLL->getPythonIFace()->pythonUsingDefaultImpl() && lResult == 0)
+		{
+			return;
+		}
+	}
+
+	std::vector<PlayerTypes> aePlayers;
+	bool bAnyBias = false;
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (kPlayer.isAlive() && kPlayer.getStartingPlot() != NULL)
+		{
+			aePlayers.push_back((PlayerTypes)iI);
+			if (GC.getCivilizationInfo(kPlayer.getCivilizationType()).isAnyStartBias())
+			{
+				bAnyBias = true;
+			}
+		}
+	}
+
+	const int iNumPlayers = (int)aePlayers.size();
+	if (!bAnyBias || iNumPlayers < 2)
+	{
+		return;
+	}
+
+	const int iMaxRange = CITY_PLOTS_RADIUS + std::max(0, GC.getDefineINT("CIV_START_BIAS_OUTER_RANGE"));
+
+	// Candidate plots: the first iNumPlayers are the map script's starts (player i on plot i)
+	std::vector<CvPlot*> apPlots;
+	int iTotalValue = 0;
+	for (int iI = 0; iI < iNumPlayers; iI++)
+	{
+		CvPlot* pStart = GET_PLAYER(aePlayers[iI]).getStartingPlot();
+		apPlots.push_back(pStart);
+		iTotalValue += GET_PLAYER(aePlayers[iI]).AI_foundValue(pStart->getX_INLINE(), pStart->getY_INLINE(), -1, true);
+	}
+
+	int iMinStartDistance = MAX_INT;
+	for (int iI = 0; iI < iNumPlayers; iI++)
+	{
+		for (int iJ = 0; iJ < iI; iJ++)
+		{
+			iMinStartDistance = std::min(iMinStartDistance, plotDistance(apPlots[iI]->getX_INLINE(), apPlots[iI]->getY_INLINE(), apPlots[iJ]->getX_INLINE(), apPlots[iJ]->getY_INLINE()));
+		}
+	}
+
+	// One extra candidate per biased civ: its highest-scoring plot that beats every map-script start for it,
+	// lies on a landmass with a start, keeps half the minimum start distance from all other candidates, and
+	// has at least CIV_START_CANDIDATE_MIN_VALUE_PERCENT of the average start value
+	const int iMinCandidateValue = ((iTotalValue / iNumPlayers) * GC.getDefineINT("CIV_START_CANDIDATE_MIN_VALUE_PERCENT")) / 100;
+	const int iCandidateSpacing = std::max(1, iMinStartDistance / 2);
+	const int iNumMapPlots = GC.getMapINLINE().numPlotsINLINE();
+	std::vector<int> aiWeight(iNumMapPlots, 0);
+	for (int iI = 0; iI < iNumPlayers; iI++)
+	{
+		CvPlayerAI& kPlayer = GET_PLAYER(aePlayers[iI]);
+		const CivilizationTypes eCiv = kPlayer.getCivilizationType();
+		const CvCivilizationInfo& kCiv = GC.getCivilizationInfo(eCiv);
+		if (!kCiv.isAnyStartBias())
+		{
+			continue;
+		}
+
+		for (int iP = 0; iP < iNumMapPlots; iP++)
+		{
+			aiWeight[iP] = civStartBiasPlotWeight(kCiv, GC.getMapINLINE().plotByIndexINLINE(iP));
+		}
+
+		int iBaseline = 0;
+		for (int iJ = 0; iJ < iNumPlayers; iJ++)
+		{
+			iBaseline = std::max(iBaseline, civStartBiasScoreFromWeights(kCiv, apPlots[iJ], aiWeight, iMaxRange));
+		}
+
+		CvPlot* pBest = NULL;
+		int iBestScore = iBaseline;
+		int iBestValue = 0;
+		for (int iP = 0; iP < iNumMapPlots; iP++)
+		{
+			CvPlot* pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iP);
+			if (pLoopPlot->isWater() || pLoopPlot->isImpassable())
+			{
+				continue;
+			}
+
+			bool bValid = false;
+			for (int iJ = 0; iJ < iNumPlayers && !bValid; iJ++)
+			{
+				bValid = (pLoopPlot->getArea() == apPlots[iJ]->getArea());
+			}
+			for (int iJ = 0; iJ < (int)apPlots.size() && bValid; iJ++)
+			{
+				bValid = (plotDistance(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), apPlots[iJ]->getX_INLINE(), apPlots[iJ]->getY_INLINE()) >= iCandidateSpacing);
+			}
+			if (!bValid)
+			{
+				continue;
+			}
+
+			const int iScore = civStartBiasScoreFromWeights(kCiv, pLoopPlot, aiWeight, iMaxRange);
+			if (iScore < iBestScore || (iScore == iBestScore && pBest == NULL))
+			{
+				continue;
+			}
+			// Value only for plots that would win on score (or tie the current pick)
+			const int iValue = kPlayer.AI_foundValueAsStart(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
+			if (iValue < iMinCandidateValue)
+			{
+				continue;
+			}
+			if (iScore > iBestScore || iValue > iBestValue)
+			{
+				pBest = pLoopPlot;
+				iBestScore = iScore;
+				iBestValue = iValue;
+			}
+		}
+
+		if (pBest != NULL)
+		{
+			apPlots.push_back(pBest);
+		}
+	}
+
+	const int iNumCandidates = (int)apPlots.size();
+
+	// aaiPercent[i][j] = player i's bias on candidate j as a percentage of its best over all candidates
+	std::vector< std::vector<int> > aaiScore(iNumPlayers, std::vector<int>(iNumCandidates, 0));
+	std::vector< std::vector<int> > aaiPercent(iNumPlayers, std::vector<int>(iNumCandidates, 0));
+	std::vector<int> aiBest(iNumPlayers, 0);
+	for (int iI = 0; iI < iNumPlayers; iI++)
+	{
+		CivilizationTypes eCiv = GET_PLAYER(aePlayers[iI]).getCivilizationType();
+		for (int iJ = 0; iJ < iNumCandidates; iJ++)
+		{
+			aaiScore[iI][iJ] = getCivStartBiasScore(eCiv, apPlots[iJ]);
+			aiBest[iI] = std::max(aiBest[iI], aaiScore[iI][iJ]);
+		}
+		for (int iJ = 0; iJ < iNumCandidates; iJ++)
+		{
+			aaiPercent[iI][iJ] = civStartBiasPercent(aaiScore[iI][iJ], aiBest[iI]);
+		}
+	}
+
+	// Who may use which plot: teammates only the plots their team held originally (keeps the team grouping);
+	// solo players the other original plots and all new candidates. -1 = solo.
+	std::vector<int> aiPlayerGroup(iNumPlayers, -1);
+	for (int iI = 0; iI < iNumPlayers; iI++)
+	{
+		TeamTypes eTeam = GET_PLAYER(aePlayers[iI]).getTeam();
+		if (GET_TEAM(eTeam).getNumMembers() > 1)
+		{
+			aiPlayerGroup[iI] = eTeam;
+		}
+	}
+	std::vector<int> aiPlotGroup(iNumCandidates, -1);
+	for (int iJ = 0; iJ < iNumPlayers; iJ++)
+	{
+		aiPlotGroup[iJ] = aiPlayerGroup[iJ];
+	}
+
+	// Cost of putting player i on candidate j: lower is better. The percentage is scaled by 1000 so that a
+	// 1-point preference for each player's own original plot only breaks ties (no-bias civs stay put).
+	const int iForbiddenCost = 1000000;
+	std::vector< std::vector<int> > aaiCost(iNumPlayers, std::vector<int>(iNumCandidates, iForbiddenCost));
+	for (int iI = 0; iI < iNumPlayers; iI++)
+	{
+		for (int iJ = 0; iJ < iNumCandidates; iJ++)
+		{
+			if (aiPlayerGroup[iI] == aiPlotGroup[iJ])
+			{
+				aaiCost[iI][iJ] = -(aaiPercent[iI][iJ] * 1000) - ((iJ == iI) ? 1 : 0);
+			}
+		}
+	}
+
+	// The current set of start plots (candidate indices) and its optimal assignment
+	std::vector<int> aiSet(iNumPlayers);
+	std::vector<bool> abInSet(iNumCandidates, false);
+	for (int iI = 0; iI < iNumPlayers; iI++)
+	{
+		aiSet[iI] = iI;
+		abInSet[iI] = true;
+	}
+	std::vector< std::vector<int> > aaiSetCost(iNumPlayers, std::vector<int>(iNumPlayers, 0));
+	std::vector<int> aiSlotOfPlayer;
+	for (int iI = 0; iI < iNumPlayers; iI++)
+	{
+		for (int iS = 0; iS < iNumPlayers; iS++)
+		{
+			aaiSetCost[iI][iS] = aaiCost[iI][aiSet[iS]];
+		}
+	}
+	int iBestTotal = solveStartAssignment(aaiSetCost, aiSlotOfPlayer);
+
+	// Search the plot set: replace one plot with an unused candidate on the same landmass, keeping the original
+	// minimum start distance to the rest of the set. Each pass tries every replacement and applies the one that
+	// improves the optimal assignment most (a first-found replacement can block a better one through spacing).
+	// Each applied change strictly lowers the total; CIV_START_BIAS_MAX_SEARCH_PASSES bounds the work.
+	const int iMaxPasses = std::max(1, GC.getDefineINT("CIV_START_BIAS_MAX_SEARCH_PASSES"));
+	std::vector<int> aiTrialSlot;
+	std::vector<int> aiBestTrialSlot;
+	for (int iPass = 0; iPass < iMaxPasses; iPass++)
+	{
+		int iBestSlot = -1;
+		int iBestCandidate = -1;
+		int iBestTrialTotal = iBestTotal;
+		for (int iS = 0; iS < iNumPlayers; iS++)
+		{
+			for (int iC = 0; iC < iNumCandidates; iC++)
+			{
+				if (abInSet[iC] || aiPlotGroup[iC] != aiPlotGroup[aiSet[iS]] || apPlots[iC]->getArea() != apPlots[aiSet[iS]]->getArea())
+				{
+					continue;
+				}
+
+				bool bSpaced = true;
+				for (int iK = 0; iK < iNumPlayers && bSpaced; iK++)
+				{
+					if (iK != iS)
+					{
+						const CvPlot* pOther = apPlots[aiSet[iK]];
+						bSpaced = (plotDistance(apPlots[iC]->getX_INLINE(), apPlots[iC]->getY_INLINE(), pOther->getX_INLINE(), pOther->getY_INLINE()) >= iMinStartDistance);
+					}
+				}
+				if (!bSpaced)
+				{
+					continue;
+				}
+
+				for (int iI = 0; iI < iNumPlayers; iI++)
+				{
+					aaiSetCost[iI][iS] = aaiCost[iI][iC];
+				}
+				int iTotal = solveStartAssignment(aaiSetCost, aiTrialSlot);
+				for (int iI = 0; iI < iNumPlayers; iI++)
+				{
+					aaiSetCost[iI][iS] = aaiCost[iI][aiSet[iS]];
+				}
+				if (iTotal < iBestTrialTotal)
+				{
+					iBestTrialTotal = iTotal;
+					iBestSlot = iS;
+					iBestCandidate = iC;
+					aiBestTrialSlot = aiTrialSlot;
+				}
+			}
+		}
+
+		if (iBestSlot == -1)
+		{
+			break;
+		}
+
+		abInSet[aiSet[iBestSlot]] = false;
+		abInSet[iBestCandidate] = true;
+		aiSet[iBestSlot] = iBestCandidate;
+		for (int iI = 0; iI < iNumPlayers; iI++)
+		{
+			aaiSetCost[iI][iBestSlot] = aaiCost[iI][iBestCandidate];
+		}
+		iBestTotal = iBestTrialTotal;
+		aiSlotOfPlayer = aiBestTrialSlot;
+	}
+
+	std::vector<int> aiAssigned(iNumPlayers);
+	for (int iI = 0; iI < iNumPlayers; iI++)
+	{
+		aiAssigned[iI] = aiSet[aiSlotOfPlayer[iI]];
+	}
+
+	// The plot set may have changed, so update the start distances
+	for (int iI = 0; iI < iNumPlayers; iI++)
+	{
+		if (aiAssigned[iI] != iI)
+		{
+			GET_PLAYER(aePlayers[iI]).setStartingPlot(apPlots[aiAssigned[iI]], true);
+		}
+	}
+}
+
+int CvGame::getCivStartBiasScore(CivilizationTypes eCiv, const CvPlot* pPlot) const
+{
+	const CvCivilizationInfo& kCiv = GC.getCivilizationInfo(eCiv);
+	if (!kCiv.isAnyStartBias())
+	{
+		return 0;
+	}
+
+	// Plots within the city radius count fully, plots up to CIV_START_BIAS_OUTER_RANGE rings beyond it
+	// at half weight. Summed in half-points, halved at the end.
+	const int iMaxRange = CITY_PLOTS_RADIUS + std::max(0, GC.getDefineINT("CIV_START_BIAS_OUTER_RANGE"));
+	int iHalfScore = 0;
+	for (int iDX = -iMaxRange; iDX <= iMaxRange; iDX++)
+	{
+		for (int iDY = -iMaxRange; iDY <= iMaxRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(pPlot->getX_INLINE(), pPlot->getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL)
+			{
+				continue;
+			}
+			int iDistance = plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
+			if (iDistance > iMaxRange)
+			{
+				continue;
+			}
+			// plotDistance <= CITY_PLOTS_RADIUS is exactly the 21-plot city radius
+			int iWeight = civStartBiasPlotWeight(kCiv, pLoopPlot);
+			iHalfScore += (iDistance <= CITY_PLOTS_RADIUS) ? (2 * iWeight) : iWeight;
+		}
+	}
+
+	if (pPlot->isCoastalLand())
+	{
+		iHalfScore += 2 * kCiv.getStartBiasCoastal();
+	}
+
+	return iHalfScore / 2;
+}
+
+// True if pPlot is within iRange of any player's starting plot
+bool CvGame::isNearAnyStartingPlot(const CvPlot* pPlot, int iRange) const
+{
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const CvPlot* pStart = GET_PLAYER((PlayerTypes)iI).isAlive() ? GET_PLAYER((PlayerTypes)iI).getStartingPlot() : NULL;
+		if (pStart != NULL && plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pStart->getX_INLINE(), pStart->getY_INLINE()) <= iRange)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// A land plot of the landmass itself, or a water plot along its shore (for sea resources like whales)
+bool CvGame::isInStartArea(const CvPlot* pPlot, const CvArea* pArea) const
+{
+	if (pPlot->area() == pArea)
+	{
+		return true;
+	}
+	return (pPlot->isWater() && pPlot->isAdjacentToArea(pArea));
+}
+
+// For each civ's StartAreaBonuses: if the resource is nowhere on (or along) its starting landmass, move one
+// instance there from another landmass. World counts stay the same. The new spot is outside every starting
+// city radius and closer to this civ's start than to any other, so it is this civ's to claim, not a free start.
+// Never takes an instance from another civ's landmass that guarantees the same resource.
+void CvGame::applyStartAreaBonuses()
+{
+	const bool bIgnoreLatitude = pythonIsBonusIgnoreLatitudes();
+
+	for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+		const CvPlot* pStart = kPlayer.isAlive() ? kPlayer.getStartingPlot() : NULL;
+		if (pStart == NULL)
+		{
+			continue;
+		}
+		const CvCivilizationInfo& kCiv = GC.getCivilizationInfo(kPlayer.getCivilizationType());
+		const CvArea* pArea = pStart->area();
+
+		for (int iB = 0; iB < kCiv.getNumStartAreaBonuses(); iB++)
+		{
+			const BonusTypes eBonus = kCiv.getStartAreaBonus(iB);
+
+			// Already present? Otherwise collect instances that may be moved.
+			bool bPresent = false;
+			std::vector<CvPlot*> apSources;
+			for (int iI = 0; iI < GC.getMapINLINE().numPlotsINLINE() && !bPresent; iI++)
+			{
+				CvPlot* pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iI);
+				if (pLoopPlot->getBonusType() != eBonus)
+				{
+					continue;
+				}
+				if (isInStartArea(pLoopPlot, pArea))
+				{
+					bPresent = true;
+					break;
+				}
+				if (isNearAnyStartingPlot(pLoopPlot, CITY_PLOTS_RADIUS))
+				{
+					continue;
+				}
+
+				bool bGuaranteedElsewhere = false;
+				for (int iOther = 0; iOther < MAX_CIV_PLAYERS && !bGuaranteedElsewhere; iOther++)
+				{
+					const CvPlayer& kOther = GET_PLAYER((PlayerTypes)iOther);
+					const CvPlot* pOtherStart = kOther.isAlive() ? kOther.getStartingPlot() : NULL;
+					if (iOther == iPlayer || pOtherStart == NULL || !isInStartArea(pLoopPlot, pOtherStart->area()))
+					{
+						continue;
+					}
+					const CvCivilizationInfo& kOtherCiv = GC.getCivilizationInfo(kOther.getCivilizationType());
+					for (int iOB = 0; iOB < kOtherCiv.getNumStartAreaBonuses(); iOB++)
+					{
+						if (kOtherCiv.getStartAreaBonus(iOB) == eBonus)
+						{
+							bGuaranteedElsewhere = true;
+							break;
+						}
+					}
+				}
+				if (!bGuaranteedElsewhere)
+				{
+					apSources.push_back(pLoopPlot);
+				}
+			}
+
+			if (bPresent || apSources.empty())
+			{
+				continue;
+			}
+
+			// Targets: on/along the landmass, empty, valid for the resource, outside all starting city radii.
+			// Preferred: closer to this civ's start than to any other. Fallback: the plots that come closest to that.
+			std::vector<CvPlot*> apTargets;
+			std::vector< std::pair<int, int> > aFallback; // (own distance - nearest other start's distance, plot index)
+			for (int iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
+			{
+				CvPlot* pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iI);
+				if (!isInStartArea(pLoopPlot, pArea) || pLoopPlot->getBonusType() != NO_BONUS)
+				{
+					continue;
+				}
+				if (!pLoopPlot->canHaveBonus(eBonus, bIgnoreLatitude) || isNearAnyStartingPlot(pLoopPlot, CITY_PLOTS_RADIUS))
+				{
+					continue;
+				}
+
+				const int iOwnDistance = plotDistance(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), pStart->getX_INLINE(), pStart->getY_INLINE());
+				int iNearestOther = MAX_INT;
+				for (int iOther = 0; iOther < MAX_CIV_PLAYERS; iOther++)
+				{
+					const CvPlot* pOtherStart = GET_PLAYER((PlayerTypes)iOther).isAlive() ? GET_PLAYER((PlayerTypes)iOther).getStartingPlot() : NULL;
+					if (iOther != iPlayer && pOtherStart != NULL)
+					{
+						iNearestOther = std::min(iNearestOther, plotDistance(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), pOtherStart->getX_INLINE(), pOtherStart->getY_INLINE()));
+					}
+				}
+				if (iOwnDistance < iNearestOther)
+				{
+					apTargets.push_back(pLoopPlot);
+				}
+				else
+				{
+					aFallback.push_back(std::make_pair(iOwnDistance - iNearestOther, iI));
+				}
+			}
+
+			// Random order; canPlaceBonusAt (map generator spacing rules, calls the map script) only on these picks
+			CvPlot* pTarget = NULL;
+			for (int iTry = 0; iTry < 100 && !apTargets.empty() && pTarget == NULL; iTry++)
+			{
+				// Two 15-bit draws: getMapRandNum truncates its argument to 16 bits
+				int iLow = getMapRandNum(1 << 15, "Start Area Bonus Target");
+				int iHigh = getMapRandNum(1 << 15, "Start Area Bonus Target");
+				int iIndex = (iLow | (iHigh << 15)) % (int)apTargets.size();
+				CvPlot* pCandidate = apTargets[iIndex];
+				apTargets[iIndex] = apTargets.back();
+				apTargets.pop_back();
+				if (CvMapGenerator::GetInstance().canPlaceBonusAt(eBonus, pCandidate->getX_INLINE(), pCandidate->getY_INLINE(), bIgnoreLatitude))
+				{
+					pTarget = pCandidate;
+				}
+			}
+
+			// Fallback: plots closer to another civ, those nearest to being this civ's first
+			if (pTarget == NULL && !aFallback.empty())
+			{
+				std::sort(aFallback.begin(), aFallback.end());
+				for (int iK = 0; iK < (int)aFallback.size() && iK < 100 && pTarget == NULL; iK++)
+				{
+					CvPlot* pCandidate = GC.getMapINLINE().plotByIndexINLINE(aFallback[iK].second);
+					if (CvMapGenerator::GetInstance().canPlaceBonusAt(eBonus, pCandidate->getX_INLINE(), pCandidate->getY_INLINE(), bIgnoreLatitude))
+					{
+						pTarget = pCandidate;
+					}
+				}
+			}
+
+			if (pTarget == NULL)
+			{
+				continue;
+			}
+
+			int iLow = getMapRandNum(1 << 15, "Start Area Bonus Source");
+			int iHigh = getMapRandNum(1 << 15, "Start Area Bonus Source");
+			CvPlot* pSource = apSources[(iLow | (iHigh << 15)) % (int)apSources.size()];
+			pSource->setBonusType(NO_BONUS);
+			pTarget->setBonusType(eBonus);
+		}
+	}
+}
+
+// Normalization must not strip what a start's civ was placed there for (swamp for the Aztecs, desert for Arabia...)
+bool CvGame::isStartBiasFeature(PlayerTypes ePlayer, FeatureTypes eFeature) const
+{
+	if (eFeature == NO_FEATURE || !isOption(GAMEOPTION_CIV_START_BIAS))
+	{
+		return false;
+	}
+	return (GC.getCivilizationInfo(GET_PLAYER(ePlayer).getCivilizationType()).getFeatureStartBias(eFeature) > 0);
+}
+
+bool CvGame::isStartBiasTerrain(PlayerTypes ePlayer, TerrainTypes eTerrain) const
+{
+	if (eTerrain == NO_TERRAIN || !isOption(GAMEOPTION_CIV_START_BIAS))
+	{
+		return false;
+	}
+	return (GC.getCivilizationInfo(GET_PLAYER(ePlayer).getCivilizationType()).getTerrainStartBias(eTerrain) > 0);
+}
+
+// Lowers starting positions that are too good: humans down to their difficulty's iStartingValuePercent of
+// the average AI start, and AI outliers down to CIV_START_OUTLIER_CAP_PERCENT of it (0 = off). Resources the
+// civ's start bias likes are never touched, and no start is pushed below the target normalizeAddExtras lifts
+// weak starts to. Removed resources are moved to a random valid plot away from all starts, keeping world counts.
+void CvGame::normalizeReduceStarts()
+{
+	const bool bIgnoreLatitude = pythonIsBonusIgnoreLatitudes();
+
+	int aiValue[MAX_CIV_PLAYERS];
+	int iAITotal = 0;
+	int iAICount = 0;
+	int iBestValue = 0;
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		aiValue[iI] = -1;
+		CvPlayerAI& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		CvPlot* pStartingPlot = kPlayer.isAlive() ? kPlayer.getStartingPlot() : NULL;
+		if (pStartingPlot == NULL)
+		{
+			continue;
+		}
+
+		aiValue[iI] = kPlayer.AI_foundValue(pStartingPlot->getX_INLINE(), pStartingPlot->getY_INLINE(), -1, true);
+		iBestValue = std::max(iBestValue, aiValue[iI]);
+		if (!kPlayer.isHuman())
+		{
+			iAITotal += aiValue[iI];
+			iAICount++;
+		}
+	}
+
+	if (iAICount == 0)
+	{
+		return;
+	}
+
+	const int iAIAverage = std::max(1, iAITotal / iAICount);
+	const int iFloor = (iBestValue * 4) / 5; // the target normalizeAddExtras lifts weak starts to
+	const int iOutlierPercent = GC.getDefineINT("CIV_START_OUTLIER_CAP_PERCENT");
+
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		if (aiValue[iI] < 0)
+		{
+			continue;
+		}
+
+		CvPlayerAI& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		const int iCapPercent = kPlayer.isHuman() ? GC.getHandicapInfo(kPlayer.getHandicapType()).getStartingValuePercent() : iOutlierPercent;
+		const int iCap = (iCapPercent > 0) ? std::max(iFloor, (iAIAverage * iCapPercent) / 100) : MAX_INT;
+
+		if (aiValue[iI] <= iCap)
+		{
+			continue;
+		}
+
+		CvPlot* pStartingPlot = kPlayer.getStartingPlot();
+		const CvCivilizationInfo& kCiv = GC.getCivilizationInfo(kPlayer.getCivilizationType());
+		int iValue = aiValue[iI];
+		int aiShuffle[NUM_CITY_PLOTS];
+		shuffleArray(aiShuffle, NUM_CITY_PLOTS, getMapRand());
+
+		// Pass 0 moves non-food resources, pass 1 food resources
+		for (int iPass = 0; iPass < 2 && iValue > iCap; iPass++)
+		{
+			for (int iJ = 0; iJ < NUM_CITY_PLOTS && iValue > iCap; iJ++)
+			{
+				CvPlot* pLoopPlot = plotCity(pStartingPlot->getX_INLINE(), pStartingPlot->getY_INLINE(), aiShuffle[iJ]);
+				if (pLoopPlot == NULL || pLoopPlot == pStartingPlot)
+				{
+					continue;
+				}
+
+				BonusTypes eBonus = pLoopPlot->getBonusType();
+				if (eBonus == NO_BONUS || kCiv.getBonusStartBias(eBonus) > 0)
+				{
+					continue;
+				}
+
+				bool bFood = (GC.getBonusInfo(eBonus).getYieldChange(YIELD_FOOD) > 0);
+				if (bFood != (iPass == 1))
+				{
+					continue;
+				}
+
+				pLoopPlot->setBonusType(NO_BONUS);
+				int iNewValue = kPlayer.AI_foundValue(pStartingPlot->getX_INLINE(), pStartingPlot->getY_INLINE(), -1, true);
+				// Keep it if removing it doesn't help, would breach the floor, or there is nowhere to move it
+				if (iNewValue >= iValue || iNewValue < iFloor || !moveStartBonusAway(eBonus, (PlayerTypes)iI, bIgnoreLatitude))
+				{
+					pLoopPlot->setBonusType(eBonus);
+					continue;
+				}
+
+				iValue = iNewValue;
+			}
+		}
+	}
+}
+
+// Places eBonus on a random valid plot at least CIV_START_MOVED_BONUS_MIN_DISTANCE from ePlayer's start and
+// outside every starting city radius, so nobody gets it handed to them at the start.
+bool CvGame::moveStartBonusAway(BonusTypes eBonus, PlayerTypes ePlayer, bool bIgnoreLatitude)
+{
+	const CvPlot* pOwnStart = GET_PLAYER(ePlayer).getStartingPlot();
+	const int iMinDistance = GC.getDefineINT("CIV_START_MOVED_BONUS_MIN_DISTANCE");
+
+	std::vector<CvPlot*> apCandidates;
+	for (int iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
+	{
+		CvPlot* pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iI);
+		if (pLoopPlot->getBonusType() != NO_BONUS)
+		{
+			continue;
+		}
+		if (plotDistance(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), pOwnStart->getX_INLINE(), pOwnStart->getY_INLINE()) < iMinDistance)
+		{
+			continue;
+		}
+		if (!pLoopPlot->canHaveBonus(eBonus, bIgnoreLatitude))
+		{
+			continue;
+		}
+
+		bool bNearStart = false;
+		for (int iJ = 0; iJ < MAX_CIV_PLAYERS && !bNearStart; iJ++)
+		{
+			const CvPlot* pStart = GET_PLAYER((PlayerTypes)iJ).isAlive() ? GET_PLAYER((PlayerTypes)iJ).getStartingPlot() : NULL;
+			bNearStart = (pStart != NULL && plotDistance(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), pStart->getX_INLINE(), pStart->getY_INLINE()) <= CITY_PLOTS_RADIUS);
+		}
+		if (!bNearStart)
+		{
+			apCandidates.push_back(pLoopPlot);
+		}
+	}
+
+	// Candidates in random order. canPlaceBonusAt is the map generator's full placement check (spacing to
+	// same-class resources etc.) and calls into the map script, so it only runs on these picks.
+	for (int iTry = 0; iTry < 100 && !apCandidates.empty(); iTry++)
+	{
+		// Two 15-bit draws: getMapRandNum truncates its argument to 16 bits
+		int iLow = getMapRandNum(1 << 15, "Move Start Bonus");
+		int iHigh = getMapRandNum(1 << 15, "Move Start Bonus");
+		int iIndex = (iLow | (iHigh << 15)) % (int)apCandidates.size();
+		CvPlot* pTarget = apCandidates[iIndex];
+		apCandidates[iIndex] = apCandidates.back();
+		apCandidates.pop_back();
+
+		if (CvMapGenerator::GetInstance().canPlaceBonusAt(eBonus, pTarget->getX_INLINE(), pTarget->getY_INLINE(), bIgnoreLatitude))
+		{
+			pTarget->setBonusType(eBonus);
+			return true;
+		}
+	}
+
+	return false;
+}
+// MOD - END - RI - Civ Start Bias
+
 
 void CvGame::normalizeAddRiver()
 {
@@ -1422,7 +2254,14 @@ void CvGame::normalizeRemoveBadFeatures()
 						if (pLoopPlot->getFeatureType() != NO_FEATURE)
 						{
 							if ((GC.getFeatureInfo(pLoopPlot->getFeatureType()).getYieldChange(YIELD_FOOD) <= 0) &&
-								(GC.getFeatureInfo(pLoopPlot->getFeatureType()).getYieldChange(YIELD_PRODUCTION) <= 0))
+								(GC.getFeatureInfo(pLoopPlot->getFeatureType()).getYieldChange(YIELD_PRODUCTION) <= 0)
+								// MOD - START - RI - Commerce Features Not Bad
+								&& (GC.getFeatureInfo(pLoopPlot->getFeatureType()).getYieldChange(YIELD_COMMERCE) <= 0)
+								// MOD - END - RI - Commerce Features Not Bad
+								// MOD - START - RI - Civ Start Bias
+								&& !isStartBiasFeature((PlayerTypes)iI, pLoopPlot->getFeatureType())
+								// MOD - END - RI - Civ Start Bias
+								)
 							{
 								pLoopPlot->setFeatureType(NO_FEATURE);
 							}
@@ -1448,7 +2287,14 @@ void CvGame::normalizeRemoveBadFeatures()
 								if (pLoopPlot->getFeatureType() != NO_FEATURE)
 								{
 									if ((GC.getFeatureInfo(pLoopPlot->getFeatureType()).getYieldChange(YIELD_FOOD) <= 0) &&
-										(GC.getFeatureInfo(pLoopPlot->getFeatureType()).getYieldChange(YIELD_PRODUCTION) <= 0))
+										(GC.getFeatureInfo(pLoopPlot->getFeatureType()).getYieldChange(YIELD_PRODUCTION) <= 0)
+										// MOD - START - RI - Commerce Features Not Bad
+										&& (GC.getFeatureInfo(pLoopPlot->getFeatureType()).getYieldChange(YIELD_COMMERCE) <= 0)
+										// MOD - END - RI - Commerce Features Not Bad
+										// MOD - START - RI - Civ Start Bias
+										&& !isStartBiasFeature((PlayerTypes)iI, pLoopPlot->getFeatureType())
+										// MOD - END - RI - Civ Start Bias
+										)
 									{
 										if (pLoopPlot->isWater())
 										{
@@ -1515,7 +2361,11 @@ void CvGame::normalizeRemoveBadTerrain()
                                 {
                                     iPlotFood = GC.getTerrainInfo(pLoopPlot->getTerrainType()).getYield(YIELD_FOOD);
                                     iPlotProduction = GC.getTerrainInfo(pLoopPlot->getTerrainType()).getYield(YIELD_PRODUCTION);
-                                    if ((iPlotFood + iPlotProduction) <= 1)
+                                    if ((iPlotFood + iPlotProduction) <= 1
+                                        // MOD - START - RI - Civ Start Bias
+                                        && !isStartBiasTerrain((PlayerTypes)iI, pLoopPlot->getTerrainType())
+                                        // MOD - END - RI - Civ Start Bias
+                                        )
                                     {
                                         iTargetFood = 1;
                                         iTargetTotal = 1;
@@ -1756,7 +2606,12 @@ void CvGame::normalizeAddGoodTerrain()
 							{
 								if (!(pLoopPlot->isHills()))
 								{
-									if (pLoopPlot->getBonusType() == NO_BONUS)
+									if (pLoopPlot->getBonusType() == NO_BONUS
+										// MOD - START - RI - Civ Start Bias
+										&& !isStartBiasTerrain((PlayerTypes)iI, pLoopPlot->getTerrainType())
+										&& !isStartBiasFeature((PlayerTypes)iI, pLoopPlot->getFeatureType())
+										// MOD - END - RI - Civ Start Bias
+										)
 									{
 										bChanged = false;
 
@@ -2159,6 +3014,13 @@ void CvGame::normalizeStartingPlots()
 		return;
 	}
 
+	// MOD - START - RI - Civ Start Bias
+	if (isOption(GAMEOPTION_CIV_START_BIAS))
+	{
+		applyCivStartBias();
+	}
+	// MOD - END - RI - Civ Start Bias
+
 	if (!gDLL->getPythonIFace()->callFunction(gDLL->getPythonIFace()->getMapScriptModule(), "normalizeAddRiver", NULL)  || gDLL->getPythonIFace()->pythonUsingDefaultImpl())
 	{
 		normalizeAddRiver();
@@ -2198,6 +3060,14 @@ void CvGame::normalizeStartingPlots()
 	{
 		normalizeAddExtras();
 	}
+
+	// MOD - START - RI - Civ Start Bias
+	if (isOption(GAMEOPTION_CIV_START_BIAS))
+	{
+		normalizeReduceStarts();
+		applyStartAreaBonuses();
+	}
+	// MOD - END - RI - Civ Start Bias
 }
 
 // For each of n teams, let the closeness score for that team be the average distance of an edge between two players on that team.

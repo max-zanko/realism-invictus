@@ -5316,8 +5316,38 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_RIRENDER__BORDERSTYLE_LIST</Tag>
-		<English>Dots on line|Composite line|Diagonal stripes</English>
-		<German>Punkte auf Linie|Durchgezogene Linie|Diagonale Streifen</German>
+		<English>Dots on line|Composite line|Diagonal stripes|Diagonal dashes</English>
+		<German>Punkte auf Linie|Durchgezogene Linie|Diagonale Streifen|Diagonale Striche</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_RIRENDER__BORDERSTYLE_HOVER</Tag>
+		<English>Only used when Custom culture borders is on. How the secondary colour is added:[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Dots on line[COLOR_REVERT] - round dots evenly spaced along the border line; the interior stays primary.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Composite line[COLOR_REVERT] - a thin secondary stripe inlaid within the border line (primary / secondary / primary across the width).[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Diagonal stripes[COLOR_REVERT] - secondary stripes across the whole border.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Diagonal dashes[COLOR_REVERT] - short diagonal secondary dashes on the border line; the interior stays primary.</English>
+		<German>Nur wirksam, wenn die erweiterten Kulturgrenzen aktiviert sind. Wie die Sekund&#228;rfarbe hinzugef&#252;gt wird:[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Punkte auf Linie[COLOR_REVERT] - runde Punkte in gleichm&#228;&#223;igen Abst&#228;nden entlang der Grenzlinie; das Innere bleibt in der Prim&#228;rfarbe.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Durchgezogene Linie[COLOR_REVERT] - ein schmaler Streifen in der Sekund&#228;rfarbe innerhalb der Grenzlinie (prim&#228;r / sekund&#228;r / prim&#228;r &#252;ber die Breite).[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Diagonale Streifen[COLOR_REVERT] - Streifen in der Sekund&#228;rfarbe &#252;ber die gesamte Grenze.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Diagonale Striche[COLOR_REVERT] - kurze diagonale Striche in der Sekund&#228;rfarbe auf der Grenzlinie; das Innere bleibt in der Prim&#228;rfarbe.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_RIRENDER__BORDERFREQ_HOVER</Tag>
+		<English>Number of stripes or dashes per border segment (higher = more).[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Diagonal stripes, Diagonal dashes[COLOR_REVERT] - used.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Dots on line[COLOR_REVERT] - not used; dot spacing is fixed.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Composite line[COLOR_REVERT] - not used.</English>
+		<German>Anzahl der Streifen oder Striche pro Grenzabschnitt (h&#246;her = mehr).[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Diagonale Streifen, Diagonale Striche[COLOR_REVERT] - verwendet.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Punkte auf Linie[COLOR_REVERT] - nicht verwendet; der Punktabstand ist fest.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Durchgezogene Linie[COLOR_REVERT] - nicht verwendet.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_RIRENDER__BORDERFRACTION_HOVER</Tag>
+		<English>Size of the secondary colour marks:[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Dots on line[COLOR_REVERT] - dot size (0.2 small, 0.3 medium, 0.45 large).[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Diagonal stripes, Diagonal dashes[COLOR_REVERT] - relative stripe or dash width; 0.5 = equal widths.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Composite line[COLOR_REVERT] - not used.</English>
+		<German>Gr&#246;&#223;e der Markierungen in der Sekund&#228;rfarbe:[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Punkte auf Linie[COLOR_REVERT] - Punktgr&#246;&#223;e (0.2 klein, 0.3 mittel, 0.45 gro&#223;).[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Diagonale Streifen, Diagonale Striche[COLOR_REVERT] - relative Breite der Streifen bzw. Striche; 0.5 = gleich breit.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Durchgezogene Linie[COLOR_REVERT] - nicht verwendet.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_RIRENDER__BORDERTHRESHOLD_HOVER</Tag>
+		<English>Position across the border width:[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Composite line[COLOR_REVERT] - width of the central secondary band (higher = narrower, lower = wider).[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Diagonal dashes[COLOR_REVERT] - how wide the line the dashes sit on is.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Dots on line, Diagonal stripes[COLOR_REVERT] - not used.</English>
+		<German>Position quer zur Grenzbreite:[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Durchgezogene Linie[COLOR_REVERT] - Breite des mittleren Bandes in der Sekund&#228;rfarbe (h&#246;her = schmaler, niedriger = breiter).[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Diagonale Striche[COLOR_REVERT] - wie breit die Linie ist, auf der die Striche sitzen.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Punkte auf Linie, Diagonale Streifen[COLOR_REVERT] - nicht verwendet.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_RIRENDER__BORDERTRANSITION_HOVER</Tag>
+		<English>Width of the smooth bleed zone between primary and secondary colour, for all styles:[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Small (e.g. 0.05)[COLOR_REVERT] - near-hard edges.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Larger (e.g. 0.4)[COLOR_REVERT] - the colours fade into each other over a wider band.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Dots on line[COLOR_REVERT] - softens the dot edges.</English>
+		<German>Breite des weichen &#220;bergangs zwischen Prim&#228;r- und Sekund&#228;rfarbe, f&#252;r alle Stile:[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Klein (z. B. 0.05)[COLOR_REVERT] - fast harte Kanten.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Gr&#246;&#223;er (z. B. 0.4)[COLOR_REVERT] - die Farben gehen &#252;ber ein breiteres Band ineinander &#252;ber.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Punkte auf Linie[COLOR_REVERT] - macht die Punktr&#228;nder weicher.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_RIRENDER__BORDERBLEND_HOVER</Tag>
+		<English>How much primary colour is blended into the secondary, for all styles:[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]1[COLOR_REVERT] - pure secondary colour.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]0.5[COLOR_REVERT] - half and half.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]0[COLOR_REVERT] - pure primary (pattern invisible).</English>
+		<German>Wie viel Prim&#228;rfarbe in die Sekund&#228;rfarbe gemischt wird, f&#252;r alle Stile:[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]1[COLOR_REVERT] - reine Sekund&#228;rfarbe.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]0.5[COLOR_REVERT] - halb und halb.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]0[COLOR_REVERT] - reine Prim&#228;rfarbe (Muster unsichtbar).</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTLABEL_RIRENDER_HDRSHARP</Tag>

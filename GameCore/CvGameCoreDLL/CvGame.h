@@ -881,6 +881,17 @@ protected:
 
 	int getTeamClosenessScore(int** aaiDistances, int* aiStartingLocs);
 	void normalizeStartingPlotLocations();
+	// MOD - START - RI - Civ Start Bias
+	void applyCivStartBias();
+	int getCivStartBiasScore(CivilizationTypes eCiv, const CvPlot* pPlot) const;
+	void applyStartAreaBonuses();
+	bool isNearAnyStartingPlot(const CvPlot* pPlot, int iRange) const;
+	bool isInStartArea(const CvPlot* pPlot, const CvArea* pArea) const;
+	void normalizeReduceStarts();
+	bool moveStartBonusAway(BonusTypes eBonus, PlayerTypes ePlayer, bool bIgnoreLatitude);
+	bool isStartBiasFeature(PlayerTypes ePlayer, FeatureTypes eFeature) const;
+	bool isStartBiasTerrain(PlayerTypes ePlayer, TerrainTypes eTerrain) const;
+	// MOD - END - RI - Civ Start Bias
 	void normalizeAddRiver();
 	void normalizeRemovePeaks();
 	void normalizeAddLakes();

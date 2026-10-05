@@ -7773,6 +7773,71 @@ void CvGameTextMgr::parseCivInfos(CvWStringBuffer &szInfoText, CivilizationTypes
 		}
 		*/
 		// MOD - END - No Starting Technologies
+
+		// MOD - START - RI - Civ Start Bias
+		if (kCivilization.isAnyStartBias())
+		{
+			// Index 0 = preferred (positive bias), 1 = avoided (negative bias)
+			CvWString aszBias[2];
+			const wchar* szLinkFormat = (bLinks ? L"<link=literal>%s</link>" : L"%s");
+
+			for (int iI = 0; iI < GC.getNumTerrainInfos(); ++iI)
+			{
+				int iBias = kCivilization.getTerrainStartBias(iI);
+				if (iBias != 0)
+				{
+					CvWString& szTarget = aszBias[iBias > 0 ? 0 : 1];
+					szTarget += (szTarget.empty() ? L"" : L", ");
+					szTarget += CvWString::format(szLinkFormat, GC.getTerrainInfo((TerrainTypes)iI).getDescription());
+				}
+			}
+			for (int iI = 0; iI < GC.getNumFeatureInfos(); ++iI)
+			{
+				int iBias = kCivilization.getFeatureStartBias(iI);
+				if (iBias != 0)
+				{
+					CvWString& szTarget = aszBias[iBias > 0 ? 0 : 1];
+					szTarget += (szTarget.empty() ? L"" : L", ");
+					szTarget += CvWString::format(szLinkFormat, GC.getFeatureInfo((FeatureTypes)iI).getDescription());
+				}
+			}
+			for (int iI = 0; iI < GC.getNumBonusInfos(); ++iI)
+			{
+				int iBias = kCivilization.getBonusStartBias(iI);
+				if (iBias != 0)
+				{
+					CvWString& szTarget = aszBias[iBias > 0 ? 0 : 1];
+					szTarget += (szTarget.empty() ? L"" : L", ");
+					szTarget += CvWString::format(szLinkFormat, GC.getBonusInfo((BonusTypes)iI).getDescription());
+				}
+			}
+
+			const int aiFlagBias[4] = { kCivilization.getStartBiasHills(), kCivilization.getStartBiasPeak(), kCivilization.getStartBiasRiver(), kCivilization.getStartBiasCoastal() };
+			const char* aszFlagKey[4] = { "TXT_KEY_CIV_START_BIAS_HILLS", "TXT_KEY_CIV_START_BIAS_PEAKS", "TXT_KEY_CIV_START_BIAS_RIVERS", "TXT_KEY_CIV_START_BIAS_COAST" };
+			for (int iI = 0; iI < 4; ++iI)
+			{
+				if (aiFlagBias[iI] != 0)
+				{
+					CvWString& szTarget = aszBias[aiFlagBias[iI] > 0 ? 0 : 1];
+					szTarget += (szTarget.empty() ? L"" : L", ");
+					szTarget += gDLL->getText(aszFlagKey[iI]);
+				}
+			}
+
+			szBuffer.Format(NEWLINE SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_ALT_HIGHLIGHT_TEXT"), gDLL->getText("TXT_KEY_CIV_START_BIAS").GetCString());
+			szInfoText.append(szBuffer);
+			if (!aszBias[0].empty())
+			{
+				szInfoText.append(NEWLINE);
+				szInfoText.append(gDLL->getText("TXT_KEY_CIV_START_BIAS_PREFERS", aszBias[0].GetCString()));
+			}
+			if (!aszBias[1].empty())
+			{
+				szInfoText.append(NEWLINE);
+				szInfoText.append(gDLL->getText("TXT_KEY_CIV_START_BIAS_AVOIDS", aszBias[1].GetCString()));
+			}
+		}
+		// MOD - END - RI - Civ Start Bias
 	}
 
 	// Free Units

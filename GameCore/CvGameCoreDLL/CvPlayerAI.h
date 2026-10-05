@@ -101,6 +101,9 @@ public:
 		CvFoundSettings(const CvPlayerAI& kPlayer, bool bStartingLoc);
 		int iMinRivalRange;
 		bool bStartingLoc;
+		// MOD - START - RI - Civ Start Bias
+		bool bAsOwnStart; // evaluate the plot as if it were already our start
+		// MOD - END - RI - Civ Start Bias
 		int iClaimThreshold; // culture required to pop the 2nd borders. (from original bts)
 
 		// some trait information that will influence where we settle
@@ -122,6 +125,9 @@ public:
 		// MOD - END - RI - Settling Distance Penalty
 	};
 	short AI_foundValue_bulk(int iX, int iY, const CvFoundSettings& kSet) const;
+	// MOD - START - RI - Civ Start Bias
+	short AI_foundValueAsStart(int iX, int iY) const;
+	// MOD - END - RI - Civ Start Bias
 	// K-Mod end
 
 	bool AI_isAreaAlone(CvArea* pArea) const;

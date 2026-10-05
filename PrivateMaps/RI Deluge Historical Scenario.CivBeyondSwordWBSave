@@ -5750,6 +5750,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
+	StartingX=12, StartingY=58
 	StateReligion=RELIGION_CHRISTIANITY
 	StartingEra=ERA_RENAISSANCE
 	RandomStartLocation=false
@@ -5777,7 +5778,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=1
-	StartingX=6, StartingY=44
+	StartingX=1, StartingY=43
 	StateReligion=RELIGION_CHRISTIANITY
 	StartingEra=ERA_RENAISSANCE
 	RandomStartLocation=false
@@ -5804,7 +5805,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=6, StartingY=44
+	StartingX=0, StartingY=46
 	StateReligion=RELIGION_CHRISTIANITY
 	StartingEra=ERA_RENAISSANCE
 	RandomStartLocation=false
@@ -5831,7 +5832,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=1
-	StartingX=6, StartingY=44
+	StartingX=2, StartingY=40
 	StateReligion=RELIGION_CHRISTIANITY
 	StartingEra=ERA_RENAISSANCE
 	RandomStartLocation=false
@@ -5858,7 +5859,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=1
-	StartingX=6, StartingY=44
+	StartingX=0, StartingY=37
 	StateReligion=RELIGION_CHRISTIANITY
 	StartingEra=ERA_RENAISSANCE
 	RandomStartLocation=false
@@ -5940,7 +5941,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=18, StartingY=67
+	StartingX=2, StartingY=21
 	StateReligion=RELIGION_CHRISTIANITY
 	StartingEra=ERA_RENAISSANCE
 	RandomStartLocation=false
@@ -5967,6 +5968,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
+	StartingX=5, StartingY=18
 	StateReligion=RELIGION_CHRISTIANITY
 	StartingEra=ERA_RENAISSANCE
 	RandomStartLocation=false
@@ -6295,6 +6297,7 @@ BeginPlayer
 	PlayableCiv=0
 	MinorNationStatus=0
 	StartingGold=0
+	StartingX=1, StartingY=1
 	StateReligion=RELIGION_ISLAM
 	StartingEra=ERA_RENAISSANCE
 	RandomStartLocation=false
@@ -6323,6 +6326,7 @@ BeginPlayer
 	PlayableCiv=0
 	MinorNationStatus=0
 	StartingGold=0
+	StartingX=40, StartingY=36
 	StartingEra=ERA_RENAISSANCE
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_REPUBLIC
@@ -6348,6 +6352,7 @@ BeginPlayer
 	PlayableCiv=0
 	MinorNationStatus=0
 	StartingGold=25
+	StartingX=11, StartingY=0
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_REPUBLIC

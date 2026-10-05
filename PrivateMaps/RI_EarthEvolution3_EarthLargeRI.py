@@ -48021,6 +48021,12 @@ def afterGeneration():
 		 #                       pPlot.setPlotType(PlotTypes.PLOT_OCEAN,True,True)
 	return 0
 
+# MOD - START - RI - Civ Start Bias
+# Civs have fixed real-world starts on this map; do not let the DLL swap them by start bias
+def useCivStartBias():
+	return 0
+# MOD - END - RI - Civ Start Bias
+
 def findStartingPlot(argsList):
 	[playerID] = argsList
 	

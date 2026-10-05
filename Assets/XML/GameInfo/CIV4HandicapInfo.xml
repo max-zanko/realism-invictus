@@ -14,6 +14,7 @@
 			<iFreeWinsVsBarbs>5</iFreeWinsVsBarbs>
 			<iAnimalAttackProb>25</iAnimalAttackProb>
 			<iStartingLocPercent>10</iStartingLocPercent>
+			<iStartingValuePercent>120</iStartingValuePercent>
 			<iAdvancedStartPointsMod>150</iAdvancedStartPointsMod>
 			<iGold>0</iGold>
 			<iFreeUnits>24</iFreeUnits>
@@ -120,6 +121,7 @@
 			<iFreeWinsVsBarbs>3</iFreeWinsVsBarbs>
 			<iAnimalAttackProb>75</iAnimalAttackProb>
 			<iStartingLocPercent>30</iStartingLocPercent>
+			<iStartingValuePercent>110</iStartingValuePercent>
 			<iAdvancedStartPointsMod>110</iAdvancedStartPointsMod>
 			<iGold>0</iGold>
 			<iFreeUnits>12</iFreeUnits>
@@ -217,6 +219,7 @@
 			<iFreeWinsVsBarbs>2</iFreeWinsVsBarbs>
 			<iAnimalAttackProb>90</iAnimalAttackProb>
 			<iStartingLocPercent>40</iStartingLocPercent>
+			<iStartingValuePercent>100</iStartingValuePercent>
 			<iAdvancedStartPointsMod>100</iAdvancedStartPointsMod>
 			<iGold>0</iGold>
 			<iFreeUnits>8</iFreeUnits>
@@ -310,6 +313,7 @@
 			<iFreeWinsVsBarbs>2</iFreeWinsVsBarbs>
 			<iAnimalAttackProb>90</iAnimalAttackProb>
 			<iStartingLocPercent>50</iStartingLocPercent>
+			<iStartingValuePercent>100</iStartingValuePercent>
 			<iAdvancedStartPointsMod>95</iAdvancedStartPointsMod>
 			<iGold>0</iGold>
 			<iFreeUnits>6</iFreeUnits>
@@ -403,6 +407,7 @@
 			<iFreeWinsVsBarbs>2</iFreeWinsVsBarbs>
 			<iAnimalAttackProb>95</iAnimalAttackProb>
 			<iStartingLocPercent>60</iStartingLocPercent>
+			<iStartingValuePercent>95</iStartingValuePercent>
 			<iAdvancedStartPointsMod>90</iAdvancedStartPointsMod>
 			<iGold>0</iGold>
 			<iFreeUnits>4</iFreeUnits>
@@ -501,6 +506,7 @@
 			<iFreeWinsVsBarbs>2</iFreeWinsVsBarbs>
 			<iAnimalAttackProb>98</iAnimalAttackProb>
 			<iStartingLocPercent>70</iStartingLocPercent>
+			<iStartingValuePercent>90</iStartingValuePercent>
 			<iAdvancedStartPointsMod>85</iAdvancedStartPointsMod>
 			<iGold>0</iGold>
 			<iFreeUnits>3</iFreeUnits>
@@ -603,6 +609,7 @@
 			<iFreeWinsVsBarbs>2</iFreeWinsVsBarbs>
 			<iAnimalAttackProb>99</iAnimalAttackProb>
 			<iStartingLocPercent>80</iStartingLocPercent>
+			<iStartingValuePercent>85</iStartingValuePercent>
 			<iAdvancedStartPointsMod>80</iAdvancedStartPointsMod>
 			<iGold>0</iGold>
 			<iFreeUnits>2</iFreeUnits>
@@ -709,6 +716,7 @@
 			<iFreeWinsVsBarbs>2</iFreeWinsVsBarbs>
 			<iAnimalAttackProb>99</iAnimalAttackProb>
 			<iStartingLocPercent>90</iStartingLocPercent>
+			<iStartingValuePercent>80</iStartingValuePercent>
 			<iAdvancedStartPointsMod>75</iAdvancedStartPointsMod>
 			<iGold>0</iGold>
 			<iFreeUnits>1</iFreeUnits>
@@ -815,6 +823,7 @@
 			<iFreeWinsVsBarbs>2</iFreeWinsVsBarbs>
 			<iAnimalAttackProb>100</iAnimalAttackProb>
 			<iStartingLocPercent>90</iStartingLocPercent>
+			<iStartingValuePercent>80</iStartingValuePercent>
 			<iAdvancedStartPointsMod>75</iAdvancedStartPointsMod>
 			<iGold>0</iGold>
 			<iFreeUnits>1</iFreeUnits>

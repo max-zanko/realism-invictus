@@ -2684,7 +2684,15 @@ int pathDestValid(int iToX, int iToY, const void* pointer, FAStar* finder)
 
 		if (!(iFlags & MOVE_IGNORE_DANGER))
 		{
+			// MOD - START - RI - Settler Berth
+			// A lone settler transport is cargo, not a warship: its token strength made it "able to fight", so it was
+			// routed through danger with the colony aboard. Two hulls together may force a passage; one may not.
+			/*
 			if (!(pSelectionGroup->canFight()) && !(pSelectionGroup->alwaysInvisible()))
+			*/
+			if ((!(pSelectionGroup->canFight()) || (pSelectionGroup->getHeadUnitAI() == UNITAI_SETTLER_SEA && pSelectionGroup->getNumUnits() == 1))
+				&& !(pSelectionGroup->alwaysInvisible()))
+			// MOD - END - RI - Settler Berth
 			{
 				//if (GET_PLAYER(pSelectionGroup->getHeadOwner()).AI_getPlotDanger(pToPlot) > 0)
 				if (GET_PLAYER(pSelectionGroup->getHeadOwner()).AI_getAnyPlotDanger(pToPlot))
@@ -3159,7 +3167,13 @@ int pathValid_source(FAStarNode* parent, CvSelectionGroup* pSelectionGroup, int 
 		{
 			if (!(iFlags & MOVE_IGNORE_DANGER))
 			{
+				// MOD - START - RI - Settler Berth
+				/*
 				if (!(pSelectionGroup->canFight()) && !(pSelectionGroup->alwaysInvisible()))
+				*/
+				if ((!(pSelectionGroup->canFight()) || (pSelectionGroup->getHeadUnitAI() == UNITAI_SETTLER_SEA && pSelectionGroup->getNumUnits() == 1))
+					&& !(pSelectionGroup->alwaysInvisible()))
+				// MOD - END - RI - Settler Berth
 				{
 					if (GET_PLAYER(pSelectionGroup->getHeadOwner()).AI_getAnyPlotDanger(pFromPlot))
 					{

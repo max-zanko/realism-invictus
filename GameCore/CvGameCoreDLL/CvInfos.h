@@ -3624,6 +3624,18 @@ public:
 	bool isAISeafaring() const;
 	bool isAISeafaringUniques() const;
 	// MOD - END - RI - Civ Seafaring Flags
+	// MOD - START - RI - Civ Start Bias
+	int getTerrainStartBias(int i) const;
+	int getFeatureStartBias(int i) const;
+	int getBonusStartBias(int i) const;
+	int getStartBiasHills() const;
+	int getStartBiasPeak() const;
+	int getStartBiasRiver() const;
+	int getStartBiasCoastal() const;
+	bool isAnyStartBias() const;
+	int getNumStartAreaBonuses() const;
+	BonusTypes getStartAreaBonus(int i) const;
+	// MOD - END - RI - Civ Start Bias
 
 	std::wstring pyGetShortDescription(uint uiForm) { return getShortDescription(uiForm); }				// Exposed to Python
 	DllExport const wchar* getShortDescription(uint uiForm = 0);
@@ -3707,6 +3719,17 @@ protected:
 	bool m_bAISeafaring;
 	bool m_bAISeafaringUniques;
 	// MOD - END - RI - Civ Seafaring Flags
+	// MOD - START - RI - Civ Start Bias
+	int m_iStartBiasHills;
+	int m_iStartBiasPeak;
+	int m_iStartBiasRiver;
+	int m_iStartBiasCoastal;
+	bool m_bAnyStartBias;
+	int* m_piTerrainStartBias;
+	int* m_piFeatureStartBias;
+	int* m_piBonusStartBias;
+	std::vector<BonusTypes> m_aeStartAreaBonuses;
+	// MOD - END - RI - Civ Start Bias
 
 	CvString m_szArtDefineTag;
 	CvWString m_szShortDescriptionKey;
@@ -3851,6 +3874,9 @@ public:
 	int getFreeWinsVsBarbs() const;				// Exposed to Python
 	int getAnimalAttackProb() const;				// Exposed to Python
 	int getStartingLocationPercent() const;				// Exposed to Python
+	// MOD - START - RI - Civ Start Bias
+	int getStartingValuePercent() const;
+	// MOD - END - RI - Civ Start Bias
 	int getAdvancedStartPointsMod() const;				// Exposed to Python
 	int getStartingGold() const;				// Exposed to Python
 	int getFreeUnits() const;				// Exposed to Python
@@ -3933,8 +3959,11 @@ protected:
 
 	int m_iFreeWinsVsBarbs;
 	int m_iAnimalAttackProb;
-	int m_iStartingLocationPercent;						
-	int m_iAdvancedStartPointsMod;											
+	int m_iStartingLocationPercent;
+	// MOD - START - RI - Civ Start Bias
+	int m_iStartingValuePercent;
+	// MOD - END - RI - Civ Start Bias
+	int m_iAdvancedStartPointsMod;										
 	int m_iStartingGold;											
 	int m_iFreeUnits;												
 	int m_iUnitCostPercent;									

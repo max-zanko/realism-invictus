@@ -2238,6 +2238,13 @@ void CvUnitAI::AI_workerMove()
 		}
 		if (!isHuman())
 		{
+			// MOD - START - RI - Settler Berth
+			// A settler waiting here has first claim on the boats. Workers act before it in the unit order, so
+			// without this they fill the empty galley each turn, the galley throws them off again to make room
+			// (AI_settlerSeaMove's "dump them if a settler is available"), and by then the settler has already
+			// moved: on a cargo-2 hull that loop never ends. Same test the transport itself uses.
+			bool bSettlerWaiting = (plot()->plotCount(PUF_isAvailableUnitAITypeGroupie, UNITAI_SETTLE, -1, getOwnerINLINE(), NO_TEAM, PUF_isFiniteRange) > 0);
+			// MOD - END - RI - Settler Berth
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                      01/14/09                                jdog5000      */
 /*                                                                                              */
@@ -2250,13 +2257,13 @@ void CvUnitAI::AI_workerMove()
 			}
 */
 			// Fill up boats which already have workers
-			if (AI_load(UNITAI_SETTLER_SEA, MISSIONAI_LOAD_SETTLER, UNITAI_WORKER, -1, -1, -1, -1, MOVE_SAFE_TERRITORY))
+			if (!bSettlerWaiting && AI_load(UNITAI_SETTLER_SEA, MISSIONAI_LOAD_SETTLER, UNITAI_WORKER, -1, -1, -1, -1, MOVE_SAFE_TERRITORY)) // RI - Settler Berth
 			{
 				return;
 			}
 
 			// Avoid filling a galley which has just a settler in it, reduce chances for other ships
-			if (AI_load(UNITAI_SETTLER_SEA, MISSIONAI_LOAD_SETTLER, NO_UNITAI, -1, 2, -1, -1, MOVE_SAFE_TERRITORY))
+			if (!bSettlerWaiting && AI_load(UNITAI_SETTLER_SEA, MISSIONAI_LOAD_SETTLER, NO_UNITAI, -1, 2, -1, -1, MOVE_SAFE_TERRITORY)) // RI - Settler Berth
 			{
 				return;
 			}
@@ -9763,6 +9770,30 @@ void CvUnitAI::AI_settlerSeaMove()
 	
 	bool bEmpty = !getGroup()->hasCargo();
 
+	// MOD - START - RI - Settler Berth
+	// An escort taken along to force a passage (see below) is released once the convoy has delivered: an
+	// empty transport goes about its own business again, and so does the escort. Only the others leave -
+	// the head stays, as its group is the one being updated.
+	if (bEmpty && getGroup()->getNumUnits() > 1)
+	{
+		std::vector<CvUnit*> apEscorts;
+		CLLNode<IDInfo>* pEscortNode = getGroup()->headUnitNode();
+		while (pEscortNode != NULL)
+		{
+			CvUnit* pEscortUnit = ::getUnit(pEscortNode->m_data);
+			pEscortNode = getGroup()->nextUnitNode(pEscortNode);
+			if (pEscortUnit != this)
+			{
+				apEscorts.push_back(pEscortUnit);
+			}
+		}
+		for (size_t iI = 0; iI < apEscorts.size(); iI++)
+		{
+			apEscorts[iI]->joinGroup(NULL);
+		}
+	}
+	// MOD - END - RI - Settler Berth
+
 /********************************************************************************/
 /* 	BETTER_BTS_AI_MOD						10/21/08	Solver & jdog5000	*/
 /* 																			*/
@@ -9817,7 +9848,14 @@ void CvUnitAI::AI_settlerSeaMove()
 		{
 			return;
 		}
+		// MOD - START - RI - Settler Berth
+		// A long shot is only worth taking with a second ship to finish the job. Alone it just throws the hull
+		// away - the Aztecs lost their only galley this way, with a settler waiting on the dock.
+		/*
 		if (AI_anyAttack(1, 40))
+		*/
+		if (getGroup()->getNumUnits() > 1 && AI_anyAttack(1, 40))
+		// MOD - END - RI - Settler Berth
 		{
 			return;
 		}		
@@ -9901,6 +9939,29 @@ void CvUnitAI::AI_settlerSeaMove()
 /* BETTER_BTS_AI_MOD                       END                                                  */
 /************************************************************************************************/
 	{
+		// MOD - START - RI - Settler Berth
+		// Alone, a settler transport keeps clear of danger (pathValid_source), so with a hostile ship off the coast
+		// it stays in port. Take along an idle armed hull lying here: two ships can force a passage one cannot,
+		// and if it comes to a fight the escort is the one that gets engaged. When there is none, the city is
+		// asked for a second hull (CvCityAI::AI_chooseProduction).
+		if (getGroup()->getNumUnits() == 1 && kOwner.AI_getWaterDanger(plot(), 4) > 0)
+		{
+			CLLNode<IDInfo>* pEscortNode = plot()->headUnitNode();
+			while (pEscortNode != NULL)
+			{
+				CvUnit* pEscortUnit = ::getUnit(pEscortNode->m_data);
+				pEscortNode = plot()->nextUnitNode(pEscortNode);
+				if (pEscortUnit != this && pEscortUnit->getOwnerINLINE() == getOwnerINLINE()
+					&& pEscortUnit->getDomainType() == DOMAIN_SEA && pEscortUnit->canFight()
+					&& pEscortUnit->getGroup()->getNumUnits() == 1 && !pEscortUnit->hasCargo()
+					&& pEscortUnit->getTransportUnit() == NULL)
+				{
+					pEscortUnit->joinGroup(getGroup());
+					break;
+				}
+			}
+		}
+		// MOD - END - RI - Settler Berth
 		if (AI_settlerSeaTransport())
 		{
 			return;

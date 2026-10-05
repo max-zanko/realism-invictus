@@ -4018,6 +4018,8 @@ namespace
 	typedef HRESULT (__stdcall *FN_D3DXAssembleShader )(const char* pSrc, UINT srcLen, const void* pDefines, void* pInclude, DWORD flags, void** ppShader, void** ppErrorMsgs);
 	typedef HRESULT (__stdcall *FN_SetPixelShaderConstantF)(void* pDev, UINT StartReg, const float* pData, UINT Vec4Count);
 	typedef HRESULT (__stdcall *FN_GetPixelShaderConstantF)(void* pDev, UINT StartReg, float* pData, UINT Vec4Count);
+	typedef HRESULT (__stdcall *FN_SetTexture         )(void* pDev, DWORD Stage, void* pTexture);	// border dots
+	typedef HRESULT (__stdcall *FN_D3DXCreateTextureFromFileA)(void* pDev, const char* pSrcFile, void** ppTexture);	// border dots
 
 	static FN_DrawIndexedPrimitive  g_pfnOrigDIP            = NULL;
 	static FN_DrawPrimitive         g_pfnOrigDP              = NULL;
@@ -4032,6 +4034,7 @@ namespace
 	static FN_SetPixelShader        g_pfnSetPixelShader      = NULL;	// border feature
 	static FN_SetPixelShaderConstantF g_pfnSetPSConstF       = NULL;	// border feature
 	static FN_GetPixelShaderConstantF g_pfnGetPSConstF       = NULL;	// border feature
+	static FN_SetTexture            g_pfnSetTexture          = NULL;	// border dots
 	static FN_SetSamplerState       g_pfnSetSamplerState     = NULL;
 	static FN_GetSamplerState       g_pfnGetSamplerState     = NULL;
 	static FN_Present               g_pfnOrigPresent         = NULL;
@@ -4049,8 +4052,6 @@ namespace
 	static int                      g_iFrameCap              = 0;
 	static LONGLONG                 g_llQpcFreq              = 0;	// QueryPerformanceFrequency, cached at install
 	static LONGLONG                 g_llNextPresent          = 0;	// QPC deadline for the next Present
-	static LONGLONG                 g_llFpsWindowStart       = 0;	// TEMP diagnostic: measured-fps window start
-	static int                      g_iFpsWindowFrames       = 0;	// TEMP diagnostic: frames in the window
 	// MOD - END - RI - Frame Limiter
 
 	/*	Cache of shader-object pointer -> isFlagDecal, populated lazily. Fires at most once per unique PS handle per game session. */
@@ -4065,20 +4066,20 @@ namespace
 	struct RGBA4 { float c[4]; };
 	static std::map<DWORD, RGBA4> g_secByPrimary;
 	static bool g_bColorTableBuilt = false;
-	/*	Border-style tunables (injected into c6 = {freq, fraction, threshold, style} and c7 = {1/transition, 0.5}). Read from BUG options in loadRenderTuning() so they apply live on options-close, no DLL rebuild	or restart.
+	/*	Border-style tunables (injected into c6 = {freq, fraction, threshold, style}, c7 = {1/transition, 0.5, blend, dots-bound} and the one-hot style vector c8). Read from BUG options in loadRenderTuning() so they apply live on options-close, no DLL rebuild	or restart.
 		  freq       : pattern repetitions along the border texcoord (dots/stripes)
 		  fraction   : duty cycle 0..1 (dot/stripe mark size)
 		  threshold  : across-border alpha split point (two-tone band; dot line gate)
 		  transition : width of the smooth primary<->secondary bleed zone
 		  blend      : 0..1, how far the secondary regions go toward the secondary colour (1 = pure secondary, <1 = a primary/secondary mix)
-		  style      : 0 = dots on the line, 1 = sandwich line, 2 = diagonal stripes
+		  style      : 0 = dots on the line, 1 = sandwich line, 2 = diagonal stripes, 3 = diagonal dashes
 		g_borderEnabled is the master switch: when false the hook leaves the stock ps_1_1 border shader bound (true vanilla, nothing swapped). */
 	static float g_borderDotFreq    = 10.0f;
 	static float g_borderDotFrac    = 0.2f;
 	static float g_borderThreshold  = 0.5f;
 	static float g_borderTransition = 0.1f;		// colour-bleed zone width (shader uses k=1/this)
 	static float g_borderBlend      = 1.0f;		// secondary strength: 1 = pure, <1 = mix with primary
-	static int   g_borderStyle      = 0;		// 0 = dots, 1 = two-tone band, 2 = diagonal stripes
+	static int   g_borderStyle      = 3;		// default diagonal dashes; 0 = dots, 1 = two-tone band, 2 = diagonal stripes, 3 = diagonal dashes
 	static bool  g_borderEnabled    = true;
 
 	/*	True if pShader's compiled bytecode contains szTag — identifies engine
@@ -4178,12 +4179,108 @@ namespace
 		return psBytecodeContainsTag(pShader, "CultureBorderBase", g_borderPsCache);
 	}
 
+	// MOD - START - RI - Border Dots
+	/*	Border dots: per-sheet distance-field companions (<sheet>_dots.dds next to the vanilla border sheets in Art/Terrain/Routes/Rivers, baked by the RI border-dots tools). G = along-line distance to the nearest dot centre, alpha = across-line distance; the shader turns them into round, evenly spaced dots. The engine binds the vanilla sheet on s0/s1 (always the same sheet on both), so each companion carries that sheet's alpha fingerprint in its DDS header (dwReserved1: 'RIBD' + FNV-1a of the mip-3 alpha blocks) and the hook binds the matching companion on s3. Loaded once at the first dots-style border draw; MANAGED pool (D3DX default), so they survive device Reset. Vanilla never sees these files: they are only loaded and bound here. */
+	static std::map<DWORD, void*> g_borderDotsByHash;		// vanilla alpha fingerprint -> companion texture
+	static std::map<void*, void*> g_borderDotsByTex;		// bound vanilla sheet -> companion (NULL = none); cache
+	static bool g_bBorderDotsLoaded = false;
+	struct RISurfaceDesc { DWORD Format, Type, Usage, Pool, MultiSampleType, MultiSampleQuality; UINT Width, Height; };	// D3DSURFACE_DESC
+	struct RILockedRect  { INT Pitch; void* pBits; };																	// D3DLOCKED_RECT
+
+	/*	FNV-1a over the alpha half of every DXT3/DXT5 block of mip level 3 - the same bytes border_fingerprint.py hashes. 0 if pTex is not a lockable DXT3/5 2D texture with more than 3 mips. */
+	static DWORD borderAlphaFingerprint(void* pTex)
+	{
+		DWORD* pVt = *(DWORD**)pTex;
+		if (reinterpret_cast<DWORD (__stdcall*)(void*)>(pVt[10])(pTex) != 3)			// GetType: D3DRTYPE_TEXTURE
+			return 0;
+		const UINT kLevel = 3;
+		if (reinterpret_cast<DWORD (__stdcall*)(void*)>(pVt[13])(pTex) <= kLevel)		// GetLevelCount
+			return 0;
+		RISurfaceDesc d;
+		memset(&d, 0, sizeof(d));
+		reinterpret_cast<HRESULT (__stdcall*)(void*, UINT, RISurfaceDesc*)>(pVt[17])(pTex, 0, &d);	// GetLevelDesc(0)
+		if (d.Format != 0x33545844u /* DXT3 */ && d.Format != 0x35545844u /* DXT5 */)
+			return 0;
+		RILockedRect lr = { 0, NULL };
+		if (reinterpret_cast<HRESULT (__stdcall*)(void*, UINT, RILockedRect*, const RECT*, DWORD)>(pVt[19])(
+				pTex, kLevel, &lr, NULL, 0x10 /* D3DLOCK_READONLY */) < 0 || !lr.pBits)		// LockRect
+			return 0;
+		UINT w = d.Width >> kLevel;  if (w < 1) w = 1;
+		UINT h = d.Height >> kLevel; if (h < 1) h = 1;
+		UINT bw = (w + 3) / 4, bh = (h + 3) / 4;
+		DWORD dwHash = 0x811C9DC5u;
+		for (UINT y = 0; y < bh; ++y)
+		{
+			const BYTE* pRow = (const BYTE*)lr.pBits + y * lr.Pitch;
+			for (UINT x = 0; x < bw; ++x)
+				for (UINT b = 0; b < 8; ++b)		// alpha half of each 16-byte block
+				{ dwHash ^= pRow[x * 16 + b]; dwHash *= 0x01000193u; }
+		}
+		reinterpret_cast<HRESULT (__stdcall*)(void*, UINT)>(pVt[20])(pTex, kLevel);		// UnlockRect
+		return dwHash;
+	}
+
+	static void loadBorderDots(void* pDev)
+	{
+		if (g_bBorderDotsLoaded) return;
+		g_bBorderDotsLoaded = true;
+		HMODULE hD3DX = GetModuleHandleA("d3dx9_33.dll");
+		FN_D3DXCreateTextureFromFileA pCreate = hD3DX ? reinterpret_cast<FN_D3DXCreateTextureFromFileA>(
+			GetProcAddress(hD3DX, "D3DXCreateTextureFromFileA")) : NULL;
+		char const* pszMod = gDLL->getModName(true);
+		if (!pCreate || pszMod == NULL || pszMod[0] == '\0')
+		{ gDLL->logMsg("SelfMod.log", "Border: dots unavailable (no D3DXCreateTextureFromFileA or mod path)"); return; }
+		std::string sDir = pszMod;
+		char const cLast = sDir[sDir.size() - 1];
+		if (cLast != '\\' && cLast != '/')
+			sDir += '\\';
+		sDir += "Assets\\Art\\Terrain\\Routes\\Rivers\\";
+		WIN32_FIND_DATAA fd;
+		HANDLE hFind = FindFirstFileA((sDir + "*_dots.dds").c_str(), &fd);
+		if (hFind == INVALID_HANDLE_VALUE)
+		{ gDLL->logMsg("SelfMod.log", "Border: no *_dots.dds found"); return; }
+		do
+		{
+			std::string sPath = sDir + fd.cFileName;
+			BYTE hdr[40];
+			FILE* f = fopen(sPath.c_str(), "rb");
+			if (f == NULL) continue;
+			size_t nRead = fread(hdr, 1, sizeof(hdr), f);
+			fclose(f);
+			if (nRead < sizeof(hdr) || memcmp(hdr + 32, "RIBD", 4) != 0) continue;	// not a baked companion
+			void* pTex = NULL;
+			if (pCreate(pDev, sPath.c_str(), &pTex) >= 0 && pTex)
+				g_borderDotsByHash[*(DWORD*)(hdr + 36)] = pTex;
+		}
+		while (FindNextFileA(hFind, &fd));
+		FindClose(hFind);
+	}
+
+	/*	Companion dot field for the vanilla sheet the engine has bound, or NULL. Fingerprinted once per texture pointer. */
+	static void* borderDotsFor(void* pSheet)
+	{
+		if (!pSheet) return NULL;
+		std::map<void*, void*>::iterator it = g_borderDotsByTex.find(pSheet);
+		if (it != g_borderDotsByTex.end()) return it->second;
+		std::map<DWORD, void*>::iterator itH = g_borderDotsByHash.find(borderAlphaFingerprint(pSheet));
+		void* pDots = (itH != g_borderDotsByHash.end()) ? itH->second : NULL;
+		g_borderDotsByTex[pSheet] = pDots;
+		return pDots;
+	}
+
+	/*	Which of the two mirror-safe dot positions a civ uses (0 = mid-step, 1 = on step boundaries): a hash bit of its primary colour, so neighbours differ about half the time. */
+	static float borderDotVariant(const float* prim)
+	{
+		return ((quantizeRGB(prim[0], prim[1], prim[2]) * 2654435761u) >> 31) ? 1.0f : 0.0f;
+	}
+	// MOD - END - RI - Border Dots
+
 	/*	The border feature ps_2_0. Faithful stock logic (two layers, pick higher alpha, FOW-modulate) PLUS a selectable primary->secondary pattern. The	chosen layer's primary (c0/c1, engine-set) and the civ's secondary (c4/c5, injected by the hook) are blended by a factor that depends on the active style, then modulated by FOW. Only the COLOUR is blended —	alpha stays = shape*primary so the alpha-0 null-layer sentinel and the alpha-based layer selection match stock exactly (the magenta-artifact lesson). c6 = {freq, fraction, threshold, style}, c7 = {1/transition, 0.5, blend}; the periodic styles add a per-civ phase offset (dot of the primary colour with c22) so adjacent civs' patterns stagger instead of lining up, and the final blend factor is scaled by c7.z so the secondary regions can be a primary/secondary MIX rather than pure secondary:
-		  style 0 = dots on the border line (periodic mark along u+v, gated to the high-alpha line; interior stays primary), 
+		  style 0 = round dots on the border line, evenly spaced per border piece, from the baked distance field on s3 (loadBorderDots); no dots when the sheet has no companion field, 
 		  1 = sandwich line (primary/secondary/primary across the width: secondary on the alpha PEAK where alpha >= threshold+0.45, primary on both flanks + fill; smooth ramp, uses transition width), 
-		  2 = diagonal stripes (periodic mark along u+v).
+		  2 = diagonal stripes (periodic mark along u+v), 3 = diagonal dashes (the same world mask gated to the high-alpha line; the pre-distance-field dots look).
 		  The on/off choice is the separate g_borderEnabled master switch.
-		Each style produces a blend factor t in [0,1] with a SMOOTH boundary (t = saturate(signedDist/transition + 0.5)) so primary and secondary bleed over a tunable transition zone. Styles are computed branchlessly and mask-selected by the style index (ps_2_0 has no dynamic flow control). Constraints respected: <=12 temps (r0-r11) and one unique constant register read per instruction (engine c0/c1 + injected c4/c5/c6/c7 are staged into temps before mixing). Built once via D3DXAssembleShader + CreatePixelShader; serves both passes. */
+		Each style produces a blend factor t in [0,1] with a SMOOTH boundary (t = saturate(signedDist/transition + 0.5)) so primary and secondary bleed over a tunable transition zone. Styles are computed branchlessly and selected by a dp4 with the one-hot style vector c8 injected by the hook (ps_2_0 has no dynamic flow control). Constraints respected: <=12 temps (r0-r11) and one unique constant register read per instruction (engine c0/c1 + injected c4-c8 are staged into temps before mixing). Built once via D3DXAssembleShader + CreatePixelShader; serves both passes. */
 	static void ensureBorderTestPS(void* pDev)
 	{
 		if (g_bBorderTestTried) return;
@@ -4211,12 +4308,14 @@ namespace
 			"def c21, 0.5, 1.5, 2.5, 1.0\n"
 			"def c22, 1.0, 2.3, 5.7, 0.0\n"		// phase weights: per-civ pattern stagger (dot prim.rgb)
 			"def c24, 64.0, 0.0, 0.0, 0.0\n"	// .x = world-scale for FOW-based diagonal (t2 varies slowly)
+			"def c25, 0.75, 0.000001, 0.0, 0.0\n"	// border dots: .x = 12px across / 16px half-spacing; .y = rsq guard
 			"dcl t0\n"							// layer A texcoord
 			"dcl t1\n"							// layer B texcoord
 			"dcl t2\n"							// FOW texcoord
 			"dcl_2d s0\n"						// CultureBorderBase (A)
 			"dcl_2d s1\n"						// CultureBorderBase (B)
 			"dcl_2d s2\n"						// TerrainFOWar
+			"dcl_2d s3\n"						// border dots field (G = along, A = across), bound by the hook
 			// --- sample + stock two-layer selection (pick higher-alpha layer) ---
 			"texld r0, t0, s0\n"				// baseA  (rgb~white, w=border shape)
 			"texld r1, t1, s1\n"				// baseB
@@ -4244,7 +4343,7 @@ namespace
 			//   direction that is continuous and non-mirrored across tiles (unlike
 			//   the per-tile border u+v, whose sprite mirroring flips "/" <-> "\"
 			//   and makes both dots and stripes diagonal/inconsistent). Shared by
-			//   Dots (gated to the line) and Diagonal stripes (whole ribbon). t2
+			//   Diagonal dashes (gated to the line) and Diagonal stripes (whole ribbon). t2
 			//   varies slowly, so scale by c24.x before freq; net period =
 			//   1/(freq*scale) in FOW units (freq still fine-tunes). ---
 			"mov r6, t2\n"						// stage FOW texcoord (1 texcoord read/instr)
@@ -4258,10 +4357,23 @@ namespace
 			"add r6.x, r6.x, r6.x\n"			// d = 2*|p-0.5|
 			"add r6.x, c6.y, -r6.x\n"			// fraction - d  (>0 inside the mark)
 			"mad_sat r6.x, r6.x, c7.x, c7.y\n"	// worldMask (shared)  [= t_diag]
-			// --- dots: gate the world mask to the crisp high-alpha line ---
-			"add r1.x, r10.w, -c6.z\n"			// alpha - threshold
-			"cmp r1.x, r1.x, c20.y, c20.x\n"	// lineGate (near line -> 1)
-			"mul r1.x, r6.x, r1.x\n"			// t_dots = worldMask * lineGate
+			// --- dots: round dots from the baked distance field on s3 (see loadBorderDots).
+			//   along (.y) = 0 at variant-A centres, 1 at variant-B centres, in half-spacing units;
+			//   across (.w) is scaled into the same units. The civ's variant arrives in the chosen
+			//   secondary's .w (c4.w/c5.w); c7.w = 1 when a field is bound for this sheet. ---
+			"texld r1, r11, s3\n"				// dots field at the chosen layer's UV
+			"add r3.x, c20.y, -r1.y\n"			// 1 - along = distance to a variant-B centre
+			"add r3.y, r9.w, -c21.x\n"			// civ's variant - 0.5
+			"cmp r1.y, r3.y, r3.x, r1.y\n"		// dAlong for this civ's variant
+			"mul r1.w, r1.w, c25.x\n"			// dAcross in half-spacing units
+			"mul r1.w, r1.w, r1.w\n"			// dAcross^2
+			"mad r1.w, r1.y, r1.y, r1.w\n"		// + dAlong^2
+			"add r1.w, r1.w, c25.y\n"			// guard rsq(0)
+			"rsq r3.z, r1.w\n"
+			"mul r1.w, r1.w, r3.z\n"			// d = distance to the dot centre
+			"add r1.w, c6.y, -r1.w\n"			// radius (Fraction option, half-spacings) - d
+			"mad_sat r1.x, r1.w, c7.x, c7.y\n"	// t_dots, soft edge over the Transition width
+			"mul r4.x, r1.x, c7.w\n"			// t_dots (0 when no field is bound)
 			// --- sandwich line: primary / secondary / primary across the width ---
 			//   The border alpha is a PEAK (bright line) over a ~0.5 fill, so a
 			//   single high cutoff puts secondary on the central peak and primary
@@ -4272,18 +4384,13 @@ namespace
 			//   thin stripe.
 			"add r0.x, r10.w, -c6.z\n"			// alpha - threshold
 			"add r0.x, r0.x, -c20.z\n"			// - 0.45  => alpha - cutoff
-			"mad_sat r0.x, r0.x, c7.x, c7.y\n"	// t_band = sat((alpha-cutoff)*k + 0.5)  (smooth)
-			// --- select t for the active style (c6.w): 0=dots, 1=sandwich, 2=diagonal ---
-			"mov r3.x, c6.w\n"					// style
-			"add r3.y, r3.x, -c21.x\n"			// style - 0.5
-			"cmp r3.y, r3.y, c20.y, c20.x\n"	// ge0.5
-			"add r3.z, r3.x, -c21.y\n"			// style - 1.5
-			"cmp r3.z, r3.z, c20.y, c20.x\n"	// ge1.5
-			"add r4.x, c20.y, -r3.y\n"			// m_dots = 1 - ge0.5       (style==0)
-			"add r4.y, r3.y, -r3.z\n"			// m_sand = ge0.5 - ge1.5    (style==1)
-			"mul r4.z, r4.x, r1.x\n"			// m_dots * t_dots
-			"mad r4.z, r4.y, r0.x, r4.z\n"		// + m_sand * t_band
-			"mad r4.z, r3.z, r6.x, r4.z\n"		// + m_diag(ge1.5) * t_diag(world, r6.x)  => final t
+			"mad_sat r4.y, r0.x, c7.x, c7.y\n"	// t_band = sat((alpha-cutoff)*k + 0.5)  (smooth)
+			// --- diagonal dashes (style 3): the world mask gated to the crisp high-alpha line ---
+			"add r4.w, r10.w, -c6.z\n"			// alpha - threshold
+			"cmp r4.w, r4.w, r6.x, c20.x\n"		// t_dash = on the line ? worldMask : 0
+			"mov r4.z, r6.x\n"					// t_diag = worldMask over the whole ribbon
+			// --- select t for the active style: c8 = one-hot weights injected by the hook ---
+			"dp4 r4.z, r4, c8\n"				// t = (t_dots, t_band, t_diag, t_dash) . c8
 			"mul r4.z, r4.z, c7.z\n"			// * blend: secondary regions become lerp(prim,sec,blend)
 			// --- blend primary<->secondary by t, modulate as stock, keep stock alpha ---
 			"lrp r5, r4.z, r9, r8\n"			// lerp(primary, secondary, t)
@@ -4543,12 +4650,16 @@ namespace
 			which reproduces the stock compositing and adds the selected
 			primary->secondary style. Gated by g_borderEnabled (the BUG master
 			switch): when off, the engine's stock ps_1_1 stays bound — true
-			vanilla, nothing swapped. The original PS, plus constants c4-c7, are
+			vanilla, nothing swapped. The original PS, plus constants c4-c8, are
 			saved and restored around origDIP so nothing leaks into other draws. */
 		void* pBorderOrig = NULL;
 		bool  bBorderSwap = false;
 		bool  bSecInjected = false;
-		float savedBorderC[16] = { 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0 };
+		float savedBorderC[20] = { 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0 };
+		void* pDotsBound = NULL;		// MOD - RI - Border Dots: companion bound on s3 for this draw
+		void* pSavedTex3 = NULL;
+		DWORD savedSS3[5] = { 0, 0, 0, 0, 0 };
+		static const DWORD kDotsSS[5] = { 1 /* ADDRESSU */, 2 /* ADDRESSV */, kD3DSAMP_MAGFILTER, kD3DSAMP_MINFILTER, kD3DSAMP_MIPFILTER };
 		if (g_pfnGetPixelShader && g_pfnSetPixelShader)
 		{
 			g_pfnGetPixelShader(pDev, &pBorderOrig);
@@ -4557,6 +4668,17 @@ namespace
 				ensureBorderTestPS(pDev);
 				if (g_hBorderTestPS)
 				{
+					// MOD - START - RI - Border Dots
+					void* pDots = NULL;
+					if (g_borderStyle == 0 && g_pfnGetTexture && g_pfnSetTexture && g_pfnGetSamplerState)
+					{
+						loadBorderDots(pDev);
+						void* pSheet = NULL;
+						g_pfnGetTexture(pDev, 0, &pSheet);
+						pDots = borderDotsFor(pSheet);
+						if (pSheet) reinterpret_cast<ULONG (__stdcall*)(void*)>((*(DWORD**)pSheet)[2])(pSheet);	// Release (GetTexture AddRef'd)
+					}
+					// MOD - END - RI - Border Dots
 					/*	Inject each layer's secondary colour into c4/c5: read the
 						engine's primaries from c0/c1, map primary->secondary, save
 						the old c4/c5 and write the secondaries. Restored after the
@@ -4565,23 +4687,42 @@ namespace
 					{
 						float prim[8] = { 0,0,0,0, 0,0,0,0 };
 						g_pfnGetPSConstF(pDev, 0, prim, 2);          // c0, c1 (primaries)
-						float inj[16];
+						float inj[20];
 						lookupSecondary(&prim[0], &inj[0]);          // c4 = secondary A
 						lookupSecondary(&prim[4], &inj[4]);          // c5 = secondary B
+						inj[3]  = borderDotVariant(&prim[0]);    // c4.w = dot variant A (secondary alpha is unused by the shader)  // MOD - RI - Border Dots
+						inj[7]  = borderDotVariant(&prim[4]);    // c5.w = dot variant B
 						inj[8]  = g_borderDotFreq;               // c6.x = freq
 						inj[9]  = g_borderDotFrac;               // c6.y = fraction
 						inj[10] = g_borderThreshold;             // c6.z = across-border split
-						inj[11] = (float)g_borderStyle;          // c6.w = active style
+						inj[11] = (float)g_borderStyle;          // c6.w = style index (unused by the shader; selection is c8)
 						float w = g_borderTransition;            // colour-bleed zone width
 						if (w < 0.01f) w = 0.01f;                // floor: avoid div-by-0 (near-hard edge)
 						inj[12] = 1.0f / w;                      // c7.x = k = 1/transition
 						inj[13] = 0.5f;                          // c7.y = ramp centre
 						inj[14] = g_borderBlend;                 // c7.z = secondary blend strength
-						inj[15] = 0.0f;                          // c7.w unused
-						g_pfnGetPSConstF(pDev, 4, savedBorderC, 4);  // save c4,c5,c6,c7
-						g_pfnSetPSConstF(pDev, 4, inj, 4);           // inject secondaries + style params
+						inj[15] = pDots ? 1.0f : 0.0f;           // c7.w = dot field bound  // MOD - RI - Border Dots
+						inj[16] = inj[17] = inj[18] = inj[19] = 0.0f;
+						inj[16 + g_borderStyle] = 1.0f;          // c8 = one-hot style weights (dots, sandwich, diagonal, dashes)
+						g_pfnGetPSConstF(pDev, 4, savedBorderC, 5);  // save c4-c8
+						g_pfnSetPSConstF(pDev, 4, inj, 5);           // inject secondaries + style params
 						bSecInjected = true;
 					}
+					// MOD - START - RI - Border Dots
+					if (pDots)
+					{
+						g_pfnGetTexture(pDev, 3, &pSavedTex3);
+						for (int i = 0; i < 5; ++i)
+						{
+							DWORD v = 0;
+							g_pfnGetSamplerState(pDev, 3, kDotsSS[i], &savedSS3[i]);
+							g_pfnGetSamplerState(pDev, 0, kDotsSS[i], &v);
+							g_pfnSetSamplerState(pDev, 3, kDotsSS[i], v);	// sample like the sheet
+						}
+						g_pfnSetTexture(pDev, 3, pDots);
+						pDotsBound = pDots;
+					}
+					// MOD - END - RI - Border Dots
 					g_pfnSetPixelShader(pDev, g_hBorderTestPS);
 					bBorderSwap = true;
 				}
@@ -4594,7 +4735,14 @@ namespace
 		if (bBorderSwap)
 			g_pfnSetPixelShader(pDev, pBorderOrig);	// restore the engine's PS
 		if (bSecInjected)
-			g_pfnSetPSConstF(pDev, 4, savedBorderC, 4);	// restore c4/c5/c6/c7
+			g_pfnSetPSConstF(pDev, 4, savedBorderC, 5);	// restore c4-c8
+		if (pDotsBound)		// MOD - RI - Border Dots: restore s3
+		{
+			g_pfnSetTexture(pDev, 3, pSavedTex3);
+			for (int i = 0; i < 5; ++i)
+				g_pfnSetSamplerState(pDev, 3, kDotsSS[i], savedSS3[i]);
+			if (pSavedTex3) reinterpret_cast<ULONG (__stdcall*)(void*)>((*(DWORD**)pSavedTex3)[2])(pSavedTex3);
+		}
 		if (pBorderOrig)
 			reinterpret_cast<FN_PSRelease>((*(DWORD**)pBorderOrig)[2])(pBorderOrig);
 
@@ -4662,20 +4810,6 @@ namespace
 				g_llNextPresent += llPeriod;
 				if (g_llNextPresent < llNow)
 					g_llNextPresent = llNow + llPeriod;
-			}
-
-			// TEMP diagnostic (remove after verification): measured fps every 5 s
-			++g_iFpsWindowFrames;
-			if (g_llFpsWindowStart == 0)
-				g_llFpsWindowStart = llNow;
-			else if (llNow - g_llFpsWindowStart >= 5 * g_llQpcFreq)
-			{
-				char sz[96];
-				sprintf(sz, "FrameLimiter: cap %d, measured %.1f fps", g_iFrameCap,
-					g_iFpsWindowFrames * (double)g_llQpcFreq / (double)(llNow - g_llFpsWindowStart));
-				gDLL->logMsg("SelfMod.log", sz);
-				g_llFpsWindowStart = llNow;
-				g_iFpsWindowFrames = 0;
 			}
 		}
 		// MOD - END - RI - Frame Limiter
@@ -4857,9 +4991,9 @@ namespace
 		if (ini.find("Border Enabled") != e)
 			bEnDef = (ini["Border Enabled"] == "True" || ini["Border Enabled"] == "1");
 		g_borderEnabled = getBugOptionBOOL("RIRENDER__BorderEnabled", bEnDef);
-		g_borderStyle   = getBugOptionINT("RIRENDER__BorderStyle", atoi(INI_DEF("Border Style", "0")));
+		g_borderStyle   = getBugOptionINT("RIRENDER__BorderStyle", atoi(INI_DEF("Border Style", "3")));
 		if (g_borderStyle < 0) g_borderStyle = 0;
-		if (g_borderStyle > 2) g_borderStyle = 2;	// rolled back: only styles 0-2 (dots/sandwich/diagonal)
+		if (g_borderStyle > 3) g_borderStyle = 3;	// 0-3: dots / sandwich / diagonal stripes / diagonal dashes
 		CvString sFreq = getBugOptionSTRING("RIRENDER__BorderFreq",       INI_DEF("Border Freq", "10.0"));
 		CvString sFrac = getBugOptionSTRING("RIRENDER__BorderFraction",   INI_DEF("Border Fraction", "0.2"));
 		CvString sThr  = getBugOptionSTRING("RIRENDER__BorderThreshold",  INI_DEF("Border Threshold", "0.5"));
@@ -4912,6 +5046,7 @@ namespace
 		g_pfnSetPixelShader    = reinterpret_cast<FN_SetPixelShader   >(pVtbl[107]);	// border feature
 		g_pfnSetPSConstF       = reinterpret_cast<FN_SetPixelShaderConstantF>(pVtbl[109]);	// border feature
 		g_pfnGetPSConstF       = reinterpret_cast<FN_GetPixelShaderConstantF>(pVtbl[110]);	// border feature
+		g_pfnSetTexture        = reinterpret_cast<FN_SetTexture       >(pVtbl[65]);	// border dots
 		buildColorTable();	// border feature: primary->secondary lookup
 
 		/*	Query the anisotropy cap (needs the GetDeviceCaps pointer just

@@ -872,6 +872,9 @@ enum GameOptionTypes				// Exposed to Python
 // MOD - START - RI - Great people in order option
 	GAMEOPTION_GREAT_PEOPLE_IN_ORDER,
 // MOD - END - RI - Great people in order option
+// MOD - START - RI - Civ Start Bias
+	GAMEOPTION_CIV_START_BIAS,
+// MOD - END - RI - Civ Start Bias
 #ifdef _USRDLL
 	NUM_GAMEOPTION_TYPES
 #endif

@@ -7577,7 +7577,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=10, StartingY=58
+	StartingX=21, StartingY=12
 	StateReligion=RELIGION_CHRISTIANITY
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -8927,7 +8927,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=19, StartingY=12
+	StartingX=52, StartingY=63
 	StateReligion=RELIGION_HINDUISM
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -8961,7 +8961,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=65, StartingY=16
+	StartingX=35, StartingY=13
 	StateReligion=RELIGION_CHRISTIANITY
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -9008,7 +9008,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=36, StartingY=75
+	StartingX=37, StartingY=10
 	StateReligion=RELIGION_CHRISTIANITY
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -9036,7 +9036,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=74, StartingY=48
+	StartingX=49, StartingY=7
 	StateReligion=RELIGION_ISLAM
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -9066,7 +9066,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=49, StartingY=6
+	StartingX=24, StartingY=38
 	StateReligion=RELIGION_ORTHODOXY
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -9100,7 +9100,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=39, StartingY=5
+	StartingX=32, StartingY=15
 	StateReligion=RELIGION_CHRISTIANITY
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -9128,7 +9128,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=5, StartingY=37
+	StartingX=59, StartingY=23
 	StateReligion=RELIGION_ISLAM
 	StartingEra=ERA_CLASSICAL
 	RandomStartLocation=false
@@ -9155,7 +9155,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=58, StartingY=70
+	StartingX=55, StartingY=38
 	StateReligion=RELIGION_ISLAM
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -9189,7 +9189,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=57, StartingY=9
+	StartingX=26, StartingY=68
 	StateReligion=RELIGION_TAOISM
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -9221,7 +9221,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=75, StartingY=38
+	StartingX=65, StartingY=46
 	StateReligion=RELIGION_ORTHODOXY
 	StartingEra=ERA_CLASSICAL
 	RandomStartLocation=false
@@ -9248,7 +9248,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=10, StartingY=58
+	StartingX=17, StartingY=19
 	StateReligion=RELIGION_CHRISTIANITY
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -9296,7 +9296,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=29, StartingY=7
+	StartingX=19, StartingY=37
 	StateReligion=RELIGION_ORTHODOXY
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -9335,7 +9335,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=250
-	StartingX=9, StartingY=24
+	StartingX=42, StartingY=52
 	StateReligion=RELIGION_ISLAM
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -9369,7 +9369,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=6, StartingY=48
+	StartingX=23, StartingY=28
 	StateReligion=RELIGION_CHRISTIANITY
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -9397,7 +9397,7 @@ BeginPlayer
 	PlayableCiv=0
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=69, StartingY=59
+	StartingX=70, StartingY=70
 	StateReligion=RELIGION_CHRISTIANITY
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -9424,7 +9424,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=48, StartingY=74
+	StartingX=36, StartingY=20
 	StateReligion=RELIGION_CHRISTIANITY
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -9453,7 +9453,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=18, StartingY=67
+	StartingX=41, StartingY=22
 	StateReligion=RELIGION_CHRISTIANITY
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -9487,7 +9487,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=20, StartingY=34
+	StartingX=22, StartingY=31
 	StateReligion=RELIGION_CHRISTIANITY
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -9515,7 +9515,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=29, StartingY=28
+	StartingX=25, StartingY=32
 	StateReligion=RELIGION_CHRISTIANITY
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -9577,7 +9577,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=34, StartingY=8
+	StartingX=34, StartingY=7
 	StateReligion=RELIGION_CHRISTIANITY
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -9605,7 +9605,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=18, StartingY=26
+	StartingX=18, StartingY=23
 	StateReligion=RELIGION_CHRISTIANITY
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -9634,7 +9634,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=36, StartingY=75
+	StartingX=37, StartingY=75
 	StateReligion=RELIGION_BUDDHISM
 	StartingEra=ERA_CLASSICAL
 	RandomStartLocation=false
@@ -9662,7 +9662,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=31, StartingY=74
+	StartingX=31, StartingY=73
 	StateReligion=RELIGION_BUDDHISM
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -9690,7 +9690,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=49, StartingY=70
+	StartingX=50, StartingY=70
 	StateReligion=RELIGION_BUDDHISM
 	StartingEra=ERA_CLASSICAL
 	RandomStartLocation=false
@@ -9743,7 +9743,7 @@ BeginPlayer
 	PlayableCiv=0
 	MinorNationStatus=0
 	StartingGold=2500
-	StartingX=23, StartingY=63
+	StartingX=23, StartingY=64
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_AUTOCRACY
@@ -9770,7 +9770,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=29, StartingY=44
+	StartingX=29, StartingY=45
 	StateReligion=RELIGION_ISLAM
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -9798,7 +9798,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=20, StartingY=37
+	StartingX=22, StartingY=44
 	StartingEra=ERA_CLASSICAL
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_AUTOCRACY
@@ -9825,7 +9825,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=47, StartingY=58
+	StartingX=40, StartingY=60
 	StateReligion=RELIGION_ISLAM
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -9853,7 +9853,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=33, StartingY=48
+	StartingX=32, StartingY=49
 	StateReligion=RELIGION_ORTHODOXY
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -9887,7 +9887,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=60, StartingY=40
+	StartingX=59, StartingY=38
 	StateReligion=RELIGION_ORTHODOXY
 	StartingEra=ERA_CLASSICAL
 	RandomStartLocation=false
@@ -9915,7 +9915,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=48, StartingY=20
+	StartingX=47, StartingY=20
 	StateReligion=RELIGION_ISLAM
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -9980,7 +9980,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=44, StartingY=44
+	StartingX=42, StartingY=46
 	StateReligion=RELIGION_ISLAM
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -10008,7 +10008,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=44, StartingY=41
+	StartingX=44, StartingY=43
 	StateReligion=RELIGION_CHRISTIANITY
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -10075,7 +10075,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=44, StartingY=23
+	StartingX=41, StartingY=25
 	StateReligion=RELIGION_CHRISTIANITY
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -10144,7 +10144,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=31, StartingY=70
+	StartingX=32, StartingY=70
 	StateReligion=RELIGION_TAOISM
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -10172,7 +10172,7 @@ BeginPlayer
 	PlayableCiv=0
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=53, StartingY=49
+	StartingX=54, StartingY=49
 	StateReligion=RELIGION_ISLAM
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -10206,7 +10206,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=60, StartingY=68
+	StartingX=62, StartingY=68
 	StateReligion=RELIGION_HINDUISM
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -10233,7 +10233,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=23, StartingY=50
+	StartingX=26, StartingY=51
 	StateReligion=RELIGION_ORTHODOXY
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -10267,7 +10267,7 @@ BeginPlayer
 	PlayableCiv=0
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=74, StartingY=31
+	StartingX=65, StartingY=30
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -10293,7 +10293,7 @@ BeginPlayer
 	PlayableCiv=0
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=14, StartingY=56
+	StartingX=10, StartingY=51
 	StartingEra=ERA_CLASSICAL
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_AUTOCRACY
@@ -10320,7 +10320,7 @@ BeginPlayer
 	PlayableCiv=0
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=49, StartingY=6
+	StartingX=39, StartingY=34
 	StateReligion=RELIGION_ORTHODOXY
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -10348,7 +10348,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=36, StartingY=30
+	StartingX=35, StartingY=29
 	StateReligion=RELIGION_ORTHODOXY
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -10527,6 +10527,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
+	StartingX=60, StartingY=28
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -10580,7 +10581,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=18, StartingY=26
+	StartingX=15, StartingY=29
 	StateReligion=RELIGION_CHRISTIANITY
 	StartingEra=ERA_MEDIEVAL
 	RandomStartLocation=false
@@ -10608,7 +10609,7 @@ BeginPlayer
 	PlayableCiv=0
 	MinorNationStatus=0
 	StartingGold=25
-	StartingX=20, StartingY=37
+	StartingX=17, StartingY=44
 	StartingEra=ERA_CLASSICAL
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_AUTOCRACY

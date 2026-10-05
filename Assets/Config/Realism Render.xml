@@ -32,22 +32,32 @@
 	  BorderEnabled  : boolean master switch. Off = stock vanilla ps_1_1 border
 	      (nothing swapped). On = our ps_2_0 replacement with the style below.
 	  BorderStyle    : int list (stored INDEX). 0 Dots on line, 1 Sandwich line,
-	      2 Diagonal stripes. (No Off entry - the master switch above is the off.)
+	      2 Diagonal stripes, 3 Diagonal dashes (the world mask gated to the line;
+	      the look Dots had before the distance fields). The DLL injects the
+	      choice as a one-hot vector c8. (No Off entry - the master switch above
+	      is the off.)
 	      Needs the text key TXT_KEY_BUG_OPT_RIRENDER__BORDERSTYLE_LIST.
-	  BorderFreq     : string float, pattern repetitions along the border
-	      (dots/stripes; unused by Sandwich line). BorderFraction : string float
-	      0..1, dot/stripe mark size (unused by Sandwich line). BorderThreshold :
-	      string float 0..1, across-border alpha position (dot line gate; Sandwich
-	      line = cutoff for the central secondary band, biased +0.45 onto the
-	      alpha peak - higher = narrower centre / wider primary flanks).
+	  BorderFreq     : string float, stripe/dash repetitions along the border
+	      (Diagonal stripes and dashes; dot spacing is baked into the
+	      *_dots.dds fields). BorderFraction : string float, Dots = dot radius
+	      in half-spacings (0.3 ~ 5px), Diagonal stripes/dashes = duty 0..1
+	      (unused by Sandwich line). BorderThreshold : string float 0..1,
+	      Sandwich line cutoff for the central secondary band, biased +0.45 onto
+	      the alpha peak - higher = narrower centre / wider primary flanks;
+	      Diagonal dashes = line gate (unused by Dots and Diagonal stripes).
+	  Hover texts with per-style bullets live in Text/Interface Options.xml as
+	      TXT_KEY_BUG_OPT_RIRENDER__BORDER*_HOVER; help= below is the fallback.
 	      BorderTransition : string
 	      float, width of the smooth primary<->secondary bleed zone (small =
 	      near-hard edge, larger = longer fade). BorderBlend : string float 0..1,
 	      secondary strength (1 = pure secondary, <1 = mix with primary, injected
 	      as c7.z). String not float for the same typing-crash reason as the bias
-	      fields. Changes apply on options-close. (The periodic styles also add a
-	      per-civ phase offset in the shader so adjacent civs' patterns stagger;
-	      that is always on, no option.)
+	      fields. Changes apply on options-close. (Per-civ stagger is always on,
+	      no option: Diagonal adds a phase offset from the primary colour; Dots
+	      picks one of two mirror-safe dot positions from a hash of it.)
+	  Dots on line draws from per-sheet distance fields (Art/Terrain/Routes/
+	      Rivers/*_dots.dds) that SelfMod.cpp loadBorderDots binds on s3; they
+	      are baked outside the mod by the RI border-dots tools.
 -->
 <mod id="RIRENDER" name="Realism Invictus Render Tuning" author="RI" version="1.0">
 
@@ -100,33 +110,34 @@
 
 			<list id="BorderStyle" key="Border Style"
 					type="int" listType="string"
-					values="Dots on line|Composite line|Diagonal stripes" default="0" dirtyBit="GameData"
+					values="Dots on line|Composite line|Diagonal stripes|Diagonal dashes" default="3" dirtyBit="GameData"
 					label="Style"
-					help="Only used when Custom culture borders is on. How the secondary colour is added. Dots on line = secondary dashes along the border edge (drawn diagonally; interior stays primary). Composite line = a thin secondary stripe inlaid within the border line (primary / secondary / primary across the width). Diagonal stripes = secondary stripes across the whole border.">
+					help="Only used when Custom culture borders is on. How the secondary colour is added. Dots on line = round secondary dots evenly spaced along the border line (interior stays primary). Composite line = a thin secondary stripe inlaid within the border line (primary / secondary / primary across the width). Diagonal stripes = secondary stripes across the whole border. Diagonal dashes = short diagonal secondary dashes on the border line (interior stays primary).">
 				<choice id="Dots on line"/>
 				<choice id="Composite line"/>
 				<choice id="Diagonal stripes"/>
+				<choice id="Diagonal dashes"/>
 			</list>
 
 			<option id="BorderFreq" key="Border Freq"
 					type="string" default="10.0" dirtyBit="GameData"
 					label="Pattern frequency"
-					help="Dots/stripes per border segment (higher = more). Affects the Dots on line and Diagonal stripes styles. Composite line N/A."/>
+					help="Stripes or dashes per border segment (higher = more). Diagonal stripes and Diagonal dashes. Dots on line: N/A, dot spacing is fixed. Composite line N/A."/>
 
 			<option id="BorderFraction" key="Border Fraction"
 					type="string" default="0.2" dirtyBit="GameData"
 					label="Pattern size"
-					help="Relative width of secondary colour dots (Dots on line) or stripes (Diagonal stripes). 0.5 = equal-width stripes. Composite line N/A."/>
+					help="Dots on line: dot size (0.2 = small, 0.3 = medium, 0.45 = large). Diagonal stripes / Diagonal dashes: relative stripe or dash width, 0.5 = equal widths. Composite line N/A."/>
 
 			<option id="BorderThreshold" key="Border Threshold"
 					type="string" default="0.5" dirtyBit="GameData"
 					label="Across-width position"
-					help="Composite line: Width of central secondary band (higher = narrower secondary centre, lower = wider secondary). Dots on line: how wide is the line the dots sit on. Diagonal stripes N/A"/>
+					help="Composite line: width of the central secondary band (higher = narrower secondary centre, lower = wider secondary). Diagonal dashes: how wide the line the dashes sit on is. Dots on line and Diagonal stripes N/A."/>
 
 			<option id="BorderTransition" key="Border Transition"
 					type="string" default="0.1" dirtyBit="GameData"
 					label="Colour transition width"
-					help="Width of the smooth bleed zone between primary and secondary colour. Small (e.g. 0.05) = near-hard edges; larger (e.g. 0.4) = the two colours fade into each other over a wider band. Applies to all styles."/>
+					help="Width of the smooth bleed zone between primary and secondary colour. Small (e.g. 0.05) = near-hard edges; larger (e.g. 0.4) = the two colours fade into each other over a wider band. Applies to all styles; for Dots on line it softens the dot edges."/>
 
 			<option id="BorderBlend" key="Border Blend"
 					type="string" default="1.0" dirtyBit="GameData"

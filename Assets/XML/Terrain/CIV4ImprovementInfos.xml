@@ -6371,7 +6371,7 @@
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_SETTLEMENT</ArtDefineTag>
 			<YieldChanges>
-				<iYieldChange>3</iYieldChange>
+				<iYieldChange>2</iYieldChange>
 				<iYieldChange>0</iYieldChange>
 				<iYieldChange>0</iYieldChange>
 			</YieldChanges>
@@ -6537,7 +6537,7 @@
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_SETTLEMENT_BERBER</ArtDefineTag>
 			<YieldChanges>
-				<iYieldChange>3</iYieldChange>
+				<iYieldChange>2</iYieldChange>
 				<iYieldChange>0</iYieldChange>
 				<iYieldChange>0</iYieldChange>
 			</YieldChanges>
@@ -6711,7 +6711,7 @@
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_SETTLEMENT_ARABIA</ArtDefineTag>
 			<YieldChanges>
-				<iYieldChange>3</iYieldChange>
+				<iYieldChange>2</iYieldChange>
 				<iYieldChange>1</iYieldChange>
 				<iYieldChange>1</iYieldChange>
 			</YieldChanges>
