@@ -53,6 +53,9 @@
 #define RANDPLOT_PASSIBLE											(0x00000010)
 #define RANDPLOT_NOT_VISIBLE_TO_CIV						(0x00000020)
 #define RANDPLOT_NOT_CITY											(0x00000040)
+// MOD - START - RI - No barbarians on ice
+#define RANDPLOT_NOT_ICE											(0x00000080)
+// MOD - END - RI - No barbarians on ice
 
 #ifdef _USRDLL
 // MOD - START - Increased Player Limit

@@ -1448,7 +1448,10 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 			bool bFirst = true;
 			for (iI = 0; iI < GC.getNumFeatureInfos(); ++iI)
 			{
-				if (pUnit->isImmuneToDamageFromFeature((FeatureTypes)iI))
+				// MOD - START - RI - Helicopter damage immunity
+				// Only list features that actually deal damage (all-terrain units are immune to every feature)
+				if (pUnit->isImmuneToDamageFromFeature((FeatureTypes)iI) && GC.getFeatureInfo((FeatureTypes)iI).getTurnDamage() > 0)
+				// MOD - END - RI - Helicopter damage immunity
 				{
 					const CvFeatureInfo& kLoopFeature = GC.getFeatureInfo((FeatureTypes)iI);
 
@@ -9914,6 +9917,22 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 		}
 	}
 
+	// MOD - START - RI - Theocracy Shrine Gold Help
+	//	State Religion Shrine Gold Modifier
+	if (kCivic.getStateReligionHolyCityCommerceModifier() != 0)
+	{
+		szHelpText.append(NEWLINE);
+		if (bPlayerContext && (GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getStateReligion() != NO_RELIGION))
+		{
+			szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_REL_SHRINE_GOLD", kCivic.getStateReligionHolyCityCommerceModifier(), GC.getReligionInfo(GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getStateReligion()).getChar()));
+		}
+		else
+		{
+			szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_STATE_REL_SHRINE_GOLD", kCivic.getStateReligionHolyCityCommerceModifier()));
+		}
+	}
+	// MOD - END - RI - Theocracy Shrine Gold Help
+
 	if (kCivic.isNoNonStateReligionSpread())
 	{
 		szHelpText.append(NEWLINE);
@@ -11426,7 +11445,9 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 	bFirst = true;
 	for (int iI = 0; iI < GC.getNumFeatureInfos(); ++iI)
 	{
-		if (kUnit.getFeatureDamageImmunity(iI))
+		// MOD - START - RI - Helicopter damage immunity
+		if (kUnit.getFeatureDamageImmunity(iI) || (kUnit.isCanMoveAllTerrain() && GC.getFeatureInfo((FeatureTypes)iI).getTurnDamage() > 0))
+		// MOD - END - RI - Helicopter damage immunity
 		{
 			const CvFeatureInfo& kLoopFeature = GC.getFeatureInfo((FeatureTypes)iI);
 
@@ -13383,6 +13404,18 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 		}
 		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_GOLD_PER_GLOBAL", iMaxGold));
 		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_RELIGION_PERCENTAGE_WITH", GC.getReligionInfo(eGlobalReligion).getChar()));
+
+		// MOD - START - RI - Theocracy Shrine Gold Help
+		for (int iCivic = 0; iCivic < GC.getNumCivicInfos(); iCivic++)
+		{
+			int iShrineMod = GC.getCivicInfo((CivicTypes)iCivic).getStateReligionHolyCityCommerceModifier();
+			if (iShrineMod != 0)
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_SHRINE_GOLD_CIVIC_MOD", iShrineMod, GC.getReligionInfo(eGlobalReligion).getChar(), getColoredCivicName((CivicTypes)iCivic).GetCString()));
+			}
+		}
+		// MOD - END - RI - Theocracy Shrine Gold Help
 	}
 
 	if (NO_CORPORATION != kBuilding.getFoundsCorporation())

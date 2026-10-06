@@ -8778,9 +8778,20 @@ void CvGame::createBarbarianCities()
 	CvPlayerAI::CvFoundSettings kFoundSet(GET_PLAYER(BARBARIAN_PLAYER), false); // K-Mod
 	kFoundSet.iMinRivalRange = GC.getDefineINT("MIN_BARBARIAN_CITY_STARTING_DISTANCE");
 
+	// MOD - START - RI - No barbarians on ice
+	const TerrainTypes eIce = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_SNOW");
+	// MOD - END - RI - No barbarians on ice
+
 	for (int iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
 	{
 		CvPlot* pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iI);
+
+		// MOD - START - RI - No barbarians on ice
+		if (pLoopPlot->getTerrainType() == eIce)
+		{
+			continue;
+		}
+		// MOD - END - RI - No barbarians on ice
 
 		if (!(pLoopPlot->isWater()))
 		{
@@ -9036,7 +9047,9 @@ void CvGame::createBarbarianCombatUnits(CvArea* pArea, const std::vector<UnitTyp
 
 	for (int iI = 0; iI < iNeededBarbs; iI++)
 	{
-		CvPlot* pPlot = GC.getMapINLINE().syncRandPlot((RANDPLOT_NOT_VISIBLE_TO_CIV | RANDPLOT_ADJACENT_LAND | RANDPLOT_PASSIBLE), pArea->getID(), GC.getDefineINT("MIN_BARBARIAN_STARTING_DISTANCE"));
+		// MOD - START - RI - No barbarians on ice
+		CvPlot* pPlot = GC.getMapINLINE().syncRandPlot((RANDPLOT_NOT_VISIBLE_TO_CIV | RANDPLOT_ADJACENT_LAND | RANDPLOT_PASSIBLE | RANDPLOT_NOT_ICE), pArea->getID(), GC.getDefineINT("MIN_BARBARIAN_STARTING_DISTANCE"));
+		// MOD - END - RI - No barbarians on ice
 
 		if (pPlot == NULL)
 		{

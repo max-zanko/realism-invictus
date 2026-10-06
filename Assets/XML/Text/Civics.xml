@@ -422,6 +422,16 @@
 		<German>[ICON_BULLET]Verdoppelt diplomatischen Bonus durch gemeinsame Staatsreligion [ICON_RELIGION]</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_CIVIC_REL_SHRINE_GOLD</Tag>
+		<English>[ICON_BULLET]%D1%% [ICON_GOLD] from %F2_RelIcon shrine</English>
+		<German>[ICON_BULLET]%D1%% [ICON_GOLD] durch Schrein von %F2_RelIcon</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_STATE_REL_SHRINE_GOLD</Tag>
+		<English>[ICON_BULLET]%D1%% [ICON_GOLD] from State [ICON_RELIGION] shrine</English>
+		<German>[ICON_BULLET]%D1%% [ICON_GOLD] durch Schrein der Staatsreligion [ICON_RELIGION]</German>
+	</TEXT>
+	<TEXT>
 		<!-- parameters: s1 = Excluded Civic Name -->
 		<Tag>TXT_KEY_CIVIC_EXCLUSION</Tag>
 		<English>Cannot be adopted while running [COLOR_WARNING_TEXT]%s1[COLOR_REVERT]</English>

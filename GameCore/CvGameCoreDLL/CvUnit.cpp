@@ -13568,6 +13568,13 @@ int CvUnit::getFeatureDamageImmunityCount(FeatureTypes eFeature) const
 bool CvUnit::isImmuneToDamageFromFeature(FeatureTypes eFeature) const
 {
 	FASSERT_BOUNDS(0, GC.getNumFeatureInfos(), eFeature, "CvUnit::isImmuneToDamageFromFeature");
+	// MOD - START - RI - Helicopter damage immunity
+	// All-terrain units (helicopters) hover over damaging features such as reefs and fallout
+	if (canMoveAllTerrain())
+	{
+		return true;
+	}
+	// MOD - END - RI - Helicopter damage immunity
 	return (m_pUnitInfo->getFeatureDamageImmunity(eFeature) || (getFeatureDamageImmunityCount(eFeature) > 0));
 }
 

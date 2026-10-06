@@ -1203,7 +1203,7 @@
 			<iHealthPercent>0</iHealthPercent>
 			<iEpidemicModifier>0</iEpidemicModifier>
 			<iDefense>0</iDefense>
-			<iAppearance>100</iAppearance>
+			<iAppearance>500</iAppearance>
 			<iDisappearance>0</iDisappearance>
 			<iGrowth>0</iGrowth>
 			<iTurnDamage>25</iTurnDamage>

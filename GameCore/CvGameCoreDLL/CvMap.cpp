@@ -762,6 +762,19 @@ CvPlot* CvMap::syncRandPlot(int iFlags, int iArea, int iMinUnitDistance, int iTi
 				}
 			}
 
+			// MOD - START - RI - No barbarians on ice
+			if (bValid)
+			{
+				if (iFlags & RANDPLOT_NOT_ICE)
+				{
+					if (pTestPlot->getTerrainType() == (TerrainTypes)GC.getInfoTypeForString("TERRAIN_SNOW"))
+					{
+						bValid = false;
+					}
+				}
+			}
+			// MOD - END - RI - No barbarians on ice
+
 			if (bValid)
 			{
 				pPlot = pTestPlot;

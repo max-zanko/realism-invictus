@@ -9774,7 +9774,7 @@ class MST_FeatureGenerator(CvMapGeneratorUtil.FeatureGenerator):
 			print "[MST] %i Volcano Ashes created" % cnt
 		else:
 			self._initDefaultFeatureTypes()
-			placedFeatures = [efReef, efKelp, efScrub, efHauntedLands, efCrystalPlains]
+			placedFeatures = [efKelp, efScrub, efHauntedLands, efCrystalPlains]
 			for iX in range(self.iGridW):
 				for iY in range(self.iGridH):
 					pl = map.plot(iX, iY)

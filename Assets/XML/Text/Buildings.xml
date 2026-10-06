@@ -6979,6 +6979,11 @@
 		<Tag>TXT_KEY_BUILDING_RELIGION_PERCENTAGE_WITH</Tag>
 		<English>[SPACE]from world % of %F1_RelIcon</English>
 		<German>[SPACE]pro Stadt mit der Religion %F1_RelIcon</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SHRINE_GOLD_CIVIC_MOD</Tag>
+		<English>[ICON_BULLET]%D1%% [ICON_GOLD] with %F2_RelIcon as State Religion under %s3_Civic</English>
+		<German>[ICON_BULLET]%D1%% [ICON_GOLD] mit %F2_RelIcon als Staatsreligion unter %s3_Civic</German>
 	</TEXT>  
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_REQUIRES_NUM_VASSAL</Tag>

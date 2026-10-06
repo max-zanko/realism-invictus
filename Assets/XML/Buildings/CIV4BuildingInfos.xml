@@ -34644,10 +34644,6 @@
 					<ProductionTraitType>TRAIT_PHILOSOPHICAL</ProductionTraitType>
 					<iProductionTrait>50</iProductionTrait>
 				</ProductionTrait>
-				<ProductionTrait>
-					<ProductionTraitType>TRAIT_PROGRESSIST</ProductionTraitType>
-					<iProductionTrait>50</iProductionTrait>
-				</ProductionTrait>
 			</ProductionTraits>
 			<HappinessTraits/>
 			<NoBonus>NONE</NoBonus>

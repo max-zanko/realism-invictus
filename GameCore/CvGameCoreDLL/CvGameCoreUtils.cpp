@@ -1471,6 +1471,13 @@ bool isUnitRelatedToFeature(UnitTypes eUnit, FeatureTypes eFeature)
 	}
 	// MOD - END - Feature Damage Immunity
 
+	// MOD - START - RI - Helicopter damage immunity
+	if (kUnit.isCanMoveAllTerrain() && GC.getFeatureInfo(eFeature).getTurnDamage() > 0)
+	{
+		return true;
+	}
+	// MOD - END - RI - Helicopter damage immunity
+
 	return false;
 }
 

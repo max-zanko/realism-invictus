@@ -440,7 +440,13 @@ class MapConstants :
 		#This value is an exponent that controls the curve associated with
 		#temperature loss. Higher values create a steeper curve.
 		self.temperatureLossCurve = 1.3
-		
+
+		#Extra cooling poleward of this latitude, ramping linearly up to
+		#PolarCoolingAtPole at 90 degrees. Gives a polar ice cap without moving
+		#the snow and tundra thresholds elsewhere.
+		self.PolarCoolingLatitude = 75
+		self.PolarCoolingAtPole = 0.15
+
 		#Degrees latitude for the top and bottom of the map. This allows
 		#for more specific climate zones
 		self.topLatitude = 90
@@ -2604,10 +2610,14 @@ class ClimateMap :
 				
 		#create average temp map
 		for y in range(mc.hmHeight):
+			lat = abs(self.getLatitude(y))
+			polarCooling = 0.0
+			if lat > mc.PolarCoolingLatitude:
+				polarCooling = mc.PolarCoolingAtPole * float(lat - mc.PolarCoolingLatitude) / float(90 - mc.PolarCoolingLatitude)
 			for x in range(mc.hmWidth):
 				i = GetHmIndex(x,y)
 				#average summer and winter
-				avgTemp = (self.summerTempsMap[i] + self.winterTempsMap[i])/2.0
+				avgTemp = max(0.0, (self.summerTempsMap[i] + self.winterTempsMap[i])/2.0 - polarCooling)
 				#cool map for altitude
 				self.averageTempMap.append(avgTemp * (1.0 - pow(hm.getAltitudeAboveSeaLevel(x,y),mc.temperatureLossCurve) * mc.heatLostAtOne))
 		
