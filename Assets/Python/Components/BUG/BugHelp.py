@@ -44,7 +44,12 @@ def launch(argsList=None):
 			import os
 			message = BugUtil.getPlainText("TXT_KEY_BUG_HELP_OPENING")
 			CyInterface().addImmediateMessage(message, "")
-			os.startfile(file)
+			# MOD - RI: never os.startfile - ShellExecute pumps window messages with the
+			# GIL released and a re-entrant Python call crashes python24.dll (see
+			# RIBugReport.writeAndOpenFolder). Spawn the CHM viewer as its own process.
+			# _spawnv does no quoting of its own, hence the explicit quotes.
+			os.spawnv(os.P_NOWAIT, BugPath.join(os.environ.get("WINDIR", r"C:\Windows"), "hh.exe"),
+					["hh.exe", '"%s"' % file])
 			return True
 		else:
 			showErrorAlert(BugUtil.getPlainText("TXT_KEY_BUG_HELP_MISSING_TITLE"), 

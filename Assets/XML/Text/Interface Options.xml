@@ -5411,6 +5411,16 @@
 		<German>32 px|48 px|64 px</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUG_OPTBUTTON_RIBUGREPORT_OPEN</Tag>
+		<English>Open bug report folder</English>
+		<German>Ordner mit Fehlerbericht &#246;ffnen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPTBUTTON_RIBUGREPORT_OPEN_HOVER</Tag>
+		<English>Refreshes RI_BugReport.txt and opens the folder containing it. When reporting a bug, please attach this file together with your save.</English>
+		<German>Aktualisiert RI_BugReport.txt und &#246;ffnet den Ordner, in dem die Datei liegt. Bitte h&#228;ngen Sie diese Datei zusammen mit Ihrem Spielstand an, wenn Sie einen Fehler melden.</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTBUTTON_RIUISCALE_APPLYFONT</Tag>
 		<English>Apply font size</English>
 		<German>Schriftgr&#246;&#223;e anwenden</German>

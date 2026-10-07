@@ -75949,10 +75949,6 @@
 					<iHappinessChange>1</iHappinessChange>
 				</BonusHappinessChange>
 				<BonusHappinessChange>
-					<BonusType>BONUS_CONSUMER_ELECTRICS</BonusType>
-					<iHappinessChange>1</iHappinessChange>
-				</BonusHappinessChange>
-				<BonusHappinessChange>
 					<BonusType>BONUS_FURNITURE</BonusType>
 					<iHappinessChange>1</iHappinessChange>
 				</BonusHappinessChange>

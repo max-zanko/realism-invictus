@@ -113,7 +113,12 @@ public:
 
 	CvPlot* syncRandPlot(int iFlags = 0, int iArea = -1, int iMinUnitDistance = -1, int iTimeout = 100);// Exposed to Python 
 
+	// MOD - START - RI - advc.004r - Report neutral resources
+	/*	advc.004r: The exported signature must stay byte-identical (the EXE imports it);
+		it forwards to the overload below, which can ignore cities eObserver hasn't seen. */
 	DllExport CvCity* findCity(int iX, int iY, PlayerTypes eOwner = NO_PLAYER, TeamTypes eTeam = NO_TEAM, bool bSameArea = true, bool bCoastalOnly = false, TeamTypes eTeamAtWarWith = NO_TEAM, DirectionTypes eDirection = NO_DIRECTION, CvCity* pSkipCity = NULL);	// Exposed to Python
+	CvCity* findCity(int iX, int iY, PlayerTypes eOwner, TeamTypes eTeam, bool bSameArea, bool bCoastalOnly, TeamTypes eTeamAtWarWith, DirectionTypes eDirection, CvCity* pSkipCity, TeamTypes eObserver);
+	// MOD - END - RI - advc.004r - Report neutral resources
 	CvSelectionGroup* findSelectionGroup(int iX, int iY, PlayerTypes eOwner = NO_PLAYER, bool bReadyToSelect = false, bool bWorkers = false);				// Exposed to Python
 
 	CvArea* findBiggestArea(bool bWater);																						// Exposed to Python

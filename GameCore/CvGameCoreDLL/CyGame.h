@@ -106,6 +106,10 @@ public:
 	int getCurrentRevision() const;
 	void setStartedRevision(int iNewValue);
 	void setCurrentRevision(int iNewValue);
+	// MOD - START - RI - Bug Report
+	int getExeVersion() const;
+	int getDLLLinkTime() const;
+	// MOD - END - RI - Bug Report
 	int getStartYear() const;
 	void setStartYear(int iNewValue);
 	int getEstimateEndTurn() const;

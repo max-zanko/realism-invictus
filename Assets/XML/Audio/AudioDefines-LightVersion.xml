@@ -3444,13 +3444,6 @@
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
-			<SoundID>SND_BUILD_SUPERMARKET</SoundID>
-			<Filename>Sounds/Buildings/Supermarket</Filename>
-			<LoadType>DYNAMIC_RES</LoadType>
-			<bIsCompressed>1</bIsCompressed>
-			<bInGeneric>1</bInGeneric>
-		</SoundData>
-		<SoundData>
 			<SoundID>SND_BUILD_COURTHOUSE</SoundID>
 			<Filename>Sounds/Buildings/Courthouse</Filename>
 			<LoadType>DYNAMIC_RES</LoadType>
@@ -10635,13 +10628,6 @@
 		<SoundData>
 			<SoundID>SND_TUTORIAL_BUILD_QUARRY_3</SoundID>
 			<Filename>Sounds/Tutorial/Tut_49D</Filename>
-			<LoadType>DYNAMIC_RES</LoadType>
-			<bIsCompressed>1</bIsCompressed>
-			<bInGeneric>1</bInGeneric>
-		</SoundData>
-		<SoundData>
-			<SoundID>SND_TUTORIAL_BUILD_QUARRY_0</SoundID>
-			<Filename>Sounds/Tutorial/Tut_50A</Filename>
 			<LoadType>DYNAMIC_RES</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>

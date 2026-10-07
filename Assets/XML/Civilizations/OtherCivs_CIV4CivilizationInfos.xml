@@ -1116,10 +1116,6 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
-					<UnitClassType>UNITCLASS_ECM_DESTROYER</UnitClassType>
-					<UnitType>NONE</UnitType>
-				</Unit>
-				<Unit>
 					<UnitClassType>UNITCLASS_KOGGE</UnitClassType>
 					<UnitType>UNIT_KOGGE_MESO_AMERICA</UnitType>
 				</Unit>
@@ -1821,10 +1817,6 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
-					<UnitClassType>UNITCLASS_LIGHT_INFANTRY_WW1</UnitClassType>
-					<UnitType>NONE</UnitType>
-				</Unit>
-				<Unit>
 					<UnitClassType>UNITCLASS_IRREGULARS</UnitClassType>
 					<UnitType>UNIT_IRREGULARS_AFRICA</UnitType>
 				</Unit>
@@ -2049,10 +2041,6 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
-					<UnitClassType>UNITCLASS_STEAMER</UnitClassType>
-					<UnitType>NONE</UnitType>
-				</Unit>
-				<Unit>
 					<UnitClassType>UNITCLASS_TRANSPORT</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -2210,10 +2198,6 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_STEALTH_CORVETTE</UnitClassType>
-					<UnitType>NONE</UnitType>
-				</Unit>
-				<Unit>
-					<UnitClassType>UNITCLASS_ECM_DESTROYER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -3235,10 +3219,6 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
-					<UnitClassType>UNITCLASS_STEAMER</UnitClassType>
-					<UnitType>NONE</UnitType>
-				</Unit>
-				<Unit>
 					<UnitClassType>UNITCLASS_TRANSPORT</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -3396,10 +3376,6 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_STEALTH_CORVETTE</UnitClassType>
-					<UnitType>NONE</UnitType>
-				</Unit>
-				<Unit>
-					<UnitClassType>UNITCLASS_ECM_DESTROYER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -5335,10 +5311,6 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
-					<UnitClassType>UNITCLASS_STEAMER</UnitClassType>
-					<UnitType>NONE</UnitType>
-				</Unit>
-				<Unit>
 					<UnitClassType>UNITCLASS_TRANSPORT</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -5496,10 +5468,6 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_STEALTH_CORVETTE</UnitClassType>
-					<UnitType>NONE</UnitType>
-				</Unit>
-				<Unit>
-					<UnitClassType>UNITCLASS_ECM_DESTROYER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -6677,10 +6645,6 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
-					<UnitClassType>UNITCLASS_ECM_DESTROYER</UnitClassType>
-					<UnitType>NONE</UnitType>
-				</Unit>
-				<Unit>
 					<UnitClassType>UNITCLASS_UCAV</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>	
@@ -7628,10 +7592,6 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
-					<UnitClassType>UNITCLASS_STEAMER</UnitClassType>
-					<UnitType>NONE</UnitType>
-				</Unit>
-				<Unit>
 					<UnitClassType>UNITCLASS_TRANSPORT</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -7789,10 +7749,6 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_STEALTH_CORVETTE</UnitClassType>
-					<UnitType>NONE</UnitType>
-				</Unit>
-				<Unit>
-					<UnitClassType>UNITCLASS_ECM_DESTROYER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -8043,10 +7999,6 @@
 				<Unit>
 					<UnitClassType>UNITCLASS_ECM_DESTROYER</UnitClassType>
 					<UnitType>NONE</UnitType>
-				</Unit>
-				<Unit>
-					<UnitClassType>UNITCLASS_TRIREME</UnitClassType>
-					<UnitType>UNIT_TRIREME_NORDIC</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_UCAV</UnitClassType>

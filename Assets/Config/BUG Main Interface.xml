@@ -187,6 +187,13 @@
 					help="When checked, the Resource Display (resource 'bubbles' on the map) is enabled at the start of every new game. Otherwise it starts disabled, as in unmodded Civ4."/>
 			<!-- MOD - END - RI - advc.004m - Start with resource icons -->
 
+			<!-- MOD - START - RI - advc.004r - Report neutral resources -->
+			<option id="ReportNeutralResources" key="Report Neutral Resources"
+					type="boolean" default="True"
+					label="Resources revealed outside your borders"
+					help="When checked, a tech that reveals a resource also reports sources on unclaimed land, barbarian land and your vassals' land - not just inside your own borders - and tells you when no source was found at all. Sources on rival territory are never reported."/>
+			<!-- MOD - END - RI - advc.004r - Report neutral resources -->
+
 			<!-- Sea-border display on minimap -->
 			<list id="MinimapWaterMode" key="Minimap Water Mode"
 					type="int" listType="string"

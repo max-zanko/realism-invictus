@@ -150,6 +150,14 @@ namespace smc
 	// save/load cases, cleared by any other control.  Gates WASD scroll so
 	// W/A/S/D type into the filename field instead of acting as arrows.
 	extern bool g_bInSaveLoad;
+	// MOD - START - RI - Bug Report
+	// Read by RIBugReport.py via CyGame. EXE variant: 0 = unrecognised, 1 = V1
+	// (GoG / non-Steam 3.19), 2 = V2 (Steam); see detectExeVersion in SelfMod.cpp.
+	int getExeVersion();
+	// Link timestamp from this DLL's own PE header (seconds since 1970, UTC).
+	// Unlike __DATE__ it changes on every link, not only when one .cpp recompiles.
+	int getDLLLinkTime();
+	// MOD - END - RI - Bug Report
 };
 
 #endif

@@ -72021,9 +72021,9 @@
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_INDIA</EarlyArtDefineTag>
 					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_INDIA</IndustrialArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL</LateArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_INDIA</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_INDIA</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>

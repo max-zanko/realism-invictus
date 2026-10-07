@@ -190,6 +190,23 @@ static int detectExeVersion()
 	return g_iExeVersion;
 }
 
+// MOD - START - RI - Bug Report
+int smc::getExeVersion()
+{
+	return detectExeVersion();
+}
+
+// Linker-provided symbol at this module's load address (its IMAGE_DOS_HEADER).
+EXTERN_C IMAGE_DOS_HEADER __ImageBase;
+
+int smc::getDLLLinkTime()
+{
+	IMAGE_NT_HEADERS const* pNTHeaders = reinterpret_cast<IMAGE_NT_HEADERS const*>(
+			reinterpret_cast<byte const*>(&__ImageBase) + __ImageBase.e_lfanew);
+	return (int)pNTHeaders->FileHeader.TimeDateStamp;
+}
+// MOD - END - RI - Bug Report
+
 // MOD - START - RI - table row-height rescale (revives the engine's dead setTableRowHeight)
 /*	The engine's setTableRowHeight (0x004EA190) is a half-implemented stub that
 	drops its height arg, so table rows are stuck at a fixed, font-independent 24 -

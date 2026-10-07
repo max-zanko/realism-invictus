@@ -95,6 +95,10 @@ void CyGamePythonInterface()
 		.def("getCurrentRevision", &CyGame::getCurrentRevision, "int () - RI: on-disk SVN revision running this session (-1 if unknown)")
 		.def("setStartedRevision", &CyGame::setStartedRevision, "void (int) - RI: set SVN revision at game creation")
 		.def("setCurrentRevision", &CyGame::setCurrentRevision, "void (int) - RI: set on-disk SVN revision for this session")
+		// MOD - START - RI - Bug Report
+		.def("getExeVersion", &CyGame::getExeVersion, "int () - RI: detected BtS EXE variant (0 unrecognised, 1 GoG/non-Steam, 2 Steam)")
+		.def("getDLLLinkTime", &CyGame::getDLLLinkTime, "int () - RI: link timestamp of the game DLL (seconds since 1970, UTC)")
+		// MOD - END - RI - Bug Report
 		.def("getStartYear", &CyGame::getStartYear, "int () - Returns the starting year (e.g. -4000)")
 		.def("setStartYear", &CyGame::setStartYear, "void () - Sets the starting year (e.g. -4000)")
 		.def("getEstimateEndTurn", &CyGame::getEstimateEndTurn)

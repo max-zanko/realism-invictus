@@ -789,7 +789,15 @@ CvPlot* CvMap::syncRandPlot(int iFlags, int iArea, int iMinUnitDistance, int iTi
 }
 
 
+// MOD - START - RI - advc.004r - Report neutral resources
+// advc.004r: Unchanged signature for the EXE; forwards with no observer filter.
 CvCity* CvMap::findCity(int iX, int iY, PlayerTypes eOwner, TeamTypes eTeam, bool bSameArea, bool bCoastalOnly, TeamTypes eTeamAtWarWith, DirectionTypes eDirection, CvCity* pSkipCity)
+{
+	return findCity(iX, iY, eOwner, eTeam, bSameArea, bCoastalOnly, eTeamAtWarWith, eDirection, pSkipCity, NO_TEAM);
+}
+
+CvCity* CvMap::findCity(int iX, int iY, PlayerTypes eOwner, TeamTypes eTeam, bool bSameArea, bool bCoastalOnly, TeamTypes eTeamAtWarWith, DirectionTypes eDirection, CvCity* pSkipCity, TeamTypes eObserver) // advc.004r: param added
+// MOD - END - RI - advc.004r - Report neutral resources
 {
 	PROFILE_FUNC();
 
@@ -815,6 +823,13 @@ CvCity* CvMap::findCity(int iX, int iY, PlayerTypes eOwner, TeamTypes eTeam, boo
 				{
 					for (pLoopCity = GET_PLAYER((PlayerTypes)iI).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER((PlayerTypes)iI).nextCity(&iLoop))
 					{
+						// MOD - START - RI - advc.004r - Report neutral resources
+						// advc.004r: Don't name a city the observer has never seen
+						if (eObserver != NO_TEAM && !pLoopCity->isRevealed(eObserver, false))
+						{
+							continue;
+						}
+						// MOD - END - RI - advc.004r - Report neutral resources
 						if (!bSameArea || (pLoopCity->area() == plotINLINE(iX, iY)->area()) || (bCoastalOnly && (pLoopCity->waterArea() == plotINLINE(iX, iY)->area())))
 						{
 							if (!bCoastalOnly || pLoopCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()))

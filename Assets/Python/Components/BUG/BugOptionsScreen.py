@@ -71,6 +71,11 @@ def handleBugExitButtonInput(argsList):
 	if argsList and str(argsList[0]).startswith("RIUISCALE_ApplyIcons"):
 		handleBugApplyIconSizes(argsList)
 		return 1
+	# RI: likewise the System tab's "Open bug report folder" button.
+	if argsList and str(argsList[0]).startswith("RIBUGREPORT_Open"):
+		import RIBugReport
+		RIBugReport.writeAndOpenFolder()
+		return 1
 	getOptionsScreen().close()
 	return 1
 		

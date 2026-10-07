@@ -1,8 +1,12 @@
 #CvModName.py
 
+# modName also names the user data folder (My Games\Beyond the Sword\<modName>),
+# so changing it moves every user's Settings. displayName is a label only.
 modName = "Realism"
-displayName = "Realism"
-modVersion = "3.2"
+displayName = "Realism Invictus"
+# Release name (e.g. "3.9"): set ONLY in a full release package hosted on SourceForge.
+# Leave empty on SVN, where the version is the SVN revision (see getVersion).
+modVersion = ""
 
 civName = "BtS"
 civVersion = "3.19"
@@ -14,13 +18,18 @@ def getDisplayName():
 	return displayName
 
 def getVersion():
-	return modVersion
+	"""Release name for a full release, otherwise "SVN r<revision>"."""
+	if modVersion:
+		return modVersion
+	if getRevisionInt() >= 0:
+		return "SVN r" + svnRevision
+	return "unknown version"
 
 def getNameAndVersion():
-	return modName + " " + modVersion
+	return modName + " " + getVersion()
 
 def getDisplayNameAndVersion():
-	return displayName + " " + modVersion
+	return displayName + " " + getVersion()
 
 
 def getCivName():

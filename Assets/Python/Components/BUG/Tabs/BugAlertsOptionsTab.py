@@ -76,6 +76,9 @@ class BugAlertsOptionsTab(BugOptionsTab.BugOptionsTab):
 		
 		# Reminders
 		left, right = self.addTwoColumnLayout(screen, column, "Main")
+		# MOD - START - RI - advc.004r - Report neutral resources
+		self.addCheckbox(screen, left, "MainInterface__ReportNeutralResources")
+		# MOD - END - RI - advc.004r - Report neutral resources
 		self.addCheckbox(screen, left, "Reminder__Enabled")
 		self.addCheckbox(screen, left, "Reminder__Autolog")
 		self.addTextDropdown(screen, left, left, "Reminder__DisplayMethod")

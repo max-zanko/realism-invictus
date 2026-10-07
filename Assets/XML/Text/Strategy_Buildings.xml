@@ -1135,10 +1135,7 @@ Trench War provides unique upgrades to gunpowder units.</English>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_MANH_STRATEGY</Tag>
 		<English>Provides a free [COLOR_UNIT_TEXT]Nuclear Silo[COLOR_REVERT] in all of your cities and enables all eligible players to build nukes.</English>
-		<English>Provides a free [COLOR_UNIT_TEXT]Nuclear Silo[COLOR_REVERT] in all of your cities.</English>
 		<German>Erm&#246;glicht das  [COLOR_UNIT_TEXT]Atomforschungslabor[COLOR_REVERT] f&#252;r Ihre Zivilisation.</German>
-		<English>Provides a free [COLOR_UNIT_TEXT]Nuclear Silo[COLOR_REVERT] in all of your cities.</English>
-		<English>Provides a free [COLOR_UNIT_TEXT]Nuclear Silo[COLOR_REVERT] in all of your cities.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_MANOR_STRATEGY</Tag>

@@ -122,6 +122,10 @@
 	<event type="OnLoad" module="CvTechChooser" function="resetTechPrefs"/>
 	<event type="GameStart" module="CvTechChooser" function="resetTechPrefs"/>
 
+	<event type="GameStart"             module="RIBugReport" function="onGameStart"/>
+	<event type="OnLoad"                module="RIBugReport" function="onLoad"/>
+	<event type="BeginActivePlayerTurn" module="RIBugReport" function="onBeginActivePlayerTurn"/>
+
 	<event type="GameStart" module="RIMapOptions" function="onGameStart"/>
 	<event type="OnLoad"    module="RIMapOptions" function="onLoad"/>
 	

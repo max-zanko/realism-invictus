@@ -12,6 +12,7 @@
 #include "CvTeam.h"
 #include "CvDLLInterfaceIFaceBase.h"
 #include "CvEventReporter.h"
+#include "CvBugOptions.h" // advc.004r
 #include "CvDLLEngineIFaceBase.h"
 #include "CvArtFileMgr.h"
 #include "CvDiploParameters.h"
@@ -6596,29 +6597,97 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 				{
 					announceTechToPlayers(eIndex);
 
+					// MOD - START - RI - advc.004r - Report neutral resources
+					/*	advc.004r: Also report revealed sources on unclaimed, barbarian and
+						vassal land, not just on our own territory, and say so when nothing
+						was found. Read the option once - getBugOptionBOOL is a Python
+						round-trip and this walks every plot on the map. */
+					bool bReportNeutral = getBugOptionBOOL("MainInterface__ReportNeutralResources", true);
+					bool bMessageSent = false;
+					bool bAnyDiscovered = false;
+
 					for (iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
 					{
 						pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iI);
 
-						if (pLoopPlot->getTeam() == getID())
+						if (!pLoopPlot->isRevealed(getID(), false))
 						{
-							eBonus = pLoopPlot->getBonusType();
-
-							if (eBonus != NO_BONUS)
+							continue;
+						}
+						eBonus = pLoopPlot->getBonusType();
+						if (eBonus == NO_BONUS)
+						{
+							continue;
+						}
+						if (GC.getBonusInfo(eBonus).getTechReveal() != eIndex || isForceRevealedBonus(eBonus))
+						{
+							continue;
+						}
+						bAnyDiscovered = true;
+						TeamTypes eRevealedTeam = pLoopPlot->getRevealedTeam(getID(), false);
+						if (eRevealedTeam != getID())
+						{
+							if (!bReportNeutral)
 							{
-								if (GC.getBonusInfo(eBonus).getTechReveal() == eIndex && !isForceRevealedBonus(eBonus))
+								continue;
+							}
+							// Skip land we can see belongs to a rival team
+							if (eRevealedTeam != NO_TEAM && eRevealedTeam != BARBARIAN_TEAM &&
+								!GET_TEAM(eRevealedTeam).isVassal(getID()))
+							{
+								continue;
+							}
+						}
+						// Nearest city we know of as a landmark; it need not be ours
+						pCity = GC.getMapINLINE().findCity(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), NO_PLAYER, NO_TEAM, false, false, NO_TEAM, NO_DIRECTION, NULL, getID());
+						if (pCity == NULL)
+						{
+							continue;
+						}
+						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DISCOVERED_BONUS", GC.getBonusInfo(eBonus).getTextKeyWide(), pCity->getNameKey());
+						// Tell every team member; an unclaimed plot has no owner to notify
+						for (int iMemberLoop = 0; iMemberLoop < MAX_PLAYERS; iMemberLoop++)
+						{
+							CvPlayer& kMember = GET_PLAYER((PlayerTypes)iMemberLoop);
+							if (kMember.isAlive() && kMember.getTeam() == getID())
+							{
+								bMessageSent = true;
+								gDLL->getInterfaceIFace()->addHumanMessage(kMember.getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DISCOVERBONUS", MESSAGE_TYPE_INFO, GC.getBonusInfo(eBonus).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), true, true);
+							}
+						}
+					}
+					// advc.004r: Nothing found, or sources only on rival soil
+					if (bReportNeutral && !bMessageSent && !isBarbarian() && !isMinorCiv())
+					{
+						BonusTypes eRevealedBonus = NO_BONUS;
+						for (int iBonusLoop = 0; iBonusLoop < GC.getNumBonusInfos(); iBonusLoop++)
+						{
+							if (GC.getBonusInfo((BonusTypes)iBonusLoop).getTechReveal() == eIndex)
+							{
+								eRevealedBonus = (BonusTypes)iBonusLoop;
+								break;
+							}
+						}
+						if (eRevealedBonus != NO_BONUS)
+						{
+							CvWString szOwnershipStatus;
+							if (bAnyDiscovered)
+							{
+								szOwnershipStatus = gDLL->getText("TXT_KEY_MISC_DISCOVERED_UNCLAIMED");
+							}
+							szBuffer = gDLL->getText("TXT_KEY_MISC_DISCOVERED_NO_BONUS", szOwnershipStatus.GetCString(), GC.getBonusInfo(eRevealedBonus).getTextKeyWide());
+							for (int iMemberLoop = 0; iMemberLoop < MAX_PLAYERS; iMemberLoop++)
+							{
+								CvPlayer& kMember = GET_PLAYER((PlayerTypes)iMemberLoop);
+								if (kMember.isAlive() && kMember.getTeam() == getID())
 								{
-									pCity = GC.getMapINLINE().findCity(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), NO_PLAYER, getID(), false);
-
-									if (pCity != NULL)
-									{
-										szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DISCOVERED_BONUS", GC.getBonusInfo(eBonus).getTextKeyWide(), pCity->getNameKey());
-										gDLL->getInterfaceIFace()->addHumanMessage(pLoopPlot->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DISCOVERBONUS", MESSAGE_TYPE_INFO, GC.getBonusInfo(eBonus).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), true, true);
-									}
+									// No sound for this one
+									gDLL->getInterfaceIFace()->addHumanMessage(kMember.getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer);
 								}
 							}
 						}
 					}
+					// MOD - END - RI - advc.004r - Report neutral resources
 
 					for (iI = 0; iI < MAX_PLAYERS; iI++)
 					{

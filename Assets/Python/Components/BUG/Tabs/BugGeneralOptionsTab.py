@@ -35,6 +35,16 @@ class BugGeneralOptionsTab(BugOptionsTab.BugOptionsTab):
 		# Plot-tooltip width / max-units controls moved to the "UI scaling" tab
 		# (BugUIScalingOptionsTab), alongside the new tooltip-width control.
 		self.createMiscellaneousPanel(screen, right)
+
+		# RI: bug report button, on the first tab so users find it without scrolling
+		# the tab strip. Rewrites RI_BugReport.txt and opens its folder (RIBugReport.py).
+		# Routed through handleBugExitButtonInput, which branches on the button name.
+		screen.attachHSeparator(column, column + "BugReportSep")
+		bugReportRow = "RIBUGREPORT_Row"
+		screen.attachHBox(column, bugReportRow)
+		screen.setLayoutFlag(bugReportRow, "LAYOUT_LEFT")
+		self.addButton(screen, bugReportRow, "RIBUGREPORT_Open", "handleBugExitButtonInput",
+				"Open bug report folder", "Refreshes RI_BugReport.txt and opens the folder containing it.")
 #		if Buffy.isEnabled():
 #			self.addSpacer(screen, right, "General5")
 #			self.createBuffyPanel(screen, right)

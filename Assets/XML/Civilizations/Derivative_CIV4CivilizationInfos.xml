@@ -5405,10 +5405,6 @@
 					<UnitType>UNIT_CANNON_ETHIOPIA</UnitType>
 				</Unit>
 				<Unit>
-					<UnitClassType>UNITCLASS_IRREGULARS</UnitClassType>
-					<UnitType>UNIT_IRREGULARS_AFRICA</UnitType>
-				</Unit>
-				<Unit>
 					<UnitClassType>UNITCLASS_MEDIUM_TANK</UnitClassType>
 					<UnitType>UNIT_MEDIUM_TANK_EAST_BLOC</UnitType>
 				</Unit>

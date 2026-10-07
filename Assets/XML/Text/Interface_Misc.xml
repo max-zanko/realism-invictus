@@ -1582,4 +1582,23 @@
 		<Spanish>Ruinas de ciudad (%s1City_Name)</Spanish>
 	</TEXT>
 	<!-- MOD - END - RI - advc.005c - Named city ruins -->
+	<!-- MOD - START - RI - advc.004r - Report neutral resources -->
+	<!-- Based on TXT_KEY_MISC_YOU_DISCOVERED_BONUS in the base game. -->
+	<TEXT>
+		<Tag>TXT_KEY_MISC_DISCOVERED_UNCLAIMED</Tag>
+		<English>[SPACE]unclaimed</English>
+		<French>[SPACE]libre</French>
+		<German>[SPACE]verf&#252;gbaren</German>
+		<Italian>[SPACE]libera</Italian>
+		<Spanish>[SPACE]disponible</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_DISCOVERED_NO_BONUS</Tag>
+		<English>No%s1_Adjective sources of [COLOR_HIGHLIGHT_TEXT]%s2_BonusName[COLOR_REVERT] have been located.</English>
+		<French>Aucune source %s1_Adjective de [COLOR_HIGHLIGHT_TEXT]%s2_BonusName[COLOR_REVERT] n'a &#233;t&#233; d&#233;couverte.</French>
+		<German>Keine%s1_Adjective Vorkommen des Bonusguts [COLOR_HIGHLIGHT_TEXT]%s2_BonusName[COLOR_REVERT] wurden entdeckt.</German>
+		<Italian>Nessuna risorsa%s1_Adjective di [COLOR_HIGHLIGHT_TEXT]%s2_BonusName[COLOR_REVERT] &#232; stato scoperto.</Italian>
+		<Spanish>No se ha descubierto ninguna fuente%s1_Adjective de [COLOR_HIGHLIGHT_TEXT]%s2_BonusName[COLOR_REVERT].</Spanish>
+	</TEXT>
+	<!-- MOD - END - RI - advc.004r - Report neutral resources -->
 </Civ4GameText>

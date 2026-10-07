@@ -143,6 +143,23 @@ class CvPediaView(CvPediaScreen):
 		elif (self.isModeApplicable(CivilopediaModeTypes.CIVILOPEDIA_MODE_CIVILIZATION)):
 			self.setMode(CivilopediaModeTypes.CIVILOPEDIA_MODE_CIVILIZATION)
 			self.setCivilization(gc.getPlayer(ePlayer).getCivilizationType())
+		self.updateDefaultItem()   # MOD - RI - Pedia default follows player-context mode
+	
+	# MOD - START - RI - Pedia default follows player-context mode
+	def updateDefaultItem(self):
+		# The default item was picked from the initial mode's list; re-pick it if the player-context mode filtered it out
+		for item in self.getCurrentItems():
+			if (item[1] == self.iPageData1):
+				return
+		sortedItems = self.getSortedItems()
+		if (len(sortedItems) == 0):
+			return
+		iOldPageData1 = self.iPageData1
+		self.iPageData1 = sortedItems[0][1]
+		page = self.section.page
+		if (self.section.view == self and page != None and page.ePage == self.ePage and page.getData()[0] == iOldPageData1):
+			page.setData(self.iPageData1, self.iPageData2)
+	# MOD - END - RI - Pedia default follows player-context mode
 	
 	def isModeApplicable(self, eMode):
 		for (szText, eValidMode) in self.modes:

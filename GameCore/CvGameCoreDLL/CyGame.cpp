@@ -385,6 +385,18 @@ void CyGame::setCurrentRevision(int iNewValue)
 		m_pGame->setCurrentRevision(iNewValue);
 }
 
+// MOD - START - RI - Bug Report
+int CyGame::getExeVersion() const
+{
+	return smc::getExeVersion();
+}
+
+int CyGame::getDLLLinkTime() const
+{
+	return smc::getDLLLinkTime();
+}
+// MOD - END - RI - Bug Report
+
 int CyGame::getStartYear() const
 {
 	return (NULL != m_pGame ? m_pGame->getStartYear() : -1);

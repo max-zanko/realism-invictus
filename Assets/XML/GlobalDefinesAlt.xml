@@ -99,11 +99,6 @@
 		<DefineName>DIRTY_POWER_HEALTH_CHANGE</DefineName>
 		<iDefineIntVal>-2</iDefineIntVal>
 	</Define>-->
-	<!-- warming prob is out of 1000, not pecent. -->
-	<Define>
-		<DefineName>GLOBAL_WARMING_PROB</DefineName>
-		<iDefineIntVal>20</iDefineIntVal>
-	</Define>
 	<!-- global warming threshold is # land plots * resistance. -->
 	<Define>
 		<DefineName>GLOBAL_WARMING_RESISTANCE</DefineName>
@@ -522,6 +517,7 @@
 		<DefineName>MAX_EXPERIENCE_AFTER_UPGRADE</DefineName>
 		<iDefineIntVal>1000</iDefineIntVal>
 	</Define>
+	<!-- warming prob is out of 1000, not pecent. -->
 	<Define>
 		<DefineName>GLOBAL_WARMING_PROB</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
