@@ -30,7 +30,14 @@ class GameFontDisplay:
 		screen.setTableColumnHeader( szTableName, 3, "<font=2>Button</font>", 96)
 		screen.setTableColumnHeader( szTableName, 4, "<font=2>Type</font>", 500)
 		
-		iMax = FontSymbols.MAX_NUM_SYMBOLS + CyGame().getSymbolID(FontSymbols.HAPPY_CHAR) - 8483 + 10
+		# Range must also cover the bonus glyphs, which are placed by FontButtonIndex and can
+		# lie beyond the symbol block, so end at whichever char ID is highest.
+		iLastID = CyGame().getSymbolID(FontSymbols.HAPPY_CHAR) + FontSymbols.MAX_NUM_SYMBOLS
+		for iLoopIndex in range(gc.getNumBonusInfos()):
+			iChar = gc.getBonusInfo(iLoopIndex).getChar()
+			if iChar > iLastID:
+				iLastID = iChar
+		iMax = iLastID - 8483 + 10
 		for iLine in range(iMax):
 			iID = iLine + 8483
 			screen.appendTableRow(szTableName)

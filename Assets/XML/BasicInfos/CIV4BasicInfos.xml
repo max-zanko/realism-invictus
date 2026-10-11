@@ -256,5 +256,22 @@
 			<Description>TXT_KEY_CONCEPT_IRRIGATION</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_IRRIGATION_PEDIA</Civilopedia>
 		</ConceptInfo>
+		<!-- MOD - START - RI - Religion Rework -->
+		<ConceptInfo>
+			<Type>CONCEPT_RELIGION_ZEAL</Type>
+			<Description>TXT_KEY_CONCEPT_RELIGION_ZEAL</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_RELIGION_ZEAL_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_RELIGION_DEVOTION</Type>
+			<Description>TXT_KEY_CONCEPT_RELIGION_DEVOTION</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_RELIGION_DEVOTION_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_RELIGION_SECULARIZATION</Type>
+			<Description>TXT_KEY_CONCEPT_RELIGION_SECULARIZATION</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_RELIGION_SECULARIZATION_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<!-- MOD - END - RI - Religion Rework -->
 	</ConceptInfos>
 </Civ4BasicInfos>

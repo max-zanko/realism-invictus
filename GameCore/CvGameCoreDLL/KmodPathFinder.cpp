@@ -71,9 +71,26 @@ bool KmodPathFinder::ValidateNodeMap()
 
 	if (map_width != GC.getMapINLINE().getGridWidthINLINE() || map_height != GC.getMapINLINE().getGridHeightINLINE())
 	{
-		map_width = GC.getMapINLINE().getGridWidthINLINE();
-		map_height = GC.getMapINLINE().getGridHeightINLINE();
-		node_data = (FAStarNode*)realloc(node_data, sizeof(*node_data)*map_width*map_height);
+		// MOD - START - RI - Pathfinder Alloc Check
+		// realloc can fail late in big games (32-bit address space exhausted/fragmented).
+		// Fail cleanly instead of writing through NULL; SetSettings then disables this finder.
+		int iNewWidth = GC.getMapINLINE().getGridWidthINLINE();
+		int iNewHeight = GC.getMapINLINE().getGridHeightINLINE();
+		FAStarNode* pNewData = (FAStarNode*)realloc(node_data, sizeof(*node_data)*iNewWidth*iNewHeight);
+		if (pNewData == NULL)
+		{
+			free(node_data);
+			node_data = NULL;
+			map_width = 0; // so the next SetSettings retries the allocation
+			map_height = 0;
+			open_list.clear();
+			end_node = NULL;
+			return false;
+		}
+		node_data = pNewData;
+		map_width = iNewWidth;
+		map_height = iNewHeight;
+		// MOD - END - RI - Pathfinder Alloc Check
 		end_node = NULL;
 	}
 	return true;
@@ -253,7 +270,10 @@ void KmodPathFinder::SetSettings(const CvPathSettings& new_settings)
 
 void KmodPathFinder::Reset()
 {
-	memset(&node_data[0], 0, sizeof(*node_data)*map_width*map_height);
+	// MOD - START - RI - Pathfinder Alloc Check
+	if (node_data != NULL)
+		memset(&node_data[0], 0, sizeof(*node_data)*map_width*map_height);
+	// MOD - END - RI - Pathfinder Alloc Check
 	open_list.clear();
 	end_node = NULL;
 	// settings is set separately.

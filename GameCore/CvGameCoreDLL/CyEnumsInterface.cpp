@@ -465,6 +465,8 @@ void CyEnumsPythonInterface()
 		// MOD - START - RI - Automate espionage weights
 		.value("WIDGET_HELP_AUTOMATE_ESPIONAGE", WIDGET_HELP_AUTOMATE_ESPIONAGE)
 		// MOD - END - RI - Automate espionage weights
+		.value("WIDGET_HELP_RELIGION_TECH", WIDGET_HELP_RELIGION_TECH) // MOD - RI - Religion Rework
+		.value("WIDGET_HELP_SECULARIZATION", WIDGET_HELP_SECULARIZATION) // MOD - RI - Religion Rework
 		.value("NUM_WIDGET_TYPES", NUM_WIDGET_TYPES)
 		;
 /*
@@ -824,6 +826,9 @@ void CyEnumsPythonInterface()
 		.value("SEPARATISM_GREEN_CHAR", SEPARATISM_GREEN_CHAR)
 		.value("SEPARATISM_YELLOW_CHAR", SEPARATISM_YELLOW_CHAR)
 		.value("SEPARATISM_ORANGE_CHAR", SEPARATISM_ORANGE_CHAR)
+		// MOD - START - RI - Epidemic Billboard Severity
+		.value("EPIDEMIC_YELLOW_CHAR", EPIDEMIC_YELLOW_CHAR)
+		// MOD - END - RI - Epidemic Billboard Severity
 		.value("MAX_NUM_SYMBOLS", MAX_NUM_SYMBOLS)
 		;
 

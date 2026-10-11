@@ -230,6 +230,12 @@ public:
 	int getVoteOutcome(int /*VoteTypes*/ eIndex);
 
 	int getReligionGameTurnFounded(int /*ReligionTypes*/ eIndex);
+	// MOD - START - RI - Religion Rework
+	int getReligionGlobalZeal(int /*ReligionTypes*/ eIndex);
+	int getReligionGlobalDevotion(int /*ReligionTypes*/ eIndex);
+	int getSecularization();
+	int getSecularizationZealPercent();
+	// MOD - END - RI - Religion Rework
 	bool isReligionFounded(int /*ReligionTypes*/ eIndex);
 	bool isReligionSlotTaken(int /*ReligionTypes*/ eIndex);
 	int getCorporationGameTurnFounded(int /*CorporationTypes*/ eIndex);

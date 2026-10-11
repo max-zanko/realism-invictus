@@ -15038,6 +15038,13 @@ bool CvUnitAI::AI_spreadReligion()
 		}
 	}
 
+	// MOD - START - RI - Religion Rework
+	// Foreign spread of a non-state religion only pays through its shrine's gold.
+	CvCity* pReligionHolyCity = GC.getGameINLINE().getHolyCity(eReligion);
+	bool bOwnShrine = (pReligionHolyCity != NULL && pReligionHolyCity->getOwnerINLINE() == getOwnerINLINE() && pReligionHolyCity->hasShrine(eReligion));
+	bool bForeignSpreadWorthwhile = (eReligion == kOwner.getStateReligion()) ? bHasHolyCity : bOwnShrine;
+	// MOD - END - RI - Religion Rework
+
 	int iBestValue = 0;
 	CvPlot* pBestPlot = NULL;
 	CvPlot* pBestSpreadPlot = NULL;
@@ -15053,7 +15060,8 @@ bool CvUnitAI::AI_spreadReligion()
 
 			if (kLoopPlayer.getTeam() != getTeam() && canEnterTerritory(kLoopPlayer.getTeam()))
 			{
-				if (bHasHolyCity)
+				//if (bHasHolyCity)
+				if (bForeignSpreadWorthwhile) // MOD - RI - Religion Rework
 				{
 					iPlayerMultiplierPercent = 100;
 					if (!bCultureVictory || (eReligion == kOwner.getStateReligion()))
@@ -15127,6 +15135,8 @@ bool CvUnitAI::AI_spreadReligion()
 										iValue *= iPlayerMultiplierPercent;
 										iValue /= 100;
 										
+										// MOD - START - RI - Religion Rework
+										/* BtS religion-count preference, replaced by the real chance of success
 										int iCityReligionCount = pLoopCity->getReligionCount();
 										int iReligionCountFactor = iCityReligionCount;
 
@@ -15156,6 +15166,32 @@ bool CvUnitAI::AI_spreadReligion()
 										}
 
 										iValue /= iReligionCountFactor;
+										*/
+										int iSpreadChance = getSpreadReligionChance(eReligion, pLoopCity);
+										iValue = (iSpreadChance < GC.getDefineINT("RELIGION_AI_MISSIONARY_MIN_CHANCE")) ? 0 : iValue * iSpreadChance / 100;
+
+										// Our team's cities: follow the city owner's religious civics.
+										if (kLoopPlayer.getTeam() == kOwner.getTeam())
+										{
+											int iNonStateHappiness = kLoopPlayer.getNonStateReligionHappiness();
+											if (eReligion == kLoopPlayer.getStateReligion())
+											{
+												// Single-religion civics: bring the state religion to cities held by another faith.
+												if (iNonStateHappiness < 0 && pLoopCity->getReligionCount() > 0)
+												{
+													iValue *= 2;
+												}
+											}
+											else if (iNonStateHappiness < 0)
+											{
+												iValue = 0; // an extra religion here costs happiness
+											}
+											else if (iNonStateHappiness > 0)
+											{
+												iValue *= 2; // Free Religion: every extra religion is worth happiness
+											}
+										}
+										// MOD - END - RI - Religion Rework
 
 										FAssert(iPathTurns > 0);
 										
@@ -15558,6 +15594,8 @@ bool CvUnitAI::AI_spreadReligionAirlift()
 
 							iValue = (7 + (pLoopCity->getPopulation() * 4));
 							
+							// MOD - START - RI - Religion Rework
+							/* BtS religion-count preference, replaced by the real chance of success (as in AI_spreadReligion)
 							int iCityReligionCount = pLoopCity->getReligionCount();
 							int iReligionCountFactor = iCityReligionCount;
 
@@ -15573,6 +15611,10 @@ bool CvUnitAI::AI_spreadReligionAirlift()
 							}
 							
 							iValue /= iReligionCountFactor;
+							*/
+							int iSpreadChance = getSpreadReligionChance(eReligion, pLoopCity);
+							iValue = (iSpreadChance < GC.getDefineINT("RELIGION_AI_MISSIONARY_MIN_CHANCE")) ? 0 : iValue * iSpreadChance / 100;
+							// MOD - END - RI - Religion Rework
 							if (iValue > iBestValue)
 							{
 								iBestValue = iValue;

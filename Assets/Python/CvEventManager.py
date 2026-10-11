@@ -1352,38 +1352,7 @@ class CvEventManager:
 				popupInfo.setText(u"showWonderMovie")
 				popupInfo.addPopup(iFounder)
 		
-		# Religion shock ##
-		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_RELIGION_SHOCK):
-			iLatestDate = float(CyGame().getEstimateEndTurn()) / 5
-			iShockDistanceModifier = gc.getGame().getGameTurn() * 100 / iLatestDate
-			if iShockDistanceModifier > 100: 
-				iShockDistanceModifier = 100
-			iShockMaxDistance = CyMap().getGridWidth() / 10
-			iShockDistance = iShockMaxDistance * iShockDistanceModifier / 100
-			print ("Religion shock: shock distance " + str(iShockDistance))
-			
-			for iPlayerX in xrange(gc.getMAX_CIV_PLAYERS()):
-				pPlayerX = gc.getPlayer(iPlayerX)
-				if pPlayerX.isAlive():
-					(loopCity, iter) = pPlayerX.firstCity(False)
-					while(loopCity):
-						rangeX = abs(loopCity.getX() - gc.getGame().getHolyCity(iReligion).getX())
-						rangeY = abs(loopCity.getY() - gc.getGame().getHolyCity(iReligion).getY())
-						if rangeX == 0 and rangeY == 0:
-							return
-						if rangeX**2 + rangeY**2 < iShockDistance**2 * 2:
-							print ("X range = " + str(rangeX))
-							print ("Y range = " + str(rangeY))
-							print (str(rangeX**2 + rangeY**2) + " should be less than " + str(iShockDistance**2 * 2))
-							for iReligionX in xrange(gc.getNumReligionInfos()):
-								if loopCity.isHasReligion(iReligionX) and not loopCity.isHolyCityByType(iReligionX):
-									loopCity.setHasReligion(iReligionX,false,true,true)
-									if pPlayerX.isHuman():
-										CityName = loopCity.getName()
-										ReligionName = gc.getReligionInfo(iReligion).getDescription()
-										CyInterface().addMessage(iPlayerX,False,15,CyTranslator().getText("TXT_KEY_RELIGION_SHOCK",(CityName,ReligionName)),'',0,'Art/Interface/Buttons/General/warning_popup.dds',ColorTypes(gc.getInfoTypeForString("COLOR_RED")), loopCity.getX(), loopCity.getY(), True,True)
-									print ("Religion shock: religion purged from " + loopCity.getName())
-						(loopCity, iter) = pPlayerX.nextCity(iter, False)
+		# Religion shock moved to the DLL: CvGame::doReligionShock (RI - Religion Rework)
 		
 		if (not self.__LOG_RELIGION):
 			return

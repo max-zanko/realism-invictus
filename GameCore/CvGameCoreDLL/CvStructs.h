@@ -51,6 +51,36 @@ struct IDInfo
 	}
 };
 
+// MOD - START - RI - Religion Rework
+// The terms behind a city's Zeal or Devotion for one religion. Filled by
+// CvCity::getReligionZeal/getReligionDevotion so tooltips show exactly what the rolls use.
+// The modifiers are percentages, summed and applied to iGlobal, then Secularization (Zeal only).
+// Zeal leaves the devotion-only terms at 0.
+struct ReligionStatBreakdown
+{
+	int iGlobal;
+	int iPlayerModifier;
+	int iBuildingModifier;
+	int iHolyCityModifier;
+	int iStateReligionModifier;
+	int iPopulationModifier;
+	int iEstablishmentModifier;
+	int iTemporaryModifier;
+	int iTotal;
+	// How iGlobal and iPlayerModifier break down, for tooltips
+	int iCanon;					// the religion's base value
+	int iTechBase;				// base points from our techs (state religion only)
+	int iReligionWideModifier;	// % from shrines, religious wonders, the founding bonus
+	int iSecularizationPercent;	// % of Zeal left after Secularization (100 for Devotion)
+	int iCivicModifier;			// part of iPlayerModifier from civics
+	int iTraitModifier;			// part of iPlayerModifier from traits
+
+	ReligionStatBreakdown() : iGlobal(0), iPlayerModifier(0), iBuildingModifier(0), iHolyCityModifier(0),
+		iStateReligionModifier(0), iPopulationModifier(0), iEstablishmentModifier(0), iTemporaryModifier(0), iTotal(0),
+		iCanon(0), iTechBase(0), iReligionWideModifier(0), iSecularizationPercent(100), iCivicModifier(0), iTraitModifier(0) {}
+};
+// MOD - END - RI - Religion Rework
+
 struct GameTurnInfo				// Exposed to Python
 {
 	int iMonthIncrement;

@@ -37,6 +37,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>RELIGION_JUDAISM</HolyCity>
 			<ReligionType>RELIGION_JUDAISM</ReligionType>
+			<iGlobalReligionZeal>25</iGlobalReligionZeal>
+			<iGlobalReligionDevotion>25</iGlobalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>RELIGION_JUDAISM</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -250,6 +252,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>RELIGION_TAOISM</HolyCity>
 			<ReligionType>RELIGION_TAOISM</ReligionType>
+			<iGlobalReligionZeal>25</iGlobalReligionZeal>
+			<iGlobalReligionDevotion>25</iGlobalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>RELIGION_TAOISM</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -463,6 +467,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>RELIGION_SOLAR_CULT</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iGlobalReligionZeal>25</iGlobalReligionZeal>
+			<iGlobalReligionDevotion>25</iGlobalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>RELIGION_SOLAR_CULT</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -676,6 +682,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>RELIGION_SOLAR_CULT</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iGlobalReligionZeal>25</iGlobalReligionZeal>
+			<iGlobalReligionDevotion>25</iGlobalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>RELIGION_SOLAR_CULT</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -889,6 +897,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>RELIGION_SOLAR_CULT</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iGlobalReligionZeal>25</iGlobalReligionZeal>
+			<iGlobalReligionDevotion>25</iGlobalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>RELIGION_SOLAR_CULT</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -1102,6 +1112,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>RELIGION_SOLAR_CULT</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iGlobalReligionZeal>25</iGlobalReligionZeal>
+			<iGlobalReligionDevotion>25</iGlobalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>RELIGION_SOLAR_CULT</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -1315,6 +1327,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>RELIGION_ZOROASTRIANISM</HolyCity>
 			<ReligionType>RELIGION_ZOROASTRIANISM</ReligionType>
+			<iGlobalReligionZeal>25</iGlobalReligionZeal>
+			<iGlobalReligionDevotion>25</iGlobalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>RELIGION_ZOROASTRIANISM</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -1528,6 +1542,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>RELIGION_BUDDHISM</HolyCity>
 			<ReligionType>RELIGION_BUDDHISM</ReligionType>
+			<iGlobalReligionZeal>25</iGlobalReligionZeal>
+			<iGlobalReligionDevotion>25</iGlobalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>RELIGION_BUDDHISM</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -1741,6 +1757,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>RELIGION_HINDUISM</HolyCity>
 			<ReligionType>RELIGION_HINDUISM</ReligionType>
+			<iGlobalReligionZeal>25</iGlobalReligionZeal>
+			<iGlobalReligionDevotion>25</iGlobalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>RELIGION_HINDUISM</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -1954,6 +1972,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>RELIGION_CHRISTIANITY</HolyCity>
 			<ReligionType>RELIGION_CHRISTIANITY</ReligionType>
+			<iGlobalReligionZeal>25</iGlobalReligionZeal>
+			<iGlobalReligionDevotion>25</iGlobalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>RELIGION_CHRISTIANITY</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -2167,6 +2187,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>RELIGION_ISLAM</HolyCity>
 			<ReligionType>RELIGION_ISLAM</ReligionType>
+			<iGlobalReligionZeal>25</iGlobalReligionZeal>
+			<iGlobalReligionDevotion>25</iGlobalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>RELIGION_ISLAM</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -2385,6 +2407,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_ORTHODOXY</ReligionType>
+			<iGlobalReligionDevotion>25</iGlobalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -2591,6 +2614,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_JUDAISM</ReligionType>
+			<iGlobalReligionDevotion>25</iGlobalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -2804,6 +2828,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_CHRISTIANITY</ReligionType>
+			<iGlobalReligionDevotion>25</iGlobalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -3027,6 +3052,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_ISLAM</ReligionType>
+			<iGlobalReligionDevotion>25</iGlobalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -3234,6 +3260,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_HINDUISM</ReligionType>
+			<iGlobalReligionDevotion>25</iGlobalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -3440,6 +3467,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_BUDDHISM</ReligionType>
+			<iGlobalReligionDevotion>25</iGlobalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -3651,6 +3679,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_ZOROASTRIANISM</ReligionType>
+			<iGlobalReligionDevotion>25</iGlobalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -3870,6 +3899,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iGlobalReligionDevotion>25</iGlobalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -4076,6 +4106,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iGlobalReligionDevotion>25</iGlobalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -4282,6 +4313,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iGlobalReligionDevotion>25</iGlobalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -4488,6 +4520,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iGlobalReligionDevotion>25</iGlobalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -4694,6 +4727,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_TAOISM</ReligionType>
+			<iGlobalReligionDevotion>25</iGlobalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -4906,6 +4940,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_ZOROASTRIANISM</ReligionType>
+			<iGlobalReligionZeal>25</iGlobalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -5148,6 +5183,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_CHRISTIANITY</ReligionType>
+			<iGlobalReligionZeal>25</iGlobalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -5390,6 +5426,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_BUDDHISM</ReligionType>
+			<iGlobalReligionZeal>25</iGlobalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -5630,6 +5667,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_TAOISM</ReligionType>
+			<iGlobalReligionZeal>25</iGlobalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -5870,6 +5908,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_JUDAISM</ReligionType>
+			<iGlobalReligionZeal>25</iGlobalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -6106,6 +6145,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_HINDUISM</ReligionType>
+			<iGlobalReligionZeal>25</iGlobalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -6334,6 +6374,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iGlobalReligionZeal>25</iGlobalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -6570,6 +6611,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iGlobalReligionZeal>25</iGlobalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -6806,6 +6848,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iGlobalReligionZeal>25</iGlobalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -7042,6 +7085,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iGlobalReligionZeal>25</iGlobalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -7278,6 +7322,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_ORTHODOXY</ReligionType>
+			<iGlobalReligionZeal>25</iGlobalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -7518,6 +7563,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_ISLAM</ReligionType>
+			<iGlobalReligionZeal>25</iGlobalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -20304,7 +20350,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_SANKORE</ArtDefineTag>
 			<MovieDefineTag>ART_DEF_MOVIE_UNIVERSITY_SANKORE</MovieDefineTag>
 			<PrereqAndTechs>
-				<TechType>TECH_PAPER</TechType>
+				<TechType>TECH_ALGEBRA_GEOMETRY</TechType>
 				<TechType>TECH_THEOCRACY</TechType>
 			</PrereqAndTechs>
 			<PrereqAndCivics/>

@@ -529,6 +529,25 @@ void CvTechGraphPanel::update(CivilizationTypes eCivilization, PlayerTypes ePlay
 		m_aIcons.push_back(CvTechGraphIcon(ARTFILEMGR.getInterfaceArtInfo("INTERFACE_TECH_HAPPINESS")->getPath(), WIDGET_HELP_HAPPINESS_RATE, m_eTech, -1, false, false));
 	}
 
+	// MOD - START - RI - Religion Rework
+	if (kTech.getReligionBaseZeal() != 0)
+	{
+		m_aIcons.push_back(CvTechGraphIcon(ARTFILEMGR.getInterfaceArtInfo("INTERFACE_TECH_RELIGION_ZEAL")->getPath(), WIDGET_HELP_RELIGION_TECH, m_eTech, RELIGION_TECH_ICON_ZEAL, false, false));
+	}
+	if (kTech.getReligionBaseDevotion() != 0)
+	{
+		m_aIcons.push_back(CvTechGraphIcon(ARTFILEMGR.getInterfaceArtInfo("INTERFACE_TECH_RELIGION_DEVOTION")->getPath(), WIDGET_HELP_RELIGION_TECH, m_eTech, RELIGION_TECH_ICON_DEVOTION, false, false));
+	}
+	if (kTech.getEmptyCityResistanceModifier() != 0 || kTech.getEmptyCityPressureModifier() != 0)
+	{
+		m_aIcons.push_back(CvTechGraphIcon(ARTFILEMGR.getInterfaceArtInfo("INTERFACE_TECH_RELIGION_PAGAN")->getPath(), WIDGET_HELP_RELIGION_TECH, m_eTech, RELIGION_TECH_ICON_PAGAN, false, false));
+	}
+	if (kTech.getSecularization() != 0)
+	{
+		m_aIcons.push_back(CvTechGraphIcon(ARTFILEMGR.getInterfaceArtInfo("INTERFACE_TECH_RELIGION_SECULARIZATION")->getPath(), WIDGET_HELP_RELIGION_TECH, m_eTech, RELIGION_TECH_ICON_SECULARIZATION, false, false));
+	}
+	// MOD - END - RI - Religion Rework
+
 	// Free Techs
 	if (kTech.getFirstFreeTechs() > 0)
 	{

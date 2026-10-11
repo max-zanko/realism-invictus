@@ -57,7 +57,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -683,7 +683,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -1302,7 +1302,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>0</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-1</iDifferentIdeologyAttitudeChangeLimit>
@@ -1921,7 +1921,7 @@
 			<iSameReligionAttitudeChangeLimit>2</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -2545,7 +2545,7 @@
 			<iSameReligionAttitudeChangeLimit>2</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -3163,7 +3163,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-3</iDifferentIdeologyAttitudeChangeLimit>
@@ -3791,7 +3791,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -4417,7 +4417,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -5036,7 +5036,7 @@
 			<iSameReligionAttitudeChangeLimit>2</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -5654,7 +5654,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -6248,7 +6248,7 @@
 			<iSameReligionAttitudeChangeLimit>7</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -6873,7 +6873,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -7476,7 +7476,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-3</iDifferentIdeologyAttitudeChangeLimit>
@@ -8091,7 +8091,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -8706,7 +8706,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -9332,7 +9332,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -9954,7 +9954,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -10573,7 +10573,7 @@
 			<iSameReligionAttitudeChangeLimit>2</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -11189,7 +11189,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -11817,7 +11817,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -12447,7 +12447,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -13069,7 +13069,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -13680,7 +13680,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -14304,7 +14304,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -14919,7 +14919,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -15538,7 +15538,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -16157,7 +16157,7 @@
 			<iSameReligionAttitudeChangeLimit>7</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -16792,7 +16792,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -17412,7 +17412,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -18027,7 +18027,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -18653,7 +18653,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -20093,7 +20093,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>0</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-1</iDifferentIdeologyAttitudeChangeLimit>
@@ -20715,7 +20715,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -21330,7 +21330,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -21958,7 +21958,7 @@
 			<iSameReligionAttitudeChangeLimit>1</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -23192,7 +23192,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-3</iDifferentIdeologyAttitudeChangeLimit>
@@ -23820,7 +23820,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -24437,7 +24437,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -25048,7 +25048,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -25668,7 +25668,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>0</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-1</iDifferentIdeologyAttitudeChangeLimit>
@@ -26292,7 +26292,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -26912,7 +26912,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -27527,7 +27527,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -28142,7 +28142,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -28757,7 +28757,7 @@
 			<iSameReligionAttitudeChangeLimit>2</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -29375,7 +29375,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -29944,7 +29944,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -30559,7 +30559,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -31178,7 +31178,7 @@
 			<iSameReligionAttitudeChangeLimit>2</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -31804,7 +31804,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -32430,7 +32430,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -33053,7 +33053,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -33672,7 +33672,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -34289,7 +34289,7 @@
 			<iSameReligionAttitudeChangeLimit>7</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -34924,7 +34924,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -35555,7 +35555,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -36183,7 +36183,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -36818,7 +36818,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -37448,7 +37448,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -38044,7 +38044,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>0</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-3</iDifferentIdeologyAttitudeChangeLimit>
@@ -38670,7 +38670,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -39293,7 +39293,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -39912,7 +39912,7 @@
 			<iSameReligionAttitudeChangeLimit>2</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -40536,7 +40536,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -41171,7 +41171,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -41797,7 +41797,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -42417,7 +42417,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -43044,7 +43044,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -43675,7 +43675,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -44292,7 +44292,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -44907,7 +44907,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -45531,7 +45531,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -46159,7 +46159,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -46780,7 +46780,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -47404,7 +47404,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -48023,7 +48023,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-3</iDifferentIdeologyAttitudeChangeLimit>
@@ -48651,7 +48651,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -49270,7 +49270,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -49889,7 +49889,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -50506,7 +50506,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -51129,7 +51129,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -51753,7 +51753,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -52391,7 +52391,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -53002,7 +53002,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -53620,7 +53620,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -54248,7 +54248,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -54872,7 +54872,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -55456,7 +55456,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -56083,7 +56083,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -56714,7 +56714,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-3</iDifferentIdeologyAttitudeChangeLimit>
@@ -57349,7 +57349,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -57981,7 +57981,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -58611,7 +58611,7 @@
 			<iSameReligionAttitudeChangeLimit>7</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -59239,7 +59239,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -59854,7 +59854,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -60493,7 +60493,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>0</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-1</iDifferentIdeologyAttitudeChangeLimit>
@@ -61083,7 +61083,7 @@
 			<iSameReligionAttitudeChangeLimit>7</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -61690,7 +61690,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -62302,7 +62302,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -62911,7 +62911,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-2</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -63535,7 +63535,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -64156,7 +64156,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -64777,7 +64777,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -65394,7 +65394,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -66017,7 +66017,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -66640,7 +66640,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -67268,7 +67268,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>0</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-1</iDifferentIdeologyAttitudeChangeLimit>
@@ -67866,7 +67866,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -68470,7 +68470,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -69091,7 +69091,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -69718,9 +69718,9 @@
 			<iSameReligionAttitudeChange>5</iSameReligionAttitudeChange>
 			<iSameReligionAttitudeDivisor>10</iSameReligionAttitudeDivisor>
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
-			<iDifferentReligionAttitudeChange>-5</iDifferentReligionAttitudeChange>
+			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -70346,7 +70346,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -70967,7 +70967,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -71586,7 +71586,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -72214,7 +72214,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -72834,7 +72834,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -73451,7 +73451,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -74070,7 +74070,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-3</iDifferentIdeologyAttitudeChangeLimit>
@@ -74693,7 +74693,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -75312,7 +75312,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -75927,7 +75927,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -76566,7 +76566,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -77185,7 +77185,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-3</iDifferentIdeologyAttitudeChangeLimit>
@@ -77807,7 +77807,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -78426,7 +78426,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -79039,7 +79039,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -79654,7 +79654,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -80278,7 +80278,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -80893,7 +80893,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -81487,7 +81487,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -82106,7 +82106,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -82734,7 +82734,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -83349,7 +83349,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -83969,7 +83969,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -84589,7 +84589,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -85215,7 +85215,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -85843,7 +85843,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -86463,7 +86463,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-3</iDifferentIdeologyAttitudeChangeLimit>
@@ -87091,7 +87091,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -87713,7 +87713,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -88337,7 +88337,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -88948,7 +88948,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -89572,7 +89572,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -90188,7 +90188,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -90812,7 +90812,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -91451,7 +91451,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -92075,7 +92075,7 @@
 			<iSameReligionAttitudeChangeLimit>2</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -92699,7 +92699,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -93316,7 +93316,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -93931,7 +93931,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -94563,7 +94563,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -95191,7 +95191,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -95811,7 +95811,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -96431,7 +96431,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -97025,7 +97025,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -97619,7 +97619,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -98861,7 +98861,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -99496,7 +99496,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -100127,7 +100127,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -100743,7 +100743,7 @@
 			<iSameReligionAttitudeChangeLimit>2</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-3</iDifferentIdeologyAttitudeChangeLimit>
@@ -101366,7 +101366,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -101977,7 +101977,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -102599,7 +102599,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -103214,7 +103214,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -103838,7 +103838,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -104470,7 +104470,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -105089,7 +105089,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -105715,7 +105715,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -106336,7 +106336,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -106957,7 +106957,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -107577,7 +107577,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -108188,7 +108188,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>0</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-1</iDifferentIdeologyAttitudeChangeLimit>
@@ -108811,7 +108811,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -109439,7 +109439,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -110065,7 +110065,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -110684,7 +110684,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-2</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -111304,7 +111304,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -111932,7 +111932,7 @@
 			<iSameReligionAttitudeChangeLimit>2</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -112558,7 +112558,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -113183,7 +113183,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -113804,7 +113804,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -114426,7 +114426,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -115041,7 +115041,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -115656,7 +115656,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -116284,7 +116284,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -116903,7 +116903,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -117531,7 +117531,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -118146,7 +118146,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -118765,7 +118765,7 @@
 			<iSameReligionAttitudeChangeLimit>2</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -119383,7 +119383,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>0</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-1</iDifferentIdeologyAttitudeChangeLimit>
@@ -120009,7 +120009,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -120631,7 +120631,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -121250,7 +121250,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -121868,7 +121868,7 @@
 			<iSameReligionAttitudeChangeLimit>2</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>0</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-1</iDifferentIdeologyAttitudeChangeLimit>
@@ -122493,7 +122493,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -123116,7 +123116,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -123742,7 +123742,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -124370,7 +124370,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -125004,7 +125004,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>0</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-1</iDifferentIdeologyAttitudeChangeLimit>
@@ -125598,7 +125598,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -126220,7 +126220,7 @@
 			<iSameReligionAttitudeChangeLimit>7</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -126835,7 +126835,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -127457,7 +127457,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -128074,7 +128074,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -128697,7 +128697,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -129321,7 +129321,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-3</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-3</iDifferentIdeologyAttitudeChangeLimit>
@@ -129940,7 +129940,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -130560,7 +130560,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -131163,7 +131163,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -131779,7 +131779,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -132398,7 +132398,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>0</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-1</iDifferentIdeologyAttitudeChangeLimit>
@@ -133030,7 +133030,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -133654,7 +133654,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -134282,7 +134282,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -134906,7 +134906,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -135534,7 +135534,7 @@
 			<iSameReligionAttitudeChangeLimit>2</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -136164,7 +136164,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -136779,7 +136779,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -137402,7 +137402,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -138017,7 +138017,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -138597,7 +138597,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -139228,7 +139228,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -139847,7 +139847,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -140466,7 +140466,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -141075,7 +141075,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -141702,7 +141702,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -142324,7 +142324,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -142959,7 +142959,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -143578,7 +143578,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -144191,7 +144191,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>0</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-1</iDifferentIdeologyAttitudeChangeLimit>
@@ -144819,7 +144819,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -145447,7 +145447,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -146047,7 +146047,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>0</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-1</iDifferentIdeologyAttitudeChangeLimit>
@@ -146669,7 +146669,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -147297,7 +147297,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -147925,7 +147925,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -148551,7 +148551,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -149170,7 +149170,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -149796,7 +149796,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -150423,7 +150423,7 @@
 			<iSameReligionAttitudeChangeLimit>7</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -151045,7 +151045,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -151654,7 +151654,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -152265,7 +152265,7 @@
 			<iSameReligionAttitudeChangeLimit>7</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -152892,7 +152892,7 @@
 			<iSameReligionAttitudeChangeLimit>7</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -153519,7 +153519,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -154132,7 +154132,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -154752,7 +154752,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -155368,7 +155368,7 @@
 			<iSameReligionAttitudeChangeLimit>2</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -155991,7 +155991,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -156606,7 +156606,7 @@
 			<iSameReligionAttitudeChangeLimit>6</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -157221,7 +157221,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -157836,7 +157836,7 @@
 			<iSameReligionAttitudeChangeLimit>2</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -158466,7 +158466,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -159098,7 +159098,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -159728,7 +159728,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -160339,7 +160339,7 @@
 			<iSameReligionAttitudeChangeLimit>2</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -160973,7 +160973,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -161588,7 +161588,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -162805,7 +162805,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-3</iDifferentIdeologyAttitudeChangeLimit>
@@ -163424,7 +163424,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -164045,7 +164045,7 @@
 			<iSameReligionAttitudeChangeLimit>2</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -164663,7 +164663,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -165285,7 +165285,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -165900,7 +165900,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -166511,7 +166511,7 @@
 			<iSameReligionAttitudeChangeLimit>2</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -167130,7 +167130,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -167741,7 +167741,7 @@
 			<iSameReligionAttitudeChangeLimit>2</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>0</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-1</iDifferentIdeologyAttitudeChangeLimit>
@@ -168372,7 +168372,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -168987,7 +168987,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -169611,7 +169611,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -170235,7 +170235,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -170866,7 +170866,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -171490,7 +171490,7 @@
 			<iSameReligionAttitudeChangeLimit>5</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -172118,7 +172118,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-3</iDifferentIdeologyAttitudeChangeLimit>
@@ -172736,7 +172736,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -173347,7 +173347,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -173966,7 +173966,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -174590,7 +174590,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -175209,7 +175209,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -175828,7 +175828,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -176447,7 +176447,7 @@
 			<iSameReligionAttitudeChangeLimit>7</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-3</iDifferentIdeologyAttitudeChangeLimit>
@@ -177074,7 +177074,7 @@
 			<iSameReligionAttitudeChangeLimit>7</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-2</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -177689,7 +177689,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-2</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -178309,7 +178309,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -178881,7 +178881,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -179509,7 +179509,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -180124,7 +180124,7 @@
 			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -180755,7 +180755,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -181379,7 +181379,7 @@
 			<iSameReligionAttitudeChangeLimit>1</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>0</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -181987,7 +181987,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -182607,7 +182607,7 @@
 			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -183233,7 +183233,7 @@
 			<iSameReligionAttitudeChangeLimit>7</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>
@@ -183863,7 +183863,7 @@
 			<iSameReligionAttitudeChangeLimit>7</iSameReligionAttitudeChangeLimit>
 			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
-			<iDifferentReligionAttitudeChangeLimit>-5</iDifferentReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
 			<iDifferentIdeologyAttitudeDivisor>-5</iDifferentIdeologyAttitudeDivisor>
 			<iDifferentIdeologyAttitudeChangeLimit>-2</iDifferentIdeologyAttitudeChangeLimit>

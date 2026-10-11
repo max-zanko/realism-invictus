@@ -2054,9 +2054,7 @@
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_SACRED</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
-			<PrereqAndTechs>
-				<TechType>TECH_THEOCRACY</TechType>
-			</PrereqAndTechs>
+			<PrereqAndTechs/>
 			<PrereqAndCivics>
 				<CivicType>CIVIC_THEOCRACY</CivicType>
 			</PrereqAndCivics>

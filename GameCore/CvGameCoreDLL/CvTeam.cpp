@@ -8027,6 +8027,12 @@ void CvTeam::processTech(TechTypes eTech, int iChange)
 	{
 		if (GET_PLAYER((PlayerTypes)iI).getTeam() == getID())
 		{
+			// MOD - START - RI - Religion Rework
+			GET_PLAYER((PlayerTypes)iI).changeReligionBaseZealChange(kTech.getReligionBaseZeal() * iChange);
+			GET_PLAYER((PlayerTypes)iI).changeReligionBaseDevotionChange(kTech.getReligionBaseDevotion() * iChange);
+			GET_PLAYER((PlayerTypes)iI).changeEmptyCityResistanceModifier(kTech.getEmptyCityResistanceModifier() * iChange);
+			GET_PLAYER((PlayerTypes)iI).changeEmptyCityPressureModifier(kTech.getEmptyCityPressureModifier() * iChange);
+			// MOD - END - RI - Religion Rework
 			GET_PLAYER((PlayerTypes)iI).updateCorporation();
 		}
 	}

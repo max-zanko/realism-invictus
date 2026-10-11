@@ -1,7 +1,10 @@
 // smcpoc: New implementation file; see comment in header.
 #include "CvGameCoreDLL.h"
 #include "SelfMod.h"
+#include "CvArtFileMgr.h" // MOD - RI - Per-font-size GameFont
+#include "CvInfos.h"
 #include "CvDLLInterfaceIFaceBase.h"
+#include "CvDLLEngineIFaceBase.h" // MOD - RI - Wall Outline Smoothing (GetHeightmapZ)
 #include "CvBugOptions.h"	// getBugOptionINT — render tuning read from BUG options
 // This should arguably go in CvGameCoreDLL.h instead ...
 #include <algorithm>
@@ -55,6 +58,55 @@ namespace {
 }
 // MOD - END - RI - Runtime-patch kill switches
 
+// MOD - START - RI - BUG settings INI reader (shared)
+/*	Reads a BUG settings INI (<My Documents>\My Games\Beyond the Sword\Realism\Settings\<szFile>) into a
+	key->value map, for settings the DLL needs before BUG's Python option store is up (front-end, startup
+	patches). Sections and comments are ignored. Same caveats as before: app folder and mod name hardcoded,
+	CvAltRoot not honoured; a missing file leaves the map empty so callers use their defaults.
+	Factored out of readRenderIni (render tuning), which now calls it. */
+static void readBugSettingsIni(const char* szFile, std::map<CvString, CvString>& out)
+{
+	typedef HRESULT (__stdcall *FN_SHGetFolderPathA)(HWND, int, HANDLE, DWORD, char*);
+	HMODULE hShell = LoadLibraryA("shell32.dll");
+	if (!hShell) return;
+	FN_SHGetFolderPathA pGet = reinterpret_cast<FN_SHGetFolderPathA>(
+		GetProcAddress(hShell, "SHGetFolderPathA"));
+	char docs[MAX_PATH]; docs[0] = 0;
+	// CSIDL_PERSONAL = 0x0005 (My Documents); SHGFP_TYPE_CURRENT = 0.
+	bool bGot = (pGet && pGet(NULL, 0x0005, NULL, 0, docs) >= 0 && docs[0]);
+	FreeLibrary(hShell);
+	if (!bGot) return;
+
+	char path[MAX_PATH * 2];
+	_snprintf(path, sizeof(path) - 1,
+		"%s\\My Games\\Beyond the Sword\\Realism\\Settings\\%s", docs, szFile);
+	path[sizeof(path) - 1] = 0;
+
+	FILE* fp = fopen(path, "r");
+	if (!fp) return;
+	char line[512];
+	while (fgets(line, sizeof(line), fp))
+	{
+		char* p = line;
+		while (*p == ' ' || *p == '\t') ++p;
+		if (*p == '#' || *p == '[' || *p == '\r' || *p == '\n' || *p == 0) continue;
+		char* eq = strchr(p, '=');
+		if (!eq) continue;
+		// key = trim(left), val = trim(right)
+		char* kEnd = eq;
+		while (kEnd > p && (kEnd[-1] == ' ' || kEnd[-1] == '\t')) --kEnd;
+		char* v = eq + 1;
+		while (*v == ' ' || *v == '\t') ++v;
+		char* vEnd = v + strlen(v);
+		while (vEnd > v && (vEnd[-1] == ' ' || vEnd[-1] == '\t' ||
+			vEnd[-1] == '\r' || vEnd[-1] == '\n')) --vEnd;
+		*kEnd = 0; *vEnd = 0;
+		out[CvString(p)] = CvString(v);
+	}
+	fclose(fp);
+}
+// MOD - END - RI - BUG settings INI reader (shared)
+
 Civ4BeyondSwordMods::Civ4BeyondSwordMods()
 	: m_bPlotIndicatorSizePatched(false)
 	, m_bAirMissionOpacityPatched(false)
@@ -66,6 +118,7 @@ Civ4BeyondSwordMods::Civ4BeyondSwordMods()
 	, m_bBridgeRouteTypePatched(false)
 	, m_bWASDScrollPatched(false)
 	, m_bTableRowHeightPatched(false)
+	, m_bCityBillboardWidthPatched(false) // MOD - RI - City Billboard Width
 	, m_pToolTipWidthOperand(NULL)
 	, m_pPopupXMarginOperand(NULL)
 	, m_pPopupHeaderFontOperand(NULL)
@@ -79,6 +132,7 @@ Civ4BeyondSwordMods::Civ4BeyondSwordMods()
 	, m_bMessageBulletPatched(false)
 	, m_bCameraMaxDistancePatched(false) // MOD - RI - Map-centering camera distance
 	, m_bPediaAmphibModelOrderPatched(false) // MOD - RI - Pedia coastal model order
+	, m_bWallOutlinePatched(false) // MOD - RI - Wall Outline Smoothing
 {
 }
 
@@ -1195,6 +1249,336 @@ public:
 };
 // MOD - END - RI - Map-centering camera distance
 
+// MOD - START - RI - City Billboard Width
+/*	GFC city billboards (CITY_BILLBOARDS fScale < 0) render the name/production text into a
+	128x32 offscreen texture mapped onto a centred quad {-60,+60,16,-16} (world units, ~1 unit per
+	texture pixel); the whole billboard (bar model + every text node attached to it) gets a fixed
+	model scale of 2.0. Sites (V1):
+	  0x004358ED: 8D 4C 24 24 51 50  C7 44 24 2C <w32>  C7 44 24 30 <h32>  E8 ; text-wrapper w,h -> CALL FUN_00432c70
+	  0x004356DD: C7 44 24 24 <w32>  C7 44 24 28 <h32>  8B 11 50 FF 12      ; render-target w,h -> vtable slot 0 (FUN_0064eb80)
+	  0x00435436: C7 44 24 38 <-hw>  C7 44 24 3C <+hw>  C7 44 24 40 <+hh>  C7 44 24 44 <-hh>  C7 44 24 18 (1.0) ; quad
+	  0x00433F46: DD 05 <abs32>  8D 78 30 D9 E1 B9 09 00 00 00 ; FLD qword [2.0] -> FSTP model+0x60 (FUN_00433930)
+	The 2.0 constant (0x00B16858) is shared by 9 EXE sites, so the FLD operand is repointed at our own double
+	instead of patching the constant. Per UI font size (scale s): wanted texture W*s x 32*s, model scale 2.0*s.
+	The render target is created at power-of-two sizes (a 384x48 request came out shrunk by 0.75 and
+	off-centre in-game), so the texture is rounded up to the next power of two and the quad is enlarged by
+	the same factor, keeping texels per world unit at the intended value. W / half-width are the
+	Normal-font defines. Immediates/operands are wildcarded, so a repeat apply re-finds the sites. */
+static int nextPowerOfTwo(int i)
+{
+	int iPow = 1;
+	while (iPow < i)
+		iPow <<= 1;
+	return iPow;
+}
+
+static double g_dCityBillboardModelScale = 2.0;
+
+class CityBillboardWidthPatch : RuntimePatch
+{
+public:
+	// iTexPercent: text resolution (follows the UI font); iModelPercent: billboard size (City Billboard Size option).
+	// Text size relative to the bars depends only on the model scale: the texture grows with the font's pixels.
+	CityBillboardWidthPatch(int iTexPercent, int iModelPercent) : m_iScalePercent(iTexPercent), m_iModelPercent(iModelPercent) {}
+
+	void apply() // override
+	{
+		int const iBaseWidth = GC.getDefineINT("CITY_BILLBOARD_TEXTURE_WIDTH");
+		float const fHalfWidth = GC.getDefineFLOAT("CITY_BILLBOARD_HALF_WIDTH");
+		if (iBaseWidth <= 0 || fHalfWidth <= 0.0f || m_iScalePercent <= 0 || m_iModelPercent <= 0)
+		{
+			gDLL->logMsg("SelfMod.log", "CityBillboardWidthPatch: defines missing or invalid, skipped");
+			return;
+		}
+		int const iWantWidth = (iBaseWidth * m_iScalePercent + 50) / 100;
+		int const iWantHeight = (32 * m_iScalePercent + 50) / 100;
+		int const iTexWidth = nextPowerOfTwo(iWantWidth);
+		int const iTexHeight = nextPowerOfTwo(iWantHeight);
+		float const fQuadHalfWidth = fHalfWidth * iTexWidth / iWantWidth;
+		float const fQuadHalfHeight = 16.0f * iTexHeight / iWantHeight;
+		static const byte aTexPattern[] = {
+			0x8D, 0x4C, 0x24, 0x24, 0x51, 0x50,              // LEA ECX,[ESP+24]; PUSH ECX; PUSH EAX
+			0xC7, 0x44, 0x24, 0x2C, 0x00, 0x00, 0x00, 0x00,  // MOV [ESP+2C], <tex width>
+			0xC7, 0x44, 0x24, 0x30, 0x00, 0x00, 0x00, 0x00,  // MOV [ESP+30], <tex height>
+			0xE8 };                                          // CALL FUN_00432c70
+		static const byte aTexMask[] = {
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF };
+		static const byte aTargetPattern[] = {
+			0xC7, 0x44, 0x24, 0x24, 0x00, 0x00, 0x00, 0x00,  // MOV [ESP+24], <render-target width>
+			0xC7, 0x44, 0x24, 0x28, 0x00, 0x00, 0x00, 0x00,  // MOV [ESP+28], <render-target height>
+			0x8B, 0x11, 0x50, 0xFF, 0x12 };                  // MOV EDX,[ECX]; PUSH EAX; CALL [EDX] (FUN_0064eb80)
+		static const byte aTargetMask[] = {
+			0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF };
+		static const byte aQuadPattern[] = {
+			0xC7, 0x44, 0x24, 0x38, 0x00, 0x00, 0x00, 0x00,  // MOV [ESP+38], <-half width>
+			0xC7, 0x44, 0x24, 0x3C, 0x00, 0x00, 0x00, 0x00,  // MOV [ESP+3C], <+half width>
+			0xC7, 0x44, 0x24, 0x40, 0x00, 0x00, 0x00, 0x00,  // MOV [ESP+40], <+half height> (16.0f)
+			0xC7, 0x44, 0x24, 0x44, 0x00, 0x00, 0x00, 0x00,  // MOV [ESP+44], <-half height> (-16.0f)
+			0xC7, 0x44, 0x24, 0x18, 0x00, 0x00, 0x80, 0x3F };// MOV [ESP+18], 1.0f (anchor)
+		static const byte aQuadMask[] = {
+			0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF };
+		static const byte aModelPattern[] = {
+			0xDD, 0x05, 0x00, 0x00, 0x00, 0x00,              // FLD qword [<2.0 constant>]
+			0x8D, 0x78, 0x30,                                // LEA EDI,[EAX+30]
+			0xD9, 0xE1,                                      // FABS
+			0xB9, 0x09, 0x00, 0x00, 0x00 };                  // MOV ECX, 9
+		static const byte aModelMask[] = {
+			0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF,
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF };
+		byte* const pBase = reinterpret_cast<byte*>(0x00435000);
+		int const iRange = 64 * 1024;
+		byte* pTex = findBytes(pBase - iRange, pBase + iRange, aTexPattern, aTexMask, ARRAYSIZE(aTexPattern));
+		byte* pQuad = findBytes(pBase - iRange, pBase + iRange, aQuadPattern, aQuadMask, ARRAYSIZE(aQuadPattern));
+		byte* pTarget = findBytes(pBase - iRange, pBase + iRange, aTargetPattern, aTargetMask, ARRAYSIZE(aTargetPattern));
+		byte* pModel = findBytes(pBase - iRange, pBase + iRange, aModelPattern, aModelMask, ARRAYSIZE(aModelPattern));
+		if (pTex == NULL || pQuad == NULL || pTarget == NULL || pModel == NULL)
+		{
+			gDLL->logMsg("SelfMod.log", "CityBillboardWidthPatch: could not locate texture-size, quad, render-target or model-scale block near 0x00435000");
+			return;
+		}
+		if (!unprotectPage(pTex + 10, 12) || !unprotectPage(pQuad + 4, 28) || !unprotectPage(pTarget + 4, 12)
+				|| !unprotectPage(pModel + 2, 4))
+		{
+			gDLL->logMsg("SelfMod.log", "CityBillboardWidthPatch: unprotectPage FAILED");
+			return;
+		}
+		g_dCityBillboardModelScale = 2.0 * m_iModelPercent / 100.0;
+		*reinterpret_cast<int*>(pTex + 10) = iTexWidth;
+		*reinterpret_cast<int*>(pTex + 18) = iTexHeight;
+		*reinterpret_cast<int*>(pTarget + 4) = iTexWidth;
+		*reinterpret_cast<int*>(pTarget + 12) = iTexHeight;
+		*reinterpret_cast<float*>(pQuad + 4) = -fQuadHalfWidth;
+		*reinterpret_cast<float*>(pQuad + 12) = fQuadHalfWidth;
+		*reinterpret_cast<float*>(pQuad + 20) = fQuadHalfHeight;
+		*reinterpret_cast<float*>(pQuad + 28) = -fQuadHalfHeight;
+		*reinterpret_cast<double**>(pModel + 2) = &g_dCityBillboardModelScale;
+		char szMsg[256];
+		sprintf(szMsg, "CityBillboardWidthPatch: texture scale %d percent, model %d percent, texture %dx%d for %dx%d (wrapper 0x%p, render target 0x%p),"
+				" quad half %.1f x %.1f at 0x%p, model scale %.3f via FLD at 0x%p",
+				m_iScalePercent, m_iModelPercent, iTexWidth, iTexHeight, iWantWidth, iWantHeight, pTex + 10, pTarget + 4,
+				fQuadHalfWidth, fQuadHalfHeight, pQuad + 4, g_dCityBillboardModelScale, pModel);
+		gDLL->logMsg("SelfMod.log", szMsg);
+	}
+
+private:
+	int m_iScalePercent;
+	int m_iModelPercent;
+};
+// MOD - END - RI - City Billboard Width
+
+// MOD - START - RI - Per-font-size GameFont metrics
+/*	FUN_00613260 builds each gamefont's descriptor from hardcoded immediates, copied verbatim into the font
+	object by FUN_007f4bca (+0x0C point size, +0x18/+0x1C/+0x28/+0x2C ints):
+	  V1 0x006132FE (FONTS_GAMEFONT):  16.0f, 25, 22, 17, 5
+	  V1 0x00613328 (FONTS_SMALLFONT): 14.0f, 22, 18, 14, 4
+	Each block is C7 44 24 28 <f32> C7 44 24 34 <i32> C7 44 24 38 <i32> C7 44 24 44 <i32> C7 44 24 48 <i32>;
+	values wildcarded, the big block comes first. With the per-size gamefont files these fixed metrics leave
+	larger glyphs hanging below the baseline, so they are scaled by the same factor as the files. */
+class GameFontMetricsPatch : RuntimePatch
+{
+public:
+	explicit GameFontMetricsPatch(int iScalePercent) : m_iScalePercent(iScalePercent) {}
+
+	void apply() // override
+	{
+		static const byte aPattern[] = {
+			0xC7, 0x44, 0x24, 0x28, 0x00, 0x00, 0x00, 0x00,  // MOV [ESP+28], <point size f32>
+			0xC7, 0x44, 0x24, 0x34, 0x00, 0x00, 0x00, 0x00,  // MOV [ESP+34], <metric>
+			0xC7, 0x44, 0x24, 0x38, 0x00, 0x00, 0x00, 0x00,  // MOV [ESP+38], <metric>
+			0xC7, 0x44, 0x24, 0x44, 0x00, 0x00, 0x00, 0x00,  // MOV [ESP+44], <metric>
+			0xC7, 0x44, 0x24, 0x48, 0x00, 0x00, 0x00, 0x00 };// MOV [ESP+48], <metric>
+		static const byte aMask[] = {
+			0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00 };
+		static const float afPt[2] = { 16.0f, 14.0f };                         // big, small (vanilla)
+		static const int aaiMetric[2][4] = { { 25, 22, 17, 5 }, { 22, 18, 14, 4 } };
+		byte* const pBase = reinterpret_cast<byte*>(0x00613260);
+		byte* p = pBase;
+		for (int iFont = 0; iFont < 2; iFont++)
+		{
+			p = findBytes(p, pBase + 0x200, aPattern, aMask, ARRAYSIZE(aPattern));
+			if (p == NULL || !unprotectPage(p, ARRAYSIZE(aPattern)))
+			{
+				gDLL->logMsg("SelfMod.log", "GameFontMetricsPatch: metric block not found or unprotect failed");
+				return;
+			}
+			*reinterpret_cast<float*>(p + 4) = afPt[iFont] * m_iScalePercent / 100.0f;
+			for (int k = 0; k < 4; k++)
+			{
+				*reinterpret_cast<int*>(p + 12 + 8 * k) = (aaiMetric[iFont][k] * m_iScalePercent + 50) / 100;
+			}
+			char szMsg[200];
+			sprintf(szMsg, "GameFontMetricsPatch: %s block at 0x%p scaled %d percent: %.1f pt, %d/%d/%d/%d",
+					iFont == 0 ? "big" : "small", p, m_iScalePercent, *reinterpret_cast<float*>(p + 4),
+					*reinterpret_cast<int*>(p + 12), *reinterpret_cast<int*>(p + 20),
+					*reinterpret_cast<int*>(p + 28), *reinterpret_cast<int*>(p + 36));
+			gDLL->logMsg("SelfMod.log", szMsg);
+			p += ARRAYSIZE(aPattern);
+		}
+	}
+
+private:
+	int m_iScalePercent;
+};
+// MOD - END - RI - Per-font-size GameFont metrics
+
+// MOD - START - RI - Per-font-size GameFont metrics (billboard icon row)
+/*	The city-billboard icon row is a gamefont text node whose glyph quads are sized from the TGA cells, so a
+	scaled gamefont scales the row too (on top of the billboard model scale). FUN_00433930 sets that node's
+	scale from a shared 0.9 constant:
+	  V1 0x00434445: DD 05 <abs32 -> 0.9>  8B 85 14 01 00 00 (MOV EAX,[EBP+0x114] = icon node)  D9 E1 (FABS)
+	  -> FSTP [node+0x60] at 0x0043447D
+	Repoint the FLD operand at our own double = 0.9 * 100 / gamefont scale percent (the constant is shared). */
+static double g_dBillboardIconScale = 0.9;
+
+class BillboardIconScalePatch : RuntimePatch
+{
+public:
+	explicit BillboardIconScalePatch(int iScalePercent) : m_iScalePercent(iScalePercent) {}
+
+	void apply() // override
+	{
+		static const byte aPattern[] = {
+			0xDD, 0x05, 0x00, 0x00, 0x00, 0x00,              // FLD qword [<0.9 constant>]
+			0x8B, 0x85, 0x14, 0x01, 0x00, 0x00,              // MOV EAX,[EBP+0x114] (icon text node)
+			0xD9, 0xE1 };                                    // FABS
+		static const byte aMask[] = {
+			0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF };
+		byte* const pBase = reinterpret_cast<byte*>(0x00434000);
+		byte* p = findBytes(pBase - 0x1000, pBase + 0x1000, aPattern, aMask, ARRAYSIZE(aPattern));
+		if (p == NULL || !unprotectPage(p + 2, 4))
+		{
+			gDLL->logMsg("SelfMod.log", "BillboardIconScalePatch: icon-scale FLD not found or unprotect failed");
+			return;
+		}
+		g_dBillboardIconScale = 0.9 * 100.0 / m_iScalePercent;
+		*reinterpret_cast<double**>(p + 2) = &g_dBillboardIconScale;
+		char szMsg[128];
+		sprintf(szMsg, "BillboardIconScalePatch: icon node scale %.3f via FLD at 0x%p", g_dBillboardIconScale, p);
+		gDLL->logMsg("SelfMod.log", szMsg);
+	}
+
+private:
+	int m_iScalePercent;
+};
+// MOD - END - RI - Per-font-size GameFont metrics (billboard icon row)
+
+// MOD - START - RI - Per-font-size GameFont metrics (billboard city size)
+/*	The billboard city-size number is drawn through the gamefont billboard font (its digits come from the
+	gamefont text rows), so a scaled gamefont enlarges it too. FUN_00433930 sets that node's scale from a
+	shared 1.4 constant:
+	  V1 0x004341E3: DD 05 <abs32 -> 1.4>  8B 95 F0 00 00 00 (MOV EDX,[EBP+0xF0] = size node)  D9 E1 (FABS)
+	  -> FSTP [node+0x60] at 0x00434217
+	Repoint the FLD operand at our own double = 1.4 * 100 / gamefont scale percent. */
+static double g_dBillboardSizeScale = 1.4;
+
+class BillboardSizeScalePatch : RuntimePatch
+{
+public:
+	explicit BillboardSizeScalePatch(int iScalePercent) : m_iScalePercent(iScalePercent) {}
+
+	void apply() // override
+	{
+		static const byte aPattern[] = {
+			0xDD, 0x05, 0x00, 0x00, 0x00, 0x00,              // FLD qword [<1.4 constant>]
+			0x8B, 0x95, 0xF0, 0x00, 0x00, 0x00,              // MOV EDX,[EBP+0xF0] (city-size text node)
+			0xD9, 0xE1 };                                    // FABS
+		static const byte aMask[] = {
+			0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF };
+		byte* const pBase = reinterpret_cast<byte*>(0x00434000);
+		byte* p = findBytes(pBase - 0x1000, pBase + 0x1000, aPattern, aMask, ARRAYSIZE(aPattern));
+		if (p == NULL || !unprotectPage(p + 2, 4))
+		{
+			gDLL->logMsg("SelfMod.log", "BillboardSizeScalePatch: city-size FLD not found or unprotect failed");
+			return;
+		}
+		g_dBillboardSizeScale = 1.4 * 100.0 / m_iScalePercent;
+		*reinterpret_cast<double**>(p + 2) = &g_dBillboardSizeScale;
+		char szMsg[128];
+		sprintf(szMsg, "BillboardSizeScalePatch: city-size node scale %.3f via FLD at 0x%p", g_dBillboardSizeScale, p);
+		gDLL->logMsg("SelfMod.log", szMsg);
+	}
+
+private:
+	int m_iScalePercent;
+};
+// MOD - END - RI - Per-font-size GameFont metrics (billboard city size)
+
+// MOD - START - RI - Per-font-size GameFont metrics (map signs)
+/*	Map signs (FUN_00608330, called from the OnAddSign handler) are a gamefont text node on an
+	INTERFACE_STRATEGY_BAR_MODEL plate, both sized by shared constants:
+	  0x00608452: D8 1D <abs32 -> 180.0f>     caption fit width, measured in the FONTS_GAMEFONT billboard font
+	  0x006085CC: DD 05 <abs32 -> 0.7> 8B 85 A0 00 00 00 D9 E1       -> FSTP text node +0x60
+	  0x00608613: DD 05 <abs32 -> 2.5> 8B 54 24 60 D9 E1 D9 5A 60    -> FSTP plate +0x60
+	With a per-size gamefont (scale g) and the billboard scale (b), signs get plate 2.5*b, text 0.7/g (the text node is a
+	child of the plate: cancel the gamefont enlargement and inherit the plate's b, like the city icon row) and fit width 180*g (same characters fit).
+	The operands are repointed at our own values; the constants are shared. */
+static float  g_fSignFitWidth   = 180.0f;
+static double g_dSignTextScale  = 0.7;
+static double g_dSignPlateScale = 2.5;
+
+class SignScalePatch : RuntimePatch
+{
+public:
+	SignScalePatch(int iBillboardPercent, int iGameFontPercent)
+		: m_iBillboardPercent(iBillboardPercent), m_iGameFontPercent(iGameFontPercent) {}
+
+	void apply() // override
+	{
+		static const byte aFit[]       = { 0xD9, 0x44, 0x24, 0x10,  0xD8, 0x1D, 0x00, 0x00, 0x00, 0x00,  0xDF, 0xE0 };
+		static const byte aFitMask[]   = { 0xFF, 0xFF, 0xFF, 0xFF,  0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,  0xFF, 0xFF };
+		static const byte aText[]      = { 0xDD, 0x05, 0x00, 0x00, 0x00, 0x00,  0x8B, 0x85, 0xA0, 0x00, 0x00, 0x00,  0xD9, 0xE1 };
+		static const byte aTextMask[]  = { 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,  0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  0xFF, 0xFF };
+		static const byte aPlate[]     = { 0xDD, 0x05, 0x00, 0x00, 0x00, 0x00,  0x8B, 0x54, 0x24, 0x60,  0xD9, 0xE1,  0xD9, 0x5A, 0x60 };
+		static const byte aPlateMask[] = { 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,  0xFF, 0xFF, 0xFF, 0xFF,  0xFF, 0xFF,  0xFF, 0xFF, 0xFF };
+		byte* const pFunc = reinterpret_cast<byte*>(0x00608330);    // FUN_00608330 (fit compare is generic EXE-wide)
+		byte* pFit   = findBytes(pFunc, pFunc + 0x200, aFit,   aFitMask,   ARRAYSIZE(aFit));
+		byte* pText  = findBytes(pFunc, pFunc + 0x400, aText,  aTextMask,  ARRAYSIZE(aText));
+		byte* pPlate = findBytes(pFunc, pFunc + 0x400, aPlate, aPlateMask, ARRAYSIZE(aPlate));
+		if (pFit == NULL || pText == NULL || pPlate == NULL
+				|| !unprotectPage(pFit + 6, 4) || !unprotectPage(pText + 2, 4) || !unprotectPage(pPlate + 2, 4))
+		{
+			gDLL->logMsg("SelfMod.log", "SignScalePatch: a sign site was not found or unprotect failed");
+			return;
+		}
+		double const b = m_iBillboardPercent / 100.0;
+		double const g = m_iGameFontPercent / 100.0;
+		g_fSignFitWidth   = (float)(180.0 * g);
+		g_dSignTextScale  = 0.7 / g;   // child of the plate: cancel the gamefont enlargement, inherit the plate's b
+		g_dSignPlateScale = 2.5 * b;
+		*reinterpret_cast<float**>(pFit + 6)    = &g_fSignFitWidth;
+		*reinterpret_cast<double**>(pText + 2)  = &g_dSignTextScale;
+		*reinterpret_cast<double**>(pPlate + 2) = &g_dSignPlateScale;
+		char szMsg[200];
+		sprintf(szMsg, "SignScalePatch: plate %.3f, text %.3f, fit width %.1f (billboard %d, gamefont %d percent)",
+				g_dSignPlateScale, g_dSignTextScale, g_fSignFitWidth, m_iBillboardPercent, m_iGameFontPercent);
+		gDLL->logMsg("SelfMod.log", szMsg);
+	}
+
+private:
+	int m_iBillboardPercent;
+	int m_iGameFontPercent;
+};
+// MOD - END - RI - Per-font-size GameFont metrics (map signs)
+
 // MOD - START - RI - table row-height rescale install
 /*	Overwrites the dead setTableRowHeight's entry with a 5-byte JMP to
 	smcSetTableRowHeights. One row per known EXE variant; the site's first bytes
@@ -2260,8 +2644,9 @@ void Civ4BeyondSwordMods::setSetupScreenSize(int iWidth, int iHeight)
 	mirroring RIUIScale.py (_BODY_PT = 14/18/22/26; the .Size3_Normal GFont 3rd arg IS
 	the on-screen body size). Any failure -> Normal (1), so the setup window stays stock
 	(no resize). Startup-safe: the theme file is on disk and the mod path is resolved by
-	the time the XML post-load pass runs. */
-static int readActiveThemeFontIndex()
+	the time the XML post-load pass runs.
+	MOD - RI - Religion Rework: no longer static; CvDllTranslator sizes inline icons by it. */
+int readActiveThemeFontIndex()
 {
 	static int const aBodyPt[4] = { 14, 18, 22, 26 };
 	int const iNormal = 1;
@@ -3319,6 +3704,114 @@ void Civ4BeyondSwordMods::patchTableRowHeight()
 }
 
 
+// MOD - START - RI - City Billboard Size option
+/*	Billboard model scale percent from the UI Scaling tab's City Billboard Size option (RIUISCALE__BillboardSize,
+	index 0 Small / 1 Normal / 2 Large, default Normal), read straight from UI Scaling Config.ini because BUG's
+	option store is not up at startup. Normal = original size at any font; Large = grows with the font
+	(CITY_BILLBOARD_SCALE_PERCENT_<font>); Small = CITY_BILLBOARD_SIZE_SMALL_PERCENT. Applies after a restart. */
+static int cityBillboardModelPercent(int iFont)
+{
+	static char const* const aszScale[4] = { "CITY_BILLBOARD_SCALE_PERCENT_SMALL", "CITY_BILLBOARD_SCALE_PERCENT_NORMAL",
+			"CITY_BILLBOARD_SCALE_PERCENT_LARGE", "CITY_BILLBOARD_SCALE_PERCENT_XL" };
+	std::map<CvString, CvString> ini;
+	readBugSettingsIni("UI Scaling Config.ini", ini);
+	int iOption = 1;
+	std::map<CvString, CvString>::const_iterator it = ini.find(CvString("City Billboard Size"));
+	if (it != ini.end())
+		iOption = atoi(it->second.c_str());
+	int iPercent = 100;
+	if (iOption == 0)
+		iPercent = GC.getDefineINT("CITY_BILLBOARD_SIZE_SMALL_PERCENT");
+	else if (iOption == 2)
+		iPercent = GC.getDefineINT(aszScale[iFont]);
+	if (iPercent <= 0)
+		iPercent = 100;
+	char szMsg[128];
+	sprintf(szMsg, "cityBillboardModelPercent: City Billboard Size option %d -> model %d percent", iOption, iPercent);
+	gDLL->logMsg("SelfMod.log", szMsg);
+	return iPercent;
+}
+// MOD - END - RI - City Billboard Size option
+
+// MOD - START - RI - City Billboard Width
+void Civ4BeyondSwordMods::patchCityBillboardWidth()
+{
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
+	if (m_bCityBillboardWidthPatched)
+		return;
+	m_bCityBillboardWidthPatched = true;
+	// Billboard scale follows the UI font size (theme preset; a font change needs a restart anyway).
+	static char const* const aszScale[4] = { "CITY_BILLBOARD_SCALE_PERCENT_SMALL", "CITY_BILLBOARD_SCALE_PERCENT_NORMAL",
+			"CITY_BILLBOARD_SCALE_PERCENT_LARGE", "CITY_BILLBOARD_SCALE_PERCENT_XL" };
+	int const iFont = readActiveThemeFontIndex(); // 0 Small .. 3 XL; Normal on failure
+	int iPercent = GC.getDefineINT(aszScale[iFont]);
+	if (iPercent <= 0)
+		iPercent = 100;
+	CityBillboardWidthPatch patch(iPercent, cityBillboardModelPercent(iFont)); // texture: font; model: size option
+	patch.apply();
+}
+// MOD - END - RI - City Billboard Width
+
+// MOD - START - RI - Per-font-size GameFont
+/*	Points the gamefont art defines at the per-UI-font-size files (Assets/res/Fonts/GameFont[_75]_<Small|Large|XL>.tga,
+	same cell topology as the Normal files so both the text and the city-billboard numbering are unchanged).
+	Called from CvArtFileMgr::Reset right after the art defines load; a font-size change needs a restart anyway. */
+void Civ4BeyondSwordMods::applyGameFontSizePaths()
+{
+	static char const* const aszSuffix[4] = { "_Small", "", "_Large", "_XL" }; // readActiveThemeFontIndex order
+	int const iFont = readActiveThemeFontIndex();
+	char szMsg[256];
+	sprintf(szMsg, "applyGameFontSizePaths: called, font index %d", iFont);
+	gDLL->logMsg("SelfMod.log", szMsg);
+	if (aszSuffix[iFont][0] != '\0')
+	{
+		static char const* const aszKeys[2] = { "FONTS_GAMEFONT", "FONTS_SMALLFONT" };
+		for (int i = 0; i < 2; i++)
+		{
+			CvArtInfoInterface* pInfo = ARTFILEMGR.getInterfaceArtInfo(aszKeys[i]);
+			if (pInfo == NULL)
+				continue;
+			CvString szPath = pInfo->getPath(); // e.g. res/Fonts/GameFont.tga
+			CvString::size_type iDot = szPath.rfind('.');
+			if (iDot == CvString::npos)
+				continue;
+			szPath.insert(iDot, aszSuffix[iFont]); // -> res/Fonts/GameFont_XL.tga
+			pInfo->setPath(szPath.c_str());
+			sprintf(szMsg, "applyGameFontSizePaths: %s -> %s", aszKeys[i], szPath.c_str());
+			gDLL->logMsg("SelfMod.log", szMsg);
+		}
+	}
+	// MOD - START - RI - Per-font-size GameFont metrics: scale the EXE's fixed gamefont metrics with the files.
+	// GlobalDefines may not be loaded yet at art-define time; fall back to the factors the files were made with.
+	if (memoryPatchesDisabled())
+		return;
+	static char const* const aszScale[4] = { "GAMEFONT_SCALE_PERCENT_SMALL", "", "GAMEFONT_SCALE_PERCENT_LARGE", "GAMEFONT_SCALE_PERCENT_XL" };
+	static int const aiFallback[4] = { 78, 100, 122, 144 };
+	int iPercent = (aszScale[iFont][0] != '\0') ? GC.getDefineINT(aszScale[iFont]) : 100;
+	sprintf(szMsg, "applyGameFontSizePaths: %s = %d%s", aszScale[iFont], iPercent, iPercent > 0 ? "" : " (not loaded, using fallback)");
+	gDLL->logMsg("SelfMod.log", szMsg);
+	if (iPercent <= 0)
+		iPercent = aiFallback[iFont];
+	if (aszSuffix[iFont][0] != '\0')
+	{
+		GameFontMetricsPatch patch(iPercent);
+		patch.apply();
+		BillboardIconScalePatch iconPatch(iPercent);
+		iconPatch.apply();
+		BillboardSizeScalePatch sizePatch(iPercent);
+		sizePatch.apply();
+	}
+	// Map signs follow the City Billboard Size option at every font size; their text cancels the gamefont
+	// enlargement and inherits the plate scale (see SignScalePatch).
+	SignScalePatch signPatch(cityBillboardModelPercent(iFont), iPercent);
+	signPatch.apply();
+	// MOD - END - RI - Per-font-size GameFont metrics
+}
+// MOD - END - RI - Per-font-size GameFont
+
+
 // MOD - START - RI - tooltip max width (BUG option, live like setPlotHelpWidth)
 /*	The widget hover tooltip's max width is a hardcoded PUSH 0x104 (=260px) imm32 at
 	0x006163f7, consumed by the shared tooltip constructor FUN_00616280 (which auto-sizes
@@ -3790,6 +4283,444 @@ void Civ4BeyondSwordMods::patchPediaAmphibModelOrder()
 }
 // MOD - END - RI - Pedia coastal model order
 
+// MOD - START - RI - Wall Outline Smoothing
+/*	The city-wall outline is traced by FUN_004cae40 (V1; FUN_004cb200 in V2), which
+	FUN_004cb9b0 calls when the city has no wall override. It walks the border of a
+	building-occupancy grid at 1/3 layout-cell resolution with 4-neighbour moves and emits
+	a vertex at every direction change. Rounded cities therefore come out as staircases of
+	1/3-cell steps, every stair corner gets a post (tower clusters), and a missing edge
+	building makes the wall dip inward around the gap. The piece builder (FUN_00430ac0)
+	handles edges at any angle, so the fix is to simplify the traced polygon before use.
+
+	Site (V1 0x004CBA44 / V2 0x004CBE04; same bytes, same rel32 F7 F3 FF FF):
+	  50               PUSH EAX                 ; &polyline (FUN_004cb9b0's local_50)
+	  8B CD            MOV  ECX,EBP             ; wall builder
+	  E8 <rel32>       CALL FUN_004cae40        ; __thiscall, callee pops its argument
+	  8D 4C 24 40      LEA  ECX,[ESP+0x40]
+	  51               PUSH ECX
+	The rel32 is retargeted to wallTraceHook (__fastcall with a dummy EDX = same ABI),
+	which calls the stock tracer and then simplifies its output in place.
+
+	Polyline: MSVC7.1 std::vector of {float x, y} in world space (see FUN_004aa9d0 /
+	FUN_00495890): +0x04 begin, +0x08 end, +0x0C capacity, +0x10 bool closed (the last
+	point repeats the first). The buffer belongs to the EXE heap, so it is only shrunk.
+
+	Simplification, lengths in layout cells. One cell = 3 trace steps, and the step is the
+	shortest traced edge (every traced edge is a whole number of steps):
+	  1. Outward pass: repeatedly drop the reflex vertex nearest the chord of its
+	     neighbours while that distance is <= WALL_SMOOTH_TOLERANCE. Dropping a reflex
+	     vertex only adds area, so the wall never moves inward onto buildings. This turns
+	     staircases into diagonals and bridges notches up to the tolerance deep. A vertex
+	     is kept if another vertex lies in the added triangle (the chord would cross).
+	     Sharp concave corners (opening narrower than WALL_SMOOTH_MIN_INDENT_ANGLE degrees)
+	     are bridged up to WALL_SMOOTH_MAX_INDENT_DEPTH deep instead, since real walls never
+	     have such indents; the cap keeps genuine bays and river mouths unbridged.
+	     Every outward bridge must also stay on dry land: its chord is sampled every
+	     trace step and refused if a sample is under water or more than
+	     WALL_SMOOTH_MAX_DIP below the lower endpoint (river beds are carved into the
+	     heightmap), so the wall keeps following river banks and shores.
+	  2. Straightening: drop vertices turning less than WALL_SMOOTH_MIN_ANGLE degrees
+	     (reflex ones under rule 1; convex ones only within half a trace step of the
+	     chord), so leftover stair corners lose their posts.
+	  3. Short edges: an edge shorter than WALL_SMOOTH_MIN_EDGE loses an endpoint under
+	     the same rules, so no lone squashed piece-and-post pair remains.
+	WALL_SMOOTH_TOLERANCE <= 0 leaves the hook uninstalled (stock outline). */
+namespace
+{
+struct WallPt
+{
+	float x, y;
+};
+struct WallPolyline
+{
+	DWORD uiAllocator;	// empty std::allocator, padded to 4 bytes
+	WallPt* pBegin;
+	WallPt* pEnd;
+	WallPt* pCapacity;
+	bool bClosed;
+};
+// VC7.1 rejects __thiscall typedefs; __fastcall with a dummy EDX has the same ABI.
+typedef void (__fastcall *FN_WallTrace)(void* pBuilder, void* edxDummy, WallPolyline* pOut);
+
+static FN_WallTrace g_pfnWallTrace = NULL;	// stock tracer, read from the CALL's rel32
+static float g_fWallSmoothTolerance = 0.0f;	// layout cells
+static float g_fWallSmoothMinAngle = 0.0f;	// degrees
+static float g_fWallSmoothMinEdge = 0.0f;	// layout cells
+static float g_fWallSmoothMinIndentAngle = 0.0f;	// degrees
+static float g_fWallSmoothMaxIndentDepth = 0.0f;	// layout cells
+static float g_fWallSmoothMaxDip = 0.0f;	// world units
+// Per-build land-check counters, logged by wallTraceHook.
+static int g_iWallRefusedWater = 0;
+static int g_iWallRefusedDip = 0;
+static float g_fWallDeepestDip = 0.0f;
+static int g_iWallSmoothLogs = 0;
+
+// Twice the signed area of a->b->c; > 0 = counter-clockwise turn at b.
+static float wallCross(WallPt const& a, WallPt const& b, WallPt const& c)
+{
+	return (b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x);
+}
+
+static float wallDist(WallPt const& a, WallPt const& b)
+{
+	float const dx = b.x - a.x;
+	float const dy = b.y - a.y;
+	return (float)sqrt((double)(dx * dx + dy * dy));
+}
+
+// Distance from p to segment ab.
+static float wallSegDist(WallPt const& p, WallPt const& a, WallPt const& b)
+{
+	float const dx = b.x - a.x;
+	float const dy = b.y - a.y;
+	float const fLenSq = dx * dx + dy * dy;
+	float t = 0.0f;
+	if (fLenSq > 0.0f)
+		t = std::max(0.0f, std::min(1.0f, ((p.x - a.x) * dx + (p.y - a.y) * dy) / fLenSq));
+	WallPt q;
+	q.x = a.x + t * dx;
+	q.y = a.y + t * dy;
+	return wallDist(p, q);
+}
+
+// Direction change at b, in degrees (0 = straight on).
+static float wallTurnDeg(WallPt const& a, WallPt const& b, WallPt const& c)
+{
+	double const fDot = (b.x - a.x) * (c.x - b.x) + (b.y - a.y) * (c.y - b.y);
+	return (float)(atan2(fabs((double)wallCross(a, b, c)), fDot) * 57.29577951);
+}
+
+// True if no other ring vertex lies in the triangle (i-1, i, i+1), boundary included.
+static bool wallChordClear(std::vector<WallPt> const& ring, int i)
+{
+	int const n = (int)ring.size();
+	int const iPrev = (i + n - 1) % n;
+	int const iNext = (i + 1) % n;
+	WallPt const& a = ring[iPrev];
+	WallPt const& b = ring[i];
+	WallPt const& c = ring[iNext];
+	float const fSign = (wallCross(a, b, c) >= 0.0f) ? 1.0f : -1.0f;
+	for (int j = 0; j < n; j++)
+	{
+		if (j == i || j == iPrev || j == iNext)
+			continue;
+		WallPt const& p = ring[j];
+		if (fSign * wallCross(a, b, p) >= 0.0f && fSign * wallCross(b, c, p) >= 0.0f &&
+			fSign * wallCross(c, a, p) >= 0.0f)
+		{
+			return false;
+		}
+	}
+	return true;
+}
+
+static float wallTerrainZ(WallPt const& p, bool bClampAboveWater)
+{
+	NiPoint3 pt(p.x, p.y, 0.0f);
+	return gDLL->getEngineIFace()->GetHeightmapZ(pt, bClampAboveWater);
+}
+
+/*	True if a wall along a->c stays on dry land: sampled every fSampleStep, no sample may
+	be under water or more than WALL_SMOOTH_MAX_DIP below the lower endpoint. */
+static bool wallChordOnLand(WallPt const& a, WallPt const& c, float fSampleStep)
+{
+	float const fBase = std::min(wallTerrainZ(a, false), wallTerrainZ(c, false));
+	int const nSamples = std::max(2, (int)(wallDist(a, c) / fSampleStep) + 1);
+	for (int k = 1; k < nSamples; k++)
+	{
+		float const t = (float)k / nSamples;
+		WallPt p;
+		p.x = a.x + t * (c.x - a.x);
+		p.y = a.y + t * (c.y - a.y);
+		float const fRaw = wallTerrainZ(p, false);
+		if (wallTerrainZ(p, true) > fRaw + 0.01f)
+		{
+			g_iWallRefusedWater++;
+			return false;
+		}
+		float const fDip = fBase - fRaw;
+		g_fWallDeepestDip = std::max(g_fWallDeepestDip, fDip);
+		if (fDip > g_fWallSmoothMaxDip)
+		{
+			g_iWallRefusedDip++;
+			return false;
+		}
+	}
+	return true;
+}
+
+typedef std::vector<std::pair<WallPt, WallPt> > WallChordList;
+
+static bool wallChordRefused(WallChordList const& aRefused, WallPt const& a, WallPt const& c)
+{
+	for (size_t k = 0; k < aRefused.size(); k++)
+	{
+		if (aRefused[k].first.x == a.x && aRefused[k].first.y == a.y &&
+			aRefused[k].second.x == c.x && aRefused[k].second.y == c.y)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+/*	Removes vertex i unless it is reflex and its chord fails the land check, in which case
+	the chord is remembered as refused. Convex removals stay within half a trace step of
+	the chord, so they never reach water and skip the check. */
+static bool wallTryRemove(std::vector<WallPt>& ring, int i, float fOrient,
+	WallChordList& aRefused, float fSampleStep)
+{
+	int const n = (int)ring.size();
+	WallPt const a = ring[(i + n - 1) % n];
+	WallPt const c = ring[(i + 1) % n];
+	if (fOrient * wallCross(a, ring[i], c) < 0.0f && !wallChordOnLand(a, c, fSampleStep))
+	{
+		aRefused.push_back(std::make_pair(a, c));
+		return false;
+	}
+	ring.erase(ring.begin() + i);
+	return true;
+}
+
+/*	Deviation caused by removing vertex i, or -1 if the outward-only rules forbid it.
+	fOrient: +1 for a counter-clockwise ring, -1 for clockwise. */
+static float wallRemovalCost(std::vector<WallPt> const& ring, int i, float fOrient,
+	float fTol, float fConvexTol, WallChordList const& aRefused)
+{
+	int const n = (int)ring.size();
+	WallPt const& a = ring[(i + n - 1) % n];
+	WallPt const& b = ring[i];
+	WallPt const& c = ring[(i + 1) % n];
+	float const d = wallSegDist(b, a, c);
+	if (fOrient * wallCross(a, b, c) < 0.0f) // reflex: removal adds area
+	{
+		if (d > fTol || !wallChordClear(ring, i) || wallChordRefused(aRefused, a, c))
+			return -1.0f;
+	}
+	else if (d > fConvexTol) // convex or straight: removal cuts area
+		return -1.0f;
+	return d;
+}
+
+static void wallSimplify(std::vector<WallPt>& ring, float fCell)
+{
+	float const fTol = g_fWallSmoothTolerance * fCell;
+	float const fConvexTol = fCell / 6.0f; // half a trace step
+	float const fMinEdge = g_fWallSmoothMinEdge * fCell;
+	float const fIndentDepth = g_fWallSmoothMaxIndentDepth * fCell;
+	float fArea = 0.0f;
+	for (size_t i = 0; i < ring.size(); i++)
+	{
+		WallPt const& p = ring[i];
+		WallPt const& q = ring[(i + 1) % ring.size()];
+		fArea += p.x * q.y - q.x * p.y;
+	}
+	float const fOrient = (fArea >= 0.0f) ? 1.0f : -1.0f;
+	float const fSampleStep = fCell / 3.0f; // one trace step
+	WallChordList aRefused; // outward chords that failed the land check
+
+	// 1. Outward pass: reflex vertices only, nearest chord first.
+	while (ring.size() > 3)
+	{
+		int const n = (int)ring.size();
+		int iBest = -1;
+		float fBest = 1e30f;
+		for (int i = 0; i < n; i++)
+		{
+			WallPt const& a = ring[(i + n - 1) % n];
+			WallPt const& b = ring[i];
+			WallPt const& c = ring[(i + 1) % n];
+			if (fOrient * wallCross(a, b, c) >= 0.0f)
+				continue;
+			float const d = wallSegDist(b, a, c);
+			// Bridge shallow concave corners, and sharp ones (acute indents) up to the depth cap.
+			bool const bSharp = (180.0f - wallTurnDeg(a, b, c) < g_fWallSmoothMinIndentAngle);
+			if ((d <= fTol || (bSharp && d <= fIndentDepth)) && d < fBest &&
+				wallChordClear(ring, i) && !wallChordRefused(aRefused, a, c))
+			{
+				iBest = i;
+				fBest = d;
+			}
+		}
+		if (iBest < 0)
+			break;
+		if (!wallTryRemove(ring, iBest, fOrient, aRefused, fSampleStep))
+			continue; // chord refused (water / dip) and remembered; pick the next best
+	}
+	// 2. Straightening: gentlest turn first.
+	while (ring.size() > 3)
+	{
+		int const n = (int)ring.size();
+		int iBest = -1;
+		float fBest = g_fWallSmoothMinAngle;
+		for (int i = 0; i < n; i++)
+		{
+			float const fTurn = wallTurnDeg(ring[(i + n - 1) % n], ring[i], ring[(i + 1) % n]);
+			if (fTurn < fBest && wallRemovalCost(ring, i, fOrient, fTol, fConvexTol, aRefused) >= 0.0f)
+			{
+				iBest = i;
+				fBest = fTurn;
+			}
+		}
+		if (iBest < 0)
+			break;
+		if (!wallTryRemove(ring, iBest, fOrient, aRefused, fSampleStep))
+			continue; // chord refused (water / dip) and remembered; pick the next best
+	}
+	// 3. Short edges: cheapest removable endpoint first.
+	while (ring.size() > 3)
+	{
+		int const n = (int)ring.size();
+		int iBest = -1;
+		float fBest = 1e30f;
+		for (int i = 0; i < n; i++)
+		{
+			int const iNext = (i + 1) % n;
+			if (wallDist(ring[i], ring[iNext]) >= fMinEdge)
+				continue;
+			int const aiEnds[2] = { i, iNext };
+			for (int k = 0; k < 2; k++)
+			{
+				float const fCost = wallRemovalCost(ring, aiEnds[k], fOrient, fTol, fConvexTol, aRefused);
+				if (fCost >= 0.0f && fCost < fBest)
+				{
+					iBest = aiEnds[k];
+					fBest = fCost;
+				}
+			}
+		}
+		if (iBest < 0)
+			break;
+		if (!wallTryRemove(ring, iBest, fOrient, aRefused, fSampleStep))
+			continue; // chord refused (water / dip) and remembered; pick the next best
+	}
+}
+
+static void __fastcall wallTraceHook(void* pBuilder, void* edxDummy, WallPolyline* pOut)
+{
+	g_pfnWallTrace(pBuilder, edxDummy, pOut);
+	if (pOut == NULL || pOut->pBegin == NULL)
+		return;
+	int const iCount = (int)(pOut->pEnd - pOut->pBegin);
+	if (iCount < 5 || wallDist(pOut->pBegin[0], pOut->pEnd[-1]) > 0.01f)
+		return; // not a closed ring of at least 4 corners
+	std::vector<WallPt> ring(pOut->pBegin, pOut->pEnd - 1);
+	float fStep = 1e30f;
+	for (size_t i = 0; i < ring.size(); i++)
+	{
+		float const d = wallDist(ring[i], ring[(i + 1) % ring.size()]);
+		if (d > 0.001f && d < fStep)
+			fStep = d;
+	}
+	if (fStep >= 1e30f)
+		return;
+	g_iWallRefusedWater = 0;
+	g_iWallRefusedDip = 0;
+	g_fWallDeepestDip = 0.0f;
+	wallSimplify(ring, 3.0f * fStep);
+	for (size_t i = 0; i < ring.size(); i++)
+		pOut->pBegin[i] = ring[i];
+	pOut->pBegin[ring.size()] = ring[0];
+	pOut->pEnd = pOut->pBegin + ring.size() + 1;
+	if (g_iWallSmoothLogs < 50)
+	{
+		g_iWallSmoothLogs++;
+		char szMsg[192];
+		sprintf(szMsg, "WallOutlineSmoothing: %d -> %d corners (trace step %.3f);"
+			" refused %d water / %d dip, deepest dip %.2f", iCount - 1, (int)ring.size(), fStep,
+			g_iWallRefusedWater, g_iWallRefusedDip, g_fWallDeepestDip);
+		gDLL->logMsg("SelfMod.log", szMsg);
+	}
+}
+
+class WallOutlinePatch : RuntimePatch
+{
+public:
+	void apply() // override
+	{
+		// Per EXE variant: { CALL site, stock tracer it must target }.
+		static const struct { DWORD site, trace; } aVariants[] = {
+			{ 0x004CBA44, 0x004CAE40 },   // V1 (GoG / non-Steam BtS 3.19)
+			{ 0x004CBE04, 0x004CB200 },   // V2 (Steam / beta Steam)
+		};
+		static const byte aPattern[] = {
+			0x50, 0x8B, 0xCD,             // PUSH EAX; MOV ECX,EBP
+			0xE8, 0x00, 0x00, 0x00, 0x00, // CALL tracer
+			0x8D, 0x4C, 0x24, 0x40, 0x51  // LEA ECX,[ESP+0x40]; PUSH ECX
+		};
+		static const byte aMask[] = {
+			0xFF, 0xFF, 0xFF,
+			0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF
+		};
+		int const iCallOffset = 3;
+		int const n = ARRAYSIZE(aPattern);
+		char szMsg[256];
+		for (int i = 0; i < (int)(sizeof(aVariants) / sizeof(aVariants[0])); i++)
+		{
+			byte* const pStart = reinterpret_cast<byte*>(aVariants[i].site) - iCallOffset;
+			if (!isReadableMem(pStart, n) || !matchBytes(pStart, aPattern, aMask, n))
+				continue;
+			byte* const pCall = pStart + iCallOffset;
+			byte* const pTarget = pCall + 5 + *reinterpret_cast<INT32*>(pCall + 1);
+			if (pTarget == reinterpret_cast<byte*>(&wallTraceHook))
+			{
+				gDLL->logMsg("SelfMod.log", "WallOutlinePatch: already applied");
+				return;
+			}
+			if (pTarget != reinterpret_cast<byte*>(aVariants[i].trace))
+			{
+				sprintf(szMsg, "WallOutlinePatch: CALL at 0x%p targets 0x%p, expected 0x%08X;"
+					" skipped", pCall, pTarget, aVariants[i].trace);
+				gDLL->logMsg("SelfMod.log", szMsg);
+				return;
+			}
+			if (!unprotectPage(pCall + 1, sizeof(INT32)))
+			{
+				gDLL->logMsg("SelfMod.log", "WallOutlinePatch: unprotectPage FAILED");
+				return;
+			}
+			g_pfnWallTrace = reinterpret_cast<FN_WallTrace>(pTarget);
+			*reinterpret_cast<INT32*>(pCall + 1) = static_cast<INT32>(
+				reinterpret_cast<byte*>(&wallTraceHook) - (pCall + 5));
+			FlushInstructionCache(GetCurrentProcess(), pCall, 5);
+			sprintf(szMsg, "WallOutlinePatch: CALL at 0x%p -> wallTraceHook (tracer 0x%p);"
+				" tolerance %.2f, min angle %.1f, min edge %.2f, indent angle %.1f / depth %.2f,"
+				" max dip %.2f", pCall, pTarget, g_fWallSmoothTolerance, g_fWallSmoothMinAngle,
+				g_fWallSmoothMinEdge, g_fWallSmoothMinIndentAngle, g_fWallSmoothMaxIndentDepth,
+				g_fWallSmoothMaxDip);
+			gDLL->logMsg("SelfMod.log", szMsg);
+			return;
+		}
+		gDLL->logMsg("SelfMod.log", "WallOutlinePatch: no matching variant; skipped");
+	}
+};
+} // (end of unnamed namespace)
+
+void Civ4BeyondSwordMods::patchWallOutline()
+{
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
+	if (m_bWallOutlinePatched)
+		return;
+	m_bWallOutlinePatched = true;
+	g_fWallSmoothTolerance = GC.getDefineFLOAT("WALL_SMOOTH_TOLERANCE");
+	g_fWallSmoothMinAngle = GC.getDefineFLOAT("WALL_SMOOTH_MIN_ANGLE");
+	g_fWallSmoothMinEdge = GC.getDefineFLOAT("WALL_SMOOTH_MIN_EDGE");
+	g_fWallSmoothMinIndentAngle = GC.getDefineFLOAT("WALL_SMOOTH_MIN_INDENT_ANGLE");
+	g_fWallSmoothMaxIndentDepth = GC.getDefineFLOAT("WALL_SMOOTH_MAX_INDENT_DEPTH");
+	g_fWallSmoothMaxDip = GC.getDefineFLOAT("WALL_SMOOTH_MAX_DIP");
+	if (g_fWallSmoothTolerance <= 0.0f)
+	{
+		gDLL->logMsg("SelfMod.log", "WallOutlinePatch: WALL_SMOOTH_TOLERANCE <= 0; not installed");
+		return;
+	}
+	WallOutlinePatch patch;
+	patch.apply();
+}
+// MOD - END - RI - Wall Outline Smoothing
+
 
 void Civ4BeyondSwordMods::patchFlagArtKey()
 {
@@ -3972,6 +4903,7 @@ void Civ4BeyondSwordMods::setWarFlagKey(bool bWar)
 	      to the original call, restored afterwards:
 	        - MIPMAPLODBIAS: g_dwLodBiasDefault (LOD_BIAS_DEFAULT) on every draw; g_dwLodBiasUIFlag (LOD_BIAS_UI_FLAG) instead when CheckAndInjectFlagDecalBias returns true. Civ4's automatic mip selection is generally too aggressive, so a mild negative bias sharpens scene-wide and a stronger one sharpens the UI flag.
 	        - MINFILTER → anisotropic at g_dwMaxAniso (LOD_ANISOTROPY) on stages whose bound texture has mip levels. Anisotropy reduces the shimmer that the negative bias would otherwise amplify, without rolling back to a coarser mip. 1-mip stages are left untouched (no shimmer, often deliberately point-sampled).
+	        - Exception (RI - Terrain Detail Mips): unless RIRENDER__TerrainSharpen is on, stages bound to an RI terrain detail texture (smallest mip marked magenta, see isTerrainDetailTex) get neither bias nor anisotropy, so their hand-smoothed mip chain keeps fine detail to close zoom. Vanilla terrain carries no marker and is treated like everything else.
 	      All three values come from BUG options (the in-game Graphics tab) via loadRenderTuning() — read at install and re-read from setUIFlagKey so changes apply on the next HUD redraw. Defaults are -0.3 / -1.2 / 16x; aniso is clamped to the device cap.
 	      HookedSSS (slot 69) holds the UI-flag MIPMAPLODBIAS override in place if anything inside origDIP rewrites it (gated by g_bInFlagDraw). NOTE: the analogous protection for the scene-wide bias/aniso on shader (D3DX-effect) draws is not in place; in practice the overrides have held without it.
 	  5.  HookedReset (slot 16) re-acquires g_pMainBackBuffer after device resets (resolution change, fullscreen toggle), so the off-screen RT discriminator survives those events.
@@ -4006,6 +4938,11 @@ namespace
 	static DWORD                    g_dwMaxAniso             = 1;
 	/*	Device MaxAnisotropy cap, queried once at install. loadRenderTuning() clamps the user's requested level to this; kept separate so re-reads don't have to re-query GetDeviceCaps. */
 	static DWORD                    g_dwAnisoCap             = 1;
+	// MOD - START - RI - Terrain Detail Mips
+	/*	RIRENDER__TerrainSharpen (default off). Off: stages bound to an RI terrain detail texture (isTerrainDetailTex) get no LOD bias and keep the engine's filtering, so their hand-smoothed mip chain shows as authored. On: they are sharpened like everything else. */
+	static bool                     g_bTerrainSharpen        = false;
+	static std::map<void*, bool>    g_terrainDetailCache;	// texture -> carries the RI marker
+	// MOD - END - RI - Terrain Detail Mips
 	static const DWORD kNiRendererSingletonV1     = 0x00BCA6F0u;
 	static const DWORD kNiRendererSingletonV2     = 0x00B80FE8u;
 	/*	Byte offset of the IDirect3DDevice9* field inside the NiDX9Renderer	struct.  Assumed identical between V1 and V2 since both BtS builds ship the same Gamebryo binary; verify by running the mod on V2 — a mismatch shows up as immediate crashes / NULL device on flag widget. */
@@ -4292,6 +5229,57 @@ namespace
 	}
 	// MOD - END - RI - Border Dots
 
+	// MOD - START - RI - Terrain Detail Mips
+	/*	True if pTex is an RI terrain detail texture: the first DXT colour block of its smallest mip is the magenta marker (color0 0xF81F, color1 0, indices 0), written into the *detail.dds files in RealisticTerrain.FPK. Their mip chains are hand-smoothed so fine detail only appears up close; unless RIRENDER__TerrainSharpen is on, applyLodAndAniso leaves them unbiased and unfiltered so that look survives. Vanilla terrain has no marker. Checked once per texture pointer. */
+	static bool isTerrainDetailTex(void* pTex)
+	{
+		std::map<void*, bool>::iterator it = g_terrainDetailCache.find(pTex);
+		if (it != g_terrainDetailCache.end()) return it->second;
+		bool bMarked = false;
+		DWORD* pVt = *(DWORD**)pTex;
+		if (reinterpret_cast<DWORD (__stdcall*)(void*)>(pVt[10])(pTex) == 3)			// GetType: D3DRTYPE_TEXTURE
+		{
+			UINT const nLevels = reinterpret_cast<DWORD (__stdcall*)(void*)>(pVt[13])(pTex);	// GetLevelCount
+			RISurfaceDesc d;
+			memset(&d, 0, sizeof(d));
+			reinterpret_cast<HRESULT (__stdcall*)(void*, UINT, RISurfaceDesc*)>(pVt[17])(pTex, 0, &d);	// GetLevelDesc(0)
+			int iColorOfs = -1;		// offset of the colour half of the block
+			if (d.Format == 0x31545844u /* DXT1 */)
+				iColorOfs = 0;
+			else if (d.Format == 0x33545844u /* DXT3 */ || d.Format == 0x35545844u /* DXT5 */)
+				iColorOfs = 8;
+			if (nLevels > 1 && iColorOfs >= 0)
+			{
+				RILockedRect lr = { 0, NULL };
+				if (reinterpret_cast<HRESULT (__stdcall*)(void*, UINT, RILockedRect*, const RECT*, DWORD)>(pVt[19])(
+						pTex, nLevels - 1, &lr, NULL, 0x10 /* D3DLOCK_READONLY */) >= 0 && lr.pBits)	// LockRect
+				{
+					static const BYTE kMarker[8] = { 0x1F, 0xF8, 0, 0, 0, 0, 0, 0 };
+					bMarked = (memcmp((const BYTE*)lr.pBits + iColorOfs, kMarker, 8) == 0);
+					reinterpret_cast<HRESULT (__stdcall*)(void*, UINT)>(pVt[20])(pTex, nLevels - 1);	// UnlockRect
+				}
+				else
+				{
+					static bool bLogged = false;
+					if (!bLogged)
+					{
+						bLogged = true;
+						gDLL->logMsg("SelfMod.log", "TerrainDetail: LockRect on last mip failed; texture treated as unmarked");
+					}
+				}
+			}
+			if (bMarked)
+			{
+				char sz[128];
+				sprintf(sz, "TerrainDetail: marked texture 0x%p (%ux%u, %u levels)", pTex, d.Width, d.Height, nLevels);
+				gDLL->logMsg("SelfMod.log", sz);
+			}
+		}
+		g_terrainDetailCache[pTex] = bMarked;
+		return bMarked;
+	}
+	// MOD - END - RI - Terrain Detail Mips
+
 	/*	The border feature ps_2_0. Faithful stock logic (two layers, pick higher alpha, FOW-modulate) PLUS a selectable primary->secondary pattern. The	chosen layer's primary (c0/c1, engine-set) and the civ's secondary (c4/c5, injected by the hook) are blended by a factor that depends on the active style, then modulated by FOW. Only the COLOUR is blended —	alpha stays = shape*primary so the alpha-0 null-layer sentinel and the alpha-based layer selection match stock exactly (the magenta-artifact lesson). c6 = {freq, fraction, threshold, style}, c7 = {1/transition, 0.5, blend}; the periodic styles add a per-civ phase offset (dot of the primary colour with c22) so adjacent civs' patterns stagger instead of lining up, and the final blend factor is scaled by c7.z so the secondary regions can be a primary/secondary MIX rather than pure secondary:
 		  style 0 = round dots on the border line, evenly spaced per border piece, from the baked distance field on s3 (loadBorderDots); no dots when the sheet has no companion field, 
 		  1 = sandwich line (primary/secondary/primary across the width: secondary on the alpha PEAK where alpha >= threshold+0.45, primary on both flanks + fill; smooth ramp, uses transition width), 
@@ -4550,9 +5538,9 @@ namespace
 	{
 		for (DWORD st = 0; st < 4; ++st)
 		{
-			g_pfnSetSamplerState(pDev, st, kD3DSAMP_MIPMAPLODBIAS, dwBias);
+			DWORD dwStageBias = dwBias;		// MOD - RI - Terrain Detail Mips: per stage
 			bAniso[st] = false;
-			if (g_dwMaxAniso > 1 && g_pfnGetTexture && g_pfnGetSamplerState)
+			if (g_pfnGetTexture && (g_dwMaxAniso > 1 || !g_bTerrainSharpen))	// MOD - RI - Terrain Detail Mips: also fetch for the marker check
 			{
 				void* pTex = NULL;
 				g_pfnGetTexture(pDev, st, &pTex);
@@ -4560,9 +5548,14 @@ namespace
 				{
 					DWORD nLevels = reinterpret_cast<DWORD (__stdcall*)(void*)>(
 						(*(DWORD**)pTex)[13])(pTex);            // GetLevelCount
+					// MOD - START - RI - Terrain Detail Mips
+					bool bTerrainDetail = !g_bTerrainSharpen && nLevels > 1 && isTerrainDetailTex(pTex);
+					// MOD - END - RI - Terrain Detail Mips
 					reinterpret_cast<ULONG (__stdcall*)(void*)>(
 						(*(DWORD**)pTex)[2])(pTex);             // Release
-					if (nLevels > 1)
+					if (bTerrainDetail)
+						dwStageBias = 0;	// MOD - RI - Terrain Detail Mips: authored mips as-is, engine filtering
+					else if (nLevels > 1 && g_dwMaxAniso > 1 && g_pfnGetSamplerState)
 					{
 						g_pfnGetSamplerState(pDev, st, kD3DSAMP_MINFILTER, &origMin[st]);
 						g_pfnGetSamplerState(pDev, st, kD3DSAMP_MAXANISOTROPY, &origAniso[st]);
@@ -4572,6 +5565,7 @@ namespace
 					}
 				}
 			}
+			g_pfnSetSamplerState(pDev, st, kD3DSAMP_MIPMAPLODBIAS, dwStageBias);
 		}
 	}
 
@@ -4904,44 +5898,7 @@ namespace
 		INI isn't found, callers fall back to the hardcoded shipping defaults. */
 	static void readRenderIni(std::map<CvString, CvString>& out)
 	{
-		typedef HRESULT (__stdcall *FN_SHGetFolderPathA)(HWND, int, HANDLE, DWORD, char*);
-		HMODULE hShell = LoadLibraryA("shell32.dll");
-		if (!hShell) return;
-		FN_SHGetFolderPathA pGet = reinterpret_cast<FN_SHGetFolderPathA>(
-			GetProcAddress(hShell, "SHGetFolderPathA"));
-		char docs[MAX_PATH]; docs[0] = 0;
-		// CSIDL_PERSONAL = 0x0005 (My Documents); SHGFP_TYPE_CURRENT = 0.
-		bool bGot = (pGet && pGet(NULL, 0x0005, NULL, 0, docs) >= 0 && docs[0]);
-		FreeLibrary(hShell);
-		if (!bGot) return;
-
-		char path[MAX_PATH * 2];
-		_snprintf(path, sizeof(path) - 1,
-			"%s\\My Games\\Beyond the Sword\\Realism\\Settings\\Realism Render Config.ini", docs);
-		path[sizeof(path) - 1] = 0;
-
-		FILE* fp = fopen(path, "r");
-		if (!fp) return;
-		char line[512];
-		while (fgets(line, sizeof(line), fp))
-		{
-			char* p = line;
-			while (*p == ' ' || *p == '\t') ++p;
-			if (*p == '#' || *p == '[' || *p == '\r' || *p == '\n' || *p == 0) continue;
-			char* eq = strchr(p, '=');
-			if (!eq) continue;
-			// key = trim(left), val = trim(right)
-			char* kEnd = eq;
-			while (kEnd > p && (kEnd[-1] == ' ' || kEnd[-1] == '\t')) --kEnd;
-			char* v = eq + 1;
-			while (*v == ' ' || *v == '\t') ++v;
-			char* vEnd = v + strlen(v);
-			while (vEnd > v && (vEnd[-1] == ' ' || vEnd[-1] == '\t' ||
-				vEnd[-1] == '\r' || vEnd[-1] == '\n')) --vEnd;
-			*kEnd = 0; *vEnd = 0;
-			out[CvString(p)] = CvString(v);
-		}
-		fclose(fp);
+		readBugSettingsIni("Realism Render Config.ini", out);
 	}
 
 	/*	Reads the render-tuning settings from BUG options and updates the
@@ -4988,6 +5945,13 @@ namespace
 		if (idx > 4) idx = 4;
 		DWORD dwReq = kAnisoLevels[idx];
 		g_dwMaxAniso = (dwReq > g_dwAnisoCap) ? g_dwAnisoCap : dwReq;
+
+		// MOD - START - RI - Terrain Detail Mips
+		bool bTerrDef = false;
+		if (ini.find("Terrain Sharpen") != e)
+			bTerrDef = (ini["Terrain Sharpen"] == "True" || ini["Terrain Sharpen"] == "1");
+		g_bTerrainSharpen = getBugOptionBOOL("RIRENDER__TerrainSharpen", bTerrDef);
+		// MOD - END - RI - Terrain Detail Mips
 
 		// MOD - START - RI - Frame Limiter
 		/*	RIRENDER__FrameCap: list index -> fps cap, 0 = Off. Default index 2 = 60. */

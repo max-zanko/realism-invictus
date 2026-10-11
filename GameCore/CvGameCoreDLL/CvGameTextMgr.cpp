@@ -1350,7 +1350,10 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 		}
 	}
 
-	if (pUnit->getOwnerINLINE() != GC.getGameINLINE().getActivePlayer() && !pUnit->isAnimal() && !pUnit->getUnitInfo().isHiddenNationality())
+	// MOD - START - RI - advc.007 - Debug mode info
+	// advc.007: Hidden nationality (e.g. Privateers) no longer hides the owner in Debug mode
+	if (pUnit->getOwnerINLINE() != GC.getGameINLINE().getActivePlayer() && !pUnit->isAnimal() && (!pUnit->getUnitInfo().isHiddenNationality() || GC.getGameINLINE().isDebugMode()))
+	// MOD - END - RI - advc.007 - Debug mode info
 	{
 		szString.append(L", ");
 		szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, GET_PLAYER(pUnit->getOwnerINLINE()).getPlayerTextColorR(), GET_PLAYER(pUnit->getOwnerINLINE()).getPlayerTextColorG(), GET_PLAYER(pUnit->getOwnerINLINE()).getPlayerTextColorB(), GET_PLAYER(pUnit->getOwnerINLINE()).getPlayerTextColorA(), GET_PLAYER(pUnit->getOwnerINLINE()).getName());
@@ -2661,7 +2664,10 @@ void CvGameTextMgr::setPlotListHelp(CvWStringBuffer &szString, CvPlot* pPlot, bo
 						szString.append(CvWString::format(L"%d<img=%S size=16 />", iNumPromotions, GC.getPromotionInfo(eLoopPromotion).getButton()));
 					}
 
-					if (eLoopPlayer != GC.getGameINLINE().getActivePlayer() && !kLoopUnit.isAnimal() && !kLoopUnit.isHiddenNationality())
+					// MOD - START - RI - advc.007 - Debug mode info
+					// advc.007: Owner shown for hidden-nationality units in Debug mode
+					if (eLoopPlayer != GC.getGameINLINE().getActivePlayer() && !kLoopUnit.isAnimal() && (!kLoopUnit.isHiddenNationality() || GC.getGameINLINE().isDebugMode()))
+					// MOD - END - RI - advc.007 - Debug mode info
 					{
 						const CvPlayerAI& kLoopPlayer = GET_PLAYER(eLoopPlayer);
 						szString.append(L", ");
@@ -5127,6 +5133,41 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 				szString.append(CvWString::format(L"\nPlot Danger = %d", iPlotDanger));
 			}
 		}
+		// MOD - START - RI - advc.007 - Debug mode info
+		/*	advc.007: Alt+Ctrl on an owned tile lists the owner's resource-trade
+			counters. The counter divided by the leader's BonusTradeAttitudeDivisor
+			gives the "years of peace"-style attitude bonus (capped by
+			BonusTradeAttitudeChangeLimit). */
+		if (bAlt && pPlot->getOwnerINLINE() != NO_PLAYER)
+		{
+			CvPlayerAI const& kPlotOwner = GET_PLAYER(pPlot->getOwnerINLINE());
+			int iDivisor = GC.getLeaderHeadInfo(kPlotOwner.getPersonalityType()).getBonusTradeAttitudeDivisor();
+			bool bAnyCounter = false;
+			for (int iTradeLoop = 0; iTradeLoop < MAX_CIV_PLAYERS; iTradeLoop++)
+			{
+				CvPlayer const& kRival = GET_PLAYER((PlayerTypes)iTradeLoop);
+				if (!kRival.isAlive() || kRival.getID() == kPlotOwner.getID())
+				{
+					continue;
+				}
+				int iCounter = kPlotOwner.AI_getBonusTradeCounter(kRival.getID());
+				if (iCounter == 0)
+				{
+					continue;
+				}
+				if (!bAnyCounter)
+				{
+					szString.append(CvWString::format(L"\nBonus trade counter (divisor %d):", iDivisor));
+					bAnyCounter = true;
+				}
+				szString.append(CvWString::format(L"\n  %s: %d", kRival.getName(), iCounter));
+				if (iDivisor != 0)
+				{
+					szString.append(CvWString::format(L" (%+d attitude)", iCounter / iDivisor));
+				}
+			}
+		}
+		// MOD - END - RI - advc.007 - Debug mode info
 
 		CvCity* pPlotCity = pPlot->getPlotCity();
 		if (pPlotCity != NULL)
@@ -6086,6 +6127,14 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 	}
 	else if (bShift && bAlt && (gDLL->getChtLvl() > 0))
 	{
+		// MOD - START - RI - advc.007 - Debug mode info
+		// advc.007: How many Workers the owner's AI wants in this land area
+		if (pPlot->isOwned() && !pPlot->isWater())
+		{
+			szString.append(CvWString::format(L"\nWorkers needed in area: %d",
+					GET_PLAYER(pPlot->getOwnerINLINE()).AI_neededWorkers(pPlot->area())));
+		}
+		// MOD - END - RI - advc.007 - Debug mode info
 		CvCity*	pCity = pPlot->getWorkingCity();
 		if (pCity != NULL)
 		{
@@ -7149,6 +7198,17 @@ void CvGameTextMgr::parseTraits(CvWStringBuffer &szHelpString, TraitTypes eTrait
 			szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_UPGRADE_MODIFIER", -kTrait.getUpgradeDiscount()));
 		}
 		// MOD - END - Trait Upgrade Modifier
+
+		// MOD - START - RI - Religion Rework
+		if (kTrait.getStateReligionZealModifier() != 0)
+		{
+			szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_STATE_RELIGION_ZEAL", kTrait.getStateReligionZealModifier()));
+		}
+		if (kTrait.getStateReligionDevotionModifier() != 0)
+		{
+			szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_STATE_RELIGION_DEVOTION", kTrait.getStateReligionDevotionModifier()));
+		}
+		// MOD - END - RI - Religion Rework
 
 		// iGreatPeopleRateModifier
 		if (kTrait.getGreatPeopleRateModifier() != 0)
@@ -9838,6 +9898,23 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 		}
 	}
 
+	// MOD - START - RI - Religion Rework
+	{
+		const int aiValues[] = { kCivic.getStateReligionZealModifier(), kCivic.getStateReligionDevotionModifier(),
+			kCivic.getNonStateReligionZealModifier(), kCivic.getNonStateReligionDevotionModifier() };
+		const char* aszKeys[] = { "TXT_KEY_CIVIC_STATE_RELIGION_ZEAL", "TXT_KEY_CIVIC_STATE_RELIGION_DEVOTION",
+			"TXT_KEY_CIVIC_NONSTATE_RELIGION_ZEAL", "TXT_KEY_CIVIC_NONSTATE_RELIGION_DEVOTION" };
+		for (int iI = 0; iI < 4; iI++)
+		{
+			if (aiValues[iI] != 0)
+			{
+				szHelpText.append(NEWLINE);
+				szHelpText.append(gDLL->getText(aszKeys[iI], aiValues[iI]));
+			}
+		}
+	}
+	// MOD - END - RI - Religion Rework
+
 	if (kCivic.getNonStateReligionHappiness() != 0)
 	{
 /************************************************************************************************/
@@ -10532,6 +10609,7 @@ void CvGameTextMgr::setTechHelp(CvWStringBuffer &szBuffer, TechTypes eTech, Civi
 
 	//	Trade Routed per city change...
 	buildTradeRouteString(szBuffer, eTech, true, bPlayerContext);
+	buildReligionTechString(szBuffer, eTech, true, bPlayerContext); // MOD - RI - Religion Rework
 
 	//	Health increase...
 	buildHealthRateString(szBuffer, eTech, true, bPlayerContext);
@@ -14417,6 +14495,9 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 	}
 	// MOD - END - Advanced Yield and Commerce Effects
 
+	// MOD - START - RI - Religion Rework
+	// ReligionChange only feeds the old religion influence, which no longer drives spread.
+	/*
 	for (int iRel = 0; iRel < kBuilding.getNumRelatedReligions(); iRel++)
 	{
 		ReligionTypes eLoopReligion = (ReligionTypes)kBuilding.getRelatedReligions(iRel);
@@ -14427,6 +14508,51 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 			szBuffer.append(szTempBuffer);
 		}
 	}
+	*/
+
+	if (kBuilding.isAnyReligionStat() && kBuilding.getReligionStatTarget() != RELIGION_STAT_TARGET_OWN)
+	{
+		// State / non-state / all-religion buildings: wording names the target, not a religion.
+		static const char* aszTarget[NUM_RELIGION_STAT_TARGETS] = { "", "STATE", "NONSTATE", "ALL" };
+		const char* szTarget = aszTarget[kBuilding.getReligionStatTarget()];
+		const int aiValues[] = {
+			kBuilding.getLocalReligionZeal(), kBuilding.getLocalReligionDevotion(),
+			kBuilding.getPlayerReligionZeal(), kBuilding.getPlayerReligionDevotion()
+		};
+		const char* aszScope[] = { "TXT_KEY_BUILDING_LOCAL_%s_RELIGION_ZEAL", "TXT_KEY_BUILDING_LOCAL_%s_RELIGION_DEVOTION", "TXT_KEY_BUILDING_PLAYER_%s_RELIGION_ZEAL", "TXT_KEY_BUILDING_PLAYER_%s_RELIGION_DEVOTION" };
+		for (int iStat = 0; iStat < 4; iStat++)
+		{
+			if (aiValues[iStat] != 0)
+			{
+				CvString szKey = CvString::format(aszScope[iStat], szTarget);
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText(szKey.c_str(), aiValues[iStat]));
+			}
+		}
+	}
+	else if (kBuilding.isAnyReligionStat() && kBuilding.getReligionForStats() != NO_RELIGION)
+	{
+		int iReligionChar = GC.getReligionInfo(kBuilding.getReligionForStats()).getChar();
+		const int aiValues[] = {
+			kBuilding.getLocalReligionZeal(), kBuilding.getLocalReligionDevotion(),
+			kBuilding.getPlayerReligionZeal(), kBuilding.getPlayerReligionDevotion(),
+			kBuilding.getGlobalReligionZeal(), kBuilding.getGlobalReligionDevotion()
+		};
+		const char* aszKeys[] = {
+			"TXT_KEY_BUILDING_LOCAL_RELIGION_ZEAL", "TXT_KEY_BUILDING_LOCAL_RELIGION_DEVOTION",
+			"TXT_KEY_BUILDING_PLAYER_RELIGION_ZEAL", "TXT_KEY_BUILDING_PLAYER_RELIGION_DEVOTION",
+			"TXT_KEY_BUILDING_GLOBAL_RELIGION_ZEAL", "TXT_KEY_BUILDING_GLOBAL_RELIGION_DEVOTION"
+		};
+		for (int iStat = 0; iStat < 6; iStat++)
+		{
+			if (aiValues[iStat] != 0)
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText(aszKeys[iStat], aiValues[iStat], iReligionChar));
+			}
+		}
+	}
+	// MOD - END - RI - Religion Rework
 
 	for (int iRel = 0; iRel < kBuilding.getNumRelatedSpecialists(); iRel++)
 	{
@@ -15466,6 +15592,24 @@ void CvGameTextMgr::buildBuildingRequiresString(CvWStringBuffer& szBuffer, Build
 			}
 		}
 		// MOD - END - Advanced Building Prerequisites (Power)
+
+		// MOD - START - RI - Religion Rework
+		if (kBuilding.getPrereqLocalReligionZeal() > 0 && kBuilding.getReligionForStats() != NO_RELIGION)
+		{
+			ReligionTypes eZealReligion = kBuilding.getReligionForStats();
+			int iRequired = kBuilding.getPrereqLocalReligionZeal();
+			if (pCity == NULL)
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_REQUIRES_LOCAL_RELIGION_ZEAL", iRequired, GC.getReligionInfo(eZealReligion).getChar()));
+			}
+			else if (pCity->getReligionZeal(eZealReligion) < iRequired)
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_REQUIRES_LOCAL_RELIGION_ZEAL_CURRENT", iRequired, GC.getReligionInfo(eZealReligion).getChar(), pCity->getReligionZeal(eZealReligion)));
+			}
+		}
+		// MOD - END - RI - Religion Rework
 
 		if (kBuilding.isPrereqNoReligion())
 		{
@@ -16695,8 +16839,26 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 		iAnger = ((iNewAnger - iOldAnger) + std::min(0, iOldAnger));
 		if (iAnger > 0)
 		{
-			szBuffer.append(gDLL->getText("TXT_KEY_ANGER_RELIGIOUS_FREEDOM", iAnger));
-			szBuffer.append(NEWLINE);
+			// MOD - START - RI - Religion Rework: the Zeal-gap part religion by religion, the rest is the civics' flat term
+			int iZealAnger = std::min(iAnger, city.getTotalReligionZealUnhappiness());
+			if (iAnger - iZealAnger > 0)
+			{
+				szBuffer.append(gDLL->getText("TXT_KEY_ANGER_RELIGIOUS_FREEDOM", iAnger - iZealAnger));
+				szBuffer.append(NEWLINE);
+			}
+			bool bState = (GET_PLAYER(city.getOwnerINLINE()).getStateReligion() != NO_RELIGION);
+			for (int iI = 0; iI < GC.getNumReligionInfos() && iZealAnger > 0; iI++)
+			{
+				int iThis = std::min(iZealAnger, city.getReligionZealUnhappiness((ReligionTypes)iI));
+				if (iThis > 0)
+				{
+					szBuffer.append(gDLL->getText(bState ? "TXT_KEY_ANGER_RELIGION_ZEAL" : "TXT_KEY_ANGER_RELIGION_ZEAL_BASELINE", iThis,
+						GC.getReligionInfo((ReligionTypes)iI).getChar(), city.getReligionZeal((ReligionTypes)iI), city.getReligionZealReference()));
+					szBuffer.append(NEWLINE);
+					iZealAnger -= iThis;
+				}
+			}
+			// MOD - END - RI - Religion Rework
 		}
 		iOldAnger = iNewAnger;
 
@@ -17565,6 +17727,36 @@ void CvGameTextMgr::setReligionHelp(CvWStringBuffer &szBuffer, ReligionTypes eRe
 	setCommerceChangeHelp(szBuffer, gDLL->getText("TXT_KEY_RELIGION_HOLY_CITY").c_str(), L": ", L"", religion.getHolyCityCommerceArray());
 	setCommerceChangeHelp(szBuffer, gDLL->getText("TXT_KEY_RELIGION_ALL_CITIES").c_str(), L": ", L"", religion.getStateReligionCommerceArray());
 
+	// MOD - START - RI - Religion Rework
+	{
+		const CvGame& kGame = GC.getGameINLINE();
+		// The religion's character (missionary / ethnic) is described in its pedia background.
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_HELP_BASE_STATS", kGame.getReligionCanonZeal(eReligion), kGame.getReligionCanonDevotion(eReligion)));
+
+		if (kGame.isFinalInitialized() && kGame.isReligionFounded(eReligion)) // no game yet in the main-menu pedia
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_HELP_GLOBAL_STATS", kGame.getReligionGlobalZeal(eReligion), kGame.getReligionGlobalDevotion(eReligion)));
+			if (kGame.getReligionZealModifier(eReligion) != 0 || kGame.getReligionDevotionModifier(eReligion) != 0)
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_HELP_RELIGION_WIDE", kGame.getReligionZealModifier(eReligion), kGame.getReligionDevotionModifier(eReligion)));
+			}
+			if (kGame.getNewReligionZealBonus(eReligion) > 0)
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_HELP_NEW_BONUS", kGame.getNewReligionZealBonus(eReligion)));
+			}
+			if (kGame.getSecularization() > 0)
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_HELP_SECULARIZATION", kGame.getSecularization(), 100 - kGame.getSecularizationZealPercent()));
+			}
+		}
+	}
+	// MOD - END - RI - Religion Rework
+
 	if (!bCivilopedia)
 	{
 		if (religion.getTechPrereq() != NO_TECH)
@@ -17713,10 +17905,13 @@ void CvGameTextMgr::setReligionHelpCity(CvWStringBuffer &szBuffer, ReligionTypes
 
 	ReligionTypes eStateReligion = (bNoStateReligion ? NO_RELIGION : GET_PLAYER(pCity->getOwnerINLINE()).getStateReligion());
 
+	int iHeaderLength = 0; // MOD - RI - Religion Rework
+
 	if (bCityScreen)
 	{
 		szBuffer.append(CvWString::format(SETCOLR L"%s" ENDCOLR , TEXT_COLOR("COLOR_HIGHLIGHT_TEXT"), GC.getReligionInfo(eReligion).getDescription()));
 		szBuffer.append(NEWLINE);
+		iHeaderLength = (int)wcslen(szBuffer.getCString()); // MOD - RI - Religion Rework
 
 		if (!(GC.getGameINLINE().isReligionFounded(eReligion)) && !GC.getGameINLINE().isOption(GAMEOPTION_PICK_RELIGION))
 		{
@@ -17727,18 +17922,25 @@ void CvGameTextMgr::setReligionHelpCity(CvWStringBuffer &szBuffer, ReligionTypes
 		}
 	}
 
-	// K-Mod
+	/* K-Mod
 	if (GC.getGameINLINE().isReligionFounded(eReligion) && pCity && gDLL->getChtLvl() > 0 && GC.ctrlKey())
 	{
 		szBuffer.append(CvWString::format(L"grip: %d", pCity->getReligionGrip(eReligion)));
 		szBuffer.append(NEWLINE);
 	}
-	// K-Mod end
+	K-Mod end */
 
 	if (!bForceReligion)
 	{
 		if (!(pCity->isHasReligion(eReligion)))
 		{
+			// MOD - START - RI - Religion Rework
+			// Absent religion: how likely it is to arrive.
+			if (bCityScreen)
+			{
+				setReligionStatsHelp(szBuffer, eReligion, *pCity);
+			}
+			// MOD - END - RI - Religion Rework
 			return;
 		}
 	}
@@ -17853,7 +18055,7 @@ void CvGameTextMgr::setReligionHelpCity(CvWStringBuffer &szBuffer, ReligionTypes
 	{
 		if (bHandled)
 		{
-			szBuffer.append(NEWLINE);
+			szBuffer.append(bCityScreen ? NEWLINE : L", "); // MOD - RI - Religion Rework: the advisor's table cells are one line
 		}
 
 		szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_HOLY_CITY_INFLUENCE", kOwner.getHolyCityInfluence(eReligion)));
@@ -17868,15 +18070,179 @@ void CvGameTextMgr::setReligionHelpCity(CvWStringBuffer &szBuffer, ReligionTypes
 	{
 		if (bHandled)
 		{
-			szBuffer.append(NEWLINE);
+			szBuffer.append(bCityScreen ? NEWLINE : L", "); // MOD - RI - Religion Rework: the advisor's table cells are one line
 		}
 		
 		szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_HOLY_CITY_INFLUENCE", kOwner.getHolyCityInfluence(eReligion)));
-		szBuffer.append(NEWLINE);
+		szBuffer.append(bCityScreen ? NEWLINE : L", "); // MOD - RI - Religion Rework
 		szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_HOLY_CITY_CANDIDATE", GC.getGameINLINE().getNumHolyCityCandidates(eReligion, eOwner)));
 	}
 	// MOD - END - Holy City Migration
+
+	// MOD - START - RI - Religion Rework
+	// Present religion: its Zeal and Devotion here.
+	if (bCityScreen && pCity->isHasReligion(eReligion))
+	{
+		if ((int)wcslen(szBuffer.getCString()) > iHeaderLength)
+		{
+			szBuffer.append(NEWLINE);
+		}
+		setReligionStatsHelp(szBuffer, eReligion, *pCity);
+	}
+	// MOD - END - RI - Religion Rework
 }
+
+// MOD - START - RI - Religion Rework
+static void appendReligionStatPart(CvWString& szParts, int& iSum, const char* szKey, int iValue)
+{
+	if (iValue != 0)
+	{
+		if (!szParts.empty())
+		{
+			szParts += L", ";
+		}
+		szParts += gDLL->getText(szKey, iValue);
+		iSum += iValue;
+	}
+}
+
+// Under the total: the religion's own base, our base bonus (state religion only), the sum of all
+// percentage modifiers with its parts, then Secularization (Zeal only). Mirrors CvCity::getReligionZeal/Devotion.
+static void appendReligionStatBreakdown(CvWStringBuffer &szBuffer, const ReligionStatBreakdown& kTerms, ReligionTypes eReligion, const CvCity& kCity, bool bZeal)
+{
+	const CvGame& kGame = GC.getGameINLINE();
+
+	szBuffer.append(NEWLINE);
+	szBuffer.append(gDLL->getText(bZeal ? "TXT_KEY_RELIGION_STAT_ZEAL_CANON" : "TXT_KEY_RELIGION_STAT_DEVOTION_CANON", kTerms.iCanon, GC.getReligionInfo(eReligion).getDescription()));
+
+	if (kTerms.iTechBase != 0)
+	{
+		CvWString szTechs;
+		const CvTeam& kTeam = GET_TEAM(kCity.getTeam());
+		for (int iI = 0; iI < GC.getNumTechInfos(); iI++)
+		{
+			const CvTechInfo& kTech = GC.getTechInfo((TechTypes)iI);
+			if ((bZeal ? kTech.getReligionBaseZeal() : kTech.getReligionBaseDevotion()) != 0 && kTeam.isHasTech((TechTypes)iI))
+			{
+				if (!szTechs.empty())
+				{
+					szTechs += L", ";
+				}
+				szTechs += GAMETEXT.getColoredTechName((TechTypes)iI);
+			}
+		}
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText(bZeal ? "TXT_KEY_RELIGION_STAT_ZEAL_PLAYER_BASE" : "TXT_KEY_RELIGION_STAT_DEVOTION_PLAYER_BASE", kTerms.iTechBase, szTechs.GetCString()));
+	}
+
+	// The religion-wide term holds the founding bonus too (Zeal); show it on its own.
+	int iNewBonus = bZeal ? kGame.getNewReligionZealBonus(eReligion) : 0;
+	CvWString szParts;
+	int iSum = 0;
+	appendReligionStatPart(szParts, iSum, "TXT_KEY_RELIGION_PART_CIVICS", kTerms.iCivicModifier);
+	appendReligionStatPart(szParts, iSum, "TXT_KEY_RELIGION_PART_TRAITS", kTerms.iTraitModifier);
+	appendReligionStatPart(szParts, iSum, "TXT_KEY_RELIGION_PART_PLAYER", kTerms.iPlayerModifier - kTerms.iCivicModifier - kTerms.iTraitModifier);
+	appendReligionStatPart(szParts, iSum, "TXT_KEY_RELIGION_PART_BUILDINGS", kTerms.iBuildingModifier);
+	appendReligionStatPart(szParts, iSum, "TXT_KEY_RELIGION_PART_RELIGION_WIDE", kTerms.iReligionWideModifier - iNewBonus);
+	appendReligionStatPart(szParts, iSum, "TXT_KEY_RELIGION_PART_NEW", iNewBonus);
+	appendReligionStatPart(szParts, iSum, "TXT_KEY_RELIGION_PART_HOLY_CITY", kTerms.iHolyCityModifier);
+	appendReligionStatPart(szParts, iSum, "TXT_KEY_RELIGION_PART_STATE_RELIGION", kTerms.iStateReligionModifier);
+	appendReligionStatPart(szParts, iSum, "TXT_KEY_RELIGION_PART_POPULATION", kTerms.iPopulationModifier);
+	appendReligionStatPart(szParts, iSum, "TXT_KEY_RELIGION_PART_ESTABLISHED", kTerms.iEstablishmentModifier);
+	appendReligionStatPart(szParts, iSum, "TXT_KEY_RELIGION_PART_TEMPORARY", kTerms.iTemporaryModifier);
+	if (!szParts.empty())
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_STAT_PERCENT", iSum, szParts.GetCString()));
+	}
+
+	if (bZeal && kTerms.iSecularizationPercent != 100)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_STAT_SECULARIZATION", kTerms.iSecularizationPercent - 100, kGame.getSecularization()));
+	}
+}
+
+// Zeal and Devotion of a present religion, or the spread chance of an absent one.
+// Every number comes from the same CvCity functions the turn logic uses.
+void CvGameTextMgr::setReligionStatsHelp(CvWStringBuffer &szBuffer, ReligionTypes eReligion, const CvCity& kCity)
+{
+	if (!GC.getGameINLINE().isReligionFounded(eReligion))
+	{
+		return;
+	}
+
+	if (kCity.isHasReligion(eReligion))
+	{
+		ReligionStatBreakdown kDevotion;
+		kCity.getReligionDevotion(eReligion, &kDevotion);
+		szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_DEVOTION_TOTAL", kDevotion.iTotal));
+		appendReligionStatBreakdown(szBuffer, kDevotion, eReligion, kCity, false);
+
+		ReligionStatBreakdown kZeal;
+		kCity.getReligionZeal(eReligion, &kZeal);
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_ZEAL_TOTAL", kZeal.iTotal));
+		appendReligionStatBreakdown(szBuffer, kZeal, eReligion, kCity, true);
+		return;
+	}
+
+	if (!kCity.canReligionSpreadNaturally(eReligion))
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_SPREAD_BLOCKED_CIVIC"));
+		return;
+	}
+
+	CvCity* pSource = NULL;
+	int iPressure = 0;
+	int iResistance = 0;
+	int iChance = kCity.getReligionSpreadChance(eReligion, &pSource, &iPressure, &iResistance);
+
+	if (pSource == NULL)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_SPREAD_NO_SOURCE"));
+		return;
+	}
+
+	if (iPressure <= iResistance)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_SPREAD_INSUFFICIENT", iResistance - iPressure + 1));
+	}
+	else
+	{
+		CvWString szChance = CvWString::format(L"%d.%02d", iChance / 100, iChance % 100);
+		szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_SPREAD_CHANCE", szChance.GetCString()));
+	}
+	szBuffer.append(NEWLINE);
+	szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_SPREAD_PRESSURE", iPressure, pSource->getNameKey()));
+	// MOD - START - RI - Religion Rework
+	{
+		CvWString szParts;
+		int iDiplo = kCity.getReligionDiploPercent(*pSource, eReligion);
+		if (iDiplo < 100)
+		{
+			szParts += gDLL->getText("TXT_KEY_RELIGION_SPREAD_PART_DIPLO", iDiplo);
+		}
+		int iEmpty = GET_PLAYER(pSource->getOwnerINLINE()).getEmptyCityPressureModifier();
+		if (kCity.getReligionCount() == 0 && iEmpty != 0)
+		{
+			if (!szParts.empty())
+			{
+				szParts += L", ";
+			}
+			szParts += gDLL->getText("TXT_KEY_RELIGION_SPREAD_PART_EMPTY", iEmpty);
+		}
+		if (!szParts.empty())
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_STAT_PARTS", szParts.GetCString()));
+		}
+	}
+	// MOD - END - RI - Religion Rework
+	szBuffer.append(NEWLINE);
+	szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_SPREAD_RESISTANCE", iResistance));
+}
+// MOD - END - RI - Religion Rework
 
 void CvGameTextMgr::setCorporationHelp(CvWStringBuffer &szBuffer, CorporationTypes eCorporation, bool bCivilopedia)
 {
@@ -18385,6 +18751,156 @@ void CvGameTextMgr::buildTradeRouteString(CvWStringBuffer &szBuffer, TechTypes e
 		szBuffer.append(gDLL->getText("TXT_KEY_MISC_TRADE_ROUTES", GC.getTechInfo(eTech).getTradeRoutes()));
 	}
 }
+
+// MOD - START - RI - Religion Rework
+// One line per religion pUnit can spread: its chance in pCity, or why there is none.
+void CvGameTextMgr::setMissionaryTargetHelp(CvWStringBuffer& szBuffer, const CvCity* pCity, const CvUnit* pUnit)
+{
+	if (pCity == NULL || pUnit == NULL)
+	{
+		return;
+	}
+
+	for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
+	{
+		ReligionTypes eReligion = (ReligionTypes)iI;
+		if (pUnit->getUnitInfo().getReligionSpreads(eReligion) <= 0)
+		{
+			continue;
+		}
+
+		if (!szBuffer.isEmpty())
+		{
+			szBuffer.append(NEWLINE);
+		}
+
+		if (pCity->isHasReligion(eReligion))
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_MISSIONARY_TARGET_PRESENT", GC.getReligionInfo(eReligion).getChar()));
+		}
+		else if (!pUnit->canSpread(pCity->plot(), eReligion, false))
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_MISSIONARY_TARGET_BLOCKED", GC.getReligionInfo(eReligion).getChar()));
+		}
+		else
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_MISSIONARY_TARGET_CHANCE", GC.getReligionInfo(eReligion).getChar(), pUnit->getSpreadReligionChance(eReligion, pCity)));
+			setMissionaryChanceDetails(szBuffer, pUnit, eReligion, pCity);
+		}
+	}
+}
+
+// Where a missionary's chance comes from: its pressure and the city's resistance, term by term
+// (mirrors CvCity::getMissionarySpreadChance and getReligionResistance).
+void CvGameTextMgr::setMissionaryChanceDetails(CvWStringBuffer& szBuffer, const CvUnit* pUnit, ReligionTypes eReligion, const CvCity* pCity)
+{
+	if (pUnit == NULL || pCity == NULL || eReligion == NO_RELIGION)
+	{
+		return;
+	}
+
+	int iPressure = 0;
+	int iResistance = 0;
+	pUnit->getSpreadReligionChance(eReligion, pCity, &iPressure, &iResistance);
+
+	int iStrength = pUnit->getUnitInfo().getReligionSpreads(eReligion) * GC.getDefineINT("RELIGION_MISSIONARY_ZEAL_PERCENT") / 100;
+	szBuffer.append(NEWLINE);
+	szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_MISSIONARY_PRESSURE", iPressure, GET_PLAYER(pUnit->getOwnerINLINE()).getReligionProjectedZeal(eReligion),
+		GC.getReligionInfo(eReligion).getDescription(), iStrength));
+
+	const CvPlayer& kCityOwner = GET_PLAYER(pCity->getOwnerINLINE());
+	int iBase = GC.getDefineINT("RELIGION_RESISTANCE_BASE");
+	int iEmptyModifier = kCityOwner.getEmptyCityResistanceModifier();
+	CvWString szParts;
+	if (pCity->getReligionCount() == 0 && eReligion != kCityOwner.getStateReligion() && iEmptyModifier != 0)
+	{
+		szParts = gDLL->getText("TXT_KEY_RELIGION_RESIST_PART_BASE_EMPTY", iBase * std::max(0, 100 + iEmptyModifier) / 100, iEmptyModifier);
+	}
+	else
+	{
+		szParts = gDLL->getText("TXT_KEY_RELIGION_RESIST_PART_BASE", iBase);
+	}
+	for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
+	{
+		if (pCity->isHasReligion((ReligionTypes)iI))
+		{
+			szParts += L" + " + gDLL->getText("TXT_KEY_RELIGION_RESIST_PART_DEVOTION", pCity->getReligionDevotion((ReligionTypes)iI), GC.getReligionInfo((ReligionTypes)iI).getDescription());
+		}
+	}
+	szBuffer.append(NEWLINE);
+	szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_MISSIONARY_RESISTANCE", iResistance, szParts.GetCString()));
+
+	szBuffer.append(NEWLINE);
+	szBuffer.append(gDLL->getText((iPressure >= iResistance) ? "TXT_KEY_RELIGION_MISSIONARY_RULE_CERTAIN" : "TXT_KEY_RELIGION_MISSIONARY_RULE_RATIO"));
+}
+
+// Religion advisor icon: the level, its effect and where it comes from.
+void CvGameTextMgr::setSecularizationHelp(CvWStringBuffer& szBuffer)
+{
+	const CvGame& kGame = GC.getGameINLINE();
+	szBuffer.append(CvWString::format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_HIGHLIGHT_TEXT"), gDLL->getText("TXT_KEY_RELIGION_SECULARIZATION_TITLE", kGame.getSecularization()).GetCString()));
+	szBuffer.append(NEWLINE);
+	szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_SECULARIZATION_EFFECT", 100 - kGame.getSecularizationZealPercent(), GC.getDefineINT("RELIGION_SECULARIZATION_MAX_ZEAL_PENALTY")));
+
+	// Same count as CvGame::updateSecularization
+	int iAlive = 0;
+	for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+		if (kPlayer.isAlive() && !kPlayer.isMinorCiv())
+		{
+			iAlive++;
+		}
+	}
+	for (int iTech = 0; iTech < GC.getNumTechInfos(); iTech++)
+	{
+		int iSecularization = GC.getTechInfo((TechTypes)iTech).getSecularization();
+		if (iSecularization == 0)
+		{
+			continue;
+		}
+		int iKnown = 0;
+		for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+		{
+			const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+			if (kPlayer.isAlive() && !kPlayer.isMinorCiv() && GET_TEAM(kPlayer.getTeam()).isHasTech((TechTypes)iTech))
+			{
+				iKnown++;
+			}
+		}
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_SECULARIZATION_TECH", getColoredTechName((TechTypes)iTech).GetCString(), iKnown, iAlive,
+			(iAlive > 0) ? iSecularization * iKnown / iAlive : 0, iSecularization));
+	}
+	szBuffer.append(NEWLINE);
+	szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_SECULARIZATION_EXPLAIN"));
+}
+
+// eOnlyIcon limits the text to the lines behind one tech-tree badge.
+void CvGameTextMgr::buildReligionTechString(CvWStringBuffer &szBuffer, TechTypes eTech, bool bList, bool bPlayerContext, ReligionTechIconTypes eOnlyIcon)
+{
+	const CvTechInfo& kTech = GC.getTechInfo(eTech);
+	const int aiValues[] = { kTech.getReligionBaseZeal(), kTech.getReligionBaseDevotion(), kTech.getEmptyCityResistanceModifier(),
+		kTech.getEmptyCityPressureModifier(), kTech.getSecularization() };
+	const char* aszKeys[] = { "TXT_KEY_TECH_RELIGION_BASE_ZEAL", "TXT_KEY_TECH_RELIGION_BASE_DEVOTION", "TXT_KEY_TECH_EMPTY_CITY_RESISTANCE",
+		"TXT_KEY_TECH_EMPTY_CITY_PRESSURE", "TXT_KEY_TECH_SECULARIZATION" };
+	const ReligionTechIconTypes aeIcons[] = { RELIGION_TECH_ICON_ZEAL, RELIGION_TECH_ICON_DEVOTION, RELIGION_TECH_ICON_PAGAN,
+		RELIGION_TECH_ICON_PAGAN, RELIGION_TECH_ICON_SECULARIZATION };
+	bool bFirst = true;
+	for (int iI = 0; iI < 5; iI++)
+	{
+		if (aiValues[iI] != 0 && (eOnlyIcon == NUM_RELIGION_TECH_ICONS || eOnlyIcon == aeIcons[iI]))
+		{
+			if (bList || !bFirst)
+			{
+				szBuffer.append(NEWLINE);
+			}
+			szBuffer.append(gDLL->getText(aszKeys[iI], aiValues[iI]));
+			bFirst = false;
+		}
+	}
+}
+// MOD - END - RI - Religion Rework
 
 // MOD - START - Congestion
 void CvGameTextMgr::buildInsideCityCongestionThresholdChangeString(CvWStringBuffer& szBuffer, TechTypes eTech, bool bList, bool bPlayerContext)
@@ -19969,6 +20485,17 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 			iTotal += iAttitudeChange;
 		}
 		
+		// MOD - START - RI - Religion Rework
+		iAttitudeChange = kPlayer.AI_getReligiousZealAttitude(eTargetPlayer);
+		if ((iPass == 0) ? (iAttitudeChange > 0) : (iAttitudeChange < 0))
+		{
+			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_RELIGIOUS_ZEAL", iAttitudeChange).GetCString());
+			szBreakdown.append(NEWLINE);
+			szBreakdown.append(szTempBuffer);
+			iTotal += iAttitudeChange;
+		}
+		// MOD - END - RI - Religion Rework
+
 		iAttitudeChange = kPlayer.AI_getCommunistAttitude(eTargetPlayer);
 		if ((iPass == 0) ? (iAttitudeChange > 0) : (iAttitudeChange < 0))
 		{
@@ -21840,6 +22367,10 @@ void CvGameTextMgr::parseLeaderHeadHelp(CvWStringBuffer &szBuffer, PlayerTypes e
 	if (gDLL->getChtLvl() > 0 && GC.altKey())
 	{
 		szBuffer.append(CvWString::format(SETCOLR SEPARATOR NEWLINE, TEXT_COLOR("COLOR_LIGHT_GREY")));
+		// MOD - START - RI - advc.007 - Debug mode info
+		// advc.007: Player slot number, for matching log lines to a leader
+		szBuffer.append(CvWString::format(L"id=%d\n", eThisPlayer));
+		// MOD - END - RI - advc.007 - Debug mode info
 		CvPlayerAI::CvFoundSettings kFoundSet(kPlayer, false);
 
 		bool bFirst = true;
@@ -22952,10 +23483,21 @@ void CvGameTextMgr::buildCityBillboardIconString( CvWStringBuffer& szBuffer, CvC
 			szBuffer.append(CvWString::format(L"%c", gDLL->getSymbolID(UNHEALTHY_CHAR)));
 		}
 		
-		if (pCity->getEpidemicProbability() >= 1)
+		// MOD - START - RI - Epidemic Billboard Severity
+		// Yellow icon for a displayed strength of 0-5 (raw / 10), red above that
+		int iEpidemicProbability = pCity->getEpidemicProbability();
+		if (iEpidemicProbability >= 1)
 		{
-			szBuffer.append(CvWString::format(L"%c", gDLL->getSymbolID(EPIDEMIC_START_CHAR)));
+			if (iEpidemicProbability * 100 / GC.getEPIDEMIC_RAND_BASE() > 5)
+			{
+				szBuffer.append(CvWString::format(L"%c", gDLL->getSymbolID(EPIDEMIC_START_CHAR)));
+			}
+			else
+			{
+				szBuffer.append(CvWString::format(L"%c", gDLL->getSymbolID(EPIDEMIC_YELLOW_CHAR)));
+			}
 		}
+		// MOD - END - RI - Epidemic Billboard Severity
 
 		if (gDLL->getGraphicOption(GRAPHICOPTION_CITY_DETAIL))
 		{
@@ -24897,6 +25439,34 @@ void CvGameTextMgr::getPlotHelp(CvPlot* pMouseOverPlot, CvCity* pCity, CvPlot* p
 				}
 			}
 		}
+
+		// MOD - START - RI - Religion Rework
+		// A missionary selected: hovering a city shows its chance of spreading each religion it carries there.
+		{
+			CvCity* pTargetCity = pCity;
+			if (pTargetCity == NULL && pMouseOverPlot != NULL && pMouseOverPlot->isRevealed(GC.getGameINLINE().getActiveTeam(), false))
+			{
+				pTargetCity = pMouseOverPlot->getPlotCity();
+			}
+			if (pTargetCity != NULL)
+			{
+				CvWStringBuffer szMissionary;
+				setMissionaryTargetHelp(szMissionary, pTargetCity, gDLL->getInterfaceIFace()->getHeadSelectedUnit());
+				if (!szMissionary.isEmpty())
+				{
+					if (!strHelp.isEmpty())
+					{
+						strHelp.append(NEWLINE);
+						strHelp.append(NEWLINE);
+					}
+					// The plot tooltip is set in <font=1> (setPlotHelp); the city banner's is not.
+					strHelp.append(pCity == NULL ? L"<font=1>" : L"");
+					strHelp.append(szMissionary.getCString());
+					strHelp.append(pCity == NULL ? L"</font>" : L"");
+				}
+			}
+		}
+		// MOD - END - RI - Religion Rework
 
 		InterfaceModeTypes eInterfaceMode = gDLL->getInterfaceIFace()->getInterfaceMode();
 		if (eInterfaceMode != INTERFACEMODE_SELECTION)

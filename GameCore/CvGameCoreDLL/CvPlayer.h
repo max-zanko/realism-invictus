@@ -1233,6 +1233,39 @@ public:
 	int findHighestHasReligionCount() const;																													// Exposed to Python
 	void changeHasReligionCount(ReligionTypes eIndex, int iChange);
 
+	// MOD - START - RI - Religion Rework
+	// Player layer: applies to this player's cities.
+	int getReligionZealModifier(ReligionTypes eReligion) const;
+	void changeReligionZealModifier(ReligionTypes eReligion, int iChange);
+	int getReligionDevotionModifier(ReligionTypes eReligion) const;
+	void changeReligionDevotionModifier(ReligionTypes eReligion, int iChange);
+	// State / non-state / all-religion modifiers (civics, traits, STATE/NONSTATE/ALL buildings).
+	int getReligionTargetZealModifier(ReligionStatTargetTypes eTarget) const;
+	void changeReligionTargetZealModifier(ReligionStatTargetTypes eTarget, int iChange);
+	int getReligionTargetDevotionModifier(ReligionStatTargetTypes eTarget) const;
+	void changeReligionTargetDevotionModifier(ReligionStatTargetTypes eTarget, int iChange);
+	// Everything at the player layer for eReligion, given our current state religion.
+	int getReligionTotalZealModifier(ReligionTypes eReligion) const;
+	int getReligionTotalDevotionModifier(ReligionTypes eReligion) const;
+	// Tech-given base points (all religions) and empty-city modifiers.
+	int getReligionBaseZealChange() const;
+	void changeReligionBaseZealChange(int iChange);
+	int getReligionBaseDevotionChange() const;
+	void changeReligionBaseDevotionChange(int iChange);
+	int getEmptyCityResistanceModifier() const;
+	void changeEmptyCityResistanceModifier(int iChange);
+	int getEmptyCityPressureModifier() const;
+	void changeEmptyCityPressureModifier(int iChange);
+	int getReligionPlayerZeal(ReligionTypes eReligion) const;
+	int getReligionPlayerDevotion(ReligionTypes eReligion) const;
+	int getStateReligionProjectedZeal() const; // our state religion's Zeal with our player-layer modifiers; 0 without one
+	int getReligionProjectedZeal(ReligionTypes eReligion, int iExtraPercent = 0) const; // Zeal with player-layer and religion-wide modifiers and Secularization: what our missionaries carry
+	int getReligionCivicZealModifier(ReligionTypes eReligion) const;
+	int getReligionCivicDevotionModifier(ReligionTypes eReligion) const;
+	int getReligionTraitZealModifier(ReligionTypes eReligion) const;
+	int getReligionTraitDevotionModifier(ReligionTypes eReligion) const;
+	// MOD - END - RI - Religion Rework
+
 	int getHasCorporationCount(CorporationTypes eIndex) const;																							// Exposed to Python
 	int countTotalHasCorporation() const;																																// Exposed to Python
 	void changeHasCorporationCount(CorporationTypes eIndex, int iChange);
@@ -1875,6 +1908,16 @@ protected:
 	int* m_paiHasCivicOptionCount;
 	int* m_paiNoCivicUpkeepCount;
 	int* m_paiHasReligionCount;
+	// MOD - START - RI - Religion Rework
+	int* m_paiReligionZealModifier;
+	int* m_paiReligionDevotionModifier;
+	int m_aiReligionTargetZealModifier[NUM_RELIGION_STAT_TARGETS];
+	int m_aiReligionTargetDevotionModifier[NUM_RELIGION_STAT_TARGETS];
+	int m_iReligionBaseZealChange;
+	int m_iReligionBaseDevotionChange;
+	int m_iEmptyCityResistanceModifier;
+	int m_iEmptyCityPressureModifier;
+	// MOD - END - RI - Religion Rework
 	int* m_paiHasCorporationCount;
 	// MOD - START - Holy City Migration
 	int* m_paiHolyCityInfluence;

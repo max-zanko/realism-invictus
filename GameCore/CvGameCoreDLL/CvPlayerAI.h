@@ -161,6 +161,7 @@ public:
 	int AI_goldTarget(bool bUpgradeBudgetOnly = false, bool bStockVanilla = false) const; // K-Mod; MOD - RI - AI Gold Reserve (bStockVanilla)
 
 	TechTypes AI_bestTech(int iMaxPathLength = 1, bool bFreeTech = false, bool bAsync = false, TechTypes eIgnoreTech = NO_TECH, AdvisorTypes eIgnoreAdvisor = NO_ADVISOR) const;
+	bool AI_isUnwantedReligionTech(TechTypes eTech) const; // MOD - RI - Religion Rework
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                      03/18/10                                jdog5000      */
 /*                                                                                              */
@@ -210,6 +211,7 @@ public:
 	int AI_getPeaceAttitude(PlayerTypes ePlayer) const;
 	int AI_getSameReligionAttitude(PlayerTypes ePlayer) const;
 	int AI_getDifferentReligionAttitude(PlayerTypes ePlayer) const;
+	int AI_getReligiousZealAttitude(PlayerTypes ePlayer) const; // MOD - RI - Religion Rework
 	int AI_getBonusTradeAttitude(PlayerTypes ePlayer) const;
 	int AI_getOpenBordersAttitude(PlayerTypes ePlayer) const;
 	int AI_getDefensivePactAttitude(PlayerTypes ePlayer) const;
@@ -318,6 +320,8 @@ public:
 	bool AI_isLandWar(CvArea* pArea) const; // K-Mod
 
 	int AI_missionaryValue(CvArea* pArea, ReligionTypes eReligion, PlayerTypes* peBestPlayer = NULL) const;
+	int AI_missionaryTargetChance(const CvArea* pArea, ReligionTypes eReligion, PlayerTypes eTarget) const; // MOD - RI - Religion Rework
+	int AI_religionStatChangeValue(const int* aiZeal, const int* aiDevotion) const; // MOD - RI - Religion Rework
 	int AI_executiveValue(CvArea* pArea, CorporationTypes eCorporation, PlayerTypes* peBestPlayer = NULL, bool bSpreadOnly = false) const;
 
 	int AI_corporationValue(CorporationTypes eCorporation, const CvCity* pCity = NULL) const;

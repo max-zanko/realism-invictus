@@ -15,6 +15,8 @@
 			<FreeUnitClass>UNITCLASS_JEWISH_MISSIONARY</FreeUnitClass>
 			<iFreeUnits>1</iFreeUnits>
 			<iSpreadFactor>10</iSpreadFactor>
+			<iBaseZeal>25</iBaseZeal>
+			<iBaseDevotion>125</iBaseDevotion>
 			<GlobalReligionCommerces>
 				<iGlobalReligionCommerce>1</iGlobalReligionCommerce>
 				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
@@ -46,6 +48,8 @@
 			<FreeUnitClass>UNITCLASS_CHRISTIAN_MISSIONARY</FreeUnitClass>
 			<iFreeUnits>1</iFreeUnits>
 			<iSpreadFactor>20</iSpreadFactor>
+			<iBaseZeal>125</iBaseZeal>
+			<iBaseDevotion>25</iBaseDevotion>
 			<GlobalReligionCommerces>
 				<iGlobalReligionCommerce>1</iGlobalReligionCommerce>
 				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
@@ -77,6 +81,8 @@
 			<FreeUnitClass>UNITCLASS_MUJAHID</FreeUnitClass>
 			<iFreeUnits>5</iFreeUnits>
 			<iSpreadFactor>18</iSpreadFactor>
+			<iBaseZeal>125</iBaseZeal>
+			<iBaseDevotion>25</iBaseDevotion>
 			<GlobalReligionCommerces>
 				<iGlobalReligionCommerce>1</iGlobalReligionCommerce>
 				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
@@ -108,6 +114,8 @@
 			<FreeUnitClass>UNITCLASS_HINDU_MISSIONARY</FreeUnitClass>
 			<iFreeUnits>0</iFreeUnits>
 			<iSpreadFactor>12</iSpreadFactor>
+			<iBaseZeal>55</iBaseZeal>
+			<iBaseDevotion>95</iBaseDevotion>
 			<GlobalReligionCommerces>
 				<iGlobalReligionCommerce>1</iGlobalReligionCommerce>
 				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
@@ -139,6 +147,8 @@
 			<FreeUnitClass>UNITCLASS_BUDDHIST_MISSIONARY</FreeUnitClass>
 			<iFreeUnits>0</iFreeUnits>
 			<iSpreadFactor>12</iSpreadFactor>
+			<iBaseZeal>105</iBaseZeal>
+			<iBaseDevotion>45</iBaseDevotion>
 			<GlobalReligionCommerces>
 				<iGlobalReligionCommerce>1</iGlobalReligionCommerce>
 				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
@@ -170,6 +180,8 @@
 			<FreeUnitClass>UNITCLASS_ZOROASTRIAN_MISSIONARY</FreeUnitClass>
 			<iFreeUnits>0</iFreeUnits>
 			<iSpreadFactor>12</iSpreadFactor>
+			<iBaseZeal>55</iBaseZeal>
+			<iBaseDevotion>95</iBaseDevotion>
 			<GlobalReligionCommerces>
 				<iGlobalReligionCommerce>1</iGlobalReligionCommerce>
 				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
@@ -201,6 +213,8 @@
 			<FreeUnitClass>UNITCLASS_TAOIST_MISSIONARY</FreeUnitClass>
 			<iFreeUnits>0</iFreeUnits>
 			<iSpreadFactor>16</iSpreadFactor>
+			<iBaseZeal>25</iBaseZeal>
+			<iBaseDevotion>125</iBaseDevotion>
 			<GlobalReligionCommerces>
 				<iGlobalReligionCommerce>1</iGlobalReligionCommerce>
 				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
@@ -232,6 +246,8 @@
 			<FreeUnitClass>UNITCLASS_SOLAR_CULT_MISSIONARY</FreeUnitClass>
 			<iFreeUnits>1</iFreeUnits>
 			<iSpreadFactor>12</iSpreadFactor>
+			<iBaseZeal>75</iBaseZeal>
+			<iBaseDevotion>75</iBaseDevotion>
 			<GlobalReligionCommerces>
 				<iGlobalReligionCommerce>1</iGlobalReligionCommerce>
 				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
@@ -263,6 +279,8 @@
 			<FreeUnitClass>UNITCLASS_ORTHODOX_MISSIONARY</FreeUnitClass>
 			<iFreeUnits>1</iFreeUnits>
 			<iSpreadFactor>14</iSpreadFactor>
+			<iBaseZeal>95</iBaseZeal>
+			<iBaseDevotion>55</iBaseDevotion>
 			<GlobalReligionCommerces>
 				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
 				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>

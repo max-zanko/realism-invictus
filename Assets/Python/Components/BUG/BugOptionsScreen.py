@@ -71,6 +71,10 @@ def handleBugExitButtonInput(argsList):
 	if argsList and str(argsList[0]).startswith("RIUISCALE_ApplyIcons"):
 		handleBugApplyIconSizes(argsList)
 		return 1
+	# RI: likewise the "Apply billboard size" button on the same tab.
+	if argsList and str(argsList[0]).startswith("RIUISCALE_ApplyBillboard"):
+		handleBugApplyBillboardSize(argsList)
+		return 1
 	# RI: likewise the System tab's "Open bug report folder" button.
 	if argsList and str(argsList[0]).startswith("RIBUGREPORT_Open"):
 		import RIBugReport
@@ -263,6 +267,22 @@ def handleBugApplyIconSizes(argsList):
 		pass
 	szMsg = BugUtil.getPlainText("TXT_KEY_BUG_RIUISCALE_ICONS_APPLIED",
 			"The new icon sizes will take effect the next time you load a game.")
+	try:
+		CyInterface().addImmediateMessage(szMsg, "")
+	except Exception, e:
+		pass
+	return 1
+
+def handleBugApplyBillboardSize(argsList):
+	# RI: "Apply billboard size" on the UI Scaling tab (routed from handleBugExitButtonInput).
+	# Closing the screen writes the option to UI Scaling Config.ini, which the DLL reads at
+	# startup (SelfMod.cpp cityBillboardModelPercent), so the change needs a restart.
+	try:
+		getOptionsScreen().close()
+	except Exception, e:
+		pass
+	szMsg = BugUtil.getPlainText("TXT_KEY_BUG_RIUISCALE_BILLBOARD_APPLIED",
+			"The new city billboard size will take effect the next time you restart Beyond the Sword.")
 	try:
 		CyInterface().addImmediateMessage(szMsg, "")
 	except Exception, e:

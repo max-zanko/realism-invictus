@@ -398,6 +398,13 @@ public:
 	int getAdvancedStartCostIncrease() const;				// Exposed to Python
 	int getEra() const;										// Exposed to Python
 	int getTradeRoutes() const;						// Exposed to Python
+	// MOD - START - RI - Religion Rework
+	int getReligionBaseZeal() const;
+	int getReligionBaseDevotion() const;
+	int getEmptyCityResistanceModifier() const;
+	int getEmptyCityPressureModifier() const;
+	int getSecularization() const;
+	// MOD - END - RI - Religion Rework
 	int getFeatureProductionModifier() const;	// Exposed to Python
 	int getWorkerSpeedModifier() const;		// Exposed to Python
 	int getFirstFreeUnitClass() const;		// Exposed to Python
@@ -506,6 +513,13 @@ protected:
 	int m_iAdvancedStartCostIncrease;
 	int m_iEra;
 	int m_iTradeRoutes;
+	// MOD - START - RI - Religion Rework
+	int m_iReligionBaseZeal;
+	int m_iReligionBaseDevotion;
+	int m_iEmptyCityResistanceModifier;
+	int m_iEmptyCityPressureModifier;
+	int m_iSecularization;
+	// MOD - END - RI - Religion Rework
 	int m_iFeatureProductionModifier;
 	int m_iWorkerSpeedModifier;
 	int m_iFirstFreeUnitClass;
@@ -2012,6 +2026,12 @@ public:
 	int getMaxConscript() const;				// Exposed to Python
 	int getStateReligionHappiness() const;				// Exposed to Python
 	int getNonStateReligionHappiness() const;				// Exposed to Python
+	// MOD - START - RI - Religion Rework
+	int getStateReligionZealModifier() const;
+	int getStateReligionDevotionModifier() const;
+	int getNonStateReligionZealModifier() const;
+	int getNonStateReligionDevotionModifier() const;
+	// MOD - END - RI - Religion Rework
 	int getStateReligionUnitProductionModifier() const;				// Exposed to Python
 	int getStateReligionBuildingProductionModifier() const;				// Exposed to Python
 	int getStateReligionFreeExperience() const;								// Exposed to Python
@@ -2182,6 +2202,12 @@ protected:
 	int m_iMaxConscript;											
 	int m_iStateReligionHappiness;							
 	int m_iNonStateReligionHappiness;						
+	// MOD - START - RI - Religion Rework
+	int m_iStateReligionZealModifier;
+	int m_iStateReligionDevotionModifier;
+	int m_iNonStateReligionZealModifier;
+	int m_iNonStateReligionDevotionModifier;
+	// MOD - END - RI - Religion Rework
 	int m_iStateReligionUnitProductionModifier;			
 	int m_iStateReligionBuildingProductionModifier;	
 	int m_iStateReligionFreeExperience;
@@ -2579,6 +2605,19 @@ public:
 	int getReligionType() const;				// Exposed to Python
 	int getStateReligion() const;				// Exposed to Python
 	int getPrereqReligion() const;				// Exposed to Python
+	// MOD - START - RI - Religion Rework
+	// The religion the zeal/devotion tags apply to: ReligionType, else PrereqReligion.
+	ReligionTypes getReligionForStats() const;
+	int getLocalReligionZeal() const;
+	int getLocalReligionDevotion() const;
+	int getPlayerReligionZeal() const;
+	int getPlayerReligionDevotion() const;
+	int getGlobalReligionZeal() const;
+	int getGlobalReligionDevotion() const;
+	bool isAnyReligionStat() const;
+	ReligionStatTargetTypes getReligionStatTarget() const;
+	int getPrereqLocalReligionZeal() const; // local Zeal of its religion needed to build it
+	// MOD - END - RI - Religion Rework
 	int getPrereqCorporation() const;				// Exposed to Python
 	int getFoundsCorporation() const;				// Exposed to Python
 	int getGlobalReligionCommerce() const;				// Exposed to Python
@@ -3058,7 +3097,17 @@ protected:
 	int m_iReligionType;
 	int m_iStateReligion;
 	int m_iPrereqReligion;
-	int m_iRequiredGameOption;	
+	// MOD - START - RI - Religion Rework
+	int m_iLocalReligionZeal;
+	int m_iLocalReligionDevotion;
+	int m_iPlayerReligionZeal;
+	int m_iPlayerReligionDevotion;
+	int m_iGlobalReligionZeal;
+	int m_iGlobalReligionDevotion;
+	int m_iReligionStatTarget;
+	int m_iPrereqLocalReligionZeal;
+	// MOD - END - RI - Religion Rework
+	int m_iRequiredGameOption;
 	int m_iPrereqCorporation;
 	int m_iFoundsCorporation;
 	int m_iGlobalReligionCommerce;
@@ -5991,6 +6040,10 @@ public:
 	int getFreeUnitClass() const;				// Exposed to Python
 	int getNumFreeUnits() const;				// Exposed to Python
 	int getSpreadFactor() const;				// Exposed to Python
+	// MOD - START - RI - Religion Rework
+	int getBaseZeal() const;
+	int getBaseDevotion() const;
+	// MOD - END - RI - Religion Rework
 	// MOD - START - Relation Caching
 	int getNumRelatedUnitClasses() const; // Exposed to Python
 	int getNumRelatedBuildingClasses() const; // Exposed to Python
@@ -5999,7 +6052,7 @@ public:
 	void setMissionType(int iNewType);
 
 	const TCHAR* getTechButton() const;				// Exposed to Python
-	void setTechButton(const TCHAR* szVal);	
+	void setTechButton(const TCHAR* szVal);
 	const TCHAR* getGenericTechButton() const;				// Exposed to Python
 	void setGenericTechButton(const TCHAR* szVal);	
 	const TCHAR* getMovieFile() const;				// Exposed to Python
@@ -6043,6 +6096,10 @@ protected:
 	int m_iFreeUnitClass;
 	int m_iNumFreeUnits;
 	int m_iSpreadFactor;
+	// MOD - START - RI - Religion Rework
+	int m_iBaseZeal;
+	int m_iBaseDevotion;
+	// MOD - END - RI - Religion Rework
 	// MOD - START - Relation Caching
 	int m_iNumRelatedUnitClasses;
 	int m_iNumRelatedBuildingClasses;
@@ -6173,6 +6230,10 @@ public:
 	int getMaxGlobalBuildingProductionModifier() const;				// Exposed to Python
 	int getMaxTeamBuildingProductionModifier() const;				// Exposed to Python
 	int getMaxPlayerBuildingProductionModifier() const;				// Exposed to Python
+	// MOD - START - RI - Religion Rework
+	int getStateReligionZealModifier() const;
+	int getStateReligionDevotionModifier() const;
+	// MOD - END - RI - Religion Rework
 	// MOD - START - Trait Attitude Modifier
 	int getAttitudeModifier() const;
 	// MOD - END - Trait Attitude Modifier
@@ -6264,6 +6325,10 @@ protected:
 	int m_iMaxGlobalBuildingProductionModifier;	
 	int m_iMaxTeamBuildingProductionModifier;		
 	int m_iMaxPlayerBuildingProductionModifier;	
+	// MOD - START - RI - Religion Rework
+	int m_iStateReligionZealModifier;
+	int m_iStateReligionDevotionModifier;
+	// MOD - END - RI - Religion Rework
 	// MOD - START - Trait Coastal Trade Routes
 	int m_iCoastalTradeRoutes;
 	// MOD - END - Trait Coastal Trade Routes

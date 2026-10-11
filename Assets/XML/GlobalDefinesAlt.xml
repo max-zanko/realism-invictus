@@ -146,46 +146,147 @@
 		<DefineName>BONUS_OBSOLETE_VALUE_MODIFIER</DefineName>
 		<iDefineIntVal>150</iDefineIntVal>
 	</Define>-->
+	<!-- MOD - START - RI - Religion Rework -->
 	<Define>
-		<DefineName>RELIGION_SPREAD_DIVISOR_BASE</DefineName>
+		<DefineName>RELIGION_CANON_MIN</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>RELIGION_ZEAL_HOLY_CITY</DefineName>
+		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>RELIGION_DEVOTION_HOLY_CITY</DefineName>
+		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>RELIGION_DEVOTION_STATE_RELIGION</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>RELIGION_DEVOTION_POPULATION_PERCENT</DefineName>
 		<iDefineIntVal>5</iDefineIntVal>
 	</Define>
 	<Define>
-		<DefineName>RELIGION_SPREAD_DISTANCE_FACTOR</DefineName>
-		<iDefineIntVal>9</iDefineIntVal>
+		<DefineName>RELIGION_DEVOTION_AGE_PERCENT</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
 	</Define>
 	<Define>
-		<DefineName>RELIGION_INFLUENCE_POPULATION_WEIGHT</DefineName>
-		<iDefineIntVal>2</iDefineIntVal>
-	</Define>
-	<Define>
-		<DefineName>RELIGION_INFLUENCE_BUILDING_WEIGHT</DefineName>
-		<iDefineIntVal>20</iDefineIntVal>
-	</Define>
-	<Define>
-		<DefineName>RELIGION_INFLUENCE_DISTANCE_WEIGHT</DefineName>
+		<DefineName>RELIGION_DEVOTION_AGE_TURNS</DefineName>
 		<iDefineIntVal>50</iDefineIntVal>
 	</Define>
 	<Define>
-		<DefineName>RELIGION_INFLUENCE_TIME_WEIGHT</DefineName>
-		<iDefineIntVal>60</iDefineIntVal>
+		<DefineName>RELIGION_NEW_ZEAL_BONUS</DefineName>
+		<iDefineIntVal>200</iDefineIntVal>
 	</Define>
 	<Define>
-		<DefineName>RELIGION_INFLUENCE_TIME_SCALE</DefineName>
+		<DefineName>RELIGION_NEW_ZEAL_TURNS</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>RELIGION_RESISTANCE_BASE</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>RELIGION_PRESSURE_DISTANCE_FACTOR</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>RELIGION_PRESSURE_FOREIGN_PERCENT</DefineName>
 		<iDefineIntVal>50</iDefineIntVal>
 	</Define>
 	<Define>
-		<DefineName>RELIGION_INFLUENCE_SHRINE_WEIGHT</DefineName>
+		<!-- Added to a foreign source's pressure share with open borders (cap 100) -->
+		<DefineName>RELIGION_PRESSURE_OPEN_BORDERS_PERCENT</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- ... when both owners have the incoming religion as state religion -->
+		<DefineName>RELIGION_PRESSURE_SHARED_RELIGION_PERCENT</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- ... between a master and its vassal -->
+		<DefineName>RELIGION_PRESSURE_VASSAL_PERCENT</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>RELIGION_SPREAD_MAX_CHANCE</DefineName>
+		<iDefineIntVal>150</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>RELIGION_MISSIONARY_ZEAL_PERCENT</DefineName>
+		<iDefineIntVal>300</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- Each this many Zeal a non-state religion has above the state religion's (in that city) is 1 unhappy citizen -->
+		<DefineName>RELIGION_ZEAL_UNHAPPINESS_DIVISOR</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- ... measured against this Zeal instead when the owner has no state religion -->
+		<DefineName>RELIGION_ZEAL_BASELINE</DefineName>
+		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- Religious buildings gain +1 culture at this Devotion of their religion, and +1 more per STEP, up to their own culture -->
+		<DefineName>RELIGION_DEVOTION_CULTURE_THRESHOLD</DefineName>
+		<iDefineIntVal>200</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>RELIGION_DEVOTION_CULTURE_STEP</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- 1: at game start, disable random surplus religions beyond one per default civ of the map size (never a leader's favourite; not in scenarios) -->
+		<DefineName>RELIGION_LIMIT_BY_MAP_SIZE</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- AI civic value of a holy-city civic (Theocracy) without a holy city of its religion, percent -->
+		<DefineName>RELIGION_AI_THEOCRACY_NO_HOLY_CITY_PERCENT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- AI state religion choice: value of its favourite religion when it holds that religion's holy city, percent (on top of the favourite bonus) -->
+		<DefineName>RELIGION_AI_FOUNDED_FAVOURITE_PERCENT</DefineName>
+		<iDefineIntVal>150</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- AI builds, counts as needed and sends missionaries only where its chance is at least this percent -->
+		<DefineName>RELIGION_AI_MISSIONARY_MIN_CHANCE</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>RELIGION_TEMP_DECAY_PERCENT</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- Religion shock radius at its largest, as a percent of the map width -->
+		<DefineName>RELIGION_SHOCK_RADIUS_PERCENT</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- The shock radius grows to its largest over this percent of the estimated game length -->
+		<DefineName>RELIGION_SHOCK_FULL_RADIUS_GAME_PERCENT</DefineName>
 		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
 	<Define>
-		<DefineName>RELIGION_INFLUENCE_STATE_RELIGION_WEIGHT</DefineName>
-		<iDefineIntVal>20</iDefineIntVal>
+		<!-- Shock at the new holy city, as a percent of the new religion's Zeal there -->
+		<DefineName>RELIGION_SHOCK_STRENGTH_PERCENT</DefineName>
+		<iDefineIntVal>100</iDefineIntVal>
 	</Define>
 	<Define>
-		<DefineName>RELIGION_INFLUENCE_RANDOM_WEIGHT</DefineName>
+		<!-- Secularization at 100 cuts every religion's final Zeal by this percent -->
+		<DefineName>RELIGION_SECULARIZATION_MAX_ZEAL_PENALTY</DefineName>
 		<iDefineIntVal>80</iDefineIntVal>
 	</Define>
+	<Define>
+		<!-- Zeal gap at which the zealous-faith attitude penalty equals the different-religion attitude (doubling it) -->
+		<DefineName>RELIGION_ZEAL_ATTITUDE_GAP_FOR_DOUBLE</DefineName>
+		<iDefineIntVal>200</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - Religion Rework -->
 	<Define>
 		<DefineName>WARLORD_EXTRA_EXPERIENCE_PER_UNIT_PERCENT</DefineName>
 		<iDefineIntVal>10</iDefineIntVal> <!-- increased from 0 -->
@@ -335,14 +436,6 @@
 		<iDefineIntVal>40</iDefineIntVal>
 	</Define>
 	-->
-	<Define>
-		<DefineName>RELIGION_SPREAD_DISTANCE_DIVISOR</DefineName>
-		<iDefineIntVal>150</iDefineIntVal>
-	</Define>
-	<Define>
-		<DefineName>RELIGION_SPREAD_RAND</DefineName>
-		<iDefineIntVal>1200</iDefineIntVal>
-	</Define>
 	<Define>
 		<DefineName>VASSAL_REVOLT_MASTER_LOSSES_FACTOR</DefineName>
 		<iDefineIntVal>50</iDefineIntVal>
@@ -1034,4 +1127,88 @@
 		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
 	<!-- MOD - END - RI - Civ Start Bias -->
+	<!-- MOD - START - RI - City Billboard Width -->
+	<!-- GFC city billboards (CITY_BILLBOARDS fScale < 0): name/production texture width in pixels at the NORMAL UI font (vanilla 128); scaled by CITY_BILLBOARD_SCALE_PERCENT_* -->
+	<Define>
+		<DefineName>CITY_BILLBOARD_TEXTURE_WIDTH</DefineName>
+		<iDefineIntVal>256</iDefineIntVal>
+	</Define>
+	<!-- Half-width of the billboard quad in world units at the NORMAL UI font (vanilla 60.0); keep about TEXTURE_WIDTH * 60 / 128 so text is not stretched. Not scaled: the billboard model scale already enlarges it -->
+	<Define>
+		<DefineName>CITY_BILLBOARD_HALF_WIDTH</DefineName>
+		<fDefineFloatVal>120.0</fDefineFloatVal>
+	</Define>
+	<!-- Per-UI-font scale (percent) of the whole GFC city billboard (model + name/production texture), picked by the
+	     active theme font size (RIUISCALE). Defaults follow the billboard font Size4_Bold: 18/24/30/36 px. -->
+	<Define>
+		<DefineName>CITY_BILLBOARD_SCALE_PERCENT_SMALL</DefineName>
+		<iDefineIntVal>75</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>CITY_BILLBOARD_SCALE_PERCENT_NORMAL</DefineName>
+		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>CITY_BILLBOARD_SCALE_PERCENT_LARGE</DefineName>
+		<iDefineIntVal>125</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>CITY_BILLBOARD_SCALE_PERCENT_XL</DefineName>
+		<iDefineIntVal>150</iDefineIntVal>
+	</Define>
+	<!-- City Billboard Size option = Small: billboard and map-sign scale in percent of the original size -->
+	<Define>
+		<DefineName>CITY_BILLBOARD_SIZE_SMALL_PERCENT</DefineName>
+		<iDefineIntVal>75</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - City Billboard Width -->
+	<!-- MOD - START - RI - Per-font-size GameFont -->
+	<!-- Scale (percent) of the per-UI-font-size gamefont files (Assets/res/Fonts/GameFont[_75]_<Small|Large|XL>.tga);
+	     also scales the EXE's fixed gamefont metrics so larger glyphs sit on the baseline. Normal = the base files. -->
+	<Define>
+		<DefineName>GAMEFONT_SCALE_PERCENT_SMALL</DefineName>
+		<iDefineIntVal>78</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>GAMEFONT_SCALE_PERCENT_LARGE</DefineName>
+		<iDefineIntVal>122</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>GAMEFONT_SCALE_PERCENT_XL</DefineName>
+		<iDefineIntVal>144</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - Per-font-size GameFont -->
+	<!-- MOD - START - RI - Wall Outline Smoothing -->
+	<!-- City walls: simplification of the traced wall outline (SelfMod.cpp). Lengths in layout cells.
+	     WALL_SMOOTH_TOLERANCE: how far a stair corner or notch may be bridged outward; 0 = stock outline.
+	     WALL_SMOOTH_MIN_ANGLE: corners turning less than this many degrees are dropped (no post there).
+	     WALL_SMOOTH_MIN_EDGE: edges shorter than this lose an endpoint where that is safe.
+	     WALL_SMOOTH_MIN_INDENT_ANGLE: concave corners opening narrower than this (degrees) are bridged even when deeper than the tolerance...
+	     WALL_SMOOTH_MAX_INDENT_DEPTH: ...up to this deep, so genuine bays and river mouths stay unbridged.
+	     WALL_SMOOTH_MAX_DIP: an outward bridge is refused where the terrain under it drops more than this (world units) below its ends, or is under water. -->
+	<Define>
+		<DefineName>WALL_SMOOTH_TOLERANCE</DefineName>
+		<fDefineFloatVal>1.0</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>WALL_SMOOTH_MIN_ANGLE</DefineName>
+		<fDefineFloatVal>20.0</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>WALL_SMOOTH_MIN_EDGE</DefineName>
+		<fDefineFloatVal>0.5</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>WALL_SMOOTH_MIN_INDENT_ANGLE</DefineName>
+		<fDefineFloatVal>100.0</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>WALL_SMOOTH_MAX_INDENT_DEPTH</DefineName>
+		<fDefineFloatVal>3.0</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>WALL_SMOOTH_MAX_DIP</DefineName>
+		<fDefineFloatVal>2.0</fDefineFloatVal>
+	</Define>
+	<!-- MOD - END - RI - Wall Outline Smoothing -->
 </Civ4Defines>

@@ -108,7 +108,7 @@
 				<StyleUnit>
 					<UnitType>UNIT_WORKBOAT</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_WORKBOAT</EarlyArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WORKBOAT_ANCIENT</EarlyArtDefineTag>
 						<IndustrialArtDefineTag>ART_DEF_UNIT_WORKBOAT_MODERN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_WORKBOAT_ASIA</MiddleArtDefineTag>
 					</UnitMeshGroup>
@@ -1388,7 +1388,7 @@
 				<StyleUnit>
 					<UnitType>UNIT_WORKBOAT</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_WORKBOAT</EarlyArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WORKBOAT_ANCIENT</EarlyArtDefineTag>
 						<IndustrialArtDefineTag>ART_DEF_UNIT_WORKBOAT_MODERN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_WORKBOAT_EUROPE</MiddleArtDefineTag>
 					</UnitMeshGroup>
@@ -1513,7 +1513,7 @@
 				<StyleUnit>
 					<UnitType>UNIT_WORKBOAT</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_WORKBOAT</EarlyArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WORKBOAT_ANCIENT</EarlyArtDefineTag>
 						<IndustrialArtDefineTag>ART_DEF_UNIT_WORKBOAT_MODERN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_WORKBOAT_EUROPE</MiddleArtDefineTag>
 					</UnitMeshGroup>
@@ -1598,7 +1598,7 @@
 				<StyleUnit>
 					<UnitType>UNIT_WORKBOAT</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_WORKBOAT</EarlyArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WORKBOAT_ANCIENT</EarlyArtDefineTag>
 						<IndustrialArtDefineTag>ART_DEF_UNIT_WORKBOAT_MODERN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_WORKBOAT_EUROPE</MiddleArtDefineTag>
 					</UnitMeshGroup>
@@ -1715,7 +1715,7 @@
 				<StyleUnit>
 					<UnitType>UNIT_WORKBOAT</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_WORKBOAT</EarlyArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WORKBOAT_ANCIENT</EarlyArtDefineTag>
 						<IndustrialArtDefineTag>ART_DEF_UNIT_WORKBOAT_MODERN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_WORKBOAT_ME</MiddleArtDefineTag>
 					</UnitMeshGroup>
@@ -2106,7 +2106,7 @@
 				<StyleUnit>
 					<UnitType>UNIT_WORKBOAT</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_WORKBOAT</EarlyArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WORKBOAT_ANCIENT</EarlyArtDefineTag>
 						<IndustrialArtDefineTag>ART_DEF_UNIT_WORKBOAT_MODERN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_WORKBOAT_ME</MiddleArtDefineTag>
 					</UnitMeshGroup>

@@ -681,7 +681,29 @@
 		<InterfaceArtInfo>
 			<Type>INTERFACE_TECH_FEUDAL</Type>
 			<Path>Art/Interface/Screens/TechTree/feudal.dds</Path>
-		</InterfaceArtInfo>			
+		</InterfaceArtInfo>
+		<!-- MOD - START - RI - Religion Rework -->
+		<InterfaceArtInfo>
+			<Type>INTERFACE_TECH_RELIGION_ZEAL</Type>
+			<Path>Art/Interface/Buttons/Religions/zeal.dds</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>INTERFACE_TECH_RELIGION_DEVOTION</Type>
+			<Path>Art/Interface/Buttons/Religions/devotion.dds</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>INTERFACE_TECH_RELIGION_PAGAN</Type>
+			<Path>Art/Interface/Buttons/Religions/paganism.dds</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>INTERFACE_TECH_RELIGION_SECULARIZATION</Type>
+			<Path>Art/Interface/Buttons/Religions/secularism.dds</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>INTERFACE_RELIGION_SECULARIZATION_NONE</Type>
+			<Path>Art/Interface/Buttons/Religions/secularism_d.dds</Path>
+		</InterfaceArtInfo>
+		<!-- MOD - END - RI - Religion Rework -->			
 		<InterfaceArtInfo>
 			<Type>INTERFACE_TECH_TRADE_ROUTES</Type>
 			<Path>Art/Interface/Screens/TechTree/TradeRoute_Per_City.dds</Path>
@@ -1788,7 +1810,13 @@
 		<InterfaceArtInfo>
 			<Type>EPIDEMIC_INTNEG</Type>
 			<Path>Art/Interface/Buttons/Epidemic/epidemicnegative1.dds</Path>
-		</InterfaceArtInfo>		
+		</InterfaceArtInfo>
+		<!-- MOD - START - RI - Epidemic Billboard Severity -->
+		<InterfaceArtInfo>
+			<Type>EPIDEMIC_INTNEUTRAL</Type>
+			<Path>Art/Interface/Buttons/Epidemic/epidemicneutral1.dds</Path>
+		</InterfaceArtInfo>
+		<!-- MOD - END - RI - Epidemic Billboard Severity -->		
 		<InterfaceArtInfo>
 			<Type>EPIDEMIC_KILL</Type>
 			<Path>Art/Interface/Buttons/Epidemic/epidemicdie.dds</Path>

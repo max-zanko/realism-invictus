@@ -220,6 +220,7 @@ public:
 
 	bool canSpread(const CvPlot* pPlot, ReligionTypes eReligion, bool bTestVisible = false) const;					// Exposed to Python
 	bool spread(ReligionTypes eReligion);
+	int getSpreadReligionChance(ReligionTypes eReligion, const CvCity* pCity, int* piPressure = NULL, int* piResistance = NULL) const; // MOD - RI - Religion Rework (percent)
 
 	// MOD - START - Inquisition
 	bool canRemoveReligion(const CvPlot* pPlot, ReligionTypes eReligion, bool bTestVisible = false) const;

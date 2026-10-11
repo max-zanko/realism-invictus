@@ -354,6 +354,10 @@
 	<ElementType name="iMaxGlobalBuildingProductionModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iMaxTeamBuildingProductionModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iMaxPlayerBuildingProductionModifier" content="textOnly" dt:type="int"/>
+	<!-- MOD - START - RI - Religion Rework -->
+	<ElementType name="iStateReligionZealModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="iStateReligionDevotionModifier" content="textOnly" dt:type="int"/>
+	<!-- MOD - END - RI - Religion Rework -->
 	<ElementType name="iExtraYieldThreshold" content="textOnly" dt:type="int"/>
 	<ElementType name="ExtraYieldThresholds" content="eltOnly">
 		<element type="iExtraYieldThreshold" minOccurs="0" maxOccurs="*"/>
@@ -506,6 +510,10 @@
 		<element type="iMaxGlobalBuildingProductionModifier"/>
 		<element type="iMaxTeamBuildingProductionModifier"/>
 		<element type="iMaxPlayerBuildingProductionModifier"/>
+		<!-- MOD - START - RI - Religion Rework -->
+		<element type="iStateReligionZealModifier" minOccurs="0"/>
+		<element type="iStateReligionDevotionModifier" minOccurs="0"/>
+		<!-- MOD - END - RI - Religion Rework -->
 		<element type="ExtraYieldThresholds"/>
 		<element type="TradeYieldModifiers"/>
 		<element type="CommerceChanges"/>

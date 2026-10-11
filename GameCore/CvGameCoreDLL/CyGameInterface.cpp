@@ -222,6 +222,12 @@ void CyGamePythonInterface()
 		.def("getVoteOutcome", &CyGame::getVoteOutcome, "int (VoteTypes eIndex)")
 
 		.def("getReligionGameTurnFounded", &CyGame::getReligionGameTurnFounded)
+		// MOD - START - RI - Religion Rework
+		.def("getReligionGlobalZeal", &CyGame::getReligionGlobalZeal, "int (ReligionID) - Zeal worldwide (before civs' tech bonuses)")
+		.def("getReligionGlobalDevotion", &CyGame::getReligionGlobalDevotion, "int (ReligionID) - Devotion worldwide (before civs' tech bonuses)")
+		.def("getSecularization", &CyGame::getSecularization, "int () - Secularization level, 0-100")
+		.def("getSecularizationZealPercent", &CyGame::getSecularizationZealPercent, "int () - percent of Zeal left after Secularization")
+		// MOD - END - RI - Religion Rework
 		.def("isReligionFounded", &CyGame::isReligionFounded, "bool (ReligionID) - is religion founded?")
 		.def("isReligionSlotTaken", &CyGame::isReligionSlotTaken, "bool (ReligionID) - is religion in that tech slot founded?")
 		.def("getCorporationGameTurnFounded", &CyGame::getCorporationGameTurnFounded)

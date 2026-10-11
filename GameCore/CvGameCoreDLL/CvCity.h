@@ -1149,7 +1149,47 @@ public:
 
 	bool isHasReligion(ReligionTypes eIndex) const;
 	void setHasReligion(ReligionTypes eIndex, bool bNewValue, bool bAnnounce, bool bArrows = true);
-	int getReligionGrip(ReligionTypes eReligion) const; // K-Mod
+
+	// MOD - START - RI - Religion Rework
+	int getReligionLocalZealModifier(ReligionTypes eReligion) const;
+	void changeReligionLocalZealModifier(ReligionTypes eReligion, int iChange);
+	int getReligionLocalDevotionModifier(ReligionTypes eReligion) const;
+	void changeReligionLocalDevotionModifier(ReligionTypes eReligion, int iChange);
+	int getReligionZealChange(ReligionTypes eReligion) const;
+	void changeReligionZealChange(ReligionTypes eReligion, int iChange);
+	int getReligionDevotionChange(ReligionTypes eReligion) const;
+	void changeReligionDevotionChange(ReligionTypes eReligion, int iChange);
+	int getReligionArrivalTurn(ReligionTypes eReligion) const;
+	void setReligionArrivalTurn(ReligionTypes eReligion, int iTurn);
+	int getReligionEstablishmentModifier(ReligionTypes eReligion) const;
+	int getReligionLocalTargetZealModifier(ReligionStatTargetTypes eTarget) const;
+	void changeReligionLocalTargetZealModifier(ReligionStatTargetTypes eTarget, int iChange);
+	int getReligionLocalTargetDevotionModifier(ReligionStatTargetTypes eTarget) const;
+	void changeReligionLocalTargetDevotionModifier(ReligionStatTargetTypes eTarget, int iChange);
+	// Every local building modifier for eReligion: its own buildings plus STATE/NONSTATE/ALL ones.
+	int getReligionTotalLocalZealModifier(ReligionTypes eReligion) const;
+	int getReligionTotalLocalDevotionModifier(ReligionTypes eReligion) const;
+
+	// The model. All const and free of random numbers, so tooltips can call them.
+	int getReligionZeal(ReligionTypes eReligion, ReligionStatBreakdown* pBreakdown = NULL) const;
+	int getReligionDevotion(ReligionTypes eReligion, ReligionStatBreakdown* pBreakdown = NULL) const;
+	int getReligionTotalDevotion() const;
+	int getReligionResistance(ReligionTypes eIncoming = NO_RELIGION) const; // the owner's state religion skips the empty-city modifier
+	// Stage 3 effects. aiExtraZeal (per religion, may be NULL) adds hypothetical % modifiers, for projections and the AI.
+	int getReligionZealWith(ReligionTypes eReligion, int iExtraPercent) const;
+	int getReligionDevotionWith(ReligionTypes eReligion, int iExtraPercent) const;
+	int getReligionZealReference(const int* aiExtraZeal = NULL) const; // what a non-state religion's Zeal is measured against
+	int getReligionZealUnhappiness(ReligionTypes eReligion, const int* aiExtraZeal = NULL) const;
+	int getTotalReligionZealUnhappiness(const int* aiExtraZeal = NULL) const;
+	int getDevotionCultureBonus(BuildingTypes eBuilding, int iExtraDevotion = 0) const; // per building
+	int getShrineCommerce(BuildingTypes eBuilding, CommerceTypes eIndex, int iExtraZeal = 0) const; // per building
+	void getBuildingReligionStatExtras(BuildingTypes eBuilding, int iScopes, int* aiZeal, int* aiDevotion) const; // adds to both arrays
+	int getReligionPressure(ReligionTypes eReligion, CvCity** ppSource = NULL) const;
+	int getReligionDiploPercent(const CvCity& kSource, ReligionTypes eReligion) const; // share of a source's pressure that reaches us
+	bool canReligionSpreadNaturally(ReligionTypes eReligion) const;
+	int getReligionSpreadChance(ReligionTypes eReligion, CvCity** ppSource = NULL, int* piPressure = NULL, int* piResistance = NULL) const; // basis points per turn
+	int getMissionarySpreadChance(PlayerTypes eMissionaryOwner, ReligionTypes eReligion, int iSpreads, int* piPressure = NULL, int* piResistance = NULL) const; // percent
+	// MOD - END - RI - Religion Rework
 
 	bool isHasCorporation(CorporationTypes eIndex) const;
 	void setHasCorporation(CorporationTypes eIndex, bool bNewValue, bool bAnnounce, bool bArrows = true);
@@ -1536,6 +1576,15 @@ protected:
 	int* m_paiFreeSpecialistCount;
 	int* m_paiImprovementFreeSpecialists;
 	int* m_paiReligionInfluence;
+	// MOD - START - RI - Religion Rework
+	int* m_paiReligionLocalZealModifier;
+	int* m_paiReligionLocalDevotionModifier;
+	int* m_paiReligionZealChange;
+	int* m_paiReligionDevotionChange;
+	int* m_paiReligionArrivalTurn;
+	int m_aiReligionLocalTargetZeal[NUM_RELIGION_STAT_TARGETS];
+	int m_aiReligionLocalTargetDevotion[NUM_RELIGION_STAT_TARGETS];
+	// MOD - END - RI - Religion Rework
 	int* m_paiStateReligionHappiness;
 	int* m_paiUnitCombatFreeExperience;
 	int* m_paiFreePromotionCount;

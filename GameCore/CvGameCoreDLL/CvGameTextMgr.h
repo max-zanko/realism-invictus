@@ -128,6 +128,7 @@ public:
 	void setBonusHelp(CvWStringBuffer &szBuffer, BonusTypes eBonus, bool bCivilopediaText = false);
 	void setReligionHelp(CvWStringBuffer &szBuffer, ReligionTypes eReligion, bool bCivilopedia = false);
 	void setReligionHelpCity(CvWStringBuffer &szBuffer, ReligionTypes eReligion, CvCity *pCity, bool bCityScreen = false, bool bForceReligion = false, bool bForceState = false, bool bNoStateReligion = false);
+	void setReligionStatsHelp(CvWStringBuffer &szBuffer, ReligionTypes eReligion, const CvCity& kCity); // MOD - RI - Religion Rework
 	void setCorporationHelp(CvWStringBuffer &szBuffer, CorporationTypes eCorporation, bool bCivilopedia = false);
 	void setCorporationHelpCity(CvWStringBuffer &szBuffer, CorporationTypes eCorporation, CvCity *pCity, bool bCityScreen = false, bool bForceCorporation = false);
 	void setPromotionHelp(CvWStringBuffer &szBuffer, PromotionTypes ePromotion, bool bCivilopediaText = false);
@@ -212,6 +213,10 @@ public:
 	void buildFeatureProductionString( CvWStringBuffer& szBuffer, TechTypes eTech, bool bList = false, bool bPlayerContext = false );
 	void buildWorkerRateString( CvWStringBuffer& szBuffer, TechTypes eTech, bool bList = false, bool bPlayerContext = false );
 	void buildTradeRouteString( CvWStringBuffer& szBuffer, TechTypes eTech, bool bList = false, bool bPlayerContext = false );
+	void buildReligionTechString(CvWStringBuffer& szBuffer, TechTypes eTech, bool bList = false, bool bPlayerContext = false, ReligionTechIconTypes eOnlyIcon = NUM_RELIGION_TECH_ICONS); // MOD - RI - Religion Rework
+	void setMissionaryTargetHelp(CvWStringBuffer& szBuffer, const CvCity* pCity, const CvUnit* pUnit); // MOD - RI - Religion Rework
+	void setMissionaryChanceDetails(CvWStringBuffer& szBuffer, const CvUnit* pUnit, ReligionTypes eReligion, const CvCity* pCity); // MOD - RI - Religion Rework
+	void setSecularizationHelp(CvWStringBuffer& szBuffer); // MOD - RI - Religion Rework
 	// MOD - START - Congestion
 	void buildInsideCityCongestionThresholdChangeString(CvWStringBuffer& szBuffer, TechTypes eTech, bool bList = false, bool bPlayerContext = false);
 	void buildOutsideCityCongestionThresholdChangeString(CvWStringBuffer& szBuffer, TechTypes eTech, bool bList = false, bool bPlayerContext = false);

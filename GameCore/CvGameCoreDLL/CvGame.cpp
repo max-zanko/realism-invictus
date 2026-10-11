@@ -57,6 +57,12 @@ CvGame::CvGame()
 	m_paiForceCivicCount = NULL;
 	m_paiVoteOutcome = NULL;
 	m_paiReligionGameTurnFounded = NULL;
+	// MOD - START - RI - Religion Rework
+	m_paiReligionZealModifier = NULL;
+	m_paiReligionDevotionModifier = NULL;
+	m_paiReligionCanonZealChange = NULL;
+	m_paiReligionCanonDevotionChange = NULL;
+	// MOD - END - RI - Religion Rework
 	m_paiCorporationGameTurnFounded = NULL;
 	m_aiSecretaryGeneralTimer = NULL;
 	m_aiVoteTimer = NULL;
@@ -309,6 +315,7 @@ void CvGame::setInitialItems()
 	// K-Mod end
 
 	initFreeState();
+	limitReligionsToMapSize(); // MOD - RI - Religion Rework
 	initIsthmus();
 	assignStartingPlots();
 	normalizeStartingPlots();
@@ -327,6 +334,57 @@ void CvGame::setInitialItems()
 	}
 }
 
+
+// MOD - START - RI - Religion Rework
+// At most one religion per default civ of this map size (a custom game may start fewer civs; the
+// limit follows the map). Surplus religions are disabled at random by marking their slot taken, so
+// nothing ever founds them; their techs stay researchable. Never picked: a favourite religion of a
+// leader in the game, or a scenario-only religion (its founding tech is disabled). Not in scenarios.
+void CvGame::limitReligionsToMapSize()
+{
+	if (GC.getInitCore().getWBMapScript() || GC.getDefineINT("RELIGION_LIMIT_BY_MAP_SIZE") <= 0)
+	{
+		return;
+	}
+
+	int iMax = GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getDefaultPlayers();
+	int iAvailable = 0;
+	std::vector<ReligionTypes> aeCandidates;
+	for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
+	{
+		ReligionTypes eReligion = (ReligionTypes)iI;
+		TechTypes eTech = (TechTypes)GC.getReligionInfo(eReligion).getTechPrereq();
+		if ((eTech != NO_TECH && GC.getTechInfo(eTech).isDisable()) || isReligionSlotTaken(eReligion))
+		{
+			continue;
+		}
+		iAvailable++;
+
+		bool bFavourite = false;
+		for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS && !bFavourite; iPlayer++)
+		{
+			const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+			if (kPlayer.isAlive() && kPlayer.getLeaderType() != NO_LEADER)
+			{
+				bFavourite = (GC.getLeaderHeadInfo(kPlayer.getLeaderType()).getFavoriteReligion() == iI);
+			}
+		}
+		if (!bFavourite)
+		{
+			aeCandidates.push_back(eReligion);
+		}
+	}
+
+	int iRemove = std::min((int)aeCandidates.size(), iAvailable - iMax);
+	for (; iRemove > 0; iRemove--)
+	{
+		int iPick = getSorenRandNum((int)aeCandidates.size(), "Religion limit");
+		ReligionTypes eReligion = aeCandidates[iPick];
+		setReligionSlotTaken(eReligion, true);
+		aeCandidates.erase(aeCandidates.begin() + iPick);
+	}
+}
+// MOD - END - RI - Religion Rework
 
 void CvGame::regenerateMap()
 {
@@ -413,6 +471,12 @@ void CvGame::uninit()
 	SAFE_DELETE_ARRAY(m_paiForceCivicCount);
 	SAFE_DELETE_ARRAY(m_paiVoteOutcome);
 	SAFE_DELETE_ARRAY(m_paiReligionGameTurnFounded);
+	// MOD - START - RI - Religion Rework
+	SAFE_DELETE_ARRAY(m_paiReligionZealModifier);
+	SAFE_DELETE_ARRAY(m_paiReligionDevotionModifier);
+	SAFE_DELETE_ARRAY(m_paiReligionCanonZealChange);
+	SAFE_DELETE_ARRAY(m_paiReligionCanonDevotionChange);
+	// MOD - END - RI - Religion Rework
 	SAFE_DELETE_ARRAY(m_paiCorporationGameTurnFounded);
 	SAFE_DELETE_ARRAY(m_aiSecretaryGeneralTimer);
 	SAFE_DELETE_ARRAY(m_aiVoteTimer);
@@ -477,6 +541,7 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	// MOD - START - RI - Volcano Count
 	m_iVolcanoCount = 0;
 	// MOD - END - RI - Volcano Count
+	m_iSecularization = 0; // MOD - RI - Religion Rework
 	// MOD - START - Better Nukes
 	m_iNuclearWinterLevel = 0;
 	// MOD - END - Better Nukes		
@@ -625,6 +690,13 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 
 		FAssertMsg(m_paiReligionGameTurnFounded==NULL, "about to leak memory, CvGame::m_paiReligionGameTurnFounded");
 		m_paiReligionGameTurnFounded = new int[GC.getNumReligionInfos()];
+		// MOD - START - RI - Religion Rework
+		FAssertMsg(m_paiReligionZealModifier==NULL, "about to leak memory, CvGame::m_paiReligionZealModifier");
+		m_paiReligionZealModifier = new int[GC.getNumReligionInfos()];
+		m_paiReligionDevotionModifier = new int[GC.getNumReligionInfos()];
+		m_paiReligionCanonZealChange = new int[GC.getNumReligionInfos()];
+		m_paiReligionCanonDevotionChange = new int[GC.getNumReligionInfos()];
+		// MOD - END - RI - Religion Rework
 		FAssertMsg(m_abReligionSlotTaken==NULL, "about to leak memory, CvGame::m_abReligionSlotTaken");
 		m_abReligionSlotTaken = new bool[GC.getNumReligionInfos()];
 		FAssertMsg(m_paHolyCity==NULL, "about to leak memory, CvGame::m_paHolyCity");
@@ -636,6 +708,12 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 		for (iI = 0; iI < GC.getNumReligionInfos(); iI++)
 		{
 			m_paiReligionGameTurnFounded[iI] = -1;
+			// MOD - START - RI - Religion Rework
+			m_paiReligionZealModifier[iI] = 0;
+			m_paiReligionDevotionModifier[iI] = 0;
+			m_paiReligionCanonZealChange[iI] = 0;
+			m_paiReligionCanonDevotionChange[iI] = 0;
+			// MOD - END - RI - Religion Rework
 			m_paHolyCity[iI].reset();
 			// MOD - START - Holy City Migration
 			m_paBestHolyCityCandidate[iI].reset();
@@ -6828,6 +6906,265 @@ void CvGame::setReligionSlotTaken(ReligionTypes eReligion, bool bTaken)
 	m_abReligionSlotTaken[eReligion] = bTaken;
 }
 
+// MOD - START - RI - Religion Rework
+int CvGame::getReligionZealModifier(ReligionTypes eReligion) const
+{
+	FASSERT_BOUNDS(0, GC.getNumReligionInfos(), eReligion, "CvGame::getReligionZealModifier");
+	return (m_paiReligionZealModifier != NULL) ? m_paiReligionZealModifier[eReligion] : 0; // no game yet (pedia from the main menu)
+}
+
+void CvGame::changeReligionZealModifier(ReligionTypes eReligion, int iChange)
+{
+	FASSERT_BOUNDS(0, GC.getNumReligionInfos(), eReligion, "CvGame::changeReligionZealModifier");
+	m_paiReligionZealModifier[eReligion] += iChange;
+}
+
+int CvGame::getReligionDevotionModifier(ReligionTypes eReligion) const
+{
+	FASSERT_BOUNDS(0, GC.getNumReligionInfos(), eReligion, "CvGame::getReligionDevotionModifier");
+	return (m_paiReligionDevotionModifier != NULL) ? m_paiReligionDevotionModifier[eReligion] : 0; // no game yet (pedia from the main menu)
+}
+
+void CvGame::changeReligionDevotionModifier(ReligionTypes eReligion, int iChange)
+{
+	FASSERT_BOUNDS(0, GC.getNumReligionInfos(), eReligion, "CvGame::changeReligionDevotionModifier");
+	m_paiReligionDevotionModifier[eReligion] += iChange;
+}
+
+int CvGame::getReligionCanonZealChange(ReligionTypes eReligion) const
+{
+	FASSERT_BOUNDS(0, GC.getNumReligionInfos(), eReligion, "CvGame::getReligionCanonZealChange");
+	return (m_paiReligionCanonZealChange != NULL) ? m_paiReligionCanonZealChange[eReligion] : 0; // no game yet (pedia from the main menu)
+}
+
+void CvGame::changeReligionCanonZealChange(ReligionTypes eReligion, int iChange)
+{
+	FASSERT_BOUNDS(0, GC.getNumReligionInfos(), eReligion, "CvGame::changeReligionCanonZealChange");
+	m_paiReligionCanonZealChange[eReligion] += iChange;
+}
+
+int CvGame::getReligionCanonDevotionChange(ReligionTypes eReligion) const
+{
+	FASSERT_BOUNDS(0, GC.getNumReligionInfos(), eReligion, "CvGame::getReligionCanonDevotionChange");
+	return (m_paiReligionCanonDevotionChange != NULL) ? m_paiReligionCanonDevotionChange[eReligion] : 0; // no game yet (pedia from the main menu)
+}
+
+void CvGame::changeReligionCanonDevotionChange(ReligionTypes eReligion, int iChange)
+{
+	FASSERT_BOUNDS(0, GC.getNumReligionInfos(), eReligion, "CvGame::changeReligionCanonDevotionChange");
+	m_paiReligionCanonDevotionChange[eReligion] += iChange;
+}
+
+// Base value as reshaped by Great Prophets' additions to the canon.
+int CvGame::getReligionCanonZeal(ReligionTypes eReligion) const
+{
+	return std::max(GC.getDefineINT("RELIGION_CANON_MIN"), GC.getReligionInfo(eReligion).getBaseZeal() + getReligionCanonZealChange(eReligion));
+}
+
+int CvGame::getReligionCanonDevotion(ReligionTypes eReligion) const
+{
+	return std::max(GC.getDefineINT("RELIGION_CANON_MIN"), GC.getReligionInfo(eReligion).getBaseDevotion() + getReligionCanonDevotionChange(eReligion));
+}
+
+// Zeal % for a newly founded religion, fading linearly to 0.
+int CvGame::getNewReligionZealBonus(ReligionTypes eReligion) const
+{
+	if (!isReligionFounded(eReligion))
+	{
+		return 0;
+	}
+
+	int iFadeTurns = GC.getDefineINT("RELIGION_NEW_ZEAL_TURNS") * GC.getGameSpeedInfo(getGameSpeedType()).getVictoryDelayPercent() / 100;
+	if (iFadeTurns <= 0)
+	{
+		return 0;
+	}
+
+	// getGameTurn() is a non-const DllExport; read the same value it returns.
+	int iAge = GC.getInitCore().getGameTurn() - getReligionGameTurnFounded(eReligion);
+	return GC.getDefineINT("RELIGION_NEW_ZEAL_BONUS") * std::max(0, iFadeTurns - iAge) / iFadeTurns;
+}
+
+int CvGame::getReligionZealMultiplierPercent(ReligionTypes eReligion) const
+{
+	return 100 + getReligionZealModifier(eReligion) + getNewReligionZealBonus(eReligion);
+}
+
+int CvGame::getReligionDevotionMultiplierPercent(ReligionTypes eReligion) const
+{
+	return 100 + getReligionDevotionModifier(eReligion);
+}
+
+// The religion's Zeal before any player's base bonuses (shown in summaries and the advisor).
+int CvGame::getReligionGlobalZeal(ReligionTypes eReligion) const
+{
+	return std::max(0, getReligionCanonZeal(eReligion) * getReligionZealMultiplierPercent(eReligion) / 100 * getSecularizationZealPercent() / 100);
+}
+
+int CvGame::getReligionGlobalDevotion(ReligionTypes eReligion) const
+{
+	return std::max(0, getReligionCanonDevotion(eReligion) * getReligionDevotionMultiplierPercent(eReligion) / 100);
+}
+
+int CvGame::getSecularization() const
+{
+	return m_iSecularization;
+}
+
+// Secularization cuts the final Zeal of every religion: a multiplier, not one more modifier.
+int CvGame::getSecularizationZealPercent() const
+{
+	return std::max(0, 100 - GC.getDefineINT("RELIGION_SECULARIZATION_MAX_ZEAL_PENALTY") * getSecularization() / 100);
+}
+
+// Level 0-100: each secular tech contributes its iSecularization, scaled by the share of living
+// civilizations that know it. Recomputed once per turn.
+void CvGame::updateSecularization()
+{
+	int iAlive = 0;
+	for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+		if (kPlayer.isAlive() && !kPlayer.isMinorCiv())
+		{
+			iAlive++;
+		}
+	}
+
+	int iLevel = 0;
+	if (iAlive > 0)
+	{
+		for (int iTech = 0; iTech < GC.getNumTechInfos(); iTech++)
+		{
+			int iSecularization = GC.getTechInfo((TechTypes)iTech).getSecularization();
+			if (iSecularization == 0)
+			{
+				continue;
+			}
+
+			int iKnown = 0;
+			for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+			{
+				const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+				if (kPlayer.isAlive() && !kPlayer.isMinorCiv() && GET_TEAM(kPlayer.getTeam()).isHasTech((TechTypes)iTech))
+				{
+					iKnown++;
+				}
+			}
+			iLevel += iSecularization * iKnown / iAlive;
+		}
+	}
+	iLevel = std::max(0, std::min(100, iLevel));
+
+	if (iLevel != m_iSecularization)
+	{
+		// Tell every human when Secularization crosses a 25-point mark, either way.
+		if ((iLevel / 25) != (m_iSecularization / 25))
+		{
+			CvWString szBuffer = gDLL->getText("TXT_KEY_RELIGION_SECULARIZATION_CHANGED", iLevel,
+				GC.getDefineINT("RELIGION_SECULARIZATION_MAX_ZEAL_PENALTY") * iLevel / 100);
+			for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+			{
+				if (GET_PLAYER((PlayerTypes)iPlayer).isAlive() && GET_PLAYER((PlayerTypes)iPlayer).isHuman())
+				{
+					gDLL->getInterfaceIFace()->addHumanMessage((PlayerTypes)iPlayer, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MAJOR_EVENT);
+				}
+			}
+		}
+		m_iSecularization = iLevel;
+	}
+}
+// MOD - END - RI - Religion Rework
+
+// MOD - START - RI - Religion Rework
+// Religion shock (moved here from CvEventManager.onReligionFounded). When a religion is founded,
+// each other religion present in a city near its new holy city may be purged. The chance pits the
+// shock against that religion's Devotion in the city, so well-established faiths can ride it out.
+// The radius grows from 0 to RELIGION_SHOCK_RADIUS_PERCENT of the map width over the first
+// RELIGION_SHOCK_FULL_RADIUS_GAME_PERCENT of the game, as the Python version did; a city counts as
+// inside when dx^2 + dy^2 < 2 x radius^2. The shock fades quadratically to 0 at that edge.
+void CvGame::doReligionShock(ReligionTypes eReligion, CvCity* pHolyCity)
+{
+	if (pHolyCity == NULL || isOption(GAMEOPTION_NO_RELIGION_SHOCK))
+	{
+		return;
+	}
+
+	int iMaxRadius = GC.getMapINLINE().getGridWidthINLINE() * GC.getDefineINT("RELIGION_SHOCK_RADIUS_PERCENT") / 100;
+	int iFullRadiusTurn = getEstimateEndTurn() * GC.getDefineINT("RELIGION_SHOCK_FULL_RADIUS_GAME_PERCENT") / 100;
+	int iRadius = (iFullRadiusTurn <= 0) ? iMaxRadius : iMaxRadius * std::min(GC.getInitCore().getGameTurn(), iFullRadiusTurn) / iFullRadiusTurn;
+	int iRadiusSquared = 2 * iRadius * iRadius;
+	if (iRadiusSquared <= 0)
+	{
+		return;
+	}
+
+	// The new faith's Zeal in its holy city: founding bonus and holy city included.
+	int iStrength = pHolyCity->getReligionZeal(eReligion) * GC.getDefineINT("RELIGION_SHOCK_STRENGTH_PERCENT") / 100;
+	if (iStrength <= 0)
+	{
+		return;
+	}
+
+	for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+	{
+		CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+		if (!kLoopPlayer.isAlive())
+		{
+			continue;
+		}
+
+		int iLoop;
+		for (CvCity* pLoopCity = kLoopPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kLoopPlayer.nextCity(&iLoop))
+		{
+			if (pLoopCity == pHolyCity)
+			{
+				continue;
+			}
+
+			int iDX = dxWrap(pLoopCity->getX_INLINE() - pHolyCity->getX_INLINE());
+			int iDY = dyWrap(pLoopCity->getY_INLINE() - pHolyCity->getY_INLINE());
+			int iDistanceSquared = iDX * iDX + iDY * iDY;
+			if (iDistanceSquared >= iRadiusSquared)
+			{
+				continue;
+			}
+
+			int iShock = iStrength * (iRadiusSquared - iDistanceSquared) / iRadiusSquared;
+			if (iShock <= 0)
+			{
+				continue;
+			}
+
+			for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
+			{
+				ReligionTypes eLoopReligion = (ReligionTypes)iI;
+				if (eLoopReligion == eReligion || !pLoopCity->isHasReligion(eLoopReligion) || pLoopCity->isHolyCity(eLoopReligion))
+				{
+					continue;
+				}
+
+				int iDevotion = pLoopCity->getReligionDevotion(eLoopReligion);
+				int iChance = 10000 * iShock / (iShock + iDevotion);
+				bool bPurge = (getSorenRandNum(10000, "Religion Shock") < iChance);
+
+				if (bPurge)
+				{
+					pLoopCity->setHasReligion(eLoopReligion, false, false, true);
+
+					if (kLoopPlayer.isHuman())
+					{
+						CvWString szBuffer = gDLL->getText("TXT_KEY_RELIGION_SHOCK", pLoopCity->getNameKey(), GC.getReligionInfo(eReligion).getTextKeyWide());
+						gDLL->getInterfaceIFace()->addHumanMessage(kLoopPlayer.getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_INFO,
+							"Art/Interface/Buttons/General/warning_popup.dds", (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), true, true);
+					}
+				}
+			}
+		}
+	}
+}
+// MOD - END - RI - Religion Rework
+
 
 int CvGame::getCorporationGameTurnFounded(CorporationTypes eIndex) const
 {
@@ -7530,6 +7867,8 @@ void CvGame::doTurn()
 	CvEventReporter::getInstance().beginGameTurn( getGameTurn() );
 
 	doUpdateCacheOnTurn();
+
+	updateSecularization(); // MOD - RI - Religion Rework
 
 	updateScore();
 
@@ -10814,6 +11153,14 @@ void CvGame::read(FDataStreamBase* pStream)
 	// MOD - START - RI - Volcano Count
 	pStream->Read(&m_iVolcanoCount);
 	// MOD - END - RI - Volcano Count
+
+	// MOD - START - RI - Religion Rework
+	pStream->Read(GC.getNumReligionInfos(), m_paiReligionZealModifier);
+	pStream->Read(GC.getNumReligionInfos(), m_paiReligionDevotionModifier);
+	pStream->Read(GC.getNumReligionInfos(), m_paiReligionCanonZealChange);
+	pStream->Read(GC.getNumReligionInfos(), m_paiReligionCanonDevotionChange);
+	pStream->Read(&m_iSecularization);
+	// MOD - END - RI - Religion Rework
 }
 
 
@@ -11024,6 +11371,14 @@ void CvGame::write(FDataStreamBase* pStream)
 	// MOD - START - RI - Volcano Count
 	pStream->Write(m_iVolcanoCount);
 	// MOD - END - RI - Volcano Count
+
+	// MOD - START - RI - Religion Rework
+	pStream->Write(GC.getNumReligionInfos(), m_paiReligionZealModifier);
+	pStream->Write(GC.getNumReligionInfos(), m_paiReligionDevotionModifier);
+	pStream->Write(GC.getNumReligionInfos(), m_paiReligionCanonZealChange);
+	pStream->Write(GC.getNumReligionInfos(), m_paiReligionCanonDevotionChange);
+	pStream->Write(m_iSecularization);
+	// MOD - END - RI - Religion Rework
 }
 
 void CvGame::writeReplay(FDataStreamBase& stream, PlayerTypes ePlayer)

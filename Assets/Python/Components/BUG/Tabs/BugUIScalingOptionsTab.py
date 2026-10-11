@@ -41,17 +41,22 @@ class BugUIScalingOptionsTab(BugOptionsTab.BugOptionsTab):
 
 		# Layout mirrors the Graphics tab (BugRealismRenderOptionsTab): two main
 		# columns defined once at the top, split by the vertical separator - font
-		# size and hover help on the left (divided by a horizontal separator), icon
-		# sizes on the right. Each section's fields sit in an indentBlock under its
-		# header and share ONE nested two-column layout so labels/controls line up.
-		# Each Apply button sits directly under its dropdowns, in the same indent.
+		# size and hover help on the left, icon sizes and city billboards on the
+		# right (sections divided by horizontal separators). Each section's fields
+		# sit in an indentBlock under its header. Dropdown sections use one HBox per
+		# option (label beside its dropdown); the hover-help edits share a nested
+		# two-column layout. Each Apply button sits directly under its dropdowns.
 		left, right = self.addTwoColumnLayout(screen, column, "RIUISCALE_Page", True)
 
 		# ===== LEFT: font size =====
 		self.addLabel(screen, left, "RIUISCALE_HdrFont", "Interface font:")
 		ind = self.indentBlock(screen, left, "RIUISCALE_Font")
-		a, b = self.addTwoColumnLayout(screen, ind, "RIUISCALE_FontC")
-		self.addTextDropdown(screen, a, b, "RIUISCALE__FontSize")
+		# One HBox per option (label and dropdown in the same row, via addDropdown's
+		# labelPanel == controlPanel path) instead of a shared two-column layout: a
+		# label row is shorter than a dropdown row, so separate label/control stacks
+		# drift apart row by row at large fonts. Per-row boxes keep each label beside
+		# its dropdown; the cost is that dropdowns start right after their labels.
+		self.addTextDropdown(screen, ind, ind, "RIUISCALE__FontSize")
 
 		# Apply button - see the module header. Routed through the registered
 		# handleBugExitButtonInput; it branches on this button's name
@@ -86,9 +91,9 @@ class BugUIScalingOptionsTab(BugOptionsTab.BugOptionsTab):
 		# interface is built, so they take effect after the game is reloaded, not live.
 		self.addLabel(screen, right, "RIUISCALE_HdrIcon", "Icon sizes:")
 		ind = self.indentBlock(screen, right, "RIUISCALE_Icon")
-		a, b = self.addTwoColumnLayout(screen, ind, "RIUISCALE_IconC")
-		self.addTextDropdown(screen, a, b, "RIUISCALE__TechIconSize")
-		self.addTextDropdown(screen, a, b, "RIUISCALE__PlotIconSize")
+		# Per-row boxes, as in the font block (keeps each label level with its dropdown).
+		self.addTextDropdown(screen, ind, ind, "RIUISCALE__TechIconSize")
+		self.addTextDropdown(screen, ind, ind, "RIUISCALE__PlotIconSize")
 
 		# Apply button, same mechanism as the font one: routed through
 		# handleBugExitButtonInput, which branches on the name ("RIUISCALE_ApplyIcons...")
@@ -99,3 +104,18 @@ class BugUIScalingOptionsTab(BugOptionsTab.BugOptionsTab):
 		self.addButton(screen, iconRow, "RIUISCALE_ApplyIcons",
 				"handleBugExitButtonInput", "Apply icon sizes",
 				"Saves the selected icon sizes and closes the Options screen. Reload your game to see the change take effect.")
+
+		# ===== RIGHT: city billboards =====
+		# DLL-read from the INI at startup (SelfMod.cpp cityBillboardModelPercent), so it takes
+		# effect after a restart. Apply button routed like the others: handleBugExitButtonInput
+		# branches on "RIUISCALE_ApplyBillboard..." and calls handleBugApplyBillboardSize.
+		screen.attachHSeparator(right, "RIUISCALE_SepBillboard")
+		self.addLabel(screen, right, "RIUISCALE_HdrBillboard", "City billboards:")
+		ind = self.indentBlock(screen, right, "RIUISCALE_Billboard")
+		self.addTextDropdown(screen, ind, ind, "RIUISCALE__BillboardSize")
+		billboardRow = "RIUISCALE_ApplyBillboardRow"
+		screen.attachHBox(ind, billboardRow)
+		screen.setLayoutFlag(billboardRow, "LAYOUT_LEFT")
+		self.addButton(screen, billboardRow, "RIUISCALE_ApplyBillboard",
+				"handleBugExitButtonInput", "Apply billboard size",
+				"Saves the selected city billboard size and closes the Options screen. Restart Beyond the Sword to see the change take effect.")

@@ -1295,6 +1295,13 @@ m_iAdvancedStartCost(0),
 m_iAdvancedStartCostIncrease(0),
 m_iEra(NO_ERA),
 m_iTradeRoutes(0),
+// MOD - START - RI - Religion Rework
+m_iReligionBaseZeal(0),
+m_iReligionBaseDevotion(0),
+m_iEmptyCityResistanceModifier(0),
+m_iEmptyCityPressureModifier(0),
+m_iSecularization(0),
+// MOD - END - RI - Religion Rework
 m_iFeatureProductionModifier(0),
 m_iWorkerSpeedModifier(0),
 m_iFirstFreeUnitClass(NO_UNITCLASS),
@@ -1439,6 +1446,34 @@ int CvTechInfo::getTradeRoutes() const
 {
 	return m_iTradeRoutes;
 }
+
+// MOD - START - RI - Religion Rework
+int CvTechInfo::getReligionBaseZeal() const
+{
+	return m_iReligionBaseZeal;
+}
+
+int CvTechInfo::getReligionBaseDevotion() const
+{
+	return m_iReligionBaseDevotion;
+}
+
+int CvTechInfo::getEmptyCityResistanceModifier() const
+{
+	return m_iEmptyCityResistanceModifier;
+}
+
+int CvTechInfo::getEmptyCityPressureModifier() const
+{
+	return m_iEmptyCityPressureModifier;
+}
+
+int CvTechInfo::getSecularization() const
+{
+	return m_iSecularization;
+}
+
+// MOD - END - RI - Religion Rework
 
 int CvTechInfo::getFeatureProductionModifier() const
 {
@@ -2070,6 +2105,13 @@ bool CvTechInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iFeatureProductionModifier, "iFeatureProductionModifier");
 	pXML->GetChildXmlValByName(&m_iWorkerSpeedModifier, "iWorkerSpeedModifier");
 	pXML->GetChildXmlValByName(&m_iTradeRoutes, "iTradeRoutes");
+	// MOD - START - RI - Religion Rework
+	pXML->GetChildXmlValByName(&m_iReligionBaseZeal, "iReligionBaseZeal");
+	pXML->GetChildXmlValByName(&m_iReligionBaseDevotion, "iReligionBaseDevotion");
+	pXML->GetChildXmlValByName(&m_iEmptyCityResistanceModifier, "iEmptyCityResistanceModifier");
+	pXML->GetChildXmlValByName(&m_iEmptyCityPressureModifier, "iEmptyCityPressureModifier");
+	pXML->GetChildXmlValByName(&m_iSecularization, "iSecularization");
+	// MOD - END - RI - Religion Rework
 	pXML->GetChildXmlValByName(&m_iHealth, "iHealth");
 	pXML->GetChildXmlValByName(&m_iHappiness, "iHappiness");
 	// MOD - START - Epidemics
@@ -8450,6 +8492,12 @@ m_iCivicPercentAnger(0),
 m_iMaxConscript(0),
 m_iStateReligionHappiness(0),
 m_iNonStateReligionHappiness(0),
+// MOD - START - RI - Religion Rework
+m_iStateReligionZealModifier(0),
+m_iStateReligionDevotionModifier(0),
+m_iNonStateReligionZealModifier(0),
+m_iNonStateReligionDevotionModifier(0),
+// MOD - END - RI - Religion Rework
 m_iStateReligionUnitProductionModifier(0),
 m_iStateReligionBuildingProductionModifier(0),
 m_iStateReligionFreeExperience(0),
@@ -8782,6 +8830,29 @@ int CvCivicInfo::getNonStateReligionHappiness() const
 {
 	return m_iNonStateReligionHappiness;
 }
+
+// MOD - START - RI - Religion Rework
+int CvCivicInfo::getStateReligionZealModifier() const
+{
+	return m_iStateReligionZealModifier;
+}
+
+int CvCivicInfo::getStateReligionDevotionModifier() const
+{
+	return m_iStateReligionDevotionModifier;
+}
+
+int CvCivicInfo::getNonStateReligionZealModifier() const
+{
+	return m_iNonStateReligionZealModifier;
+}
+
+int CvCivicInfo::getNonStateReligionDevotionModifier() const
+{
+	return m_iNonStateReligionDevotionModifier;
+}
+
+// MOD - END - RI - Religion Rework
 
 int CvCivicInfo::getStateReligionHolyCityCommerceModifier() const
 {
@@ -9833,6 +9904,12 @@ bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bDoublePositiveReligionAttitude, "bDoublePositiveReligionAttitude");
 	pXML->GetChildXmlValByName(&m_iStateReligionHappiness, "iStateReligionHappiness");
 	pXML->GetChildXmlValByName(&m_iNonStateReligionHappiness, "iNonStateReligionHappiness");
+	// MOD - START - RI - Religion Rework
+	pXML->GetChildXmlValByName(&m_iStateReligionZealModifier, "iStateReligionZealModifier");
+	pXML->GetChildXmlValByName(&m_iStateReligionDevotionModifier, "iStateReligionDevotionModifier");
+	pXML->GetChildXmlValByName(&m_iNonStateReligionZealModifier, "iNonStateReligionZealModifier");
+	pXML->GetChildXmlValByName(&m_iNonStateReligionDevotionModifier, "iNonStateReligionDevotionModifier");
+	// MOD - END - RI - Religion Rework
 	pXML->GetChildXmlValByName(&m_iStateReligionUnitProductionModifier, "iStateReligionUnitProductionModifier");
 	pXML->GetChildXmlValByName(&m_iStateReligionBuildingProductionModifier, "iStateReligionBuildingProductionModifier");
 	pXML->GetChildXmlValByName(&m_iStateReligionFreeExperience, "iStateReligionFreeExperience");
@@ -10761,6 +10838,16 @@ m_iHolyCity(NO_RELIGION),
 m_iReligionType(NO_RELIGION),
 m_iStateReligion(NO_RELIGION),
 m_iPrereqReligion(NO_RELIGION),
+// MOD - START - RI - Religion Rework
+m_iLocalReligionZeal(0),
+m_iLocalReligionDevotion(0),
+m_iPlayerReligionZeal(0),
+m_iPlayerReligionDevotion(0),
+m_iGlobalReligionZeal(0),
+m_iGlobalReligionDevotion(0),
+m_iReligionStatTarget(RELIGION_STAT_TARGET_OWN),
+m_iPrereqLocalReligionZeal(0),
+// MOD - END - RI - Religion Rework
 m_iRequiredGameOption(NO_GAMEOPTION),
 m_iPrereqCorporation(NO_CORPORATION),
 m_iFoundsCorporation(NO_CORPORATION),
@@ -11575,6 +11662,65 @@ int CvBuildingInfo::getPrereqReligion() const
 {
 	return m_iPrereqReligion;
 }
+
+// MOD - START - RI - Religion Rework
+ReligionTypes CvBuildingInfo::getReligionForStats() const
+{
+	// Shrines only carry ReligionType; temples and wonders carry both.
+	if (m_iReligionType != NO_RELIGION)
+	{
+		return (ReligionTypes)m_iReligionType;
+	}
+	return (ReligionTypes)m_iPrereqReligion;
+}
+
+int CvBuildingInfo::getLocalReligionZeal() const
+{
+	return m_iLocalReligionZeal;
+}
+
+int CvBuildingInfo::getLocalReligionDevotion() const
+{
+	return m_iLocalReligionDevotion;
+}
+
+int CvBuildingInfo::getPlayerReligionZeal() const
+{
+	return m_iPlayerReligionZeal;
+}
+
+int CvBuildingInfo::getPlayerReligionDevotion() const
+{
+	return m_iPlayerReligionDevotion;
+}
+
+int CvBuildingInfo::getGlobalReligionZeal() const
+{
+	return m_iGlobalReligionZeal;
+}
+
+int CvBuildingInfo::getGlobalReligionDevotion() const
+{
+	return m_iGlobalReligionDevotion;
+}
+
+int CvBuildingInfo::getPrereqLocalReligionZeal() const
+{
+	return m_iPrereqLocalReligionZeal;
+}
+
+ReligionStatTargetTypes CvBuildingInfo::getReligionStatTarget() const
+{
+	return (ReligionStatTargetTypes)m_iReligionStatTarget;
+}
+
+bool CvBuildingInfo::isAnyReligionStat() const
+{
+	return (m_iLocalReligionZeal != 0 || m_iLocalReligionDevotion != 0 ||
+		m_iPlayerReligionZeal != 0 || m_iPlayerReligionDevotion != 0 ||
+		m_iGlobalReligionZeal != 0 || m_iGlobalReligionDevotion != 0);
+}
+// MOD - END - RI - Religion Rework
 
 int CvBuildingInfo::getPrereqCorporation() const
 {
@@ -14816,6 +14962,37 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 
 	pXML->GetChildXmlValByName(szTextVal, "ReligionType");
 	m_iReligionType = pXML->FindInInfoClass(szTextVal);
+
+	// MOD - START - RI - Religion Rework
+	pXML->GetChildXmlValByName(&m_iLocalReligionZeal, "iLocalReligionZeal");
+	pXML->GetChildXmlValByName(&m_iLocalReligionDevotion, "iLocalReligionDevotion");
+	pXML->GetChildXmlValByName(&m_iPlayerReligionZeal, "iPlayerReligionZeal");
+	pXML->GetChildXmlValByName(&m_iPlayerReligionDevotion, "iPlayerReligionDevotion");
+	pXML->GetChildXmlValByName(&m_iGlobalReligionZeal, "iGlobalReligionZeal");
+	pXML->GetChildXmlValByName(&m_iGlobalReligionDevotion, "iGlobalReligionDevotion");
+	pXML->GetChildXmlValByName(szTextVal, "ReligionStatTarget");
+	if (szTextVal == "STATE")
+	{
+		m_iReligionStatTarget = RELIGION_STAT_TARGET_STATE;
+	}
+	else if (szTextVal == "NONSTATE")
+	{
+		m_iReligionStatTarget = RELIGION_STAT_TARGET_NONSTATE;
+	}
+	else if (szTextVal == "ALL")
+	{
+		m_iReligionStatTarget = RELIGION_STAT_TARGET_ALL;
+	}
+	else
+	{
+		FAssertMsg(szTextVal.empty() || szTextVal == "OWN", "Unknown ReligionStatTarget");
+		m_iReligionStatTarget = RELIGION_STAT_TARGET_OWN;
+	}
+	FAssertMsg(!isAnyReligionStat() || getReligionStatTarget() != RELIGION_STAT_TARGET_OWN || getReligionForStats() != NO_RELIGION, "Building has religion zeal/devotion tags but no ReligionType or PrereqReligion");
+	FAssertMsg(getReligionStatTarget() == RELIGION_STAT_TARGET_OWN || (m_iGlobalReligionZeal == 0 && m_iGlobalReligionDevotion == 0), "Religion-wide zeal/devotion tags need ReligionStatTarget OWN");
+	pXML->GetChildXmlValByName(&m_iPrereqLocalReligionZeal, "iPrereqLocalReligionZeal");
+	FAssertMsg(m_iPrereqLocalReligionZeal == 0 || getReligionForStats() != NO_RELIGION, "iPrereqLocalReligionZeal needs ReligionType or PrereqReligion");
+	// MOD - END - RI - Religion Rework
 
 	pXML->GetChildXmlValByName(szTextVal, "FoundsCorporation");
 	m_iFoundsCorporation = pXML->FindInInfoClass(szTextVal);
@@ -24896,6 +25073,10 @@ m_iTechPrereq(NO_TECH),
 m_iFreeUnitClass(NO_UNITCLASS),
 m_iNumFreeUnits(0),
 m_iSpreadFactor(0),
+// MOD - START - RI - Religion Rework
+m_iBaseZeal(100),
+m_iBaseDevotion(100),
+// MOD - END - RI - Religion Rework
 // MOD - START - Relation Caching
 m_iNumRelatedUnitClasses(0),
 m_iNumRelatedBuildingClasses(0),
@@ -24969,6 +25150,18 @@ int CvReligionInfo::getSpreadFactor() const
 {
 	return m_iSpreadFactor;
 }
+
+// MOD - START - RI - Religion Rework
+int CvReligionInfo::getBaseZeal() const
+{
+	return m_iBaseZeal;
+}
+
+int CvReligionInfo::getBaseDevotion() const
+{
+	return m_iBaseDevotion;
+}
+// MOD - END - RI - Religion Rework
 
 // MOD - START - Relation Caching
 int CvReligionInfo::getNumRelatedUnitClasses() const
@@ -25139,6 +25332,11 @@ bool CvReligionInfo::read(CvXMLLoadUtility* pXML)
 
 	pXML->GetChildXmlValByName(&m_iNumFreeUnits, "iFreeUnits");
 	pXML->GetChildXmlValByName(&m_iSpreadFactor, "iSpreadFactor");
+	// MOD - START - RI - Religion Rework
+	// A religion without the tags is a baseline (100/100) religion.
+	pXML->GetChildXmlValByName(&m_iBaseZeal, "iBaseZeal", 100);
+	pXML->GetChildXmlValByName(&m_iBaseDevotion, "iBaseDevotion", 100);
+	// MOD - END - RI - Religion Rework
 
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(),"GlobalReligionCommerces"))
 	{
@@ -25549,6 +25747,10 @@ m_iDomesticGreatGeneralRateModifier(0),
 m_iMaxGlobalBuildingProductionModifier(0),
 m_iMaxTeamBuildingProductionModifier(0),
 m_iMaxPlayerBuildingProductionModifier(0),
+// MOD - START - RI - Religion Rework
+m_iStateReligionZealModifier(0),
+m_iStateReligionDevotionModifier(0),
+// MOD - END - RI - Religion Rework
 // MOD - START - Trait Coastal Trade Routes
 m_iCoastalTradeRoutes(0),
 // MOD - END - Trait Coastal Trade Routes
@@ -25726,6 +25928,18 @@ int CvTraitInfo::getMaxPlayerBuildingProductionModifier() const
 {
 	return m_iMaxPlayerBuildingProductionModifier;
 }
+
+// MOD - START - RI - Religion Rework
+int CvTraitInfo::getStateReligionZealModifier() const
+{
+	return m_iStateReligionZealModifier;
+}
+
+int CvTraitInfo::getStateReligionDevotionModifier() const
+{
+	return m_iStateReligionDevotionModifier;
+}
+// MOD - END - RI - Religion Rework
 
 // MOD - START - Trait Coastal Trade Routes
 int CvTraitInfo::getCoastalTradeRoutes() const
@@ -25982,6 +26196,10 @@ bool CvTraitInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iMaxGlobalBuildingProductionModifier, "iMaxGlobalBuildingProductionModifier");
 	pXML->GetChildXmlValByName(&m_iMaxTeamBuildingProductionModifier, "iMaxTeamBuildingProductionModifier");
 	pXML->GetChildXmlValByName(&m_iMaxPlayerBuildingProductionModifier, "iMaxPlayerBuildingProductionModifier");
+	// MOD - START - RI - Religion Rework
+	pXML->GetChildXmlValByName(&m_iStateReligionZealModifier, "iStateReligionZealModifier");
+	pXML->GetChildXmlValByName(&m_iStateReligionDevotionModifier, "iStateReligionDevotionModifier");
+	// MOD - END - RI - Religion Rework
 
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "ExtraYieldThresholds"))
 	{

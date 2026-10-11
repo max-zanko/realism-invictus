@@ -60,10 +60,10 @@ NUM_PARTS = 26
 ) = range(NUM_PARTS)
 
 # MOD - RI - UI scaling: columns whose value is a GameFont symbol glyph (war/attitude/trade icons,
-# etc.) rather than plain text. GameFont glyphs render higher inside the line than letters/digits,
-# and the larger UI-scaling fonts widen that gap, so these get a small font-scaled downward nudge in
-# draw() to sit level with the name/score text. Plain-text columns (name, score, "?", "!", "*") are
-# excluded so they are untouched.
+# etc.) rather than plain text. They get a small font-scaled downward nudge in draw() (iSymbolDrop) to
+# sit level with the name/score text. It used to be larger because the fixed-metric GameFont glyphs sat
+# high at the larger UI fonts; the per-size GameFont files and the DLL's scaled gamefont metrics now do
+# most of that work. Plain-text columns (name, score, "?", "!", "*") are excluded so they are untouched.
 SYMBOL_COLS = frozenset([MASTER, WAR, ESPIONAGE, TRADE, BORDERS, TECHTRANSFER, PACT, WORST_ENEMY, WHEOOH, ATTITUDE, RELIGION])
 
 # Types
@@ -396,11 +396,18 @@ class Scoreboard:
                         totalWidth = 0
                         height = ScoreOpt.getLineHeight()
                         techIconSize = ScoreOpt.getResearchIconSize()
-                        # MOD - RI - UI scaling: font-scaled downward nudge for GameFont-symbol columns +
-                        # the tech icon, so they sit level with the plain text at larger fonts (0 at Normal).
-                        iSymbolDrop = RIUIScale.scale(27) - 27
-                        if RIUIScale.isSmall():   # MOD - RI - UI scaling: nudge ALL scoreboard icons 2px down at Small (symbol cols via iDrop + tech icon both use iSymbolDrop; text cols keep iDrop=0)
-                                iSymbolDrop = iSymbolDrop + 2
+                        # MOD - RI - UI scaling: the research tech icon (a DDS button, not a GameFont glyph) gets a
+                        # font-scaled downward nudge to sit level with the plain text (measured at XL: 10 px).
+                        if RIUIScale.isSmall():
+                                iTechIconDrop = RIUIScale.scale(27) - 27 + 2    # tuned at Small (unchanged)
+                        else:
+                                iTechIconDrop = RIUIScale.scale(22) - 22        # XL 10, Large 5, Normal 0
+                        # GameFont-symbol columns: a smaller nudge than before (the per-size GameFont files and the
+                        # DLL's scaled gamefont metrics did most of the work; the cell placement still sits a little high).
+                        if RIUIScale.isSmall():
+                                iSymbolDrop = RIUIScale.scale(27) - 27 + 2      # tuned at Small (unchanged)
+                        else:
+                                iSymbolDrop = RIUIScale.scale(11) - 11          # XL 5, Large 2, Normal 0
                         
                         defaultSpacing = ScoreOpt.getDefaultSpacing()
                         spacing = defaultSpacing
@@ -512,7 +519,7 @@ class Scoreboard:
                                                                 tech = playerScore.value(c)
                                                                 name = "ScoreTech%d" % p
                                                                 info = gc.getTechInfo(tech)
-                                                                screen.addDDSGFC( name, info.getButton(), x - techIconSize, y - p * height - 1 + iSymbolDrop, techIconSize, techIconSize,
+                                                                screen.addDDSGFC( name, info.getButton(), x - techIconSize, y - p * height - 1 + iTechIconDrop, techIconSize, techIconSize,
                                                                                                   WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, tech, -1 )
                                                 x -= techIconSize
                                                 totalWidth += techIconSize + spacing

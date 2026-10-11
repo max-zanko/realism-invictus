@@ -616,6 +616,8 @@ enum WidgetTypes					// Exposed to Python
 	// MOD - START - RI - Automate espionage weights
 	WIDGET_HELP_AUTOMATE_ESPIONAGE,
 	// MOD - END - RI - Automate espionage weights
+	WIDGET_HELP_RELIGION_TECH, // MOD - RI - Religion Rework: iData1 tech, iData2 RELIGION_TECH_ICON_*
+	WIDGET_HELP_SECULARIZATION, // MOD - RI - Religion Rework
 
 #ifdef _USRDLL
 	NUM_WIDGET_TYPES
@@ -1097,7 +1099,10 @@ enum FontSymbols					// Exposed to Python
 	SEPARATISM_NEG_CHAR,
 	SEPARATISM_GREEN_CHAR,
 	SEPARATISM_YELLOW_CHAR,
-	SEPARATISM_ORANGE_CHAR,	
+	SEPARATISM_ORANGE_CHAR,
+	// MOD - START - RI - Epidemic Billboard Severity
+	EPIDEMIC_YELLOW_CHAR,
+	// MOD - END - RI - Epidemic Billboard Severity
 
 #ifdef _USRDLL
 	MAX_NUM_SYMBOLS
@@ -3251,5 +3256,37 @@ enum CivilopediaWidgetShowTypes
 	CIVILOPEDIA_WIDGET_SHOW_LAND,
 	CIVILOPEDIA_WIDGET_SHOW_WATER,
 };
+
+// MOD - START - RI - Religion Rework
+// Which religions a building's zeal/devotion tags apply to.
+// Which modifiers of a building reach a city: its own city's, its owner's empire-wide, the religion's worldwide
+enum ReligionStatScopeFlags
+{
+	RELIGION_SCOPE_LOCAL = 1,
+	RELIGION_SCOPE_PLAYER = 2,
+	RELIGION_SCOPE_GLOBAL = 4,
+	RELIGION_SCOPE_ALL = 7
+};
+
+// Tech-tree badges for a tech's religion effects (iData2 of WIDGET_HELP_RELIGION_TECH)
+enum ReligionTechIconTypes
+{
+	RELIGION_TECH_ICON_ZEAL,
+	RELIGION_TECH_ICON_DEVOTION,
+	RELIGION_TECH_ICON_PAGAN, // empty-city resistance and pressure
+	RELIGION_TECH_ICON_SECULARIZATION,
+	NUM_RELIGION_TECH_ICONS
+};
+
+enum ReligionStatTargetTypes
+{
+	RELIGION_STAT_TARGET_OWN,		// the building's own religion (ReligionType, else PrereqReligion)
+	RELIGION_STAT_TARGET_STATE,		// the owner's current state religion
+	RELIGION_STAT_TARGET_NONSTATE,	// every religion except the state religion (all, without one)
+	RELIGION_STAT_TARGET_ALL,		// every religion
+
+	NUM_RELIGION_STAT_TARGETS
+};
+// MOD - END - RI - Religion Rework
 
 #endif	// CVENUMS_h

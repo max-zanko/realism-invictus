@@ -161,9 +161,7 @@ class CvEspionageAdvisor:
 						if (self.iTargetPlayer == -1):
 							self.iTargetPlayer = iLoop
 
-		while(self.iNumEntries < 15):
-			self.iNumEntries = self.iNumEntries + 1
-			self.aiUnknownPlayers.append(self.iNumEntries)
+		# MOD - RI - Espionage row height: filler rows are now added after the leader rows, only while they fit
 
 		############################
 		#### Total EPs Per Turn Text
@@ -281,6 +279,17 @@ class CvEspionageAdvisor:
 			iEspShift   = iEspIcon - 48              # push all row content right by the leader icon's extra width
 			iEspEPextra = RIUIScale.scaleUp(80) - 80 # EP counts pushed further right to clear the widening text (>=20 at Large, ~40 at XL)
 			self.H_NAME_PANEL = iEspRow
+			# MOD - START - RI - Espionage row height
+			# The separator is the only child the box layout measures; icon/labels/buttons are placed
+			# with ...At and are invisible to it. Size it to the lowest placed content so rows never
+			# drop below it (they clipped once the list filled the pane, at every font size).
+			iEspBtn = 32
+			if (self.H_SCREEN > 800):
+				iEspIconBottom = 16 - 11 + iEspIcon
+			else:
+				iEspIconBottom = 16 - 11 + iEspIcoS
+			iEspContent = max(iEspIconBottom, 16 + iEspL2 + 2 + iEspBtn)
+			# MOD - END - RI - Espionage row height
 
 			iPlayerLoop = 0
 
@@ -309,7 +318,7 @@ class CvEspionageAdvisor:
 				screen.attachPanel(self.szScrollPanel, attach, "", "", True, False, PanelStyles.PANEL_STYLE_STANDARD)
 
 				szName = "LeaderImageA%d" %(iPlayerID)
-				screen.attachSeparator(attach, szName, true, iEspRow)
+				screen.attachSeparator(attach, szName, true, iEspContent)   # MOD - RI - Espionage row height (was iEspRow)
 
 				self.iLeaderImagesID = 456
 				szName = "LeaderImage%d" %(iPlayerID)
@@ -338,7 +347,7 @@ class CvEspionageAdvisor:
 				szName = "PointsText%d" %(iPlayerID)
 				self.aszPointsTexts.append(szName)
 				szText = u"<font=1>" + localText.getText("TXT_KEY_ESPIONAGE_NUM_EPS", (pActiveTeam.getEspionagePointsAgainstTeam(iTargetTeam), )) + "</font>"
-				screen.setLabelAt( szName, attach, szText, 0, self.W_LEFT_PANE - 110 - RIUIScale.scaleUp(180) + 180, iY - 13, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );   # 
+				screen.setLabelAt( szName, attach, szText, 0, self.W_LEFT_PANE - 110 - RIUIScale.scaleUp(180) + 180 - 25, iY - 13, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );   # MOD - RI - Espionage row height: -25 clears the scrollbar
 
 				szName = "SpendingText%d" %(iPlayerID)
 				self.aszSpendingTexts.append(szName)
@@ -355,7 +364,7 @@ class CvEspionageAdvisor:
 					szTempBuffer = u"<color=192,0,0,0>%s</color>" %(localText.getText("TXT_KEY_ESPIONAGE_NUM_EPS_PER_TURN", (pActivePlayer.getEspionageSpending(iTargetTeam), )))
 					szText = u"<font=1>" + szTempBuffer + "</font>"
 
-				screen.setLabelAt( szName, attach, szText, 0, self.W_LEFT_PANE - 120 - RIUIScale.scaleUp(40) - 40, iY + iEspL2, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );
+				screen.setLabelAt( szName, attach, szText, 0, self.W_LEFT_PANE - 120 - RIUIScale.scaleUp(40) - 40 - 25, iY + iEspL2, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );
 
 				szName = "SpendingIcon%d" %(iPlayerID)
 				self.aszEspionageIcons.append(szName)
@@ -384,6 +393,19 @@ class CvEspionageAdvisor:
 
 
 				iPlayerLoop += 1
+
+			# MOD - START - RI - Espionage row height
+			# Pad to 15 rows with empty fillers (keeps few-civ rows from stretching), but only while
+			# they fit - once the leader rows overflow and the pane scrolls, fillers are dead space.
+			# Per-row padding (+5 leader, 35 filler) measured from screenshots.
+			self.aiUnknownPlayers = []
+			iUsed = len(self.aiKnownPlayers) * (iEspContent + 5)
+			iFiller = 0
+			while (len(self.aiKnownPlayers) + iFiller < 15 and iUsed + 35 <= self.H_SCROLL):
+				iFiller += 1
+				self.aiUnknownPlayers.append(iFiller)
+				iUsed += 35
+			# MOD - END - RI - Espionage row height
 
 			for iPlayerID in self.aiUnknownPlayers:
 				attach = "EmptyLeaderContainer%d" % (iPlayerID)
@@ -450,7 +472,7 @@ class CvEspionageAdvisor:
 					szText = u"<font=1><color=192,0,0,0>%s</color></font>" %(localText.getText("TXT_KEY_ESPIONAGE_NUM_EPS_PER_TURN", (pActivePlayer.getEspionageSpending(iTargetTeam), )))
 
 				screen.deleteWidget(szName)
-				screen.setLabelAt( szName, attach, szText, 0, self.W_LEFT_PANE - 120 - RIUIScale.scaleUp(180) + 180, iY + 10 + RIUIScale.scaleUp(18) - 15, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );   # MOD - RI - UI scaling: per-turn EP pushed further right (icon growth + EP extra); line spacing scaled on refresh
+				screen.setLabelAt( szName, attach, szText, 0, self.W_LEFT_PANE - 120 - RIUIScale.scaleUp(180) + 180 - 25, iY + 10 + RIUIScale.scaleUp(18) - 15, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );   # MOD - RI - UI scaling: per-turn EP pushed further right (icon growth + EP extra); line spacing scaled on refresh; -25 clears the scrollbar
 
 				szName = "SpendingIcon%d" %(iPlayerID)
 				if (pActivePlayer.getEspionageSpendingWeightAgainstTeam(iTargetTeam) > 0):

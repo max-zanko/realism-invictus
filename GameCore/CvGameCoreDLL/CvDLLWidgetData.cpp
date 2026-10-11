@@ -729,6 +729,16 @@ void CvDLLWidgetData::parseHelp(CvWStringBuffer &szBuffer, CvWidgetDataStruct &w
 		szBuffer.append(gDLL->getText("TXT_KEY_ESPIONAGE_AUTOMATE_WEIGHTS_HELP"));
 		break;
 	// MOD - END - RI - Automate espionage weights
+
+	// MOD - START - RI - Religion Rework
+	case WIDGET_HELP_SECULARIZATION:
+		GAMETEXT.setSecularizationHelp(szBuffer);
+		break;
+
+	case WIDGET_HELP_RELIGION_TECH:
+		GAMETEXT.buildReligionTechString(szBuffer, (TechTypes)widgetDataStruct.m_iData1, false, false, (ReligionTechIconTypes)widgetDataStruct.m_iData2);
+		break;
+	// MOD - END - RI - Religion Rework
 	}
 }
 
@@ -2406,6 +2416,15 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 
 					szBuffer.append(NEWLINE);
 					GAMETEXT.setReligionHelpCity(szBuffer, eReligion, pMissionCity, false, true);
+
+					// MOD - START - RI - Religion Rework
+					if (!pMissionCity->isHasReligion(eReligion))
+					{
+						szBuffer.append(NEWLINE);
+						szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_MISSIONARY_CHANCE", pHeadSelectedUnit->getSpreadReligionChance(eReligion, pMissionCity)));
+						GAMETEXT.setMissionaryChanceDetails(szBuffer, pHeadSelectedUnit, eReligion, pMissionCity);
+					}
+					// MOD - END - RI - Religion Rework
 				}
 			}
 			else if (GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType() == MISSION_SPREAD_CORPORATION)

@@ -925,6 +925,16 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	smc::BtS_EXE.patchPediaAmphibModelOrder();
 	// MOD - END - RI - Pedia coastal model order
 
+	// MOD - START - RI - Wall Outline Smoothing: applied at startup, before any city layout
+	// (and so any wall) is built on load (see SelfMod.cpp).
+	smc::BtS_EXE.patchWallOutline();
+	// MOD - END - RI - Wall Outline Smoothing
+
+	// MOD - START - RI - City Billboard Width: applied at startup, before the map (and so every
+	// city billboard) is built on load; the in-game screen-dims hook runs after that.
+	smc::BtS_EXE.patchCityBillboardWidth();
+	// MOD - END - RI - City Billboard Width
+
 	// MOD - START - Relation Caching
 	for (int i=0; i < GC.getNumTechInfos(); ++i)
 	{

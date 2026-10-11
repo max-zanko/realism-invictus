@@ -936,6 +936,28 @@ int CyGame::getReligionGameTurnFounded(int /*ReligionTypes*/ eIndex)
 	return m_pGame ? m_pGame->getReligionGameTurnFounded((ReligionTypes) eIndex) : -1;
 }
 
+// MOD - START - RI - Religion Rework
+int CyGame::getReligionGlobalZeal(int /*ReligionTypes*/ eIndex)
+{
+	return m_pGame ? m_pGame->getReligionGlobalZeal((ReligionTypes) eIndex) : 0;
+}
+
+int CyGame::getReligionGlobalDevotion(int /*ReligionTypes*/ eIndex)
+{
+	return m_pGame ? m_pGame->getReligionGlobalDevotion((ReligionTypes) eIndex) : 0;
+}
+
+int CyGame::getSecularization()
+{
+	return m_pGame ? m_pGame->getSecularization() : 0;
+}
+
+int CyGame::getSecularizationZealPercent()
+{
+	return m_pGame ? m_pGame->getSecularizationZealPercent() : 100;
+}
+// MOD - END - RI - Religion Rework
+
 bool CyGame::isReligionFounded(int /*ReligionTypes*/ eIndex)
 {
 	return m_pGame ? m_pGame->isReligionFounded((ReligionTypes) eIndex) : false;

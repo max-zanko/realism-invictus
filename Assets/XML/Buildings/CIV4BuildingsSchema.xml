@@ -96,6 +96,16 @@
 	<!-- MOD - END - Advanced Building Prerequisites -->
 	<ElementType name="HolyCity" content="textOnly"/>
 	<ElementType name="ReligionType" content="textOnly"/>
+	<!-- MOD - START - RI - Religion Rework -->
+	<ElementType name="iLocalReligionZeal" content="textOnly" dt:type="int"/>
+	<ElementType name="iLocalReligionDevotion" content="textOnly" dt:type="int"/>
+	<ElementType name="iPlayerReligionZeal" content="textOnly" dt:type="int"/>
+	<ElementType name="iPlayerReligionDevotion" content="textOnly" dt:type="int"/>
+	<ElementType name="iGlobalReligionZeal" content="textOnly" dt:type="int"/>
+	<ElementType name="iGlobalReligionDevotion" content="textOnly" dt:type="int"/>
+	<ElementType name="ReligionStatTarget" content="textOnly"/>
+	<ElementType name="iPrereqLocalReligionZeal" content="textOnly" dt:type="int"/>
+	<!-- MOD - END - RI - Religion Rework -->
 	<ElementType name="FoundsCorporation" content="textOnly"/>
 	<ElementType name="GlobalReligionCommerce" content="textOnly"/>
 	<ElementType name="GlobalCorporationCommerce" content="textOnly"/>
@@ -625,6 +635,16 @@
 		<!-- MOD - END - Advanced Building Prerequisites -->
 		<element type="HolyCity"/>
 		<element type="ReligionType"/>
+		<!-- MOD - START - RI - Religion Rework -->
+		<element type="iLocalReligionZeal" minOccurs="0"/>
+		<element type="iLocalReligionDevotion" minOccurs="0"/>
+		<element type="iPlayerReligionZeal" minOccurs="0"/>
+		<element type="iPlayerReligionDevotion" minOccurs="0"/>
+		<element type="iGlobalReligionZeal" minOccurs="0"/>
+		<element type="iGlobalReligionDevotion" minOccurs="0"/>
+		<element type="ReligionStatTarget" minOccurs="0"/>
+		<element type="iPrereqLocalReligionZeal" minOccurs="0"/>
+		<!-- MOD - END - RI - Religion Rework -->
 		<element type="FoundsCorporation"/>
 		<element type="GlobalReligionCommerce"/>
 		<element type="GlobalCorporationCommerce"/>

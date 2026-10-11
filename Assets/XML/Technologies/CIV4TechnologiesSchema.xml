@@ -21,6 +21,13 @@
 	<ElementType name="iFeatureProductionModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iWorkerSpeedModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iTradeRoutes" content="textOnly" dt:type="int"/>
+	<!-- MOD - START - RI - Religion Rework -->
+	<ElementType name="iReligionBaseZeal" content="textOnly" dt:type="int"/>
+	<ElementType name="iReligionBaseDevotion" content="textOnly" dt:type="int"/>
+	<ElementType name="iEmptyCityResistanceModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="iEmptyCityPressureModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="iSecularization" content="textOnly" dt:type="int"/>
+	<!-- MOD - END - RI - Religion Rework -->
 	<ElementType name="iHealth" content="textOnly" dt:type="int"/>
 	<ElementType name="iGlobalEpidemicModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iTechTransferModifier" content="textOnly" dt:type="int"/>	
@@ -136,6 +143,13 @@
 		<element type="iFeatureProductionModifier" minOccurs="0"/>
 		<element type="iWorkerSpeedModifier"/>
 		<element type="iTradeRoutes"/>
+		<!-- MOD - START - RI - Religion Rework -->
+		<element type="iReligionBaseZeal" minOccurs="0"/>
+		<element type="iReligionBaseDevotion" minOccurs="0"/>
+		<element type="iEmptyCityResistanceModifier" minOccurs="0"/>
+		<element type="iEmptyCityPressureModifier" minOccurs="0"/>
+		<element type="iSecularization" minOccurs="0"/>
+		<!-- MOD - END - RI - Religion Rework -->
 		<element type="iHealth"/>
 		<element type="iGlobalEpidemicModifier" minOccurs="0"/>
 		<element type="iTechTransferModifier" minOccurs="0"/>		

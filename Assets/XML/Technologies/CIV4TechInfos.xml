@@ -464,9 +464,7 @@
 			<OrPreReqs>
 				<PrereqTech>TECH_RADIO</PrereqTech>
 			</OrPreReqs>
-			<AndPreReqs>
-				<PrereqTech>TECH_FLIGHT</PrereqTech>
-			</AndPreReqs>
+			<AndPreReqs/>
 			<Quote>TXT_KEY_TECH_AIR_SUPERIORITY_QUOTE</Quote>
 			<Sound>AS2D_TECH_AirSuperiority</Sound>
 			<SoundMP>AS2D_TECH_AirSuperiority</SoundMP>
@@ -1460,7 +1458,6 @@
 				<PrereqTech>TECH_COMBUSTION</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
-				<PrereqTech>TECH_ARMOR_PLATING</PrereqTech>
 				<PrereqTech>TECH_MASS_CONSCRIPTION</PrereqTech>
 				<PrereqTech>TECH_RIFLED_ARTILLERY</PrereqTech>
 			</AndPreReqs>
@@ -2592,7 +2589,6 @@
 				<PrereqTech>TECH_ALGEBRA_GEOMETRY</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
-				<PrereqTech>TECH_CALENDAR</PrereqTech>
 				<PrereqTech>TECH_MONARCHY</PrereqTech>
 				<PrereqTech>TECH_AESTHETICS</PrereqTech>
 			</AndPreReqs>
@@ -2671,7 +2667,6 @@
 				<PrereqTech>TECH_ENTERTAINMENT_INDUSTRY</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
-				<PrereqTech>TECH_MODERN_CHEMISTRY</PrereqTech>
 				<PrereqTech>TECH_ELECTRICITY</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_CINEMATOGRAPH_QUOTE</Quote>
@@ -3080,7 +3075,6 @@
 			</OrPreReqs>
 			<AndPreReqs>
 				<PrereqTech>TECH_STOCK_MARKET</PrereqTech>
-				<PrereqTech>TECH_SOCIAL_CONTRACT</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_LIBERALISM_QUOTE</Quote>
 			<Sound>AS2D_TECH_LIBERALISM</Sound>
@@ -3853,6 +3847,7 @@
 			<iFeatureProductionModifier>0</iFeatureProductionModifier>
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
 			<iTradeRoutes>0</iTradeRoutes>
+			<iSecularization>50</iSecularization>
 			<iHealth>0</iHealth>
 			<iHappiness>0</iHappiness>
 			<iFirstFreeTechs>0</iFirstFreeTechs>
@@ -4083,6 +4078,7 @@
 			<iFeatureProductionModifier>0</iFeatureProductionModifier>
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
 			<iTradeRoutes>0</iTradeRoutes>
+			<iReligionBaseZeal>25</iReligionBaseZeal>
 			<iHealth>0</iHealth>
 			<iHappiness>0</iHappiness>
 			<iFirstFreeTechs>0</iFirstFreeTechs>
@@ -4386,6 +4382,7 @@
 			<iFeatureProductionModifier>0</iFeatureProductionModifier>
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
 			<iTradeRoutes>0</iTradeRoutes>
+			<iReligionBaseZeal>25</iReligionBaseZeal>
 			<iHealth>0</iHealth>
 			<iHappiness>0</iHappiness>
 			<iFirstFreeTechs>0</iFirstFreeTechs>
@@ -4682,6 +4679,7 @@
 			<iFeatureProductionModifier>0</iFeatureProductionModifier>
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
 			<iTradeRoutes>0</iTradeRoutes>
+			<iSecularization>50</iSecularization>
 			<iHealth>0</iHealth>
 			<iHappiness>0</iHappiness>
 			<iFirstFreeTechs>0</iFirstFreeTechs>
@@ -5203,7 +5201,7 @@
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<iAIWeight>0</iAIWeight>
 			<iAITradeModifier>10</iAITradeModifier>
-			<iCost>1300</iCost>
+			<iCost>1060</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<Era>ERA_MEDIEVAL</Era>
@@ -5236,8 +5234,8 @@
 			<bIrrigation>0</bIrrigation>
 			<bIgnoreIrrigation>0</bIgnoreIrrigation>
 			<bWaterWork>0</bWaterWork>
-			<iGridX>15</iGridX>
-			<iGridY>13</iGridY>
+			<iGridX>14</iGridX>
+			<iGridY>14</iGridY>
 			<DomainExtraMoves/>
 			<CommerceFlexible/>
 			<TerrainTrades/>
@@ -5257,11 +5255,10 @@
 				</Flavor>
 			</Flavors>
 			<OrPreReqs>
-				<PrereqTech>TECH_PEASANT_SERVITUDE</PrereqTech>
+				<PrereqTech>TECH_STIRRUP</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
 				<PrereqTech>TECH_POLITICS</PrereqTech>
-				<PrereqTech>TECH_SIEGECRAFT</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_FEUDALISM_QUOTE</Quote>
 			<Sound>AS2D_TECH_FEUDALISM</Sound>
@@ -5639,9 +5636,7 @@
 			<OrPreReqs>
 				<PrereqTech>TECH_CIVIL_ENGINEERING</PrereqTech>
 			</OrPreReqs>
-			<AndPreReqs>
-				<PrereqTech>TECH_MATHEMATICS</PrereqTech>
-			</AndPreReqs>
+			<AndPreReqs/>
 			<Quote>TXT_KEY_TECH_FORTIFICATION_QUOTE</Quote>
 			<Sound>AS2D_TECH_Fortification</Sound>
 			<SoundMP>AS2D_TECH_Fortification</SoundMP>
@@ -7592,7 +7587,6 @@
 				<PrereqTech>TECH_MIXED_SAIL_ARMAMENT</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
-				<PrereqTech>TECH_MERCANTILISM</PrereqTech>
 				<PrereqTech>TECH_SOCIAL_CONTRACT</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_ECONOMICS_QUOTE</Quote>
@@ -8872,7 +8866,6 @@
 				<PrereqTech>TECH_MILITARY_THOUGHT</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
-				<PrereqTech>TECH_EXPLOSIVES</PrereqTech>
 				<PrereqTech>TECH_MASS_PRODUCED_STEEL</PrereqTech>
 				<PrereqTech>TECH_CIVIL_INDUSTRY</PrereqTech>
 			</AndPreReqs>
@@ -9724,6 +9717,7 @@
 			<iFeatureProductionModifier>0</iFeatureProductionModifier>
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
 			<iTradeRoutes>0</iTradeRoutes>
+			<iReligionBaseDevotion>25</iReligionBaseDevotion>
 			<iHealth>0</iHealth>
 			<iHappiness>0</iHappiness>
 			<iFirstFreeTechs>0</iFirstFreeTechs>
@@ -9851,7 +9845,6 @@
 			</OrPreReqs>
 			<AndPreReqs>
 				<PrereqTech>TECH_DRAMA</PrereqTech>
-				<PrereqTech>TECH_AESTHETICS</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_MUSIC_QUOTE</Quote>
 			<Sound>AS2D_TECH_MUSIC</Sound>
@@ -10227,7 +10220,6 @@
 				<PrereqTech>TECH_ALTERNATIVE_POWER_SOURCE</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
-				<PrereqTech>TECH_COMPUTERS</PrereqTech>
 				<PrereqTech>TECH_COMPOSITES</PrereqTech>
 				<PrereqTech>TECH_NUCLEAR_POWER</PrereqTech>
 			</AndPreReqs>
@@ -11112,7 +11104,6 @@
 			</OrPreReqs>
 			<AndPreReqs>
 				<PrereqTech>TECH_CRUCIBLE_STEEL</PrereqTech>
-				<PrereqTech>TECH_STIRRUP</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_PLATE_ARMOR_QUOTE</Quote>
 			<Sound>AS2D_TECH_PlateArmor</Sound>
@@ -11217,6 +11208,8 @@
 			<iFeatureProductionModifier>0</iFeatureProductionModifier>
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
 			<iTradeRoutes>0</iTradeRoutes>
+			<iEmptyCityResistanceModifier>100</iEmptyCityResistanceModifier>
+			<iEmptyCityPressureModifier>100</iEmptyCityPressureModifier>
 			<iHealth>0</iHealth>
 			<iHappiness>0</iHappiness>
 			<iFirstFreeTechs>0</iFirstFreeTechs>
@@ -11645,7 +11638,6 @@
 			</OrPreReqs>
 			<AndPreReqs>
 				<PrereqTech>TECH_MINORITY_RIGHTS</PrereqTech>
-				<PrereqTech>TECH_MACHINE_TOOLS</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_UTOPIA_QUOTE</Quote>
 			<Sound>AS2D_TECH_UTOPIA</Sound>
@@ -13180,7 +13172,7 @@
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<iAIWeight>0</iAIWeight>
 			<iAITradeModifier>0</iAITradeModifier>
-			<iCost>850</iCost>
+			<iCost>680</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<Era>ERA_CLASSICAL</Era>
@@ -13213,7 +13205,7 @@
 			<bIrrigation>0</bIrrigation>
 			<bIgnoreIrrigation>0</bIgnoreIrrigation>
 			<bWaterWork>0</bWaterWork>
-			<iGridX>13</iGridX>
+			<iGridX>12</iGridX>
 			<iGridY>15</iGridY>
 			<DomainExtraMoves/>
 			<CommerceFlexible/>
@@ -13384,7 +13376,6 @@
 				<PrereqTech>TECH_ENLIGHTMENT</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
-				<PrereqTech>TECH_ADMINISTRATION</PrereqTech>
 				<PrereqTech>TECH_LABOR_SPECIALIZATION</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_DEMOCRACY_QUOTE</Quote>
@@ -13556,6 +13547,7 @@
 			<iFeatureProductionModifier>0</iFeatureProductionModifier>
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
 			<iTradeRoutes>0</iTradeRoutes>
+			<iReligionBaseDevotion>25</iReligionBaseDevotion>
 			<iHealth>0</iHealth>
 			<iHappiness>0</iHappiness>
 			<iFirstFreeTechs>0</iFirstFreeTechs>
@@ -13703,7 +13695,7 @@
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<iAIWeight>0</iAIWeight>
 			<iAITradeModifier>10</iAITradeModifier>
-			<iCost>680</iCost>
+			<iCost>850</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<Era>ERA_CLASSICAL</Era>
@@ -13736,7 +13728,7 @@
 			<bIrrigation>0</bIrrigation>
 			<bIgnoreIrrigation>0</bIgnoreIrrigation>
 			<bWaterWork>0</bWaterWork>
-			<iGridX>12</iGridX>
+			<iGridX>13</iGridX>
 			<iGridY>13</iGridY>
 			<DomainExtraMoves/>
 			<CommerceFlexible/>
@@ -13836,9 +13828,7 @@
 			<OrPreReqs>
 				<PrereqTech>TECH_MARKET_RELATION</PrereqTech>
 			</OrPreReqs>
-			<AndPreReqs>
-				<PrereqTech>TECH_LABOR_SPECIALIZATION</PrereqTech>
-			</AndPreReqs>
+			<AndPreReqs/>
 			<Quote>TXT_KEY_TECH_STOCK_MARKET_QUOTE</Quote>
 			<Sound>AS2D_TECH_StockMarket</Sound>
 			<SoundMP>AS2D_TECH_StockMarket</SoundMP>
@@ -14209,7 +14199,6 @@
 			</OrPreReqs>
 			<AndPreReqs>
 				<PrereqTech>TECH_MIXED_SAIL_ARMAMENT</PrereqTech>
-				<PrereqTech>TECH_MECHANICAL_ENGINEERING</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_TEXTILE_MILL_QUOTE</Quote>
 			<Sound>AS2D_TECH_TextileMill</Sound>
@@ -14225,7 +14214,7 @@
 			<Advisor>ADVISOR_RELIGION</Advisor>
 			<iAIWeight>0</iAIWeight>
 			<iAITradeModifier>0</iAITradeModifier>
-			<iCost>1060</iCost>
+			<iCost>1300</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<Era>ERA_MEDIEVAL</Era>
@@ -14258,7 +14247,7 @@
 			<bIrrigation>0</bIrrigation>
 			<bIgnoreIrrigation>0</bIgnoreIrrigation>
 			<bWaterWork>0</bWaterWork>
-			<iGridX>14</iGridX>
+			<iGridX>15</iGridX>
 			<iGridY>6</iGridY>
 			<DomainExtraMoves/>
 			<CommerceFlexible/>
@@ -14284,6 +14273,7 @@
 			<AndPreReqs>
 				<PrereqTech>TECH_CODE_OF_LAWS</PrereqTech>
 				<PrereqTech>TECH_MONOTHEISM</PrereqTech>
+				<PrereqTech>TECH_PAPER</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_THEOCRACY_QUOTE</Quote>
 			<Sound>AS2D_TECH_Theocracy</Sound>
@@ -14877,7 +14867,6 @@
 			<AndPreReqs>
 				<PrereqTech>TECH_THEOLOGY</PrereqTech>
 				<PrereqTech>TECH_STAINED_GLASS</PrereqTech>
-				<PrereqTech>TECH_ALGEBRA_GEOMETRY</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_UNIVERSITY_QUOTE</Quote>
 			<Sound>AS2D_TECH_University</Sound>

@@ -2277,6 +2277,15 @@ TechTypes getDiscoveryTech(UnitTypes eUnit, PlayerTypes ePlayer)
 	TechTypes eBestTech = NO_TECH;
 	int iBestValue = 0;
 
+	// MOD - START - RI - Religion Rework
+	// One religion per civ: an AI already holding a holy city doesn't bulb into a tech that would
+	// found another (non-favourite) religion, unless that is the only tech this unit could bulb.
+	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
+	const bool bAvoidUnwantedReligionTechs = (!kPlayer.isHuman() && kPlayer.countHolyCities() > 0);
+	TechTypes eBestUnwantedTech = NO_TECH;
+	int iBestUnwantedValue = 0;
+	// MOD - END - RI - Religion Rework
+
 	for (int iI = 0; iI < GC.getNumTechInfos(); iI++)
 	{
 		if (GET_PLAYER(ePlayer).canResearch((TechTypes)iI))
@@ -2288,6 +2297,18 @@ TechTypes getDiscoveryTech(UnitTypes eUnit, PlayerTypes ePlayer)
 				iValue += (GC.getTechInfo((TechTypes) iI).getFlavorValue(iJ) * GC.getUnitInfo(eUnit).getFlavorValue(iJ));
 			}
 
+			// MOD - START - RI - Religion Rework
+			if (bAvoidUnwantedReligionTechs && kPlayer.AI_isUnwantedReligionTech((TechTypes)iI))
+			{
+				if (iValue > iBestUnwantedValue)
+				{
+					iBestUnwantedValue = iValue;
+					eBestUnwantedTech = ((TechTypes)iI);
+				}
+				continue;
+			}
+			// MOD - END - RI - Religion Rework
+
 			if (iValue > iBestValue)
 			{
 				iBestValue = iValue;
@@ -2295,6 +2316,13 @@ TechTypes getDiscoveryTech(UnitTypes eUnit, PlayerTypes ePlayer)
 			}
 		}
 	}
+
+	// MOD - START - RI - Religion Rework
+	if (eBestTech == NO_TECH)
+	{
+		eBestTech = eBestUnwantedTech;
+	}
+	// MOD - END - RI - Religion Rework
 
 	return eBestTech;
 }

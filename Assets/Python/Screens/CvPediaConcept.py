@@ -46,5 +46,29 @@ class CvPediaConcept(CvPediaPage.CvPediaPage):
 		
 		self.drawTitle(screen, info, ePlayer)
 		#self.drawSynopsis(screen, info, ePlayer)
-		self.drawCivilopedia(screen, info, "")
+		# MOD - START - RI - Religion Rework
+		szIconArt = self.CONCEPT_ICONS.get(info.getType())
+		if szIconArt:
+			self.drawCivilopediaWithIcon(screen, info, ArtFileMgr.getInterfaceArtInfo(szIconArt).getPath())
+		else:
+			self.drawCivilopedia(screen, info, "")
+		# MOD - END - RI - Religion Rework
+
+	# MOD - START - RI - Religion Rework
+	# Concepts with an icon of their own open with it, full size, above the text (ConceptInfo has no Button tag)
+	CONCEPT_ICONS = {
+		"CONCEPT_RELIGION_ZEAL": "INTERFACE_TECH_RELIGION_ZEAL",
+		"CONCEPT_RELIGION_DEVOTION": "INTERFACE_TECH_RELIGION_DEVOTION",
+		"CONCEPT_RELIGION_SECULARIZATION": "INTERFACE_TECH_RELIGION_SECULARIZATION",
+	}
+	CONCEPT_ICON_SIZE = 64
+
+	def drawCivilopediaWithIcon(self, screen, info, szIconPath):
+		screen.addPanel(self.record(self.CIVILOPEDIA_PANEL_ID), "", "", True, True, self.CIVILOPEDIA_PANEL_X, self.CIVILOPEDIA_PANEL_Y, self.CIVILOPEDIA_PANEL_W, self.CIVILOPEDIA_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)
+		screen.attachLabel(self.CIVILOPEDIA_PANEL_ID, "", "  ")
+		iIconY = self.CIVILOPEDIA_PANEL_Y + 25
+		screen.addDDSGFC(self.record(self.szWidget + "ConceptIcon"), szIconPath, self.CIVILOPEDIA_PANEL_X + (self.CIVILOPEDIA_PANEL_W - self.CONCEPT_ICON_SIZE) / 2, iIconY, self.CONCEPT_ICON_SIZE, self.CONCEPT_ICON_SIZE, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		iTextY = iIconY + self.CONCEPT_ICON_SIZE + 5
+		screen.addMultilineText(self.record(self.CIVILOPEDIA_TEXT_ID), info.getCivilopedia(), self.CIVILOPEDIA_PANEL_X + 15, iTextY, self.CIVILOPEDIA_PANEL_W - (15 * 2), self.CIVILOPEDIA_PANEL_Y + self.CIVILOPEDIA_PANEL_H - 15 - iTextY, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+	# MOD - END - RI - Religion Rework
 	

@@ -4961,6 +4961,43 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 			// MOD - END - Relation Caching
 		}
 
+		// MOD - START - RI - Religion Rework
+		// Zeal / Devotion. This city's happiness, culture and shrine are already in the getAdditional*ByBuilding
+		// projections; add our other cities (empire-wide and worldwide tags), spread and defence, and the
+		// monasteries a Zeal threshold would open here.
+		if (iPass > 0 && kBuilding.isAnyReligionStat())
+		{
+			std::vector<int> aiZeal(GC.getNumReligionInfos(), 0);
+			std::vector<int> aiDevotion(GC.getNumReligionInfos(), 0);
+			getBuildingReligionStatExtras(eBuilding, RELIGION_SCOPE_PLAYER | RELIGION_SCOPE_GLOBAL, &aiZeal[0], &aiDevotion[0]);
+			iValue += kOwner.AI_religionStatChangeValue(&aiZeal[0], &aiDevotion[0]);
+
+			if (bAllowRecursion)
+			{
+				std::vector<int> aiLocalZeal(GC.getNumReligionInfos(), 0);
+				std::vector<int> aiLocalDevotion(GC.getNumReligionInfos(), 0);
+				getBuildingReligionStatExtras(eBuilding, RELIGION_SCOPE_ALL, &aiLocalZeal[0], &aiLocalDevotion[0]);
+				for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+				{
+					BuildingTypes eLoopBuilding = (BuildingTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(iI);
+					if (eLoopBuilding == NO_BUILDING || eLoopBuilding == eBuilding || getNumBuilding(eLoopBuilding) > 0)
+					{
+						continue;
+					}
+					const CvBuildingInfo& kLoopBuilding = GC.getBuildingInfo(eLoopBuilding);
+					int iRequired = kLoopBuilding.getPrereqLocalReligionZeal();
+					ReligionTypes eLoopReligion = kLoopBuilding.getReligionForStats();
+					if (iRequired > 0 && eLoopReligion != NO_RELIGION && aiLocalZeal[eLoopReligion] > 0
+						&& getReligionZeal(eLoopReligion) < iRequired && getReligionZealWith(eLoopReligion, aiLocalZeal[eLoopReligion]) >= iRequired
+						&& canConstruct(eLoopBuilding, false, true))
+					{
+						iValue += AI_buildingValue(eLoopBuilding, iFocusFlags, 0, bConstCache, false) / 2;
+					}
+				}
+			}
+		}
+		// MOD - END - RI - Religion Rework
+
 		//if (((iFocusFlags & BUILDINGFOCUS_HEALTHY) || (iPass > 0)) && !isNoUnhealthyPopulation())
 		if ((iFocusFlags & BUILDINGFOCUS_HEALTHY) || iPass > 0) // K-Mod
 		{
@@ -6826,7 +6863,8 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 					// K-Mod
 					int iExpectedSpread = GC.getGameINLINE().countReligionLevels((ReligionTypes)kBuilding.getGlobalReligionCommerce());
 					iExpectedSpread += (GC.getNumEraInfos() - kOwner.getCurrentEra() + (eStateReligion == (ReligionTypes)(kBuilding.getGlobalReligionCommerce())? 2 : 0)) * GC.getWorldInfo(GC.getMap().getWorldSize()).getDefaultPlayers();
-					iTempValue += GC.getReligionInfo((ReligionTypes)kBuilding.getGlobalReligionCommerce()).getGlobalReligionCommerce(iI) * iExpectedSpread * 4;
+					iTempValue += GC.getReligionInfo((ReligionTypes)kBuilding.getGlobalReligionCommerce()).getGlobalReligionCommerce(iI) * iExpectedSpread * 4
+						* kOwner.getReligionProjectedZeal((ReligionTypes)kBuilding.getGlobalReligionCommerce()) / 100; // MOD - RI - Religion Rework
 				}
 
 				// MOD - START - Advanced Yield and Commerce Effects

@@ -48276,6 +48276,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iLocalReligionZeal>50</iLocalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -48505,6 +48506,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iLocalReligionZeal>50</iLocalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -48734,6 +48736,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iLocalReligionZeal>50</iLocalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -48963,6 +48966,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iLocalReligionZeal>50</iLocalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -49194,6 +49198,8 @@
 			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iLocalReligionZeal>-25</iLocalReligionZeal>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -49395,6 +49401,8 @@
 			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iLocalReligionZeal>-25</iLocalReligionZeal>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -49596,6 +49604,8 @@
 			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iLocalReligionZeal>-25</iLocalReligionZeal>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -49797,6 +49807,8 @@
 			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iLocalReligionZeal>-25</iLocalReligionZeal>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -50003,6 +50015,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iLocalReligionZeal>50</iLocalReligionZeal>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -50228,6 +50242,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iLocalReligionZeal>50</iLocalReligionZeal>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -50453,6 +50469,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iLocalReligionZeal>50</iLocalReligionZeal>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -50678,6 +50696,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iLocalReligionZeal>50</iLocalReligionZeal>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -50896,6 +50916,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
+			<iPrereqLocalReligionZeal>75</iPrereqLocalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -50903,7 +50925,7 @@
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
 			<ObsoleteTech>NONE</ObsoleteTech>
-			<DiscontinueTech>TECH_CRITICAL_THOUGHT</DiscontinueTech>
+			<DiscontinueTech>NONE</DiscontinueTech>
 			<ProductionTraits/>
 			<HappinessTraits/>
 			<NoBonus>NONE</NoBonus>
@@ -51094,6 +51116,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
+			<iPrereqLocalReligionZeal>75</iPrereqLocalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -51101,7 +51125,7 @@
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
 			<ObsoleteTech>NONE</ObsoleteTech>
-			<DiscontinueTech>TECH_CRITICAL_THOUGHT</DiscontinueTech>
+			<DiscontinueTech>NONE</DiscontinueTech>
 			<ProductionTraits/>
 			<HappinessTraits/>
 			<NoBonus>NONE</NoBonus>
@@ -51292,6 +51316,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
+			<iPrereqLocalReligionZeal>75</iPrereqLocalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -51299,7 +51325,7 @@
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
 			<ObsoleteTech>NONE</ObsoleteTech>
-			<DiscontinueTech>TECH_CRITICAL_THOUGHT</DiscontinueTech>
+			<DiscontinueTech>NONE</DiscontinueTech>
 			<ProductionTraits/>
 			<HappinessTraits/>
 			<NoBonus>NONE</NoBonus>
@@ -51490,6 +51516,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_SOLAR_CULT</ReligionType>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
+			<iPrereqLocalReligionZeal>75</iPrereqLocalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -51497,7 +51525,7 @@
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
 			<ObsoleteTech>NONE</ObsoleteTech>
-			<DiscontinueTech>TECH_CRITICAL_THOUGHT</DiscontinueTech>
+			<DiscontinueTech>NONE</DiscontinueTech>
 			<ProductionTraits/>
 			<HappinessTraits/>
 			<NoBonus>NONE</NoBonus>
@@ -51688,6 +51716,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_TAOISM</ReligionType>
+			<iLocalReligionZeal>50</iLocalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -51923,6 +51952,8 @@
 			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_TAOISM</ReligionType>
+			<iLocalReligionZeal>-25</iLocalReligionZeal>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -52129,6 +52160,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_TAOISM</ReligionType>
+			<iLocalReligionZeal>50</iLocalReligionZeal>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -52344,6 +52377,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_TAOISM</ReligionType>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
+			<iPrereqLocalReligionZeal>75</iPrereqLocalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -52351,7 +52386,7 @@
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
 			<ObsoleteTech>NONE</ObsoleteTech>
-			<DiscontinueTech>TECH_CRITICAL_THOUGHT</DiscontinueTech>
+			<DiscontinueTech>NONE</DiscontinueTech>
 			<ProductionTraits/>
 			<HappinessTraits/>
 			<NoBonus>NONE</NoBonus>
@@ -52542,6 +52577,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_JUDAISM</ReligionType>
+			<iLocalReligionZeal>50</iLocalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -52795,6 +52831,8 @@
 			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_JUDAISM</ReligionType>
+			<iLocalReligionZeal>-25</iLocalReligionZeal>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -53001,6 +53039,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_JUDAISM</ReligionType>
+			<iLocalReligionZeal>50</iLocalReligionZeal>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -53219,6 +53259,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_JUDAISM</ReligionType>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
+			<iPrereqLocalReligionZeal>75</iPrereqLocalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -53226,7 +53268,7 @@
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
 			<ObsoleteTech>NONE</ObsoleteTech>
-			<DiscontinueTech>TECH_CRITICAL_THOUGHT</DiscontinueTech>
+			<DiscontinueTech>NONE</DiscontinueTech>
 			<ProductionTraits/>
 			<HappinessTraits/>
 			<NoBonus>NONE</NoBonus>
@@ -53417,6 +53459,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_CHRISTIANITY</ReligionType>
+			<iLocalReligionZeal>50</iLocalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -53653,6 +53696,8 @@
 			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_CHRISTIANITY</ReligionType>
+			<iLocalReligionZeal>-25</iLocalReligionZeal>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -53863,6 +53908,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_CHRISTIANITY</ReligionType>
+			<iLocalReligionZeal>50</iLocalReligionZeal>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -54081,6 +54128,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_CHRISTIANITY</ReligionType>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
+			<iPrereqLocalReligionZeal>75</iPrereqLocalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -54088,7 +54137,7 @@
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
 			<ObsoleteTech>NONE</ObsoleteTech>
-			<DiscontinueTech>TECH_CRITICAL_THOUGHT</DiscontinueTech>
+			<DiscontinueTech>NONE</DiscontinueTech>
 			<ProductionTraits/>
 			<HappinessTraits/>
 			<NoBonus>NONE</NoBonus>
@@ -54279,6 +54328,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_ORTHODOXY</ReligionType>
+			<iLocalReligionZeal>50</iLocalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -54517,6 +54567,8 @@
 			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_ORTHODOXY</ReligionType>
+			<iLocalReligionZeal>-25</iLocalReligionZeal>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -54728,6 +54780,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_ORTHODOXY</ReligionType>
+			<iLocalReligionZeal>50</iLocalReligionZeal>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -54946,6 +55000,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_ORTHODOXY</ReligionType>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
+			<iPrereqLocalReligionZeal>75</iPrereqLocalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -54953,7 +55009,7 @@
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
 			<ObsoleteTech>NONE</ObsoleteTech>
-			<DiscontinueTech>TECH_CRITICAL_THOUGHT</DiscontinueTech>
+			<DiscontinueTech>NONE</DiscontinueTech>
 			<ProductionTraits/>
 			<HappinessTraits/>
 			<NoBonus>NONE</NoBonus>
@@ -55144,6 +55200,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_ISLAM</ReligionType>
+			<iLocalReligionZeal>50</iLocalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -55395,6 +55452,8 @@
 			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_ISLAM</ReligionType>
+			<iLocalReligionZeal>-25</iLocalReligionZeal>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -55601,6 +55660,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_ISLAM</ReligionType>
+			<iLocalReligionZeal>50</iLocalReligionZeal>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -55815,6 +55876,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_ISLAM</ReligionType>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
+			<iPrereqLocalReligionZeal>75</iPrereqLocalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -55822,7 +55885,7 @@
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
 			<ObsoleteTech>NONE</ObsoleteTech>
-			<DiscontinueTech>TECH_CRITICAL_THOUGHT</DiscontinueTech>
+			<DiscontinueTech>NONE</DiscontinueTech>
 			<ProductionTraits/>
 			<HappinessTraits/>
 			<NoBonus>NONE</NoBonus>
@@ -56013,6 +56076,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_HINDUISM</ReligionType>
+			<iLocalReligionZeal>50</iLocalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -56253,6 +56317,8 @@
 			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_HINDUISM</ReligionType>
+			<iLocalReligionZeal>-25</iLocalReligionZeal>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -56459,6 +56525,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_HINDUISM</ReligionType>
+			<iLocalReligionZeal>50</iLocalReligionZeal>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -56673,6 +56741,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_HINDUISM</ReligionType>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
+			<iPrereqLocalReligionZeal>75</iPrereqLocalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -56680,7 +56750,7 @@
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
 			<ObsoleteTech>NONE</ObsoleteTech>
-			<DiscontinueTech>TECH_CRITICAL_THOUGHT</DiscontinueTech>
+			<DiscontinueTech>NONE</DiscontinueTech>
 			<ProductionTraits/>
 			<HappinessTraits/>
 			<NoBonus>NONE</NoBonus>
@@ -56871,6 +56941,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_BUDDHISM</ReligionType>
+			<iLocalReligionZeal>50</iLocalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -57102,6 +57173,8 @@
 			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_BUDDHISM</ReligionType>
+			<iLocalReligionZeal>-25</iLocalReligionZeal>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -57308,6 +57381,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_BUDDHISM</ReligionType>
+			<iLocalReligionZeal>50</iLocalReligionZeal>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -57526,6 +57601,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_BUDDHISM</ReligionType>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
+			<iPrereqLocalReligionZeal>75</iPrereqLocalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -57533,7 +57610,7 @@
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
 			<ObsoleteTech>NONE</ObsoleteTech>
-			<DiscontinueTech>TECH_CRITICAL_THOUGHT</DiscontinueTech>
+			<DiscontinueTech>NONE</DiscontinueTech>
 			<ProductionTraits/>
 			<HappinessTraits/>
 			<NoBonus>NONE</NoBonus>
@@ -57724,6 +57801,7 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_ZOROASTRIANISM</ReligionType>
+			<iLocalReligionZeal>50</iLocalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -57959,6 +58037,8 @@
 			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_ZOROASTRIANISM</ReligionType>
+			<iLocalReligionZeal>-25</iLocalReligionZeal>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -58169,6 +58249,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_ZOROASTRIANISM</ReligionType>
+			<iLocalReligionZeal>50</iLocalReligionZeal>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -58388,6 +58470,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>RELIGION_ZOROASTRIANISM</ReligionType>
+			<iLocalReligionDevotion>50</iLocalReligionDevotion>
+			<iPrereqLocalReligionZeal>75</iPrereqLocalReligionZeal>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -58395,7 +58479,7 @@
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
 			<ObsoleteTech>NONE</ObsoleteTech>
-			<DiscontinueTech>TECH_CRITICAL_THOUGHT</DiscontinueTech>
+			<DiscontinueTech>NONE</DiscontinueTech>
 			<ProductionTraits/>
 			<HappinessTraits/>
 			<NoBonus>NONE</NoBonus>
@@ -58584,7 +58668,7 @@
 			<PrereqStateReligion>NONE</PrereqStateReligion>
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
-			<bPrereqPower>0</bPrereqPower>
+			<bPrereqPower>1</bPrereqPower>
 			<bPrereqNoReligion>0</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
@@ -58592,6 +58676,8 @@
 			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
+			<iLocalReligionZeal>-25</iLocalReligionZeal>
+			<ReligionStatTarget>NONSTATE</ReligionStatTarget>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>

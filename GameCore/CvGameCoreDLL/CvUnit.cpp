@@ -6788,15 +6788,18 @@ bool CvUnit::spread(ReligionTypes eReligion)
 		bool bSuccess;
 
 		iSpreadProb += (((GC.getNumReligionInfos() - pCity->getReligionCount()) * (100 - iSpreadProb)) / GC.getNumReligionInfos()); */
-		// K-Mod. A more dynamic formula
+		/* K-Mod. A more dynamic formula
 		int iPresentReligions = pCity->getReligionCount();
 		int iMissingReligions = GC.getNumReligionInfos() - iPresentReligions;
 		int iSpreadProb = iPresentReligions * (m_pUnitInfo->getReligionSpreads(eReligion) + pCity->getPopulation())
 			+ iMissingReligions * std::max(100, 100 - 10 * iPresentReligions);
 		iSpreadProb /= GC.getNumReligionInfos();
+		K-Mod end */
+		// MOD - START - RI - Religion Rework
+		int iSpreadProb = getSpreadReligionChance(eReligion, pCity);
+		// MOD - END - RI - Religion Rework
 
 		bool bSuccess;
-		// K-Mod end
 
 		if (GC.getGameINLINE().getSorenRandNum(100, "Unit Spread Religion") < iSpreadProb)
 		{
@@ -6861,6 +6864,30 @@ bool CvUnit::spread(ReligionTypes eReligion)
 
 	return true;
 }
+
+// MOD - START - RI - Religion Rework
+// A missionary is a one-off burst of Zeal against the city's full Resistance (base plus Devotion).
+// Success is certain once pressure reaches resistance, and proportional below it, so an empty
+// city is normally a sure thing, but not where something has raised its base resistance.
+int CvUnit::getSpreadReligionChance(ReligionTypes eReligion, const CvCity* pCity, int* piPressure, int* piResistance) const
+{
+	if (piPressure != NULL)
+	{
+		*piPressure = 0;
+	}
+	if (piResistance != NULL)
+	{
+		*piResistance = 0;
+	}
+
+	if (pCity == NULL || eReligion == NO_RELIGION)
+	{
+		return 0;
+	}
+
+	return pCity->getMissionarySpreadChance(getOwnerINLINE(), eReligion, m_pUnitInfo->getReligionSpreads(eReligion), piPressure, piResistance);
+}
+// MOD - END - RI - Religion Rework
 
 // MOD - START - Inquisition
 bool CvUnit::canRemoveReligion(const CvPlot* pPlot, ReligionTypes eReligion, bool bTestVisible) const

@@ -57,7 +57,12 @@ void CvGame::updateColoredPlots()
 /* Debug                                                                                        */
 /************************************************************************************************/
 	// City circles for debugging
-	if (isDebugMode())
+	if (isDebugMode() &&
+		// MOD - START - RI - advc.007 - Debug mode info
+		/*	advc.007: Only draw the BBAI debug circles when the Show-Yields view was
+			enabled before entering Debug mode; they are pure clutter otherwise. */
+		gDLL->getInterfaceIFace()->isShowYields() && !gDLL->GetWorldBuilderMode())
+		// MOD - END - RI - advc.007 - Debug mode info
 	{
 		for (int iPlotLoop = 0; iPlotLoop < GC.getMap().numPlots(); iPlotLoop++)
 		{
@@ -80,7 +85,12 @@ void CvGame::updateColoredPlots()
 	}
 
 	// Plot improvement replacement circles for debugging
-	if (isDebugMode())
+	if (isDebugMode() &&
+		// MOD - START - RI - advc.007 - Debug mode info
+		/*	advc.007: Only draw the BBAI debug circles when the Show-Yields view was
+			enabled before entering Debug mode; they are pure clutter otherwise. */
+		gDLL->getInterfaceIFace()->isShowYields() && !gDLL->GetWorldBuilderMode())
+		// MOD - END - RI - advc.007 - Debug mode info
 	{
 		for (int iPlotLoop = 0; iPlotLoop < GC.getMap().numPlots(); iPlotLoop++)
 		{

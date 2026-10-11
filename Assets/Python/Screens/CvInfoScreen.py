@@ -2204,6 +2204,12 @@ class CvInfoScreen:
 						screen.appendListBoxString( listName, special, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
 
 	def calculateWondersList(self):
+		# MOD - START - RI - advc.007 - Debug mode info
+		# advc.007: In Debug mode show the real owner instead of "Unknown" - unless the
+		# Debug dropdown switched the perspective to another player, in which case that
+		# player's knowledge is what the screen is meant to show.
+		bDebugRevealAll = (CyGame().isDebugMode() and self.iActivePlayer == CyGame().getActivePlayer())
+		# MOD - END - RI - advc.007 - Debug mode info
 
 		self.aaWondersBeingBuilt = []
 		self.aaWondersBuilt = []
@@ -2228,7 +2234,8 @@ class CvInfoScreen:
 
 					# Check to see if active player can see this city
 					szCityName = ""
-					if (pCityPlot.isActiveVisible(false)):
+					# advc.007: Debug mode also names cities we cannot currently see
+					if (pCityPlot.isActiveVisible(false) or bDebugRevealAll):
 						szCityName = pCity.getName()
 
 					# Loop through projects to find any under construction
@@ -2267,7 +2274,7 @@ class CvInfoScreen:
 										self.aaWondersBeingBuilt.append([iBuildingProd, pPlayer.getCivilizationShortDescription(0)])
 
 								if (pCity.getNumBuilding(iBuildingLoop) > 0):
-									if (iPlayerTeam == gc.getPlayer(self.iActivePlayer).getTeam() or gc.getTeam(gc.getPlayer(self.iActivePlayer).getTeam()).isHasMet(iPlayerTeam)):								
+									if (iPlayerTeam == gc.getPlayer(self.iActivePlayer).getTeam() or gc.getTeam(gc.getPlayer(self.iActivePlayer).getTeam()).isHasMet(iPlayerTeam) or bDebugRevealAll):								
 										self.aaWondersBuilt.append([pCity.getBuildingOriginalTime(iBuildingLoop),iBuildingLoop,pPlayer.getCivilizationShortDescription(0),szCityName])
 									else:
 										self.aaWondersBuilt.append([pCity.getBuildingOriginalTime(iBuildingLoop),iBuildingLoop,localText.getText("TXT_KEY_UNKNOWN", ()),localText.getText("TXT_KEY_UNKNOWN", ())])
@@ -2288,7 +2295,7 @@ class CvInfoScreen:
 								if (pCity.getNumBuilding(iBuildingLoop) > 0):
 
 	#								print("Adding National wonder to list: %s, %d, %s" %(pCity.getBuildingOriginalTime(iBuildingLoop),iBuildingLoop,pPlayer.getCivilizationAdjective(0)))
-									if (iPlayerTeam == gc.getPlayer(self.iActivePlayer).getTeam() or gc.getTeam(gc.getPlayer(self.iActivePlayer).getTeam()).isHasMet(iPlayerTeam)):								
+									if (iPlayerTeam == gc.getPlayer(self.iActivePlayer).getTeam() or gc.getTeam(gc.getPlayer(self.iActivePlayer).getTeam()).isHasMet(iPlayerTeam) or bDebugRevealAll):								
 										self.aaWondersBuilt.append([pCity.getBuildingOriginalTime(iBuildingLoop),iBuildingLoop,pPlayer.getCivilizationShortDescription(0), szCityName])
 									else:
 										self.aaWondersBuilt.append([pCity.getBuildingOriginalTime(iBuildingLoop),iBuildingLoop,localText.getText("TXT_KEY_UNKNOWN", ()), localText.getText("TXT_KEY_UNKNOWN", ())])
@@ -2319,7 +2326,7 @@ class CvInfoScreen:
 
 							for iI in range(pTeam.getProjectCount(iProjectLoop)):
 
-								if (iTeamLoop == gc.getPlayer(self.iActivePlayer).getTeam() or gc.getTeam(gc.getPlayer(self.iActivePlayer).getTeam()).isHasMet(iTeamLoop)):								
+								if (iTeamLoop == gc.getPlayer(self.iActivePlayer).getTeam() or gc.getTeam(gc.getPlayer(self.iActivePlayer).getTeam()).isHasMet(iTeamLoop) or bDebugRevealAll):								
 									self.aaWondersBuilt.append([-9999,iProjectLoop,gc.getPlayer(iPlayerLoop).getCivilizationShortDescription(0),szCityName])
 								else:
 									self.aaWondersBuilt.append([-9999,iProjectLoop,localText.getText("TXT_KEY_UNKNOWN", ()),localText.getText("TXT_KEY_UNKNOWN", ())])
@@ -2333,6 +2340,12 @@ class CvInfoScreen:
 #		print(self.aaWondersBuilt)
 
 	def calculateWondersList_BUG(self):
+		# MOD - START - RI - advc.007 - Debug mode info
+		# advc.007: In Debug mode show the real owner instead of "Unknown" - unless the
+		# Debug dropdown switched the perspective to another player, in which case that
+		# player's knowledge is what the screen is meant to show.
+		bDebugRevealAll = (CyGame().isDebugMode() and self.iActivePlayer == CyGame().getActivePlayer())
+		# MOD - END - RI - advc.007 - Debug mode info
 
 		self.aaWondersBeingBuilt_BUG = []
 		self.aaWondersBuilt_BUG = []
@@ -2389,7 +2402,7 @@ class CvInfoScreen:
 										self.aaWondersBeingBuilt_BUG.append([iBuildingLoop,pPlayer.getCivilizationShortDescription(0), pCity, iPlayerLoop])
 
 								if (pCity.getNumBuilding(iBuildingLoop) > 0):
-									if (iPlayerTeam == self.iActiveTeam or self.pActiveTeam.isHasMet(iPlayerTeam)):
+									if (iPlayerTeam == self.iActiveTeam or self.pActiveTeam.isHasMet(iPlayerTeam) or bDebugRevealAll):
 										self.aaWondersBuilt_BUG.append([pCity.getBuildingOriginalTime(iBuildingLoop),iBuildingLoop,True,pPlayer.getCivilizationShortDescription(0),pCity, iPlayerLoop])
 									else:
 										self.aaWondersBuilt_BUG.append([pCity.getBuildingOriginalTime(iBuildingLoop),iBuildingLoop,False,localText.getText("TXT_KEY_UNKNOWN", ()),pCity, 18])
@@ -2447,7 +2460,7 @@ class CvInfoScreen:
 
 							for iI in range(pTeam.getProjectCount(iProjectLoop)):
 
-								if (iTeamLoop == self.iActiveTeam or self.pActiveTeam.isHasMet(iTeamLoop)):
+								if (iTeamLoop == self.iActiveTeam or self.pActiveTeam.isHasMet(iTeamLoop) or bDebugRevealAll):
 									self.aaWondersBuilt_BUG.append([-9999,iProjectLoop,True,gc.getPlayer(iPlayerLoop).getCivilizationShortDescription(0),None, iPlayerLoop])
 								else:
 									self.aaWondersBuilt_BUG.append([-9999,iProjectLoop,False,localText.getText("TXT_KEY_UNKNOWN", ()),None, 9999])
@@ -2461,6 +2474,12 @@ class CvInfoScreen:
 #		print(self.aaWondersBuilt)
 
 	def drawWondersList_BUG(self):
+
+		# MOD - START - RI - advc.007 - Debug mode info
+		# advc.007: Name cities in Debug mode even when unrevealed - unless the Debug
+		# dropdown switched the perspective to another player.
+		bDebugRevealAll = (CyGame().isDebugMode() and self.iActivePlayer == CyGame().getActivePlayer())
+		# MOD - END - RI - advc.007 - Debug mode info
 
 		self.szWondersListBox = self.getNextWidgetName()
 		self.szWondersTable = self.getNextWidgetName()
@@ -2511,7 +2530,7 @@ class CvInfoScreen:
 			szTurnYearBuilt = u"<font=1>%c</font>" % gc.getYieldInfo(YieldTypes.YIELD_PRODUCTION).getChar()
 
 			# Check to see if active player can see this city
-			if pCity and pCity.isRevealed(gc.getGame().getActiveTeam()):
+			if pCity and (pCity.isRevealed(gc.getGame().getActiveTeam()) or bDebugRevealAll):
 				szCityName = pCity.getName()
 			else:
 				szCityName = u""
@@ -2558,7 +2577,7 @@ class CvInfoScreen:
 				szTurnYearBuilt = u"<font=1>" + BugUtil.getDisplayYear(iTurnYearBuilt) + "</font>"
 
 			# Check to see if active player can see this city
-			if pCity and pCity.isRevealed(gc.getGame().getActiveTeam()):
+			if pCity and (pCity.isRevealed(gc.getGame().getActiveTeam()) or bDebugRevealAll):
 				szCityName = pCity.getName()
 			else:
 				szCityName = u""

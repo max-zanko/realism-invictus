@@ -104,6 +104,13 @@ CvCity::CvCity()
 	m_paiFreeSpecialistCount = NULL;
 	m_paiImprovementFreeSpecialists = NULL;
 	m_paiReligionInfluence = NULL;
+	// MOD - START - RI - Religion Rework
+	m_paiReligionLocalZealModifier = NULL;
+	m_paiReligionLocalDevotionModifier = NULL;
+	m_paiReligionZealChange = NULL;
+	m_paiReligionDevotionChange = NULL;
+	m_paiReligionArrivalTurn = NULL;
+	// MOD - END - RI - Religion Rework
 	m_paiStateReligionHappiness = NULL;
 	m_paiUnitCombatFreeExperience = NULL;
 	m_paiFreePromotionCount = NULL;
@@ -444,6 +451,13 @@ void CvCity::uninit()
 	SAFE_DELETE_ARRAY(m_paiFreeSpecialistCount);
 	SAFE_DELETE_ARRAY(m_paiImprovementFreeSpecialists);
 	SAFE_DELETE_ARRAY(m_paiReligionInfluence);
+	// MOD - START - RI - Religion Rework
+	SAFE_DELETE_ARRAY(m_paiReligionLocalZealModifier);
+	SAFE_DELETE_ARRAY(m_paiReligionLocalDevotionModifier);
+	SAFE_DELETE_ARRAY(m_paiReligionZealChange);
+	SAFE_DELETE_ARRAY(m_paiReligionDevotionChange);
+	SAFE_DELETE_ARRAY(m_paiReligionArrivalTurn);
+	// MOD - END - RI - Religion Rework
 	SAFE_DELETE_ARRAY(m_paiStateReligionHappiness);
 	SAFE_DELETE_ARRAY(m_paiUnitCombatFreeExperience);
 	SAFE_DELETE_ARRAY(m_paiFreePromotionCount);
@@ -792,11 +806,30 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 		}
 
 		m_paiReligionInfluence = new int[GC.getNumReligionInfos()];
+		// MOD - START - RI - Religion Rework
+		m_paiReligionLocalZealModifier = new int[GC.getNumReligionInfos()];
+		m_paiReligionLocalDevotionModifier = new int[GC.getNumReligionInfos()];
+		m_paiReligionZealChange = new int[GC.getNumReligionInfos()];
+		m_paiReligionDevotionChange = new int[GC.getNumReligionInfos()];
+		m_paiReligionArrivalTurn = new int[GC.getNumReligionInfos()];
+		for (iI = 0; iI < NUM_RELIGION_STAT_TARGETS; iI++)
+		{
+			m_aiReligionLocalTargetZeal[iI] = 0;
+			m_aiReligionLocalTargetDevotion[iI] = 0;
+		}
+		// MOD - END - RI - Religion Rework
 		m_paiStateReligionHappiness = new int[GC.getNumReligionInfos()];
 		m_pabHasReligion = new bool[GC.getNumReligionInfos()];
 		for (iI = 0; iI < GC.getNumReligionInfos(); iI++)
 		{
 			m_paiReligionInfluence[iI] = 0;
+			// MOD - START - RI - Religion Rework
+			m_paiReligionLocalZealModifier[iI] = 0;
+			m_paiReligionLocalDevotionModifier[iI] = 0;
+			m_paiReligionZealChange[iI] = 0;
+			m_paiReligionDevotionChange[iI] = 0;
+			m_paiReligionArrivalTurn[iI] = -1;
+			// MOD - END - RI - Religion Rework
 			m_paiStateReligionHappiness[iI] = 0;
 			m_pabHasReligion[iI] = false;
 		}
@@ -2396,6 +2429,19 @@ bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVis
 			return false;
 		}
 	}
+
+	// MOD - START - RI - Religion Rework
+	// Monasteries and the like need a zealous enough clergy to found them; existing ones keep working.
+	// Checked only for actual building, so the building stays listed with the reason shown.
+	if (!bTestVisible && kBuilding.getPrereqLocalReligionZeal() > 0)
+	{
+		ReligionTypes eZealReligion = kBuilding.getReligionForStats();
+		if (eZealReligion == NO_RELIGION || getReligionZeal(eZealReligion) < kBuilding.getPrereqLocalReligionZeal())
+		{
+			return false;
+		}
+	}
+	// MOD - END - RI - Religion Rework
 	
 	if (kBuilding.getNukeModifier() > 0)
 	{
@@ -4870,6 +4916,33 @@ void CvCity::processBuildingActivation(BuildingTypes eBuilding, int iChange)
 
 			changeReligionInfluence(eLoopReligion, (kBuilding.getReligionChange(eLoopReligion) * iChange));
 		}
+
+		// MOD - START - RI - Religion Rework
+		if (kBuilding.isAnyReligionStat())
+		{
+			ReligionStatTargetTypes eTarget = kBuilding.getReligionStatTarget();
+			ReligionTypes eStatReligion = kBuilding.getReligionForStats();
+			if (eTarget != RELIGION_STAT_TARGET_OWN)
+			{
+				// State/non-state/all-religion buildings: plain counters, resolved when read.
+				changeReligionLocalTargetZealModifier(eTarget, kBuilding.getLocalReligionZeal() * iChange);
+				changeReligionLocalTargetDevotionModifier(eTarget, kBuilding.getLocalReligionDevotion() * iChange);
+				kPlayer.changeReligionTargetZealModifier(eTarget, kBuilding.getPlayerReligionZeal() * iChange);
+				kPlayer.changeReligionTargetDevotionModifier(eTarget, kBuilding.getPlayerReligionDevotion() * iChange);
+			}
+			else if (eStatReligion != NO_RELIGION)
+			{
+				changeReligionLocalZealModifier(eStatReligion, kBuilding.getLocalReligionZeal() * iChange);
+				changeReligionLocalDevotionModifier(eStatReligion, kBuilding.getLocalReligionDevotion() * iChange);
+				kPlayer.changeReligionZealModifier(eStatReligion, kBuilding.getPlayerReligionZeal() * iChange);
+				kPlayer.changeReligionDevotionModifier(eStatReligion, kBuilding.getPlayerReligionDevotion() * iChange);
+				// Religion-wide: applies for every civ, whoever owns the building.
+				GC.getGameINLINE().changeReligionZealModifier(eStatReligion, kBuilding.getGlobalReligionZeal() * iChange);
+				GC.getGameINLINE().changeReligionDevotionModifier(eStatReligion, kBuilding.getGlobalReligionDevotion() * iChange);
+			}
+			updateReligionHappiness(); // other cities catch up in their next doReligion
+		}
+		// MOD - END - RI - Religion Rework
 
 		for (int iRel = 0; iRel < kBuilding.getNumRelatedSpecialists(); iRel++)
 		{
@@ -8731,6 +8804,25 @@ int CvCity::getAdditionalHappinessByBuilding(BuildingTypes eBuilding, int& iGood
 		}
 	}
 
+	// MOD - START - RI - Religion Rework
+	// Its Zeal modifiers move this city's Zeal-gap unhappiness
+	if (kBuilding.isAnyReligionStat())
+	{
+		std::vector<int> aiZeal(GC.getNumReligionInfos(), 0);
+		std::vector<int> aiDevotion(GC.getNumReligionInfos(), 0);
+		getBuildingReligionStatExtras(eBuilding, RELIGION_SCOPE_ALL, &aiZeal[0], &aiDevotion[0]);
+		int iDelta = getTotalReligionZealUnhappiness(&aiZeal[0]) - getTotalReligionZealUnhappiness();
+		if (iDelta > 0)
+		{
+			iBad += iDelta;
+		}
+		else
+		{
+			iGood -= iDelta;
+		}
+	}
+	// MOD - END - RI - Religion Rework
+
 	// No Unhappiness
 	bool bIsNoUnhappiness = (getNoUnhappinessCount() + iIsNoUnhappinessChange) > 0;
 	if (isNoUnhappiness())
@@ -9247,6 +9339,8 @@ int CvCity::getReligionHappiness(ReligionTypes eReligion) const
 			iHappiness += GET_PLAYER(getOwnerINLINE()).getNonStateReligionHappiness();
 		}
 	}
+
+	iHappiness -= getReligionZealUnhappiness(eReligion); // MOD - RI - Religion Rework
 
 	return iHappiness;
 }
@@ -12115,16 +12209,16 @@ int CvCity::getBuildingCommerceByBuilding(CommerceTypes eIndex, BuildingTypes eB
 					}
 				}
 
-				if (GC.getBuildingInfo(eBuilding).getGlobalReligionCommerce() != NO_RELIGION)
+				// MOD - START - RI - Religion Rework: shrine income follows Zeal; Devotion adds culture to religious buildings
+				if (kBuilding.getGlobalReligionCommerce() != NO_RELIGION)
 				{
-					ReligionTypes eGlobalReligion = (ReligionTypes)(kBuilding.getGlobalReligionCommerce());
-					int iGlobalReligionCommerce = GC.getReligionInfo(eGlobalReligion).getGlobalReligionCommerce(eIndex) * GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getTargetNumCities() * 6 * GC.getGameINLINE().calculateReligionPercent(eGlobalReligion) / 100 * getNumActiveBuilding(eBuilding);
-					if (eIndex == COMMERCE_GOLD && eGlobalReligion == GET_PLAYER(getOwnerINLINE()).getStateReligion())
-					{
-						iGlobalReligionCommerce = iGlobalReligionCommerce * (100 + GET_PLAYER(getOwnerINLINE()).getStateReligionHolyCityCommerceModifier()) / 100;
-					}
-					iCommerce += iGlobalReligionCommerce;
+					iCommerce += getShrineCommerce(eBuilding, eIndex) * getNumActiveBuilding(eBuilding);
 				}
+				if (eIndex == COMMERCE_CULTURE)
+				{
+					iCommerce += getDevotionCultureBonus(eBuilding) * getNumActiveBuilding(eBuilding);
+				}
+				// MOD - END - RI - Religion Rework
 
 				if (GC.getBuildingInfo(eBuilding).getGlobalCorporationCommerce() != NO_CORPORATION)
 				{
@@ -12327,7 +12421,7 @@ int CvCity::getAdditionalBaseCommerceRateByBuildingImpl(CommerceTypes eIndex, Bu
 			}
 			if (kReplacedBuilding.getGlobalReligionCommerce() != NO_RELIGION)
 			{
-				iExtraRate -= GC.getReligionInfo((ReligionTypes)(kReplacedBuilding.getGlobalReligionCommerce())).getGlobalReligionCommerce(eIndex) * GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getTargetNumCities() * 6 * GC.getGameINLINE().calculateReligionPercent((ReligionTypes)(kReplacedBuilding.getGlobalReligionCommerce())) / 100 * iNumBuildings;
+				iExtraRate -= getShrineCommerce(eReplacedBuilding, eIndex) * iNumBuildings; // MOD - RI - Religion Rework
 			}
 			if (kReplacedBuilding.getGlobalCorporationCommerce() != NO_CORPORATION)
 			{
@@ -12411,7 +12505,7 @@ int CvCity::getAdditionalBaseCommerceRateByBuildingImpl(CommerceTypes eIndex, Bu
 	}
 	if (kBuilding.getGlobalReligionCommerce() != NO_RELIGION)
 	{
-		iExtraRate += GC.getReligionInfo((ReligionTypes)(kBuilding.getGlobalReligionCommerce())).getGlobalReligionCommerce(eIndex) * GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getTargetNumCities() * 6 * GC.getGameINLINE().calculateReligionPercent((ReligionTypes)(kBuilding.getGlobalReligionCommerce())) / 100;
+		iExtraRate += getShrineCommerce(eBuilding, eIndex); // MOD - RI - Religion Rework
 	}
 	if (kBuilding.getGlobalCorporationCommerce() != NO_CORPORATION)
 	{
@@ -12428,7 +12522,40 @@ int CvCity::getAdditionalBaseCommerceRateByBuildingImpl(CommerceTypes eIndex, Bu
 			iExtraRate += getAdditionalBaseCommerceRateBySpecialistImpl(eIndex, (SpecialistTypes)iI, kBuilding.getFreeSpecialistCount((SpecialistTypes)iI));
 		}
 	}
-	
+
+	// MOD - START - RI - Religion Rework
+	// Its own Devotion culture, and what its Zeal / Devotion modifiers do to this city's other religious
+	// buildings and shrine. (Buildings it replaces lose theirs; ignored, as the replacement chains are not religious.)
+	if (eIndex == COMMERCE_CULTURE)
+	{
+		iExtraRate += getDevotionCultureBonus(eBuilding);
+	}
+	if (kBuilding.isAnyReligionStat())
+	{
+		std::vector<int> aiZeal(GC.getNumReligionInfos(), 0);
+		std::vector<int> aiDevotion(GC.getNumReligionInfos(), 0);
+		getBuildingReligionStatExtras(eBuilding, RELIGION_SCOPE_ALL, &aiZeal[0], &aiDevotion[0]);
+		for (int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+		{
+			BuildingTypes eLoopBuilding = (BuildingTypes)iI;
+			int iNumActive = getNumActiveBuilding(eLoopBuilding);
+			if (iNumActive <= 0)
+			{
+				continue;
+			}
+			const CvBuildingInfo& kLoopBuilding = GC.getBuildingInfo(eLoopBuilding);
+			if (eIndex == COMMERCE_CULTURE && kLoopBuilding.getReligionType() != NO_RELIGION && aiDevotion[kLoopBuilding.getReligionType()] != 0)
+			{
+				iExtraRate += (getDevotionCultureBonus(eLoopBuilding, aiDevotion[kLoopBuilding.getReligionType()]) - getDevotionCultureBonus(eLoopBuilding)) * iNumActive;
+			}
+			if (kLoopBuilding.getGlobalReligionCommerce() != NO_RELIGION && aiZeal[kLoopBuilding.getGlobalReligionCommerce()] != 0)
+			{
+				iExtraRate += (getShrineCommerce(eLoopBuilding, eIndex, aiZeal[kLoopBuilding.getGlobalReligionCommerce()]) - getShrineCommerce(eLoopBuilding, eIndex)) * iNumActive;
+			}
+		}
+	}
+	// MOD - END - RI - Religion Rework
+
 	return iExtraRate;
 }
 // MOD - END - Building Replacement
@@ -15678,6 +15805,25 @@ void CvCity::setHasReligion(ReligionTypes eIndex, bool bNewValue, bool bAnnounce
 
 		m_pabHasReligion[eIndex] = bNewValue;
 
+		// MOD - START - RI - Religion Rework
+		if (bNewValue)
+		{
+			// Religions placed before the game starts (scenarios, WorldBuilder) count as fully established.
+			int iArrivalTurn = GC.getGameINLINE().getGameTurn();
+			if (!GC.getGameINLINE().isFinalInitialized())
+			{
+				iArrivalTurn -= GC.getDefineINT("RELIGION_DEVOTION_AGE_TURNS") * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getVictoryDelayPercent() / 100;
+			}
+			m_paiReligionArrivalTurn[eIndex] = iArrivalTurn;
+		}
+		else
+		{
+			m_paiReligionArrivalTurn[eIndex] = -1;
+			m_paiReligionZealChange[eIndex] = 0;
+			m_paiReligionDevotionChange[eIndex] = 0;
+		}
+		// MOD - END - RI - Religion Rework
+
 		for (int iVoteSource = 0; iVoteSource < GC.getNumVoteSourceInfos(); ++iVoteSource)
 		{
 			processVoteSourceBonus((VoteSourceTypes)iVoteSource, true);
@@ -15776,51 +15922,536 @@ void CvCity::setHasReligion(ReligionTypes eIndex, bool bNewValue, bool bAnnounce
 	}
 }
 
-// K-Mod. A rating for how strong a religion can take hold in this city
-int CvCity::getReligionGrip(ReligionTypes eReligion) const
+// MOD - START - RI - Religion Rework
+int CvCity::getReligionLocalZealModifier(ReligionTypes eReligion) const
 {
-	PROFILE_FUNC();
-	if (!GC.getGame().isReligionFounded(eReligion))
-		return 0;
+	FASSERT_BOUNDS(0, GC.getNumReligionInfos(), eReligion, "CvCity::getReligionLocalZealModifier");
+	return m_paiReligionLocalZealModifier[eReligion];
+}
 
-	int iScore = 0;
+void CvCity::changeReligionLocalZealModifier(ReligionTypes eReligion, int iChange)
+{
+	FASSERT_BOUNDS(0, GC.getNumReligionInfos(), eReligion, "CvCity::changeReligionLocalZealModifier");
+	m_paiReligionLocalZealModifier[eReligion] += iChange;
+}
+
+int CvCity::getReligionLocalDevotionModifier(ReligionTypes eReligion) const
+{
+	FASSERT_BOUNDS(0, GC.getNumReligionInfos(), eReligion, "CvCity::getReligionLocalDevotionModifier");
+	return m_paiReligionLocalDevotionModifier[eReligion];
+}
+
+void CvCity::changeReligionLocalDevotionModifier(ReligionTypes eReligion, int iChange)
+{
+	FASSERT_BOUNDS(0, GC.getNumReligionInfos(), eReligion, "CvCity::changeReligionLocalDevotionModifier");
+	m_paiReligionLocalDevotionModifier[eReligion] += iChange;
+}
+
+int CvCity::getReligionZealChange(ReligionTypes eReligion) const
+{
+	FASSERT_BOUNDS(0, GC.getNumReligionInfos(), eReligion, "CvCity::getReligionZealChange");
+	return m_paiReligionZealChange[eReligion];
+}
+
+void CvCity::changeReligionZealChange(ReligionTypes eReligion, int iChange)
+{
+	FASSERT_BOUNDS(0, GC.getNumReligionInfos(), eReligion, "CvCity::changeReligionZealChange");
+	m_paiReligionZealChange[eReligion] += iChange;
+}
+
+int CvCity::getReligionDevotionChange(ReligionTypes eReligion) const
+{
+	FASSERT_BOUNDS(0, GC.getNumReligionInfos(), eReligion, "CvCity::getReligionDevotionChange");
+	return m_paiReligionDevotionChange[eReligion];
+}
+
+void CvCity::changeReligionDevotionChange(ReligionTypes eReligion, int iChange)
+{
+	FASSERT_BOUNDS(0, GC.getNumReligionInfos(), eReligion, "CvCity::changeReligionDevotionChange");
+	m_paiReligionDevotionChange[eReligion] += iChange;
+}
+
+int CvCity::getReligionArrivalTurn(ReligionTypes eReligion) const
+{
+	FASSERT_BOUNDS(0, GC.getNumReligionInfos(), eReligion, "CvCity::getReligionArrivalTurn");
+	return m_paiReligionArrivalTurn[eReligion];
+}
+
+void CvCity::setReligionArrivalTurn(ReligionTypes eReligion, int iTurn)
+{
+	FASSERT_BOUNDS(0, GC.getNumReligionInfos(), eReligion, "CvCity::setReligionArrivalTurn");
+	m_paiReligionArrivalTurn[eReligion] = iTurn;
+}
+
+int CvCity::getReligionLocalTargetZealModifier(ReligionStatTargetTypes eTarget) const
+{
+	FASSERT_BOUNDS(0, NUM_RELIGION_STAT_TARGETS, eTarget, "CvCity::getReligionLocalTargetZealModifier");
+	return m_aiReligionLocalTargetZeal[eTarget];
+}
+
+void CvCity::changeReligionLocalTargetZealModifier(ReligionStatTargetTypes eTarget, int iChange)
+{
+	FASSERT_BOUNDS(0, NUM_RELIGION_STAT_TARGETS, eTarget, "CvCity::changeReligionLocalTargetZealModifier");
+	m_aiReligionLocalTargetZeal[eTarget] += iChange;
+}
+
+int CvCity::getReligionLocalTargetDevotionModifier(ReligionStatTargetTypes eTarget) const
+{
+	FASSERT_BOUNDS(0, NUM_RELIGION_STAT_TARGETS, eTarget, "CvCity::getReligionLocalTargetDevotionModifier");
+	return m_aiReligionLocalTargetDevotion[eTarget];
+}
+
+void CvCity::changeReligionLocalTargetDevotionModifier(ReligionStatTargetTypes eTarget, int iChange)
+{
+	FASSERT_BOUNDS(0, NUM_RELIGION_STAT_TARGETS, eTarget, "CvCity::changeReligionLocalTargetDevotionModifier");
+	m_aiReligionLocalTargetDevotion[eTarget] += iChange;
+}
+
+int CvCity::getReligionTotalLocalZealModifier(ReligionTypes eReligion) const
+{
+	int iModifier = getReligionLocalZealModifier(eReligion) + m_aiReligionLocalTargetZeal[RELIGION_STAT_TARGET_ALL];
+	iModifier += (eReligion == GET_PLAYER(getOwnerINLINE()).getStateReligion()) ? m_aiReligionLocalTargetZeal[RELIGION_STAT_TARGET_STATE] : m_aiReligionLocalTargetZeal[RELIGION_STAT_TARGET_NONSTATE];
+	return iModifier;
+}
+
+int CvCity::getReligionTotalLocalDevotionModifier(ReligionTypes eReligion) const
+{
+	int iModifier = getReligionLocalDevotionModifier(eReligion) + m_aiReligionLocalTargetDevotion[RELIGION_STAT_TARGET_ALL];
+	iModifier += (eReligion == GET_PLAYER(getOwnerINLINE()).getStateReligion()) ? m_aiReligionLocalTargetDevotion[RELIGION_STAT_TARGET_STATE] : m_aiReligionLocalTargetDevotion[RELIGION_STAT_TARGET_NONSTATE];
+	return iModifier;
+}
+
+// Devotion % from how long the religion has been present, rising linearly to its cap.
+int CvCity::getReligionEstablishmentModifier(ReligionTypes eReligion) const
+{
+	if (!isHasReligion(eReligion))
+	{
+		return 0;
+	}
+
+	int iMaxModifier = GC.getDefineINT("RELIGION_DEVOTION_AGE_PERCENT");
+	int iAgeTurns = GC.getDefineINT("RELIGION_DEVOTION_AGE_TURNS") * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getVictoryDelayPercent() / 100;
+	int iArrivalTurn = getReligionArrivalTurn(eReligion);
+	if (iAgeTurns <= 0 || iArrivalTurn < 0)
+	{
+		return iMaxModifier;
+	}
+
+	int iAge = std::max(0, std::min(iAgeTurns, GC.getGameINLINE().getGameTurn() - iArrivalTurn));
+	return iMaxModifier * iAge / iAgeTurns;
+}
+
+// Total of a Zeal or Devotion breakdown, with iExtraPercent added to its percentage modifiers
+// (Zeal leaves the Devotion-only terms at 0; Devotion leaves Secularization at 100).
+static int religionStatTotal(const ReligionStatBreakdown& kTerms, int iExtraPercent)
+{
+	int iModifier = 100 + kTerms.iReligionWideModifier + kTerms.iPlayerModifier + kTerms.iBuildingModifier + kTerms.iHolyCityModifier
+		+ kTerms.iStateReligionModifier + kTerms.iPopulationModifier + kTerms.iEstablishmentModifier + kTerms.iTemporaryModifier + iExtraPercent;
+	return std::max(0, kTerms.iGlobal * std::max(0, iModifier) / 100 * kTerms.iSecularizationPercent / 100);
+}
+
+// What this city projects outward for a religion it holds.
+int CvCity::getReligionZeal(ReligionTypes eReligion, ReligionStatBreakdown* pBreakdown) const
+{
+	ReligionStatBreakdown kTerms;
 
 	if (isHasReligion(eReligion))
 	{
-		iScore += GC.getDefineINT("RELIGION_INFLUENCE_POPULATION_WEIGHT") * getPopulation();
+		kTerms.iGlobal = GET_PLAYER(getOwnerINLINE()).getReligionPlayerZeal(eReligion);
+		kTerms.iCanon = GC.getGameINLINE().getReligionCanonZeal(eReligion);
+		kTerms.iTechBase = (eReligion == GET_PLAYER(getOwnerINLINE()).getStateReligion()) ? GET_PLAYER(getOwnerINLINE()).getReligionBaseZealChange() : 0;
+		kTerms.iReligionWideModifier = GC.getGameINLINE().getReligionZealMultiplierPercent(eReligion) - 100;
+		kTerms.iSecularizationPercent = GC.getGameINLINE().getSecularizationZealPercent();
+		kTerms.iCivicModifier = GET_PLAYER(getOwnerINLINE()).getReligionCivicZealModifier(eReligion);
+		kTerms.iTraitModifier = GET_PLAYER(getOwnerINLINE()).getReligionTraitZealModifier(eReligion);
+		kTerms.iPlayerModifier = GET_PLAYER(getOwnerINLINE()).getReligionTotalZealModifier(eReligion);
+		kTerms.iBuildingModifier = getReligionTotalLocalZealModifier(eReligion);
+		kTerms.iHolyCityModifier = isHolyCity(eReligion) ? GC.getDefineINT("RELIGION_ZEAL_HOLY_CITY") : 0;
+		kTerms.iTemporaryModifier = getReligionZealChange(eReligion);
 
-		if (GET_PLAYER(getOwnerINLINE()).getStateReligion() == eReligion)
-		{
-			iScore += GC.getDefineINT("RELIGION_INFLUENCE_STATE_RELIGION_WEIGHT");
-		}
+		kTerms.iTotal = religionStatTotal(kTerms, 0);
 	}
 
-	for (int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+	if (pBreakdown != NULL)
 	{
-		if (GC.getBuildingInfo((BuildingTypes)iI).getPrereqReligion() == eReligion)
-		{
-			iScore += GC.getDefineINT("RELIGION_INFLUENCE_BUILDING_WEIGHT") * getNumActiveBuilding((BuildingTypes)iI);
-		}
+		*pBreakdown = kTerms;
 	}
-
-	CvCity* pHolyCity = GC.getGame().getHolyCity(eReligion);
-	if (pHolyCity && isConnectedTo(pHolyCity))
-	{
-		if (pHolyCity->hasShrine(eReligion))
-			iScore += GC.getDefineINT("RELIGION_INFLUENCE_SHRINE_WEIGHT");
-
-		int iDistance = plotDistance(getX_INLINE(), getY_INLINE(), pHolyCity->getX_INLINE(), pHolyCity->getY_INLINE());
-		iScore += GC.getDefineINT("RELIGION_INFLUENCE_DISTANCE_WEIGHT") * (GC.getMapINLINE().maxPlotDistance() - iDistance) / GC.getMapINLINE().maxPlotDistance();
-	}
-
-	int iCurrentTurn = GC.getGame().getGameTurn();
-	int iTurnFounded = GC.getGame().getReligionGameTurnFounded(eReligion);
-	int iTimeScale = GC.getDefineINT("RELIGION_INFLUENCE_TIME_SCALE")*GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getVictoryDelayPercent()/100;
-	iScore += GC.getDefineINT("RELIGION_INFLUENCE_TIME_WEIGHT") * (iTurnFounded + iTimeScale) / (iCurrentTurn + iTimeScale);
-
-	return iScore; // note. the random part is not included in this function.
+	return kTerms.iTotal;
 }
-// K-Mod end
+
+// How firmly a religion already present holds this city.
+int CvCity::getReligionDevotion(ReligionTypes eReligion, ReligionStatBreakdown* pBreakdown) const
+{
+	ReligionStatBreakdown kTerms;
+
+	if (isHasReligion(eReligion))
+	{
+		const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+
+		kTerms.iGlobal = kOwner.getReligionPlayerDevotion(eReligion);
+		kTerms.iCanon = GC.getGameINLINE().getReligionCanonDevotion(eReligion);
+		kTerms.iTechBase = (eReligion == kOwner.getStateReligion()) ? kOwner.getReligionBaseDevotionChange() : 0;
+		kTerms.iReligionWideModifier = GC.getGameINLINE().getReligionDevotionMultiplierPercent(eReligion) - 100;
+		kTerms.iCivicModifier = kOwner.getReligionCivicDevotionModifier(eReligion);
+		kTerms.iTraitModifier = kOwner.getReligionTraitDevotionModifier(eReligion);
+		kTerms.iPlayerModifier = kOwner.getReligionTotalDevotionModifier(eReligion);
+		kTerms.iBuildingModifier = getReligionTotalLocalDevotionModifier(eReligion);
+		kTerms.iHolyCityModifier = isHolyCity(eReligion) ? GC.getDefineINT("RELIGION_DEVOTION_HOLY_CITY") : 0;
+		kTerms.iStateReligionModifier = (kOwner.getStateReligion() == eReligion) ? GC.getDefineINT("RELIGION_DEVOTION_STATE_RELIGION") : 0;
+		kTerms.iPopulationModifier = getPopulation() * GC.getDefineINT("RELIGION_DEVOTION_POPULATION_PERCENT");
+		kTerms.iEstablishmentModifier = getReligionEstablishmentModifier(eReligion);
+		kTerms.iTemporaryModifier = getReligionDevotionChange(eReligion);
+
+		kTerms.iTotal = religionStatTotal(kTerms, 0);
+	}
+
+	if (pBreakdown != NULL)
+	{
+		*pBreakdown = kTerms;
+	}
+	return kTerms.iTotal;
+}
+
+// Devotion of every religion present: what a missionary has to overcome.
+int CvCity::getReligionTotalDevotion() const
+{
+	int iDevotion = 0;
+
+	for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
+	{
+		if (isHasReligion((ReligionTypes)iI))
+		{
+			iDevotion += getReligionDevotion((ReligionTypes)iI);
+		}
+	}
+
+	return iDevotion;
+}
+
+int CvCity::getReligionZealWith(ReligionTypes eReligion, int iExtraPercent) const
+{
+	ReligionStatBreakdown kTerms;
+	getReligionZeal(eReligion, &kTerms);
+	return (iExtraPercent == 0 || !isHasReligion(eReligion)) ? kTerms.iTotal : religionStatTotal(kTerms, iExtraPercent);
+}
+
+int CvCity::getReligionDevotionWith(ReligionTypes eReligion, int iExtraPercent) const
+{
+	ReligionStatBreakdown kTerms;
+	getReligionDevotion(eReligion, &kTerms);
+	return (iExtraPercent == 0 || !isHasReligion(eReligion)) ? kTerms.iTotal : religionStatTotal(kTerms, iExtraPercent);
+}
+
+// The state religion's local Zeal (0 if it is absent here), or a fixed baseline without a state religion.
+int CvCity::getReligionZealReference(const int* aiExtraZeal) const
+{
+	ReligionTypes eState = GET_PLAYER(getOwnerINLINE()).getStateReligion();
+	if (eState == NO_RELIGION)
+	{
+		return GC.getDefineINT("RELIGION_ZEAL_BASELINE");
+	}
+	return isHasReligion(eState) ? getReligionZealWith(eState, (aiExtraZeal != NULL) ? aiExtraZeal[eState] : 0) : 0;
+}
+
+// A non-state religion more zealous than the reference stirs up trouble.
+int CvCity::getReligionZealUnhappiness(ReligionTypes eReligion, const int* aiExtraZeal) const
+{
+	if (!isHasReligion(eReligion) || eReligion == GET_PLAYER(getOwnerINLINE()).getStateReligion())
+	{
+		return 0;
+	}
+	int iGap = getReligionZealWith(eReligion, (aiExtraZeal != NULL) ? aiExtraZeal[eReligion] : 0) - getReligionZealReference(aiExtraZeal);
+	return std::max(0, iGap) / std::max(1, GC.getDefineINT("RELIGION_ZEAL_UNHAPPINESS_DIVISOR"));
+}
+
+int CvCity::getTotalReligionZealUnhappiness(const int* aiExtraZeal) const
+{
+	int iUnhappiness = 0;
+	for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
+	{
+		iUnhappiness += getReligionZealUnhappiness((ReligionTypes)iI, aiExtraZeal);
+	}
+	return iUnhappiness;
+}
+
+// +1 culture per Devotion step from the threshold up, never more than the building's own culture.
+int CvCity::getDevotionCultureBonus(BuildingTypes eBuilding, int iExtraDevotion) const
+{
+	const CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
+	ReligionTypes eReligion = (ReligionTypes)kBuilding.getReligionType();
+	if (eReligion == NO_RELIGION || !isHasReligion(eReligion))
+	{
+		return 0;
+	}
+	int iOwnCulture = kBuilding.getCommerceChange(COMMERCE_CULTURE) + kBuilding.getObsoleteSafeCommerceChange(COMMERCE_CULTURE);
+	if (iOwnCulture <= 0)
+	{
+		return 0;
+	}
+	int iDevotion = getReligionDevotionWith(eReligion, iExtraDevotion);
+	int iThreshold = GC.getDefineINT("RELIGION_DEVOTION_CULTURE_THRESHOLD");
+	if (iDevotion < iThreshold)
+	{
+		return 0;
+	}
+	return std::min(iOwnCulture, (iDevotion - iThreshold) / std::max(1, GC.getDefineINT("RELIGION_DEVOTION_CULTURE_STEP")) + 1);
+}
+
+// Shrine income: followers worldwide, Theocracy's bonus, then the owner's full Zeal for the religion
+// (missionary faiths draw more pilgrims).
+int CvCity::getShrineCommerce(BuildingTypes eBuilding, CommerceTypes eIndex, int iExtraZeal) const
+{
+	ReligionTypes eReligion = (ReligionTypes)GC.getBuildingInfo(eBuilding).getGlobalReligionCommerce();
+	if (eReligion == NO_RELIGION)
+	{
+		return 0;
+	}
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	int iCommerce = GC.getReligionInfo(eReligion).getGlobalReligionCommerce(eIndex) * GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getTargetNumCities() * 6
+		* GC.getGameINLINE().calculateReligionPercent(eReligion) / 100;
+	if (eIndex == COMMERCE_GOLD && eReligion == kOwner.getStateReligion())
+	{
+		iCommerce = iCommerce * (100 + kOwner.getStateReligionHolyCityCommerceModifier()) / 100;
+	}
+	return iCommerce * kOwner.getReligionProjectedZeal(eReligion, iExtraZeal) / 100;
+}
+
+// The Zeal / Devotion % a building gives each religion in this city, for the scopes asked
+// (as processBuildingActivation applies them; targets resolved against our state religion).
+void CvCity::getBuildingReligionStatExtras(BuildingTypes eBuilding, int iScopes, int* aiZeal, int* aiDevotion) const
+{
+	const CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
+	if (!kBuilding.isAnyReligionStat())
+	{
+		return;
+	}
+	ReligionStatTargetTypes eTarget = kBuilding.getReligionStatTarget();
+	ReligionTypes eStatReligion = kBuilding.getReligionForStats();
+	ReligionTypes eState = GET_PLAYER(getOwnerINLINE()).getStateReligion();
+
+	int iZeal = 0;
+	int iDevotion = 0;
+	if (iScopes & RELIGION_SCOPE_LOCAL)
+	{
+		iZeal += kBuilding.getLocalReligionZeal();
+		iDevotion += kBuilding.getLocalReligionDevotion();
+	}
+	if (iScopes & RELIGION_SCOPE_PLAYER)
+	{
+		iZeal += kBuilding.getPlayerReligionZeal();
+		iDevotion += kBuilding.getPlayerReligionDevotion();
+	}
+	if ((iScopes & RELIGION_SCOPE_GLOBAL) && eTarget == RELIGION_STAT_TARGET_OWN)
+	{
+		iZeal += kBuilding.getGlobalReligionZeal();
+		iDevotion += kBuilding.getGlobalReligionDevotion();
+	}
+
+	for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
+	{
+		bool bApplies = false;
+		switch (eTarget)
+		{
+		case RELIGION_STAT_TARGET_OWN: bApplies = (iI == eStatReligion); break;
+		case RELIGION_STAT_TARGET_STATE: bApplies = (iI == eState); break;
+		case RELIGION_STAT_TARGET_NONSTATE: bApplies = (iI != eState); break;
+		case RELIGION_STAT_TARGET_ALL: bApplies = true; break;
+		}
+		if (bApplies)
+		{
+			aiZeal[iI] += iZeal;
+			aiDevotion[iI] += iDevotion;
+		}
+	}
+}
+
+// How hard this city is to reach by natural spread for a religion it lacks.
+// An empty city's extra resistance (Polytheism) holds off foreign faiths, not its owner's state religion.
+int CvCity::getReligionResistance(ReligionTypes eIncoming) const
+{
+	int iBase = GC.getDefineINT("RELIGION_RESISTANCE_BASE");
+	if (getReligionCount() == 0 && (eIncoming == NO_RELIGION || eIncoming != GET_PLAYER(getOwnerINLINE()).getStateReligion()))
+	{
+		iBase = iBase * std::max(0, 100 + GET_PLAYER(getOwnerINLINE()).getEmptyCityResistanceModifier()) / 100;
+	}
+	return std::max(0, iBase + getReligionTotalDevotion());
+}
+
+// The strongest Zeal arriving here for eReligion from any trade-connected city holding it.
+int CvCity::getReligionPressure(ReligionTypes eReligion, CvCity** ppSource) const
+{
+	PROFILE_FUNC();
+
+	CvCity* pThis = const_cast<CvCity*>(this); // isConnectedTo takes a non-const city
+	CvCity* pBestSource = NULL;
+	int iBestPressure = 0;
+
+	int iMaxDistance = std::max(1, GC.getMapINLINE().maxPlotDistance());
+	int iDistanceFactor = GC.getDefineINT("RELIGION_PRESSURE_DISTANCE_FACTOR");
+	const bool bTargetEmpty = (getReligionCount() == 0);
+
+	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
+	{
+		CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+		if (!kLoopPlayer.isAlive())
+		{
+			continue;
+		}
+
+		int iLoop;
+		for (CvCity* pLoopCity = kLoopPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kLoopPlayer.nextCity(&iLoop))
+		{
+			if (pLoopCity == this || !pLoopCity->isHasReligion(eReligion))
+			{
+				continue;
+			}
+
+			if (!pLoopCity->isConnectedTo(pThis))
+			{
+				continue;
+			}
+
+			int iZeal = pLoopCity->getReligionZeal(eReligion);
+			if (iZeal <= 0)
+			{
+				continue;
+			}
+
+			int iDistancePercent = 100 * plotDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()) / iMaxDistance;
+			int iPressure = iZeal * 100 / (100 + iDistanceFactor * iDistancePercent);
+
+			iPressure = iPressure * getReligionDiploPercent(*pLoopCity, eReligion) / 100;
+
+			if (bTargetEmpty)
+			{
+				iPressure = iPressure * std::max(0, 100 + GET_PLAYER(pLoopCity->getOwnerINLINE()).getEmptyCityPressureModifier()) / 100;
+			}
+
+			if (iPressure > iBestPressure)
+			{
+				iBestPressure = iPressure;
+				pBestSource = pLoopCity;
+			}
+		}
+	}
+
+	if (ppSource != NULL)
+	{
+		*ppSource = pBestSource;
+	}
+	return iBestPressure;
+}
+
+// Same team: all of it. Foreign: a base share, raised by open borders, a shared state religion
+// (the incoming one, on both sides) and a master/vassal link.
+int CvCity::getReligionDiploPercent(const CvCity& kSource, ReligionTypes eReligion) const
+{
+	if (kSource.getTeam() == getTeam())
+	{
+		return 100;
+	}
+
+	const CvTeam& kSourceTeam = GET_TEAM(kSource.getTeam());
+	int iPercent = GC.getDefineINT("RELIGION_PRESSURE_FOREIGN_PERCENT");
+
+	if (kSourceTeam.isOpenBorders(getTeam()))
+	{
+		iPercent += GC.getDefineINT("RELIGION_PRESSURE_OPEN_BORDERS_PERCENT");
+	}
+	if (GET_PLAYER(kSource.getOwnerINLINE()).getStateReligion() == eReligion && GET_PLAYER(getOwnerINLINE()).getStateReligion() == eReligion)
+	{
+		iPercent += GC.getDefineINT("RELIGION_PRESSURE_SHARED_RELIGION_PERCENT");
+	}
+	if (kSourceTeam.isVassal(getTeam()) || GET_TEAM(getTeam()).isVassal(kSource.getTeam()))
+	{
+		iPercent += GC.getDefineINT("RELIGION_PRESSURE_VASSAL_PERCENT");
+	}
+
+	return std::max(0, std::min(100, iPercent));
+}
+
+// A missionary of eMissionaryOwner carrying eReligion (iSpreads = its unit's iReligionSpread):
+// its owner's Zeal against this city's resistance. Certain once pressure reaches resistance,
+// otherwise in proportion.
+int CvCity::getMissionarySpreadChance(PlayerTypes eMissionaryOwner, ReligionTypes eReligion, int iSpreads, int* piPressure, int* piResistance) const
+{
+	int iZeal = GET_PLAYER(eMissionaryOwner).getReligionProjectedZeal(eReligion);
+
+	int iPressure = iZeal * iSpreads * GC.getDefineINT("RELIGION_MISSIONARY_ZEAL_PERCENT") / 10000;
+	int iResistance = getReligionResistance(eReligion);
+	if (piPressure != NULL)
+	{
+		*piPressure = iPressure;
+	}
+	if (piResistance != NULL)
+	{
+		*piResistance = iResistance;
+	}
+
+	if (iPressure <= 0)
+	{
+		return 0;
+	}
+	if (iPressure >= iResistance)
+	{
+		return 100;
+	}
+	return 100 * iPressure / iResistance;
+}
+
+bool CvCity::canReligionSpreadNaturally(ReligionTypes eReligion) const
+{
+	if (!GC.getGameINLINE().isReligionFounded(eReligion) || isHasReligion(eReligion))
+	{
+		return false;
+	}
+
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	if (kOwner.isNoNonStateReligionSpread() && kOwner.getStateReligion() != eReligion)
+	{
+		return false;
+	}
+
+	return true;
+}
+
+// Chance in basis points (1/100 of a percent) that eReligion spreads here this turn.
+// A religion only spreads where its pressure exceeds the city's resistance; the chance
+// then rises with the excess, approaching RELIGION_SPREAD_MAX_CHANCE.
+int CvCity::getReligionSpreadChance(ReligionTypes eReligion, CvCity** ppSource, int* piPressure, int* piResistance) const
+{
+	CvCity* pSource = NULL;
+	int iPressure = 0;
+	int iResistance = 0;
+	int iChance = 0;
+
+	if (canReligionSpreadNaturally(eReligion))
+	{
+		iPressure = getReligionPressure(eReligion, &pSource);
+		iResistance = getReligionResistance(eReligion);
+
+		if (iPressure > iResistance)
+		{
+			iChance = GC.getDefineINT("RELIGION_SPREAD_MAX_CHANCE") * (iPressure - iResistance) / iPressure;
+			iChance = iChance * 100 / std::max(1, GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getVictoryDelayPercent());
+		}
+	}
+
+	if (ppSource != NULL)
+	{
+		*ppSource = pSource;
+	}
+	if (piPressure != NULL)
+	{
+		*piPressure = iPressure;
+	}
+	if (piResistance != NULL)
+	{
+		*piResistance = iResistance;
+	}
+	return iChance;
+}
+// MOD - END - RI - Religion Rework
 
 void CvCity::processVoteSourceBonus(VoteSourceTypes eVoteSource, bool bActive)
 {
@@ -17660,77 +18291,20 @@ void CvCity::doDecay()
 }
 
 
-void CvCity::doReligion()
+// MOD - START - RI - Religion Rework
+// Moves a temporary religion change one decay step towards 0.
+static int decayReligionChange(int iValue, int iDecayPercent)
 {
-	CvCity* pLoopCity;
-	int iRandThreshold;
-	int iSpread;
-	int iLoop;
-	int iI, iJ;
-
-	if (GC.getUSE_DO_RELIGION_CALLBACK()) // K-Mod. block unused python callbacks
+	if (iValue == 0)
 	{
-		CyCity* pyCity = new CyCity(this);
-		CyArgsList argsList;
-		argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
-		long lResult=0;
-		gDLL->getPythonIFace()->callFunction(PYGameModule, "doReligion", argsList.makeFunctionArgs(), &lResult);
-		delete pyCity;	// python fxn must not hold on to this pointer 
-		if (lResult == 1)
-		{
-			return;
-		}
+		return 0;
 	}
 
-	if (getReligionCount() == 0)
-	{
-		for (iI = 0; iI < GC.getNumReligionInfos(); iI++)
-		{
-			if (!isHasReligion((ReligionTypes)iI))
-			{
-				if ((iI == GET_PLAYER(getOwnerINLINE()).getStateReligion()) || !(GET_PLAYER(getOwnerINLINE()).isNoNonStateReligionSpread()))
-				{
-					iRandThreshold = 0;
-
-					for (iJ = 0; iJ < MAX_PLAYERS; iJ++)
-					{
-						if (GET_PLAYER((PlayerTypes)iJ).isAlive())
-						{
-							for (pLoopCity = GET_PLAYER((PlayerTypes)iJ).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER((PlayerTypes)iJ).nextCity(&iLoop))
-							{
-								if (pLoopCity->isConnectedTo(this))
-								{
-									iSpread = pLoopCity->getReligionInfluence((ReligionTypes)iI);
-
-									iSpread *= GC.getReligionInfo((ReligionTypes)iI).getSpreadFactor();
-
-									if (iSpread > 0)
-									{
-										iSpread /= std::max(1, (((GC.getDefineINT("RELIGION_SPREAD_DISTANCE_DIVISOR") * plotDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE())) / GC.getMapINLINE().maxPlotDistance()) - 5));
-
-										//iSpread /= (getReligionCount() + 1);
-
-										iRandThreshold = std::max(iRandThreshold, iSpread);
-									}
-								}
-							}
-						}
-					}
-
-					if (GC.getGameINLINE().getSorenRandNum(GC.getDefineINT("RELIGION_SPREAD_RAND"), "Religion Spread") < iRandThreshold)
-					{
-						setHasReligion(((ReligionTypes)iI), true, true, true);
-						break;
-					}
-				}
-			}
-		}
-	}
+	int iStep = std::max(1, abs(iValue) * iDecayPercent / 100);
+	return (iValue > 0) ? std::max(0, iValue - iStep) : std::min(0, iValue + iStep);
 }
+// MOD - END - RI - Religion Rework
 
-// K-Mod. I've completely rewritten this function, and deleted the old code.
-// TODO: Consider using the new religion code
-/*
 void CvCity::doReligion()
 {
 	if (GC.getUSE_DO_RELIGION_CALLBACK()) // K-Mod. block unused python callbacks
@@ -17740,152 +18314,41 @@ void CvCity::doReligion()
 		argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
 		long lResult=0;
 		gDLL->getPythonIFace()->callFunction(PYGameModule, "doReligion", argsList.makeFunctionArgs(), &lResult);
-		delete pyCity;	// python fxn must not hold on to this pointer 
+		delete pyCity;	// python fxn must not hold on to this pointer
 		if (lResult == 1)
 		{
 			return;
 		}
 	}
 
-	// gives some of the top religions a shot at spreading to the city.
-	int iChances = 1 + (getCultureLevel() >= 4 ? 1 : 0) + (getPopulation() + 3) / 8 - getReligionCount();
-	// (breakpoints at pop = 5, 13, 21, ...)
+	// MOD - START - RI - Religion Rework
+	int iDecayPercent = GC.getDefineINT("RELIGION_TEMP_DECAY_PERCENT");
+	for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
+	{
+		m_paiReligionZealChange[iI] = decayReligionChange(m_paiReligionZealChange[iI], iDecayPercent);
+		m_paiReligionDevotionChange[iI] = decayReligionChange(m_paiReligionDevotionChange[iI], iDecayPercent);
+	}
 
-	if (iChances <= 0)
-		return;
-
-	std::vector<std::pair<int, ReligionTypes> > religion_grips;
-	ReligionTypes eWeakestReligion = NO_RELIGION; // weakest religion already in the city
-	int iWeakestGrip = INT_MAX;
-	int iRandomWeight = GC.getDefineINT("RELIGION_INFLUENCE_RANDOM_WEIGHT");
-	int iDivisorBase = GC.getDefineINT("RELIGION_SPREAD_DIVISOR_BASE");
-	int iDistanceFactor = GC.getDefineINT("RELIGION_SPREAD_DISTANCE_FACTOR");
+	// Work out every chance before rolling, so a religion arriving this turn
+	// doesn't raise resistance for the religions rolled after it.
+	std::vector<int> aiChance(GC.getNumReligionInfos(), 0);
+	for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
+	{
+		aiChance[iI] = getReligionSpreadChance((ReligionTypes)iI);
+	}
 
 	for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
 	{
-		if (GC.getGame().isReligionFounded((ReligionTypes)iI))
+		if (aiChance[iI] > 0 && GC.getGameINLINE().getSorenRandNum(10000, "Religion Spread") < aiChance[iI])
 		{
-			if (isHasReligion((ReligionTypes)iI))
-			{
-				// if we have this religion; check to see if it weakest one we have...
-				if (!isHolyCity((ReligionTypes)iI))
-				{
-					// ... only if it isn't the holy city.
-					int iGrip = getReligionGrip((ReligionTypes)iI);
-					if (iGrip < iWeakestGrip)
-					{
-						iWeakestGrip = iGrip;
-						eWeakestReligion = (ReligionTypes)iI;
-					}
-				}
-			}
-			else if (!GET_PLAYER(getOwnerINLINE()).isNoNonStateReligionSpread() || GET_PLAYER(getOwnerINLINE()).getStateReligion() == iI)
-			{
-				// if we don't have the religion, and the religion is allowed to spread here, add it to the list.
-				int iGrip = getReligionGrip((ReligionTypes)iI);
-				iGrip += GC.getGameINLINE().getSorenRandNum(iRandomWeight/2, "Religion influence"); // only half the weight for self-spread
-
-				religion_grips.push_back(std::make_pair(iGrip, (ReligionTypes)iI));
-			}
-
+			setHasReligion((ReligionTypes)iI, true, true, true);
 		}
 	}
 
-	iChances = std::min(iChances, (int)religion_grips.size());
-	std::partial_sort(religion_grips.begin(), religion_grips.begin()+iChances, religion_grips.end(), std::greater<std::pair<int, ReligionTypes> >());
-
-	for (int i = 0; i < iChances; i++)
-	{
-		int iLoopGrip = religion_grips[i].first;
-		ReligionTypes eLoopReligion = religion_grips[i].second;
-
-		// give up if there is already a stronger religion in the city.
-		if (eWeakestReligion != NO_RELIGION && iWeakestGrip >= iLoopGrip)
-			break;
-
-		FAssert(eLoopReligion != NO_RELIGION);
-		FAssert(!isHasReligion(eLoopReligion));
-		FAssert(!GET_PLAYER(getOwnerINLINE()).isNoNonStateReligionSpread() || GET_PLAYER(getOwnerINLINE()).getStateReligion() == eLoopReligion);
-
-		int iRandThreshold = 0;
-
-		for (int iJ = 0; iJ < MAX_PLAYERS; iJ++)
-		{
-			if (GET_PLAYER((PlayerTypes)iJ).isAlive())
-			{
-				int iLoop;
-				for (CvCity* pLoopCity = GET_PLAYER((PlayerTypes)iJ).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER((PlayerTypes)iJ).nextCity(&iLoop))
-				{
-					if (pLoopCity->isConnectedTo(this))
-					{
-						int iSpread = pLoopCity->getReligionInfluence(eLoopReligion);
-
-						iSpread *= GC.getReligionInfo(eLoopReligion).getSpreadFactor();
-
-						if (iSpread > 0)
-						{
-							//iSpread /= std::max(1, (((GC.getDefineINT("RELIGION_SPREAD_DISTANCE_DIVISOR") * plotDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE())) / GC.getMapINLINE().maxPlotDistance()) - 5));
-
-							// K-Mod. The original formula basically divided the spread by the percent of max distance. (RELIGION_SPREAD_DISTANCE_DIVISOR == 100)
-							// In my view, this produced too much spread at short distance, and too little at long.
-							int iDivisor = std::max(1, iDivisorBase);
-
-							iDivisor *= 100 + 100 * iDistanceFactor * plotDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()) / GC.getMapINLINE().maxPlotDistance();
-							iDivisor /= 100;
-
-							// now iDivisor is in the range [1, 1+iDistanceFactor] * iDivisorBase
-							// this is approximately in the range [5, 50], depending on what the xml value are. (the value currently being tested and tuned.)
-							iSpread /= iDivisor;
-							// K-Mod end
-
-							//iSpread /= (getReligionCount() + 1);
-
-							iRandThreshold = std::max(iRandThreshold, iSpread);
-						}
-					}
-				}
-			}
-		}
-
-		// scale for game speed
-		iRandThreshold *= 100;
-		iRandThreshold /= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getVictoryDelayPercent();
-
-		// K-Mod. Give a bonus for the first few cities.
-		// {
-		//	int iReligionCities = GC.getGameINLINE().countReligionLevels(eLoopReligion);
-		//	if (iReligionCities < 3)
-		//	{
-		//		iRandThreshold *= 2 + iReligionCities;
-		//		iRandThreshold /= 1 + iReligionCities;
-		//	}
-		//}
-		//
-
-		if (GC.getGameINLINE().getSorenRandNum(GC.getDefineINT("RELIGION_SPREAD_RAND"), "Religion Spread") < iRandThreshold)
-		{
-			setHasReligion(eLoopReligion, true, true, true);
-			if (iWeakestGrip < iLoopGrip)
-			{
-				FAssert(eWeakestReligion != NO_RELIGION);
-				// If the existing religion is weak compared to the new religion, the existing religion can get removed.
-				int iOdds = getReligionCount()*100*(iLoopGrip - iWeakestGrip) / std::max(1, iLoopGrip);
-				if (GC.getGameINLINE().getSorenRandNum(100, "Religion departure") < iOdds)
-				{
-					setHasReligion(eWeakestReligion, false, true, true);
-					break; // end the loop
-				}
-			}
-			else
-			{
-				iWeakestGrip = iLoopGrip;
-				eWeakestReligion = eLoopReligion;
-			}
-			iChances--;
-		}
-	}
+	// Zeal moves every turn (founding bonus, temporary changes, other civs' wonders, Secularization)
+	updateReligionHappiness();
+	// MOD - END - RI - Religion Rework
 }
-*/
 
 
 void CvCity::doGreatPeople()
@@ -18663,6 +19126,16 @@ void CvCity::read(FDataStreamBase* pStream)
 	}
 	
 	pStream->Read(&m_iCitySeparatism);
+
+	// MOD - START - RI - Religion Rework
+	pStream->Read(GC.getNumReligionInfos(), m_paiReligionLocalZealModifier);
+	pStream->Read(GC.getNumReligionInfos(), m_paiReligionLocalDevotionModifier);
+	pStream->Read(GC.getNumReligionInfos(), m_paiReligionZealChange);
+	pStream->Read(GC.getNumReligionInfos(), m_paiReligionDevotionChange);
+	pStream->Read(GC.getNumReligionInfos(), m_paiReligionArrivalTurn);
+	pStream->Read(NUM_RELIGION_STAT_TARGETS, m_aiReligionLocalTargetZeal);
+	pStream->Read(NUM_RELIGION_STAT_TARGETS, m_aiReligionLocalTargetDevotion);
+	// MOD - END - RI - Religion Rework
 }
 
 void CvCity::write(FDataStreamBase* pStream)
@@ -18960,6 +19433,16 @@ void CvCity::write(FDataStreamBase* pStream)
 	}
 	
 	pStream->Write(m_iCitySeparatism);
+
+	// MOD - START - RI - Religion Rework
+	pStream->Write(GC.getNumReligionInfos(), m_paiReligionLocalZealModifier);
+	pStream->Write(GC.getNumReligionInfos(), m_paiReligionLocalDevotionModifier);
+	pStream->Write(GC.getNumReligionInfos(), m_paiReligionZealChange);
+	pStream->Write(GC.getNumReligionInfos(), m_paiReligionDevotionChange);
+	pStream->Write(GC.getNumReligionInfos(), m_paiReligionArrivalTurn);
+	pStream->Write(NUM_RELIGION_STAT_TARGETS, m_aiReligionLocalTargetZeal);
+	pStream->Write(NUM_RELIGION_STAT_TARGETS, m_aiReligionLocalTargetDevotion);
+	// MOD - END - RI - Religion Rework
 }
 
 

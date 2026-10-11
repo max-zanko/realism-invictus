@@ -194,6 +194,10 @@
 	<ElementType name="Type" content="textOnly"/>
 	<ElementType name="FreeUnitClass" content="textOnly"/>
 	<ElementType name="iSpreadFactor" content="textOnly" dt:type="int"/>
+	<!-- MOD - START - RI - Religion Rework -->
+	<ElementType name="iBaseZeal" content="textOnly" dt:type="int"/>
+	<ElementType name="iBaseDevotion" content="textOnly" dt:type="int"/>
+	<!-- MOD - END - RI - Religion Rework -->
 	<ElementType name="iSpreadCost" content="textOnly" dt:type="int"/>
 	<ElementType name="iMaintenance" content="textOnly" dt:type="int"/>
 	<ElementType name="iGlobalReligionCommerce" content="textOnly" dt:type="int"/>
@@ -235,6 +239,10 @@
 		<element type="FreeUnitClass"/>
 		<element type="iFreeUnits"/>
 		<element type="iSpreadFactor"/>
+		<!-- MOD - START - RI - Religion Rework -->
+		<element type="iBaseZeal" minOccurs="0"/>
+		<element type="iBaseDevotion" minOccurs="0"/>
+		<!-- MOD - END - RI - Religion Rework -->
 		<element type="GlobalReligionCommerces"/>
 		<element type="HolyCityCommerces"/>
 		<element type="StateReligionCommerces"/>
@@ -759,6 +767,12 @@
 	<ElementType name="bNoNonStateReligionSpread" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iStateReligionHappiness" content="textOnly" dt:type="int"/>
 	<ElementType name="iNonStateReligionHappiness" content="textOnly" dt:type="int"/>
+	<!-- MOD - START - RI - Religion Rework -->
+	<ElementType name="iStateReligionZealModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="iStateReligionDevotionModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="iNonStateReligionZealModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="iNonStateReligionDevotionModifier" content="textOnly" dt:type="int"/>
+	<!-- MOD - END - RI - Religion Rework -->
 	<ElementType name="iStateReligionUnitProductionModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iStateReligionBuildingProductionModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iStateReligionFreeExperience" content="textOnly" dt:type="int"/>
@@ -959,6 +973,12 @@
 		<element type="bNoNonStateReligionSpread"/>
 		<element type="iStateReligionHappiness"/>
 		<element type="iNonStateReligionHappiness"/>
+		<!-- MOD - START - RI - Religion Rework -->
+		<element type="iStateReligionZealModifier" minOccurs="0"/>
+		<element type="iStateReligionDevotionModifier" minOccurs="0"/>
+		<element type="iNonStateReligionZealModifier" minOccurs="0"/>
+		<element type="iNonStateReligionDevotionModifier" minOccurs="0"/>
+		<!-- MOD - END - RI - Religion Rework -->
 		<element type="iStateReligionUnitProductionModifier"/>
 		<element type="iStateReligionBuildingProductionModifier"/>
 		<element type="iStateReligionFreeExperience"/>	

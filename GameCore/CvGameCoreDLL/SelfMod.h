@@ -6,6 +6,10 @@
 	place. Supports two EXE variants: V1 = GoG / non-Steam 3.19, V2 = Steam /
 	beta Steam (see detectExeVersion in SelfMod.cpp). */
 
+// MOD - RI - Religion Rework: the UI font size baked into the active theme
+// (0 Small, 1 Normal, 2 Large, 3 Extra Large; Normal if unreadable). Safe at startup.
+int readActiveThemeFontIndex();
+
 class Civ4BeyondSwordMods
 {
 public:
@@ -54,6 +58,12 @@ public:
 	// each row's inline height. Backs RIUIScale.applyTableRowHeight so table rows
 	// track the UI font size (taller for Large, shorter for Small).
 	void patchTableRowHeight();
+	// MOD - RI - City Billboard Width: widens the GFC city billboard name/production texture and quad
+	// (CITY_BILLBOARD_TEXTURE_WIDTH / CITY_BILLBOARD_HALF_WIDTH); only matters when CITY_BILLBOARDS fScale < 0.
+	void patchCityBillboardWidth();
+	// MOD - RI - Per-font-size GameFont: points FONTS_GAMEFONT / FONTS_SMALLFONT at GameFont[_75]_<Small|Large|XL>.tga
+	// for the active theme font size (Normal keeps the XML path). Call right after the art defines load.
+	void applyGameFontSizePaths();
 	// MOD - RI - UI scaling: rewrites the shared pre-game setup-screen getSize
 	// (FUN_0059acf0) so the Custom Game / Play Now "Final Setup" / MP-staging /
 	// scenario window grows for Large/XL UI fonts. Reads the baked theme font size
@@ -90,6 +100,11 @@ public:
 	// through it. One 4-byte jump retarget in FUN_0045e940, both EXE variants via signature.
 	// Call once at XML post-load (the pedia can open from the main menu).
 	void patchPediaAmphibModelOrder();
+	// MOD - RI - Wall Outline Smoothing: retargets the wall builder's call to the outline
+	// tracer (FUN_004cae40) through a hook that turns its 1/3-cell staircases into diagonals
+	// and bridges shallow inward notches, outward-only (see SelfMod.cpp). Tuned by the
+	// WALL_SMOOTH_* GlobalDefines. Call once at XML post-load, before any city is drawn.
+	void patchWallOutline();
 private:
 	// Writes iCharUnits (clamped 1..127) into the EXE plot-help width push.
 	// Locates the operand once, caches its address, then re-applies idempotently.
@@ -128,6 +143,7 @@ private:
 	bool m_bBridgeRouteTypePatched;
 	bool m_bWASDScrollPatched;
 	bool m_bTableRowHeightPatched;
+	bool m_bCityBillboardWidthPatched; // MOD - RI - City Billboard Width
 	unsigned char* m_pToolTipWidthOperand; // cached tooltip-width push-imm32 operand (NULL until located)
 	unsigned char* m_pPopupXMarginOperand; // cached SUB EAX,0x14 popup right-margin operand (NULL until located)
 	unsigned char* m_pPopupHeaderFontOperand; // cached '4' byte in the "<font=4>%s</font>" popup-header template (NULL until located)
@@ -141,6 +157,7 @@ private:
 	bool m_bMessageBulletPatched; // engine getSymbolID vtable hook installed (one-shot)
 	bool m_bCameraMaxDistancePatched; // MOD - RI - map-centering camera distance flip-recalc skip applied (one-shot)
 	bool m_bPediaAmphibModelOrderPatched; // MOD - RI - pedia coastal model-order jump retarget applied (one-shot)
+	bool m_bWallOutlinePatched; // MOD - RI - Wall Outline Smoothing: tracer hook installed (one-shot)
 };
 
 namespace smc

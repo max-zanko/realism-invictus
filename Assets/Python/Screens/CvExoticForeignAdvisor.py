@@ -72,6 +72,9 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 		
 		self.X_GLANCE_OFFSET = 10
 		self.Y_GLANCE_OFFSET = 3
+		# MOD - RI - Glance: half-width of an attitude glyph at <font=3>, per font index (Small/Normal/Large/XL);
+		# centres the smiley under the header icon. XL measured at 2560x1440; Large scaled by 22/26. Tune by eye.
+		self.GLANCE_GLYPH_HALF = (0, 0, 15, 18)
 		self.PLUS_MINUS_SIZE = 25
 		self.bGlancePlus = True
 
@@ -134,6 +137,10 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 		self.RES_SURPLUS_HEIGHT = 160
 		
 		self.RES_GOLD_COL_WIDTH = RIUIScale.scaleUp(25)
+
+		# Offset of each surplus amount label from the top-left of its circle.
+		self.RES_AMOUNT_TEXT_DX = 4
+		self.RES_AMOUNT_TEXT_DY = 0
 		
 		# Space between the two panels.
 		self.RES_PANEL_SPACE = 0
@@ -843,18 +850,23 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 
 		screen = self.getScreen()
 
-		# Put everything inside a main panel, so we get vertical scrolling
-		headerPanelName = self.getNextWidgetName()
-		screen.addPanel(headerPanelName, "", "", True, True, 0, 50, self.W_SCREEN, 60, PanelStyles.PANEL_STYLE_TOPBAR)
-
 		if (bInitial):
 			self.initializeGlance()
 			self.iSelectedLeader = self.iActiveLeader
 
+		# MOD - START - RI - Glance leader icons: header grows with header icons above the stock 48px
+		iHeaderGrow = self.iGlanceHeaderIcon - 48
+		if iHeaderGrow < 0: iHeaderGrow = 0
+
+		# Put everything inside a main panel, so we get vertical scrolling
+		headerPanelName = self.getNextWidgetName()
+		screen.addPanel(headerPanelName, "", "", True, True, 0, 50, self.W_SCREEN, 60 + iHeaderGrow, PanelStyles.PANEL_STYLE_TOPBAR)
+
 		self.drawGlanceHeader(screen, headerPanelName)
 
 		mainPanelName = self.getNextWidgetName()
-		screen.addPanel(mainPanelName, "", "", True, True, 0, 104, self.W_SCREEN, self.H_SCREEN - 155, PanelStyles.PANEL_STYLE_MAIN)
+		screen.addPanel(mainPanelName, "", "", True, True, 0, 104 + iHeaderGrow, self.W_SCREEN, self.H_SCREEN - 155 - iHeaderGrow, PanelStyles.PANEL_STYLE_MAIN)
+		# MOD - END - RI - Glance leader icons
 
 		self.drawGlanceRows (screen, mainPanelName, self.iSelectedLeader != self.iActiveLeader, self.iSelectedLeader)
 
@@ -899,24 +911,32 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 		self.Y_Text_Offset = (self.Y_Spread - 36) / 2
 		if self.Y_Text_Offset < 0: self.Y_Text_Offset = 0
 
+		# MOD - START - RI - Glance leader icons: size from available space rather than contact count.
+		# Header icons fill the column width up to 64 (native leader button size).
+		iIcon = self.X_Spread - 6
+		if iIcon > 64: iIcon = 64
+		if iIcon < 24: iIcon = 24
+		self.iGlanceHeaderIcon = iIcon
+		# Row icons: largest attachImageButton size that fits the row pitch (14 = assumed row panel padding).
+		if self.Y_Spread >= 46 + 14:
+			self.eGlanceRowIcon = GenericButtonSizes.BUTTON_SIZE_46
+		elif self.Y_Spread >= 32 + 14:
+			self.eGlanceRowIcon = GenericButtonSizes.BUTTON_SIZE_32
+		else:
+			self.eGlanceRowIcon = GenericButtonSizes.BUTTON_SIZE_24
+		# MOD - END - RI - Glance leader icons
+
 	def drawGlanceHeader (self, screen, panelName):
 		nCount = 1
-		mCount = 1
-		for j in range (gc.getMAX_PLAYERS()):
-			if self.ltPlayerMet[j]:
-				if j != self.iActiveLeader:
-					mCount += 1
+		# MOD - RI - Glance leader icons: space-based size (initializeGlance), centred on the
+		# same x the row cells centre their text on.
+		iButtonSize = self.iGlanceHeaderIcon
 		for iLoopPlayer in range (gc.getMAX_PLAYERS()):
 			if self.ltPlayerMet[iLoopPlayer]:
 				if (iLoopPlayer != self.iActiveLeader):
 					szName = self.getNextWidgetName()
-					if mCount > 24:					
-						iButtonSize = 24
-					elif mCount > 8: 
-						iButtonSize = 36
-					else:
-						iButtonSize = 48					
-					screen.addCheckBoxGFCAt(panelName, szName, gc.getLeaderHeadInfo(gc.getPlayer(iLoopPlayer).getLeaderType()).getButton(), ArtFileMgr.getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(), self.X_GLANCE_OFFSET + (self.X_Spread * nCount), self.Y_GLANCE_OFFSET, iButtonSize, iButtonSize, WidgetTypes.WIDGET_LEADERHEAD, iLoopPlayer, self.iActiveLeader, ButtonStyles.BUTTON_STYLE_LABEL, False)
+					iX = self.X_GLANCE_OFFSET - 2 + (self.X_Spread * nCount) - iButtonSize / 2
+					screen.addCheckBoxGFCAt(panelName, szName, gc.getLeaderHeadInfo(gc.getPlayer(iLoopPlayer).getLeaderType()).getButton(), ArtFileMgr.getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(), iX, self.Y_GLANCE_OFFSET, iButtonSize, iButtonSize, WidgetTypes.WIDGET_LEADERHEAD, iLoopPlayer, self.iActiveLeader, ButtonStyles.BUTTON_STYLE_LABEL, False)
 					if (self.iSelectedLeader == iLoopPlayer):
 						screen.setState(szName, True)
 					else:
@@ -954,6 +974,11 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 			else:
 				screen.attachPanel(mainPanelName, playerPanelName, "", "", False, True, PanelStyles.PANEL_STYLE_MAIN_BLACK25)
 
+			# MOD - RI - UI scaling: at Large/XL wrap the cell in <font=3> (as the pedia stats boxes do) so
+			# the attitude smilies / war / peace glyphs come from GameFont rather than GameFont_75.
+			# setTextAt's FontTypes argument and <font=2> do not change this. Small/Normal unchanged.
+			bGlanceFont3 = RIUIScale.isLarge()
+
 			nCount = 1
 			for j in range (gc.getMAX_PLAYERS()):
 				if self.ltPlayerMet[j]:
@@ -964,15 +989,19 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 							szText = AttitudeUtil.getAttitudeText(j, iLoopPlayer, AdvisorOpt.isShowGlanceNumbers(), AdvisorOpt.isShowGlanceSmilies(), True, True)
 						else:
 							szText = ""
-						screen.setTextAt (szName, playerPanelName, szText, CvUtil.FONT_CENTER_JUSTIFY, self.X_GLANCE_OFFSET - 2 + (self.X_Spread * nCount), self.Y_GLANCE_OFFSET + self.Y_Text_Offset, -0.1, FontTypes.SMALL_FONT, 
+						iTextX = self.X_GLANCE_OFFSET - 2 + (self.X_Spread * nCount)
+						iJustify = CvUtil.FONT_CENTER_JUSTIFY
+						if bGlanceFont3 and szText:
+							szText = u"<font=3>" + szText + u"</font>"
+							# Markup-led text is not centred by the engine: anchor the smiley explicitly,
+							# so it sits under the header icon and any war/peace icons trail to the right.
+							iTextX -= self.GLANCE_GLYPH_HALF[RIUIScale.getFontIndex()]
+							iJustify = CvUtil.FONT_LEFT_JUSTIFY
+						screen.setTextAt (szName, playerPanelName, szText, iJustify, iTextX, self.Y_GLANCE_OFFSET + self.Y_Text_Offset, -0.1, FontTypes.SMALL_FONT,
 								*BugDll.widgetVersion(2, "WIDGET_LEADERHEAD_RELATIONS", j, iLoopPlayer, WidgetTypes.WIDGET_LEADERHEAD, j, iLoopPlayer))
 						nCount += 1
-			if nCount > 24:
-				screen.attachImageButton(playerPanelName, "", gc.getLeaderHeadInfo(gc.getPlayer(iLoopPlayer).getLeaderType()).getButton(), GenericButtonSizes.BUTTON_SIZE_24, WidgetTypes.WIDGET_LEADERHEAD, iLoopPlayer, self.iActiveLeader, False)			
-			elif nCount > 8:
-				screen.attachImageButton(playerPanelName, "", gc.getLeaderHeadInfo(gc.getPlayer(iLoopPlayer).getLeaderType()).getButton(), GenericButtonSizes.BUTTON_SIZE_32, WidgetTypes.WIDGET_LEADERHEAD, iLoopPlayer, self.iActiveLeader, False)
-			else:
-				screen.attachImageButton(playerPanelName, "", gc.getLeaderHeadInfo(gc.getPlayer(iLoopPlayer).getLeaderType()).getButton(), GenericButtonSizes.BUTTON_SIZE_46, WidgetTypes.WIDGET_LEADERHEAD, iLoopPlayer, self.iActiveLeader, False)
+			# MOD - RI - Glance leader icons: size by row pitch (initializeGlance), not contact count
+			screen.attachImageButton(playerPanelName, "", gc.getLeaderHeadInfo(gc.getPlayer(iLoopPlayer).getLeaderType()).getButton(), self.eGlanceRowIcon, WidgetTypes.WIDGET_LEADERHEAD, iLoopPlayer, self.iActiveLeader, False)
 
 	def loadColIntoList (self, ltPlayers, ltTarget, nCol):
 		nCount = 0
@@ -1122,64 +1151,30 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 									 , min(self.SURPLUS_WIDTH, self.RESOURCE_ICON_SIZE * len(listSurplus)), self.RESOURCE_ICON_SIZE *3
 									 , 1, 32, 32, TableStyles.TABLE_STYLE_EMPTY )
 
-		self.availableTable = self.getNextWidgetName()
 		iMaxIndex = (self.SURPLUS_WIDTH + self.RES_LEFT_RIGHT_SPACE) / self.RESOURCE_ICON_SIZE -1
-		# add the circles behind the amounts
-		if (self.RES_SHOW_SURPLUS_AMOUNT_ON_TOP):
-			for iIndex in range(len(listSurplus)):
-				iX = self.SURPLUS_CIRCLE_X_START + iIndex * self.RESOURCE_ICON_SIZE
-				iY = self.SURPLUS_CIRCLE_Y - self.RESOURCE_ICON_SIZE
-				if iX >= self.SURPLUS_WIDTH + self.RES_LEFT_RIGHT_SPACE:
-					iX = self.SURPLUS_CIRCLE_X_START + (iIndex - iMaxIndex) * self.RESOURCE_ICON_SIZE
-					iY += self.RESOURCE_ICON_SIZE
-				screen.addDDSGFC( self.availableTable + "Circle" + str(iIndex)
-								 , ArtFileMgr.getInterfaceArtInfo("WHITE_CIRCLE_40").getPath()
-								 , iX, iY
-								 , 16, 16, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-	
-		# add the table showing the amounts
-		screen.addTableControlGFC( self.availableTable, min(iMaxIndex, len(listSurplus))
-							     , self.SURPLUS_TABLE_X, self.SURPLUS_TABLE_Y - self.RESOURCE_ICON_SIZE
-							     , len(listSurplus) * self.RESOURCE_ICON_SIZE, self.TABLE_CONTROL_HEIGHT
-							     , False, False, 16, 16, TableStyles.TABLE_STYLE_EMPTY )
-		self.availableTable2 = self.getNextWidgetName()
-		screen.addTableControlGFC( self.availableTable2, min(iMaxIndex, len(listSurplus))
-							     , self.SURPLUS_TABLE_X, self.SURPLUS_TABLE_Y
-							     , len(listSurplus) * self.RESOURCE_ICON_SIZE, self.TABLE_CONTROL_HEIGHT
-							     , False, False, 16, 16, TableStyles.TABLE_STYLE_EMPTY )
-		self.availableTable3 = self.getNextWidgetName()
-		screen.addTableControlGFC( self.availableTable3, min(iMaxIndex, len(listSurplus))
-							     , self.SURPLUS_TABLE_X, self.SURPLUS_TABLE_Y + self.RESOURCE_ICON_SIZE
-							     , len(listSurplus) * self.RESOURCE_ICON_SIZE, self.TABLE_CONTROL_HEIGHT
-							     , False, False, 16, 16, TableStyles.TABLE_STYLE_EMPTY )
-
-
-		# Add the bonuses to the surplus panel with their amount
+		# MOD - RI - Surplus amounts as labels: the old one-row amount tables showed bare scrollbar arrows
 		for iIndex in range(len(listSurplus)):
-#			screen.addCheckBoxGFCAt (self.mainAvailablePanel, "Foo" + str(iIndex), gc.getBonusInfo (listSurplus[iIndex]).getButton(), ArtFileMgr.getInterfaceArtInfo ("BUTTON_HILITE_SQUARE").getPath(), self.X_GLANCE_OFFSET + (self.RESOURCE_ICON_SIZE * iIndex), 10, 32, 32, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS, listSurplus[iIndex], -1, ButtonStyles.BUTTON_STYLE_LABEL, False)
 			screen.appendMultiListButton( self.availableMultiList, gc.getBonusInfo(listSurplus[iIndex]).getButton(), 0
 										, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS, listSurplus[iIndex], -1, False )
-			if iIndex < iMaxIndex:
-				screen.setTableColumnHeader( self.availableTable, iIndex, u"", self.RESOURCE_ICON_SIZE )
-			elif iIndex < iMaxIndex * 2:
-				screen.setTableColumnHeader( self.availableTable2, iIndex % iMaxIndex, u"", self.RESOURCE_ICON_SIZE )
-			else:
-				screen.setTableColumnHeader( self.availableTable3, iIndex % iMaxIndex, u"", self.RESOURCE_ICON_SIZE )
-			
+
 			amount = activePlayer.getNumTradeableBonuses(listSurplus[iIndex])
 			if (self.RES_SHOW_EXTRA_AMOUNT):
 				amount = amount - 1
-			
+
+			iX = self.SURPLUS_CIRCLE_X_START + (iIndex % iMaxIndex) * self.RESOURCE_ICON_SIZE
+			iY = self.SURPLUS_CIRCLE_Y + (iIndex / iMaxIndex - 1) * self.RESOURCE_ICON_SIZE
 			if (self.RES_SHOW_SURPLUS_AMOUNT_ON_TOP):
 				amountStr = u"<font=2>" + localText.changeTextColor(str(amount), gc.getInfoTypeForString("COLOR_YELLOW")) + "</font>"
+				screen.addDDSGFC( self.getNextWidgetName(), ArtFileMgr.getInterfaceArtInfo("WHITE_CIRCLE_40").getPath()
+								 , iX, iY, 16, 16, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 			else:
 				amountStr = u"<font=3>" + str(amount) + "</font>"
-			if iIndex < iMaxIndex:
-				screen.setTableText( self.availableTable, iIndex, 0, amountStr, "", WidgetTypes.WIDGET_GENERAL, -1, -1, 0 )
-			elif iIndex < iMaxIndex * 2:
-				screen.setTableText( self.availableTable2, iIndex % iMaxIndex, 0, amountStr, "", WidgetTypes.WIDGET_GENERAL, -1, -1, 0 )
-			else:
-				screen.setTableText( self.availableTable3, iIndex % iMaxIndex, 0, amountStr, "", WidgetTypes.WIDGET_GENERAL, -1, -1, 0 )
+
+			szAmountName = self.getNextWidgetName()
+			screen.setText( szAmountName, "", amountStr, CvUtil.FONT_LEFT_JUSTIFY
+						  , iX + self.RES_AMOUNT_TEXT_DX, iY + self.RES_AMOUNT_TEXT_DY, -0.1
+						  , FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+			screen.setHitTest( szAmountName, HitTestTypes.HITTEST_NOHIT )
 ## Platy Bonus Screen ##			
 		
 		

@@ -40,6 +40,22 @@
 				<choice id="ExtraLarge"/>
 			</list>
 
+			<!-- BillboardSize : int list, INDEX 0..2 (Small|Normal|Large). DLL-read at startup straight from
+				this INI (SelfMod.cpp cityBillboardModelPercent; BUG's option store is not up yet), so a change
+				applies after a restart. Scales the whole city billboard (bars, name, icons, size) and map
+				signs: Normal = the original size at any font size, Large = grows with the interface font
+				(CITY_BILLBOARD_SCALE_PERCENT_*), Small = CITY_BILLBOARD_SIZE_SMALL_PERCENT of the original.
+				Labels come from TXT_KEY_BUG_OPT_RIUISCALE__BILLBOARDSIZE_LIST. -->
+			<list id="BillboardSize" key="City Billboard Size"
+					type="int" listType="string"
+					values="Small|Normal|Large" default="1"
+					label="City billboard size"
+					help="Size of the city name bars and map signs. Normal is the original size; Large grows them with the interface font size. Takes effect after you restart Beyond the Sword.">
+				<choice id="Small"/>
+				<choice id="Normal"/>
+				<choice id="Large"/>
+			</list>
+
 			<!-- TechIconSize : int list, stored as the selected INDEX (0..2). PYTHON-ONLY, read in
 				CvMainInterface.getTechIconSize() and mapped to pixels 32/48/64. Sizes the tech icons
 				shown on the main HUD when choosing what to research (in place of the progress bar). 32

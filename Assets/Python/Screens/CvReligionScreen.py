@@ -96,6 +96,7 @@ class CvReligionScreen:
 # MOD - END - More Religions
 		self.H_RELIGION_AREA = RIUIScale.scaleUp(275) - 100
 		self.H_SCROLL_OFFSET = RIUIScale.scaleUp(20)
+		self.H_RELIGION_EXTRA = RIUIScale.scaleUp(20) # MOD - RI - Religion Rework: room for the Zeal / Devotion row
 
 # MOD - START - More Religions
 #		self.X_CITY1_AREA = 45
@@ -108,7 +109,7 @@ class CvReligionScreen:
 #		self.W_CITY_AREA = 457
 		self.W_CITY_AREA = self.W_SCREEN/2 - 30
 # MOD - END - More Religions
-		self.H_CITY_AREA = self.H_SCREEN - 223 - self.H_RELIGION_AREA
+		self.H_CITY_AREA = self.H_SCREEN - 223 - self.H_RELIGION_AREA - self.H_RELIGION_EXTRA # MOD - RI - Religion Rework
 
 		self.X_CITY = 10
 		self.DY_CITY = 38
@@ -206,7 +207,7 @@ class CvReligionScreen:
 # MOD - START - More Religions
 #			self.W_RELIGION_AREA = 934
 # MOD - END - More Religions
-			self.H_RELIGION_AREA = RIUIScale.scaleUp(275) - 25
+			self.H_RELIGION_AREA = RIUIScale.scaleUp(275) - 25 + self.H_RELIGION_EXTRA # MOD - RI - Religion Rework
 #			screen.addPanel(szArea, "", "", False, True, self.X_RELIGION_AREA, self.Y_RELIGION_AREA - 40, self.W_RELIGION_AREA, self.H_RELIGION_AREA + 80, PanelStyles.PANEL_STYLE_MAIN)
 			if AdvisorOpt.isShowAllReligions():
 				self.RELIGIONS = range(self.numReligionsToShow)
@@ -222,7 +223,7 @@ class CvReligionScreen:
 # MOD - START - More Religions
 #			self.W_RELIGION_AREA = 934
 # MOD - END - More Religions
-			self.H_RELIGION_AREA = RIUIScale.scaleUp(275)
+			self.H_RELIGION_AREA = RIUIScale.scaleUp(275) + self.H_RELIGION_EXTRA # MOD - RI - Religion Rework
 			# self.RELIGIONS = ReligionUtil.getAllReligions() + (ReligionUtil.getNumReligions(),)
 			self.RELIGIONS = range(self.numReligionsToShow) # K-Mod. (the original BUG code simply doesn't run.)
 
@@ -245,6 +246,21 @@ class CvReligionScreen:
 
 		# Put everything on a scrollable area
 		szArea = "ReligionList"
+
+		# MOD - START - RI - Religion Rework
+		# Secularization: icon in the corner above the row labels, greyed out at 0, its level over it
+		# otherwise; everything else is in its tooltip
+		iSecularization = gc.getGame().getSecularization()
+		xSecular = self.X_SCROLLABLE_RELIGION_AREA + self.LEFT_EDGE_TEXT
+		ySecular = self.Y_SCROLLABLE_RELIGION_AREA + 5
+		if iSecularization > 0:
+			szSecularArt = ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_RELIGION_SECULARIZATION").getPath()
+		else:
+			szSecularArt = ArtFileMgr.getInterfaceArtInfo("INTERFACE_RELIGION_SECULARIZATION_NONE").getPath()
+		screen.setImageButtonAt("ReligionSecularization", szArea, szSecularArt, xSecular, ySecular, self.BUTTON_SIZE, self.BUTTON_SIZE, WidgetTypes.WIDGET_HELP_SECULARIZATION, -1, -1)
+		if iSecularization > 0:
+			screen.setLabelAt("ReligionSecularizationLevel", szArea, u"<font=3b>%d</font>" % iSecularization, CvUtil.FONT_CENTER_JUSTIFY, xSecular + self.BUTTON_SIZE / 2, ySecular + self.BUTTON_SIZE / 2 - RIUIScale.scaleUp(10), self.DZ, FontTypes.GAME_FONT, WidgetTypes.WIDGET_HELP_SECULARIZATION, -1, -1)
+		# MOD - END - RI - Religion Rework
 
 		# Religion buttons at the top
 		xLoop = self.X_RELIGION_START
@@ -307,8 +323,10 @@ class CvReligionScreen:
 					screen.setLabelAt("", szArea, szFounded, CvUtil.FONT_CENTER_JUSTIFY, xLoop, self.Y_HOLY_CITY, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 				else:
 					szFounded = u"<font=1>" + pHolyCity.getName() + u"</font>"
-					screen.setLabelAt("", szArea, u"<font=1>(%s)" % gc.getPlayer(pHolyCity.getOwner()).getCivilizationAdjective(0)+ u"</font>", CvUtil.FONT_CENTER_JUSTIFY, xLoop, self.Y_HOLY_CITY+8, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-					screen.setLabelAt("", szArea, szFounded, CvUtil.FONT_CENTER_JUSTIFY, xLoop, self.Y_HOLY_CITY-8, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+					# MOD - RI - Religion Rework: the two lines' offset follows the font
+					iHolyOffset = RIUIScale.scaleUp(8)
+					screen.setLabelAt("", szArea, u"<font=1>(%s)" % gc.getPlayer(pHolyCity.getOwner()).getCivilizationAdjective(0)+ u"</font>", CvUtil.FONT_CENTER_JUSTIFY, xLoop, self.Y_HOLY_CITY+iHolyOffset, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+					screen.setLabelAt("", szArea, szFounded, CvUtil.FONT_CENTER_JUSTIFY, xLoop, self.Y_HOLY_CITY-iHolyOffset, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 #			else:
 #				szFounded = "-"
 #				screen.setLabelAt("", szArea, szFounded, CvUtil.FONT_CENTER_JUSTIFY, xLoop, self.Y_HOLY_CITY, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
@@ -326,6 +344,18 @@ class CvReligionScreen:
 #				szFounded = "-"
 #				screen.setLabelAt("", szArea, szFounded, CvUtil.FONT_CENTER_JUSTIFY, xLoop, self.Y_INFLUENCE, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 			xLoop += self.DX_RELIGION
+
+		# MOD - START - RI - Religion Rework
+		# Zeal / Devotion worldwide; hovering shows the religion's full help (character, base, modifiers)
+		iY = self.Y_INFLUENCE + RIUIScale.scaleUp(20)
+		screen.setLabelAt("", szArea, u"<font=1>" + localText.getText("TXT_KEY_RELIGION_SCREEN_ZEAL_DEVOTION", ()) + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, self.LEFT_EDGE_TEXT, iY, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		xLoop = self.X_RELIGION_START
+		for iRel in self.RELIGIONS:
+			if (gc.getGame().getReligionGameTurnFounded(iRel) >= 0):
+				szStats = u"<font=1>%d / %d</font>" % (gc.getGame().getReligionGlobalZeal(iRel), gc.getGame().getReligionGlobalDevotion(iRel))
+				screen.setLabelAt("ReligionZealDevotion%d" % iRel, szArea, szStats, CvUtil.FONT_CENTER_JUSTIFY, xLoop, iY, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_RELIGION, iRel, 1)
+			xLoop += self.DX_RELIGION
+		# MOD - END - RI - Religion Rework
 
 		if AdvisorOpt.isReligious():
 			# Count the number of temples and monastery
@@ -370,7 +400,7 @@ class CvReligionScreen:
 						iMissionaries_Active[iRel] += 1
 
 			# number of cities...
-			iY = self.Y_INFLUENCE + RIUIScale.scaleUp(20)
+			iY = self.Y_INFLUENCE + RIUIScale.scaleUp(40) # MOD - RI - Religion Rework: one row down
 			screen.setLabelAt("", szArea, self.szCities, CvUtil.FONT_LEFT_JUSTIFY, self.LEFT_EDGE_TEXT, iY, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 			xLoop = self.X_RELIGION_START
@@ -381,7 +411,7 @@ class CvReligionScreen:
 				xLoop += self.DX_RELIGION
 
 			# number of temples...
-			iY = self.Y_INFLUENCE + RIUIScale.scaleUp(40)
+			iY = self.Y_INFLUENCE + RIUIScale.scaleUp(60) # MOD - RI - Religion Rework: one row down
 			screen.setLabelAt("", szArea, self.szTemples, CvUtil.FONT_LEFT_JUSTIFY, self.LEFT_EDGE_TEXT, iY, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 			xLoop = self.X_RELIGION_START
@@ -392,7 +422,7 @@ class CvReligionScreen:
 				xLoop += self.DX_RELIGION
 
 			# number of monasteries...
-			iY = self.Y_INFLUENCE + RIUIScale.scaleUp(60)
+			iY = self.Y_INFLUENCE + RIUIScale.scaleUp(80) # MOD - RI - Religion Rework: one row down
 			screen.setLabelAt("", szArea, self.szMonastaries, CvUtil.FONT_LEFT_JUSTIFY, self.LEFT_EDGE_TEXT, iY, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 			xLoop = self.X_RELIGION_START
@@ -403,7 +433,7 @@ class CvReligionScreen:
 				xLoop += self.DX_RELIGION
 
 			# number of missionaries...
-			iY = self.Y_INFLUENCE + RIUIScale.scaleUp(80)
+			iY = self.Y_INFLUENCE + RIUIScale.scaleUp(100) # MOD - RI - Religion Rework: one row down
 			screen.setLabelAt("", szArea, self.szMissionaries, CvUtil.FONT_LEFT_JUSTIFY, self.LEFT_EDGE_TEXT, iY, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 			xLoop = self.X_RELIGION_START
@@ -508,21 +538,26 @@ class CvReligionScreen:
 			
 			iWidth = RIUIScale.scaleUp(250) - 105
 
+			# MOD - START - RI - Religion Rework: icon columns widen with the font (their glyphs do)
+			iReligionColumn = RIUIScale.scaleUp(25)
+			iIconColumn = RIUIScale.scaleUp(30)
+			# MOD - END - RI - Religion Rework
+
 			for iRel in range(self.NUM_RELIGIONS):   # columns for religious icons
 				if (gc.getGame().getReligionGameTurnFounded(iRel) >= 0):
 					szReligionIcon = u"<font=1>%c</font>" %(gc.getReligionInfo(iRel).getChar())
-					screen.setTableColumnHeader(self.TABLE_ID, self.COL_FIRST_RELIGION + iRel, szReligionIcon, 25)
-					iWidth += 25
+					screen.setTableColumnHeader(self.TABLE_ID, self.COL_FIRST_RELIGION + iRel, szReligionIcon, iReligionColumn)
+					iWidth += iReligionColumn
 
 			# columns for units (missionaries)
 			for type in ReligionUtil.getUnitTypes():
-				screen.setTableColumnHeader(self.TABLE_ID, self.COL_FIRST_UNIT + type.index, u"<font=1>%s</font>" % type.icon, 30)
-				iWidth += 30
+				screen.setTableColumnHeader(self.TABLE_ID, self.COL_FIRST_UNIT + type.index, u"<font=1>%s</font>" % type.icon, iIconColumn)
+				iWidth += iIconColumn
 
 			# columns for buildings (temples, monasteries, cathedral, shrine)
 			for type in ReligionUtil.getBuildingTypes():
-				screen.setTableColumnHeader(self.TABLE_ID, self.COL_FIRST_BUILDING + type.index, u"<font=1>%s</font>" % type.icon, 30)
-				iWidth += 30
+				screen.setTableColumnHeader(self.TABLE_ID, self.COL_FIRST_BUILDING + type.index, u"<font=1>%s</font>" % type.icon, iIconColumn)
+				iWidth += iIconColumn
 
 			# column for religious impact
 			screen.setTableColumnHeader(self.TABLE_ID, self.COL_EFFECTS, "", self.W_RELIGION_AREA - iWidth - 20)

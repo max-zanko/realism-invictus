@@ -38,6 +38,7 @@ public:
 
 	DllExport void initDiplomacy();
 	void initFreeState();
+	void limitReligionsToMapSize(); // MOD - RI - Religion Rework
 	DllExport void initFreeUnits();
 
 	void initIsthmus();
@@ -466,6 +467,29 @@ public:
 	bool isReligionSlotTaken(ReligionTypes eReligion) const; // Exposed to Python
 	void setReligionSlotTaken(ReligionTypes eReligion, bool bTaken);
 
+	// MOD - START - RI - Religion Rework
+	// Religion-wide layer: the same for every civ holding the religion.
+	int getReligionZealModifier(ReligionTypes eReligion) const;
+	void changeReligionZealModifier(ReligionTypes eReligion, int iChange);
+	int getReligionDevotionModifier(ReligionTypes eReligion) const;
+	void changeReligionDevotionModifier(ReligionTypes eReligion, int iChange);
+	int getReligionCanonZealChange(ReligionTypes eReligion) const;
+	void changeReligionCanonZealChange(ReligionTypes eReligion, int iChange);
+	int getReligionCanonDevotionChange(ReligionTypes eReligion) const;
+	void changeReligionCanonDevotionChange(ReligionTypes eReligion, int iChange);
+	int getReligionCanonZeal(ReligionTypes eReligion) const;
+	int getReligionCanonDevotion(ReligionTypes eReligion) const;
+	int getNewReligionZealBonus(ReligionTypes eReligion) const;
+	int getReligionGlobalZeal(ReligionTypes eReligion) const;
+	int getReligionGlobalDevotion(ReligionTypes eReligion) const;
+	void doReligionShock(ReligionTypes eReligion, CvCity* pHolyCity);
+	int getReligionZealMultiplierPercent(ReligionTypes eReligion) const;
+	int getReligionDevotionMultiplierPercent(ReligionTypes eReligion) const;
+	int getSecularization() const;
+	int getSecularizationZealPercent() const;
+	void updateSecularization();
+	// MOD - END - RI - Religion Rework
+
 	CvCity* getHolyCity(ReligionTypes eIndex);																	// Exposed to Python
 	void setHolyCity(ReligionTypes eIndex, CvCity* pNewValue, bool bAnnounce);	// Exposed to Python
 
@@ -700,6 +724,9 @@ protected:
 	int m_iNukesExploded;
 	// MOD - START - RI - Volcano Count
 	int m_iVolcanoCount;
+	// MOD - START - RI - Religion Rework
+	int m_iSecularization; // saved
+	// MOD - END - RI - Religion Rework
 	// MOD - END - RI - Volcano Count
 	// MOD - START - Better Nukes
 	int m_iNuclearWinterLevel;
@@ -784,6 +811,12 @@ protected:
 	int* m_paiForceCivicCount;
 	PlayerVoteTypes* m_paiVoteOutcome;
 	int* m_paiReligionGameTurnFounded;
+	// MOD - START - RI - Religion Rework
+	int* m_paiReligionZealModifier;
+	int* m_paiReligionDevotionModifier;
+	int* m_paiReligionCanonZealChange;
+	int* m_paiReligionCanonDevotionChange;
+	// MOD - END - RI - Religion Rework
 	int* m_paiCorporationGameTurnFounded;
 	int* m_aiSecretaryGeneralTimer;
 	int* m_aiVoteTimer;

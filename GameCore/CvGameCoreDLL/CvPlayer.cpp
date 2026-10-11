@@ -121,6 +121,10 @@ CvPlayer::CvPlayer()
 	m_paiHasCivicOptionCount = NULL;
 	m_paiNoCivicUpkeepCount = NULL;
 	m_paiHasReligionCount = NULL;
+	// MOD - START - RI - Religion Rework
+	m_paiReligionZealModifier = NULL;
+	m_paiReligionDevotionModifier = NULL;
+	// MOD - END - RI - Religion Rework
 	m_paiHasCorporationCount = NULL;
 	// MOD - START - Holy City Migration
 	m_paiHolyCityInfluence = NULL;
@@ -391,6 +395,10 @@ void CvPlayer::init(PlayerTypes eID)
 				changeMaxGlobalBuildingProductionModifier(kTrait.getMaxGlobalBuildingProductionModifier());
 				changeMaxTeamBuildingProductionModifier(kTrait.getMaxTeamBuildingProductionModifier());
 				changeMaxPlayerBuildingProductionModifier(kTrait.getMaxPlayerBuildingProductionModifier());
+				// MOD - START - RI - Religion Rework
+				changeReligionTargetZealModifier(RELIGION_STAT_TARGET_STATE, kTrait.getStateReligionZealModifier());
+				changeReligionTargetDevotionModifier(RELIGION_STAT_TARGET_STATE, kTrait.getStateReligionDevotionModifier());
+				// MOD - END - RI - Religion Rework
 
 				// MOD - START - Epidemics
 				// Epidemic system by Mexico
@@ -701,6 +709,10 @@ void CvPlayer::initInGame(PlayerTypes eID, bool bReturn)
 				changeMaxGlobalBuildingProductionModifier(kTrait.getMaxGlobalBuildingProductionModifier());
 				changeMaxTeamBuildingProductionModifier(kTrait.getMaxTeamBuildingProductionModifier());
 				changeMaxPlayerBuildingProductionModifier(kTrait.getMaxPlayerBuildingProductionModifier());
+				// MOD - START - RI - Religion Rework
+				changeReligionTargetZealModifier(RELIGION_STAT_TARGET_STATE, kTrait.getStateReligionZealModifier());
+				changeReligionTargetDevotionModifier(RELIGION_STAT_TARGET_STATE, kTrait.getStateReligionDevotionModifier());
+				// MOD - END - RI - Religion Rework
 
 				// MOD - START - Epidemics
 				// Epidemic system by Mexico
@@ -928,6 +940,10 @@ void CvPlayer::uninit()
 	SAFE_DELETE_ARRAY(m_paiHasCivicOptionCount);
 	SAFE_DELETE_ARRAY(m_paiNoCivicUpkeepCount);
 	SAFE_DELETE_ARRAY(m_paiHasReligionCount);
+	// MOD - START - RI - Religion Rework
+	SAFE_DELETE_ARRAY(m_paiReligionZealModifier);
+	SAFE_DELETE_ARRAY(m_paiReligionDevotionModifier);
+	// MOD - END - RI - Religion Rework
 	SAFE_DELETE_ARRAY(m_paiHasCorporationCount);
 	// MOD - START - Holy City Migration
 	SAFE_DELETE_ARRAY(m_paiHolyCityInfluence);
@@ -1497,6 +1513,20 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 
 		FAssertMsg(m_paiHasReligionCount==NULL, "about to leak memory, CvPlayer::m_paiHasReligionCount");
 		m_paiHasReligionCount = new int[GC.getNumReligionInfos()];
+		// MOD - START - RI - Religion Rework
+		FAssertMsg(m_paiReligionZealModifier==NULL, "about to leak memory, CvPlayer::m_paiReligionZealModifier");
+		m_paiReligionZealModifier = new int[GC.getNumReligionInfos()];
+		m_paiReligionDevotionModifier = new int[GC.getNumReligionInfos()];
+		for (iI = 0; iI < NUM_RELIGION_STAT_TARGETS; iI++)
+		{
+			m_aiReligionTargetZealModifier[iI] = 0;
+			m_aiReligionTargetDevotionModifier[iI] = 0;
+		}
+		m_iReligionBaseZealChange = 0;
+		m_iReligionBaseDevotionChange = 0;
+		m_iEmptyCityResistanceModifier = 0;
+		m_iEmptyCityPressureModifier = 0;
+		// MOD - END - RI - Religion Rework
 		// MOD - START - Holy City Migration
 		FAssertMsg(m_paiHolyCityInfluence==NULL, "about to leak memory, CvPlayer::m_paiHolyCityInfluence");
 		m_paiHolyCityInfluence = new int[GC.getNumReligionInfos()];
@@ -1506,6 +1536,10 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 		for (iI = 0;iI < GC.getNumReligionInfos();iI++)
 		{
 			m_paiHasReligionCount[iI] = 0;
+			// MOD - START - RI - Religion Rework
+			m_paiReligionZealModifier[iI] = 0;
+			m_paiReligionDevotionModifier[iI] = 0;
+			// MOD - END - RI - Religion Rework
 			// MOD - START - Holy City Migration
 			m_paiHolyCityInfluence[iI] = 0;
 			m_paiHolyCityCandidate[iI] = FFreeList::INVALID_INDEX;
@@ -1687,6 +1721,10 @@ void CvPlayer::clearTraitBonuses( )
 			changeMaxGlobalBuildingProductionModifier(-kTrait.getMaxGlobalBuildingProductionModifier());
 			changeMaxTeamBuildingProductionModifier(-kTrait.getMaxTeamBuildingProductionModifier());
 			changeMaxPlayerBuildingProductionModifier(-kTrait.getMaxPlayerBuildingProductionModifier());
+			// MOD - START - RI - Religion Rework
+			changeReligionTargetZealModifier(RELIGION_STAT_TARGET_STATE, -kTrait.getStateReligionZealModifier());
+			changeReligionTargetDevotionModifier(RELIGION_STAT_TARGET_STATE, -kTrait.getStateReligionDevotionModifier());
+			// MOD - END - RI - Religion Rework
 			
 			changeGlobalEpidemicModifier(-kTrait.getGlobalEpidemicModifier());
 
@@ -1799,6 +1837,10 @@ void CvPlayer::addTraitBonuses( )
 			changeMaxGlobalBuildingProductionModifier(kTrait.getMaxGlobalBuildingProductionModifier());
 			changeMaxTeamBuildingProductionModifier(kTrait.getMaxTeamBuildingProductionModifier());
 			changeMaxPlayerBuildingProductionModifier(kTrait.getMaxPlayerBuildingProductionModifier());
+			// MOD - START - RI - Religion Rework
+			changeReligionTargetZealModifier(RELIGION_STAT_TARGET_STATE, kTrait.getStateReligionZealModifier());
+			changeReligionTargetDevotionModifier(RELIGION_STAT_TARGET_STATE, kTrait.getStateReligionDevotionModifier());
+			// MOD - END - RI - Religion Rework
 			
 			changeGlobalEpidemicModifier(kTrait.getGlobalEpidemicModifier());			
 
@@ -2813,6 +2855,11 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	CvPlot* pCityPlot;
 	CvPlot* pLoopPlot;
 	bool* pabHasReligion;
+	// MOD - START - RI - Religion Rework
+	int* paiReligionArrivalTurn;
+	int* paiReligionZealChange;
+	int* paiReligionDevotionChange;
+	// MOD - END - RI - Religion Rework
 	bool* pabHolyCity;
 	bool* pabHasCorporation;
 	bool* pabHeadquarters;
@@ -2991,6 +3038,11 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	changeGold(iCaptureGold);
 
 	pabHasReligion = new bool[GC.getNumReligionInfos()];
+	// MOD - START - RI - Religion Rework
+	paiReligionArrivalTurn = new int[GC.getNumReligionInfos()];
+	paiReligionZealChange = new int[GC.getNumReligionInfos()];
+	paiReligionDevotionChange = new int[GC.getNumReligionInfos()];
+	// MOD - END - RI - Religion Rework
 	pabHolyCity = new bool[GC.getNumReligionInfos()];
 	pabHasCorporation = new bool[GC.getNumCorporationInfos()];
 	pabHeadquarters = new bool[GC.getNumCorporationInfos()];
@@ -3041,6 +3093,11 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	{
 		pabHasReligion[iI] = pOldCity->isHasReligion((ReligionTypes)iI);
 		pabHolyCity[iI] = pOldCity->isHolyCity((ReligionTypes)iI);
+		// MOD - START - RI - Religion Rework
+		paiReligionArrivalTurn[iI] = pOldCity->getReligionArrivalTurn((ReligionTypes)iI);
+		paiReligionZealChange[iI] = pOldCity->getReligionZealChange((ReligionTypes)iI);
+		paiReligionDevotionChange[iI] = pOldCity->getReligionDevotionChange((ReligionTypes)iI);
+		// MOD - END - RI - Religion Rework
 	}
 
 	for (iI = 0; iI < GC.getNumCorporationInfos(); iI++)
@@ -3302,6 +3359,12 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 		if (pabHasReligion[iI])
 		{
 			pNewCity->setHasReligion(((ReligionTypes)iI), true, false, true);
+			// MOD - START - RI - Religion Rework
+			// A change of owner doesn't change how established a faith is.
+			pNewCity->setReligionArrivalTurn((ReligionTypes)iI, paiReligionArrivalTurn[iI]);
+			pNewCity->changeReligionZealChange((ReligionTypes)iI, paiReligionZealChange[iI]);
+			pNewCity->changeReligionDevotionChange((ReligionTypes)iI, paiReligionDevotionChange[iI]);
+			// MOD - END - RI - Religion Rework
 		}
 
 		if (pabHolyCity[iI])
@@ -3385,6 +3448,11 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 /************************************************************************************************/
 
 	SAFE_DELETE_ARRAY(pabHasReligion);
+	// MOD - START - RI - Religion Rework
+	SAFE_DELETE_ARRAY(paiReligionArrivalTurn);
+	SAFE_DELETE_ARRAY(paiReligionZealChange);
+	SAFE_DELETE_ARRAY(paiReligionDevotionChange);
+	// MOD - END - RI - Religion Rework
 	SAFE_DELETE_ARRAY(pabHolyCity);
 	SAFE_DELETE_ARRAY(pabHasCorporation);
 	SAFE_DELETE_ARRAY(pabHeadquarters);
@@ -10824,6 +10892,10 @@ void CvPlayer::foundReligion(ReligionTypes eReligion, ReligionTypes eSlotReligio
 	{
 		GC.getGameINLINE().setHolyCity(eReligion, pBestCity, true);
 
+		// MOD - START - RI - Religion Rework
+		GC.getGameINLINE().doReligionShock(eReligion, pBestCity);
+		// MOD - END - RI - Religion Rework
+
 		if (bAward)
 		{
 			if (GC.getReligionInfo(eSlotReligion).getNumFreeUnits() > 0)
@@ -16965,6 +17037,206 @@ void CvPlayer::changeHasReligionCount(ReligionTypes eIndex, int iChange)
 	}
 }
 
+// MOD - START - RI - Religion Rework
+int CvPlayer::getReligionZealModifier(ReligionTypes eReligion) const
+{
+	FASSERT_BOUNDS(0, GC.getNumReligionInfos(), eReligion, "CvPlayer::getReligionZealModifier");
+	return m_paiReligionZealModifier[eReligion];
+}
+
+void CvPlayer::changeReligionZealModifier(ReligionTypes eReligion, int iChange)
+{
+	FASSERT_BOUNDS(0, GC.getNumReligionInfos(), eReligion, "CvPlayer::changeReligionZealModifier");
+	m_paiReligionZealModifier[eReligion] += iChange;
+}
+
+int CvPlayer::getReligionDevotionModifier(ReligionTypes eReligion) const
+{
+	FASSERT_BOUNDS(0, GC.getNumReligionInfos(), eReligion, "CvPlayer::getReligionDevotionModifier");
+	return m_paiReligionDevotionModifier[eReligion];
+}
+
+void CvPlayer::changeReligionDevotionModifier(ReligionTypes eReligion, int iChange)
+{
+	FASSERT_BOUNDS(0, GC.getNumReligionInfos(), eReligion, "CvPlayer::changeReligionDevotionModifier");
+	m_paiReligionDevotionModifier[eReligion] += iChange;
+}
+
+int CvPlayer::getReligionTargetZealModifier(ReligionStatTargetTypes eTarget) const
+{
+	FASSERT_BOUNDS(0, NUM_RELIGION_STAT_TARGETS, eTarget, "CvPlayer::getReligionTargetZealModifier");
+	return m_aiReligionTargetZealModifier[eTarget];
+}
+
+void CvPlayer::changeReligionTargetZealModifier(ReligionStatTargetTypes eTarget, int iChange)
+{
+	FASSERT_BOUNDS(0, NUM_RELIGION_STAT_TARGETS, eTarget, "CvPlayer::changeReligionTargetZealModifier");
+	m_aiReligionTargetZealModifier[eTarget] += iChange;
+}
+
+int CvPlayer::getReligionTargetDevotionModifier(ReligionStatTargetTypes eTarget) const
+{
+	FASSERT_BOUNDS(0, NUM_RELIGION_STAT_TARGETS, eTarget, "CvPlayer::getReligionTargetDevotionModifier");
+	return m_aiReligionTargetDevotionModifier[eTarget];
+}
+
+void CvPlayer::changeReligionTargetDevotionModifier(ReligionStatTargetTypes eTarget, int iChange)
+{
+	FASSERT_BOUNDS(0, NUM_RELIGION_STAT_TARGETS, eTarget, "CvPlayer::changeReligionTargetDevotionModifier");
+	m_aiReligionTargetDevotionModifier[eTarget] += iChange;
+}
+
+int CvPlayer::getReligionTotalZealModifier(ReligionTypes eReligion) const
+{
+	int iModifier = getReligionZealModifier(eReligion) + m_aiReligionTargetZealModifier[RELIGION_STAT_TARGET_ALL];
+	iModifier += (eReligion == getStateReligion()) ? m_aiReligionTargetZealModifier[RELIGION_STAT_TARGET_STATE] : m_aiReligionTargetZealModifier[RELIGION_STAT_TARGET_NONSTATE];
+	return iModifier;
+}
+
+int CvPlayer::getReligionTotalDevotionModifier(ReligionTypes eReligion) const
+{
+	int iModifier = getReligionDevotionModifier(eReligion) + m_aiReligionTargetDevotionModifier[RELIGION_STAT_TARGET_ALL];
+	iModifier += (eReligion == getStateReligion()) ? m_aiReligionTargetDevotionModifier[RELIGION_STAT_TARGET_STATE] : m_aiReligionTargetDevotionModifier[RELIGION_STAT_TARGET_NONSTATE];
+	return iModifier;
+}
+
+int CvPlayer::getReligionBaseZealChange() const
+{
+	return m_iReligionBaseZealChange;
+}
+
+void CvPlayer::changeReligionBaseZealChange(int iChange)
+{
+	m_iReligionBaseZealChange += iChange;
+}
+
+int CvPlayer::getReligionBaseDevotionChange() const
+{
+	return m_iReligionBaseDevotionChange;
+}
+
+void CvPlayer::changeReligionBaseDevotionChange(int iChange)
+{
+	m_iReligionBaseDevotionChange += iChange;
+}
+
+int CvPlayer::getEmptyCityResistanceModifier() const
+{
+	return m_iEmptyCityResistanceModifier;
+}
+
+void CvPlayer::changeEmptyCityResistanceModifier(int iChange)
+{
+	m_iEmptyCityResistanceModifier += iChange;
+}
+
+int CvPlayer::getEmptyCityPressureModifier() const
+{
+	return m_iEmptyCityPressureModifier;
+}
+
+void CvPlayer::changeEmptyCityPressureModifier(int iChange)
+{
+	m_iEmptyCityPressureModifier += iChange;
+}
+
+// The religion's base Zeal as this player's cities see it: its canon value, plus our tech base
+// bonuses if it is our state religion. Every percentage modifier (religion-wide, player, local)
+// is summed on top of this, then Secularization applies.
+int CvPlayer::getReligionPlayerZeal(ReligionTypes eReligion) const
+{
+	int iTechBase = (eReligion == getStateReligion()) ? getReligionBaseZealChange() : 0;
+	return std::max(GC.getDefineINT("RELIGION_CANON_MIN"), GC.getGameINLINE().getReligionCanonZeal(eReligion) + iTechBase);
+}
+
+// The civic and trait parts of the player-layer modifiers, for tooltip breakdowns.
+int CvPlayer::getReligionCivicZealModifier(ReligionTypes eReligion) const
+{
+	int iModifier = 0;
+	for (int iI = 0; iI < GC.getNumCivicOptionInfos(); iI++)
+	{
+		CivicTypes eCivic = getCivics((CivicOptionTypes)iI);
+		if (eCivic != NO_CIVIC)
+		{
+			const CvCivicInfo& kCivic = GC.getCivicInfo(eCivic);
+			iModifier += (eReligion == getStateReligion()) ? kCivic.getStateReligionZealModifier() : kCivic.getNonStateReligionZealModifier();
+		}
+	}
+	return iModifier;
+}
+
+int CvPlayer::getReligionCivicDevotionModifier(ReligionTypes eReligion) const
+{
+	int iModifier = 0;
+	for (int iI = 0; iI < GC.getNumCivicOptionInfos(); iI++)
+	{
+		CivicTypes eCivic = getCivics((CivicOptionTypes)iI);
+		if (eCivic != NO_CIVIC)
+		{
+			const CvCivicInfo& kCivic = GC.getCivicInfo(eCivic);
+			iModifier += (eReligion == getStateReligion()) ? kCivic.getStateReligionDevotionModifier() : kCivic.getNonStateReligionDevotionModifier();
+		}
+	}
+	return iModifier;
+}
+
+int CvPlayer::getReligionTraitZealModifier(ReligionTypes eReligion) const
+{
+	int iModifier = 0;
+	if (eReligion == getStateReligion())
+	{
+		for (int iI = 0; iI < GC.getNumTraitInfos(); iI++)
+		{
+			if (hasTrait((TraitTypes)iI))
+			{
+				iModifier += GC.getTraitInfo((TraitTypes)iI).getStateReligionZealModifier();
+			}
+		}
+	}
+	return iModifier;
+}
+
+int CvPlayer::getReligionTraitDevotionModifier(ReligionTypes eReligion) const
+{
+	int iModifier = 0;
+	if (eReligion == getStateReligion())
+	{
+		for (int iI = 0; iI < GC.getNumTraitInfos(); iI++)
+		{
+			if (hasTrait((TraitTypes)iI))
+			{
+				iModifier += GC.getTraitInfo((TraitTypes)iI).getStateReligionDevotionModifier();
+			}
+		}
+	}
+	return iModifier;
+}
+
+int CvPlayer::getStateReligionProjectedZeal() const
+{
+	ReligionTypes eState = getStateReligion();
+	if (eState == NO_RELIGION)
+	{
+		return 0;
+	}
+	return getReligionProjectedZeal(eState);
+}
+
+int CvPlayer::getReligionProjectedZeal(ReligionTypes eReligion, int iExtraPercent) const
+{
+	const CvGame& kGame = GC.getGameINLINE();
+	int iModifier = 100 + getReligionTotalZealModifier(eReligion) + kGame.getReligionZealMultiplierPercent(eReligion) - 100 + iExtraPercent;
+	return getReligionPlayerZeal(eReligion) * std::max(0, iModifier) / 100 * kGame.getSecularizationZealPercent() / 100;
+}
+
+int CvPlayer::getReligionPlayerDevotion(ReligionTypes eReligion) const
+{
+	const CvGame& kGame = GC.getGameINLINE();
+	int iTechBase = (eReligion == getStateReligion()) ? getReligionBaseDevotionChange() : 0;
+	return std::max(GC.getDefineINT("RELIGION_CANON_MIN"), kGame.getReligionCanonDevotion(eReligion) + iTechBase);
+}
+// MOD - END - RI - Religion Rework
+
 
 void CvPlayer::changeHasCorporationCount(CorporationTypes eIndex, int iChange)
 {
@@ -21862,6 +22134,12 @@ void CvPlayer::processCivics(CivicTypes eCivic, int iChange)
 	// MOD - END - Holy City Migration
 	changeStateReligionHappiness(kCivic.getStateReligionHappiness() * iChange);
 	changeNonStateReligionHappiness(kCivic.getNonStateReligionHappiness() * iChange);
+	// MOD - START - RI - Religion Rework
+	changeReligionTargetZealModifier(RELIGION_STAT_TARGET_STATE, kCivic.getStateReligionZealModifier() * iChange);
+	changeReligionTargetDevotionModifier(RELIGION_STAT_TARGET_STATE, kCivic.getStateReligionDevotionModifier() * iChange);
+	changeReligionTargetZealModifier(RELIGION_STAT_TARGET_NONSTATE, kCivic.getNonStateReligionZealModifier() * iChange);
+	changeReligionTargetDevotionModifier(RELIGION_STAT_TARGET_NONSTATE, kCivic.getNonStateReligionDevotionModifier() * iChange);
+	// MOD - END - RI - Religion Rework
 	changeStateReligionUnitProductionModifier(kCivic.getStateReligionUnitProductionModifier() * iChange);
 	changeStateReligionBuildingProductionModifier(kCivic.getStateReligionBuildingProductionModifier() * iChange);
 	changeStateReligionFreeExperience(kCivic.getStateReligionFreeExperience() * iChange);
@@ -22690,6 +22968,17 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	// MOD - END - Flexible Difficulty
 
 	pStream->Read(&m_bEspionageAutomated); // MOD - RI - Espionage minimum spread (no version guard: old saves are deliberately invalidated)
+
+	// MOD - START - RI - Religion Rework
+	pStream->Read(GC.getNumReligionInfos(), m_paiReligionZealModifier);
+	pStream->Read(GC.getNumReligionInfos(), m_paiReligionDevotionModifier);
+	pStream->Read(NUM_RELIGION_STAT_TARGETS, m_aiReligionTargetZealModifier);
+	pStream->Read(NUM_RELIGION_STAT_TARGETS, m_aiReligionTargetDevotionModifier);
+	pStream->Read(&m_iReligionBaseZealChange);
+	pStream->Read(&m_iReligionBaseDevotionChange);
+	pStream->Read(&m_iEmptyCityResistanceModifier);
+	pStream->Read(&m_iEmptyCityPressureModifier);
+	// MOD - END - RI - Religion Rework
 }
 
 //
@@ -23291,6 +23580,17 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	// MOD - END - Flexible Difficulty
 
 	pStream->Write(m_bEspionageAutomated); // MOD - RI - Espionage minimum spread (appended unconditionally; old saves are deliberately invalidated)
+
+	// MOD - START - RI - Religion Rework
+	pStream->Write(GC.getNumReligionInfos(), m_paiReligionZealModifier);
+	pStream->Write(GC.getNumReligionInfos(), m_paiReligionDevotionModifier);
+	pStream->Write(NUM_RELIGION_STAT_TARGETS, m_aiReligionTargetZealModifier);
+	pStream->Write(NUM_RELIGION_STAT_TARGETS, m_aiReligionTargetDevotionModifier);
+	pStream->Write(m_iReligionBaseZealChange);
+	pStream->Write(m_iReligionBaseDevotionChange);
+	pStream->Write(m_iEmptyCityResistanceModifier);
+	pStream->Write(m_iEmptyCityPressureModifier);
+	// MOD - END - RI - Religion Rework
 }
 
 void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThreshold, bool bIncrementExperience, int iX, int iY)

@@ -589,7 +589,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_RELIGION_SHOCK</Tag>
 		<English>The inhabitants of %s1_City doubt their beliefs upon hearing the news of %s2_Religion.</English>
-		<German>e Einwohner von %s1_City bezweifeln ihren Glauben, als sie die Nachricht von %s2_Religion h&#246;ren.</German>
+		<German>Die Einwohner von %s1_City bezweifeln ihren Glauben, als sie die Nachricht von %s2_Religion h&#246;ren.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_REPLACED_BY_UNIT</Tag>

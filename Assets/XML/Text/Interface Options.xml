@@ -5381,7 +5381,7 @@
 		<German>Schriftart der Oberfl&#228;che:</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_BUG_OPTLABEL_RIUISCALE__FONTSIZE</Tag>
+		<Tag>TXT_KEY_BUG_OPT_RIUISCALE__FONTSIZE_TEXT</Tag>
 		<English>Interface font size</English>
 		<German>Schriftgr&#246;&#223;e der Oberfl&#228;che</German>
 	</TEXT>
@@ -5391,7 +5391,17 @@
 		<German>Klein|Normal|Gro&#223;|Sehr Gro&#223;</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_BUG_OPTLABEL_RIUISCALE__TECHICONSIZE</Tag>
+		<Tag>TXT_KEY_BUG_OPT_RIUISCALE__BILLBOARDSIZE_TEXT</Tag>
+		<English>City billboard size (requires restart)</English>
+		<German>Gr&#246;&#223;e der St&#228;dtebanner (Neustart erforderlich)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_RIUISCALE__BILLBOARDSIZE_LIST</Tag>
+		<English>Small|Normal|Large</English>
+		<German>Klein|Normal|Gro&#223;</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_RIUISCALE__TECHICONSIZE_TEXT</Tag>
 		<English>Research icon size (requires reload)</English>
 		<German>Gr&#246;&#223;e der Forschungssymbole (Neustart erforderlich)</German>
 	</TEXT>
@@ -5401,7 +5411,7 @@
 		<German>32 px|48 px|64 px</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_BUG_OPTLABEL_RIUISCALE__PLOTICONSIZE</Tag>
+		<Tag>TXT_KEY_BUG_OPT_RIUISCALE__PLOTICONSIZE_TEXT</Tag>
 		<English>Plot-list icon size (requires reload)</English>
 		<German>Gr&#246;&#223;e der Einheitensymbole (Neustart erforderlich)</German>
 	</TEXT>
@@ -5456,6 +5466,26 @@
 		<German>Die neuen Symbolgr&#246;&#223;en werden wirksam, wenn Sie das n&#228;chste Mal ein Spiel laden.</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUG_OPTLABEL_RIUISCALE_HDRBILLBOARD</Tag>
+		<English>City billboards:</English>
+		<German>St&#228;dtebanner:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPTBUTTON_RIUISCALE_APPLYBILLBOARD</Tag>
+		<English>Apply billboard size</English>
+		<German>Bannergr&#246;&#223;e anwenden</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPTBUTTON_RIUISCALE_APPLYBILLBOARD_HOVER</Tag>
+		<English>Saves the selected city billboard size and closes the Options screen. Restart Beyond the Sword to see the change take effect.</English>
+		<German>Speichert die gew&#228;hlte Gr&#246;&#223;e der St&#228;dtebanner und schlie&#223;t die Optionen. Starte Beyond the Sword neu, damit die &#196;nderung wirksam wird.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_RIUISCALE_BILLBOARD_APPLIED</Tag>
+		<English>The new city billboard size will take effect the next time you restart Beyond the Sword.</English>
+		<German>Die neue Gr&#246;&#223;e der St&#228;dtebanner wird beim n&#228;chsten Start von Beyond the Sword wirksam.</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUG_RIUISCALE_FONT_LOWRES</Tag>
 		<English>Note: at your current screen resolution the Large and Extra Large fonts may not fit every screen well - a higher resolution is recommended for these sizes.</English>
 		<German>Hinweis: Bei Ihrer aktuellen Bildschirmaufl&#246;sung passen die Gr&#246;&#223;en Gro&#223; und Sehr Gro&#223; m&#246;glicherweise nicht auf jeden Bildschirm - f&#252;r diese Gr&#246;&#223;en wird eine h&#246;here Aufl&#246;sung empfohlen.</German>
@@ -5480,6 +5510,16 @@
 		<Tag>TXT_KEY_BUG_OPT_RIRENDER__GRAPHICALPAGING_HOVER</Tag>
 		<English>Reduces memory use on large maps by unloading the graphics of map areas far from the camera once memory runs low. They are rebuilt when you scroll back.</English>
 		<German>Verringert den Speicherbedarf auf gro&#223;en Karten, indem die Grafiken weit von der Kamera entfernter Kartenbereiche entladen werden, sobald der Speicher knapp wird. Sie werden beim Zur&#252;ckscrollen neu aufgebaut.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_RIRENDER__TERRAINSHARPEN_TEXT</Tag>
+		<English>Sharpen and filter terrain detail</English>
+		<German>Gel&#228;ndedetails sch&#228;rfen und filtern</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_RIRENDER__TERRAINSHARPEN_HOVER</Tag>
+		<English>Also applies texture sharpening and anisotropic filtering to the Realism Invictus terrain detail textures. Off keeps their hand-tuned look: fine detail appears only up close and distant terrain stays calm. No effect with vanilla terrain (RealisticTerrain.FPK removed), which is always sharpened like other textures.</English>
+		<German>Wendet die Textursch&#228;rfung und anisotrope Filterung auch auf die Gel&#228;ndedetail-Texturen von Realism Invictus an. Aus beh&#228;lt ihr handabgestimmtes Aussehen bei: Feine Details erscheinen erst aus der N&#228;he, entferntes Gel&#228;nde bleibt ruhig. Keine Wirkung mit dem Vanilla-Gel&#228;nde (RealisticTerrain.FPK entfernt), das immer wie andere Texturen gesch&#228;rft wird.</German>
 	</TEXT>
 	<!-- ============ MapFinder Options ============ -->
 	<TEXT>

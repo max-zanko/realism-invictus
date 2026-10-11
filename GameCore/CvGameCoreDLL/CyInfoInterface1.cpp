@@ -71,6 +71,7 @@ void CyInfoPythonInterface1()
 		.def("setAheadOfTime", &CvTechInfo::setAheadOfTime, "void (int newAheadOfTime)" )
 		.def("getEra", &CvTechInfo::getEra, "int ()")
 		.def("getTradeRoutes", &CvTechInfo::getTradeRoutes, "int ()")
+		.def("getSecularization", &CvTechInfo::getSecularization, "int ()") // MOD - RI - Religion Rework
 		.def("getFeatureProductionModifier", &CvTechInfo::getFeatureProductionModifier, "int ()")
 		.def("getWorkerSpeedModifier", &CvTechInfo::getWorkerSpeedModifier, "int ()")
 		.def("getFirstFreeUnitClass", &CvTechInfo::getFirstFreeUnitClass, "int ()")

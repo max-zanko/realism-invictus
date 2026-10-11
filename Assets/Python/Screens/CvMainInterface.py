@@ -654,6 +654,18 @@ class CvMainInterface:
 				self.iCommDown = 5
 				self.iXL = 1
 				self.iIsLargeOrXL = 2
+		# MOD - RI - UI scaling: top-right Civilopedia / main-menu buttons draw their 32x32 art at native
+		# size at Large + XL (24 = vanilla, downscaled, at Small/Normal). The buttons and the TimeText label
+		# to their left are anchored to the right edge through this, so Small/Normal stay byte-identical.
+		# iMenuBtnLift raises the menu button so its art's top edge (it has more top padding than the pedia
+		# art) lines up with the pedia button's; iTimeTextGap is the space between TimeText and the menu button.
+		self.iCornerBtnSize = 24
+		self.iMenuBtnLift = 2
+		self.iTimeTextGap = 2
+		if self.iIsLargeOrXL:
+			self.iCornerBtnSize = 32
+			self.iMenuBtnLift = 3
+			self.iTimeTextGap = 8
 		# Folding iXLDrop + iCommVSpace here shifts every "iTopGrow + iRateExtra" left-panel content
 		# anchor (building list, trade-route tables + the compensating table height) down: iXLDrop
 		# at XL, iCommVSpace at Large+XL.
@@ -1404,10 +1416,10 @@ class CvMainInterface:
 		self.createMinimapButtons()
 		
 		# Help button (always visible)
-		screen.setImageButton( "InterfaceHelpButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_GENERAL_CIVILOPEDIA_ICON").getPath(), xResolution - 28, 2 + getattr(self, "iTopGrow", 0)/3 - 3*getattr(self, "iXL", 0), 24, 24, WidgetTypes.WIDGET_ACTION, gc.getControlInfo(ControlTypes.CONTROL_CIVILOPEDIA).getActionInfoIndex(), -1 )   # MOD - RI - UI scaling: drop ~1/3 like the FoV label
+		screen.setImageButton( "InterfaceHelpButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_GENERAL_CIVILOPEDIA_ICON").getPath(), xResolution - 4 - getattr(self, "iCornerBtnSize", 24), 2 + getattr(self, "iTopGrow", 0)/3 - 3*getattr(self, "iXL", 0), getattr(self, "iCornerBtnSize", 24), getattr(self, "iCornerBtnSize", 24), WidgetTypes.WIDGET_ACTION, gc.getControlInfo(ControlTypes.CONTROL_CIVILOPEDIA).getActionInfoIndex(), -1 )   # MOD - RI - UI scaling: drop ~1/3 like the FoV label
 		screen.hide( "InterfaceHelpButton" )
 
-		screen.setImageButton( "MainMenuButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_GENERAL_MENU_ICON").getPath(), xResolution - 54, 2 + getattr(self, "iTopGrow", 0)/3 - 3*getattr(self, "iXL", 0), 24, 24, WidgetTypes.WIDGET_MENU_ICON, -1, -1 )   # MOD - RI - UI scaling: drop ~1/3 like the FoV label
+		screen.setImageButton( "MainMenuButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_GENERAL_MENU_ICON").getPath(), xResolution - 6 - 2*getattr(self, "iCornerBtnSize", 24), 2 + getattr(self, "iTopGrow", 0)/3 - 3*getattr(self, "iXL", 0) - getattr(self, "iMenuBtnLift", 0), getattr(self, "iCornerBtnSize", 24), getattr(self, "iCornerBtnSize", 24), WidgetTypes.WIDGET_MENU_ICON, -1, -1 )   # MOD - RI - UI scaling: drop ~1/3 like the FoV label
 		screen.hide( "MainMenuButton" )
 
 		# Globeview buttons
@@ -1990,12 +2002,12 @@ class CvMainInterface:
 					g_bShowTimeTextAlt = False
 				
 				self.updateTimeText()
-				screen.setLabel( "TimeText", "Background", g_szTimeText, CvUtil.FONT_RIGHT_JUSTIFY, xResolution - 56, 6 - 2*getattr(self, "iSmall", 0) - 3*getattr(self, "iXL", 0), -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+				screen.setLabel( "TimeText", "Background", g_szTimeText, CvUtil.FONT_RIGHT_JUSTIFY, xResolution - 6 - 2*getattr(self, "iCornerBtnSize", 24) - getattr(self, "iTimeTextGap", 2), 6 - 2*getattr(self, "iSmall", 0) - 3*getattr(self, "iXL", 0), -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 				screen.show( "TimeText" )
 			else:
 				screen.hide( "EraText" )
 				self.updateTimeText()
-				screen.setLabel( "TimeText", "Background", g_szTimeText, CvUtil.FONT_RIGHT_JUSTIFY, xResolution - 56, 6 - 2*getattr(self, "iSmall", 0) - 3*getattr(self, "iXL", 0), -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+				screen.setLabel( "TimeText", "Background", g_szTimeText, CvUtil.FONT_RIGHT_JUSTIFY, xResolution - 6 - 2*getattr(self, "iCornerBtnSize", 24) - getattr(self, "iTimeTextGap", 2), 6 - 2*getattr(self, "iSmall", 0) - 3*getattr(self, "iXL", 0), -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 				screen.show( "TimeText" )
 		else:
 			screen.hide( "TimeText" )
@@ -4850,7 +4862,7 @@ class CvMainInterface:
 						iCount = iCount + 1
 
 			self.updateTimeText()
-			screen.setLabel( "TimeText", "Background", g_szTimeText, CvUtil.FONT_RIGHT_JUSTIFY, xResolution - 56, 6 - 2*getattr(self, "iSmall", 0) - 3*getattr(self, "iXL", 0), -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+			screen.setLabel( "TimeText", "Background", g_szTimeText, CvUtil.FONT_RIGHT_JUSTIFY, xResolution - 6 - 2*getattr(self, "iCornerBtnSize", 24) - getattr(self, "iTimeTextGap", 2), 6 - 2*getattr(self, "iSmall", 0) - 3*getattr(self, "iXL", 0), -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 			screen.show( "TimeText" )
 			
 			if (gc.getPlayer(ePlayer).isAlive()):
@@ -5359,7 +5371,7 @@ class CvMainInterface:
 					szBuffer = u"%d%c" %(iFoodDifference, gc.getYieldInfo(YieldTypes.YIELD_FOOD).getChar())
 					# draw label below
 
-				screen.setLabel( "PopulationInputText", "Background", szBuffer, CvUtil.FONT_RIGHT_JUSTIFY, self.CITY_CENTERROW1 - 6, iCityCenterRow1Y - 2*getattr(self, "iSmall", 0) + getattr(self, "iXLDrop", 0) + 2*getattr(self, "iXL", 0), -0.3, FontTypes.GAME_FONT,
+				screen.setLabel( "PopulationInputText", "Background", szBuffer, CvUtil.FONT_RIGHT_JUSTIFY, self.CITY_CENTERROW1 - 60 + RIUIScale.scaleUp(54), iCityCenterRow1Y - 2*getattr(self, "iSmall", 0) + getattr(self, "iXLDrop", 0) + 2*getattr(self, "iXL", 0), -0.3, FontTypes.GAME_FONT,
 						*BugDll.widget("WIDGET_FOOD_MOD_HELP", -1, -1) )
 				screen.show( "PopulationInputText" )
 # BUG - Food Rate Hover - end
@@ -5462,7 +5474,7 @@ class CvMainInterface:
 				else:
 					szBuffer = u"%d%c" %(iProductionDiffNoFood, gc.getYieldInfo(YieldTypes.YIELD_PRODUCTION).getChar())
 				#hammer left of production bar		
-				screen.setLabel( "ProductionInputText", "Background", szBuffer, CvUtil.FONT_RIGHT_JUSTIFY, self.CITY_CENTERROW1 - 6, iCityCenterRow2Y + self.iCityRow2Shift, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_PRODUCTION_MOD_HELP, -1, -1 )
+				screen.setLabel( "ProductionInputText", "Background", szBuffer, CvUtil.FONT_RIGHT_JUSTIFY, self.CITY_CENTERROW1 - 60 + RIUIScale.scaleUp(54), iCityCenterRow2Y + self.iCityRow2Shift, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_PRODUCTION_MOD_HELP, -1, -1 )
 				screen.show( "ProductionInputText" )
 
 				if ((pHeadSelectedCity.happyLevel() >= 0) or (pHeadSelectedCity.unhappyLevel(0) > 0)):
@@ -6516,12 +6528,17 @@ class CvMainInterface:
 				# MOD - START - Epidemics
 				iEpidemicProbability = pHeadSelectedCity.getEpidemicProbabilityPercent(false)
 
-				if (iEpidemicProbability > 0):
-					szName = "EpidemicIcon"
-					screen.addDDSGFC( szName, ArtFileMgr.getInterfaceArtInfo("EPIDEMIC_INTPOS").getPath(), 258 + getattr(self, "iWiden2", 0), 128 - 7*getattr(self, "iSmall", 0) + getattr(self, "iTopGrow", 0)/2 + getattr(self, "iXLDrop", 0) + 4 * (getattr(self, "iRatePitch", 19) - 19) + getattr(self, "iCommVSpace", 0) - 10*getattr(self, "iXL", 0) + 4, 24, 24, WidgetTypes.WIDGET_HELP_EPIDEMIC_PROBABILITY, -1, -1 )   # MOD - RI - UI scaling: epidemic icon 5px up (all) + 7px up at Small   # MOD - RI - UI scaling: epidemic icon 5px up (all sizes)
+				# MOD - START - RI - Epidemic Billboard Severity
+				# Same rule as the map billboard: red above 5, yellow for 0-5 with any raw chance
+				if (iEpidemicProbability > 5):
+					szEpidemicArt = "EPIDEMIC_INTPOS"
+				elif (pHeadSelectedCity.getEpidemicProbability() >= 1):
+					szEpidemicArt = "EPIDEMIC_INTNEUTRAL"
 				else:
-					szName = "EpidemicIcon"
-					screen.addDDSGFC( szName, ArtFileMgr.getInterfaceArtInfo("EPIDEMIC_INTNEG").getPath(), 258 + getattr(self, "iWiden2", 0), 128 - 7*getattr(self, "iSmall", 0) + getattr(self, "iTopGrow", 0)/2 + getattr(self, "iXLDrop", 0) + 4 * (getattr(self, "iRatePitch", 19) - 19) + getattr(self, "iCommVSpace", 0) - 10*getattr(self, "iXL", 0) + 4, 24, 24, WidgetTypes.WIDGET_HELP_EPIDEMIC_PROBABILITY, -1, -1 )   # MOD - RI - UI scaling: epidemic icon 5px up (all) + 7px up at Small   # MOD - RI - UI scaling: epidemic icon 5px up (all sizes)
+					szEpidemicArt = "EPIDEMIC_INTNEG"
+				szName = "EpidemicIcon"
+				screen.addDDSGFC( szName, ArtFileMgr.getInterfaceArtInfo(szEpidemicArt).getPath(), 258 + getattr(self, "iWiden2", 0), 128 - 7*getattr(self, "iSmall", 0) + getattr(self, "iTopGrow", 0)/2 + getattr(self, "iXLDrop", 0) + 4 * (getattr(self, "iRatePitch", 19) - 19) + getattr(self, "iCommVSpace", 0) - 10*getattr(self, "iXL", 0) + 4, 24, 24, WidgetTypes.WIDGET_HELP_EPIDEMIC_PROBABILITY, -1, -1 )   # MOD - RI - UI scaling: epidemic icon 5px up (all) + 7px up at Small   # MOD - RI - UI scaling: epidemic icon 5px up (all sizes)
+				# MOD - END - RI - Epidemic Billboard Severity
 				screen.show( szName )
 
 				if (iEpidemicProbability > 0):
@@ -7530,8 +7547,8 @@ class CvMainInterface:
         # BUG - Attitude Icons - start
                                                                                                         if (ScoreOpt.isShowAttitude()):
                                                                                                                 if (not gc.getPlayer(ePlayer).isHuman() and gc.getGame().getActivePlayer() != ePlayer):
-                                                                                                                        iAtt = gc.getPlayer(ePlayer).AI_getAttitude(gc.getGame().getActivePlayer())
-                                                                                                                        cAtt =  unichr(ord(unichr(CyGame().getSymbolID(FontSymbols.HAPPY_CHAR) + 53)) + iAtt)
+                                                                                                                        # MOD - RI - single attitude face set: use BUG's ATTITUDE_* symbols (init.xml) instead of a hardcoded HAPPY+53 offset
+                                                                                                                        cAtt = AttitudeUtil.getAttitudeIcon(ePlayer, gc.getGame().getActivePlayer())
                                                                                                                         szBuffer += cAtt
                                                                                                                         if (bAlignIcons):
                                                                                                                                 scores.setAttitude(cAtt)

@@ -17,6 +17,7 @@
 #include "CvGlobals.h"
 #include "CvInfos.h"
 #include "CvDLLUtilityIFaceBase.h"
+#include "SelfMod.h" // MOD - RI - Per-font-size GameFont
 
 // Macro for Building Art Info Maps
 #if 0	// DEBUGGING
@@ -202,4 +203,8 @@ void CvArtFileMgr::buildArtFileInfoMaps()
 	{
 		m_artInfoItems[i]->buildMap();
 	}
+	// MOD - START - RI - Per-font-size GameFont: runs after every art-define load (the EXE calls this
+	// export directly on startup, not Reset); repoints the gamefont art defines for the active UI font size.
+	smc::BtS_EXE.applyGameFontSizePaths();
+	// MOD - END - RI - Per-font-size GameFont
 }
