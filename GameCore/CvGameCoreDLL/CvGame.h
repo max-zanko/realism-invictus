@@ -871,9 +871,6 @@ protected:
 
 	// MOD - START - Flexible Difficulty
 	void doFlexibleDifficulty();
-	// MOD - START - RI - Civ Progress Log
-	void logCivProgress();
-	// MOD - END - RI - Civ Progress Log
 	// END - START - Flexible Difficulty
 
 	void doGlobalWarming();

@@ -318,6 +318,7 @@ public:
 	int getYieldChange(int i) const;		// Exposed to Python
 	const int* getYieldChangeArray() const;		// Exposed to Python - For Moose - CvWidgetData
 	int getCommerceChange(int i) const;		// Exposed to Python
+	int getDevotionCommerce(int i) const; // MOD - RI - Religion Rework: per step of State religion Devotion
 	int getFlavorValue(int i) const;		// Exposed to Python
 
 	// MOD - START - Relation Caching
@@ -358,6 +359,7 @@ protected:
 
 	int* m_piYieldChange;
 	int* m_piCommerceChange;
+	int* m_piDevotionCommerce; // MOD - RI - Religion Rework
 	int* m_piFlavorValue;
 
 	// MOD - START - Relation Caching
@@ -1437,6 +1439,7 @@ public:
 	// MOD - START - Inquisition
 	bool isRemoveNonStateReligion() const;			// Exposed to Python
 	// MOD - END - Inquisition
+	bool isProphetActions() const; // MOD - RI - Religion Rework: Great Prophet canon actions
 	// MOD - START - Player Build Caching
 	bool isBuilder() const; // Exposed to Python
 	// MOD - END - Player Build Caching
@@ -1746,6 +1749,7 @@ protected:
 	// MOD - START - Inquisition
 	bool m_bRemoveNonStateReligion;
 	// MOD - END - Inquisition
+	bool m_bProphetActions; // MOD - RI - Religion Rework
 	// MOD - START - Player Build Caching
 	bool m_bBuilder;
 	// MOD - END - Player Build Caching
@@ -6024,6 +6028,16 @@ protected:
 //  DESC:   
 //
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// MOD - START - RI - Religion Rework
+// The hotkey half of an inquisitor's "remove this religion" action: CvActionInfo serves the button, title
+// and order of ACTIONSUBTYPE_RELIGION_REMOVE from here. One per religion, set up with the action list.
+class CvReligionRemoveActionInfo : public CvHotkeyInfo
+{
+public:
+	void init(const TCHAR* szType, const wchar* szReligionKey, const TCHAR* szButton, int iOrderPriority);
+};
+// MOD - END - RI - Religion Rework
+
 class CvReligionInfo : public CvHotkeyInfo
 {
 	//---------------------------------------PUBLIC INTERFACE----------------------------------------
@@ -6063,6 +6077,12 @@ public:
 	void setSound(const TCHAR* szVal);			
 
 	const TCHAR* getButtonDisabled() const;		//	Exposed to Python
+
+	// MOD - START - RI - Religion Rework
+	const TCHAR* getRemoveButton() const; // <RemoveButton>, else the remove mission's own button
+	CvHotkeyInfo& getRemoveActionInfo();
+	void initRemoveAction(int iActionInfoIndex);
+	// MOD - END - RI - Religion Rework
 
 	void setAdjectiveKey(const TCHAR* szVal);
 	const wchar* getAdjectiveKey() const;				// Exposed to Python
@@ -6108,6 +6128,10 @@ protected:
 
 	CvString m_szTechButton;
 	CvString m_szGenericTechButton;
+	// MOD - START - RI - Religion Rework
+	CvString m_szRemoveButton;
+	CvReligionRemoveActionInfo m_kRemoveAction;
+	// MOD - END - RI - Religion Rework
 	CvString m_szMovieFile;
 	CvString m_szMovieSound;
 	CvString m_szSound;

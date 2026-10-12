@@ -1016,6 +1016,7 @@ m_iMissionType(NO_MISSION),
 m_bVisible(false),
 m_piYieldChange(NULL),
 m_piCommerceChange(NULL),
+m_piDevotionCommerce(NULL), // MOD - RI - Religion Rework
 m_piFlavorValue(NULL),
 // MOD - START - Relation Caching
 m_piRelatedTraits(NULL),
@@ -1037,6 +1038,7 @@ CvSpecialistInfo::~CvSpecialistInfo()
 {
 	SAFE_DELETE_ARRAY(m_piYieldChange);
 	SAFE_DELETE_ARRAY(m_piCommerceChange);
+	SAFE_DELETE_ARRAY(m_piDevotionCommerce); // MOD - RI - Religion Rework
 	SAFE_DELETE_ARRAY(m_piFlavorValue);
 	// MOD - START - Relation Caching
 	SAFE_DELETE_ARRAY(m_piRelatedTraits);
@@ -1112,6 +1114,15 @@ int CvSpecialistInfo::getCommerceChange(int i) const
 	FAssertMsg(i > -1, "Index out of bounds");
 	return m_piCommerceChange ? m_piCommerceChange[i] : -1;
 }
+
+// MOD - START - RI - Religion Rework
+int CvSpecialistInfo::getDevotionCommerce(int i) const
+{
+	FAssertMsg(i < NUM_COMMERCE_TYPES, "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	return m_piDevotionCommerce ? m_piDevotionCommerce[i] : 0;
+}
+// MOD - END - RI - Religion Rework
 
 int CvSpecialistInfo::getFlavorValue(int i) const
 {
@@ -1190,6 +1201,18 @@ bool CvSpecialistInfo::read(CvXMLLoadUtility* pXML)
 	{
 		pXML->InitList(&m_piCommerceChange, NUM_COMMERCE_TYPES);
 	}
+
+	// MOD - START - RI - Religion Rework
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(),"DevotionCommerces"))
+	{
+		pXML->SetCommerce(&m_piDevotionCommerce);
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+	else
+	{
+		pXML->InitList(&m_piDevotionCommerce, NUM_COMMERCE_TYPES);
+	}
+	// MOD - END - RI - Religion Rework
 
 	pXML->GetChildXmlValByName(&m_iExperience, "iExperience");
 
@@ -4342,6 +4365,35 @@ CvActionInfo::~CvActionInfo()
 {
 }
 
+// MOD - START - RI - Religion Rework
+void CvReligionRemoveActionInfo::init(const TCHAR* szType, const wchar* szReligionKey, const TCHAR* szButton, int iOrderPriority)
+{
+	m_szType = szType;
+	m_szTextKey = szReligionKey;
+	m_szButton = (szButton != NULL) ? szButton : "";
+	setOrderPriority(iOrderPriority);
+}
+
+const TCHAR* CvReligionInfo::getRemoveButton() const
+{
+	return m_szRemoveButton.empty() ? GC.getMissionInfo(MISSION_REMOVE_RELIGION).getButton() : m_szRemoveButton.c_str();
+}
+
+CvHotkeyInfo& CvReligionInfo::getRemoveActionInfo()
+{
+	return m_kRemoveAction;
+}
+
+// Titled like the spread actions: "Remove Religion (Islam)".
+void CvReligionInfo::initRemoveAction(int iActionInfoIndex)
+{
+	const CvMissionInfo& kMission = GC.getMissionInfo(MISSION_REMOVE_RELIGION);
+	m_kRemoveAction.init(getType(), getTextKeyWide(), getRemoveButton(), kMission.getOrderPriority());
+	m_kRemoveAction.setActionInfoIndex(iActionInfoIndex);
+	m_kRemoveAction.setHotKeyDescription(getTextKeyWide(), kMission.getTextKeyWide(), L"");
+}
+// MOD - END - RI - Religion Rework
+
 int CvActionInfo::getMissionData() const
 {
 
@@ -4350,7 +4402,8 @@ int CvActionInfo::getMissionData() const
 				(ACTIONSUBTYPE_RELIGION == m_eSubType)		||
 				(ACTIONSUBTYPE_CORPORATION == m_eSubType)		||
 				(ACTIONSUBTYPE_SPECIALIST == m_eSubType)	||
-				(ACTIONSUBTYPE_BUILDING == m_eSubType)
+				(ACTIONSUBTYPE_BUILDING == m_eSubType)		||
+				(ACTIONSUBTYPE_RELIGION_REMOVE == m_eSubType) // MOD - RI - Religion Rework
 			)
 	{
 		return m_iOriginalIndex;
@@ -4431,6 +4484,12 @@ int CvActionInfo::getMissionType() const
 	{
 		return m_iOriginalIndex;
 	}
+	// MOD - START - RI - Religion Rework
+	else if (ACTIONSUBTYPE_RELIGION_REMOVE == m_eSubType)
+	{
+		return MISSION_REMOVE_RELIGION;
+	}
+	// MOD - END - RI - Religion Rework
 
 	return NO_MISSION;
 }
@@ -4567,6 +4626,11 @@ CvHotkeyInfo* CvActionInfo::getHotkeyInfo() const
 		case ACTIONSUBTYPE_MISSION:
 			return &GC.getMissionInfo((MissionTypes)getOriginalIndex());
 			break;
+		// MOD - START - RI - Religion Rework
+		case ACTIONSUBTYPE_RELIGION_REMOVE:
+			return &GC.getReligionInfo((ReligionTypes)getOriginalIndex()).getRemoveActionInfo();
+			break;
+		// MOD - END - RI - Religion Rework
 	}
 
 	FAssertMsg((0) ,"Unknown Action Subtype in CvActionInfo::getHotkeyInfo");
@@ -4979,6 +5043,7 @@ m_iLeaderPromotion(NO_PROMOTION),
 // MOD - START - Inquisition
 m_bRemoveNonStateReligion(false),
 // MOD - END - Inquisition
+m_bProphetActions(false), // MOD - RI - Religion Rework
 // MOD - START - Player Build Caching
 m_bBuilder(false),
 // MOD - END - Player Build Caching
@@ -5904,6 +5969,13 @@ bool CvUnitInfo::isRemoveNonStateReligion() const
 	return m_bRemoveNonStateReligion;
 }
 // MOD - END - Inquisition
+
+// MOD - START - RI - Religion Rework
+bool CvUnitInfo::isProphetActions() const
+{
+	return m_bProphetActions;
+}
+// MOD - END - RI - Religion Rework
 
 // MOD - START - Player Build Caching
 bool CvUnitInfo::isBuilder() const
@@ -7636,6 +7708,7 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 	// MOD - START - Inquisition
 	pXML->GetChildXmlValByName(&m_bRemoveNonStateReligion,"bRemoveNonStateReligion",false);
 	// MOD - END - Inquisition
+	pXML->GetChildXmlValByName(&m_bProphetActions, "bProphetActions", false); // MOD - RI - Religion Rework
 
 	pXML->SetVariableListTagPair(&m_pbUpgradeUnitClass, "UnitClassUpgrades", sizeof(GC.getUnitClassInfo((UnitClassTypes)0)), GC.getNumUnitClassInfos());
 	// MOD - START - Unit Upgrade Cache
@@ -25373,6 +25446,8 @@ bool CvReligionInfo::read(CvXMLLoadUtility* pXML)
 
 	pXML->GetChildXmlValByName(szTextVal, "GenericTechButton");
 	setGenericTechButton(szTextVal);
+
+	pXML->GetChildXmlValByName(m_szRemoveButton, "RemoveButton"); // MOD - RI - Religion Rework
 
 	pXML->GetChildXmlValByName(szTextVal, "MovieFile");
 	setMovieFile(szTextVal);

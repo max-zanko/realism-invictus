@@ -255,6 +255,8 @@ public:
 	int getReligionGoodHappiness();
 	int getReligionBadHappiness();
 	int getReligionHappiness(int iReligion);
+	int getReligionDevotion(int /*ReligionTypes*/ eReligion); // MOD - RI - Religion Rework
+	int getReligionResistance(); // MOD - RI - Religion Rework
 	int getExtraHappiness();
 	int getExtraHealth();
 	void changeExtraHappiness(int iChange);

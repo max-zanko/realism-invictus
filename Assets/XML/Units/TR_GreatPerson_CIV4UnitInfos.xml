@@ -61,6 +61,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -350,6 +351,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -614,6 +616,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -876,6 +879,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -1134,6 +1138,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -1409,6 +1414,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -1682,6 +1688,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -1941,6 +1948,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -2199,6 +2207,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -2461,6 +2470,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -2718,6 +2728,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -2976,6 +2987,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -3235,6 +3247,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -3497,6 +3510,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -3758,6 +3772,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -4017,6 +4032,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -4289,6 +4305,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -4551,6 +4568,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -4818,6 +4836,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -5075,6 +5094,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -5348,6 +5368,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -5611,6 +5632,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -5868,6 +5890,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -6125,6 +6148,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -6377,6 +6401,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -6632,6 +6657,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -6886,6 +6912,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -7144,6 +7171,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -7406,6 +7434,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -7665,6 +7694,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -7931,6 +7961,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -8196,6 +8227,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -8456,6 +8488,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -8713,6 +8746,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -8983,6 +9017,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -9235,6 +9270,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -9496,6 +9532,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -9755,6 +9792,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -10010,6 +10048,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -10268,6 +10307,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -10525,6 +10565,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -10781,6 +10822,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -11033,6 +11075,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -11297,6 +11340,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -11555,6 +11599,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -11813,6 +11858,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -12070,6 +12116,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -12327,6 +12374,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -12588,6 +12636,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -12862,6 +12911,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<bProphetActions>1</bProphetActions>
 			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>

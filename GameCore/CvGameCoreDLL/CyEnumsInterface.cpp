@@ -467,6 +467,7 @@ void CyEnumsPythonInterface()
 		// MOD - END - RI - Automate espionage weights
 		.value("WIDGET_HELP_RELIGION_TECH", WIDGET_HELP_RELIGION_TECH) // MOD - RI - Religion Rework
 		.value("WIDGET_HELP_SECULARIZATION", WIDGET_HELP_SECULARIZATION) // MOD - RI - Religion Rework
+		.value("WIDGET_HELP_PAGANISM_CITY", WIDGET_HELP_PAGANISM_CITY) // MOD - RI - Religion Rework
 		.value("NUM_WIDGET_TYPES", NUM_WIDGET_TYPES)
 		;
 /*
@@ -1237,6 +1238,8 @@ void CyEnumsPythonInterface()
 		.value("MISSION_MULTI_DESELECT", MISSION_MULTI_DESELECT )
 		// MOD - START - Inquisition
 		.value("MISSION_REMOVE_RELIGION", MISSION_REMOVE_RELIGION)
+		.value("MISSION_PUBLISH_THEOLOGY", MISSION_PUBLISH_THEOLOGY) // MOD - RI - Religion Rework
+		.value("MISSION_FOUND_MYSTICAL_SECT", MISSION_FOUND_MYSTICAL_SECT) // MOD - RI - Religion Rework
 		// MOD - END - Inquisition
 		// MOD - START - Advanced Automations
 /************************************************************************************************/
@@ -2095,6 +2098,7 @@ void CyEnumsPythonInterface()
 		.value("ACTIONSUBTYPE_CONTROL", ACTIONSUBTYPE_CONTROL)
 		.value("ACTIONSUBTYPE_AUTOMATE", ACTIONSUBTYPE_AUTOMATE)
 		.value("ACTIONSUBTYPE_MISSION", ACTIONSUBTYPE_MISSION)
+		.value("ACTIONSUBTYPE_RELIGION_REMOVE", ACTIONSUBTYPE_RELIGION_REMOVE) // MOD - RI - Religion Rework
 
 		.value("NUM_ACTIONSUBTYPES", NUM_ACTIONSUBTYPES)
 		;

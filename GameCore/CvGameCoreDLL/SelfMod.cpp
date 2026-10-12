@@ -1274,12 +1274,16 @@ static int nextPowerOfTwo(int i)
 
 static double g_dCityBillboardModelScale = 2.0;
 
+static char g_szCityBillboardFontKey[64] = ""; // MOD - RI - City Billboard font (see CityBillboardWidthPatch)
+
 class CityBillboardWidthPatch : RuntimePatch
 {
 public:
 	// iTexPercent: text resolution (follows the UI font); iModelPercent: billboard size (City Billboard Size option).
 	// Text size relative to the bars depends only on the model scale: the texture grows with the font's pixels.
-	CityBillboardWidthPatch(int iTexPercent, int iModelPercent) : m_iScalePercent(iTexPercent), m_iModelPercent(iModelPercent) {}
+	// szFontKey: theme font for the name/production text (NULL = keep the EXE's Size4_Bold).
+	CityBillboardWidthPatch(int iTexPercent, int iModelPercent, char const* szFontKey)
+		: m_iScalePercent(iTexPercent), m_iModelPercent(iModelPercent), m_szFontKey(szFontKey) {}
 
 	void apply() // override
 	{
@@ -1342,6 +1346,12 @@ public:
 		byte* pQuad = findBytes(pBase - iRange, pBase + iRange, aQuadPattern, aQuadMask, ARRAYSIZE(aQuadPattern));
 		byte* pTarget = findBytes(pBase - iRange, pBase + iRange, aTargetPattern, aTargetMask, ARRAYSIZE(aTargetPattern));
 		byte* pModel = findBytes(pBase - iRange, pBase + iRange, aModelPattern, aModelMask, ARRAYSIZE(aModelPattern));
+		// Billboard text font: PUSH <theme font key> in FUN_004353d0 (V1 0x00435834: 57 68 <abs32> 8D 4C 24 18 E8).
+		// The key string is shared by 12 EXE sites, so only this operand is repointed at our own buffer.
+		static const byte aFontPattern[] = { 0x57, 0x68, 0x00, 0x00, 0x00, 0x00, 0x8D, 0x4C, 0x24, 0x18, 0xE8 };
+		static const byte aFontMask[]    = { 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF };
+		byte* pFont = findBytes(reinterpret_cast<byte*>(0x004353D0), reinterpret_cast<byte*>(0x00435A00),
+				aFontPattern, aFontMask, ARRAYSIZE(aFontPattern));
 		if (pTex == NULL || pQuad == NULL || pTarget == NULL || pModel == NULL)
 		{
 			gDLL->logMsg("SelfMod.log", "CityBillboardWidthPatch: could not locate texture-size, quad, render-target or model-scale block near 0x00435000");
@@ -1363,6 +1373,20 @@ public:
 		*reinterpret_cast<float*>(pQuad + 20) = fQuadHalfHeight;
 		*reinterpret_cast<float*>(pQuad + 28) = -fQuadHalfHeight;
 		*reinterpret_cast<double**>(pModel + 2) = &g_dCityBillboardModelScale;
+		if (m_szFontKey != NULL)
+		{
+			if (pFont != NULL && unprotectPage(pFont + 2, 4))
+			{
+				strncpy(g_szCityBillboardFontKey, m_szFontKey, sizeof(g_szCityBillboardFontKey) - 1);
+				g_szCityBillboardFontKey[sizeof(g_szCityBillboardFontKey) - 1] = '\0';
+				*reinterpret_cast<char**>(pFont + 2) = g_szCityBillboardFontKey;
+				char szFontMsg[160];
+				sprintf(szFontMsg, "CityBillboardWidthPatch: billboard font %s via PUSH at 0x%p", g_szCityBillboardFontKey, pFont);
+				gDLL->logMsg("SelfMod.log", szFontMsg);
+			}
+			else
+				gDLL->logMsg("SelfMod.log", "CityBillboardWidthPatch: billboard font PUSH not found, font unchanged");
+		}
 		char szMsg[256];
 		sprintf(szMsg, "CityBillboardWidthPatch: texture scale %d percent, model %d percent, texture %dx%d for %dx%d (wrapper 0x%p, render target 0x%p),"
 				" quad half %.1f x %.1f at 0x%p, model scale %.3f via FLD at 0x%p",
@@ -1374,6 +1398,7 @@ public:
 private:
 	int m_iScalePercent;
 	int m_iModelPercent;
+	char const* m_szFontKey;
 };
 // MOD - END - RI - City Billboard Width
 
@@ -3733,6 +3758,66 @@ static int cityBillboardModelPercent(int iFont)
 }
 // MOD - END - RI - City Billboard Size option
 
+// MOD - START - RI - City Billboard font
+/*	Pixel size of theme font ".Size<iSize>_Bold" in the active theme (Civ4Theme_Common_Active.thm: the 3rd GFont
+	argument), or 0 if absent (e.g. the Small preset has no Size1_Bold). Commented-out definitions are skipped.
+	Kept separate from readActiveThemeFontIndex (which other features use) to leave that function untouched. */
+static int activeThemeBoldPx(int iSize)
+{
+	char const* pszMod = gDLL->getModName(true);
+	if (pszMod == NULL || pszMod[0] == '\0')
+		return 0;
+	std::string sPath = pszMod;
+	char const cLast = sPath[sPath.size() - 1];
+	if (cLast != '\\' && cLast != '/')
+		sPath += '\\';
+	sPath += "Resource\\Themes\\Realism\\Civ4Theme_Common_Active.thm";
+	FILE* f = fopen(sPath.c_str(), "rb");
+	if (f == NULL)
+		return 0;
+	std::string data;
+	{
+		char buf[4096];
+		size_t n;
+		while ((n = fread(buf, 1, sizeof(buf), f)) > 0)
+			data.append(buf, n);
+	}
+	fclose(f);
+	char szKey[32];
+	sprintf(szKey, ".Size%d_Bold", iSize);
+	std::string::size_type k = 0;
+	while ((k = data.find(szKey, k)) != std::string::npos)
+	{
+		std::string::size_type iLine = data.rfind('\n', k);
+		iLine = (iLine == std::string::npos) ? 0 : iLine + 1;
+		while (iLine < k && (data[iLine] == ' ' || data[iLine] == '\t'))
+			iLine++;
+		if (data.compare(iLine, 2, "//") == 0) // commented-out definition
+		{
+			k += 1;
+			continue;
+		}
+		std::string::size_type q = data.find("GFont(", k);
+		if (q == std::string::npos)
+			return 0;
+		q += 6;
+		for (int i = 0; i < 2; i++) // skip the two quoted string args and their commas
+		{
+			q = data.find('"', q); if (q == std::string::npos) return 0; q++;
+			q = data.find('"', q); if (q == std::string::npos) return 0; q++;
+			q = data.find(',', q); if (q == std::string::npos) return 0; q++;
+		}
+		while (q < data.size() && (data[q] == ' ' || data[q] == '\t'))
+			q++;
+		int iPx = 0;
+		while (q < data.size() && data[q] >= '0' && data[q] <= '9')
+			iPx = iPx * 10 + (data[q++] - '0');
+		return iPx;
+	}
+	return 0;
+}
+// MOD - END - RI - City Billboard font
+
 // MOD - START - RI - City Billboard Width
 void Civ4BeyondSwordMods::patchCityBillboardWidth()
 {
@@ -3749,7 +3834,40 @@ void Civ4BeyondSwordMods::patchCityBillboardWidth()
 	int iPercent = GC.getDefineINT(aszScale[iFont]);
 	if (iPercent <= 0)
 		iPercent = 100;
-	CityBillboardWidthPatch patch(iPercent, cityBillboardModelPercent(iFont)); // texture: font; model: size option
+	int const iModelPercent = cityBillboardModelPercent(iFont);
+	// MOD - START - RI - City Billboard font: draw the name/production text in the theme bold size closest to
+	// 24 px (the Normal-font billboard text) times the billboard scale, so the texture is ~1:1 on screen instead of
+	// a big font shrunk (minification aliasing). The texture then scales with the chosen size; text-to-bar
+	// proportion depends only on the model scale. Falls back to Size4_Bold at the font percent if unreadable.
+	int const iTargetPx = (24 * iModelPercent + 50) / 100;
+	int iBestSize = 0;
+	int iBestPx = 0;
+	for (int iSize = 1; iSize <= 4; iSize++)
+	{
+		int const iPx = activeThemeBoldPx(iSize);
+		if (iPx <= 0)
+			continue;
+		if (iBestSize == 0 || abs(iPx - iTargetPx) < abs(iBestPx - iTargetPx))
+		{
+			iBestSize = iSize;
+			iBestPx = iPx;
+		}
+	}
+	char szFontKey[64];
+	char const* szUseKey = NULL;
+	int iTexPercent = iPercent;
+	if (iBestSize > 0)
+	{
+		sprintf(szFontKey, "SF_CtrlTheme_Civ4_Control_Font_Size%d_Bold", iBestSize);
+		szUseKey = szFontKey;
+		iTexPercent = (iBestPx * 100 + 12) / 24;
+	}
+	char szMsg[160];
+	sprintf(szMsg, "patchCityBillboardWidth: target %d px, chose Size%d_Bold (%d px), texture %d percent",
+			iTargetPx, iBestSize, iBestPx, iTexPercent);
+	gDLL->logMsg("SelfMod.log", szMsg);
+	// MOD - END - RI - City Billboard font
+	CityBillboardWidthPatch patch(iTexPercent, iModelPercent, szUseKey); // texture: chosen font size; model: size option
 	patch.apply();
 }
 // MOD - END - RI - City Billboard Width

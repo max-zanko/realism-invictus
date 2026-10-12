@@ -6796,7 +6796,8 @@ bool CvUnit::spread(ReligionTypes eReligion)
 		iSpreadProb /= GC.getNumReligionInfos();
 		K-Mod end */
 		// MOD - START - RI - Religion Rework
-		int iSpreadProb = getSpreadReligionChance(eReligion, pCity);
+		int iPressure = 0;
+		int iSpreadProb = getSpreadReligionChance(eReligion, pCity, &iPressure);
 		// MOD - END - RI - Religion Rework
 
 		bool bSuccess;
@@ -6850,6 +6851,16 @@ bool CvUnit::spread(ReligionTypes eReligion)
 			*/
 			// MOD - END - Stock Religion Failure
 		}
+
+		// MOD - START - RI - Religion Rework: every attempt dents the faiths already here
+		for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
+		{
+			if (iI != eReligion && pCity->isHasReligion((ReligionTypes)iI))
+			{
+				pCity->dentReligionDevotion((ReligionTypes)iI, iPressure * GC.getDefineINT("RELIGION_ATTEMPT_DENT_PERCENT") / 100);
+			}
+		}
+		// MOD - END - RI - Religion Rework
 
 		// Python Event
 		CvEventReporter::getInstance().unitSpreadReligionAttempt(this, eReligion, bSuccess);
@@ -6938,7 +6949,9 @@ bool CvUnit::canRemoveReligion(const CvPlot* pPlot, ReligionTypes eReligion, boo
 			return false;
 		}
 
-		if (!pCity->isHasReligion(eStateReligion))
+		// MOD - START - RI - Religion Rework: in our own cities our faith need not be established first
+		if (!pCity->isHasReligion(eStateReligion) && pCity->getOwnerINLINE() != getOwnerINLINE())
+		// MOD - END - RI - Religion Rework
 		{
 			return false;
 		}
@@ -7016,7 +7029,9 @@ bool CvUnit::canRemoveReligion(const CvPlot* pPlot, bool bTestVisible) const
 			return false;
 		}
 
-		if (!pCity->isHasReligion(eStateReligion))
+		// MOD - START - RI - Religion Rework: in our own cities our faith need not be established first
+		if (!pCity->isHasReligion(eStateReligion) && pCity->getOwnerINLINE() != getOwnerINLINE())
+		// MOD - END - RI - Religion Rework
 		{
 			return false;
 		}
@@ -7046,89 +7061,97 @@ bool CvUnit::canRemoveReligion(const CvPlot* pPlot, bool bTestVisible) const
 	return bCanRemove;
 }
 
-// TODO: Consider using K-Mod's formula for religion removal probability
+// MOD - START - RI - Religion Rework
+// The Zeal behind an inquisitor: its own religion's, with its owner's modifiers only if that is their
+// State religion (else the religion's worldwide Zeal). A unit tied to no religion uses a fixed baseline.
+int CvUnit::getRemoveReligionZeal() const
+{
+	ReligionTypes eOwn = (ReligionTypes)m_pUnitInfo->getPrereqReligion();
+	if (eOwn == NO_RELIGION)
+	{
+		return GC.getDefineINT("RELIGION_ZEAL_BASELINE");
+	}
+	if (eOwn == GET_PLAYER(getOwnerINLINE()).getStateReligion())
+	{
+		return GET_PLAYER(getOwnerINLINE()).getReligionProjectedZeal(eOwn);
+	}
+	return GC.getGameINLINE().getReligionGlobalZeal(eOwn);
+}
+
+int CvUnit::getRemoveReligionStrength() const
+{
+	return getRemoveReligionZeal() * GC.getDefineINT("RELIGION_INQUISITOR_ZEAL_PERCENT") / 100;
+}
+
+// strength / (strength + the target religion's Devotion in the city)
+int CvUnit::getRemoveReligionChance(ReligionTypes eReligion, const CvCity* pCity, int* piStrength, int* piDevotion) const
+{
+	int iStrength = getRemoveReligionStrength();
+	int iDevotion = (pCity != NULL) ? pCity->getReligionDevotion(eReligion) : 0;
+	if (piStrength != NULL)
+	{
+		*piStrength = iStrength;
+	}
+	if (piDevotion != NULL)
+	{
+		*piDevotion = iDevotion;
+	}
+	return (iStrength * 100) / std::max(1, iStrength + iDevotion);
+}
+
+int CvUnit::getNumRemovableReligions(const CvPlot* pPlot, bool bTestVisible) const
+{
+	int iCount = 0;
+	if (pPlot != NULL && pPlot->getPlotCity() != NULL)
+	{
+		for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
+		{
+			if (canRemoveReligion(pPlot, (ReligionTypes)iI, bTestVisible))
+			{
+				iCount++;
+			}
+		}
+	}
+	return iCount;
+}
+
+// The removable religion here with the best chance: what "most vulnerable" targets.
+ReligionTypes CvUnit::getBestRemoveReligion(const CvPlot* pPlot, int* piChance) const
+{
+	ReligionTypes eBest = NO_RELIGION;
+	int iBestChance = -1;
+	CvCity* pCity = (pPlot != NULL) ? pPlot->getPlotCity() : NULL;
+	if (pCity != NULL)
+	{
+		for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
+		{
+			if (canRemoveReligion(pPlot, (ReligionTypes)iI))
+			{
+				int iChance = getRemoveReligionChance((ReligionTypes)iI, pCity);
+				if (iChance > iBestChance)
+				{
+					iBestChance = iChance;
+					eBest = (ReligionTypes)iI;
+				}
+			}
+		}
+	}
+	if (piChance != NULL)
+	{
+		*piChance = std::max(0, iBestChance);
+	}
+	return eBest;
+}
+
 bool CvUnit::removeReligion()
 {
-	CvCity* pCity;
-
-	int iI,iJ;
-
-	int iReligionCount = GC.getNumReligionInfos();
-
-	int iHighestRemovalChance = -99999;
-
-	int iRemovalChance  = 0;
-
 	if (!canRemoveReligion(plot()))
 	{
 		return false;
 	}
 
-	ReligionTypes eReligion = NO_RELIGION;
-	ReligionTypes eStateReligion = GET_PLAYER(getOwnerINLINE()).getStateReligion();
-
-	pCity = plot()->getPlotCity();
-
-	if (pCity == NULL)
-	{
-		return false;
-	}
-
-	for( iI = 0; iI < GC.getNumReligionInfos(); iI++)
-	{
-		if((ReligionTypes)iI == eStateReligion)
-		{
-			continue;
-		}
-
-		if((ReligionTypes)iI == GC.getUnitInfo(getUnitType()).getPrereqReligion())
-		{
-			continue;
-		}
-
-		if((ReligionTypes)iI != NO_RELIGION && !pCity->isHasReligion((ReligionTypes)iI))
-		{
-			continue;
-		}
-
-		iRemovalChance = ((pCity->getTeam() == getTeam()) ? 40 : 20); // XXX mod
-
-		iRemovalChance += (((GC.getNumReligionInfos() - pCity->getReligionCount()) * (100 - iRemovalChance)) / GC.getNumReligionInfos());
-
-
-		if(pCity->isHolyCity((ReligionTypes)iI))
-		{
-			iRemovalChance -= 50;
-		}
-		else if(pCity->isHolyCity())
-		{
-			iRemovalChance -= 25;
-		}
-
-		if(GET_PLAYER(pCity->getOwnerINLINE()).getStateReligion() == (ReligionTypes)iI)
-		{
-			iRemovalChance -= 15;
-		}
-
-		for(iJ = 0; iJ < GC.getNumBuildingInfos(); iJ++)
-		{
-			if(pCity->getNumActiveBuilding((BuildingTypes)iJ) > 0 )
-			{
-				if(GC.getBuildingInfo((BuildingTypes)iJ).getReligionType() == (ReligionTypes)iI)
-				{
-					iRemovalChance -= (GC.getBuildingInfo((BuildingTypes)iJ).getAssetValue() * 3);
-				}
-			}
-		}
-
-		if(iRemovalChance > iHighestRemovalChance)
-		{
-			iHighestRemovalChance = iRemovalChance;
-			eReligion = (ReligionTypes)iI;
-		}
-	}
-
-	if(eReligion == NO_RELIGION)
+	ReligionTypes eReligion = getBestRemoveReligion(plot());
+	if (eReligion == NO_RELIGION)
 	{
 		return false;
 	}
@@ -7136,15 +7159,13 @@ bool CvUnit::removeReligion()
 	return removeReligion(eReligion);
 }
 
+// Every attempt angers the city (persecution) and the faith's foreign patrons; a failure dents the
+// target's Devotion, which may later make it lapse (Apostasy).
 bool CvUnit::removeReligion(ReligionTypes eReligion)
 {
-	CvCity* pCity;
+	CvCity* pCity = plot()->getPlotCity();
 	CvWString szBuffer;
-	int iRemoveProb;
-	int iRand;
 	int iI;
-
-	pCity = plot()->getPlotCity();
 
 	if (!canRemoveReligion(plot(), eReligion))
 	{
@@ -7153,90 +7174,48 @@ bool CvUnit::removeReligion(ReligionTypes eReligion)
 
 	if (pCity != NULL)
 	{
-		if(!pCity->isHasReligion(eReligion))
+		int iStrength = 0;
+		int iRemoveProb = getRemoveReligionChance(eReligion, pCity, &iStrength);
+
+		pCity->changePersecutionAngerTimer(pCity->flatPersecutionAngerLength());
+
+		// a ruler who shares the inquisitor's faith sees it as a service, not an affront
+		ReligionTypes eOwnReligion = (ReligionTypes)m_pUnitInfo->getPrereqReligion();
+		if (getOwnerINLINE() != pCity->getOwnerINLINE() && (eOwnReligion == NO_RELIGION || GET_PLAYER(pCity->getOwnerINLINE()).getStateReligion() != eOwnReligion))
 		{
-			return true;
+			GET_PLAYER(pCity->getOwnerINLINE()).AI_changeMemoryCount(getOwnerINLINE(), MEMORY_REMOVED_RELIGION_FROM_CITY, 1);
 		}
-
-		iRemoveProb = ((pCity->getTeam() == getTeam()) ? 40 : 20); // XXX mod
-
-		iRemoveProb += (((GC.getNumReligionInfos() - pCity->getReligionCount()) * (100 - iRemoveProb)) / GC.getNumReligionInfos());
-
-		iRand = GC.getGameINLINE().getSorenRandNum(100, "Unit Remove Religion");
-
-		if(pCity->isHolyCity(eReligion))
+		for (iI = 0; iI < MAX_PLAYERS; iI++)
 		{
-			iRemoveProb -= 50;
-		}
-		else if(pCity->isHolyCity())
-		{
-			iRemoveProb -= 25;
-		}
-
-		if(GET_PLAYER(pCity->getOwnerINLINE()).getStateReligion() == eReligion)
-		{
-			iRemoveProb -= 15;
-		}
-
-		for(iI = 0; iI < GC.getNumBuildingInfos(); iI++)
-		{
-			if(pCity->getNumActiveBuilding((BuildingTypes)iI) > 0)
+			if ((PlayerTypes)iI != getOwnerINLINE() && GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).getStateReligion() == eReligion)
 			{
-				if(GC.getBuildingInfo((BuildingTypes)iI).getReligionType() == eReligion)
-				{
-					iRemoveProb -= (GC.getBuildingInfo((BuildingTypes)iI).getAssetValue() * 3);
-				}
+				GET_PLAYER((PlayerTypes)iI).AI_changeMemoryCount(getOwnerINLINE(), MEMORY_REMOVED_STATE_RELIGION, 1);
 			}
 		}
 
-		/*
-		szBuffer = gDLL->getText("iRand(%d1) iRemoveProb(%d2) GC.getNumReligionInfos()(%d3) pCity->getReligionCount()(%d4)", iRand, iRemoveProb, GC.getNumReligionInfos(), pCity->getReligionCount());
-		gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_NUKE_EXPLODES", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
-		*/
-
-		if (iRand < iRemoveProb)
+		bool bRemoved = (GC.getGameINLINE().getSorenRandNum(100, "Unit Remove Religion") < iRemoveProb);
+		if (bRemoved)
 		{
-
-			if(getOwnerINLINE() != pCity->getOwnerINLINE())
-			{
-				GET_PLAYER(pCity->getOwnerINLINE()).AI_changeMemoryCount(getOwnerINLINE(), MEMORY_REMOVED_RELIGION_FROM_CITY, 1);
-			}
-
-			for (iI = 0; iI < MAX_PLAYERS; iI++)
-			{
-				if((PlayerTypes)iI == getOwnerINLINE())
-				{
-					continue;
-				}
-
-				if (GET_PLAYER((PlayerTypes)iI).isAlive())
-				{
-					if(GET_PLAYER((PlayerTypes)iI).getStateReligion() == eReligion)
-					{
-						GET_PLAYER((PlayerTypes)iI).AI_changeMemoryCount(getOwnerINLINE(), MEMORY_REMOVED_STATE_RELIGION, 1);
-					}
-				}
-			}
-
 			gDLL->getEngineIFace()->TriggerEffect((EffectTypes)GC.getInfoTypeForString("EFFECT_CITY_BIG_BURNING_SMOKE"), pCity->plot()->getPoint(), (float)(GC.getASyncRand().get(360)));
 			gDLL->getEngineIFace()->TriggerEffect((EffectTypes)GC.getInfoTypeForString("EFFECT_CITY_FIRE"), pCity->plot()->getPoint(), (float)(GC.getASyncRand().get(360)));
 			gDLL->getEngineIFace()->TriggerEffect((EffectTypes)GC.getInfoTypeForString("EFFECT_CITY_BURNING_SMOKE"), pCity->plot()->getPoint(), (float)(GC.getASyncRand().get(360)));
+			// the old test cleared eReligion's holy city whenever this city was holy to ANY faith
+			bool bHolyCity = pCity->isHolyCity(eReligion);
 			pCity->setHasReligion(eReligion, false, true, false);
 
-			if(pCity->isHolyCity())
+			if (bHolyCity)
 			{
 				GC.getGameINLINE().setHolyCity(eReligion, NULL, false);
-
 			}
 
 			szBuffer = gDLL->getText("TXT_KEY_MISC_REMOVED_RELIGION", getNameKey(), GC.getReligionInfo(eReligion).getChar(), pCity->getNameKey());
 			gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_NOSPREAD", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE());
 
-			for(iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+			for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
 			{
-				if(pCity->getNumActiveBuilding((BuildingTypes)iI) > 0)
+				if (pCity->getNumActiveBuilding((BuildingTypes)iI) > 0)
 				{
-					if(GC.getBuildingInfo((BuildingTypes)iI).getReligionType() == eReligion)
+					if (GC.getBuildingInfo((BuildingTypes)iI).getReligionType() == eReligion)
 					{
 						pCity->setNumRealBuilding((BuildingTypes)iI, pCity->getNumRealBuilding((BuildingTypes)iI) - 1);
 					}
@@ -7248,22 +7227,7 @@ bool CvUnit::removeReligion(ReligionTypes eReligion)
 			szBuffer = gDLL->getText("TXT_KEY_MISC_FAILED_TO_REMOVE_RELIGION", getNameKey(), GC.getReligionInfo(eReligion).getChar(), pCity->getNameKey());
 			gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_NOSPREAD", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE());
 
-
-			iRand = GC.getGameINLINE().getSorenRandNum(100, "Unit Remove Religion");
-
-			if (iRand < iRemoveProb)
-			{
-				for(iI = 0; iI < GC.getNumBuildingInfos(); iI++)
-				{
-					if(pCity->getNumActiveBuilding((BuildingTypes)iI) > 0)
-					{
-						if(GC.getBuildingInfo((BuildingTypes)iI).getReligionType() == eReligion)
-						{
-							pCity->setNumRealBuilding((BuildingTypes)iI, pCity->getNumRealBuilding((BuildingTypes)iI) - 1);
-						}
-					}
-				}
-			}
+			pCity->dentReligionDevotion(eReligion, iStrength * GC.getDefineINT("RELIGION_ATTEMPT_DENT_PERCENT") / 100);
 		}
 	}
 
@@ -7276,7 +7240,82 @@ bool CvUnit::removeReligion(ReligionTypes eReligion)
 
 	return true;
 }
+// MOD - END - RI - Religion Rework
 // MOD - END - Inquisition
+
+// MOD - START - RI - Religion Rework
+// Great Prophet canon actions: publish a theological work (bTheology: base Zeal up, Devotion down) or found a
+// mystical sect (the reverse). Our State religion's base values change for everyone who holds it.
+bool CvUnit::canCanonAction(const CvPlot* pPlot, bool bTheology, bool bTestVisible) const
+{
+	if (pPlot == NULL || !m_pUnitInfo->isProphetActions())
+	{
+		return false;
+	}
+	if (GET_PLAYER(getOwnerINLINE()).getStateReligion() == NO_RELIGION)
+	{
+		return false;
+	}
+	if (!bTestVisible && pPlot->getOwnerINLINE() != getOwnerINLINE())
+	{
+		return false;
+	}
+	return true;
+}
+
+bool CvUnit::canonAction(bool bTheology)
+{
+	if (!canCanonAction(plot(), bTheology))
+	{
+		return false;
+	}
+
+	CvGame& kGame = GC.getGameINLINE();
+	ReligionTypes eReligion = GET_PLAYER(getOwnerINLINE()).getStateReligion();
+	int iGain = GC.getDefineINT("RELIGION_PROPHET_CANON_GAIN");
+	int iLoss = GC.getDefineINT("RELIGION_PROPHET_CANON_LOSS");
+	int iOldZeal = kGame.getReligionCanonZeal(eReligion);
+	int iOldDevotion = kGame.getReligionCanonDevotion(eReligion);
+	kGame.changeReligionCanonZealChange(eReligion, bTheology ? iGain : -iLoss);
+	kGame.changeReligionCanonDevotionChange(eReligion, bTheology ? -iLoss : iGain);
+	int iNewZeal = kGame.getReligionCanonZeal(eReligion);
+	int iNewDevotion = kGame.getReligionCanonDevotion(eReligion);
+
+	int iLoop;
+	for (int iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (!kLoopPlayer.isAlive() || kLoopPlayer.getHasReligionCount(eReligion) == 0)
+		{
+			continue;
+		}
+		// Zeal-gap unhappiness follows the base values
+		for (CvCity* pLoopCity = kLoopPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kLoopPlayer.nextCity(&iLoop))
+		{
+			if (pLoopCity->isHasReligion(eReligion))
+			{
+				pLoopCity->updateReligionHappiness();
+			}
+		}
+		if (kLoopPlayer.isHuman())
+		{
+			CvWString szBuffer = gDLL->getText(bTheology ? "TXT_KEY_RELIGION_CANON_THEOLOGY_DONE" : "TXT_KEY_RELIGION_CANON_MYSTIC_DONE",
+				GET_PLAYER(getOwnerINLINE()).getCivilizationDescriptionKey(), GC.getReligionInfo(eReligion).getTextKeyWide(), iNewZeal, iOldZeal, iNewDevotion, iOldDevotion);
+			gDLL->getInterfaceIFace()->addHumanMessage((PlayerTypes)iI, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_RELIGION_CONVERT", MESSAGE_TYPE_MAJOR_EVENT,
+				GC.getMissionInfo(bTheology ? MISSION_PUBLISH_THEOLOGY : MISSION_FOUND_MYSTICAL_SECT).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+		}
+	}
+
+	if (plot()->isActiveVisible(false))
+	{
+		NotifyEntity(bTheology ? MISSION_PUBLISH_THEOLOGY : MISSION_FOUND_MYSTICAL_SECT);
+	}
+
+	kill(true);
+
+	return true;
+}
+// MOD - END - RI - Religion Rework
 
 bool CvUnit::canSpreadCorporation(const CvPlot* pPlot, CorporationTypes eCorporation, bool bTestVisible) const
 {

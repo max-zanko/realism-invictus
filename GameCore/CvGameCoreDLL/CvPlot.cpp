@@ -10559,19 +10559,6 @@ void CvPlot::doCulture()
 						iCityStrength = pCity->cultureStrength(eCulturalOwner);
 						iGarrison = pCity->cultureGarrison(eCulturalOwner);
 
-						// MOD - START - RI - Barbarian Culture
-						// TEMP measurement: a revolt in a barbarian city flips it on the spot; log the culture contest behind it
-						if (pCity->isBarbarian())
-						{
-							char szLog[512];
-							sprintf(szLog, "revolt: turn %d, %S at (%d,%d) flips to %S; tile culture barbarian %d vs theirs %d; city culture rate %d, level %d, founded turn %d",
-								GC.getGameINLINE().getGameTurn(), pCity->getName().GetCString(), getX_INLINE(), getY_INLINE(),
-								GET_PLAYER(eCulturalOwner).getCivilizationDescription(0), getCulture(BARBARIAN_PLAYER), getCulture(eCulturalOwner),
-								pCity->getCommerceRate(COMMERCE_CULTURE), (int)pCity->getCultureLevel(), pCity->getGameTurnFounded());
-							gDLL->logMsg("BarbPrey.log", szLog);
-						}
-						// MOD - END - RI - Barbarian Culture
-
 						/* original bts code
 						if ((GC.getGameINLINE().getSorenRandNum(iCityStrength, "Revolt #2") > iGarrison) || pCity->isBarbarian())*/
 						// Note: Pr( [0, S+2G] > 3G) = (S-G)/(S+2*G).   c.f. (S-G)/S

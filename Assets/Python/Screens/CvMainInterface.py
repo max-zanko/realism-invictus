@@ -660,11 +660,11 @@ class CvMainInterface:
 		# iMenuBtnLift raises the menu button so its art's top edge (it has more top padding than the pedia
 		# art) lines up with the pedia button's; iTimeTextGap is the space between TimeText and the menu button.
 		self.iCornerBtnSize = 24
-		self.iMenuBtnLift = 2
+		self.iMenuBtnLift = 1
 		self.iTimeTextGap = 2
 		if self.iIsLargeOrXL:
 			self.iCornerBtnSize = 32
-			self.iMenuBtnLift = 3
+			self.iMenuBtnLift = 2
 			self.iTimeTextGap = 8
 		# Folding iXLDrop + iCommVSpace here shifts every "iTopGrow + iRateExtra" left-panel content
 		# anchor (building list, trade-route tables + the compensating table height) down: iXLDrop
@@ -5170,6 +5170,10 @@ class CvMainInterface:
 			screen.hide( szName )
 			szName = "ReligionDDS" + str(i)
 			screen.hide( szName )
+			screen.hide( "ReligionDevotion" + str(i) ) # MOD - RI - Religion Rework
+		# MOD - RI - Religion Rework: the pagan-faith slot of a city without religion
+		screen.hide( "ReligionPaganism" )
+		screen.hide( "ReligionPaganismNumber" )
 
 # MOD - START - No Corporations
 #		for i in range( gc.getNumCorporationInfos() ):
@@ -5953,17 +5957,18 @@ class CvMainInterface:
 					# columns (2,4) centre at xResolution-133 / -51 and the happiness column (5) at xResolution-21.
 					sHealthy = CyTranslator().getText("<font=2>[ICON_HEALTHY]</font>", ())
 					sHappy   = CyTranslator().getText("<font=2>[ICON_HAPPY]</font>", ())
-					screen.setLabel("BonusTableHeader",  "Background", sHealthy, CvUtil.FONT_CENTER_JUSTIFY, xResolution - 133 - 6 * getattr(self, "iXL", 0), 68, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)   # MOD - RI - UI scaling: XL - re-centre on the widened col 2
-					screen.setLabel("BonusTableHeader2", "Background", sHealthy, CvUtil.FONT_CENTER_JUSTIFY, xResolution - 51 + 1 * getattr(self, "iXL", 0),  68, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)   # MOD - RI - UI scaling: XL - re-centre on the widened col 4
-					screen.setLabel("BonusTableHeader3", "Background", sHappy,   CvUtil.FONT_CENTER_JUSTIFY, xResolution - 21 + 1 * getattr(self, "iXL", 0),  68, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+					iDevotionRow = RIUIScale.scaleUp(16) # MOD - RI - Religion Rework: room for the Devotion line under the religion icons
+					screen.setLabel("BonusTableHeader",  "Background", sHealthy, CvUtil.FONT_CENTER_JUSTIFY, xResolution - 133 - 6 * getattr(self, "iXL", 0), 68 + iDevotionRow, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)   # MOD - RI - UI scaling: XL - re-centre on the widened col 2
+					screen.setLabel("BonusTableHeader2", "Background", sHealthy, CvUtil.FONT_CENTER_JUSTIFY, xResolution - 51 + 1 * getattr(self, "iXL", 0),  68 + iDevotionRow, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)   # MOD - RI - UI scaling: XL - re-centre on the widened col 4
+					screen.setLabel("BonusTableHeader3", "Background", sHappy,   CvUtil.FONT_CENTER_JUSTIFY, xResolution - 21 + 1 * getattr(self, "iXL", 0),  68 + iDevotionRow, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
-					sTableHeight = yResolution - 225 - 206
+					sTableHeight = yResolution - 225 - 206 - iDevotionRow # MOD - RI - Religion Rework: the bottom edge stays put
 					#sTableHeight -= (self.iFreeSpecialistRow + self.iMaxPerColumn) * 26 + 6
 					sTableHeight -= (8) * 26 + 6
 					sTableHeight -= 25
 					#screen.addTableControlGFC( "BonusTable", nColumn * 3, xResolution - 252, 85, 250, min(sTableHeight, nRow * 26), False, True, 0, 0, TableStyles.TABLE_STYLE_STANDARD )
 					iBonusXL = 20 * getattr(self, "iXL", 0)   # MOD - RI - UI scaling: XL - table 20px wider (starts 20px left), the extra split between the two health-value columns (2 & 4)
-					screen.addTableControlGFC( "BonusTable", 6, xResolution - 252 - iBonusXL, 90, 259 + iBonusXL, sTableHeight, False, True, 0, 0, TableStyles.TABLE_STYLE_CITY )
+					screen.addTableControlGFC( "BonusTable", 6, xResolution - 252 - iBonusXL, 90 + iDevotionRow, 259 + iBonusXL, sTableHeight, False, True, 0, 0, TableStyles.TABLE_STYLE_CITY ) # MOD - RI - Religion Rework: one Devotion line lower
 					screen.setTableColumnHeader("BonusTable", 0, u"", (248 + 20 * getattr(self, "iXL", 0) - 30 * 3) / 3)
 					screen.setTableColumnHeader("BonusTable", 1, u"", (248 + 20 * getattr(self, "iXL", 0) - 30 * 3) / 3)
 					screen.setTableColumnHeader("BonusTable", 2, "", 30)   # MOD - RI - UI scaling: health value column = happiness width (30); the freed/grown width goes to the bonus columns above
@@ -6171,7 +6176,7 @@ class CvMainInterface:
 						i = lReligions[ii]
 						xCoord = xResolution - 242 + ((ii % iMaxButtons) * (iButtonSize + iButtonSpace))
 						#xCoord = xResolution - 242 + (i * 34) # Origional Civ4 Code
-						yCoord = 42 + iButtonSize * (ii // iMaxButtons)
+						yCoord = 42 + (iButtonSize + RIUIScale.scaleUp(16)) * (ii // iMaxButtons) # MOD - RI - Religion Rework: rows leave room for the Devotion line
 						#yCoord = 42 # Origional Civ4 Code
 						
 						bEnable = True
@@ -6218,21 +6223,35 @@ class CvMainInterface:
 						screen.setImageButton( szName, szButton, xCoord, yCoord, iButtonSize, iButtonSize, WidgetTypes.WIDGET_HELP_RELIGION_CITY, i, -1 )
 						screen.enable( szName, bEnable )
 						screen.show( szName )
+						# MOD - RI - Religion Rework: effective Devotion under the icon
+						screen.setLabel( "ReligionDevotion" + str(i), "Background", u"<font=1>%d</font>" % pHeadSelectedCity.getReligionDevotion(i), CvUtil.FONT_CENTER_JUSTIFY, xCoord + iButtonSize / 2, yCoord + iButtonSize, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_RELIGION_CITY, i, -1 )
+						screen.show( "ReligionDevotion" + str(i) )
 						# Holy City Overlay
 						if (pHeadSelectedCity.isHolyCityByType(i)):
 							szName = "ReligionHolyCityDDS" + str(i)
 							screen.addDDSGFC( szName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_HOLYCITY_OVERLAY").getPath(), xCoord, yCoord, iButtonSize, iButtonSize, WidgetTypes.WIDGET_HELP_RELIGION_CITY, i, -1 )
 							screen.show( szName )
+					# MOD - START - RI - Religion Rework: no religion here -> the pagan faith and its resistance
+					if (iCountReligions == 0):
+						screen.setImageButton( "ReligionPaganism", ArtFileMgr.getInterfaceArtInfo("INTERFACE_RELIGION_PAGANISM_EFFECT").getPath(), xResolution - 242, 42, 24, 24, WidgetTypes.WIDGET_HELP_PAGANISM_CITY, -1, -1 )
+						screen.show( "ReligionPaganism" )
+						screen.setLabel( "ReligionPaganismNumber", "Background", u"<font=1>%d</font>" % pHeadSelectedCity.getReligionResistance(), CvUtil.FONT_CENTER_JUSTIFY, xResolution - 242 + 24 / 2, 42 + 24, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_PAGANISM_CITY, -1, -1 )
+						screen.show( "ReligionPaganismNumber" )
+					# MOD - END - RI - Religion Rework
 				
 				else:
 					if gc.getGame().isReligionFounded(8):
 						iRelNumber = gc.getNumReligionInfos()
 					else:
 						iRelNumber = gc.getNumReligionInfos() - 1 
+					# MOD - RI - Religion Rework: a city without religion shows the pagan faith first (in the slot Orthodoxy
+					# would use, so only while it is out of the game); the row's spacing fits however many icons it holds
+					iFirstSlot = (iRelNumber < gc.getNumReligionInfos() and len(ReligionUtil.getCityReligions(pHeadSelectedCity)) == 0) and 1 or 0
+					iSlotWidth = 26 + (gc.getNumReligionInfos() - iRelNumber - iFirstSlot) * 4
 					for i in range(iRelNumber):
 # MOD - START - More Religions
 #						xCoord = xResolution - 242 + (i * 34)
-						xCoord = xResolution - 242 + (i * (26 + (gc.getNumReligionInfos() - iRelNumber) * 4))
+						xCoord = xResolution - 242 + ((i + iFirstSlot) * iSlotWidth) # MOD - RI - Religion Rework
 # MOD - START - More Religions
 						yCoord = 42
 						
@@ -6282,10 +6301,22 @@ class CvMainInterface:
 						screen.setImageButton( szName, szButton, xCoord, yCoord, 24, 24, WidgetTypes.WIDGET_HELP_RELIGION_CITY, i, -1 )
 						screen.enable( szName, bEnable )
 						screen.show( szName )
+						# MOD - RI - Religion Rework: effective Devotion under each present religion
+						if (pHeadSelectedCity.isHasReligion(i)):
+							screen.setLabel( "ReligionDevotion" + str(i), "Background", u"<font=1>%d</font>" % pHeadSelectedCity.getReligionDevotion(i), CvUtil.FONT_CENTER_JUSTIFY, xCoord + 12, yCoord + 24, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_RELIGION_CITY, i, -1 )
+							screen.show( "ReligionDevotion" + str(i) )
 						if (pHeadSelectedCity.isHolyCityByType(i)):
 							szName = "ReligionHolyCityDDS" + str(i)
 							screen.addDDSGFC( szName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_HOLYCITY_OVERLAY").getPath(), xCoord, yCoord, 24, 24, WidgetTypes.WIDGET_HELP_RELIGION_CITY, i, -1 )
 							screen.show( szName )
+					# MOD - START - RI - Religion Rework: no religion here -> the pagan faith in the first slot
+					if (iFirstSlot == 1):
+						xCoord = xResolution - 242
+						screen.setImageButton( "ReligionPaganism", ArtFileMgr.getInterfaceArtInfo("INTERFACE_RELIGION_PAGANISM_EFFECT").getPath(), xCoord, 42, 24, 24, WidgetTypes.WIDGET_HELP_PAGANISM_CITY, -1, -1 )
+						screen.show( "ReligionPaganism" )
+						screen.setLabel( "ReligionPaganismNumber", "Background", u"<font=1>%d</font>" % pHeadSelectedCity.getReligionResistance(), CvUtil.FONT_CENTER_JUSTIFY, xCoord + 24 / 2, 42 + 24, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_PAGANISM_CITY, -1, -1 )
+						screen.show( "ReligionPaganismNumber" )
+					# MOD - END - RI - Religion Rework
 # BUG - Limit/Extra Religions - end
 
 # BUG - Limit/Extra Corporations - start
@@ -6979,6 +7010,22 @@ class CvMainInterface:
 								szRightBuffer = u"%.1f/%d%c" %(((float(pHeadSelectedUnit.baseCombatStr() * pHeadSelectedUnit.currHitPoints())) / (float(pHeadSelectedUnit.maxHitPoints()))), pHeadSelectedUnit.baseCombatStr(), CyGame().getSymbolID(FontSymbols.STRENGTH_CHAR))
 							else:
 								szRightBuffer = u"%d%c" %(pHeadSelectedUnit.baseCombatStr(), CyGame().getSymbolID(FontSymbols.STRENGTH_CHAR))
+						# MOD - START - RI - Religion Rework
+						# Missionaries show the Zeal they carry where fighting units show strength
+						else:
+							pUnitInfo = gc.getUnitInfo(pHeadSelectedUnit.getUnitType())
+							pOwner = gc.getPlayer(pHeadSelectedUnit.getOwner())
+							for iRel in range(gc.getNumReligionInfos()):
+								if (pUnitInfo.getReligionSpreads(iRel) > 0):
+									szZealLeft = localText.getText("TXT_KEY_RELIGION_PANE_ZEAL", ()) + (u" %c" % gc.getReligionInfo(iRel).getChar())
+									szZealRight = u"%d" % pOwner.getReligionProjectedZeal(iRel) + localText.getText("[ICON_ZEAL]", ())
+									screen.appendTableRow( "SelectedUnitText" )
+									screen.setTableText( "SelectedUnitText", 0, iRow, szZealLeft, "", WidgetTypes.WIDGET_HELP_SELECTED, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
+									screen.setTableText( "SelectedUnitText", 1, iRow, szZealRight, "", WidgetTypes.WIDGET_HELP_SELECTED, -1, -1, CvUtil.FONT_RIGHT_JUSTIFY )
+									screen.show( "SelectedUnitText" )
+									screen.show( "SelectedUnitPanel" )
+									iRow += 1
+						# MOD - END - RI - Religion Rework
 					if szLeftBuffer:
 					#szBuffer = szLeftBuffer + szRightBuffer
 					#if ( szBuffer ):

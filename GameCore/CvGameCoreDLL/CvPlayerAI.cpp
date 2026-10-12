@@ -15301,54 +15301,251 @@ int CvPlayerAI::AI_neededMissionaries(CvArea* pArea, ReligionTypes eReligion) co
 
 
 // MOD - START - Inquisition
+// MOD - START - RI - Religion Rework
+// Our inquisitor for our State religion, if we could train one (bIgnoreCivic: as if we ran its civic).
+UnitTypes CvPlayerAI::AI_inquisitorUnit(bool bIgnoreCivic) const
+{
+	ReligionTypes eState = getStateReligion();
+	if (eState == NO_RELIGION)
+	{
+		return NO_UNIT;
+	}
+	for (int iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
+	{
+		UnitTypes eLoopUnit = (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(iI);
+		if (eLoopUnit != NO_UNIT && GC.getUnitInfo(eLoopUnit).isRemoveNonStateReligion() && GC.getUnitInfo(eLoopUnit).getPrereqReligion() == eState
+			&& canTrain(eLoopUnit, false, false, false, false, bIgnoreCivic))
+		{
+			return eLoopUnit;
+		}
+	}
+	return NO_UNIT;
+}
+
+// Cities (on pArea, or anywhere if NULL) an inquisitor of ours could enter where an inquisition is worth it;
+// piTotalValue sums the best value in each. The chance is estimated with our State religion's Zeal, as an
+// inquisitor built now would carry.
+int CvPlayerAI::AI_inquisitionTargets(CvArea* pArea, int* piTotalValue) const
+{
+	ReligionTypes eState = getStateReligion();
+	int iTargets = 0;
+	int iTotalValue = 0;
+	if (eState != NO_RELIGION)
+	{
+		int iStrength = getReligionProjectedZeal(eState) * GC.getDefineINT("RELIGION_INQUISITOR_ZEAL_PERCENT") / 100;
+		int iLoop;
+		for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+		{
+			const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+			if (!kLoopPlayer.isAlive() || (pArea != NULL && pArea->getCitiesPerPlayer((PlayerTypes)iPlayer) == 0))
+			{
+				continue;
+			}
+			if (kLoopPlayer.getTeam() != getTeam() && !GET_TEAM(getTeam()).isOpenBorders(kLoopPlayer.getTeam()) && !GET_TEAM(getTeam()).isFriendlyTerritory(kLoopPlayer.getTeam()))
+			{
+				continue;
+			}
+			for (CvCity* pLoopCity = kLoopPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kLoopPlayer.nextCity(&iLoop))
+			{
+				if (pArea != NULL && pLoopCity->area() != pArea)
+				{
+					continue;
+				}
+				int iBestValue = 0;
+				for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
+				{
+					if (pLoopCity->isHasReligion((ReligionTypes)iI) && iI != eState)
+					{
+						int iChance = iStrength * 100 / std::max(1, iStrength + pLoopCity->getReligionDevotion((ReligionTypes)iI));
+						int iValue = AI_inquisitionValue(pLoopCity, (ReligionTypes)iI, iChance);
+						if (iValue > iBestValue)
+						{
+							iBestValue = iValue;
+						}
+					}
+				}
+				if (iBestValue > 0)
+				{
+					iTargets++;
+					iTotalValue += iBestValue;
+				}
+			}
+		}
+	}
+	if (piTotalValue != NULL)
+	{
+		*piTotalValue = iTotalValue;
+	}
+	return iTargets;
+}
+
+// Half the cities on this landmass where an inquisition would be worth it, +1 for the favourite religion;
+// none while we cannot train an inquisitor (no Militancy, or no State religion).
 int CvPlayerAI::AI_neededInquisitors(CvArea* pArea, ReligionTypes eReligion) const
 {
+	if (eReligion == NO_RELIGION || eReligion != getStateReligion() || AI_inquisitorUnit(false) == NO_UNIT)
+	{
+		return 0;
+	}
+
+	int iTargets = AI_inquisitionTargets(pArea);
 	int iCount = 0;
-	int iTempCount;
-	int iI;
+	if (iTargets > 0)
+	{
+		iCount = (iTargets + 1) / 2;
+		if (eReligion == GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteReligion())
+		{
+			iCount++;
+		}
+	}
 
-	if(eReligion == NO_RELIGION)
+	return iCount;
+}
+
+// What one inquisition attempt against eTarget in pCity is worth to us, in hundredths of a citizen, at iChance
+// percent; 0 or less = not worth it, or not allowed. Allowed: our own and our team's cities, any vassal's, a
+// Pleased-or-better civ's that shares our State religion (a service), and those of civs we are Annoyed or
+// Furious with (hostile). Never if it would earn a grudge from our master or a civ we are Friendly with.
+int CvPlayerAI::AI_inquisitionValue(const CvCity* pCity, ReligionTypes eTarget, int iChance) const
+{
+	ReligionTypes eState = getStateReligion();
+	if (pCity == NULL || eState == NO_RELIGION || eTarget == eState || !pCity->isHasReligion(eTarget) || iChance < GC.getDefineINT("RELIGION_AI_MISSIONARY_MIN_CHANCE"))
 	{
 		return 0;
 	}
 
-	if(eReligion != getStateReligion())
+	PlayerTypes eOwner = pCity->getOwnerINLINE();
+	const CvPlayer& kOwner = GET_PLAYER(eOwner);
+	// the removal rules (CvUnit::canRemoveReligion): our faith must be here (not in our own cities), and the owner must share it
+	if (GC.getGameINLINE().isRequireStateReligionForReligionRemoval() && !pCity->isHasReligion(eState) && eOwner != getID())
 	{
 		return 0;
 	}
-
-	for(iI = 0; iI < GC.getNumReligionInfos() ; iI++)
+	if (GC.getGameINLINE().isRequireCityOwnerStateReligionMatchForReligionRemoval() && kOwner.getStateReligion() != eState)
 	{
-		if((ReligionTypes)iI == eReligion)
+		return 0;
+	}
+	bool bHostile = false;
+	if (kOwner.getTeam() != getTeam() && !GET_TEAM(kOwner.getTeam()).isVassal(getTeam()))
+	{
+		AttitudeTypes eAttitude = AI_getAttitude(eOwner);
+		if (kOwner.getStateReligion() == eState && eAttitude >= ATTITUDE_PLEASED)
+		{
+			// a service to a fellow believer
+		}
+		else if (eAttitude <= ATTITUDE_ANNOYED)
+		{
+			bHostile = true;
+		}
+		else
+		{
+			return 0;
+		}
+	}
+
+	// Who will hold it against us: the owner unless they share our faith, and every civ with eTarget as State religion
+	int iGrudges = 0;
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const CvPlayer& kLoop = GET_PLAYER((PlayerTypes)iI);
+		if (iI == getID() || !kLoop.isAlive() || !GET_TEAM(getTeam()).isHasMet(kLoop.getTeam()))
 		{
 			continue;
 		}
-
-		iTempCount = ((pArea->getCitiesPerPlayer(getID()) - pArea->countHasReligion((ReligionTypes)iI, getID())) * 2);
-		iTempCount += (pArea->getNumCities() - pArea->countHasReligion((ReligionTypes)iI));
-
-		iTempCount /= 3;
-
-		iCount += iTempCount;
+		if (kLoop.getStateReligion() != eTarget && (iI != eOwner || kLoop.getStateReligion() == eState))
+		{
+			continue;
+		}
+		if (GET_TEAM(getTeam()).isVassal(kLoop.getTeam()) || AI_getAttitude((PlayerTypes)iI) >= ATTITUDE_FRIENDLY)
+		{
+			return 0;
+		}
+		if (!(bHostile && iI == eOwner))
+		{
+			iGrudges++;
+		}
 	}
+	int iGrudgeCost = iGrudges * GC.getDefineINT("RELIGION_AI_INQUISITION_GRUDGE_COST");
 
-	if (AI_isPrimaryArea(pArea))
+	if (bHostile)
 	{
-		iCount++;
+		// their loss is our gain: the faith's buildings, more if it is their State religion; the anger is a bonus
+		int iGain = 0;
+		for (int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+		{
+			if (pCity->getNumRealBuilding((BuildingTypes)iI) > 0 && GC.getBuildingInfo((BuildingTypes)iI).getReligionType() == eTarget)
+			{
+				iGain += 100;
+			}
+		}
+		if (kOwner.getStateReligion() == eTarget)
+		{
+			iGain += 200;
+		}
+		int iHostileValue = (iGain > 0) ? iGain * iChance / 100 + 50 - iGrudgeCost : 0;
+		return (iHostileValue >= GC.getDefineINT("RELIGION_AI_INQUISITION_MIN_VALUE")) ? iHostileValue : 0;
 	}
 
-	// MOD - START - Favorite Religion
-	// update for favorite religion by Mexico
-	if (eReligion == GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteReligion())
+	// removing the faith ends its Zeal unhappiness for good, and clears the way for ours; the persecution
+	// anger (one citizen for a while) hurts most where there is no happiness to spare
+	int iGain = pCity->getReligionZealUnhappiness(eTarget) * 300;
+	if (!pCity->isHasReligion(eState))
 	{
-		iCount++;
+		iGain += GC.getDefineINT("RELIGION_AI_INQUISITION_SPREAD_GAIN");
 	}
-	// end of update
-	// MOD - END - Favorite Religion
-
-	return iCount;
-
+	int iAngerCost = (pCity->happyLevel() > pCity->unhappyLevel()) ? 50 : 100;
+	int iNetValue = iGain * iChance / 100 - iAngerCost - iGrudgeCost;
+	return (iNetValue >= GC.getDefineINT("RELIGION_AI_INQUISITION_MIN_VALUE")) ? iNetValue : 0;
 }
+
+// MOD - START - RI - Religion Rework
+// What a Great Prophet canon action (bTheology: publish a theological work; else found a mystical sect) is
+// worth to us, at AI_civicValue's scale (1 = one commerce per turn): the base change as the equivalent
+// percentage, valued like any other change to our State religion's Zeal and Devotion.
+int CvPlayerAI::AI_canonActionValue(bool bTheology) const
+{
+	ReligionTypes eState = getStateReligion();
+	if (eState == NO_RELIGION)
+	{
+		return 0;
+	}
+	const CvGame& kGame = GC.getGameINLINE();
+	int iGain = GC.getDefineINT("RELIGION_PROPHET_CANON_GAIN");
+	int iLoss = GC.getDefineINT("RELIGION_PROPHET_CANON_LOSS");
+	std::vector<int> aiZeal(GC.getNumReligionInfos(), 0);
+	std::vector<int> aiDevotion(GC.getNumReligionInfos(), 0);
+	aiZeal[eState] = (bTheology ? iGain : -iLoss) * 100 / std::max(1, kGame.getReligionCanonZeal(eState));
+	aiDevotion[eState] = (bTheology ? -iLoss : iGain) * 100 / std::max(1, kGame.getReligionCanonDevotion(eState));
+	return AI_religionStatChangeValue(&aiZeal[0], &aiDevotion[0]);
+}
+// MOD - END - RI - Religion Rework
+
+// The best inquisition this unit could attempt in pCity, by AI_inquisitionValue at its real chance.
+int CvPlayerAI::AI_inquisitionCityValue(const CvUnit* pUnit, const CvCity* pCity, ReligionTypes* peTarget) const
+{
+	int iBestValue = 0;
+	if (peTarget != NULL)
+	{
+		*peTarget = NO_RELIGION;
+	}
+	for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
+	{
+		if (pUnit->canRemoveReligion(pCity->plot(), (ReligionTypes)iI))
+		{
+			int iValue = AI_inquisitionValue(pCity, (ReligionTypes)iI, pUnit->getRemoveReligionChance((ReligionTypes)iI, pCity));
+			if (iValue > iBestValue)
+			{
+				iBestValue = iValue;
+				if (peTarget != NULL)
+				{
+					*peTarget = (ReligionTypes)iI;
+				}
+			}
+		}
+	}
+	return iBestValue;
+}
+// MOD - END - RI - Religion Rework
 // MOD - END - Inquisition
 
 
@@ -15702,6 +15899,7 @@ int CvPlayerAI::AI_religionStatChangeValue(const int* aiZeal, const int* aiDevot
 	int iGoldDelta = 0;
 	int iSpreadCities = 0;
 	int iDefencePercent = 0;
+	int aiPriestCommerce[NUM_COMMERCE_TYPES] = {}; // what our priests' Devotion pay changes by
 
 	int iLoop;
 	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
@@ -15734,11 +15932,27 @@ int CvPlayerAI::AI_religionStatChangeValue(const int* aiZeal, const int* aiDevot
 			if (iNumActive > 0)
 			{
 				int iExtra = aiZeal[GC.getBuildingInfo(aeShrines[i]).getGlobalReligionCommerce()];
-				iGoldDelta += (pLoopCity->getShrineCommerce(aeShrines[i], COMMERCE_GOLD, iExtra) - pLoopCity->getShrineCommerce(aeShrines[i], COMMERCE_GOLD)) * iNumActive;
+				// at the holy city's own gold modifiers, +50% for a shrine's tendency to grow
+				iGoldDelta += (pLoopCity->getShrineCommerce(aeShrines[i], COMMERCE_GOLD, iExtra) - pLoopCity->getShrineCommerce(aeShrines[i], COMMERCE_GOLD)) * iNumActive
+					* pLoopCity->getTotalCommerceRateModifier(COMMERCE_GOLD) / 100 * 150 / 100;
 			}
 		}
 
-		if (aiZeal != NULL && eState != NO_RELIGION && aiZeal[eState] > 0 && !pLoopCity->isHasReligion(eState))
+		if (bAnyDevotion && eState != NO_RELIGION && aiDevotion[eState] != 0)
+		{
+			for (int iSpecialist = 0; iSpecialist < GC.getNumSpecialistInfos(); iSpecialist++)
+			{
+				int iCount = pLoopCity->getSpecialistCount((SpecialistTypes)iSpecialist) + pLoopCity->getFreeSpecialistCount((SpecialistTypes)iSpecialist);
+				for (int iCommerce = 0; iCount > 0 && iCommerce < NUM_COMMERCE_TYPES; iCommerce++)
+				{
+					aiPriestCommerce[iCommerce] += iCount * (pLoopCity->getDevotionSpecialistCommerce((SpecialistTypes)iSpecialist, (CommerceTypes)iCommerce, aiDevotion[eState])
+						- pLoopCity->getDevotionSpecialistCommerce((SpecialistTypes)iSpecialist, (CommerceTypes)iCommerce));
+				}
+			}
+		}
+
+		// Both directions count: a civic we run is valued by removing its changes (negative arrays)
+		if (aiZeal != NULL && eState != NO_RELIGION && aiZeal[eState] != 0 && !pLoopCity->isHasReligion(eState))
 		{
 			iSpreadCities++;
 		}
@@ -15751,7 +15965,10 @@ int CvPlayerAI::AI_religionStatChangeValue(const int* aiZeal, const int* aiDevot
 			{
 				if (pLoopCity->isHasReligion((ReligionTypes)iI))
 				{
-					iExtraHere = std::max(iExtraHere, aiDevotion[iI]);
+					if (abs(aiDevotion[iI]) > abs(iExtraHere))
+					{
+						iExtraHere = aiDevotion[iI];
+					}
 				}
 			}
 			if (iExtraHere != 0)
@@ -15773,7 +15990,15 @@ int CvPlayerAI::AI_religionStatChangeValue(const int* aiZeal, const int* aiDevot
 	int iGoldPart = iGoldDelta * 4 * AI_commerceWeight(COMMERCE_GOLD) / 100;
 	int iSpreadPart = (aiZeal != NULL && eState != NO_RELIGION) ? aiZeal[eState] * iSpreadCities * 4 / 100 : 0;
 	int iDefencePart = iDefencePercent * 3 / 100;
-	int iValue = iHappyPart + iCulturePart + iGoldPart + iSpreadPart + iDefencePart;
+	int iPriestPart = 0;
+	for (int iCommerce = 0; iCommerce < NUM_COMMERCE_TYPES; iCommerce++)
+	{
+		iPriestPart += aiPriestCommerce[iCommerce] * 4 * AI_commerceWeight((CommerceTypes)iCommerce) / 100;
+	}
+	// Military-minded leaders value Zeal (the faith on the offensive), cultural ones Devotion (the faith held)
+	int iZealPart = (iHappyPart + iGoldPart + iSpreadPart) * (100 + GC.getDefineINT("RELIGION_AI_FLAVOR_PERCENT") * AI_getFlavorValue(FLAVOR_MILITARY)) / 100;
+	int iDevotionPart = (iCulturePart + iDefencePart + iPriestPart) * (100 + GC.getDefineINT("RELIGION_AI_FLAVOR_PERCENT") * AI_getFlavorValue(FLAVOR_CULTURE)) / 100;
+	int iValue = iZealPart + iDevotionPart;
 
 	return iValue;
 }
@@ -16747,6 +16972,28 @@ CivicTypes CvPlayerAI::AI_bestCivic(CivicOptionTypes eCivicOption, int* piBestVa
 }
 
 // MOD - START - Advanced Building Prerequisites (Civic)
+// MOD - START - RI - Religion Rework
+// The most buildings of this class we can ever have: the smallest of its player, team and world limits.
+static int maxBuildingClassInstances(BuildingClassTypes eBuildingClass)
+{
+	const CvBuildingClassInfo& kClass = GC.getBuildingClassInfo(eBuildingClass);
+	int iMax = MAX_INT;
+	if (kClass.getMaxPlayerInstances() > 0)
+	{
+		iMax = std::min(iMax, kClass.getMaxPlayerInstances()); // (extra instances only let a replacement be built, e.g. a palace move)
+	}
+	if (kClass.getMaxTeamInstances() > 0)
+	{
+		iMax = std::min(iMax, kClass.getMaxTeamInstances());
+	}
+	if (kClass.getMaxGlobalInstances() > 0)
+	{
+		iMax = std::min(iMax, kClass.getMaxGlobalInstances());
+	}
+	return iMax;
+}
+// MOD - END - RI - Religion Rework
+
 int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bConstCache) const
 {
 	PROFILE_FUNC();
@@ -16849,6 +17096,7 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 
 				bool bAnyEligible = abEligible[iRel];
 				int iGroupCount = abEligible[iRel] ? aiClassCount[iRel] : 0;
+				int iGroupMax = maxBuildingClassInstances(eLoopBuildingClass); // MOD - RI - Religion Rework: one palace is all there is
 
 				for (int iOther = iRel + 1; iOther < iNumRelated; iOther++)
 				{
@@ -16865,6 +17113,7 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 						continue;
 
 					abGrouped[iOther] = true;
+					iGroupMax = std::max(iGroupMax, maxBuildingClassInstances(eOtherBuildingClass)); // MOD - RI - Religion Rework
 
 					if (abEligible[iOther])
 					{
@@ -16877,6 +17126,7 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 					continue;
 
 				int iExpectedBuildings = (iCities + 2*iGroupCount)/3;
+				iExpectedBuildings = std::min(iExpectedBuildings, iGroupMax); // MOD - RI - Religion Rework
 
 				if (iPass == 0)
 				{
@@ -16984,18 +17234,20 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 				{
 					iExistingBuildingValue += iNumExisting * relevant_cities[i]->AI_buildingValue(eLoopBuilding, 0, 0, bConstCache, true, eCivic);
 				}
-				if (bWonder)
-				{
-					iExistingBuildingValue *= 2; // if we already invested in a civic-dependent wonder, we might want to stick to the civic longer
-				}
+				// MOD - START - RI - Religion Rework: the doubling below sat here, inside the city loop, so it
+				// compounded once per city; it now applies once, after the loop
 				//else if (iChange > 0)
-				else // TODO: Find out whether we should trust iChange
+				if (!bWonder) // TODO: Find out whether we should trust iChange
+				// MOD - END - RI - Religion Rework
 				{
 					if (relevant_cities[i]->canConstruct(eLoopBuilding, false, false, true, false, true))
 					{
 						if (bLimitedBuilding)
 						{
-							iPotentialBuildingValue = (std::max(iPotentialBuildingValue, relevant_cities[i]->AI_buildingValue(eLoopBuilding, 0, 0, bConstCache, true, eCivic))) * 3 / std::max(iCities,3); // The more cities we have, the less we care about a bonus from an individual building, however large
+							// MOD - START - RI - Religion Rework: the best city; the scaling below the loop (it was applied
+							// to the running maximum once per city, shrinking it towards nothing)
+							iPotentialBuildingValue = std::max(iPotentialBuildingValue, relevant_cities[i]->AI_buildingValue(eLoopBuilding, 0, 0, bConstCache, true, eCivic));
+							// MOD - END - RI - Religion Rework
 						}
 						else
 						{
@@ -17005,6 +17257,16 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 				}
 			}
 			// MOD - END - Advanced Yield and Commerce Effects
+			// MOD - START - RI - Religion Rework
+			if (bWonder)
+			{
+				iExistingBuildingValue *= 2; // if we already invested in a civic-dependent wonder, we might want to stick to the civic longer
+			}
+			if (bLimitedBuilding)
+			{
+				iPotentialBuildingValue = iPotentialBuildingValue * 3 / std::max(iCities, 3); // The more cities we have, the less we care about a bonus from an individual building, however large
+			}
+			// MOD - END - RI - Religion Rework
 			
 			if (kLoopBuilding.getSpecialBuildingType() != NO_SPECIALBUILDING)
 			{
@@ -17115,6 +17377,7 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 	
 	// TODO: Find out whether we should trust iChange
 	//return iTotalHappinessValue + (iTotalBuildingValue * iChange); // Note: iTotalHappinessValue already has iChange factored in
+
 
 	// MOD - START - RI - Chain-aware civic building happiness/health valuation
 	//return iTotalHappinessValue + (iTotalBuildingValue / 2) + (iBestNationalWonder / 2);
@@ -17939,7 +18202,10 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 	
 	if ((kCivic.getGlobalSeparatism() != 0) && !(GC.getGameINLINE().isOption(GAMEOPTION_NO_REVOLUTIONS)))
 	{
-		iValue -= iCities * kCivic.getGlobalSeparatism() * iS / 3 * (100 + getRevModifier()) / 100;
+		// MOD - START - RI - Religion Rework: not x iS - a flat estimate, the same whether or not we run the civic
+		// (with iS a running separatism-reducing civic was valued as raising separatism, and dropped again)
+		iValue -= iCities * kCivic.getGlobalSeparatism() / 3 * (100 + getRevModifier()) / 100;
+		// MOD - END - RI - Religion Rework
 	}
 
 
@@ -18094,34 +18360,6 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 					iTempValue += base_rates[i];
 
 				iValue += 2 * kCivic.getStateReligionGreatPeopleRateModifier() * iTempValue / 100;
-			}
-
-			if (kCivic.getStateReligionHolyCityCommerceModifier() != 0 && hasHolyCity(eBestReligion))
-			{
-				// Shrine gold = globalReligionCommerce * targetCities * 6 * religionPercent / 100
-				int iBaseGoldPerFollower = GC.getReligionInfo(eBestReligion).getGlobalReligionCommerce(COMMERCE_GOLD);
-				// MOD - START - RI - Religion Rework
-				// The bonus needs the shrine: half while it is still to build. With it, the more zealous our
-				// religion, the more the bonus is worth (shrine gold already follows Zeal; this weighs it again).
-				CvCity* pBestHolyCity = GC.getGameINLINE().getHolyCity(eBestReligion);
-				bool bShrine = (pBestHolyCity != NULL && pBestHolyCity->hasShrine(eBestReligion));
-				int iShrineFactor = bShrine ? (100 + getReligionProjectedZeal(eBestReligion)) : 50;
-				// MOD - END - RI - Religion Rework
-				if (iBaseGoldPerFollower != 0)
-				{
-					int iShrineGold = iBaseGoldPerFollower
-						* GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getTargetNumCities() * 6
-						* kGame.calculateReligionPercent(eBestReligion) / 100
-						* getReligionProjectedZeal(eBestReligion) / 100; // MOD - RI - Religion Rework
-					int iTempValue = kCivic.getStateReligionHolyCityCommerceModifier() * iShrineGold;
-					iTempValue /= 100;
-					iTempValue *= AI_averageCommerceMultiplier(COMMERCE_GOLD);
-					iTempValue /= 100;
-					iTempValue *= AI_commerceWeight(COMMERCE_GOLD);
-					iTempValue /= 100;
-					iTempValue = iTempValue * iShrineFactor / 100; // MOD - RI - Religion Rework
-					iValue += iTempValue * iS;
-				}
 			}
 
 			// apostolic palace
@@ -18711,6 +18949,55 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 		iValue += iS * AI_religionStatChangeValue(&aiZeal[0], &aiDevotion[0]);
 	}
 
+	// A civic that unlocks our inquisitor (Militancy) is worth the inquisitions it would let us carry out
+	{
+		UnitTypes eInquisitor = AI_inquisitorUnit(true);
+		if (eInquisitor != NO_UNIT && GC.getUnitInfo(eInquisitor).getPrereqCivic() == eCivic)
+		{
+			int iTotalValue = 0;
+			AI_inquisitionTargets(NULL, &iTotalValue);
+			iValue += 12 * iTotalValue / 100 * GC.getDefineINT("RELIGION_AI_INQUISITION_CIVIC_PERCENT") / 100;
+		}
+	}
+
+	// MOD - START - RI - Religion Rework
+	// Shrine gold (Theocracy). Theocracy is a government civic, so this cannot live with the state-religion
+	// civics above: the bonus is for our State religion's shrine, or the religion such a civic would have us adopt.
+	if (kCivic.getStateReligionHolyCityCommerceModifier() != 0)
+	{
+		ReligionTypes eShrineReligion = (getStateReligion() != NO_RELIGION) ? getStateReligion() : (kCivic.isStateReligion() ? eBestReligion : NO_RELIGION);
+		if (eShrineReligion != NO_RELIGION && hasHolyCity(eShrineReligion))
+		{
+			// Shrine gold = globalReligionCommerce * targetCities * 6 * religionPercent / 100 * Zeal / 100,
+			// multiplied by the holy city's own gold modifiers. The bonus needs the shrine: half while it is
+			// still to build. With it, the more zealous our religion, the more the bonus is worth (shrine gold
+			// already follows Zeal; this weighs it again), and a shrine's income tends to grow: +50%.
+			int iBaseGoldPerFollower = GC.getReligionInfo(eShrineReligion).getGlobalReligionCommerce(COMMERCE_GOLD);
+			CvCity* pHolyCity = GC.getGameINLINE().getHolyCity(eShrineReligion);
+			bool bShrine = (pHolyCity != NULL && pHolyCity->hasShrine(eShrineReligion));
+			int iShrineFactor = bShrine ? (100 + getReligionProjectedZeal(eShrineReligion)) : 50;
+			if (iBaseGoldPerFollower != 0)
+			{
+				int iShrineGold = iBaseGoldPerFollower
+					* GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getTargetNumCities() * 6
+					* kGame.calculateReligionPercent(eShrineReligion) / 100
+					* getReligionProjectedZeal(eShrineReligion) / 100;
+				int iTempValue = kCivic.getStateReligionHolyCityCommerceModifier() * iShrineGold;
+				iTempValue /= 100;
+				iTempValue *= (pHolyCity != NULL) ? pHolyCity->getTotalCommerceRateModifier(COMMERCE_GOLD) : AI_averageCommerceMultiplier(COMMERCE_GOLD);
+				iTempValue /= 100;
+				iTempValue *= AI_commerceWeight(COMMERCE_GOLD);
+				iTempValue /= 100;
+				iTempValue = iTempValue * iShrineFactor / 100;
+				iTempValue = iTempValue * 150 / 100; // its growth: wider spread, more Zeal, more gold buildings in the holy city
+				// not x iS: the estimate leaves the bonus out, so it is what the civic adds whether or not we run it
+				// (with iS a running Theocracy valued its own bonus as a loss and was dropped again)
+				iValue += iTempValue;
+			}
+		}
+	}
+	// MOD - END - RI - Religion Rework
+
 	// A holy-city civic (Theocracy) without a holy city of our religion lacks its main use
 	if (kCivic.getStateReligionHolyCityCommerceModifier() > 0 && iValue > 0)
 	{
@@ -18720,6 +19007,7 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 			iValue = iValue * GC.getDefineINT("RELIGION_AI_THEOCRACY_NO_HOLY_CITY_PERCENT") / 100;
 		}
 	}
+
 	// MOD - END - RI - Religion Rework
 
 	return iValue;

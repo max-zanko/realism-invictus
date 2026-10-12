@@ -227,6 +227,15 @@ public:
 	bool canRemoveReligion(const CvPlot* pPlot, bool bTestVisible = false) const;					// Exposed to Python
 	bool removeReligion(ReligionTypes eReligion);
 	bool removeReligion();																		// Exposed to Python
+	// MOD - START - RI - Religion Rework
+	int getRemoveReligionZeal() const; // its religion's Zeal: the owner's if that is their State religion, else worldwide
+	int getRemoveReligionStrength() const; // getRemoveReligionZeal x RELIGION_INQUISITOR_ZEAL_PERCENT
+	int getRemoveReligionChance(ReligionTypes eReligion, const CvCity* pCity, int* piStrength = NULL, int* piDevotion = NULL) const; // percent
+	ReligionTypes getBestRemoveReligion(const CvPlot* pPlot, int* piChance = NULL) const; // the most vulnerable faith here
+	int getNumRemovableReligions(const CvPlot* pPlot, bool bTestVisible = false) const;
+	bool canCanonAction(const CvPlot* pPlot, bool bTheology, bool bTestVisible = false) const; // Great Prophet: publish theology / found a mystical sect
+	bool canonAction(bool bTheology);
+	// MOD - END - RI - Religion Rework
 	// MOD - END - Inquisition
 
 	bool canSpreadCorporation(const CvPlot* pPlot, CorporationTypes eCorporation, bool bTestVisible = false) const;					// Exposed to Python

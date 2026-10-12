@@ -703,6 +703,10 @@
 			<Type>INTERFACE_RELIGION_SECULARIZATION_NONE</Type>
 			<Path>Art/Interface/Buttons/Religions/secularism_d.dds</Path>
 		</InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>INTERFACE_RELIGION_PAGANISM_EFFECT</Type>
+			<Path>Art/Interface/Buttons/Religions/paganism_effect.dds</Path>
+		</InterfaceArtInfo>
 		<!-- MOD - END - RI - Religion Rework -->			
 		<InterfaceArtInfo>
 			<Type>INTERFACE_TECH_TRADE_ROUTES</Type>

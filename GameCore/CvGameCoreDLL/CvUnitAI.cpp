@@ -6839,6 +6839,12 @@ bool CvUnitAI::AI_greatPersonMove()
 	int iMoveFlags = alwaysInvisible() ? 0 : MOVE_NO_ENEMY_TERRITORY;
 	bool bCanHurry = m_pUnitInfo->getBaseHurry() > 0 || m_pUnitInfo->getHurryMultiplier() > 0;
 	bool bCanWork = m_pUnitInfo->getWorkRate() > 0;
+	// MOD - START - RI - Religion Rework
+	CvCity* pShrineCity = NULL; // a shrine within reach is chosen outright (the closest)
+	CvPlot* pShrinePlot = NULL;
+	BuildingTypes eShrine = NO_BUILDING;
+	int iShrinePathTurns = MAX_INT;
+	// MOD - END - RI - Religion Rework
 
 	int iLoop;
 	for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
@@ -6878,6 +6884,16 @@ bool CvUnitAI::AI_greatPersonMove()
 							// Note, building value is roughly 4x the value of the commerce it provides.
 							// so we * 25 to match the scale of specialist value.
 							int iValue = pLoopCity->AI_buildingValue(eBuilding) * 25;
+
+							// MOD - START - RI - Religion Rework
+							if (GC.getBuildingInfo(eBuilding).getGlobalReligionCommerce() != NO_RELIGION && iPathTurns < iShrinePathTurns)
+							{
+								pShrineCity = pLoopCity;
+								pShrinePlot = getPathEndTurnPlot();
+								eShrine = eBuilding;
+								iShrinePathTurns = iPathTurns;
+							}
+							// MOD - END - RI - Religion Rework
 
 							if (iValue > iBestValue || (iValue == iBestValue && iPathTurns < iBestPathTurns))
 							{
@@ -6947,6 +6963,49 @@ bool CvUnitAI::AI_greatPersonMove()
 		} // end this area
 	} // end city loop.
 
+	// MOD - START - RI - Religion Rework: a shrine is a Great Prophet's best use whenever one is within reach
+	if (pShrineCity != NULL)
+	{
+		if (atPlot(pShrineCity->plot()))
+		{
+			getGroup()->pushMission(MISSION_CONSTRUCT, eShrine);
+		}
+		else
+		{
+			getGroup()->pushMission(MISSION_MOVE_TO, pShrinePlot->getX_INLINE(), pShrinePlot->getY_INLINE(), iMoveFlags, false, false, MISSIONAI_CONSTRUCT, pShrineCity->plot());
+		}
+		return true;
+	}
+	// MOD - END - RI - Religion Rework
+
+	// MOD - START - RI - Religion Rework: canon actions are permanent too, so they compete with join and
+	// construct at the same scale (100x commerce per turn); done on the spot, in our own territory
+	MissionTypes eBestCanon = NO_MISSION;
+	int iTheologyValue = 0;
+	int iMysticValue = 0;
+	if (canCanonAction(plot(), true))
+	{
+		iTheologyValue = kPlayer.AI_canonActionValue(true) * 100;
+		iMysticValue = kPlayer.AI_canonActionValue(false) * 100;
+		if (iTheologyValue > iBestValue)
+		{
+			iBestValue = iTheologyValue;
+			pBestPlot = plot();
+			eBestCanon = MISSION_PUBLISH_THEOLOGY;
+			eBestSpecialist = NO_SPECIALIST;
+			eBestBuilding = NO_BUILDING;
+		}
+		if (iMysticValue > iBestValue)
+		{
+			iBestValue = iMysticValue;
+			pBestPlot = plot();
+			eBestCanon = MISSION_FOUND_MYSTICAL_SECT;
+			eBestSpecialist = NO_SPECIALIST;
+			eBestBuilding = NO_BUILDING;
+		}
+	}
+	// MOD - END - RI - Religion Rework
+
 	// Golden age
 	int iGoldenAgeValue = 0;
 	if (isGoldenAge())
@@ -6997,7 +7056,9 @@ bool CvUnitAI::AI_greatPersonMove()
 	if (iSlowValue > 0)
 	{
 		// multiply by the full number of turns remaining
-		iSlowValue *= GC.getGameINLINE().getEstimateEndTurn() - GC.getGameINLINE().getGameTurn();
+		// MOD - START - RI - Religion Rework: drop the factor of 100 first - Realism's long games overflowed here
+		iSlowValue = iSlowValue / 100 * (GC.getGameINLINE().getEstimateEndTurn() - GC.getGameINLINE().getGameTurn());
+		// MOD - END - RI - Religion Rework
 
 		// construct a modifier based on what victory we might like to aim for with our personality & situation
 		const CvLeaderHeadInfo& kLeader = GC.getLeaderHeadInfo(kPlayer.getPersonalityType());
@@ -7014,7 +7075,7 @@ bool CvUnitAI::AI_greatPersonMove()
 		iModifier = range(30 + iModifier/2, 20, 80);
 		// apply it
 		iSlowValue *= iModifier;
-		iSlowValue /= 10000; // (also removing excess factor of 100)
+		iSlowValue /= 100; // MOD - RI - Religion Rework: the excess factor of 100 is already gone
 
 		// half the value if anyone we know is up to stage 4. (including us)
 		for (PlayerTypes i = (PlayerTypes)0; i < MAX_CIV_PLAYERS; i=(PlayerTypes)(i+1))
@@ -7073,6 +7134,7 @@ bool CvUnitAI::AI_greatPersonMove()
 
 	// Sort the list!
 	std::sort(missions.begin(), missions.end(), std::greater<std::pair<int, int> >());
+
 	std::vector<std::pair<int, int> >::iterator it;
 
 	int iChoice = 1;
@@ -7155,6 +7217,14 @@ bool CvUnitAI::AI_greatPersonMove()
 			// no dedicated function for this.
 			if (pBestPlot != NULL)
 			{
+				// MOD - START - RI - Religion Rework
+				if (eBestCanon != NO_MISSION)
+				{
+					getGroup()->pushMission(eBestCanon);
+					return true;
+				}
+				// MOD - END - RI - Religion Rework
+
 				if (eBestSpecialist != NO_SPECIALIST)
 				{
 					if (gUnitLogLevel > 2) logBBAI("    %S %s 'join' with their %S (value: %d, choice #%d)", GET_PLAYER(getOwnerINLINE()).getCivilizationDescription(0), getGroup()->AI_getMissionAIType() == MISSIONAI_JOIN_CITY?"continues" :"chooses", getName(0).GetCString(), iSlowValue, iChoice);
@@ -15250,75 +15320,53 @@ bool CvUnitAI::AI_spreadReligion()
 
 // MOD - START - Inquisition
 // Returns true if a mission was pushed...
+// MOD - START - RI - Religion Rework: targets valued by CvPlayerAI::AI_inquisitionValue, the faith named
 bool CvUnitAI::AI_removeReligion()
 {
 	PROFILE_FUNC();
 
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
 	CvCity* pLoopCity;
-	CvPlot* pBestPlot;
-	CvPlot* pBestRemovePlot;
-	ReligionTypes eReligion = GET_PLAYER(getOwnerINLINE()).getStateReligion();
+	CvPlot* pBestPlot = NULL;
+	CvPlot* pBestRemovePlot = NULL;
+	ReligionTypes eBestReligion = NO_RELIGION;
+	int iBestValue = 0;
 	int iPathTurns;
-	int iValue;
-	int iBestValue;
 	int iLoop;
-	int iI;
 
-	iBestValue = 0;
-	pBestPlot = NULL;
-	pBestRemovePlot = NULL;
-
-	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	for (int iI = 0; iI < MAX_PLAYERS; iI++)
 	{
 		CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
-		if (kLoopPlayer.isAlive() && (canEnterTerritory(GET_PLAYER((PlayerTypes)iI).getTeam())) || (getTeam() == kLoopPlayer.getTeam()))
-		{			
+		if (kLoopPlayer.isAlive() && (canEnterTerritory(kLoopPlayer.getTeam()) || getTeam() == kLoopPlayer.getTeam()))
+		{
 			for (pLoopCity = kLoopPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kLoopPlayer.nextCity(&iLoop))
 			{
-				if (AI_plotValid(pLoopCity->plot()))
+				if (!AI_plotValid(pLoopCity->plot()) || pLoopCity->plot()->isVisibleEnemyUnit(getOwnerINLINE()))
 				{
-					if (canRemoveReligion(pLoopCity->plot()))
-					{
-						if (!(pLoopCity->plot()->isVisibleEnemyUnit(getOwnerINLINE())))
-						{
-							if (GET_PLAYER(getOwnerINLINE()).AI_plotTargetMissionAIs(pLoopCity->plot(), MISSIONAI_REMOVE_RELIGION, getGroup()) == 0)
-							{
-								if (generatePath(pLoopCity->plot(), MOVE_NO_ENEMY_TERRITORY, true, &iPathTurns))
-								{
-									iValue = (pLoopCity->getPopulation() * 4);
-
-									if (pLoopCity->getOwnerINLINE() == getOwnerINLINE())
-									{
-										iValue *= 4;
-									}
-									else if (pLoopCity->getTeam() == getTeam())
-									{
-										iValue *= 3;
-									}
-
-									if (pLoopCity->getReligionCount() == 0)
-									{
-										iValue *= 2;
-									}
-
-									iValue /= (pLoopCity->getReligionCount() + 1);
-
-									FAssert(iPathTurns > 0);
-
-									iValue *= 1000;
-
-									iValue /= (iPathTurns + 1);
-
-									if (iValue > iBestValue)
-									{
-										iBestValue = iValue;
-										pBestPlot = getPathEndTurnPlot();
-										pBestRemovePlot = pLoopCity->plot();
-									}
-								}
-							}
-						}
-					}
+					continue;
+				}
+				ReligionTypes eTarget = NO_RELIGION;
+				int iCityValue = kOwner.AI_inquisitionCityValue(this, pLoopCity, &eTarget);
+				if (iCityValue <= 0)
+				{
+					continue;
+				}
+				if (kOwner.AI_plotTargetMissionAIs(pLoopCity->plot(), MISSIONAI_REMOVE_RELIGION, getGroup()) > 0)
+				{
+					continue;
+				}
+				if (!generatePath(pLoopCity->plot(), MOVE_NO_ENEMY_TERRITORY, true, &iPathTurns))
+				{
+					continue;
+				}
+				FAssert(iPathTurns > 0);
+				int iValue = iCityValue * 1000 / (iPathTurns + 1);
+				if (iValue > iBestValue)
+				{
+					iBestValue = iValue;
+					pBestPlot = getPathEndTurnPlot();
+					pBestRemovePlot = pLoopCity->plot();
+					eBestReligion = eTarget;
 				}
 			}
 		}
@@ -15328,7 +15376,7 @@ bool CvUnitAI::AI_removeReligion()
 	{
 		if (atPlot(pBestRemovePlot))
 		{
-			getGroup()->pushMission(MISSION_REMOVE_RELIGION, eReligion);
+			getGroup()->pushMission(MISSION_REMOVE_RELIGION, eBestReligion);
 			return true;
 		}
 		else
@@ -15341,6 +15389,7 @@ bool CvUnitAI::AI_removeReligion()
 
 	return false;
 }
+// MOD - END - RI - Religion Rework
 // MOD - END - Inquisition
 
 // K-Mod: I've basically rewritten this whole function.
@@ -22378,11 +22427,9 @@ bool CvUnitAI::AI_specialSeaTransportInquisitor()
 
 			if (pCity != NULL)
 			{
-				iValue = 0;
-				if (pInquisitorUnit->canRemoveReligion(pLoopPlot))
-				{
-					iValue += 3;
-				}
+				// MOD - START - RI - Religion Rework: valued as on land
+				iValue = GET_PLAYER(getOwnerINLINE()).AI_inquisitionCityValue(pInquisitorUnit, pCity);
+				// MOD - END - RI - Religion Rework
 
 				if (iValue > 0)
 				{
@@ -22392,24 +22439,6 @@ bool CvUnitAI::AI_specialSeaTransportInquisitor()
 						{
 							if (generatePath(pLoopPlot, 0, true, &iPathTurns))
 							{
-								iValue *= pCity->getPopulation();
-
-								if (pCity->getOwnerINLINE() == getOwnerINLINE())
-								{
-									iValue *= 4;
-								}
-								else if (pCity->getTeam() == getTeam())
-								{
-									iValue *= 3;
-								}
-
-								if (pCity->getReligionCount() == 0)
-								{
-									iValue *= 2;
-								}
-
-								iValue /= (pCity->getReligionCount() + 1);
-
 								FAssert(iPathTurns > 0);
 
 								if (iPathTurns == 1)

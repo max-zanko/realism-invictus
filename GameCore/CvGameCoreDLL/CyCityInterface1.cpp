@@ -245,6 +245,8 @@ void CyCityPythonInterface1(python::class_<CyCity>& x)
 		.def("getReligionGoodHappiness", &CyCity::getReligionGoodHappiness, "int ()")
 		.def("getReligionBadHappiness", &CyCity::getReligionBadHappiness, "int ()")
 		.def("getReligionHappiness", &CyCity::getReligionHappiness, "int (int eReligion)")
+		.def("getReligionDevotion", &CyCity::getReligionDevotion, "int (int eReligion) - Devotion of a religion present here, all modifiers included") // MOD - RI - Religion Rework
+		.def("getReligionResistance", &CyCity::getReligionResistance, "int () - resistance to a new (foreign) religion") // MOD - RI - Religion Rework
 		.def("getExtraHappiness", &CyCity::getExtraHappiness, "int ()")
 		.def("getExtraHealth", &CyCity::getExtraHealth, "int ()")
 		.def("changeExtraHealth", &CyCity::changeExtraHealth, "void (int iChange)")

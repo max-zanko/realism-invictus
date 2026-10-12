@@ -312,6 +312,13 @@ public:
 	int AI_neededMissionaries(CvArea* pArea, ReligionTypes eReligion) const;
 	// MOD - START - Inquisition
 	int AI_neededInquisitors(CvArea* pArea, ReligionTypes eReligion) const;
+	// MOD - START - RI - Religion Rework
+	int AI_inquisitionValue(const CvCity* pCity, ReligionTypes eTarget, int iChance) const;
+	int AI_canonActionValue(bool bTheology) const;
+	UnitTypes AI_inquisitorUnit(bool bIgnoreCivic) const;
+	int AI_inquisitionTargets(CvArea* pArea, int* piTotalValue = NULL) const;
+	int AI_inquisitionCityValue(const CvUnit* pUnit, const CvCity* pCity, ReligionTypes* peTarget = NULL) const;
+	// MOD - END - RI - Religion Rework
 	// MOD - END - Inquisition
 	int AI_neededExecutives(CvArea* pArea, CorporationTypes eCorporation) const;
 	int AI_unitCostPerMil() const; // K-Mod

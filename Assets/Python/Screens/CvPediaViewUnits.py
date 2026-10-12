@@ -58,7 +58,8 @@ class CvPediaViewUnits(CvPediaView):
 			pCiv = gc.getCivilizationInfo(gc.getPlayer(ePlayer).getCivilizationType())
 			for item in self.items():
 				eUnit = item[1]
-				if (pCiv.getCivilizationUnits(gc.getUnitInfo(eUnit).getUnitClassType()) == eUnit):
+				pUnit = gc.getUnitInfo(eUnit)
+				if (pCiv.getCivilizationUnits(pUnit.getUnitClassType()) == eUnit and not pUnit.isAnimal()):
 					currentItems.append(item)
 			return currentItems
 		else:

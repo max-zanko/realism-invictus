@@ -213,10 +213,13 @@ public:
 	void buildFeatureProductionString( CvWStringBuffer& szBuffer, TechTypes eTech, bool bList = false, bool bPlayerContext = false );
 	void buildWorkerRateString( CvWStringBuffer& szBuffer, TechTypes eTech, bool bList = false, bool bPlayerContext = false );
 	void buildTradeRouteString( CvWStringBuffer& szBuffer, TechTypes eTech, bool bList = false, bool bPlayerContext = false );
-	void buildReligionTechString(CvWStringBuffer& szBuffer, TechTypes eTech, bool bList = false, bool bPlayerContext = false, ReligionTechIconTypes eOnlyIcon = NUM_RELIGION_TECH_ICONS); // MOD - RI - Religion Rework
+	void buildReligionTechString(CvWStringBuffer& szBuffer, TechTypes eTech, bool bList = false, bool bPlayerContext = false, ReligionTechIconTypes eOnlyIcon = NUM_RELIGION_TECH_ICONS, bool bCivilopedia = false); // MOD - RI - Religion Rework
 	void setMissionaryTargetHelp(CvWStringBuffer& szBuffer, const CvCity* pCity, const CvUnit* pUnit); // MOD - RI - Religion Rework
 	void setMissionaryChanceDetails(CvWStringBuffer& szBuffer, const CvUnit* pUnit, ReligionTypes eReligion, const CvCity* pCity); // MOD - RI - Religion Rework
 	void setSecularizationHelp(CvWStringBuffer& szBuffer); // MOD - RI - Religion Rework
+	void setPaganismCityHelp(CvWStringBuffer& szBuffer, const CvCity& kCity); // MOD - RI - Religion Rework
+	void setCanonActionHelp(CvWStringBuffer& szBuffer, const CvUnit* pUnit, bool bTheology); // MOD - RI - Religion Rework
+	void setInquisitionTargetHelp(CvWStringBuffer& szBuffer, const CvCity* pCity, const CvUnit* pUnit, bool bDetails, ReligionTypes eOnly = NO_RELIGION); // MOD - RI - Religion Rework
 	// MOD - START - Congestion
 	void buildInsideCityCongestionThresholdChangeString(CvWStringBuffer& szBuffer, TechTypes eTech, bool bList = false, bool bPlayerContext = false);
 	void buildOutsideCityCongestionThresholdChangeString(CvWStringBuffer& szBuffer, TechTypes eTech, bool bList = false, bool bPlayerContext = false);

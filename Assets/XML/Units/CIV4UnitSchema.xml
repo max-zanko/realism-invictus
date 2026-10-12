@@ -312,6 +312,7 @@
 	</ElementType>
 	<!-- MOD - START - Inquisition -->
 	<ElementType name="bRemoveNonStateReligion" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bProphetActions" content="textOnly" dt:type="boolean"/>
 	<!-- MOD - END - Inquisition -->
 	<ElementType name="CorporationType" content="textOnly"/>
 	<ElementType name="iCorporationSpread" content="textOnly" dt:type="int"/>
@@ -749,6 +750,7 @@
 		<!-- MOD - START - Inquisition -->
 		<element type="bRemoveNonStateReligion" minOccurs="0"/>
 		<!-- MOD - END - Inquisition -->
+		<element type="bProphetActions" minOccurs="0"/>
 		<element type="UnitClassUpgrades"/>
 		<element type="UnitClassTargets"/>
 		<element type="UnitCombatTargets"/>

@@ -238,6 +238,69 @@
 		<iDefineIntVal>50</iDefineIntVal>
 	</Define>
 	<Define>
+		<!-- AI religion valuation: +this % per point of leader flavour - FLAVOR_MILITARY on Zeal effects, FLAVOR_CULTURE on Devotion effects -->
+		<DefineName>RELIGION_AI_FLAVOR_PERCENT</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- Priests (specialists with DevotionCommerces) earn it per full STEP of their State religion's Devotion in the city above THRESHOLD -->
+		<DefineName>RELIGION_DEVOTION_SPECIALIST_THRESHOLD</DefineName>
+		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>RELIGION_DEVOTION_SPECIALIST_STEP</DefineName>
+		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- Great Prophet "publish a theological work" / "found a mystical sect": the State religion's base Zeal (resp. Devotion) rises by GAIN, the other falls by LOSS -->
+		<DefineName>RELIGION_PROPHET_CANON_GAIN</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>RELIGION_PROPHET_CANON_LOSS</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- AI inquisitions: least value worth spending an inquisitor on (100 = one citizen) -->
+		<DefineName>RELIGION_AI_INQUISITION_MIN_VALUE</DefineName>
+		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- AI civics: share of the inquisitions a civic would enable (sum over all targets) counted in its value -->
+		<DefineName>RELIGION_AI_INQUISITION_CIVIC_PERCENT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- AI inquisitions: value lost per civ that would hold a grudge (100 = one citizen) -->
+		<DefineName>RELIGION_AI_INQUISITION_GRUDGE_COST</DefineName>
+		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- AI inquisitions: value of removing a faith from a city that lacks our State religion (100 = one citizen) -->
+		<DefineName>RELIGION_AI_INQUISITION_SPREAD_GAIN</DefineName>
+		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- Inquisitor strength: the Zeal of its religion (its owner's, if that is their State religion; else worldwide) x this percent. Chance = strength / (strength + target Devotion) -->
+		<DefineName>RELIGION_INQUISITOR_ZEAL_PERCENT</DefineName>
+		<iDefineIntVal>300</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- Every missionary / inquisitor attempt takes this percent of its pressure / strength off the Devotion of the faiths it hits, as points -->
+		<DefineName>RELIGION_ATTEMPT_DENT_PERCENT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- Apostasy per turn: this percent x dented / undented Devotion (never the holy city or the State religion) -->
+		<DefineName>RELIGION_APOSTASY_PERCENT</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- Each inquisition attempt: one unhappy citizen in that city for this many turns (normal speed, scaled like unit training); attempts stack -->
+		<DefineName>RELIGION_PERSECUTION_ANGER_TURNS</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
 		<!-- 1: at game start, disable random surplus religions beyond one per default civ of the map size (never a leader's favourite; not in scenarios) -->
 		<DefineName>RELIGION_LIMIT_BY_MAP_SIZE</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
@@ -1015,13 +1078,6 @@
 		<DefineTextVal>UNIT_GREAT_GENERAL_BARBARIAN_NEW_WORLD</DefineTextVal>
 	</Define>
 	<!-- MOD - END - RI - Barbarian Regional Art Styles -->
-	<!-- MOD - START - RI - Civ Progress Log -->
-	<Define>
-		<DefineName>CIV_PROGRESS_LOG_INTERVAL</DefineName>
-		<!-- Every this many turns, write a CSV snapshot of every civilization to CivProgress.log (0 = off). For comparing two runs of the same scenario. -->
-		<iDefineIntVal>100</iDefineIntVal>
-	</Define>
-	<!-- MOD - END - RI - Civ Progress Log -->
 	<!-- MOD - START - RI - Barbarian Prey First -->
 	<Define>
 		<DefineName>BARB_PREY_WAR_HOLD_PERCENT</DefineName>

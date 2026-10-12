@@ -904,21 +904,6 @@ bool CvDeal::startTrade(TradeData trade, PlayerTypes eFromPlayer, PlayerTypes eT
 		{
 			logBBAI("    Team %d (%S) declares war on team %d due to TRADE_WAR with %d (%S)", GET_PLAYER(eFromPlayer).getTeam(), GET_PLAYER(eFromPlayer).getCivilizationDescription(0), trade.m_iData, eToPlayer, GET_PLAYER(eToPlayer).getCivilizationDescription(0) );
 		}
-		// MOD - START - RI - War economy
-		// Marker for RI_WarEconomy.log: the DECLARE line that follows comes from this trade.
-		{
-			char szLog[512];
-			const CvTeamAI& kHired = GET_TEAM(GET_PLAYER(eFromPlayer).getTeam());
-			const TeamTypes eWarTarget = (TeamTypes)trade.m_iData;
-			sprintf(szLog, "WAR TRADE: turn %d, %S (%s) hired by %S (%s) to declare on %S; hired: closeness %d, land target %d, breakeven %d",
-				GC.getGameINLINE().getGameTurn(),
-				GET_PLAYER(eFromPlayer).getCivilizationDescription(0), GET_PLAYER(eFromPlayer).isHuman() ? "human" : "AI",
-				GET_PLAYER(eToPlayer).getCivilizationDescription(0), GET_PLAYER(eToPlayer).isHuman() ? "human" : "AI",
-				GET_PLAYER(GET_TEAM(eWarTarget).getLeaderID()).getCivilizationDescription(0),
-				kHired.AI_teamCloseness(eWarTarget), kHired.AI_isAllyLandTarget(eWarTarget) ? 1 : 0, kHired.AI_warEconomyBreakEven(eWarTarget));
-			gDLL->logMsg("RI_WarEconomy.log", szLog);
-		}
-		// MOD - END - RI - War economy
 		GET_TEAM(GET_PLAYER(eFromPlayer).getTeam()).declareWar(((TeamTypes)trade.m_iData), true, NO_WARPLAN);
 
 		// MOD - START - RI - Hired War Offers

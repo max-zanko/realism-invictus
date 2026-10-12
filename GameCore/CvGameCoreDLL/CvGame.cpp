@@ -7776,89 +7776,6 @@ void CvGame::addGreatPersonBornName(const CvWString& szName)
 // Protected Functions...
 
 // K-Mod note: I've made some unmarked style adjustments to this function.
-// MOD - START - RI - Civ Progress Log
-// A CSV snapshot of every civilization every CIV_PROGRESS_LOG_INTERVAL turns (0 = off), for comparing two runs of the
-// same scenario against each other. Cities are also counted per barbarian region, so a run can be read as how much of
-// Africa and the New World ended up in civilization hands rather than staying barbarian.
-void CvGame::logCivProgress()
-{
-	const int iInterval = GC.getDefineINT("CIV_PROGRESS_LOG_INTERVAL");
-	if (iInterval <= 0 || (getGameTurn() % iInterval) != 0)
-	{
-		return;
-	}
-
-	char szLog[1024];
-
-	// A new game in the same session starts a new run in the log
-	static bool bLogged = false;
-	static unsigned int uiLoggedSeed = 0;
-	const unsigned int uiSeed = GC.getInitCore().getSyncRandSeed();
-
-	if (!bLogged || uiSeed != uiLoggedSeed)
-	{
-		bLogged = true;
-		uiLoggedSeed = uiSeed;
-
-		sprintf(szLog, "run: map %S, world %s, handicap %s, speed %s, seed %u", GC.getInitCore().getMapScriptName().GetCString(),
-			GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getType(), GC.getHandicapInfo(getHandicapType()).getType(),
-			GC.getGameSpeedInfo(getGameSpeedType()).getType(), uiSeed);
-		gDLL->logMsg("CivProgress.log", szLog);
-		gDLL->logMsg("CivProgress.log", "turn,year,player,civ,leader,hg,alive,era,cities,pop,land,techs,score,power,gold,units,wars,citiesEurasian,citiesAfrican,citiesNewWorld");
-	}
-
-	const TraitTypes eHunterGatherer = (TraitTypes) GC.getInfoTypeForString("TRAIT_HUNTER_GATHERER");
-
-	for (int iI = 0; iI < MAX_PLAYERS; iI++)
-	{
-		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes) iI);
-		if (!kPlayer.isEverAlive())
-		{
-			continue;
-		}
-
-		int aiRegionCities[3] = {0, 0, 0};	// Eurasian, African, New World
-		int iLoop;
-		for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
-		{
-			const int iStyle = pLoopCity->plot()->getBarbarianUnitArtStyle();
-			if (GC.getBarbarianRegionAfricanUnitArtStyle() >= 0 && iStyle == GC.getBarbarianRegionAfricanUnitArtStyle())
-			{
-				aiRegionCities[1]++;
-			}
-			else if (GC.getBarbarianRegionNewWorldUnitArtStyle() >= 0 && iStyle == GC.getBarbarianRegionNewWorldUnitArtStyle())
-			{
-				aiRegionCities[2]++;
-			}
-			else
-			{
-				aiRegionCities[0]++;
-			}
-		}
-
-		int iTechs = 0;
-		for (int iTech = 0; iTech < GC.getNumTechInfos(); iTech++)
-		{
-			if (GET_TEAM(kPlayer.getTeam()).isHasTech((TechTypes) iTech))
-			{
-				iTechs++;
-			}
-		}
-
-		sprintf(szLog, "%d,%d,%d,%s,%s,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d",
-			getGameTurn(), getGameTurnYear(), iI,
-			(kPlayer.getCivilizationType() != NO_CIVILIZATION) ? GC.getCivilizationInfo(kPlayer.getCivilizationType()).getType() : "NONE",
-			(kPlayer.getLeaderType() != NO_LEADER) ? GC.getLeaderHeadInfo(kPlayer.getLeaderType()).getType() : "NONE",
-			(eHunterGatherer != NO_TRAIT && kPlayer.hasTrait(eHunterGatherer)) ? 1 : 0,
-			kPlayer.isAlive() ? 1 : 0, kPlayer.getCurrentEra(), kPlayer.getNumCities(), kPlayer.getTotalPopulation(),
-			kPlayer.getTotalLand(), iTechs, getPlayerScore((PlayerTypes) iI), kPlayer.getPower(), kPlayer.getGold(),
-			kPlayer.getNumUnits(), GET_TEAM(kPlayer.getTeam()).getAtWarCount(false),
-			aiRegionCities[0], aiRegionCities[1], aiRegionCities[2]);
-		gDLL->logMsg("CivProgress.log", szLog);
-	}
-}
-// MOD - END - RI - Civ Progress Log
-
 void CvGame::doTurn()
 {
 	PROFILE_BEGIN("CvGame::doTurn()");
@@ -7958,10 +7875,6 @@ void CvGame::doTurn()
 			reviveActivePlayer();
 		}
 	}
-
-	// MOD - START - RI - Civ Progress Log
-	logCivProgress();
-	// MOD - END - RI - Civ Progress Log
 
 	CvEventReporter::getInstance().endGameTurn(getGameTurn());
 
@@ -10407,15 +10320,6 @@ void CvGame::processVote(const VoteTriggeredData& kData, int iChange)
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                       END                                                  */
 /************************************************************************************************/
-
-			// MOD - START - RI - War economy
-			// Marker for RI_WarEconomy.log: the DECLARE lines that follow on this turn come from this vote.
-			{
-				char szLog[256];
-				sprintf(szLog, "VOTE WAR: turn %d, vote source %d passes war on %S", getGameTurn(), (int)kData.eVoteSource, kPlayer.getCivilizationDescription(0));
-				gDLL->logMsg("RI_WarEconomy.log", szLog);
-			}
-			// MOD - END - RI - War economy
 
 			for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; ++iPlayer)
 			{

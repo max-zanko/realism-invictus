@@ -1103,6 +1103,18 @@ int CyCity::getReligionHappiness(int /*ReligionTypes*/ eReligion)
 	return m_pCity ? m_pCity->getReligionHappiness((ReligionTypes)eReligion) : -1;
 }
 
+// MOD - START - RI - Religion Rework
+int CyCity::getReligionDevotion(int /*ReligionTypes*/ eReligion)
+{
+	return m_pCity ? m_pCity->getReligionDevotion((ReligionTypes)eReligion) : 0;
+}
+
+int CyCity::getReligionResistance()
+{
+	return m_pCity ? m_pCity->getReligionResistance() : 0;
+}
+// MOD - END - RI - Religion Rework
+
 int CyCity::getExtraHappiness()
 {
 	return m_pCity ? m_pCity->getExtraHappiness() : -1;

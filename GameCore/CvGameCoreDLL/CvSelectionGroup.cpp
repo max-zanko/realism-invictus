@@ -677,6 +677,10 @@ CvPlot* CvSelectionGroup::lastMissionPlot()
 		// MOD - START - Inquisition
 		case MISSION_REMOVE_RELIGION:
 		// MOD - END - Inquisition
+		// MOD - START - RI - Religion Rework
+		case MISSION_PUBLISH_THEOLOGY:
+		case MISSION_FOUND_MYSTICAL_SECT:
+		// MOD - END - RI - Religion Rework
 		// MOD - START - Advanced Automations
 /************************************************************************************************/
 /* Afforess	                  Start		 09/19/10                                               */
@@ -942,6 +946,10 @@ void CvSelectionGroup::startMission()
 		// MOD - START - Inquisition
 		case MISSION_REMOVE_RELIGION:
 		// MOD - END - Inquisition
+		// MOD - START - RI - Religion Rework
+		case MISSION_PUBLISH_THEOLOGY:
+		case MISSION_FOUND_MYSTICAL_SECT:
+		// MOD - END - RI - Religion Rework
 			break;
 		// MOD - START - Advanced Automations
 /************************************************************************************************/
@@ -1176,8 +1184,20 @@ void CvSelectionGroup::startMission()
 					break;
 
 				// MOD - START - Inquisition
+				// MOD - START - RI - Religion Rework
+				case MISSION_PUBLISH_THEOLOGY:
+				case MISSION_FOUND_MYSTICAL_SECT:
+					if (pLoopUnit->canonAction(headMissionQueueNode()->m_data.eMissionType == MISSION_PUBLISH_THEOLOGY))
+					{
+						bAction = true;
+					}
+					break;
+				// MOD - END - RI - Religion Rework
+
 				case MISSION_REMOVE_RELIGION:
-					if (pLoopUnit->removeReligion())
+					// MOD - START - RI - Religion Rework: the named faith, or the most vulnerable one
+					if ((headMissionQueueNode()->m_data.iData1 == NO_RELIGION) ? pLoopUnit->removeReligion() : pLoopUnit->removeReligion((ReligionTypes)(headMissionQueueNode()->m_data.iData1)))
+					// MOD - END - RI - Religion Rework
 					{
 						bAction = true;
 					}
@@ -1609,6 +1629,10 @@ bool CvSelectionGroup::continueMission_bulk(int iSteps)
 				// MOD - START - Inquisition
 				case MISSION_REMOVE_RELIGION:
 				// MOD - END - Inquisition
+				// MOD - START - RI - Religion Rework
+				case MISSION_PUBLISH_THEOLOGY:
+				case MISSION_FOUND_MYSTICAL_SECT:
+				// MOD - END - RI - Religion Rework
 				// MOD - START - Advanced Automations
 /************************************************************************************************/
 /* Afforess	                  Start		 09/19/10                                               */
@@ -1715,6 +1739,10 @@ bool CvSelectionGroup::continueMission_bulk(int iSteps)
 			// MOD - START - Inquisition
 			case MISSION_REMOVE_RELIGION:
 			// MOD - END - Inquisition
+			// MOD - START - RI - Religion Rework
+			case MISSION_PUBLISH_THEOLOGY:
+			case MISSION_FOUND_MYSTICAL_SECT:
+			// MOD - END - RI - Religion Rework
 				bDone = true;
 				break;
 			// MOD - START - Advanced Automations
@@ -4368,9 +4396,24 @@ bool CvSelectionGroup::canDoMission(int iMission, int iData1, int iData2, int iF
 			break;
 
 		// MOD - START - Inquisition
-		case MISSION_REMOVE_RELIGION:
-			if (pLoopUnit->canRemoveReligion(pPlot, bTestVisible))
+		// MOD - START - RI - Religion Rework
+		case MISSION_PUBLISH_THEOLOGY:
+		case MISSION_FOUND_MYSTICAL_SECT:
+			if (pLoopUnit->canCanonAction(pPlot, iMission == MISSION_PUBLISH_THEOLOGY, bTestVisible))
 				return true;
+			break;
+		// MOD - END - RI - Religion Rework
+
+		case MISSION_REMOVE_RELIGION:
+			// MOD - START - RI - Religion Rework: a named faith; "most vulnerable" only when there is a choice
+			if (iData1 == NO_RELIGION)
+			{
+				if (pLoopUnit->getNumRemovableReligions(pPlot, bTestVisible) > 1)
+					return true;
+			}
+			else if (iData1 >= 0 && iData1 < GC.getNumReligionInfos() && pLoopUnit->canRemoveReligion(pPlot, (ReligionTypes)iData1, bTestVisible))
+				return true;
+			// MOD - END - RI - Religion Rework
 			break;
 		// MOD - END - Inquisition
 

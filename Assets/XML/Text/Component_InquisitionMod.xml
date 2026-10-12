@@ -22,8 +22,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_REMOVE_RELIGION_HELP</Tag>
-		<English>This order will consume the [COLOR_UNIT_TEXT]Inquisitor[COLOR_REVERT] unit but removes a religion from the target city.</English>
-		<German>Dieser Befehl wird die Einheit [COLOR_UNIT_TEXT]Inquisitor[COLOR_REVERT] aufl&#246;sen, aber die ausgew&#228;hlte Religion aus der Stadt entfernen.</German>
+		<English>This order will consume the [COLOR_UNIT_TEXT]Inquisitor[COLOR_REVERT] unit in an attempt to remove the most vulnerable religion from the target city.</English>
+		<German>Dieser Befehl wird die Einheit [COLOR_UNIT_TEXT]Inquisitor[COLOR_REVERT] aufl&#246;sen, um zu versuchen, die verwundbarste Religion aus der Stadt zu entfernen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_REMOVE_RELIGION</Tag>
@@ -32,13 +32,13 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MEMORY_REMOVED_RELIGION_FROM_CITY</Tag>
-		<English>"You removed a religion from one of our cities"</English>
-		<German>"Sie haben eine Religion aus einer Ihrer St&#228;dte vertrieben"</German>
+		<English>"You persecuted a religion in one of our cities"</English>
+		<German>"Sie haben eine Religion in einer unserer St&#228;dte verfolgt"</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MEMORY_REMOVED_STATE_RELIGION</Tag>
-		<English>"You removed our state religion from a city"</English>
-		<German>"Sie haben Ihre Staatsreligion aus einer Stadt vertrieben"</German>
+		<English>"You persecuted followers of our State religion"</English>
+		<German>"Sie haben Anh&#228;nger unserer Staatsreligion verfolgt"</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_JEWISH_INQUISITOR</Tag>

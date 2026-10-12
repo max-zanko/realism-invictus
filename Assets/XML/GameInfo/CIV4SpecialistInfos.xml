@@ -76,6 +76,9 @@
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
 			</Commerces>
+			<DevotionCommerces>
+				<iCommerce>1</iCommerce>
+			</DevotionCommerces>
 			<iExperience>0</iExperience>
 			<Flavors/>
 			<HotKey/>
@@ -235,6 +238,9 @@
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
 			</Commerces>
+			<DevotionCommerces>
+				<iCommerce>1</iCommerce>
+			</DevotionCommerces>
 			<iExperience>0</iExperience>
 			<Flavors/>
 			<HotKey/>

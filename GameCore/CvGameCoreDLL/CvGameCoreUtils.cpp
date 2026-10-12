@@ -3985,6 +3985,8 @@ void getMissionTypeString(CvWString& szString, MissionTypes eMissionType)
 	case MISSION_WAIT_FOR_TECH: szString = L"MISSION_WAIT_FOR_TECH"; break;
 	// MOD - START - Inquisition
 	case MISSION_REMOVE_RELIGION: szString = L"MISSION_REMOVE_RELIGION"; break;
+	case MISSION_PUBLISH_THEOLOGY: szString = L"MISSION_PUBLISH_THEOLOGY"; break; // MOD - RI - Religion Rework
+	case MISSION_FOUND_MYSTICAL_SECT: szString = L"MISSION_FOUND_MYSTICAL_SECT"; break; // MOD - RI - Religion Rework
 	// MOD - END - Inquisition
 
 	default: szString = CvWString::format(L"UNKOWN_MISSION(%d)", eMissionType); break;
@@ -4652,6 +4654,17 @@ void doPediaLink(std::wstring szLink)
 			return;
 		}
 	}
+
+	// MOD - START - RI - Religion Rework: concept links (e.g. [LINK=CONCEPT_RELIGION_ZEAL])
+	for (int iI = 0; iI < GC.getNumConceptInfos(); iI++)
+	{
+		if (GC.getConceptInfo((ConceptTypes)iI).isMatchForLink(szLink, false))
+		{
+			doPediaAction(CIVILOPEDIA_PAGE_CONCEPT, iI);
+			return;
+		}
+	}
+	// MOD - END - RI - Religion Rework
 }
 
 void doPediaAction(CivilopediaSectionTypes eSection)

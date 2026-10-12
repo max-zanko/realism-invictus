@@ -618,6 +618,7 @@ enum WidgetTypes					// Exposed to Python
 	// MOD - END - RI - Automate espionage weights
 	WIDGET_HELP_RELIGION_TECH, // MOD - RI - Religion Rework: iData1 tech, iData2 RELIGION_TECH_ICON_*
 	WIDGET_HELP_SECULARIZATION, // MOD - RI - Religion Rework
+	WIDGET_HELP_PAGANISM_CITY, // MOD - RI - Religion Rework: the head selected city, while it has no religion
 
 #ifdef _USRDLL
 	NUM_WIDGET_TYPES
@@ -1663,6 +1664,10 @@ enum MissionTypes				// Exposed to Python
 	// MOD - END - Advanced Automations
 	MISSION_FENGAGE,
 	MISSION_AIR_INTERCEPT,
+	// MOD - START - RI - Religion Rework: Great Prophet canon actions (order must match CIV4MissionInfos.xml)
+	MISSION_PUBLISH_THEOLOGY,
+	MISSION_FOUND_MYSTICAL_SECT,
+	// MOD - END - RI - Religion Rework
 #ifdef _USRDLL
 	NUM_MISSION_TYPES
 #endif
@@ -2964,6 +2969,7 @@ enum ActionSubTypes					// Exposed to Python
 	ACTIONSUBTYPE_CONTROL,
 	ACTIONSUBTYPE_AUTOMATE,
 	ACTIONSUBTYPE_MISSION,
+	ACTIONSUBTYPE_RELIGION_REMOVE, // MOD - RI - Religion Rework: an inquisitor's per-religion remove action
 
 #ifdef _USRDLL
 	NUM_ACTIONSUBTYPES

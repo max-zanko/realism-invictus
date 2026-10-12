@@ -507,6 +507,7 @@ void CyInfoPythonInterface1()
 		.def("isStrategic", &CvUnitInfo::isStrategic, "bool ()")		
 		// MOD - START - Inquisition
 		.def("isRemoveNonStateReligion", &CvUnitInfo::isRemoveNonStateReligion, "bool ()")
+		.def("isProphetActions", &CvUnitInfo::isProphetActions, "bool ()") // MOD - RI - Religion Rework
 		// MOD - END - Inquisition
 
 		.def("getUnitMaxSpeed", &CvUnitInfo::getUnitMaxSpeed, "float ()")

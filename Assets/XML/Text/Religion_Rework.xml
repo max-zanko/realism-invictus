@@ -80,23 +80,23 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_LOCAL_STATE_RELIGION_ZEAL</Tag>
-		<English>[ICON_BULLET]%D1%%[ICON_ZEAL] for the state religion in this city</English>
-		<German>[ICON_BULLET]%D1%%[ICON_ZEAL] f&#252;r die Staatsreligion in dieser Stadt</German>
+		<English>[ICON_BULLET]%D1%%[ICON_ZEAL] for the State [ICON_RELIGION] in this city</English>
+		<German>[ICON_BULLET]%D1%%[ICON_ZEAL] f&#252;r die Staatsreligion [ICON_RELIGION] in dieser Stadt</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_LOCAL_STATE_RELIGION_DEVOTION</Tag>
-		<English>[ICON_BULLET]%D1%%[ICON_DEVOTION] for the state religion in this city</English>
-		<German>[ICON_BULLET]%D1%%[ICON_DEVOTION] f&#252;r die Staatsreligion in dieser Stadt</German>
+		<English>[ICON_BULLET]%D1%%[ICON_DEVOTION] for the State [ICON_RELIGION] in this city</English>
+		<German>[ICON_BULLET]%D1%%[ICON_DEVOTION] f&#252;r die Staatsreligion [ICON_RELIGION] in dieser Stadt</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_LOCAL_NONSTATE_RELIGION_ZEAL</Tag>
-		<English>[ICON_BULLET]%D1%%[ICON_ZEAL] for non-state religions in this city</English>
-		<German>[ICON_BULLET]%D1%%[ICON_ZEAL] f&#252;r Nicht-Staatsreligionen in dieser Stadt</German>
+		<English>[ICON_BULLET]%D1%%[ICON_ZEAL] for non-State [ICON_RELIGION] in this city</English>
+		<German>[ICON_BULLET]%D1%%[ICON_ZEAL] f&#252;r Nicht-Staatsreligionen [ICON_RELIGION] in dieser Stadt</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_LOCAL_NONSTATE_RELIGION_DEVOTION</Tag>
-		<English>[ICON_BULLET]%D1%%[ICON_DEVOTION] for non-state religions in this city</English>
-		<German>[ICON_BULLET]%D1%%[ICON_DEVOTION] f&#252;r Nicht-Staatsreligionen in dieser Stadt</German>
+		<English>[ICON_BULLET]%D1%%[ICON_DEVOTION] for non-State [ICON_RELIGION] in this city</English>
+		<German>[ICON_BULLET]%D1%%[ICON_DEVOTION] f&#252;r Nicht-Staatsreligionen [ICON_RELIGION] in dieser Stadt</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_LOCAL_ALL_RELIGION_ZEAL</Tag>
@@ -110,23 +110,23 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_PLAYER_STATE_RELIGION_ZEAL</Tag>
-		<English>[ICON_BULLET]%D1%%[ICON_ZEAL] for the state religion in all your cities</English>
-		<German>[ICON_BULLET]%D1%%[ICON_ZEAL] f&#252;r die Staatsreligion in allen Ihren St&#228;dten</German>
+		<English>[ICON_BULLET]%D1%%[ICON_ZEAL] for the State [ICON_RELIGION] in all your cities</English>
+		<German>[ICON_BULLET]%D1%%[ICON_ZEAL] f&#252;r die Staatsreligion [ICON_RELIGION] in allen Ihren St&#228;dten</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_PLAYER_STATE_RELIGION_DEVOTION</Tag>
-		<English>[ICON_BULLET]%D1%%[ICON_DEVOTION] for the state religion in all your cities</English>
-		<German>[ICON_BULLET]%D1%%[ICON_DEVOTION] f&#252;r die Staatsreligion in allen Ihren St&#228;dten</German>
+		<English>[ICON_BULLET]%D1%%[ICON_DEVOTION] for the State [ICON_RELIGION] in all your cities</English>
+		<German>[ICON_BULLET]%D1%%[ICON_DEVOTION] f&#252;r die Staatsreligion [ICON_RELIGION] in allen Ihren St&#228;dten</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_PLAYER_NONSTATE_RELIGION_ZEAL</Tag>
-		<English>[ICON_BULLET]%D1%%[ICON_ZEAL] for non-state religions in all your cities</English>
-		<German>[ICON_BULLET]%D1%%[ICON_ZEAL] f&#252;r Nicht-Staatsreligionen in allen Ihren St&#228;dten</German>
+		<English>[ICON_BULLET]%D1%%[ICON_ZEAL] for non-State [ICON_RELIGION] in all your cities</English>
+		<German>[ICON_BULLET]%D1%%[ICON_ZEAL] f&#252;r Nicht-Staatsreligionen [ICON_RELIGION] in allen Ihren St&#228;dten</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_PLAYER_NONSTATE_RELIGION_DEVOTION</Tag>
-		<English>[ICON_BULLET]%D1%%[ICON_DEVOTION] for non-state religions in all your cities</English>
-		<German>[ICON_BULLET]%D1%%[ICON_DEVOTION] f&#252;r Nicht-Staatsreligionen in allen Ihren St&#228;dten</German>
+		<English>[ICON_BULLET]%D1%%[ICON_DEVOTION] for non-State [ICON_RELIGION] in all your cities</English>
+		<German>[ICON_BULLET]%D1%%[ICON_DEVOTION] f&#252;r Nicht-Staatsreligionen [ICON_RELIGION] in allen Ihren St&#228;dten</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_PLAYER_ALL_RELIGION_ZEAL</Tag>
@@ -140,48 +140,58 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_STATE_RELIGION_ZEAL</Tag>
-		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%%[ICON_ZEAL] for your state religion</English>
-		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%%[ICON_ZEAL] f&#252;r Ihre Staatsreligion</German>
+		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%%[ICON_ZEAL] for your State [ICON_RELIGION]</English>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%%[ICON_ZEAL] f&#252;r Ihre Staatsreligion [ICON_RELIGION]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_STATE_RELIGION_DEVOTION</Tag>
-		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%%[ICON_DEVOTION] for your state religion</English>
-		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%%[ICON_DEVOTION] f&#252;r Ihre Staatsreligion</German>
+		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%%[ICON_DEVOTION] for your State [ICON_RELIGION]</English>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%%[ICON_DEVOTION] f&#252;r Ihre Staatsreligion [ICON_RELIGION]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_STATE_RELIGION_ZEAL</Tag>
-		<English>[ICON_BULLET]%D1%%[ICON_ZEAL] for the state religion</English>
-		<German>[ICON_BULLET]%D1%%[ICON_ZEAL] f&#252;r die Staatsreligion</German>
+		<English>[ICON_BULLET]%D1%%[ICON_ZEAL] for the State [ICON_RELIGION]</English>
+		<German>[ICON_BULLET]%D1%%[ICON_ZEAL] f&#252;r die Staatsreligion [ICON_RELIGION]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_STATE_RELIGION_DEVOTION</Tag>
-		<English>[ICON_BULLET]%D1%%[ICON_DEVOTION] for the state religion</English>
-		<German>[ICON_BULLET]%D1%%[ICON_DEVOTION] f&#252;r die Staatsreligion</German>
+		<English>[ICON_BULLET]%D1%%[ICON_DEVOTION] for the State [ICON_RELIGION]</English>
+		<German>[ICON_BULLET]%D1%%[ICON_DEVOTION] f&#252;r die Staatsreligion [ICON_RELIGION]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_NONSTATE_RELIGION_ZEAL</Tag>
-		<English>[ICON_BULLET]%D1%%[ICON_ZEAL] for non-state religions</English>
-		<German>[ICON_BULLET]%D1%%[ICON_ZEAL] f&#252;r Nicht-Staatsreligionen</German>
+		<English>[ICON_BULLET]%D1%%[ICON_ZEAL] for non-State [ICON_RELIGION]</English>
+		<German>[ICON_BULLET]%D1%%[ICON_ZEAL] f&#252;r Nicht-Staatsreligionen [ICON_RELIGION]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_NONSTATE_RELIGION_DEVOTION</Tag>
-		<English>[ICON_BULLET]%D1%%[ICON_DEVOTION] for non-state religions</English>
-		<German>[ICON_BULLET]%D1%%[ICON_DEVOTION] f&#252;r Nicht-Staatsreligionen</German>
+		<English>[ICON_BULLET]%D1%%[ICON_DEVOTION] for non-State [ICON_RELIGION]</English>
+		<German>[ICON_BULLET]%D1%%[ICON_DEVOTION] f&#252;r Nicht-Staatsreligionen [ICON_RELIGION]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_RELIGION_BASE_ZEAL</Tag>
-		<English>[ICON_BULLET]%D1[ICON_ZEAL] base Zeal for your state religion</English>
-		<German>[ICON_BULLET]%D1[ICON_ZEAL] Grundwert Eifer f&#252;r Ihre Staatsreligion</German>
+		<English>[ICON_BULLET]%D1[ICON_ZEAL] base Zeal for your State [ICON_RELIGION]</English>
+		<German>[ICON_BULLET]%D1[ICON_ZEAL] Grundwert Eifer f&#252;r Ihre Staatsreligion [ICON_RELIGION]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_RELIGION_BASE_ZEAL_LINKED</Tag>
+		<English>[ICON_BULLET]%D1[ICON_ZEAL] base [LINK=CONCEPT_RELIGION_ZEAL]Zeal[\LINK] for your State [ICON_RELIGION]</English>
+		<German>[ICON_BULLET]%D1[ICON_ZEAL] Grundwert [LINK=CONCEPT_RELIGION_ZEAL]Eifer[\LINK] f&#252;r Ihre Staatsreligion [ICON_RELIGION]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_RELIGION_BASE_DEVOTION</Tag>
-		<English>[ICON_BULLET]%D1[ICON_DEVOTION] base Devotion for your state religion</English>
-		<German>[ICON_BULLET]%D1[ICON_DEVOTION] Grundwert Hingabe f&#252;r Ihre Staatsreligion</German>
+		<English>[ICON_BULLET]%D1[ICON_DEVOTION] base Devotion for your State [ICON_RELIGION]</English>
+		<German>[ICON_BULLET]%D1[ICON_DEVOTION] Grundwert Hingabe f&#252;r Ihre Staatsreligion [ICON_RELIGION]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_RELIGION_BASE_DEVOTION_LINKED</Tag>
+		<English>[ICON_BULLET]%D1[ICON_DEVOTION] base [LINK=CONCEPT_RELIGION_DEVOTION]Devotion[\LINK] for your State [ICON_RELIGION]</English>
+		<German>[ICON_BULLET]%D1[ICON_DEVOTION] Grundwert [LINK=CONCEPT_RELIGION_DEVOTION]Hingabe[\LINK] f&#252;r Ihre Staatsreligion [ICON_RELIGION]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_EMPTY_CITY_RESISTANCE</Tag>
-		<English>[ICON_BULLET]%D1%% resistance of your cities without a religion (not against your state religion)</English>
-		<German>[ICON_BULLET]%D1%% Widerstand Ihrer St&#228;dte ohne Religion (nicht gegen Ihre Staatsreligion)</German>
+		<English>[ICON_BULLET]%D1%% resistance of your cities without a religion (not against your State [ICON_RELIGION])</English>
+		<German>[ICON_BULLET]%D1%% Widerstand Ihrer St&#228;dte ohne Religion (nicht gegen Ihre Staatsreligion [ICON_RELIGION])</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_EMPTY_CITY_PRESSURE</Tag>
@@ -192,6 +202,11 @@
 		<Tag>TXT_KEY_TECH_SECULARIZATION</Tag>
 		<English>[ICON_BULLET]+%d1[ICON_SECULARIZATION] Secularization once every civilization knows it (lowers the [ICON_ZEAL] of all religions)</English>
 		<German>[ICON_BULLET]+%d1[ICON_SECULARIZATION] S&#228;kularisierung, sobald jede Zivilisation sie kennt (senkt den [ICON_ZEAL] aller Religionen)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_SECULARIZATION_LINKED</Tag>
+		<English>[ICON_BULLET]+%d1[ICON_SECULARIZATION] [LINK=CONCEPT_RELIGION_SECULARIZATION]Secularization[\LINK] once every civilization knows it (lowers the [ICON_ZEAL] of all religions)</English>
+		<German>[ICON_BULLET]+%d1[ICON_SECULARIZATION] [LINK=CONCEPT_RELIGION_SECULARIZATION]S&#228;kularisierung[\LINK], sobald jede Zivilisation sie kennt (senkt den [ICON_ZEAL] aller Religionen)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_ATTITUDE_RELIGIOUS_ZEAL</Tag>
@@ -227,6 +242,11 @@
 		<Tag>TXT_KEY_RELIGION_HELP_BASE_STATS</Tag>
 		<English>Base %d1[ICON_ZEAL] Zeal, %d2[ICON_DEVOTION] Devotion</English>
 		<German>Grundwert %d1[ICON_ZEAL] Eifer, %d2[ICON_DEVOTION] Hingabe</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_HELP_BASE_STATS_LINKED</Tag>
+		<English>Base %d1[ICON_ZEAL] [LINK=CONCEPT_RELIGION_ZEAL]Zeal[\LINK], %d2[ICON_DEVOTION] [LINK=CONCEPT_RELIGION_DEVOTION]Devotion[\LINK]</English>
+		<German>Grundwert %d1[ICON_ZEAL] [LINK=CONCEPT_RELIGION_ZEAL]Eifer[\LINK], %d2[ICON_DEVOTION] [LINK=CONCEPT_RELIGION_DEVOTION]Hingabe[\LINK]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RELIGION_HELP_GLOBAL_STATS</Tag>
@@ -285,13 +305,13 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RELIGION_STAT_ZEAL_PLAYER_BASE</Tag>
-		<English>[ICON_BULLET]%D1[ICON_ZEAL] base for your state religion: %s2</English>
-		<German>[ICON_BULLET]%D1[ICON_ZEAL] Grundwert f&#252;r Ihre Staatsreligion: %s2</German>
+		<English>[ICON_BULLET]%D1[ICON_ZEAL] base for your State [ICON_RELIGION]: %s2</English>
+		<German>[ICON_BULLET]%D1[ICON_ZEAL] Grundwert f&#252;r Ihre Staatsreligion [ICON_RELIGION]: %s2</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RELIGION_STAT_DEVOTION_PLAYER_BASE</Tag>
-		<English>[ICON_BULLET]%D1[ICON_DEVOTION] base for your state religion: %s2</English>
-		<German>[ICON_BULLET]%D1[ICON_DEVOTION] Grundwert f&#252;r Ihre Staatsreligion: %s2</German>
+		<English>[ICON_BULLET]%D1[ICON_DEVOTION] base for your State [ICON_RELIGION]: %s2</English>
+		<German>[ICON_BULLET]%D1[ICON_DEVOTION] Grundwert f&#252;r Ihre Staatsreligion [ICON_RELIGION]: %s2</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RELIGION_STAT_PERCENT</Tag>
@@ -340,8 +360,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RELIGION_PART_STATE_RELIGION</Tag>
-		<English>state religion %D1%%</English>
-		<German>Staatsreligion %D1%%</German>
+		<English>State [ICON_RELIGION] %D1%%</English>
+		<German>Staatsreligion [ICON_RELIGION] %D1%%</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RELIGION_PART_POPULATION</Tag>
@@ -420,8 +440,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_RELIGION_ZEAL_PEDIA</Tag>
-		<English>[NEWLINE][TAB][ICON_ZEAL] Zeal is how keen a religion's clergy are to win new followers. It drives the spread of a religion, both naturally along trade routes and through missionaries.[PARAGRAPH:2]Every religion has its own base Zeal: missionary faiths such as Christianity and Islam have a lot, ethnic faiths such as Judaism and Taoism little. Some technologies add to the base Zeal of your state religion. Percentage modifiers from civics, leader traits, buildings, shrines and religious wonders, the holy city and the fervour of a newly founded faith are added together and applied on top. [ICON_SECULARIZATION] Secularization then lowers the result.[PARAGRAPH:2]A religion spreads into a city on its own only when the pressure reaching it exceeds the city's resistance. Pressure is the strongest Zeal of a connected city practising the religion, weakened by distance and by borders; resistance is a base value plus the [ICON_DEVOTION] Devotion of every religion already there. A missionary carries its civilization's Zeal: it always succeeds once its pressure reaches the city's resistance, and otherwise succeeds in proportion. Some buildings, such as monasteries, need enough Zeal in the city to be built.[PARAGRAPH:2]Zeal also makes a religion troublesome for rulers who do not share it. In each city, every religion other than the state religion causes 1 [ICON_UNHAPPY] unhappy citizen for each 50 Zeal it has above the state religion's Zeal in that city (0 if the state religion is absent there). Without a state religion, every religion is measured against 100 instead. Raising the state religion's Zeal in a city - with temples, cathedrals and the like - quiets its minorities. The happiness of state and non-state religions from civics applies on top.[PARAGRAPH:2]Shrines earn more where their faith is zealous: a shrine's income is multiplied by its owner's Zeal for that religion (empire-wide, before a city's own modifiers) and divided by 100, so missionary faiths draw more pilgrims than ethnic ones.</English>
-		<German>[NEWLINE][TAB][ICON_ZEAL] Eifer beschreibt, wie sehr sich die Geistlichen einer Religion um neue Anh&#228;nger bem&#252;hen. Er treibt die Ausbreitung einer Religion an, sowohl von selbst entlang der Handelswege als auch durch Missionare.[PARAGRAPH:2]Jede Religion hat ihren eigenen Grundwert an Eifer: Missionarische Glauben wie Christentum und Islam haben viel davon, ethnische Glauben wie Judentum und Taoismus wenig. Einige Technologien erh&#246;hen den Grundwert Ihrer Staatsreligion. Prozentuale Modifikatoren durch Staatsformen, Herrschereigenschaften, Geb&#228;ude, Schreine und religi&#246;se Wunder, die Heilige Stadt und den Eifer eines neu gegr&#252;ndeten Glaubens werden addiert und darauf angewandt. Die [ICON_SECULARIZATION] S&#228;kularisierung senkt das Ergebnis anschlie&#223;end.[PARAGRAPH:2]Eine Religion breitet sich nur dann von selbst in eine Stadt aus, wenn der Druck, der sie erreicht, den Widerstand der Stadt &#252;bersteigt. Der Druck ist der st&#228;rkste Eifer einer verbundenen Stadt mit dieser Religion, geschw&#228;cht durch Entfernung und Grenzen; der Widerstand ist ein Grundwert plus die [ICON_DEVOTION] Hingabe aller Religionen, die bereits dort sind. Ein Missionar tr&#228;gt den Eifer seiner Zivilisation: Er hat sicher Erfolg, sobald sein Druck den Widerstand der Stadt erreicht, sonst anteilig. Einige Geb&#228;ude, etwa Kl&#246;ster, erfordern genug Eifer in der Stadt.[PARAGRAPH:2]Eifer macht eine Religion auch f&#252;r Herrscher unbequem, die sie nicht teilen. In jeder Stadt verursacht jede Religion au&#223;er der Staatsreligion 1 [ICON_UNHAPPY] unzufriedenen B&#252;rger je 50 Eifer, den sie &#252;ber dem Eifer der Staatsreligion in dieser Stadt hat (0, wenn die Staatsreligion dort fehlt). Ohne Staatsreligion wird jede Religion stattdessen an 100 gemessen. Mehr Eifer der Staatsreligion in einer Stadt - durch Tempel, Kathedralen und dergleichen - beruhigt ihre Minderheiten. Die Zufriedenheit durch Staats- und Nicht-Staatsreligionen aus Staatsformen gilt zus&#228;tzlich.[PARAGRAPH:2]Schreine bringen mehr ein, wo ihr Glaube eifrig ist: Das Einkommen eines Schreins wird mit dem Eifer seines Besitzers f&#252;r diese Religion (reichsweit, ohne die Modifikatoren der Stadt) multipliziert und durch 100 geteilt, sodass missionarische Glauben mehr Pilger anziehen als ethnische.</German>
+		<English>[NEWLINE][TAB][ICON_ZEAL] Zeal is how keen a religion's clergy are to win new followers. It drives the spread of a religion, both naturally along trade routes and through missionaries.[PARAGRAPH:2]Every religion has its own base Zeal: missionary faiths such as Christianity and Islam have a lot, ethnic faiths such as Judaism and Taoism little. Some technologies add to the base Zeal of your state religion. Percentage modifiers from civics, leader traits, buildings, shrines and religious wonders, the holy city and the fervour of a newly founded faith are added together and applied on top. [ICON_SECULARIZATION] [LINK=CONCEPT_RELIGION_SECULARIZATION]Secularization[\LINK] then lowers the result.[PARAGRAPH:2]A religion spreads into a city on its own only when the pressure reaching it exceeds the city's resistance. Pressure is the strongest Zeal of a connected city practising the religion, weakened by distance and by borders; resistance is a base value plus the [ICON_DEVOTION] [LINK=CONCEPT_RELIGION_DEVOTION]Devotion[\LINK] of every religion already there. A missionary carries its civilization's Zeal: it always succeeds once its pressure reaches the city's resistance, and otherwise succeeds in proportion. Some buildings, such as monasteries, need enough Zeal in the city to be built.[PARAGRAPH:2]Zeal also makes a religion troublesome for rulers who do not share it. In each city, every religion other than the state religion causes 1 [ICON_UNHAPPY] unhappy citizen for each 50 Zeal it has above the state religion's Zeal in that city (0 if the state religion is absent there). Without a state religion, every religion is measured against 100 instead. Raising the state religion's Zeal in a city - with temples, cathedrals and the like - quiets its minorities. The happiness of state and non-state religions from civics applies on top.[PARAGRAPH:2]Shrines earn more where their faith is zealous: a shrine's income is multiplied by its owner's Zeal for that religion (empire-wide, before a city's own modifiers) and divided by 100, so missionary faiths draw more pilgrims than ethnic ones.</English>
+		<German>[NEWLINE][TAB][ICON_ZEAL] Eifer beschreibt, wie sehr sich die Geistlichen einer Religion um neue Anh&#228;nger bem&#252;hen. Er treibt die Ausbreitung einer Religion an, sowohl von selbst entlang der Handelswege als auch durch Missionare.[PARAGRAPH:2]Jede Religion hat ihren eigenen Grundwert an Eifer: Missionarische Glauben wie Christentum und Islam haben viel davon, ethnische Glauben wie Judentum und Taoismus wenig. Einige Technologien erh&#246;hen den Grundwert Ihrer Staatsreligion. Prozentuale Modifikatoren durch Staatsformen, Herrschereigenschaften, Geb&#228;ude, Schreine und religi&#246;se Wunder, die Heilige Stadt und den Eifer eines neu gegr&#252;ndeten Glaubens werden addiert und darauf angewandt. Die [ICON_SECULARIZATION] [LINK=CONCEPT_RELIGION_SECULARIZATION]S&#228;kularisierung[\LINK] senkt das Ergebnis anschlie&#223;end.[PARAGRAPH:2]Eine Religion breitet sich nur dann von selbst in eine Stadt aus, wenn der Druck, der sie erreicht, den Widerstand der Stadt &#252;bersteigt. Der Druck ist der st&#228;rkste Eifer einer verbundenen Stadt mit dieser Religion, geschw&#228;cht durch Entfernung und Grenzen; der Widerstand ist ein Grundwert plus die [ICON_DEVOTION] [LINK=CONCEPT_RELIGION_DEVOTION]Hingabe[\LINK] aller Religionen, die bereits dort sind. Ein Missionar tr&#228;gt den Eifer seiner Zivilisation: Er hat sicher Erfolg, sobald sein Druck den Widerstand der Stadt erreicht, sonst anteilig. Einige Geb&#228;ude, etwa Kl&#246;ster, erfordern genug Eifer in der Stadt.[PARAGRAPH:2]Eifer macht eine Religion auch f&#252;r Herrscher unbequem, die sie nicht teilen. In jeder Stadt verursacht jede Religion au&#223;er der Staatsreligion 1 [ICON_UNHAPPY] unzufriedenen B&#252;rger je 50 Eifer, den sie &#252;ber dem Eifer der Staatsreligion in dieser Stadt hat (0, wenn die Staatsreligion dort fehlt). Ohne Staatsreligion wird jede Religion stattdessen an 100 gemessen. Mehr Eifer der Staatsreligion in einer Stadt - durch Tempel, Kathedralen und dergleichen - beruhigt ihre Minderheiten. Die Zufriedenheit durch Staats- und Nicht-Staatsreligionen aus Staatsformen gilt zus&#228;tzlich.[PARAGRAPH:2]Schreine bringen mehr ein, wo ihr Glaube eifrig ist: Das Einkommen eines Schreins wird mit dem Eifer seines Besitzers f&#252;r diese Religion (reichsweit, ohne die Modifikatoren der Stadt) multipliziert und durch 100 geteilt, sodass missionarische Glauben mehr Pilger anziehen als ethnische.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_RELIGION_DEVOTION</Tag>
@@ -430,8 +450,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_RELIGION_DEVOTION_PEDIA</Tag>
-		<English>[NEWLINE][TAB][ICON_DEVOTION] Devotion is how firmly a religion is held in daily practice. It keeps a city's faiths in place: a city's resistance to a new religion is a base value plus the Devotion of every religion already there.[PARAGRAPH:2]Every religion has its own base Devotion; ethnic faiths hold their followers more firmly than missionary ones. Some technologies add to the base Devotion of your state religion. Percentage modifiers from civics, leader traits, buildings, shrines and religious wonders, the holy city, being the state religion, the city's population and how long the religion has been established there are added together and applied on top. [ICON_SECULARIZATION] Secularization does not lower Devotion.[PARAGRAPH:2]Devotion also decides how well a faith weathers a religion shock: when a new religion is founded nearby, the chance that it drives out an existing faith falls as that faith's Devotion rises.[PARAGRAPH:2]Devotion also adds culture to a religion's buildings: at 200 Devotion of their religion in the city, temples, monasteries and other religious buildings that produce culture of their own gain +1 [ICON_CULTURE], and +1 more for every further 50 Devotion, up to double their own culture. Low Devotion never takes culture away.</English>
-		<German>[NEWLINE][TAB][ICON_DEVOTION] Hingabe beschreibt, wie fest eine Religion im t&#228;glichen Leben verankert ist. Sie h&#228;lt die Religionen einer Stadt an ihrem Platz: Der Widerstand einer Stadt gegen eine neue Religion ist ein Grundwert plus die Hingabe aller Religionen, die bereits dort sind.[PARAGRAPH:2]Jede Religion hat ihren eigenen Grundwert an Hingabe; ethnische Glauben binden ihre Anh&#228;nger fester als missionarische. Einige Technologien erh&#246;hen den Grundwert Ihrer Staatsreligion. Prozentuale Modifikatoren durch Staatsformen, Herrschereigenschaften, Geb&#228;ude, Schreine und religi&#246;se Wunder, die Heilige Stadt, den Status als Staatsreligion, die Bev&#246;lkerung der Stadt und die Dauer, seit der die Religion dort etabliert ist, werden addiert und darauf angewandt. Die [ICON_SECULARIZATION] S&#228;kularisierung senkt die Hingabe nicht.[PARAGRAPH:2]Die Hingabe entscheidet auch, wie gut ein Glaube einen religi&#246;sen Schock &#252;bersteht: Wird in der N&#228;he eine neue Religion gegr&#252;ndet, sinkt die Chance, dass sie einen bestehenden Glauben verdr&#228;ngt, je h&#246;her dessen Hingabe ist.[PARAGRAPH:2]Hingabe verleiht den Geb&#228;uden einer Religion au&#223;erdem Kultur: Ab 200 Hingabe ihrer Religion in der Stadt erhalten Tempel, Kl&#246;ster und andere religi&#246;se Geb&#228;ude, die selbst Kultur erzeugen, +1 [ICON_CULTURE] und je weitere 50 Hingabe +1 mehr, bis zum Doppelten ihrer eigenen Kultur. Geringe Hingabe nimmt nie Kultur weg.</German>
+		<English>[NEWLINE][TAB][ICON_DEVOTION] Devotion is how firmly a religion is held in daily practice. It keeps a city's faiths in place: a city's resistance to a new religion is a base value plus the Devotion of every religion already there.[PARAGRAPH:2]Every religion has its own base Devotion; ethnic faiths hold their followers more firmly than missionary ones. Some technologies add to the base Devotion of your state religion. Percentage modifiers from civics, leader traits, buildings, shrines and religious wonders, the holy city, being the state religion, the city's population and how long the religion has been established there are added together and applied on top. [ICON_SECULARIZATION] [LINK=CONCEPT_RELIGION_SECULARIZATION]Secularization[\LINK] does not lower Devotion.[PARAGRAPH:2]Devotion also decides how well a faith weathers a religion shock: when a new religion is founded nearby, the chance that it drives out an existing faith falls as that faith's Devotion rises.[PARAGRAPH:2]Devotion also adds culture to a religion's buildings: at 200 Devotion of their religion in the city, temples, monasteries and other religious buildings that produce culture of their own gain +1 [ICON_CULTURE], and +1 more for every further 50 Devotion, up to double their own culture. Low Devotion never takes culture away.[PARAGRAPH:2]Missionaries and inquisitors dent the Devotion of the faiths they strike, and a dented faith may lapse through [LINK=CONCEPT_RELIGION_APOSTASY]Apostasy[\LINK].</English>
+		<German>[NEWLINE][TAB][ICON_DEVOTION] Hingabe beschreibt, wie fest eine Religion im t&#228;glichen Leben verankert ist. Sie h&#228;lt die Religionen einer Stadt an ihrem Platz: Der Widerstand einer Stadt gegen eine neue Religion ist ein Grundwert plus die Hingabe aller Religionen, die bereits dort sind.[PARAGRAPH:2]Jede Religion hat ihren eigenen Grundwert an Hingabe; ethnische Glauben binden ihre Anh&#228;nger fester als missionarische. Einige Technologien erh&#246;hen den Grundwert Ihrer Staatsreligion. Prozentuale Modifikatoren durch Staatsformen, Herrschereigenschaften, Geb&#228;ude, Schreine und religi&#246;se Wunder, die Heilige Stadt, den Status als Staatsreligion, die Bev&#246;lkerung der Stadt und die Dauer, seit der die Religion dort etabliert ist, werden addiert und darauf angewandt. Die [ICON_SECULARIZATION] [LINK=CONCEPT_RELIGION_SECULARIZATION]S&#228;kularisierung[\LINK] senkt die Hingabe nicht.[PARAGRAPH:2]Die Hingabe entscheidet auch, wie gut ein Glaube einen religi&#246;sen Schock &#252;bersteht: Wird in der N&#228;he eine neue Religion gegr&#252;ndet, sinkt die Chance, dass sie einen bestehenden Glauben verdr&#228;ngt, je h&#246;her dessen Hingabe ist.[PARAGRAPH:2]Hingabe verleiht den Geb&#228;uden einer Religion au&#223;erdem Kultur: Ab 200 Hingabe ihrer Religion in der Stadt erhalten Tempel, Kl&#246;ster und andere religi&#246;se Geb&#228;ude, die selbst Kultur erzeugen, +1 [ICON_CULTURE] und je weitere 50 Hingabe +1 mehr, bis zum Doppelten ihrer eigenen Kultur. Geringe Hingabe nimmt nie Kultur weg.[PARAGRAPH:2]Missionare und Inquisitoren schm&#228;lern die Hingabe der Glauben, die sie treffen, und ein geschw&#228;chter Glaube kann durch [LINK=CONCEPT_RELIGION_APOSTASY]Glaubensabfall[\LINK] erl&#246;schen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_RELIGION_SECULARIZATION</Tag>
@@ -440,17 +460,187 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_RELIGION_SECULARIZATION_PEDIA</Tag>
-		<English>[NEWLINE][TAB][ICON_SECULARIZATION] Secularization measures how far the world has turned away from organised religion. It rises from 0 to 100 as civilizations learn secular ideas such as Humanist Thought and Enlightenment Philosophy; each adds its share in proportion to how many civilizations know it. The religion advisor shows the current level.[PARAGRAPH:2]Secularization lowers the [ICON_ZEAL] Zeal of every religion, by up to 80%% at 100. It does not affect [ICON_DEVOTION] Devotion: faiths keep their followers but win few new ones. Religions spread less on their own, missionaries succeed less often, and buildings that need Zeal in the city, such as monasteries, may no longer be buildable where a faith's Zeal is low. Buildings already standing keep working.</English>
-		<German>[NEWLINE][TAB][ICON_SECULARIZATION] Die S&#228;kularisierung misst, wie weit sich die Welt von der organisierten Religion abgewandt hat. Sie steigt von 0 auf 100, wenn Zivilisationen s&#228;kulare Ideen wie Humanistisches Denken und Aufkl&#228;rung erlernen; jede tr&#228;gt ihren Anteil bei, je nachdem, wie viele Zivilisationen sie kennen. Der Religionsberater zeigt den aktuellen Stand.[PARAGRAPH:2]Die S&#228;kularisierung senkt den [ICON_ZEAL] Eifer aller Religionen, bei 100 um bis zu 80%%. Die [ICON_DEVOTION] Hingabe bleibt unber&#252;hrt: Glauben behalten ihre Anh&#228;nger, gewinnen aber kaum neue. Religionen breiten sich seltener von selbst aus, Missionare haben seltener Erfolg, und Geb&#228;ude, die Eifer in der Stadt erfordern, etwa Kl&#246;ster, lassen sich dort, wo der Eifer eines Glaubens gering ist, wom&#246;glich nicht mehr errichten. Bestehende Geb&#228;ude wirken weiter.</German>
+		<English>[NEWLINE][TAB][ICON_SECULARIZATION] Secularization measures how far the world has turned away from organised religion. It rises from 0 to 100 as civilizations learn secular ideas such as Humanist Thought and Enlightenment Philosophy; each adds its share in proportion to how many civilizations know it. The religion advisor shows the current level.[PARAGRAPH:2]Secularization lowers the [ICON_ZEAL] [LINK=CONCEPT_RELIGION_ZEAL]Zeal[\LINK] of every religion, by up to 80%% at 100. It does not affect [ICON_DEVOTION] [LINK=CONCEPT_RELIGION_DEVOTION]Devotion[\LINK]: faiths keep their followers but win few new ones. Religions spread less on their own, missionaries succeed less often, and buildings that need [LINK=CONCEPT_RELIGION_ZEAL]Zeal[\LINK] in the city, such as monasteries, may no longer be buildable where a faith's [LINK=CONCEPT_RELIGION_ZEAL]Zeal[\LINK] is low. Buildings already standing keep working.</English>
+		<German>[NEWLINE][TAB][ICON_SECULARIZATION] Die S&#228;kularisierung misst, wie weit sich die Welt von der organisierten Religion abgewandt hat. Sie steigt von 0 auf 100, wenn Zivilisationen s&#228;kulare Ideen wie Humanistisches Denken und Aufkl&#228;rung erlernen; jede tr&#228;gt ihren Anteil bei, je nachdem, wie viele Zivilisationen sie kennen. Der Religionsberater zeigt den aktuellen Stand.[PARAGRAPH:2]Die S&#228;kularisierung senkt den [ICON_ZEAL] [LINK=CONCEPT_RELIGION_ZEAL]Eifer[\LINK] aller Religionen, bei 100 um bis zu 80%%. Die [ICON_DEVOTION] [LINK=CONCEPT_RELIGION_DEVOTION]Hingabe[\LINK] bleibt unber&#252;hrt: Glauben behalten ihre Anh&#228;nger, gewinnen aber kaum neue. Religionen breiten sich seltener von selbst aus, Missionare haben seltener Erfolg, und Geb&#228;ude, die [LINK=CONCEPT_RELIGION_ZEAL]Eifer[\LINK] in der Stadt erfordern, etwa Kl&#246;ster, lassen sich dort, wo der [LINK=CONCEPT_RELIGION_ZEAL]Eifer[\LINK] eines Glaubens gering ist, wom&#246;glich nicht mehr errichten. Bestehende Geb&#228;ude wirken weiter.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ANGER_RELIGION_ZEAL</Tag>
-		<English>+%d1_Change[ICON_UNHAPPY]: %F2_RelIcon zealous minority (%d3[ICON_ZEAL] vs %d4[ICON_ZEAL] of your state religion here)</English>
-		<German>+%d1_Change[ICON_UNHAPPY]: %F2_RelIcon eifrige Minderheit (%d3[ICON_ZEAL] gegen %d4[ICON_ZEAL] Ihrer Staatsreligion hier)</German>
+		<English>+%d1_Change[ICON_UNHAPPY]: %F2_RelIcon zealous minority (%d3[ICON_ZEAL] vs %d4[ICON_ZEAL] of your State [ICON_RELIGION] here)</English>
+		<German>+%d1_Change[ICON_UNHAPPY]: %F2_RelIcon eifrige Minderheit (%d3[ICON_ZEAL] gegen %d4[ICON_ZEAL] Ihrer Staatsreligion [ICON_RELIGION] hier)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ANGER_RELIGION_ZEAL_BASELINE</Tag>
-		<English>+%d1_Change[ICON_UNHAPPY]: %F2_RelIcon zealous faith (%d3[ICON_ZEAL] vs %d4[ICON_ZEAL] without a state religion)</English>
-		<German>+%d1_Change[ICON_UNHAPPY]: %F2_RelIcon eifriger Glaube (%d3[ICON_ZEAL] gegen %d4[ICON_ZEAL] ohne Staatsreligion)</German>
+		<English>+%d1_Change[ICON_UNHAPPY]: %F2_RelIcon zealous faith (%d3[ICON_ZEAL] vs %d4[ICON_ZEAL] without a State [ICON_RELIGION])</English>
+		<German>+%d1_Change[ICON_UNHAPPY]: %F2_RelIcon eifriger Glaube (%d3[ICON_ZEAL] gegen %d4[ICON_ZEAL] ohne Staatsreligion [ICON_RELIGION])</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_PANE_ZEAL</Tag>
+		<English>Zeal</English>
+		<German>Eifer</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_UNIT_ZEAL</Tag>
+		<English>%d1[ICON_ZEAL]</English>
+		<German>%d1[ICON_ZEAL]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_PAGAN_CITY_TITLE</Tag>
+		<English>Pagan Faith</English>
+		<German>Heidnischer Glaube</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_PAGAN_CITY_NONE</Tag>
+		<English>No organised religion has taken hold here yet.</English>
+		<German>Hier hat noch keine organisierte Religion Fu&#223; gefasst.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_PAGAN_CITY_RESISTANCE</Tag>
+		<English>[ICON_BULLET]Resistance to a first religion: %d1</English>
+		<German>[ICON_BULLET]Widerstand gegen eine erste Religion: %d1</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_PAGAN_CITY_RESISTANCE_MOD</Tag>
+		<English>[ICON_BULLET]Resistance to a first religion: %d1 (base %d2, %D3%% from pagan traditions; your State [ICON_RELIGION] faces only %d2)</English>
+		<German>[ICON_BULLET]Widerstand gegen eine erste Religion: %d1 (Grundwert %d2, %D3%% durch heidnische Traditionen; Ihre Staatsreligion [ICON_RELIGION] trifft nur auf %d2)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_PAGAN_CITY_PRESSURE</Tag>
+		<English>[ICON_BULLET]%D1%% religious pressure from your cities into cities without a religion</English>
+		<German>[ICON_BULLET]%D1%% religi&#246;ser Druck Ihrer St&#228;dte auf St&#228;dte ohne Religion</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_PAGAN_CITY_INCOMING</Tag>
+		<English>Religions reaching this city:</English>
+		<German>Religionen, die diese Stadt erreichen:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_PAGAN_CITY_CHANCE</Tag>
+		<English>[ICON_BULLET]%F1_RelIcon %s2%% per turn</English>
+		<German>[ICON_BULLET]%F1_RelIcon %s2%% pro Runde</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_PAGAN_CITY_SHORT</Tag>
+		<English>[ICON_BULLET]%F1_RelIcon needs %d2 more pressure</English>
+		<German>[ICON_BULLET]%F1_RelIcon braucht %d2 mehr Druck</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_RELIGION_APOSTASY</Tag>
+		<English>Apostasy</English>
+		<German>Glaubensabfall</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_RELIGION_APOSTASY_PEDIA</Tag>
+		<English>[NEWLINE][TAB]Apostasy is the quiet loss of a faith whose followers have been shaken. Missionaries and inquisitors dent the [ICON_DEVOTION] [LINK=CONCEPT_RELIGION_DEVOTION]Devotion[\LINK] of the religions they strike, whether they succeed or not.[PARAGRAPH:2]A missionary takes half its pressure in Devotion from every religion already in the city. An inquisitor targets one religion and succeeds with a chance of its strength divided by its strength plus that religion's Devotion in the city. Its strength is three times the [ICON_ZEAL] [LINK=CONCEPT_RELIGION_ZEAL]Zeal[\LINK] of its own religion: your Zeal if that is your state religion, otherwise the religion's worldwide Zeal. If it fails, it takes half its strength in Devotion from its target. Dents fade gradually, more slowly on slower game speeds.[PARAGRAPH:2]While a religion is dented, it may lapse: each turn the chance is 10%% times the Devotion it has lost, divided by the Devotion it would have undented. A religion never lapses in its holy city or where it is the owner's state religion. The city's religion tooltip shows the dent and the current risk.[PARAGRAPH:2]Inquisition has a price. Every attempt, successful or not, makes 1 [ICON_UNHAPPY] citizen of that city unhappy for 10 turns (longer on slower game speeds), and repeated attempts add up. A foreign city's owner, and every civilization whose state religion is the persecuted faith, will remember it.</English>
+		<German>[NEWLINE][TAB]Der Glaubensabfall ist der stille Verlust eines Glaubens, dessen Anh&#228;nger ersch&#252;ttert wurden. Missionare und Inquisitoren schm&#228;lern die [ICON_DEVOTION] [LINK=CONCEPT_RELIGION_DEVOTION]Hingabe[\LINK] der Religionen, die sie treffen, ob sie Erfolg haben oder nicht.[PARAGRAPH:2]Ein Missionar nimmt jeder Religion, die bereits in der Stadt ist, die H&#228;lfte seines Drucks an Hingabe. Ein Inquisitor zielt auf eine Religion und hat Erfolg mit einer Chance von seiner St&#228;rke geteilt durch seine St&#228;rke plus die Hingabe dieser Religion in der Stadt. Seine St&#228;rke ist das Dreifache des [ICON_ZEAL] [LINK=CONCEPT_RELIGION_ZEAL]Eifers[\LINK] seiner eigenen Religion: Ihr Eifer, wenn sie Ihre Staatsreligion ist, sonst der weltweite Eifer der Religion. Scheitert er, nimmt er seinem Ziel die H&#228;lfte seiner St&#228;rke an Hingabe. Diese Einbu&#223;en schwinden allm&#228;hlich, bei langsameren Spielgeschwindigkeiten langsamer.[PARAGRAPH:2]Solange eine Religion geschw&#228;cht ist, kann sie erl&#246;schen: Die Chance pro Runde ist 10%% mal die verlorene Hingabe, geteilt durch die Hingabe, die sie ungeschw&#228;cht h&#228;tte. In ihrer Heiligen Stadt und als Staatsreligion des Besitzers erlischt eine Religion nie. Der Religions-Tooltip der Stadt zeigt die Einbu&#223;e und das aktuelle Risiko.[PARAGRAPH:2]Die Inquisition hat ihren Preis. Jeder Versuch, ob erfolgreich oder nicht, macht 1 [ICON_UNHAPPY] B&#252;rger dieser Stadt f&#252;r 10 Runden unzufrieden (bei langsameren Spielgeschwindigkeiten l&#228;nger), und wiederholte Versuche summieren sich. Der Besitzer einer fremden Stadt und jede Zivilisation, deren Staatsreligion der verfolgte Glaube ist, werden sich daran erinnern.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_APOSTASY_LAPSED</Tag>
+		<English>Apostasy in %s2_CityName: %s1_Religion has lapsed there.</English>
+		<German>Glaubensabfall in %s2_CityName: %s1_Religion ist dort erloschen.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_DEVOTION_DENT</Tag>
+		<English>[ICON_BULLET]-%d1[ICON_DEVOTION] shaken by missions (fading)</English>
+		<German>[ICON_BULLET]-%d1[ICON_DEVOTION] durch Missionen ersch&#252;ttert (schwindet)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_APOSTASY_CHANCE</Tag>
+		<English>[ICON_BULLET]Apostasy risk: %s1%% per turn</English>
+		<German>[ICON_BULLET]Risiko des Glaubensabfalls: %s1%% pro Runde</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_MISSIONARY_DENT</Tag>
+		<English>[ICON_BULLET]Success or not, takes %d1[ICON_DEVOTION] from each faith already here (fades)</English>
+		<German>[ICON_BULLET]Nimmt mit oder ohne Erfolg jedem Glauben hier %d1[ICON_DEVOTION] (schwindet)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_INQUISITION_CHANCE</Tag>
+		<English>Remove %F1_RelIcon: %d2%% chance (strength %d3 vs %d4[ICON_DEVOTION])</English>
+		<German>%F1_RelIcon entfernen: %d2%% Chance (St&#228;rke %d3 gegen %d4[ICON_DEVOTION])</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_INQUISITION_MOST_VULNERABLE</Tag>
+		<English> - most vulnerable</English>
+		<German> - am verwundbarsten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_INQUISITION_STRENGTH</Tag>
+		<English>[ICON_BULLET]Strength %d1 = %d2[ICON_ZEAL] of your %s3 &#215; %d4%%</English>
+		<German>[ICON_BULLET]St&#228;rke %d1 = %d2[ICON_ZEAL] Ihres %s3 &#215; %d4%%</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_INQUISITION_STRENGTH_WORLD</Tag>
+		<English>[ICON_BULLET]Strength %d1 = %d2[ICON_ZEAL] of %s3 worldwide (not your State [ICON_RELIGION]) &#215; %d4%%</English>
+		<German>[ICON_BULLET]St&#228;rke %d1 = %d2[ICON_ZEAL] von %s3 weltweit (nicht Ihre Staatsreligion [ICON_RELIGION]) &#215; %d4%%</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_INQUISITION_RULE</Tag>
+		<English>[ICON_BULLET]Chance = strength / (strength + Devotion of the target)</English>
+		<German>[ICON_BULLET]Chance = St&#228;rke / (St&#228;rke + Hingabe des Ziels)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_INQUISITION_COST</Tag>
+		<English>[ICON_BULLET]Every attempt: +1[ICON_UNHAPPY] here for %d1 turns (stacks); angers a foreign owner and the faith's followers; failure takes %d2[ICON_DEVOTION] from the target</English>
+		<German>[ICON_BULLET]Jeder Versuch: +1[ICON_UNHAPPY] hier f&#252;r %d1 Runden (summiert sich); ver&#228;rgert einen fremden Besitzer und die Anh&#228;nger des Glaubens; ein Fehlschlag nimmt dem Ziel %d2[ICON_DEVOTION]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ANGER_RELIGIOUS_PERSECUTION</Tag>
+		<English>+%d1_Change[ICON_UNHAPPY]: religious persecution</English>
+		<German>+%d1_Change[ICON_UNHAPPY]: religi&#246;se Verfolgung</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_PUBLISH_THEOLOGY</Tag>
+		<English>Publish a Theological Work</English>
+		<German>Theologisches Werk ver&#246;ffentlichen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_PUBLISH_THEOLOGY_HELP</Tag>
+		<English>Consumes the Great Prophet. Raises the base [ICON_ZEAL] Zeal and lowers the base [ICON_DEVOTION] Devotion of your State religion, for every civilization that holds it.</English>
+		<German>Verbraucht den Gro&#223;en Propheten. Erh&#246;ht den Grundwert [ICON_ZEAL] Eifer und senkt den Grundwert [ICON_DEVOTION] Hingabe Ihrer Staatsreligion, f&#252;r jede Zivilisation, die ihr anh&#228;ngt.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_FOUND_MYSTICAL_SECT</Tag>
+		<English>Found a Mystical Sect</English>
+		<German>Mystische Sekte gr&#252;nden</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_FOUND_MYSTICAL_SECT_HELP</Tag>
+		<English>Consumes the Great Prophet. Raises the base [ICON_DEVOTION] Devotion and lowers the base [ICON_ZEAL] Zeal of your State religion, for every civilization that holds it.</English>
+		<German>Verbraucht den Gro&#223;en Propheten. Erh&#246;ht den Grundwert [ICON_DEVOTION] Hingabe und senkt den Grundwert [ICON_ZEAL] Eifer Ihrer Staatsreligion, f&#252;r jede Zivilisation, die ihr anh&#228;ngt.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_CANON_ACTION_HELP</Tag>
+		<English>[ICON_BULLET]%s1 base values: %d2[ICON_ZEAL] -&gt; %d3[ICON_ZEAL], %d4[ICON_DEVOTION] -&gt; %d5[ICON_DEVOTION] (held by %d6 civilizations)</English>
+		<German>[ICON_BULLET]Grundwerte von %s1: %d2[ICON_ZEAL] -&gt; %d3[ICON_ZEAL], %d4[ICON_DEVOTION] -&gt; %d5[ICON_DEVOTION] (bei %d6 Zivilisationen)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_CANON_ACTION_ZEAL</Tag>
+		<English>[ICON_BULLET]Zeal your missionaries carry: %d1[ICON_ZEAL] -&gt; %d2[ICON_ZEAL]</English>
+		<German>[ICON_BULLET]Eifer Ihrer Missionare: %d1[ICON_ZEAL] -&gt; %d2[ICON_ZEAL]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_CANON_THEOLOGY_DONE</Tag>
+		<English>%s1 published a theological work: the base values of %s2 are now %d3[ICON_ZEAL] (was %d4) and %d5[ICON_DEVOTION] (was %d6).</English>
+		<German>%s1 hat ein theologisches Werk ver&#246;ffentlicht: Die Grundwerte von %s2 betragen nun %d3[ICON_ZEAL] (vorher %d4) und %d5[ICON_DEVOTION] (vorher %d6).</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_CANON_MYSTIC_DONE</Tag>
+		<English>%s1 founded a mystical sect: the base values of %s2 are now %d3[ICON_ZEAL] (was %d4) and %d5[ICON_DEVOTION] (was %d6).</English>
+		<German>%s1 hat eine mystische Sekte gegr&#252;ndet: Die Grundwerte von %s2 betragen nun %d3[ICON_ZEAL] (vorher %d4) und %d5[ICON_DEVOTION] (vorher %d6).</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CAN_CANON_ACTIONS</Tag>
+		<English>[ICON_BULLET]Can publish theological works and found mystical sects</English>
+		<German>[ICON_BULLET]Kann theologische Werke ver&#246;ffentlichen und mystische Sekten gr&#252;nden</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALIST_DEVOTION_COMMERCE</Tag>
+		<English>[ICON_BULLET]+%d1%F2_Icon for every %d3[ICON_DEVOTION] Devotion of your State religion in the city above %d4</English>
+		<German>[ICON_BULLET]+%d1%F2_Icon je %d3[ICON_DEVOTION] Hingabe Ihrer Staatsreligion in der Stadt &#252;ber %d4</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALIST_DEVOTION_COMMERCE_LINKED</Tag>
+		<English>[ICON_BULLET]+%d1%F2_Icon for every %d3[ICON_DEVOTION] [LINK=CONCEPT_RELIGION_DEVOTION]Devotion[\LINK] of your State religion in the city above %d4</English>
+		<German>[ICON_BULLET]+%d1%F2_Icon je %d3[ICON_DEVOTION] [LINK=CONCEPT_RELIGION_DEVOTION]Hingabe[\LINK] Ihrer Staatsreligion in der Stadt &#252;ber %d4</German>
 	</TEXT>
 </Civ4GameText>

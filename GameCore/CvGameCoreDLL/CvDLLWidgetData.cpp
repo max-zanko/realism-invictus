@@ -735,6 +735,13 @@ void CvDLLWidgetData::parseHelp(CvWStringBuffer &szBuffer, CvWidgetDataStruct &w
 		GAMETEXT.setSecularizationHelp(szBuffer);
 		break;
 
+	case WIDGET_HELP_PAGANISM_CITY:
+		if (gDLL->getInterfaceIFace()->getHeadSelectedCity() != NULL)
+		{
+			GAMETEXT.setPaganismCityHelp(szBuffer, *gDLL->getInterfaceIFace()->getHeadSelectedCity());
+		}
+		break;
+
 	case WIDGET_HELP_RELIGION_TECH:
 		GAMETEXT.buildReligionTechString(szBuffer, (TechTypes)widgetDataStruct.m_iData1, false, false, (ReligionTechIconTypes)widgetDataStruct.m_iData2);
 		break;
@@ -2427,6 +2434,21 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 					// MOD - END - RI - Religion Rework
 				}
 			}
+			// MOD - START - RI - Religion Rework
+			else if (GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType() == MISSION_PUBLISH_THEOLOGY
+				|| GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType() == MISSION_FOUND_MYSTICAL_SECT)
+			{
+				GAMETEXT.setCanonActionHelp(szBuffer, pHeadSelectedUnit, GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType() == MISSION_PUBLISH_THEOLOGY);
+			}
+			else if (GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType() == MISSION_REMOVE_RELIGION)
+			{
+				if (pMissionCity != NULL)
+				{
+					szBuffer.append(NEWLINE);
+					GAMETEXT.setInquisitionTargetHelp(szBuffer, pMissionCity, pHeadSelectedUnit, true, (ReligionTypes)GC.getActionInfo(widgetDataStruct.m_iData1).getMissionData());
+				}
+			}
+			// MOD - END - RI - Religion Rework
 			else if (GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType() == MISSION_SPREAD_CORPORATION)
 			{
 				CorporationTypes eCorporation = ((CorporationTypes)(GC.getActionInfo(widgetDataStruct.m_iData1).getMissionData()));

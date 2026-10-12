@@ -575,7 +575,13 @@ public:
 
 	int getDefyResolutionAngerTimer() const;																		// Exposed to Python
 	void changeDefyResolutionAngerTimer(int iChange);										// Exposed to Python
-	int flatDefyResolutionAngerLength() const;																				// Exposed to Python
+	int flatDefyResolutionAngerLength() const;
+	// MOD - START - RI - Religion Rework: religious persecution (inquisition attempts here)
+	int getPersecutionAngerTimer() const;
+	void changePersecutionAngerTimer(int iChange);
+	int flatPersecutionAngerLength() const;
+	int getPersecutionPercentAnger(int iExtra = 0) const;
+	// MOD - END - RI - Religion Rework																				// Exposed to Python
 
 	int getHappinessTimer() const;																				// Exposed to Python
 	void changeHappinessTimer(int iChange);												// Exposed to Python
@@ -1183,7 +1189,12 @@ public:
 	int getTotalReligionZealUnhappiness(const int* aiExtraZeal = NULL) const;
 	int getDevotionCultureBonus(BuildingTypes eBuilding, int iExtraDevotion = 0) const; // per building
 	int getShrineCommerce(BuildingTypes eBuilding, CommerceTypes eIndex, int iExtraZeal = 0) const; // per building
+	int getDevotionSpecialistCommerce(SpecialistTypes eSpecialist, CommerceTypes eCommerce, int iExtraDevotion = 0) const; // per specialist
 	void getBuildingReligionStatExtras(BuildingTypes eBuilding, int iScopes, int* aiZeal, int* aiDevotion) const; // adds to both arrays
+	// Stage 5: missions dent Devotion (absolute points, stored as the matching temporary %); dented faiths may lapse
+	void dentReligionDevotion(ReligionTypes eReligion, int iPoints);
+	int getReligionDevotionDent(ReligionTypes eReligion) const; // Devotion points currently lost to dents
+	int getReligionApostasyChance(ReligionTypes eReligion) const; // basis points per turn
 	int getReligionPressure(ReligionTypes eReligion, CvCity** ppSource = NULL) const;
 	int getReligionDiploPercent(const CvCity& kSource, ReligionTypes eReligion) const; // share of a source's pressure that reaches us
 	bool canReligionSpreadNaturally(ReligionTypes eReligion) const;
@@ -1423,6 +1434,7 @@ protected:
 	int m_iHurryAngerTimer;
 	int m_iConscriptAngerTimer;
 	int m_iDefyResolutionAngerTimer;
+	int m_iPersecutionAngerTimer; // MOD - RI - Religion Rework
 	int m_iHappinessTimer;
 	int m_iMilitaryHappinessUnits;
 	int m_iBuildingGoodHappiness;

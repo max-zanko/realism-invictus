@@ -198,7 +198,6 @@ class BugEventManager(CvEventManager.CvEventManager):
 		self.addEvent("combatRetreat")
 		self.addEvent("combatLogCollateral")
 		self.addEvent("combatLogFlanking")
-		self.addEvent("playerRevolution")
 		
 		CvAirCombatExperienceEventManager.CvAirCombatExperienceEventManager(self)
 	
@@ -556,7 +555,6 @@ class BugEventManager(CvEventManager.CvEventManager):
 			if eOldCivic != eNewCivic:
 				civics.append(gc.getCivicInfo(eNewCivic).getDescription())
 		BugUtil.debug("Revolution for %s, %d turns: %s", gc.getPlayer(ePlayer).getName(), iAnarchyTurns, ", ".join(civics))
-		print("RevtestBUG: " + gc.getPlayer(ePlayer).getName())
 		DynamicCivNaming.DynamicCivNaming().nameStart(ePlayer)
 
 

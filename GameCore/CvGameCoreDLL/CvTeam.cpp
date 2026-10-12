@@ -1566,23 +1566,6 @@ void CvTeam::declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan, 
 		logBBAI("  Team %d (%S) declares war on team %d", getID(), GET_PLAYER(getLeaderID()).getCivilizationDescription(0), eTeam);
 	}
 
-	// MOD - START - RI - War economy
-	// Log every AI declaration against a civ, with the plan behind it (if any) and the distance to the target,
-	// before the war state changes (so AI_startWarVal still values it as a war we are about to declare).
-	if (!isHuman() && !isBarbarian() && !isMinorCiv() && eTeam < MAX_CIV_TEAMS && !GET_TEAM(eTeam).isBarbarian() && !GET_TEAM(eTeam).isMinorCiv())
-	{
-		const CvTeamAI& kUs = GET_TEAM(getID());
-		WarPlanTypes eLogPlan = kUs.AI_getWarPlan(eTeam);
-		if (eLogPlan == NO_WARPLAN)
-			eLogPlan = (eWarPlan != NO_WARPLAN) ? eWarPlan : WARPLAN_LIMITED;
-		// the requested plan and bNewDiplo tell the declaring path apart: vote = dogpile/0, war trade = none/1,
-		// demand or rebuke = limited/0, unit DoW (AI_considerDOW) = none/1 with a plan of our own
-		char szEvent[96];
-		sprintf(szEvent, "%s (requested %s, newdiplo %d)", bPrimaryDoW ? "DECLARE" : "DECLARE (drawn in)", CvTeamAI::AI_warPlanName(eWarPlan), bNewDiplo ? 1 : 0);
-		kUs.AI_logWarEconomy(eTeam, eLogPlan, szEvent, kUs.AI_startWarVal(eTeam, eLogPlan));
-	}
-	// MOD - END - RI - War economy
-
 	for (CvDeal* pLoopDeal = GC.getGameINLINE().firstDeal(&iLoop); pLoopDeal != NULL; pLoopDeal = GC.getGameINLINE().nextDeal(&iLoop))
 	{
 		if (((GET_PLAYER(pLoopDeal->getFirstPlayer()).getTeam() == getID()) && (GET_PLAYER(pLoopDeal->getSecondPlayer()).getTeam() == eTeam)) ||
@@ -2042,17 +2025,6 @@ void CvTeam::makePeace(TeamTypes eTeam, bool bBumpUnits)
 				GET_PLAYER((PlayerTypes)iI).updatePlunder(-1, false);
 			}
 		}
-
-		// MOD - START - RI - War economy
-		// Log peace for each AI side against a civ, while still at war (value: AI_endWarVal).
-		if (!isBarbarian() && !isMinorCiv() && eTeam < MAX_CIV_TEAMS && !GET_TEAM(eTeam).isBarbarian() && !GET_TEAM(eTeam).isMinorCiv())
-		{
-			if (!isHuman())
-				GET_TEAM(getID()).AI_logWarEconomy(eTeam, WARPLAN_LIMITED, "PEACE", GET_TEAM(getID()).AI_endWarVal(eTeam));
-			if (!GET_TEAM(eTeam).isHuman())
-				GET_TEAM(eTeam).AI_logWarEconomy(getID(), WARPLAN_LIMITED, "PEACE", GET_TEAM(eTeam).AI_endWarVal(getID()));
-		}
-		// MOD - END - RI - War economy
 
 		FAssertMsg(eTeam != getID(), "eTeam is not expected to be equal with getID()");
 		setAtWar(eTeam, false);

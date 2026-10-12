@@ -272,6 +272,11 @@
 			<Description>TXT_KEY_CONCEPT_RELIGION_SECULARIZATION</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_RELIGION_SECULARIZATION_PEDIA</Civilopedia>
 		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_RELIGION_APOSTASY</Type>
+			<Description>TXT_KEY_CONCEPT_RELIGION_APOSTASY</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_RELIGION_APOSTASY_PEDIA</Civilopedia>
+		</ConceptInfo>
 		<!-- MOD - END - RI - Religion Rework -->
 	</ConceptInfos>
 </Civ4BasicInfos>

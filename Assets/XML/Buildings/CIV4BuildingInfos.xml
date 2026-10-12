@@ -48441,26 +48441,7 @@
 			<GlobalBuildingCommerceChanges/>
 			<GlobalImprovementYieldChanges/>
 			<SpecialistYieldChanges/>
-			<SpecialistCommerceChanges>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_PRIEST</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_GREAT_PRIEST</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-			</SpecialistCommerceChanges>
+			<SpecialistCommerceChanges/>
 			<BuildingYieldChanges/>
 			<BuildingCommerceChanges/>
 			<ImprovementYieldChanges/>
@@ -48671,26 +48652,7 @@
 			<GlobalBuildingCommerceChanges/>
 			<GlobalImprovementYieldChanges/>
 			<SpecialistYieldChanges/>
-			<SpecialistCommerceChanges>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_PRIEST</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_GREAT_PRIEST</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-			</SpecialistCommerceChanges>
+			<SpecialistCommerceChanges/>
 			<BuildingYieldChanges/>
 			<BuildingCommerceChanges/>
 			<ImprovementYieldChanges/>
@@ -48901,26 +48863,7 @@
 			<GlobalBuildingCommerceChanges/>
 			<GlobalImprovementYieldChanges/>
 			<SpecialistYieldChanges/>
-			<SpecialistCommerceChanges>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_PRIEST</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_GREAT_PRIEST</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-			</SpecialistCommerceChanges>
+			<SpecialistCommerceChanges/>
 			<BuildingYieldChanges/>
 			<BuildingCommerceChanges/>
 			<ImprovementYieldChanges/>
@@ -49131,26 +49074,7 @@
 			<GlobalBuildingCommerceChanges/>
 			<GlobalImprovementYieldChanges/>
 			<SpecialistYieldChanges/>
-			<SpecialistCommerceChanges>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_PRIEST</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_GREAT_PRIEST</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-			</SpecialistCommerceChanges>
+			<SpecialistCommerceChanges/>
 			<BuildingYieldChanges/>
 			<BuildingCommerceChanges/>
 			<ImprovementYieldChanges/>
@@ -51885,26 +51809,7 @@
 			<GlobalBuildingCommerceChanges/>
 			<GlobalImprovementYieldChanges/>
 			<SpecialistYieldChanges/>
-			<SpecialistCommerceChanges>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_PRIEST</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_GREAT_PRIEST</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-			</SpecialistCommerceChanges>
+			<SpecialistCommerceChanges/>
 			<BuildingYieldChanges/>
 			<BuildingCommerceChanges/>
 			<ImprovementYieldChanges/>
@@ -52764,26 +52669,7 @@
 			<GlobalBuildingCommerceChanges/>
 			<GlobalImprovementYieldChanges/>
 			<SpecialistYieldChanges/>
-			<SpecialistCommerceChanges>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_PRIEST</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_GREAT_PRIEST</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-			</SpecialistCommerceChanges>
+			<SpecialistCommerceChanges/>
 			<BuildingYieldChanges/>
 			<BuildingCommerceChanges/>
 			<ImprovementYieldChanges/>
@@ -53629,26 +53515,7 @@
 			<GlobalBuildingCommerceChanges/>
 			<GlobalImprovementYieldChanges/>
 			<SpecialistYieldChanges/>
-			<SpecialistCommerceChanges>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_PRIEST</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_GREAT_PRIEST</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-			</SpecialistCommerceChanges>
+			<SpecialistCommerceChanges/>
 			<BuildingYieldChanges/>
 			<BuildingCommerceChanges/>
 			<ImprovementYieldChanges/>
@@ -54500,26 +54367,7 @@
 			<GlobalBuildingCommerceChanges/>
 			<GlobalImprovementYieldChanges/>
 			<SpecialistYieldChanges/>
-			<SpecialistCommerceChanges>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_PRIEST</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_GREAT_PRIEST</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-			</SpecialistCommerceChanges>
+			<SpecialistCommerceChanges/>
 			<BuildingYieldChanges/>
 			<BuildingCommerceChanges/>
 			<ImprovementYieldChanges/>
@@ -55385,26 +55233,7 @@
 			<GlobalBuildingCommerceChanges/>
 			<GlobalImprovementYieldChanges/>
 			<SpecialistYieldChanges/>
-			<SpecialistCommerceChanges>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_PRIEST</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_GREAT_PRIEST</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-			</SpecialistCommerceChanges>
+			<SpecialistCommerceChanges/>
 			<BuildingYieldChanges/>
 			<BuildingCommerceChanges/>
 			<ImprovementYieldChanges/>
@@ -56250,26 +56079,7 @@
 			<GlobalBuildingCommerceChanges/>
 			<GlobalImprovementYieldChanges/>
 			<SpecialistYieldChanges/>
-			<SpecialistCommerceChanges>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_PRIEST</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_GREAT_PRIEST</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-			</SpecialistCommerceChanges>
+			<SpecialistCommerceChanges/>
 			<BuildingYieldChanges/>
 			<BuildingCommerceChanges/>
 			<ImprovementYieldChanges/>
@@ -57106,26 +56916,7 @@
 			<GlobalBuildingCommerceChanges/>
 			<GlobalImprovementYieldChanges/>
 			<SpecialistYieldChanges/>
-			<SpecialistCommerceChanges>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_PRIEST</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_GREAT_PRIEST</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-			</SpecialistCommerceChanges>
+			<SpecialistCommerceChanges/>
 			<BuildingYieldChanges/>
 			<BuildingCommerceChanges/>
 			<ImprovementYieldChanges/>
@@ -57970,26 +57761,7 @@
 			<GlobalBuildingCommerceChanges/>
 			<GlobalImprovementYieldChanges/>
 			<SpecialistYieldChanges/>
-			<SpecialistCommerceChanges>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_PRIEST</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_GREAT_PRIEST</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-			</SpecialistCommerceChanges>
+			<SpecialistCommerceChanges/>
 			<BuildingYieldChanges/>
 			<BuildingCommerceChanges/>
 			<ImprovementYieldChanges/>

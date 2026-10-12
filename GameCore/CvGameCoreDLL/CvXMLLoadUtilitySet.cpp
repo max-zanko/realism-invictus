@@ -1299,7 +1299,8 @@ void CvXMLLoadUtility::SetGlobalActionInfo()
 		NUM_CONTROL_TYPES +
 		NUM_COMMAND_TYPES +
 		GC.getNumAutomateInfos() +
-		NUM_MISSION_TYPES;
+		NUM_MISSION_TYPES +
+		GC.getNumReligionInfos(); // MOD - RI - Religion Rework: remove actions
 
 	int* piIndexList = new int[iNumActionInfos];
 	int* piPriorityList = new int[iNumActionInfos];
@@ -1404,6 +1405,16 @@ void CvXMLLoadUtility::SetGlobalActionInfo()
 		iTotalActionInfoCount++;
 	}
 
+	// MOD - START - RI - Religion Rework: one remove action per religion, ordered with the remove mission
+	for (i=0;i<GC.getNumReligionInfos();i++)
+	{
+		piIndexList[iTotalActionInfoCount] = i;
+		piPriorityList[iTotalActionInfoCount] = GC.getMissionInfo(MISSION_REMOVE_RELIGION).getOrderPriority();
+		piActionInfoTypeList[iTotalActionInfoCount] = ACTIONSUBTYPE_RELIGION_REMOVE;
+		iTotalActionInfoCount++;
+	}
+	// MOD - END - RI - Religion Rework
+
 	SAFE_DELETE_ARRAY(piOrderedIndex);
 	piOrderedIndex = new int[iNumActionInfos];
 
@@ -1474,6 +1485,12 @@ void CvXMLLoadUtility::SetGlobalActionInfo()
 		{
 			GC.getMissionInfo((MissionTypes)piIndexList[piOrderedIndex[i]]).setActionInfoIndex(i + iNumOrigVals);
 		}
+		// MOD - START - RI - Religion Rework
+		else if ((ActionSubTypes)piActionInfoTypeList[piOrderedIndex[i]] == ACTIONSUBTYPE_RELIGION_REMOVE)
+		{
+			GC.getReligionInfo((ReligionTypes)piIndexList[piOrderedIndex[i]]).initRemoveAction(i + iNumOrigVals);
+		}
+		// MOD - END - RI - Religion Rework
 
 		GC.getActionInfo().push_back(pActionInfo);
 	}

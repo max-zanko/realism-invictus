@@ -227,6 +227,7 @@
 	<ElementType name="BonusProduced" content="textOnly"/>
 	<ElementType name="TechButton" content="textOnly"/>
 	<ElementType name="GenericTechButton" content="textOnly"/>
+	<ElementType name="RemoveButton" content="textOnly"/>
 	<ElementType name="MovieFile" content="textOnly"/>
 	<ElementType name="MovieSound" content="textOnly"/>
 	<ElementType name="Sound" content="textOnly"/>
@@ -247,6 +248,7 @@
 		<element type="HolyCityCommerces"/>
 		<element type="StateReligionCommerces"/>
 		<element type="Button"/>
+		<element type="RemoveButton" minOccurs="0"/>
 		<element type="TechButton"/>
 		<element type="GenericTechButton"/>
 		<element type="MovieFile"/>
@@ -1159,6 +1161,9 @@
 	<ElementType name="Commerces" content="eltOnly">
 		<element type="iCommerce" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="DevotionCommerces" content="eltOnly">
+		<element type="iCommerce" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="FlavorType" content="textOnly"/>
 	<ElementType name="iFlavor" content="textOnly" dt:type="int"/>
 	<ElementType name="Flavor" content="eltOnly">
@@ -1204,6 +1209,7 @@
 		<element type="iGreatPeopleRateChange"/>
 		<element type="Yields"/>
 		<element type="Commerces"/>
+		<element type="DevotionCommerces" minOccurs="0"/>
 		<element type="iExperience"/>
 		<element type="Flavors"/>
 		<!-- MOD - START - Improved Civilopedia -->

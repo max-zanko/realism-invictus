@@ -259,7 +259,8 @@ class CvReligionScreen:
 			szSecularArt = ArtFileMgr.getInterfaceArtInfo("INTERFACE_RELIGION_SECULARIZATION_NONE").getPath()
 		screen.setImageButtonAt("ReligionSecularization", szArea, szSecularArt, xSecular, ySecular, self.BUTTON_SIZE, self.BUTTON_SIZE, WidgetTypes.WIDGET_HELP_SECULARIZATION, -1, -1)
 		if iSecularization > 0:
-			screen.setLabelAt("ReligionSecularizationLevel", szArea, u"<font=3b>%d</font>" % iSecularization, CvUtil.FONT_CENTER_JUSTIFY, xSecular + self.BUTTON_SIZE / 2, ySecular + self.BUTTON_SIZE / 2 - RIUIScale.scaleUp(10), self.DZ, FontTypes.GAME_FONT, WidgetTypes.WIDGET_HELP_SECULARIZATION, -1, -1)
+			# small corner badge, not a headline
+			screen.setLabelAt("ReligionSecularizationLevel", szArea, u"<font=1>%d</font>" % iSecularization, CvUtil.FONT_RIGHT_JUSTIFY, xSecular + self.BUTTON_SIZE - RIUIScale.scaleUp(2), ySecular + self.BUTTON_SIZE - RIUIScale.scaleUp(16), self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_SECULARIZATION, -1, -1)
 		# MOD - END - RI - Religion Rework
 
 		# Religion buttons at the top

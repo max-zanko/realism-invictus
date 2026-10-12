@@ -540,6 +540,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_iHurryAngerTimer = 0;
 	m_iConscriptAngerTimer = 0;
 	m_iDefyResolutionAngerTimer = 0;
+	m_iPersecutionAngerTimer = 0; // MOD - RI - Religion Rework
 	m_iHappinessTimer = 0;
 	m_iMilitaryHappinessUnits = 0;
 	m_iBuildingGoodHappiness = 0;
@@ -1260,6 +1261,13 @@ void CvCity::doTurn()
 	{
 		changeDefyResolutionAngerTimer(-1);
 	}
+
+	// MOD - START - RI - Religion Rework
+	if (getPersecutionAngerTimer() > 0)
+	{
+		changePersecutionAngerTimer(-1);
+	}
+	// MOD - END - RI - Religion Rework
 
 	if (getHappinessTimer() > 0)
 	{
@@ -5714,6 +5722,7 @@ int CvCity::unhappyLevel(int iExtra, bool bIgnoreNoUnhappiness) const
 		iAngerPercent += getHurryPercentAnger(iExtra);
 		iAngerPercent += getConscriptPercentAnger(iExtra);
 		iAngerPercent += getDefyResolutionPercentAnger(iExtra);
+		iAngerPercent += getPersecutionPercentAnger(iExtra); // MOD - RI - Religion Rework
 		iAngerPercent += getWarWearinessPercentAnger();
 /*
 ** K-Mod, 5/jan/11, karadoc
@@ -8783,6 +8792,7 @@ int CvCity::getAdditionalHappinessByBuilding(BuildingTypes eBuilding, int& iGood
 		iBaseAngerPercent += getHurryPercentAnger();
 		iBaseAngerPercent += getConscriptPercentAnger();
 		iBaseAngerPercent += getDefyResolutionPercentAnger();
+		iBaseAngerPercent += getPersecutionPercentAnger(); // MOD - RI - Religion Rework
 		for (int iI = 0; iI < GC.getNumCivicInfos(); iI++)
 		{
 			iBaseAngerPercent += GET_PLAYER(getOwnerINLINE()).getCivicPercentAnger((CivicTypes)iI);
@@ -9456,6 +9466,39 @@ void CvCity::changeConscriptAngerTimer(int iChange)
 		AI_setAssignWorkDirty(true);
 	}
 }
+
+// MOD - START - RI - Religion Rework
+// Each inquisition attempt here adds one flat length; every started length is one unhappy citizen.
+int CvCity::getPersecutionAngerTimer() const
+{
+	return m_iPersecutionAngerTimer;
+}
+
+void CvCity::changePersecutionAngerTimer(int iChange)
+{
+	if (iChange != 0)
+	{
+		m_iPersecutionAngerTimer = std::max(0, m_iPersecutionAngerTimer + iChange);
+		AI_setAssignWorkDirty(true);
+		setInfoDirty(true);
+	}
+}
+
+// RELIGION_PERSECUTION_ANGER_TURNS at normal speed, stretched like unit training
+int CvCity::flatPersecutionAngerLength() const
+{
+	return std::max(1, GC.getDefineINT("RELIGION_PERSECUTION_ANGER_TURNS") * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getTrainPercent() / 100);
+}
+
+int CvCity::getPersecutionPercentAnger(int iExtra) const
+{
+	if (getPersecutionAngerTimer() == 0)
+	{
+		return 0;
+	}
+	return ((((getPersecutionAngerTimer() - 1) / flatPersecutionAngerLength()) + 1) * GC.getPERCENT_ANGER_DIVISOR()) / std::max(1, getPopulation() + iExtra) + 1;
+}
+// MOD - END - RI - Religion Rework
 
 int CvCity::getDefyResolutionAngerTimer() const
 {
@@ -12647,7 +12690,8 @@ int CvCity::getCommercePerSpecialist(SpecialistTypes eSpecialist, CommerceTypes 
 	FASSERT_BOUNDS(0, NUM_COMMERCE_TYPES, eCommerce, "CvCity::getSpecialistCommerce");
 	CvPlayer& kPlayer = GET_PLAYER(getOwnerINLINE());
 	CvSpecialistInfo& kSpecialist = GC.getSpecialistInfo(eSpecialist);
-	return kSpecialist.getCommerceChange(eCommerce) + getSpecialistCommerceChange(eSpecialist, eCommerce) + kPlayer.getSpecialistCommerceChange(eSpecialist, eCommerce) + kPlayer.getAllSpecialistCommerceChange(eCommerce);
+	return kSpecialist.getCommerceChange(eCommerce) + getSpecialistCommerceChange(eSpecialist, eCommerce) + kPlayer.getSpecialistCommerceChange(eSpecialist, eCommerce) + kPlayer.getAllSpecialistCommerceChange(eCommerce)
+		+ getDevotionSpecialistCommerce(eSpecialist, eCommerce); // MOD - RI - Religion Rework
 }
 
 int CvCity::getSpecialistCommerce(CommerceTypes eIndex)	const												 
@@ -16199,6 +16243,26 @@ int CvCity::getDevotionCultureBonus(BuildingTypes eBuilding, int iExtraDevotion)
 
 // Shrine income: followers worldwide, Theocracy's bonus, then the owner's full Zeal for the religion
 // (missionary faiths draw more pilgrims).
+// MOD - START - RI - Religion Rework
+// What our State religion's Devotion here pays each of this specialist: <DevotionCommerces> per full step
+// above the threshold (our priests serve our faith). iExtraDevotion: extra Devotion % (AI projections).
+int CvCity::getDevotionSpecialistCommerce(SpecialistTypes eSpecialist, CommerceTypes eCommerce, int iExtraDevotion) const
+{
+	int iPerStep = GC.getSpecialistInfo(eSpecialist).getDevotionCommerce(eCommerce);
+	if (iPerStep == 0)
+	{
+		return 0;
+	}
+	ReligionTypes eState = GET_PLAYER(getOwnerINLINE()).getStateReligion();
+	if (eState == NO_RELIGION || !isHasReligion(eState))
+	{
+		return 0;
+	}
+	int iSteps = (getReligionDevotionWith(eState, iExtraDevotion) - GC.getDefineINT("RELIGION_DEVOTION_SPECIALIST_THRESHOLD")) / std::max(1, GC.getDefineINT("RELIGION_DEVOTION_SPECIALIST_STEP"));
+	return std::max(0, iSteps) * iPerStep;
+}
+// MOD - END - RI - Religion Rework
+
 int CvCity::getShrineCommerce(BuildingTypes eBuilding, CommerceTypes eIndex, int iExtraZeal) const
 {
 	ReligionTypes eReligion = (ReligionTypes)GC.getBuildingInfo(eBuilding).getGlobalReligionCommerce();
@@ -16263,6 +16327,48 @@ void CvCity::getBuildingReligionStatExtras(BuildingTypes eBuilding, int iScopes,
 			aiDevotion[iI] += iDevotion;
 		}
 	}
+}
+
+// A mission takes iPoints of eReligion's Devotion here. Devotion = base x (100 + all %)/100, so the
+// temporary % that removes exactly those points is iPoints x 100 / base: a devout faith (high %) loses
+// the same points, a smaller share of its Devotion.
+void CvCity::dentReligionDevotion(ReligionTypes eReligion, int iPoints)
+{
+	if (iPoints <= 0 || !isHasReligion(eReligion))
+	{
+		return;
+	}
+	ReligionStatBreakdown kTerms;
+	getReligionDevotion(eReligion, &kTerms);
+	changeReligionDevotionChange(eReligion, -(iPoints * 100 + std::max(1, kTerms.iGlobal) - 1) / std::max(1, kTerms.iGlobal));
+}
+
+int CvCity::getReligionDevotionDent(ReligionTypes eReligion) const
+{
+	ReligionStatBreakdown kTerms;
+	getReligionDevotion(eReligion, &kTerms);
+	if (!isHasReligion(eReligion) || kTerms.iTemporaryModifier >= 0)
+	{
+		return 0;
+	}
+	return std::max(0, religionStatTotal(kTerms, -kTerms.iTemporaryModifier) - kTerms.iTotal);
+}
+
+// Only a dented faith can lapse: RELIGION_APOSTASY_PERCENT x dented / undented Devotion, per turn.
+// Never the holy city or the owner's State religion.
+int CvCity::getReligionApostasyChance(ReligionTypes eReligion) const
+{
+	if (!isHasReligion(eReligion) || isHolyCity(eReligion) || eReligion == GET_PLAYER(getOwnerINLINE()).getStateReligion())
+	{
+		return 0;
+	}
+	int iDent = getReligionDevotionDent(eReligion);
+	if (iDent <= 0)
+	{
+		return 0;
+	}
+	int iUndented = getReligionDevotion(eReligion) + iDent;
+	return GC.getDefineINT("RELIGION_APOSTASY_PERCENT") * 100 * iDent / std::max(1, iUndented);
 }
 
 // How hard this city is to reach by natural spread for a religion it lacks.
@@ -18293,14 +18399,15 @@ void CvCity::doDecay()
 
 // MOD - START - RI - Religion Rework
 // Moves a temporary religion change one decay step towards 0.
-static int decayReligionChange(int iValue, int iDecayPercent)
+// iDecayPercent of the current value per turn at normal speed, slower as unit training is (iTrainPercent)
+static int decayReligionChange(int iValue, int iDecayPercent, int iTrainPercent)
 {
 	if (iValue == 0)
 	{
 		return 0;
 	}
 
-	int iStep = std::max(1, abs(iValue) * iDecayPercent / 100);
+	int iStep = std::max(1, abs(iValue) * iDecayPercent / std::max(1, iTrainPercent));
 	return (iValue > 0) ? std::max(0, iValue - iStep) : std::min(0, iValue + iStep);
 }
 // MOD - END - RI - Religion Rework
@@ -18323,10 +18430,27 @@ void CvCity::doReligion()
 
 	// MOD - START - RI - Religion Rework
 	int iDecayPercent = GC.getDefineINT("RELIGION_TEMP_DECAY_PERCENT");
+	int iTrainPercent = GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getTrainPercent();
 	for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
 	{
-		m_paiReligionZealChange[iI] = decayReligionChange(m_paiReligionZealChange[iI], iDecayPercent);
-		m_paiReligionDevotionChange[iI] = decayReligionChange(m_paiReligionDevotionChange[iI], iDecayPercent);
+		m_paiReligionZealChange[iI] = decayReligionChange(m_paiReligionZealChange[iI], iDecayPercent, iTrainPercent);
+		m_paiReligionDevotionChange[iI] = decayReligionChange(m_paiReligionDevotionChange[iI], iDecayPercent, iTrainPercent);
+	}
+
+	// Apostasy: a dented faith may lapse
+	for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
+	{
+		ReligionTypes eReligion = (ReligionTypes)iI;
+		int iApostasy = getReligionApostasyChance(eReligion);
+		if (iApostasy > 0 && GC.getGameINLINE().getSorenRandNum(10000, "Religion Apostasy") < iApostasy)
+		{
+			setHasReligion(eReligion, false, true, true);
+			if (GET_PLAYER(getOwnerINLINE()).isHuman())
+			{
+				CvWString szBuffer = gDLL->getText("TXT_KEY_RELIGION_APOSTASY_LAPSED", GC.getReligionInfo(eReligion).getTextKeyWide(), getNameKey());
+				gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_NOSPREAD", MESSAGE_TYPE_MINOR_EVENT, GC.getReligionInfo(eReligion).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+			}
+		}
 	}
 
 	// Work out every chance before rolling, so a religion arriving this turn
@@ -18347,6 +18471,8 @@ void CvCity::doReligion()
 
 	// Zeal moves every turn (founding bonus, temporary changes, other civs' wonders, Secularization)
 	updateReligionHappiness();
+	// and so does Devotion, which pays our priests
+	updateSpecialistCommerce();
 	// MOD - END - RI - Religion Rework
 }
 
@@ -19135,6 +19261,7 @@ void CvCity::read(FDataStreamBase* pStream)
 	pStream->Read(GC.getNumReligionInfos(), m_paiReligionArrivalTurn);
 	pStream->Read(NUM_RELIGION_STAT_TARGETS, m_aiReligionLocalTargetZeal);
 	pStream->Read(NUM_RELIGION_STAT_TARGETS, m_aiReligionLocalTargetDevotion);
+	pStream->Read(&m_iPersecutionAngerTimer); // MOD - RI - Religion Rework
 	// MOD - END - RI - Religion Rework
 }
 
@@ -19442,6 +19569,7 @@ void CvCity::write(FDataStreamBase* pStream)
 	pStream->Write(GC.getNumReligionInfos(), m_paiReligionArrivalTurn);
 	pStream->Write(NUM_RELIGION_STAT_TARGETS, m_aiReligionLocalTargetZeal);
 	pStream->Write(NUM_RELIGION_STAT_TARGETS, m_aiReligionLocalTargetDevotion);
+	pStream->Write(m_iPersecutionAngerTimer); // MOD - RI - Religion Rework
 	// MOD - END - RI - Religion Rework
 }
 
