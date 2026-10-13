@@ -6986,7 +6986,6 @@ bool CvUnitAI::AI_greatPersonMove()
 	if (canCanonAction(plot(), true))
 	{
 		iTheologyValue = kPlayer.AI_canonActionValue(true) * 100;
-		iMysticValue = kPlayer.AI_canonActionValue(false) * 100;
 		if (iTheologyValue > iBestValue)
 		{
 			iBestValue = iTheologyValue;
@@ -6995,6 +6994,10 @@ bool CvUnitAI::AI_greatPersonMove()
 			eBestSpecialist = NO_SPECIALIST;
 			eBestBuilding = NO_BUILDING;
 		}
+	}
+	if (canCanonAction(plot(), false)) // each is barred on its own when it would push a stat below the minimum
+	{
+		iMysticValue = kPlayer.AI_canonActionValue(false) * 100;
 		if (iMysticValue > iBestValue)
 		{
 			iBestValue = iMysticValue;

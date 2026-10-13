@@ -7260,6 +7260,19 @@ bool CvUnit::canCanonAction(const CvPlot* pPlot, bool bTheology, bool bTestVisib
 	{
 		return false;
 	}
+	// Not if the stat it lowers would go below the minimum: the floor would swallow the loss, and every
+	// further work of the same kind would come free.
+	if (!bTestVisible)
+	{
+		ReligionTypes eReligion = GET_PLAYER(getOwnerINLINE()).getStateReligion();
+		const CvReligionInfo& kReligion = GC.getReligionInfo(eReligion);
+		int iLowered = bTheology ? kReligion.getBaseDevotion() + GC.getGameINLINE().getReligionCanonDevotionChange(eReligion)
+			: kReligion.getBaseZeal() + GC.getGameINLINE().getReligionCanonZealChange(eReligion);
+		if (iLowered - GC.getDefineINT("RELIGION_PROPHET_CANON_LOSS") < GC.getDefineINT("RELIGION_CANON_MIN"))
+		{
+			return false;
+		}
+	}
 	return true;
 }
 

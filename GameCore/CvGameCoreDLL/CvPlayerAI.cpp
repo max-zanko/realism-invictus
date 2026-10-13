@@ -18963,35 +18963,43 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 	// MOD - START - RI - Religion Rework
 	// Shrine gold (Theocracy). Theocracy is a government civic, so this cannot live with the state-religion
 	// civics above: the bonus is for our State religion's shrine, or the religion such a civic would have us adopt.
-	if (kCivic.getStateReligionHolyCityCommerceModifier() != 0)
+	// The civic is worth the shrine gold we would have with it against without it: its bonus, and - for a civic
+	// immune to Secularization - the Zeal that Secularization takes from us without it.
+	if (kCivic.getStateReligionHolyCityCommerceModifier() != 0 || kCivic.isSecularizationImmune())
 	{
 		ReligionTypes eShrineReligion = (getStateReligion() != NO_RELIGION) ? getStateReligion() : (kCivic.isStateReligion() ? eBestReligion : NO_RELIGION);
 		if (eShrineReligion != NO_RELIGION && hasHolyCity(eShrineReligion))
 		{
 			// Shrine gold = globalReligionCommerce * targetCities * 6 * religionPercent / 100 * Zeal / 100,
-			// multiplied by the holy city's own gold modifiers. The bonus needs the shrine: half while it is
-			// still to build. With it, the more zealous our religion, the more the bonus is worth (shrine gold
-			// already follows Zeal; this weighs it again), and a shrine's income tends to grow: +50%.
+			// multiplied by the holy city's own gold modifiers. The civic's worth needs the shrine: half while it
+			// is still to build. With it, the more zealous our religion, the more it is worth (shrine gold already
+			// follows Zeal; this weighs it again), and a shrine's income tends to grow: +50%.
 			int iBaseGoldPerFollower = GC.getReligionInfo(eShrineReligion).getGlobalReligionCommerce(COMMERCE_GOLD);
-			CvCity* pHolyCity = GC.getGameINLINE().getHolyCity(eShrineReligion);
-			bool bShrine = (pHolyCity != NULL && pHolyCity->hasShrine(eShrineReligion));
-			int iShrineFactor = bShrine ? (100 + getReligionProjectedZeal(eShrineReligion)) : 50;
 			if (iBaseGoldPerFollower != 0)
 			{
-				int iShrineGold = iBaseGoldPerFollower
+				int iZealUncut = getReligionProjectedZeal(eShrineReligion) * 100 / std::max(1, getSecularizationZealPercent(eShrineReligion));
+				int iZealCut = iZealUncut * kGame.getSecularizationZealPercent() / 100;
+				int iZealWith = kCivic.isSecularizationImmune() ? iZealUncut : iZealCut;
+
+				CvCity* pHolyCity = GC.getGameINLINE().getHolyCity(eShrineReligion);
+				bool bShrine = (pHolyCity != NULL && pHolyCity->hasShrine(eShrineReligion));
+				int iShrineFactor = bShrine ? (100 + iZealWith) : 50;
+
+				int iShrineGoldBase = iBaseGoldPerFollower
 					* GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getTargetNumCities() * 6
-					* kGame.calculateReligionPercent(eShrineReligion) / 100
-					* getReligionProjectedZeal(eShrineReligion) / 100;
-				int iTempValue = kCivic.getStateReligionHolyCityCommerceModifier() * iShrineGold;
-				iTempValue /= 100;
+					* kGame.calculateReligionPercent(eShrineReligion) / 100;
+				int iGoldWith = iShrineGoldBase * iZealWith / 100 * (100 + kCivic.getStateReligionHolyCityCommerceModifier()) / 100;
+				int iGoldWithout = iShrineGoldBase * iZealCut / 100;
+
+				int iTempValue = iGoldWith - iGoldWithout;
 				iTempValue *= (pHolyCity != NULL) ? pHolyCity->getTotalCommerceRateModifier(COMMERCE_GOLD) : AI_averageCommerceMultiplier(COMMERCE_GOLD);
 				iTempValue /= 100;
 				iTempValue *= AI_commerceWeight(COMMERCE_GOLD);
 				iTempValue /= 100;
 				iTempValue = iTempValue * iShrineFactor / 100;
 				iTempValue = iTempValue * 150 / 100; // its growth: wider spread, more Zeal, more gold buildings in the holy city
-				// not x iS: the estimate leaves the bonus out, so it is what the civic adds whether or not we run it
-				// (with iS a running Theocracy valued its own bonus as a loss and was dropped again)
+				// not x iS: with and without are both estimated afresh, so this is what the civic adds whether or
+				// not we run it (with iS a running Theocracy valued its own bonus as a loss and was dropped again)
 				iValue += iTempValue;
 			}
 		}

@@ -478,6 +478,7 @@ public:
 	int getReligionCanonDevotionChange(ReligionTypes eReligion) const;
 	void changeReligionCanonDevotionChange(ReligionTypes eReligion, int iChange);
 	int getReligionCanonZeal(ReligionTypes eReligion) const;
+	int getUnitClassMaxPlayerInstances(UnitClassTypes eUnitClass) const; // MOD - RI - Religion Rework: the XML limit, + Zeal for bZealScaledInstances
 	int getReligionCanonDevotion(ReligionTypes eReligion) const;
 	int getNewReligionZealBonus(ReligionTypes eReligion) const;
 	int getReligionGlobalZeal(ReligionTypes eReligion) const;

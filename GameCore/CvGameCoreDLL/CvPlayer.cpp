@@ -16628,7 +16628,11 @@ bool CvPlayer::isUnitClassMaxedOut(UnitClassTypes eIndex, int iExtra) const
 		return false;
 	}
 
-	FAssertMsg(getUnitClassCount(eIndex) <= GC.getUnitClassInfo(eIndex).getMaxPlayerInstances(), "getUnitClassCount is expected to be less than maximum bound of MaxPlayerInstances (invalid index)");
+	// MOD - START - RI - Religion Rework: the limit can fall (a Zeal-scaled class after a mystical sect), so a
+	// count above it is legitimate there; existing units stay, new ones wait
+	const int iMaxInstances = GC.getGameINLINE().getUnitClassMaxPlayerInstances(eIndex);
+	FAssertMsg(getUnitClassCount(eIndex) <= iMaxInstances || GC.getUnitClassInfo(eIndex).isZealScaledInstances(), "getUnitClassCount is expected to be less than maximum bound of MaxPlayerInstances (invalid index)");
+	// MOD - END - RI - Religion Rework
 	
 	if (GC.getUnitClassInfo(eIndex).isRoleLimited())
 	{
@@ -16637,7 +16641,7 @@ bool CvPlayer::isUnitClassMaxedOut(UnitClassTypes eIndex, int iExtra) const
 		for (int iMem = 0; iMem < kUnitClass.getNumRoles(); iMem++)
 		{		
 			UnitRoleTypes eUnitRole = (UnitRoleTypes)kUnitClass.getRoles(iMem);
-			if (getUnitRoleCount(eUnitRole) + iExtra >= GC.getUnitClassInfo(eIndex).getMaxPlayerInstances())
+			if (getUnitRoleCount(eUnitRole) + iExtra >= iMaxInstances) // MOD - RI - Religion Rework
 			{
 				bMaxed = true;
 			}
@@ -16646,7 +16650,7 @@ bool CvPlayer::isUnitClassMaxedOut(UnitClassTypes eIndex, int iExtra) const
 	}
 	else
 	{	
-		return ((getUnitClassCount(eIndex) + iExtra) >= GC.getUnitClassInfo(eIndex).getMaxPlayerInstances());
+		return ((getUnitClassCount(eIndex) + iExtra) >= iMaxInstances); // MOD - RI - Religion Rework
 	}
 }
 
@@ -17200,6 +17204,31 @@ int CvPlayer::getReligionTraitDevotionModifier(ReligionTypes eReligion) const
 	return iModifier;
 }
 
+// MOD - START - RI - Religion Rework
+CivicTypes CvPlayer::getSecularizationImmuneCivic() const
+{
+	for (int iI = 0; iI < GC.getNumCivicOptionInfos(); iI++)
+	{
+		CivicTypes eCivic = getCivics((CivicOptionTypes)iI);
+		if (eCivic != NO_CIVIC && GC.getCivicInfo(eCivic).isSecularizationImmune())
+		{
+			return eCivic;
+		}
+	}
+	return NO_CIVIC;
+}
+
+// The immunity shields our State religion only, not the other faiths in our cities.
+int CvPlayer::getSecularizationZealPercent(ReligionTypes eReligion) const
+{
+	if (eReligion != NO_RELIGION && eReligion == getStateReligion() && getSecularizationImmuneCivic() != NO_CIVIC)
+	{
+		return 100;
+	}
+	return GC.getGameINLINE().getSecularizationZealPercent();
+}
+// MOD - END - RI - Religion Rework
+
 int CvPlayer::getStateReligionProjectedZeal() const
 {
 	ReligionTypes eState = getStateReligion();
@@ -17214,7 +17243,7 @@ int CvPlayer::getReligionProjectedZeal(ReligionTypes eReligion, int iExtraPercen
 {
 	const CvGame& kGame = GC.getGameINLINE();
 	int iModifier = 100 + getReligionTotalZealModifier(eReligion) + kGame.getReligionZealMultiplierPercent(eReligion) - 100 + iExtraPercent;
-	return getReligionPlayerZeal(eReligion) * std::max(0, iModifier) / 100 * kGame.getSecularizationZealPercent() / 100;
+	return getReligionPlayerZeal(eReligion) * std::max(0, iModifier) / 100 * getSecularizationZealPercent(eReligion) / 100; // MOD - RI - Religion Rework: ours (Theocracy shields its State religion)
 }
 
 int CvPlayer::getReligionPlayerDevotion(ReligionTypes eReligion) const

@@ -8570,6 +8570,7 @@ m_iStateReligionZealModifier(0),
 m_iStateReligionDevotionModifier(0),
 m_iNonStateReligionZealModifier(0),
 m_iNonStateReligionDevotionModifier(0),
+m_bSecularizationImmune(false),
 // MOD - END - RI - Religion Rework
 m_iStateReligionUnitProductionModifier(0),
 m_iStateReligionBuildingProductionModifier(0),
@@ -8923,6 +8924,11 @@ int CvCivicInfo::getNonStateReligionZealModifier() const
 int CvCivicInfo::getNonStateReligionDevotionModifier() const
 {
 	return m_iNonStateReligionDevotionModifier;
+}
+
+bool CvCivicInfo::isSecularizationImmune() const
+{
+	return m_bSecularizationImmune;
 }
 
 // MOD - END - RI - Religion Rework
@@ -9982,6 +9988,7 @@ bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iStateReligionDevotionModifier, "iStateReligionDevotionModifier");
 	pXML->GetChildXmlValByName(&m_iNonStateReligionZealModifier, "iNonStateReligionZealModifier");
 	pXML->GetChildXmlValByName(&m_iNonStateReligionDevotionModifier, "iNonStateReligionDevotionModifier");
+	pXML->GetChildXmlValByName(&m_bSecularizationImmune, "bSecularizationImmune", false);
 	// MOD - END - RI - Religion Rework
 	pXML->GetChildXmlValByName(&m_iStateReligionUnitProductionModifier, "iStateReligionUnitProductionModifier");
 	pXML->GetChildXmlValByName(&m_iStateReligionBuildingProductionModifier, "iStateReligionBuildingProductionModifier");
@@ -10546,6 +10553,7 @@ m_piUnitTypes(NULL),
 // MOD - END - Relation Caching
 m_bRoleLimited(false),
 m_bAlternative(false),
+m_bZealScaledInstances(false), // MOD - RI - Religion Rework
 // MOD - START - RI - Slavery in DLL
 m_bPeasantRebel(false)
 // MOD - END - RI - Slavery in DLL
@@ -10664,6 +10672,13 @@ bool CvUnitClassInfo::isRoleLimited() const
 	return m_bRoleLimited;
 }
 
+// MOD - START - RI - Religion Rework
+bool CvUnitClassInfo::isZealScaledInstances() const
+{
+	return m_bZealScaledInstances;
+}
+// MOD - END - RI - Religion Rework
+
 bool CvUnitClassInfo::isAlternative() const
 {
 	return m_bAlternative;
@@ -10719,6 +10734,7 @@ bool CvUnitClassInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iMaxGlobalInstances, "iMaxGlobalInstances");
 	pXML->GetChildXmlValByName(&m_iMaxTeamInstances, "iMaxTeamInstances");
 	pXML->GetChildXmlValByName(&m_iMaxPlayerInstances, "iMaxPlayerInstances");
+	pXML->GetChildXmlValByName(&m_bZealScaledInstances, "bZealScaledInstances", false); // MOD - RI - Religion Rework
 	pXML->GetChildXmlValByName(&m_iInstanceCostModifier, "iInstanceCostModifier");
 	pXML->GetChildXmlValByName(&m_iRoleCostModifier, "iRoleCostModifier");	
 	// MOD - START - Unit Roles

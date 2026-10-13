@@ -236,6 +236,7 @@
 		<element type="Description"/>
 		<element type="Adjective"/>
 		<element type="Civilopedia"/>
+		<element type="Help" minOccurs="0"/>
 		<element type="TechPrereq"/>
 		<element type="FreeUnitClass"/>
 		<element type="iFreeUnits"/>
@@ -774,6 +775,7 @@
 	<ElementType name="iStateReligionDevotionModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iNonStateReligionZealModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iNonStateReligionDevotionModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="bSecularizationImmune" content="textOnly" dt:type="boolean"/>
 	<!-- MOD - END - RI - Religion Rework -->
 	<ElementType name="iStateReligionUnitProductionModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iStateReligionBuildingProductionModifier" content="textOnly" dt:type="int"/>
@@ -980,6 +982,7 @@
 		<element type="iStateReligionDevotionModifier" minOccurs="0"/>
 		<element type="iNonStateReligionZealModifier" minOccurs="0"/>
 		<element type="iNonStateReligionDevotionModifier" minOccurs="0"/>
+		<element type="bSecularizationImmune" minOccurs="0"/>
 		<!-- MOD - END - RI - Religion Rework -->
 		<element type="iStateReligionUnitProductionModifier"/>
 		<element type="iStateReligionBuildingProductionModifier"/>

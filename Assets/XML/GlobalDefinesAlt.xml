@@ -243,6 +243,11 @@
 		<iDefineIntVal>10</iDefineIntVal>
 	</Define>
 	<Define>
+		<!-- Unit classes with bZealScaledInstances (missionaries): +1 per player for every this much base Zeal of the unit's religion -->
+		<DefineName>RELIGION_MISSIONARY_ZEAL_STEP</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
 		<!-- Priests (specialists with DevotionCommerces) earn it per full STEP of their State religion's Devotion in the city above THRESHOLD -->
 		<DefineName>RELIGION_DEVOTION_SPECIALIST_THRESHOLD</DefineName>
 		<iDefineIntVal>100</iDefineIntVal>

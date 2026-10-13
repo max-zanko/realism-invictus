@@ -322,6 +322,7 @@
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>1</iMaxPlayerInstances>
+			<bZealScaledInstances>1</bZealScaledInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
 			<bRoleLimited>0</bRoleLimited>
@@ -349,7 +350,8 @@
 			<Description>TXT_KEY_UNIT_CHRISTIAN_MISSIONARY</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>6</iMaxPlayerInstances>
+			<iMaxPlayerInstances>3</iMaxPlayerInstances>
+			<bZealScaledInstances>1</bZealScaledInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
 			<bRoleLimited>0</bRoleLimited>
@@ -377,7 +379,8 @@
 			<Description>TXT_KEY_UNIT_ORTHODOX_MISSIONARY</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>4</iMaxPlayerInstances>
+			<iMaxPlayerInstances>3</iMaxPlayerInstances>
+			<bZealScaledInstances>1</bZealScaledInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
 			<bRoleLimited>0</bRoleLimited>
@@ -405,7 +408,8 @@
 			<Description>TXT_KEY_UNIT_ISLAMIC_MISSIONARY</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>2</iMaxPlayerInstances>
+			<iMaxPlayerInstances>1</iMaxPlayerInstances>
+			<bZealScaledInstances>1</bZealScaledInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
 			<bRoleLimited>0</bRoleLimited>
@@ -434,6 +438,7 @@
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>1</iMaxPlayerInstances>
+			<bZealScaledInstances>1</bZealScaledInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
 			<bRoleLimited>0</bRoleLimited>
@@ -461,7 +466,8 @@
 			<Description>TXT_KEY_UNIT_BUDDHIST_MISSIONARY</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>3</iMaxPlayerInstances>
+			<iMaxPlayerInstances>1</iMaxPlayerInstances>
+			<bZealScaledInstances>1</bZealScaledInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
 			<bRoleLimited>0</bRoleLimited>
@@ -489,7 +495,8 @@
 			<Description>TXT_KEY_UNIT_ZOROASTRIAN_MISSIONARY</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>2</iMaxPlayerInstances>
+			<iMaxPlayerInstances>1</iMaxPlayerInstances>
+			<bZealScaledInstances>1</bZealScaledInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
 			<bRoleLimited>0</bRoleLimited>
@@ -517,7 +524,8 @@
 			<Description>TXT_KEY_UNIT_TAOIST_MISSIONARY</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>2</iMaxPlayerInstances>
+			<iMaxPlayerInstances>1</iMaxPlayerInstances>
+			<bZealScaledInstances>1</bZealScaledInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
 			<bRoleLimited>0</bRoleLimited>
@@ -545,7 +553,8 @@
 			<Description>TXT_KEY_UNIT_SOLAR_CULT_MISSIONARY</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>2</iMaxPlayerInstances>
+			<iMaxPlayerInstances>1</iMaxPlayerInstances>
+			<bZealScaledInstances>1</bZealScaledInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
 			<bRoleLimited>0</bRoleLimited>

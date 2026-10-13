@@ -460,8 +460,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_RELIGION_SECULARIZATION_PEDIA</Tag>
-		<English>[NEWLINE][TAB][ICON_SECULARIZATION] Secularization measures how far the world has turned away from organised religion. It rises from 0 to 100 as civilizations learn secular ideas such as Humanist Thought and Enlightenment Philosophy; each adds its share in proportion to how many civilizations know it. The religion advisor shows the current level.[PARAGRAPH:2]Secularization lowers the [ICON_ZEAL] [LINK=CONCEPT_RELIGION_ZEAL]Zeal[\LINK] of every religion, by up to 80%% at 100. It does not affect [ICON_DEVOTION] [LINK=CONCEPT_RELIGION_DEVOTION]Devotion[\LINK]: faiths keep their followers but win few new ones. Religions spread less on their own, missionaries succeed less often, and buildings that need [LINK=CONCEPT_RELIGION_ZEAL]Zeal[\LINK] in the city, such as monasteries, may no longer be buildable where a faith's [LINK=CONCEPT_RELIGION_ZEAL]Zeal[\LINK] is low. Buildings already standing keep working.</English>
-		<German>[NEWLINE][TAB][ICON_SECULARIZATION] Die S&#228;kularisierung misst, wie weit sich die Welt von der organisierten Religion abgewandt hat. Sie steigt von 0 auf 100, wenn Zivilisationen s&#228;kulare Ideen wie Humanistisches Denken und Aufkl&#228;rung erlernen; jede tr&#228;gt ihren Anteil bei, je nachdem, wie viele Zivilisationen sie kennen. Der Religionsberater zeigt den aktuellen Stand.[PARAGRAPH:2]Die S&#228;kularisierung senkt den [ICON_ZEAL] [LINK=CONCEPT_RELIGION_ZEAL]Eifer[\LINK] aller Religionen, bei 100 um bis zu 80%%. Die [ICON_DEVOTION] [LINK=CONCEPT_RELIGION_DEVOTION]Hingabe[\LINK] bleibt unber&#252;hrt: Glauben behalten ihre Anh&#228;nger, gewinnen aber kaum neue. Religionen breiten sich seltener von selbst aus, Missionare haben seltener Erfolg, und Geb&#228;ude, die [LINK=CONCEPT_RELIGION_ZEAL]Eifer[\LINK] in der Stadt erfordern, etwa Kl&#246;ster, lassen sich dort, wo der [LINK=CONCEPT_RELIGION_ZEAL]Eifer[\LINK] eines Glaubens gering ist, wom&#246;glich nicht mehr errichten. Bestehende Geb&#228;ude wirken weiter.</German>
+		<English>[NEWLINE][TAB][ICON_SECULARIZATION] Secularization measures how far the world has turned away from organised religion. It rises from 0 to 100 as civilizations learn secular ideas such as Humanist Thought and Enlightenment Philosophy; each adds its share in proportion to how many civilizations know it. The religion advisor shows the current level.[PARAGRAPH:2]Secularization lowers the [ICON_ZEAL] [LINK=CONCEPT_RELIGION_ZEAL]Zeal[\LINK] of every religion, by up to 80%% at 100. It does not affect [ICON_DEVOTION] [LINK=CONCEPT_RELIGION_DEVOTION]Devotion[\LINK]: faiths keep their followers but win few new ones. Religions spread less on their own, missionaries succeed less often, and buildings that need [LINK=CONCEPT_RELIGION_ZEAL]Zeal[\LINK] in the city, such as monasteries, may no longer be buildable where a faith's [LINK=CONCEPT_RELIGION_ZEAL]Zeal[\LINK] is low. Buildings already standing keep working.[PARAGRAPH:2]Under Theocracy, a civilization's State religion is immune: it keeps its full [LINK=CONCEPT_RELIGION_ZEAL]Zeal[\LINK], and with it its shrine's income. Other faiths in its cities are not shielded.</English>
+		<German>[NEWLINE][TAB][ICON_SECULARIZATION] Die S&#228;kularisierung misst, wie weit sich die Welt von der organisierten Religion abgewandt hat. Sie steigt von 0 auf 100, wenn Zivilisationen s&#228;kulare Ideen wie Humanistisches Denken und Aufkl&#228;rung erlernen; jede tr&#228;gt ihren Anteil bei, je nachdem, wie viele Zivilisationen sie kennen. Der Religionsberater zeigt den aktuellen Stand.[PARAGRAPH:2]Die S&#228;kularisierung senkt den [ICON_ZEAL] [LINK=CONCEPT_RELIGION_ZEAL]Eifer[\LINK] aller Religionen, bei 100 um bis zu 80%%. Die [ICON_DEVOTION] [LINK=CONCEPT_RELIGION_DEVOTION]Hingabe[\LINK] bleibt unber&#252;hrt: Glauben behalten ihre Anh&#228;nger, gewinnen aber kaum neue. Religionen breiten sich seltener von selbst aus, Missionare haben seltener Erfolg, und Geb&#228;ude, die [LINK=CONCEPT_RELIGION_ZEAL]Eifer[\LINK] in der Stadt erfordern, etwa Kl&#246;ster, lassen sich dort, wo der [LINK=CONCEPT_RELIGION_ZEAL]Eifer[\LINK] eines Glaubens gering ist, wom&#246;glich nicht mehr errichten. Bestehende Geb&#228;ude wirken weiter.[PARAGRAPH:2]Unter der Theokratie ist die Staatsreligion einer Zivilisation dagegen immun: Sie beh&#228;lt ihren vollen [LINK=CONCEPT_RELIGION_ZEAL]Eifer[\LINK] und damit das Einkommen ihres Schreins. Andere Glauben in ihren St&#228;dten sind nicht gesch&#252;tzt.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ANGER_RELIGION_ZEAL</Tag>
@@ -642,5 +642,45 @@
 		<Tag>TXT_KEY_SPECIALIST_DEVOTION_COMMERCE_LINKED</Tag>
 		<English>[ICON_BULLET]+%d1%F2_Icon for every %d3[ICON_DEVOTION] [LINK=CONCEPT_RELIGION_DEVOTION]Devotion[\LINK] of your State religion in the city above %d4</English>
 		<German>[ICON_BULLET]+%d1%F2_Icon je %d3[ICON_DEVOTION] [LINK=CONCEPT_RELIGION_DEVOTION]Hingabe[\LINK] Ihrer Staatsreligion in der Stadt &#252;ber %d4</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_CANON_ACTION_FLOOR_DEVOTION</Tag>
+		<English>[COLOR_WARNING_TEXT]Not possible: base [ICON_DEVOTION] Devotion would fall below the minimum of %d1[COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT]Nicht m&#246;glich: Der Grundwert [ICON_DEVOTION] Hingabe w&#252;rde unter das Minimum von %d1 fallen[COLOR_REVERT]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_CANON_ACTION_FLOOR_ZEAL</Tag>
+		<English>[COLOR_WARNING_TEXT]Not possible: base [ICON_ZEAL] Zeal would fall below the minimum of %d1[COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT]Nicht m&#246;glich: Der Grundwert [ICON_ZEAL] Eifer w&#252;rde unter das Minimum von %d1 fallen[COLOR_REVERT]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_HELP_EXTRA_MISSIONARIES</Tag>
+		<English>[ICON_BULLET]+2 base missionaries per civilization</English>
+		<German>[ICON_BULLET]+2 Missionare pro Zivilisation als Grundwert</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ZEAL_SCALED_INSTANCES</Tag>
+		<English>[ICON_BULLET]+1 allowed for every %d1 base [ICON_ZEAL] Zeal of %s2</English>
+		<German>[ICON_BULLET]+1 erlaubt je %d1 Grundwert [ICON_ZEAL] Eifer von %s2</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_HELP_MISSIONARIES</Tag>
+		<English>[ICON_BULLET]Up to %d1 missionaries per civilization (%d2 base + %d3 from %d4 base [ICON_ZEAL] Zeal)</English>
+		<German>[ICON_BULLET]Bis zu %d1 Missionare pro Zivilisation (%d2 Grundwert + %d3 aus %d4 Grundwert [ICON_ZEAL] Eifer)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_SECULARIZATION_IMMUNE</Tag>
+		<English>[ICON_BULLET][ICON_ZEAL] Zeal of State [ICON_RELIGION] immune to [ICON_SECULARIZATION] Secularization</English>
+		<German>[ICON_BULLET][ICON_ZEAL] Eifer der Staatsreligion [ICON_RELIGION] immun gegen [ICON_SECULARIZATION] S&#228;kularisierung</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_SECULARIZATION_IMMUNE_LINKED</Tag>
+		<English>[ICON_BULLET][ICON_ZEAL] [LINK=CONCEPT_RELIGION_ZEAL]Zeal[\LINK] of State [ICON_RELIGION] immune to [ICON_SECULARIZATION] [LINK=CONCEPT_RELIGION_SECULARIZATION]Secularization[\LINK]</English>
+		<German>[ICON_BULLET][ICON_ZEAL] [LINK=CONCEPT_RELIGION_ZEAL]Eifer[\LINK] der Staatsreligion [ICON_RELIGION] immun gegen [ICON_SECULARIZATION] [LINK=CONCEPT_RELIGION_SECULARIZATION]S&#228;kularisierung[\LINK]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_STAT_SECULARIZATION_IMMUNE</Tag>
+		<English>[ICON_BULLET][ICON_SECULARIZATION] Secularization %d1: no effect under %s2</English>
+		<German>[ICON_BULLET][ICON_SECULARIZATION] S&#228;kularisierung %d1: keine Wirkung unter %s2</German>
 	</TEXT>
 </Civ4GameText>

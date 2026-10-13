@@ -16105,7 +16105,7 @@ int CvCity::getReligionZeal(ReligionTypes eReligion, ReligionStatBreakdown* pBre
 		kTerms.iCanon = GC.getGameINLINE().getReligionCanonZeal(eReligion);
 		kTerms.iTechBase = (eReligion == GET_PLAYER(getOwnerINLINE()).getStateReligion()) ? GET_PLAYER(getOwnerINLINE()).getReligionBaseZealChange() : 0;
 		kTerms.iReligionWideModifier = GC.getGameINLINE().getReligionZealMultiplierPercent(eReligion) - 100;
-		kTerms.iSecularizationPercent = GC.getGameINLINE().getSecularizationZealPercent();
+		kTerms.iSecularizationPercent = GET_PLAYER(getOwnerINLINE()).getSecularizationZealPercent(eReligion); // the owner's (Theocracy shields its State religion)
 		kTerms.iCivicModifier = GET_PLAYER(getOwnerINLINE()).getReligionCivicZealModifier(eReligion);
 		kTerms.iTraitModifier = GET_PLAYER(getOwnerINLINE()).getReligionTraitZealModifier(eReligion);
 		kTerms.iPlayerModifier = GET_PLAYER(getOwnerINLINE()).getReligionTotalZealModifier(eReligion);

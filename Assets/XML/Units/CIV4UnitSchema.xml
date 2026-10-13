@@ -131,6 +131,7 @@
 		<element type="iMaxGlobalInstances"/>
 		<element type="iMaxTeamInstances"/>
 		<element type="iMaxPlayerInstances"/>
+		<element type="bZealScaledInstances" minOccurs="0"/>
 		<element type="iInstanceCostModifier"/>
 		<!-- MOD - START - Unit Roles -->
 		<element type="iRoleCostModifier"/>
@@ -312,6 +313,7 @@
 	</ElementType>
 	<!-- MOD - START - Inquisition -->
 	<ElementType name="bRemoveNonStateReligion" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bZealScaledInstances" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bProphetActions" content="textOnly" dt:type="boolean"/>
 	<!-- MOD - END - Inquisition -->
 	<ElementType name="CorporationType" content="textOnly"/>

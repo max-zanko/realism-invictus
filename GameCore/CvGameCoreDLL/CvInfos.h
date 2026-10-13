@@ -2035,6 +2035,7 @@ public:
 	int getStateReligionDevotionModifier() const;
 	int getNonStateReligionZealModifier() const;
 	int getNonStateReligionDevotionModifier() const;
+	bool isSecularizationImmune() const; // our Zeal is not cut by Secularization
 	// MOD - END - RI - Religion Rework
 	int getStateReligionUnitProductionModifier() const;				// Exposed to Python
 	int getStateReligionBuildingProductionModifier() const;				// Exposed to Python
@@ -2211,6 +2212,7 @@ protected:
 	int m_iStateReligionDevotionModifier;
 	int m_iNonStateReligionZealModifier;
 	int m_iNonStateReligionDevotionModifier;
+	bool m_bSecularizationImmune;
 	// MOD - END - RI - Religion Rework
 	int m_iStateReligionUnitProductionModifier;			
 	int m_iStateReligionBuildingProductionModifier;	
@@ -2421,6 +2423,7 @@ public:
 	// MOD - END - Relation Caching
 	bool isRoleLimited() const;
 	bool isAlternative() const;	
+	bool isZealScaledInstances() const; // MOD - RI - Religion Rework: per-player limit grows with the unit religion's base Zeal
 	// MOD - START - RI - Slavery in DLL
 	bool isPeasantRebel() const;					// Exposed to Python
 	// MOD - END - RI - Slavery in DLL
@@ -2471,6 +2474,7 @@ protected:
 	// MOD - END - Relation Caching
 	bool m_bRoleLimited;
 	bool m_bAlternative;	
+	bool m_bZealScaledInstances; // MOD - RI - Religion Rework
 	// MOD - START - RI - Slavery in DLL
 	bool m_bPeasantRebel;
 	// MOD - END - RI - Slavery in DLL

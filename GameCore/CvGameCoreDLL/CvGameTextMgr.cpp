@@ -9938,6 +9938,11 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 				szHelpText.append(gDLL->getText(aszKeys[iI], aiValues[iI]));
 			}
 		}
+		if (kCivic.isSecularizationImmune())
+		{
+			szHelpText.append(NEWLINE);
+			szHelpText.append(gDLL->getText(bCivilopediaText ? "TXT_KEY_CIVIC_SECULARIZATION_IMMUNE_LINKED" : "TXT_KEY_CIVIC_SECULARIZATION_IMMUNE"));
+		}
 	}
 	// MOD - END - RI - Religion Rework
 
@@ -12382,10 +12387,20 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool
 
 	if (isNationalUnitClass(eUnitClass))
 	{
+		const int iMaxInstances = GC.getGameINLINE().getUnitClassMaxPlayerInstances(eUnitClass); // MOD - RI - Religion Rework
 		if (pCity == NULL)
 		{
 			szBuffer.append(NEWLINE);
-			szBuffer.append(gDLL->getText("TXT_KEY_UNIT_NATIONAL_UNIT_ALLOWED", GC.getUnitClassInfo(eUnitClass).getMaxPlayerInstances()));
+			szBuffer.append(gDLL->getText("TXT_KEY_UNIT_NATIONAL_UNIT_ALLOWED", iMaxInstances));
+			// MOD - START - RI - Religion Rework
+			ReligionTypes eScaleReligion = (ReligionTypes)GC.getUnitInfo(eUnit).getPrereqReligion();
+			if (GC.getUnitClassInfo(eUnitClass).isZealScaledInstances() && eScaleReligion != NO_RELIGION)
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_UNIT_ZEAL_SCALED_INSTANCES", GC.getDefineINT("RELIGION_MISSIONARY_ZEAL_STEP"),
+					GC.getReligionInfo(eScaleReligion).getTextKeyWide()));
+			}
+			// MOD - END - RI - Religion Rework
 		}
 		else
 		{
@@ -12404,11 +12419,11 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool
 					}
 				}
 
-				iRemaining = std::max(0, GC.getUnitClassInfo(eUnitClass).getMaxPlayerInstances() - iRoleCount);
+				iRemaining = std::max(0, iMaxInstances - iRoleCount); // MOD - RI - Religion Rework
 			}
 			else
 			{				
-				iRemaining = std::max(0, GC.getUnitClassInfo(eUnitClass).getMaxPlayerInstances() - (ePlayer != NO_PLAYER ? GET_PLAYER(ePlayer).getUnitClassCountPlusMaking(eUnitClass) : 0));
+				iRemaining = std::max(0, iMaxInstances - (ePlayer != NO_PLAYER ? GET_PLAYER(ePlayer).getUnitClassCountPlusMaking(eUnitClass) : 0)); // MOD - RI - Religion Rework
 			}
 			szBuffer.append(NEWLINE);
 
@@ -17780,6 +17795,27 @@ void CvGameTextMgr::setReligionHelp(CvWStringBuffer &szBuffer, ReligionTypes eRe
 		// The religion's character (missionary / ethnic) is described in its pedia background.
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText(bCivilopedia ? "TXT_KEY_RELIGION_HELP_BASE_STATS_LINKED" : "TXT_KEY_RELIGION_HELP_BASE_STATS", kGame.getReligionCanonZeal(eReligion), kGame.getReligionCanonDevotion(eReligion)));
+		// the religion's own help string (e.g. Christianity's extra missionaries)
+		if (!CvWString(GC.getReligionInfo(eReligion).getHelp()).empty())
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(GC.getReligionInfo(eReligion).getHelp());
+		}
+		// how many missionaries each civ may field: the class base + 1 per step of base Zeal (the canon value,
+		// so the original one in the main-menu pedia and the current one in a game)
+		for (int iClass = 0; iClass < GC.getNumUnitClassInfos(); iClass++)
+		{
+			const CvUnitClassInfo& kClass = GC.getUnitClassInfo((UnitClassTypes)iClass);
+			if (kClass.isZealScaledInstances() && kClass.getDefaultUnitIndex() != NO_UNIT
+				&& GC.getUnitInfo((UnitTypes)kClass.getDefaultUnitIndex()).getPrereqReligion() == eReligion)
+			{
+				int iBase = kClass.getMaxPlayerInstances();
+				int iMax = kGame.getUnitClassMaxPlayerInstances((UnitClassTypes)iClass);
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_HELP_MISSIONARIES", iMax, iBase, iMax - iBase, kGame.getReligionCanonZeal(eReligion)));
+				break;
+			}
+		}
 
 		if (kGame.isFinalInitialized() && kGame.isReligionFounded(eReligion)) // no game yet in the main-menu pedia
 		{
@@ -18208,6 +18244,15 @@ static void appendReligionStatBreakdown(CvWStringBuffer &szBuffer, const Religio
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_STAT_SECULARIZATION", kTerms.iSecularizationPercent - 100, kGame.getSecularization()));
 	}
+	// MOD - START - RI - Religion Rework
+	else if (bZeal && kGame.getSecularizationZealPercent() != 100 && eReligion == GET_PLAYER(kCity.getOwnerINLINE()).getStateReligion()
+		&& GET_PLAYER(kCity.getOwnerINLINE()).getSecularizationImmuneCivic() != NO_CIVIC)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_STAT_SECULARIZATION_IMMUNE", kGame.getSecularization(),
+			GAMETEXT.getColoredCivicName(GET_PLAYER(kCity.getOwnerINLINE()).getSecularizationImmuneCivic()).GetCString()));
+	}
+	// MOD - END - RI - Religion Rework
 }
 
 // Zeal and Devotion of a present religion, or the spread chance of an absent one.
@@ -18932,6 +18977,14 @@ void CvGameTextMgr::setCanonActionHelp(CvWStringBuffer& szBuffer, const CvUnit* 
 	}
 	szBuffer.append(NEWLINE);
 	szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_CANON_ACTION_HELP", kReligion.getDescription(), iOldZeal, iNewZeal, iOldDevotion, iNewDevotion, iHolders));
+
+	// barred when the stat it lowers would go below the minimum (see CvUnit::canCanonAction)
+	int iLowered = bTheology ? kReligion.getBaseDevotion() + kGame.getReligionCanonDevotionChange(eReligion) : kReligion.getBaseZeal() + kGame.getReligionCanonZealChange(eReligion);
+	if (iLowered - iLoss < iMin)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText(bTheology ? "TXT_KEY_RELIGION_CANON_ACTION_FLOOR_DEVOTION" : "TXT_KEY_RELIGION_CANON_ACTION_FLOOR_ZEAL", iMin));
+	}
 
 	// our base is the canon value plus our techs' bonus; the projected Zeal scales with it
 	int iOldBase = kOwner.getReligionPlayerZeal(eReligion);

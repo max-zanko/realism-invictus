@@ -6956,6 +6956,25 @@ void CvGame::changeReligionCanonDevotionChange(ReligionTypes eReligion, int iCha
 }
 
 // Base value as reshaped by Great Prophets' additions to the canon.
+// MOD - START - RI - Religion Rework
+// A unit class's per-player limit. With bZealScaledInstances (missionaries) it grows by one for every
+// RELIGION_MISSIONARY_ZEAL_STEP of its unit religion's base (canon) Zeal - the same for every civ.
+int CvGame::getUnitClassMaxPlayerInstances(UnitClassTypes eUnitClass) const
+{
+	const CvUnitClassInfo& kClass = GC.getUnitClassInfo(eUnitClass);
+	int iMax = kClass.getMaxPlayerInstances();
+	if (iMax >= 0 && kClass.isZealScaledInstances() && kClass.getDefaultUnitIndex() != NO_UNIT)
+	{
+		ReligionTypes eReligion = (ReligionTypes)GC.getUnitInfo((UnitTypes)kClass.getDefaultUnitIndex()).getPrereqReligion();
+		if (eReligion != NO_RELIGION)
+		{
+			iMax += getReligionCanonZeal(eReligion) / std::max(1, GC.getDefineINT("RELIGION_MISSIONARY_ZEAL_STEP"));
+		}
+	}
+	return iMax;
+}
+// MOD - END - RI - Religion Rework
+
 int CvGame::getReligionCanonZeal(ReligionTypes eReligion) const
 {
 	return std::max(GC.getDefineINT("RELIGION_CANON_MIN"), GC.getReligionInfo(eReligion).getBaseZeal() + getReligionCanonZealChange(eReligion));
