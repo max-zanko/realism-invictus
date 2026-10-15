@@ -1593,12 +1593,37 @@ void CvUnitAI::AI_animalMove()
 }
 
 
+
+// MOD - START - RI - Settler Barbarian Danger
+// The danger test AI_settleMove flees on, for our settler group standing on pPlot. AI_found asks it about the plot a
+// route would end this turn on, so a settler is never sent onto a plot it would flee from next turn: AI_settleMove
+// used to send settlers one step out of a city towards a site, see them flee back the next turn, and repeat for good.
+// Barbarian units in a barbarian city count only SETTLER_DANGER_BARB_CITY_UNIT_PERCENT when the city is adjacent and
+// not at all when it is further away; a barbarian garrison guards its city and sorties only against adjacent targets.
+bool CvUnitAI::AI_settlerWouldFlee(CvPlot* pPlot)
+{
+	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	if (!kOwner.AI_getAnyPlotDanger(pPlot))
+	{
+		return false;
+	}
+	if (!getGroup()->canDefend())
+	{
+		return true;
+	}
+	int iAttack = kOwner.AI_localAttackStrength(pPlot, NO_TEAM, DOMAIN_LAND, 2, true, false, false,
+		GC.getDefineINT("SETTLER_DANGER_BARB_CITY_UNIT_PERCENT"));
+	return (100 * iAttack > 80 * getGroup()->AI_sumStrength(0));
+}
+// MOD - END - RI - Settler Barbarian Danger
+
 void CvUnitAI::AI_settleMove()
 {
 	PROFILE_FUNC();
 
 	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE()); // K-Mod
 	int iMoveFlags = MOVE_NO_ENEMY_TERRITORY; // K-Mod
+
 
 	if (kOwner.getNumCities() == 0)
 	{
@@ -1635,8 +1660,11 @@ void CvUnitAI::AI_settleMove()
 		//int iOurDefence = getGroup()->AI_sumStrength(0); // not counting defensive bonuses
 		//int iEnemyAttack = kOwner.AI_localAttackStrength(plot(), NO_TEAM, getDomainType(), 2, true);
 
-		if (!getGroup()->canDefend()
-			|| 100 * kOwner.AI_localAttackStrength(plot(), NO_TEAM) > 80 * getGroup()->AI_sumStrength(0))
+		// MOD - START - RI - Settler Barbarian Danger
+		//if (!getGroup()->canDefend()
+		//	|| 100 * kOwner.AI_localAttackStrength(plot(), NO_TEAM) > 80 * getGroup()->AI_sumStrength(0))
+		if (AI_settlerWouldFlee(plot()))
+		// MOD - END - RI - Settler Barbarian Danger
 	// K-Mod end
 		{
 			// flee
@@ -1847,6 +1875,7 @@ void CvUnitAI::AI_settleMove()
 			return;
 		}
 	}
+
 
 	if (plot()->getOwnerINLINE() == getOwnerINLINE())
 	{
@@ -20223,6 +20252,7 @@ bool CvUnitAI::AI_found(int iFlags)
 	}
 	// MOD - END - RI - Settler Escort
 
+
 	for (int iI = 0; iI < GET_PLAYER(getOwnerINLINE()).AI_getNumCitySites(); iI++)
 	{
 		CvPlot* pCitySitePlot = GET_PLAYER(getOwnerINLINE()).AI_getCitySite(iI);
@@ -20260,6 +20290,14 @@ bool CvUnitAI::AI_found(int iFlags)
 					{
 						if (generatePath(pCitySitePlot, iFlags, true, &iPathTurns))
 						{
+							// MOD - START - RI - Settler Barbarian Danger
+							// don't step onto a plot AI_settleMove would flee from next turn (see AI_settlerWouldFlee)
+							CvPlot* pEndTurnPlot = getPathEndTurnPlot();
+							if (!atPlot(pEndTurnPlot) && AI_settlerWouldFlee(pEndTurnPlot))
+							{
+								continue;
+							}
+							// MOD - END - RI - Settler Barbarian Danger
 							if (!pCitySitePlot->isVisible(getTeam(), false) || !pCitySitePlot->isVisibleEnemyUnit(this) || (iPathTurns > 1 && getGroup()->canDefend())) // K-Mod
 							{
 								iValue = pCitySitePlot->getFoundValue(getOwnerINLINE());
@@ -20279,6 +20317,7 @@ bool CvUnitAI::AI_found(int iFlags)
 			}
 		}
 	}
+
 
 	if ((pBestPlot != NULL) && (pBestFoundPlot != NULL))
 	{

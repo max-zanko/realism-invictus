@@ -6575,8 +6575,11 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 						was found. Read the option once - getBugOptionBOOL is a Python
 						round-trip and this walks every plot on the map. */
 					bool bReportNeutral = getBugOptionBOOL("MainInterface__ReportNeutralResources", true);
-					bool bMessageSent = false;
-					bool bAnyDiscovered = false;
+					/*	Per bonus, not per tech: several RI techs reveal more than one bonus
+						(e.g. Stonecutting reveals Marble and Limestone), and each needs its
+						own verdict. */
+					std::vector<bool> abMessageSent(GC.getNumBonusInfos(), false);
+					std::vector<bool> abAnyDiscovered(GC.getNumBonusInfos(), false);
 
 					for (iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
 					{
@@ -6595,7 +6598,7 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 						{
 							continue;
 						}
-						bAnyDiscovered = true;
+						abAnyDiscovered[eBonus] = true;
 						TeamTypes eRevealedTeam = pLoopPlot->getRevealedTeam(getID(), false);
 						if (eRevealedTeam != getID())
 						{
@@ -6623,27 +6626,25 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 							CvPlayer& kMember = GET_PLAYER((PlayerTypes)iMemberLoop);
 							if (kMember.isAlive() && kMember.getTeam() == getID())
 							{
-								bMessageSent = true;
+								abMessageSent[eBonus] = true;
 								gDLL->getInterfaceIFace()->addHumanMessage(kMember.getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DISCOVERBONUS", MESSAGE_TYPE_INFO, GC.getBonusInfo(eBonus).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), true, true);
 							}
 						}
 					}
 					// advc.004r: Nothing found, or sources only on rival soil
-					if (bReportNeutral && !bMessageSent && !isBarbarian() && !isMinorCiv())
+					if (bReportNeutral && !isBarbarian() && !isMinorCiv())
 					{
-						BonusTypes eRevealedBonus = NO_BONUS;
+						// One verdict per bonus this tech reveals, not just the first one
 						for (int iBonusLoop = 0; iBonusLoop < GC.getNumBonusInfos(); iBonusLoop++)
 						{
-							if (GC.getBonusInfo((BonusTypes)iBonusLoop).getTechReveal() == eIndex)
+							BonusTypes eRevealedBonus = (BonusTypes)iBonusLoop;
+							if (GC.getBonusInfo(eRevealedBonus).getTechReveal() != eIndex ||
+								isForceRevealedBonus(eRevealedBonus) || abMessageSent[eRevealedBonus])
 							{
-								eRevealedBonus = (BonusTypes)iBonusLoop;
-								break;
+								continue;
 							}
-						}
-						if (eRevealedBonus != NO_BONUS)
-						{
 							CvWString szOwnershipStatus;
-							if (bAnyDiscovered)
+							if (abAnyDiscovered[eRevealedBonus])
 							{
 								szOwnershipStatus = gDLL->getText("TXT_KEY_MISC_DISCOVERED_UNCLAIMED");
 							}

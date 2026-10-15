@@ -1477,31 +1477,31 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_TEMPLE</BuildingClassType>
-					<BuildingType>BUILDING_SOLAR_CULT_TEMPLE_ATENISM</BuildingType>
+					<BuildingType>BUILDING_SOLAR_CULT_TEMPLE_MEDITERRANEAN</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_CATHEDRAL</BuildingClassType>
-					<BuildingType>BUILDING_SOLAR_CULT_CATHEDRAL_ATENISM</BuildingType>
+					<BuildingType>BUILDING_SOLAR_CULT_CATHEDRAL_MEDITERRANEAN</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_MONASTERY</BuildingClassType>
-					<BuildingType>BUILDING_SOLAR_CULT_MONASTERY_ATENISM</BuildingType>
+					<BuildingType>BUILDING_SOLAR_CULT_MONASTERY_MEDITERRANEAN</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_SHRINE</BuildingClassType>
-					<BuildingType>BUILDING_SHRINE_SOLAR_CULT_ATENISM</BuildingType>
+					<BuildingType>BUILDING_SOLAR_CULT_SHRINE_MEDITERRANEAN</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_HOLY_PLACE_SOLAR_CULT</BuildingClassType>
-					<BuildingType>BUILDING_HOLY_PLACE_SOLAR_CULT_ATENISM</BuildingType>
+					<BuildingType>BUILDING_HOLY_PLACE_SOLAR_CULT_MEDITERRANEAN</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_GREAT_TEMPLE_SOLAR_CULT</BuildingClassType>
-					<BuildingType>BUILDING_GREAT_TEMPLE_SOLAR_CULT_ATENISM</BuildingType>
+					<BuildingType>BUILDING_GREAT_TEMPLE_SOLAR_CULT_MEDITERRANEAN</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_COMMUNITIES</BuildingClassType>
-					<BuildingType>BUILDING_SOLAR_CULT_COMMUNITIES_ATENISM</BuildingType>
+					<BuildingType>BUILDING_SOLAR_CULT_COMMUNITIES_MEDITERRANEAN</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_MOVIE_COMPANY</BuildingClassType>
@@ -7748,6 +7748,10 @@
 					<BuildingClassType>BUILDINGCLASS_COURT</BuildingClassType>
 					<BuildingType>BUILDING_COURT</BuildingType>
 				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_GREAT_PALACE</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>				
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_PAGAN_TEMPLE</BuildingClassType>
 					<BuildingType>BUILDING_ETHIOPIAN_STELE</BuildingType>

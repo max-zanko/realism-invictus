@@ -225,6 +225,12 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	m_bUnitMedicsAvailable = false; // MOD - RI
 	m_iBestCityDefenderCombat = 0; // MOD - RI
 	AI_clearHireOffers(); // MOD - RI - Hired War Offers
+	// MOD - START - RI - Demand Rebuked War
+	for (int iDemandPlayer = 0; iDemandPlayer < MAX_PLAYERS; iDemandPlayer++)
+	{
+		m_abDemandRebukedWar[iDemandPlayer] = false;
+	}
+	// MOD - END - RI - Demand Rebuked War
 	// MOD - RI: city attack capability memo
 	m_iCityAttackCapableCacheTurn = -1;
 	m_aiBestCityAttackValueCache.clear();
@@ -8963,30 +8969,33 @@ bool CvPlayerAI::AI_demandRebukedSneak(PlayerTypes ePlayer) const
 }
 
 
-// XXX what if already at war???
-// Returns true if the AI wants to declare war...
+// MOD - START - RI - Demand Rebuked War
+// Returns true if the AI declares war when ePlayer rejects its current tribute demand.
+// Decided once, with synced RNG, when the demand is made (AI_rollDemandRebukedWar);
+// the diplo comment (CvDiplomacy.py) and the war (DIPLOEVENT_REJECTED_DEMAND) both read it.
 bool CvPlayerAI::AI_demandRebukedWar(PlayerTypes ePlayer) const
+{
+	FAssertMsg(ePlayer != getID(), "shouldn't call this function on ourselves");
+	return m_abDemandRebukedWar[ePlayer];
+}
+
+void CvPlayerAI::AI_rollDemandRebukedWar(PlayerTypes ePlayer)
 {
 	FAssertMsg(!isHuman(), "isHuman did not return false as expected");
 	FAssertMsg(ePlayer != getID(), "shouldn't call this function on ourselves");
 
-	FAssert(!(GET_TEAM(getTeam()).isAVassal()));
-	FAssert(!(GET_TEAM(getTeam()).isHuman()));
-
-	// needs to be async because it only happens on the computer of the player who is in diplomacy...
-	if (GC.getASyncRand().get(100, "AI Demand Rebuked ASYNC") < GC.getLeaderHeadInfo(getPersonalityType()).getDemandRebukedWarProb())
+	bool bWar = false;
+	if (GC.getGameINLINE().getSorenRandNum(100, "AI Demand Rebuked War") < GC.getLeaderHeadInfo(getPersonalityType()).getDemandRebukedWarProb())
 	{
-		if (GET_TEAM(getTeam()).getPower(true) > GET_TEAM(GET_PLAYER(ePlayer).getTeam()).getDefensivePower(getTeam()))
+		TeamTypes eTheirTeam = GET_PLAYER(ePlayer).getTeam();
+		if (GET_TEAM(getTeam()).getPower(true) > GET_TEAM(eTheirTeam).getDefensivePower(getTeam()))
 		{
-			if (GET_TEAM(getTeam()).AI_isAllyLandTarget(GET_PLAYER(ePlayer).getTeam()))
-			{
-				return true;
-			}
+			bWar = GET_TEAM(getTeam()).AI_isAllyLandTarget(eTheirTeam);
 		}
 	}
-
-	return false;
+	m_abDemandRebukedWar[ePlayer] = bWar;
 }
+// MOD - END - RI - Demand Rebuked War
 
 
 // XXX maybe make this a little looser (by time...)
@@ -16616,7 +16625,14 @@ int CvPlayerAI::AI_localDefenceStrength(const CvPlot* pDefencePlot, TeamTypes eD
 }
 
 // Total attack strength of units that can move iRange steps to reach pAttackPlot
-int CvPlayerAI::AI_localAttackStrength(const CvPlot* pTargetPlot, TeamTypes eAttackTeam, DomainTypes eDomainType, int iRange, bool bUseTarget, bool bCheckMoves, bool bCheckCanAttack) const
+// MOD - START - RI - Settler Barbarian Danger
+// iBarbCityUnitPercent (default 100 = unchanged) scales barbarian units standing in a barbarian city. A barbarian
+// garrison guards its city first and sorties only against adjacent targets (AI_barbAttackMove: AI_guardCity, then
+// AI_anyAttack(1, ...)), so below 100 such units count that percent when the city is adjacent to pTargetPlot and not
+// at all when it is further away.
+//int CvPlayerAI::AI_localAttackStrength(const CvPlot* pTargetPlot, TeamTypes eAttackTeam, DomainTypes eDomainType, int iRange, bool bUseTarget, bool bCheckMoves, bool bCheckCanAttack) const
+int CvPlayerAI::AI_localAttackStrength(const CvPlot* pTargetPlot, TeamTypes eAttackTeam, DomainTypes eDomainType, int iRange, bool bUseTarget, bool bCheckMoves, bool bCheckCanAttack, int iBarbCityUnitPercent) const
+// MOD - END - RI - Settler Barbarian Danger
 {
 	PROFILE_FUNC();
 
@@ -16633,6 +16649,11 @@ int CvPlayerAI::AI_localAttackStrength(const CvPlot* pTargetPlot, TeamTypes eAtt
 			CvPlot* pLoopPlot = plotXY(pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE(), iDX, iDY);
 			if (pLoopPlot == NULL || !pLoopPlot->isVisible(getTeam(), false))
 				continue;
+
+			// MOD - START - RI - Settler Barbarian Danger
+			bool bBarbCity = (iBarbCityUnitPercent != 100 && pLoopPlot->isCity() && pLoopPlot->getPlotCity()->isBarbarian());
+			int iBarbCityPercent = (std::max(std::abs(iDX), std::abs(iDY)) <= 1) ? iBarbCityUnitPercent : 0;
+			// MOD - END - RI - Settler Barbarian Danger
 
 			CLLNode<IDInfo>* pUnitNode = pLoopPlot->headUnitNode();
 
@@ -16697,6 +16718,13 @@ int CvPlayerAI::AI_localAttackStrength(const CvPlot* pTargetPlot, TeamTypes eAtt
 								iUnitStr += pLoopUnit->baseCombatStr() * iBaseCollateral * pLoopUnit->collateralDamage() * iPossibleTargets / 10000;
 							}
 						}
+						// MOD - START - RI - Settler Barbarian Danger
+						if (bBarbCity && pLoopUnit->isBarbarian())
+						{
+							iUnitStr *= iBarbCityPercent;
+							iUnitStr /= 100;
+						}
+						// MOD - END - RI - Settler Barbarian Danger
 						iTotal += iUnitStr;
 					}
 				}
@@ -22165,6 +22193,7 @@ void CvPlayerAI::AI_doDiplo()
 																if (!(abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()]))
 																{
 																	AI_changeContactTimer(((PlayerTypes)iI), CONTACT_DEMAND_TRIBUTE, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_DEMAND_TRIBUTE));
+																	AI_rollDemandRebukedWar((PlayerTypes)iI); // MOD - RI - Demand Rebuked War
 																	pDiplo = new CvDiploParameters(getID());
 																	FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
 																	pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_DEMAND_TRIBUTE"));
@@ -22188,6 +22217,7 @@ void CvPlayerAI::AI_doDiplo()
 																if (!(abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()]))
 																{
 																	AI_changeContactTimer(((PlayerTypes)iI), CONTACT_DEMAND_TRIBUTE, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_DEMAND_TRIBUTE));
+																	AI_rollDemandRebukedWar((PlayerTypes)iI); // MOD - RI - Demand Rebuked War
 																	pDiplo = new CvDiploParameters(getID());
 																	FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
 																	pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_DEMAND_TRIBUTE"));
@@ -22236,6 +22266,7 @@ void CvPlayerAI::AI_doDiplo()
 																if (!(abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()]))
 																{
 																	AI_changeContactTimer(((PlayerTypes)iI), CONTACT_DEMAND_TRIBUTE, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_DEMAND_TRIBUTE));
+																	AI_rollDemandRebukedWar((PlayerTypes)iI); // MOD - RI - Demand Rebuked War
 																	pDiplo = new CvDiploParameters(getID());
 																	FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
 																	pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_DEMAND_TRIBUTE"));
@@ -22289,6 +22320,7 @@ void CvPlayerAI::AI_doDiplo()
 																if (!(abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()]))
 																{
 																	AI_changeContactTimer(((PlayerTypes)iI), CONTACT_DEMAND_TRIBUTE, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_DEMAND_TRIBUTE));
+																	AI_rollDemandRebukedWar((PlayerTypes)iI); // MOD - RI - Demand Rebuked War
 																	pDiplo = new CvDiploParameters(getID());
 																	FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
 																	pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_DEMAND_TRIBUTE"));
@@ -23000,6 +23032,9 @@ void CvPlayerAI::read(FDataStreamBase* pStream)
 	pStream->Read(MAX_PLAYERS, (int*)m_aeHireWarOffer);
 	pStream->Read(MAX_PLAYERS, (int*)m_aeHireEmbargoOffer);
 	// MOD - END - RI - Hired War Offers
+	// MOD - START - RI - Demand Rebuked War
+	pStream->Read(MAX_PLAYERS, m_abDemandRebukedWar);
+	// MOD - END - RI - Demand Rebuked War
 }
 
 
@@ -23119,6 +23154,9 @@ void CvPlayerAI::write(FDataStreamBase* pStream)
 	pStream->Write(MAX_PLAYERS, (int*)m_aeHireWarOffer);
 	pStream->Write(MAX_PLAYERS, (int*)m_aeHireEmbargoOffer);
 	// MOD - END - RI - Hired War Offers
+	// MOD - START - RI - Demand Rebuked War
+	pStream->Write(MAX_PLAYERS, m_abDemandRebukedWar);
+	// MOD - END - RI - Demand Rebuked War
 }
 
 // (K-Mod note: this should be roughly in units of commerce.)

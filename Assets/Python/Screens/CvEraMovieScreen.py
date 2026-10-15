@@ -39,7 +39,7 @@ class CvEraMovieScreen:
 		self.EFFECTS_X = 27
 		self.EFFECTS_Y = self.GRAPHIC_Y + self.GRAPHIC_H + 7
 		self.EFFECTS_W = 720
-		self.EFFECTS_H = self.EXIT_Y - self.EFFECTS_Y - 17 + RIUIScale.scaleUp(10)
+		self.EFFECTS_H = self.EXIT_Y - self.EFFECTS_Y - 20 + RIUIScale.scaleUp(13)
 		
 		if (CyInterface().noTechSplash()):
 			return 0

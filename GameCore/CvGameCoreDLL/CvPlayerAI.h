@@ -190,6 +190,9 @@ public:
 	bool AI_isWillingToTalk(PlayerTypes ePlayer) const; // Exposed to Python
 	bool AI_demandRebukedSneak(PlayerTypes ePlayer) const;
 	bool AI_demandRebukedWar(PlayerTypes ePlayer) const;
+	// MOD - START - RI - Demand Rebuked War
+	void AI_rollDemandRebukedWar(PlayerTypes ePlayer);
+	// MOD - END - RI - Demand Rebuked War
 	bool AI_hasTradedWithTeam(TeamTypes eTeam) const;
 
 	void AI_updateAttitudeCache(); // K-Mod (for all players)
@@ -346,7 +349,7 @@ public:
 	int AI_wakePlotTargetMissionAIs(CvPlot* pPlot, MissionAITypes eMissionAI, CvSelectionGroup* pSkipSelectionGroup = NULL) const;
 // K-Mod
 	int AI_localDefenceStrength(const CvPlot* pDefencePlot, TeamTypes eDefenceTeam, DomainTypes eDomainType = DOMAIN_LAND, int iRange = 0, bool bAtTarget = true, bool bCheckMoves = false, bool bNoCache = false) const;
-	int AI_localAttackStrength(const CvPlot* pTargetPlot, TeamTypes eAttackTeam, DomainTypes eDomainType = DOMAIN_LAND, int iRange = 2, bool bUseTarget = true, bool bCheckMoves = false, bool bCheckCanAttack = false) const;
+	int AI_localAttackStrength(const CvPlot* pTargetPlot, TeamTypes eAttackTeam, DomainTypes eDomainType = DOMAIN_LAND, int iRange = 2, bool bUseTarget = true, bool bCheckMoves = false, bool bCheckCanAttack = false, int iBarbCityUnitPercent = 100) const; // RI - Settler Barbarian Danger: added iBarbCityUnitPercent
 	int AI_cityTargetStrengthByPath(CvCity* pCity, CvSelectionGroup* pSkipSelectionGroup, int iMaxPathTurns) const;
 // K-Mod end
 // BBAI
@@ -666,6 +669,11 @@ protected:
 	TeamTypes m_aeHireWarOffer[MAX_PLAYERS];
 	TeamTypes m_aeHireEmbargoOffer[MAX_PLAYERS];
 	// MOD - END - RI - Hired War Offers
+	// MOD - START - RI - Demand Rebuked War
+	// Per player: whether we declare war if they reject our current tribute demand.
+	// Rolled (synced) when the demand is made, so the diplo comment and the war agree (serialized).
+	bool m_abDemandRebukedWar[MAX_PLAYERS];
+	// MOD - END - RI - Demand Rebuked War
 	// MOD - RI: per-turn memo for AI_isCapableCityAttacker (not serialized; rebuilt lazily)
 	mutable int m_iCityAttackCapableCacheTurn;
 	mutable std::map<int, int> m_aiBestCityAttackValueCache;              // area ID -> best trainable UNITAI_ATTACK_CITY value

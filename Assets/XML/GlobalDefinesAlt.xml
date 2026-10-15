@@ -1157,6 +1157,13 @@
 		<iDefineIntVal>75</iDefineIntVal>
 	</Define>
 	<!-- MOD - END - RI - Settling Distance Penalty -->
+	<!-- MOD - START - RI - Settler Barbarian Danger -->
+	<!-- When an AI settler weighs the enemy attack strength around a plot (to flee, or to avoid stepping there), barbarian units inside a barbarian city count this percent of their strength if the city is adjacent to the plot, and nothing if it is further away. A barbarian garrison guards its city and only sorties against adjacent targets. 100 = count them in full (K-Mod). -->
+	<Define>
+		<DefineName>SETTLER_DANGER_BARB_CITY_UNIT_PERCENT</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - Settler Barbarian Danger -->
 	<!-- MOD - START - RI - Barbarian Stack Dispersal -->
 	<!-- Max path turns for an over-congested barbarian city stack to send units to a less loaded barbarian city, -->
 	<!-- as a percentage of the map's larger dimension in plots. At 16: Duel 6, Tiny 8, Small 10, Standard 13, Large 16, Huge 20, Giant 24 turns -->

@@ -6080,22 +6080,16 @@ void CvPlayer::handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer
 			GET_TEAM(getTeam()).AI_setWarPlan(GET_PLAYER(ePlayer).getTeam(), WARPLAN_PREPARING_LIMITED);
 		}
 
-		// Synced war roll: replaces the async Python-side AI_demandRebukedWar check in CvDiplomacy.py.
-		// The Python still calls AI_demandRebukedWar (async) for the UI comment only, but the actual
-		// war declaration is decided here with synced RNG so all clients reach the same result.
-		if (!isHuman())
+		// MOD - START - RI - Demand Rebuked War
+		// The war decision was rolled (synced) when the demand was made; the diplo comment reads the same value.
+		if (!isHuman() && AI_demandRebukedWar(ePlayer))
 		{
-			if (GC.getGameINLINE().getSorenRandNum(100, "AI Demand Rebuked War") < GC.getLeaderHeadInfo(getPersonalityType()).getDemandRebukedWarProb())
+			if (GET_TEAM(getTeam()).canDeclareWar(GET_PLAYER(ePlayer).getTeam()))
 			{
-				if (GET_TEAM(getTeam()).getPower(true) > GET_TEAM(GET_PLAYER(ePlayer).getTeam()).getDefensivePower(getTeam()))
-				{
-					if (GET_TEAM(getTeam()).AI_isAllyLandTarget(GET_PLAYER(ePlayer).getTeam()))
-					{
-						GET_TEAM(getTeam()).declareWar(GET_PLAYER(ePlayer).getTeam(), false, WARPLAN_LIMITED);
-					}
-				}
+				GET_TEAM(getTeam()).declareWar(GET_PLAYER(ePlayer).getTeam(), false, WARPLAN_LIMITED);
 			}
 		}
+		// MOD - END - RI - Demand Rebuked War
 		break;
 
 	case DIPLOEVENT_DEMAND_WAR:

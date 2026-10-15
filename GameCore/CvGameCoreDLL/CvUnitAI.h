@@ -159,6 +159,7 @@ protected:
 	bool AI_guardCityOnlyDefender(); // K-Mod
 	bool AI_guardCityMinDefender(bool bSearch = true);
 	bool AI_joinWaitingSettler(); // MOD - RI - Settler Escort
+	bool AI_settlerWouldFlee(CvPlot* pPlot); // MOD - RI - Settler Barbarian Danger
 	bool AI_guardCity(bool bLeave = false, bool bSearch = false, int iMaxPath = MAX_INT, int iFlags = 0);
 	bool AI_guardCityAirlift();
 	bool AI_guardCoast(bool bPrimaryOnly = false, int iFlags = 0, int iMaxPath = -1); // K-Mod

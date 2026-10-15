@@ -676,6 +676,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
+			<iLocalReligionDevotion>25</iLocalReligionDevotion>
+			<ReligionStatTarget>STATE</ReligionStatTarget>			
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -3714,6 +3716,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
+			<iLocalReligionZeal>50</iLocalReligionZeal>
+			<ReligionStatTarget>STATE</ReligionStatTarget>			
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -34000,6 +34004,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
+			<iLocalReligionDevotion>25</iLocalReligionDevotion>
+			<ReligionStatTarget>STATE</ReligionStatTarget>				
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -34049,7 +34055,7 @@
 			<bNukeImmune>0</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>60</iCost>
+			<iCost>90</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
@@ -37905,6 +37911,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
+			<iLocalReligionZeal>25</iLocalReligionZeal>
+			<ReligionStatTarget>STATE</ReligionStatTarget>				
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -38678,6 +38686,8 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
+			<iLocalReligionZeal>25</iLocalReligionZeal>
+			<ReligionStatTarget>STATE</ReligionStatTarget>				
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -42761,6 +42771,9 @@
 			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
+			<iLocalReligionZeal>25</iLocalReligionZeal>			
+			<iLocalReligionDevotion>25</iLocalReligionDevotion>
+			<ReligionStatTarget>STATE</ReligionStatTarget>			
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -42953,45 +42966,16 @@
 				</ImprovementYieldChange>
 			</ImprovementYieldChanges>
 			<ImprovementFreeSpecialists/>
-			<BonusYieldModifiers>
-				<BonusYieldModifier>
-					<BonusType>BONUS_GEMS</BonusType>
-					<YieldModifiers>
-						<iYield>0</iYield>
-						<iYield>0</iYield>
-						<iYield>2</iYield>
-					</YieldModifiers>
-				</BonusYieldModifier>
-				<BonusYieldModifier>
-					<BonusType>BONUS_IVORY</BonusType>
-					<YieldModifiers>
-						<iYield>0</iYield>
-						<iYield>0</iYield>
-						<iYield>1</iYield>
-					</YieldModifiers>
-				</BonusYieldModifier>
-				<BonusYieldModifier>
-					<BonusType>BONUS_PEARLS</BonusType>
-					<YieldModifiers>
-						<iYield>0</iYield>
-						<iYield>0</iYield>
-						<iYield>1</iYield>
-					</YieldModifiers>
-				</BonusYieldModifier>
-				<BonusYieldModifier>
-					<BonusType>BONUS_AMBER</BonusType>
-					<YieldModifiers>
-						<iYield>0</iYield>
-						<iYield>0</iYield>
-						<iYield>1</iYield>
-					</YieldModifiers>
-				</BonusYieldModifier>
-			</BonusYieldModifiers>
+			<BonusYieldModifiers/>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_GOLD</FlavorType>
-					<iFlavor>10</iFlavor>
+					<iFlavor>5</iFlavor>
 				</Flavor>
+				<Flavor>
+					<FlavorType>FLAVOR_RELIGION</FlavorType>
+					<iFlavor>5</iFlavor>
+				</Flavor>				
 			</Flavors>
 			<HotKey/>
 			<bAltDown>0</bAltDown>

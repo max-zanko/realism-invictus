@@ -10123,7 +10123,7 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 				{
 				// MOD - END - Unique Improvements
 					int iValue = kCivic.getImprovementYieldChangeValue(iJ);
-					szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_CIVIC_IMPROVEMENT_YIELD_CHANGE", iValue, GC.getYieldInfo(eLoopYield).getChar()).c_str());
+					szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_CIVIC_FROM_SOURCE", iValue, GC.getYieldInfo(eLoopYield).getChar()).c_str());
 					CvWString szImprovement;
 					szImprovement = getColoredImprovementName(eLoopImprovement);
 					setListHelp(szHelpText, szFirstBuffer, szImprovement, L", ", (iValue != iLast));
@@ -10138,7 +10138,7 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 			{
 				SpecialistTypes eLoopSpecialist = (SpecialistTypes) kCivic.getSpecialistYieldChangeSpecialist(iJ);
 				int iValue = kCivic.getSpecialistYieldChangeValue(iJ);
-				szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_CIVIC_IMPROVEMENT_YIELD_CHANGE", iValue, GC.getYieldInfo(eLoopYield).getChar()).c_str());
+				szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_CIVIC_FROM_SOURCE", iValue, GC.getYieldInfo(eLoopYield).getChar()).c_str());
 				CvWString szSpecialist;
 				szSpecialist = getColoredSpecialistName(eLoopSpecialist);
 				setListHelp(szHelpText, szFirstBuffer, szSpecialist, L", ", (iValue != iLast));
@@ -10159,7 +10159,7 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 			{
 				SpecialistTypes eLoopSpecialist = (SpecialistTypes) kCivic.getSpecialistCommerceChangeSpecialist(iJ);
 				int iValue = kCivic.getSpecialistCommerceChangeValue(iJ);
-				szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_CIVIC_IMPROVEMENT_YIELD_CHANGE", iValue, GC.getCommerceInfo(eLoopCommerce).getChar()).c_str());
+				szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_CIVIC_FROM_SOURCE", iValue, GC.getCommerceInfo(eLoopCommerce).getChar()).c_str());
 				CvWString szSpecialist;
 				szSpecialist = getColoredSpecialistName(eLoopSpecialist);
 				setListHelp(szHelpText, szFirstBuffer, szSpecialist, L", ", (iValue != iLast));

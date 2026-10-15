@@ -480,6 +480,11 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_UPKEEP_PERCENT</Tag>
 		<English>[ICON_BULLET]%d1_Percent%% maintenance costs from civics</English>
-    <German>[ICON_BULLET]%d1_Percent%% Unterhaltskosten durch B&#252;rger</German>
+		<German>[ICON_BULLET]%d1_Percent%% Unterhaltskosten durch B&#252;rger</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_FROM_SOURCE</Tag>
+		<English>[ICON_BULLET]%D1_Change%F2_Icon to[SPACE]</English>
+		<German>[ICON_BULLET]%D1_Change%F2_Icon zu[SPACE]</German>
+	</TEXT>	
 </Civ4GameText>

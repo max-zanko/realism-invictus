@@ -24301,7 +24301,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_STONEHENGE</ArtDefineTag>
 			<MovieDefineTag>ART_DEF_MOVIE_STONEHENGE</MovieDefineTag>
 			<PrereqAndTechs>
-				<TechType>TECH_STONECUTTING</TechType>
+				<TechType>TECH_MYSTICISM</TechType>
 			</PrereqAndTechs>
 			<PrereqAndCivics>
 				<CivicType>CIVIC_PAGANISM</CivicType>
@@ -24461,12 +24461,7 @@
 			<ConstructSound>AS2D_BUILD_STONEHENGE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
-			<BonusProductionModifiers>
-				<BonusProductionModifier>
-					<BonusType>BONUS_STONE</BonusType>
-					<iProductonModifier>100</iProductonModifier>
-				</BonusProductionModifier>
-			</BonusProductionModifiers>
+			<BonusProductionModifiers/>
 			<UnitCombatFreeExperiences/>
 			<DomainFreeExperiences/>
 			<DomainProductionModifiers/>
@@ -24524,7 +24519,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_SPHINX</ArtDefineTag>
 			<MovieDefineTag>ART_DEF_MOVIE_SPHINX</MovieDefineTag>
 			<PrereqAndTechs>
-				<TechType>TECH_STONECUTTING</TechType>
+				<TechType>TECH_MYSTICISM</TechType>
 			</PrereqAndTechs>
 			<PrereqAndCivics>
 				<CivicType>CIVIC_PAGANISM</CivicType>
@@ -24684,12 +24679,7 @@
 			<ConstructSound>AS2D_BUILD_STONEHENGE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
-			<BonusProductionModifiers>
-				<BonusProductionModifier>
-					<BonusType>BONUS_STONE</BonusType>
-					<iProductonModifier>100</iProductonModifier>
-				</BonusProductionModifier>
-			</BonusProductionModifiers>
+			<BonusProductionModifiers/>
 			<UnitCombatFreeExperiences/>
 			<DomainFreeExperiences/>
 			<DomainProductionModifiers/>
