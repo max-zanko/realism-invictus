@@ -930,6 +930,11 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	smc::BtS_EXE.patchWallOutline();
 	// MOD - END - RI - Wall Outline Smoothing
 
+	// MOD - START - RI - Aqueduct Same Area: applied at startup, before any city layout
+	// (and so any aqueduct) is built on load (see SelfMod.cpp).
+	smc::BtS_EXE.patchAqueductSource();
+	// MOD - END - RI - Aqueduct Same Area
+
 	// MOD - START - RI - City Billboard Width: applied at startup, before the map (and so every
 	// city billboard) is built on load; the in-game screen-dims hook runs after that.
 	smc::BtS_EXE.patchCityBillboardWidth();

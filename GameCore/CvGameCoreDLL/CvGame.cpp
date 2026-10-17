@@ -784,8 +784,13 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	// MOD - START - Graphical Paging (45deg)
 	m_bWasGraphicsPagingEnabled = false;	
 	m_iLastLookatX = -1;
-	m_iLastLookatY = -1;	
+	m_iLastLookatY = -1;
 	// MOD - END - Graphical Paging (45deg)
+	// MOD - START - RI - Promotion Glow
+	m_bPromotionGlowSelectedOnly = false;
+	m_bPromotionGlowSynced = false;
+	m_aPromotionGlowUnits.clear();
+	// MOD - END - RI - Promotion Glow
 }
 
 
@@ -3225,6 +3230,8 @@ void CvGame::update()
 	}
 	// MOD - END - Graphical Paging (45deg)
 
+	updatePromotionGlow(); // MOD - RI - Promotion Glow
+
 	if (!gDLL->GetWorldBuilderMode() || isInAdvancedStart())
 	{
 		sendPlayerOptions();
@@ -3362,6 +3369,108 @@ void CvGame::updateGraphicalPaging()
 	}
 }
 // MOD - END - Graphical Paging (45deg)
+
+
+// MOD - START - RI - Promotion Glow
+// Re-reads MainInterface__PromotionGlowSelectedOnly. Called when the BUG options screen closes
+// (CyGame::setUIFlagMode) and on the first update after game start/load.
+void CvGame::updatePromotionGlowOption()
+{
+	bool bSelectedOnly = getBugOptionBOOL("MainInterface__PromotionGlowSelectedOnly", false);
+	if (bSelectedOnly != m_bPromotionGlowSelectedOnly)
+	{
+		m_bPromotionGlowSelectedOnly = bSelectedOnly;
+		refreshPromotionGlow();
+	}
+}
+
+// Sets the glow of every promotion-ready unit from CvUnit::isPromotionGlowWanted.
+void CvGame::refreshPromotionGlow()
+{
+	m_aPromotionGlowUnits.clear();
+
+	if (!GC.IsGraphicsInitialized())
+	{
+		return;
+	}
+
+	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
+	{
+		int iLoop;
+		for (CvUnit* pLoopUnit = GET_PLAYER((PlayerTypes)iPlayer).firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = GET_PLAYER((PlayerTypes)iPlayer).nextUnit(&iLoop))
+		{
+			if (pLoopUnit->isPromotionReady() && pLoopUnit->getUnitEntity() != NULL)
+			{
+				gDLL->getEntityIFace()->showPromotionGlow(pLoopUnit->getUnitEntity(), pLoopUnit->isPromotionGlowWanted());
+			}
+		}
+	}
+}
+
+// Per-update: in selected-only mode, the EXE does not tell the DLL about deselection, so compare
+// the selection list against the units currently glowing and switch only the ones that changed.
+void CvGame::updatePromotionGlow()
+{
+	if (!GC.IsGraphicsInitialized())
+	{
+		return;
+	}
+
+	if (!m_bPromotionGlowSynced)
+	{
+		m_bPromotionGlowSynced = true;
+		m_bPromotionGlowSelectedOnly = getBugOptionBOOL("MainInterface__PromotionGlowSelectedOnly", false);
+		refreshPromotionGlow();
+	}
+
+	if (!m_bPromotionGlowSelectedOnly)
+	{
+		return;
+	}
+
+	std::vector<IDInfo> aWanted;
+	if (!gDLL->getInterfaceIFace()->isBareMapMode())
+	{
+		for (CLLNode<IDInfo>* pNode = gDLL->getInterfaceIFace()->headSelectionListNode(); pNode != NULL; pNode = gDLL->getInterfaceIFace()->nextSelectionListNode(pNode))
+		{
+			CvUnit* pUnit = ::getUnit(pNode->m_data);
+			if (pUnit != NULL && pUnit->isPromotionReady())
+			{
+				aWanted.push_back(pNode->m_data);
+			}
+		}
+	}
+
+	if (aWanted == m_aPromotionGlowUnits)
+	{
+		return;
+	}
+
+	for (uint i = 0; i < m_aPromotionGlowUnits.size(); i++)
+	{
+		if (std::find(aWanted.begin(), aWanted.end(), m_aPromotionGlowUnits[i]) == aWanted.end())
+		{
+			CvUnit* pUnit = ::getUnit(m_aPromotionGlowUnits[i]);
+			if (pUnit != NULL && pUnit->getUnitEntity() != NULL)
+			{
+				gDLL->getEntityIFace()->showPromotionGlow(pUnit->getUnitEntity(), false);
+			}
+		}
+	}
+	for (uint i = 0; i < aWanted.size(); i++)
+	{
+		if (std::find(m_aPromotionGlowUnits.begin(), m_aPromotionGlowUnits.end(), aWanted[i]) == m_aPromotionGlowUnits.end())
+		{
+			CvUnit* pUnit = ::getUnit(aWanted[i]);
+			if (pUnit != NULL && pUnit->getUnitEntity() != NULL)
+			{
+				gDLL->getEntityIFace()->showPromotionGlow(pUnit->getUnitEntity(), true);
+			}
+		}
+	}
+	m_aPromotionGlowUnits = aWanted;
+}
+// MOD - END - RI - Promotion Glow
 
 
 void CvGame::updateScore(bool bForce)
@@ -11092,6 +11201,7 @@ void CvGame::write(FDataStreamBase* pStream)
 	// WASD-scroll gate: a save just committed, so the save screen is closing ->
 	// clear the flag and let WASD scrolling resume.
 	smc::g_bInSaveLoad = false;
+	smc::updateTurnLogPlacement(); // MOD - RI - Turn Log Placement: catch X-button closes before exit
 
 	int iI;
 

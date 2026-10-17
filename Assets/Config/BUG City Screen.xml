@@ -92,7 +92,11 @@
 			<!-- Production Started by EmperorFool -->
 			<option id="ProductionStarted" key="Production Started" 
 					type="boolean" default="True" dirtyBit="InfoPane" get="isShowProductionStarted"/>
-			
+
+			<!-- RI - Group Queue Items: consecutive identical units/projects shown as one row -->
+			<option id="GroupQueueItems" key="Group Queue Items"
+					type="boolean" default="True" dirtyBit="InfoPane" get="isGroupQueueItems"/>
+
 			<!-- Production Decay by EmperorFool [BULL] -->
 			<!-- Queue -->
 			<option id="ProductionDecayQueue" key="Production Decay Queue" dll="1" 

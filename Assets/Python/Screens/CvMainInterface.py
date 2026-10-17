@@ -6688,6 +6688,23 @@ class CvMainInterface:
 		return 0
 		
 	# Will update the info pane strings
+# MOD - START - RI - Group Queue Items
+	def getQueueGroupCount( self, i, iOrders ):
+		# Number of consecutive orders starting at i with the same type, item and repeat flag (units/projects only)
+		eOrderType = CyInterface().getOrderNodeType(i)
+		if eOrderType != OrderTypes.ORDER_TRAIN and eOrderType != OrderTypes.ORDER_CREATE:
+			return 1
+		iData = CyInterface().getOrderNodeData1(i)
+		bSave = CyInterface().getOrderNodeSave(i)
+		iCount = 1
+		while (i + iCount < iOrders
+				and CyInterface().getOrderNodeType(i + iCount) == eOrderType
+				and CyInterface().getOrderNodeData1(i + iCount) == iData
+				and CyInterface().getOrderNodeSave(i + iCount) == bSave):
+			iCount += 1
+		return iCount
+# MOD - END - RI - Group Queue Items
+
 	def updateInfoPaneStrings( self ):
 		# MOD - START - Congestion
 		self.updateCongestion()
@@ -6756,21 +6773,41 @@ class CvMainInterface:
 		if (pHeadSelectedCity):
 			iOrders = CyInterface().getNumOrdersQueued()
 
-			screen.setTableColumnHeader( "SelectedCityText", 0, u"", 160 + 20 * self.iIsLargeOrXL + getattr(self, "iWiden2", 0) )   # MOD - RI - UI scaling: XL - name column takes the +50 panel width (icon cell stays 24x24); +40 more at XL
-			screen.setTableColumnHeader( "SelectedCityText", 1, u"", 45 + 10 * self.iIsLargeOrXL )   # MOD - RI - UI scaling: XL - wider turns column so 2-digit turns are not cut off
+# MOD - START - RI - Group Queue Items
+			# A grouped row shows "(turns) xN", so widen the turns column (at the name column's expense) only when one exists
+			bGroupQueue = CityScreenOpt.isGroupQueueItems()
+			iGroupWiden = 0
+			if bGroupQueue:
+				for i in xrange(iOrders - 1):
+					if self.getQueueGroupCount(i, iOrders) > 1:
+						iGroupWiden = 25 + 10 * self.iIsLargeOrXL
+						break
+# MOD - END - RI - Group Queue Items
+
+			screen.setTableColumnHeader( "SelectedCityText", 0, u"", 160 + 20 * self.iIsLargeOrXL + getattr(self, "iWiden2", 0) - iGroupWiden )   # MOD - RI - UI scaling: XL - name column takes the +50 panel width (icon cell stays 24x24); +40 more at XL; MOD - RI - Group Queue Items: - iGroupWiden
+			screen.setTableColumnHeader( "SelectedCityText", 1, u"", 45 + 10 * self.iIsLargeOrXL + iGroupWiden )   # MOD - RI - UI scaling: XL - wider turns column so 2-digit turns are not cut off; MOD - RI - Group Queue Items: + iGroupWiden
 			screen.setTableColumnHeader( "SelectedCityText", 2, u"", 10 )
 			screen.setTableColumnRightJustify( "SelectedCityText", 1 )
 
-			for i in xrange( iOrders ):
+# MOD - START - RI - Group Queue Items
+			# Consecutive identical units/projects (same repeat flag) share one row; the row
+			# points at the first order, so a click pops one, and turns run to the last one.
+			i = 0
+			while i < iOrders:
+				iCount = 1
+				if bGroupQueue:
+					iCount = self.getQueueGroupCount(i, iOrders)
+				iLast = i + iCount - 1
+# MOD - END - RI - Group Queue Items
 				szLeftBuffer = u""
 				szRightBuffer = u""
-				
+
 				if ( CyInterface().getOrderNodeType(i) == OrderTypes.ORDER_TRAIN ):
 					szLeftBuffer = gc.getUnitInfo(CyInterface().getOrderNodeData1(i)).getDescription()
-## Platy Icons Unit Display ##	
+## Platy Icons Unit Display ##
 					szButton = gc.getUnitInfo(CyInterface().getOrderNodeData1(i)).getButton()
-## Platy Icons Unit Display ##	
-					szRightBuffer = "(" + str(pHeadSelectedCity.getUnitProductionTurnsLeft(CyInterface().getOrderNodeData1(i), i)) + ")"
+## Platy Icons Unit Display ##
+					szRightBuffer = "(" + str(pHeadSelectedCity.getUnitProductionTurnsLeft(CyInterface().getOrderNodeData1(i), iLast)) + ")"	# MOD - RI - Group Queue Items: iLast
 
 					if (CyInterface().getOrderNodeSave(i)):
 						szLeftBuffer = u"*" + szLeftBuffer
@@ -6822,9 +6859,9 @@ class CvMainInterface:
 
 				elif ( CyInterface().getOrderNodeType(i) == OrderTypes.ORDER_CREATE ):
 					szLeftBuffer = gc.getProjectInfo(CyInterface().getOrderNodeData1(i)).getDescription()
-## Platy Icons Unit Display ##	
+## Platy Icons Unit Display ##
 					szButton = gc.getProjectInfo(CyInterface().getOrderNodeData1(i)).getButton()
-					szRightBuffer = "(" + str(pHeadSelectedCity.getProjectProductionTurnsLeft(CyInterface().getOrderNodeData1(i), i)) + ")"
+					szRightBuffer = "(" + str(pHeadSelectedCity.getProjectProductionTurnsLeft(CyInterface().getOrderNodeData1(i), iLast)) + ")"	# MOD - RI - Group Queue Items: iLast
 ## Platy Icons Unit Display ##	
 
 # BUG - Production Started - start
@@ -6838,7 +6875,11 @@ class CvMainInterface:
 					szLeftBuffer = gc.getProcessInfo(CyInterface().getOrderNodeData1(i)).getDescription()
 ## Platy Icons Unit Display ##	
 					szButton = gc.getProcessInfo(CyInterface().getOrderNodeData1(i)).getButton()
-## Platy Icons Unit Display ##	
+## Platy Icons Unit Display ##
+# MOD - START - RI - Group Queue Items
+				if iCount > 1:
+					szRightBuffer = BugUtil.getText("TXT_KEY_RI_QUEUE_GROUPED_ITEM", (szRightBuffer, str(iCount)))
+# MOD - END - RI - Group Queue Items
 				screen.appendTableRow( "SelectedCityText" )
 ## Platy Icons Unit Display ##	
 				#screen.setTableText( "SelectedCityText", 0, iRow, szLeftBuffer, "", WidgetTypes.WIDGET_HELP_SELECTED, i, -1, CvUtil.FONT_LEFT_JUSTIFY )
@@ -6848,6 +6889,7 @@ class CvMainInterface:
 				screen.show( "SelectedCityText" )
 				screen.show( "SelectedUnitPanel" )
 				iRow += 1
+				i += iCount	# MOD - RI - Group Queue Items
 
 		elif (pHeadSelectedUnit and CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW):
 ## Platy Icons Unit Display ##		

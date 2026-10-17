@@ -688,6 +688,7 @@ public:
 	DllExport bool isPromotionReady() const;																									// Exposed to Python
 	void setPromotionReady(bool bNewValue);																					// Exposed to Python
 	void testPromotionReady();
+	bool isPromotionGlowWanted() const; // MOD - RI - Promotion Glow
 
 	bool isDelayedDeath() const;
 	void startDelayedDeath();

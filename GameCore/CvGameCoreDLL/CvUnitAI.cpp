@@ -7218,12 +7218,17 @@ bool CvUnitAI::AI_greatPersonMove()
 			else if (kPlayer.AI_totalUnitAIs(AI_getUnitAIType()) < 2)
 			{
 				// Do we want to wait for another great person? How long will it take?
-				int iGpThreshold = kPlayer.greatPeopleThreshold();
+				// MOD - START - RI - Civic Evaluation Fixes
+				//int iGpThreshold = kPlayer.greatPeopleThreshold();
+				// MOD - END - RI - Civic Evaluation Fixes
 				int iMinTurns = INT_MAX;
 				//int iPercentOther; // chance of it being a different GP.
 				// unfortunately, it's non-trivial to calculate the GP type probabilies. So I'm leaving it out.
 				for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
 				{
+					// MOD - START - RI - Civic Evaluation Fixes
+					// (getGreatPeopleRate is 100x scaled while progress and threshold are not: every city looked ~1 turn from a GP)
+					/*
 					int iGpRate = pLoopCity->getGreatPeopleRate();
 					if (iGpRate > 0)
 					{
@@ -7232,6 +7237,13 @@ bool CvUnitAI::AI_greatPersonMove()
 						if (iTurns < iMinTurns)
 							iMinTurns = iTurns;
 					}
+					*/
+					int iTurns = pLoopCity->GPTurnsLeft(); // -1 when the city makes no great people points
+					if (iTurns >= 0 && iTurns < iMinTurns)
+					{
+						iMinTurns = iTurns;
+					}
+					// MOD - END - RI - Civic Evaluation Fixes
 				}
 
 				if (iMinTurns != INT_MAX)

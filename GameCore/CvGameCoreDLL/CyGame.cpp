@@ -1526,4 +1526,8 @@ void CyGame::setWarFlagMode(bool bWar)
 void CyGame::setUIFlagMode(bool bUI)
 {
 	smc::BtS_EXE.setUIFlagKey(bUI);
+	// MOD - START - RI - Promotion Glow
+	// Also fired by BugOptionsScreen.close(): pick up MainInterface__PromotionGlowSelectedOnly
+	GC.getGameINLINE().updatePromotionGlowOption();
+	// MOD - END - RI - Promotion Glow
 }

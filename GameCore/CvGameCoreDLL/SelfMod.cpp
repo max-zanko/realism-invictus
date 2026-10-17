@@ -64,23 +64,34 @@ namespace {
 	patches). Sections and comments are ignored. Same caveats as before: app folder and mod name hardcoded,
 	CvAltRoot not honoured; a missing file leaves the map empty so callers use their defaults.
 	Factored out of readRenderIni (render tuning), which now calls it. */
-static void readBugSettingsIni(const char* szFile, std::map<CvString, CvString>& out)
+// MOD - START - RI - Turn Log Placement
+/*	Builds <My Documents>\My Games\Beyond the Sword\Realism\Settings\<szFile> into szPath (cap
+	chars). False if My Documents can't be resolved. Shared by readBugSettingsIni and the
+	DLL-owned Realism Window Placement.ini (see TurnLogPlacement). */
+static bool getRealismSettingsPath(const char* szFile, char* szPath, int iCap)
 {
 	typedef HRESULT (__stdcall *FN_SHGetFolderPathA)(HWND, int, HANDLE, DWORD, char*);
 	HMODULE hShell = LoadLibraryA("shell32.dll");
-	if (!hShell) return;
+	if (!hShell) return false;
 	FN_SHGetFolderPathA pGet = reinterpret_cast<FN_SHGetFolderPathA>(
 		GetProcAddress(hShell, "SHGetFolderPathA"));
 	char docs[MAX_PATH]; docs[0] = 0;
 	// CSIDL_PERSONAL = 0x0005 (My Documents); SHGFP_TYPE_CURRENT = 0.
 	bool bGot = (pGet && pGet(NULL, 0x0005, NULL, 0, docs) >= 0 && docs[0]);
 	FreeLibrary(hShell);
-	if (!bGot) return;
+	if (!bGot) return false;
 
-	char path[MAX_PATH * 2];
-	_snprintf(path, sizeof(path) - 1,
+	_snprintf(szPath, iCap - 1,
 		"%s\\My Games\\Beyond the Sword\\Realism\\Settings\\%s", docs, szFile);
-	path[sizeof(path) - 1] = 0;
+	szPath[iCap - 1] = 0;
+	return true;
+}
+// MOD - END - RI - Turn Log Placement
+
+static void readBugSettingsIni(const char* szFile, std::map<CvString, CvString>& out)
+{
+	char path[MAX_PATH * 2];
+	if (!getRealismSettingsPath(szFile, path, sizeof(path))) return; // MOD - RI - Turn Log Placement
 
 	FILE* fp = fopen(path, "r");
 	if (!fp) return;
@@ -133,6 +144,7 @@ Civ4BeyondSwordMods::Civ4BeyondSwordMods()
 	, m_bCameraMaxDistancePatched(false) // MOD - RI - Map-centering camera distance
 	, m_bPediaAmphibModelOrderPatched(false) // MOD - RI - Pedia coastal model order
 	, m_bWallOutlinePatched(false) // MOD - RI - Wall Outline Smoothing
+	, m_bAqueductSourcePatched(false) // MOD - RI - Aqueduct Same Area
 {
 }
 
@@ -4840,6 +4852,142 @@ void Civ4BeyondSwordMods::patchWallOutline()
 // MOD - END - RI - Wall Outline Smoothing
 
 
+// MOD - START - RI - Aqueduct Same Area
+/*	The EXE's aqueduct source picker (V1 FUN_00419C90) scores each plot in range with
+	CvPlot::getAqueductSourceWeight, which has no city context, so a city could run its
+	aqueduct to a lake/peak/hill across water. AqueductSourcePatch reroutes that single
+	call through a cave that also passes the city being laid out: throughout the picker
+	EBP points at the {pCity, seed, node} block from FUN_00417D50, so [EBP] is the CvCity*.
+	The picker skips any weight <= 0 before its seeded weighted pick. */
+static float __stdcall aqueductSourceWeightHook(CvPlot const* pPlot, CvCity const* pCity)
+{
+	float const fWeight = pPlot->getAqueductSourceWeight();
+	if (fWeight <= 0.0f || pCity == NULL || pPlot->area() == pCity->area())
+		return fWeight;
+	if (pPlot->isLake())
+	{
+		// A lake is its own area; it is a valid source if it touches the city's landmass
+		for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+		{
+			CvPlot const* pAdjacentPlot = plotDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), (DirectionTypes)iI);
+			if (pAdjacentPlot != NULL && pAdjacentPlot->area() == pCity->area())
+				return fWeight;
+		}
+	}
+	return 0.0f;
+}
+
+namespace
+{
+/*	Replaces the 6-byte CALL [import slot] with JMP cave + NOP. Cave (16 bytes):
+	  FF 75 00        PUSH [EBP]         ; pCity
+	  51              PUSH ECX           ; pPlot (ECX = CvMap::plot result, the thiscall this)
+	  B8 imm32        MOV  EAX, aqueductSourceWeightHook
+	  FF D0           CALL EAX           ; __stdcall: callee pops both, result in ST0
+	  E9 rel32        JMP  site+6        ; back to FST [ESP+0x24]
+	EAX/ECX are caller-saved across the original call, and EAX is overwritten by FNSTSW
+	right after, so clobbering them is safe. The validated window runs past the compare
+	to the [EBP+4] seed load, proving EBP is the seed block in this variant. */
+class AqueductSourcePatch : RuntimePatch
+{
+public:
+	void apply() // override
+	{
+		// Per EXE variant: { CALL site, CvPlot::getAqueductSourceWeight import slot }.
+		static const struct { DWORD site, slot; } aVariants[] = {
+			{ 0x00419E0C, 0x00BC1B5C },   // V1 (GoG / non-Steam BtS 3.19)
+			{ 0x0041A48A, 0x00B7800C },   // V2 (Steam / beta Steam)
+		};
+		static const byte aPattern[] = {
+			0x8B, 0xC8,                         // MOV ECX,EAX (plot)
+			0xFF, 0x15, 0x00, 0x00, 0x00, 0x00, // CALL [slot]          <- site
+			0xD9, 0x54, 0x24, 0x24,             // FST  [ESP+0x24]
+			0xD8, 0x1D, 0x00, 0x00, 0x00, 0x00, // FCOMP [0.0f]
+			0xDF, 0xE0,                         // FNSTSW AX
+			0xF6, 0xC4, 0x41,                   // TEST AH,0x41
+			0x0F, 0x85, 0x00, 0x00, 0x00, 0x00, // JNZ skip (weight <= 0)
+			0xDB, 0x44, 0x24, 0x20,             // FILD [ESP+0x20]
+			0x8B, 0x45, 0x04,                   // MOV EAX,[EBP+4] (seed)
+			0xDB, 0x44, 0x24, 0x10,             // FILD [ESP+0x10]
+			0x69, 0xC0, 0xFD, 0x43, 0x03, 0x00  // IMUL EAX,EAX,0x343FD
+		};
+		static const byte aMask[] = {
+			0xFF, 0xFF,
+			0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF,
+			0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF
+		};
+		int const iCallOffset = 2;
+		int const n = ARRAYSIZE(aPattern);
+		char szMsg[256];
+		for (int i = 0; i < (int)(sizeof(aVariants) / sizeof(aVariants[0])); i++)
+		{
+			byte* const pSite = reinterpret_cast<byte*>(aVariants[i].site);
+			byte* const pStart = pSite - iCallOffset;
+			if (!isReadableMem(pStart, n) || !matchBytes(pStart, aPattern, aMask, n) ||
+				*reinterpret_cast<DWORD*>(pSite + 2) != aVariants[i].slot)
+			{
+				continue;
+			}
+			byte* const pCave = reinterpret_cast<byte*>(
+				VirtualAlloc(NULL, 32, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
+			if (pCave == NULL)
+			{
+				gDLL->logMsg("SelfMod.log", "AqueductSourcePatch: VirtualAlloc FAILED");
+				return;
+			}
+			int ic = 0;
+			pCave[ic++] = 0xFF; pCave[ic++] = 0x75; pCave[ic++] = 0x00;	// PUSH [EBP]
+			pCave[ic++] = 0x51;											// PUSH ECX
+			pCave[ic++] = 0xB8;											// MOV EAX,
+			*reinterpret_cast<DWORD*>(pCave + ic) =
+				reinterpret_cast<DWORD>(&aqueductSourceWeightHook);		//   hook
+			ic += 4;
+			pCave[ic++] = 0xFF; pCave[ic++] = 0xD0;						// CALL EAX
+			pCave[ic++] = 0xE9;											// JMP site+6
+			*reinterpret_cast<INT32*>(pCave + ic) = static_cast<INT32>((pSite + 6) - (pCave + ic + 4));
+			ic += 4;
+			// ic == 16
+			if (!unprotectPage(pSite, 6))
+			{
+				gDLL->logMsg("SelfMod.log", "AqueductSourcePatch: unprotectPage FAILED");
+				VirtualFree(pCave, 0, MEM_RELEASE);
+				return;
+			}
+			pSite[0] = 0xE9;
+			*reinterpret_cast<INT32*>(pSite + 1) = static_cast<INT32>(pCave - (pSite + 5));
+			pSite[5] = 0x90;
+			FlushInstructionCache(GetCurrentProcess(), pSite, 6);
+			sprintf(szMsg, "AqueductSourcePatch: V%d CALL at 0x%p -> cave 0x%p", i + 1, pSite, pCave);
+			gDLL->logMsg("SelfMod.log", szMsg);
+			return;
+		}
+		gDLL->logMsg("SelfMod.log", "AqueductSourcePatch: no matching variant; skipped");
+	}
+};
+} // (end of unnamed namespace)
+
+void Civ4BeyondSwordMods::patchAqueductSource()
+{
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
+	if (m_bAqueductSourcePatched)
+		return;
+	m_bAqueductSourcePatched = true;
+	AqueductSourcePatch patch;
+	patch.apply();
+}
+// MOD - END - RI - Aqueduct Same Area
+
+
 void Civ4BeyondSwordMods::patchFlagArtKey()
 {
 	// MOD - RI - kill switch: skip all runtime memory patches
@@ -6260,3 +6408,257 @@ void Civ4BeyondSwordMods::setUIFlagKey(bool bUI)
 		loadRenderTuning();
 	}
 }
+
+// MOD - START - RI - Turn Log Placement
+/*	The event/turn log (EXE class CvGTurnLog, Ctrl+Tab) is resizable and movable, and keeps its
+	rect for the rest of the session, but the EXE never persists it: every restart brings back the
+	stock 400x300-ish window. The DLL now stores the rect itself in
+	<My Games>\Beyond the Sword\Realism\Settings\Realism Window Placement.ini ([TurnLog]).
+
+	EXE facts (V1, from Ghidra + a TurnLogProbe memory dump 2026-10-17):
+	  - CvInterface (the DLL's own GC.getInterfacePtr()) holds the main log control at +0x218 and a
+	    chat-target twin at +0x21C; toggleTurnLog (FUN_0050b7c0) shows one and hides the other.
+	  - Both are GFC controls whose GCtrlPlacement record sits at +0x78: flags, then the Area rect at
+	    +0x7C as left, top, right, bottom in screen pixels (the GFC load/save serializers
+	    FUN_007ad1a1 / FUN_0079a457 read and write exactly this). Hiding keeps the object and rect.
+	  - FUN_00791be3 is the control-level setter behind CyGInterfaceScreen::setPanelSize:
+	    __thiscall (x, y, w, h, flags), RET 0x14; setPanelSize passes flags = 4.
+
+	updateTurnLogPlacement() is called before each DLL-side toggle/show of the log and on every game
+	save. Per control instance it first restores the stored rect (once - the instance may be
+	recreated, e.g. on load), then saves the current rect if it changed. Saving only ever happens
+	on an instance we have already restored into, so the stock default can never overwrite the
+	user's stored rect. Closing with the window's own X button doesn't reach the DLL; that change
+	is picked up at the next toggle or save. */
+namespace
+{
+	int const kTurnLogOffsetInInterface = 0x218; // CvInterface -> main CvGTurnLog
+	int const kChatLogOffsetInInterface = 0x21C; // CvInterface -> chat-target twin
+	int const kTurnLogAreaOffset = 0x7C;         // GCtrlPlacement Area: left, top, right, bottom
+	int const kTurnLogMinWidth = 80;             // CvGTurnLog window descriptor minimum (80x50)
+	int const kTurnLogMinHeight = 50;
+	char const* const kszWindowPlacementIni = "Realism Window Placement.ini";
+
+	// FUN_00791be3: __thiscall emulated with __fastcall + dummy EDX (see SmcTableLookupFn).
+	typedef void (__fastcall *SmcCtrlSetRectFn)(void* pCtrl, void* edxDummy,
+			int iX, int iY, int iWidth, int iHeight, int iFlags);
+
+	/*	Finds a byte pattern at its V1 or V2 address, else as the single match in [pStart, pEnd).
+		NULL if not found or ambiguous. */
+	byte* findUniqueSite(byte* pV1, byte* pV2, byte* pStart, byte* pEnd,
+			byte const* aPattern, byte const* aMask, int n)
+	{
+		if (isReadableMem(pV1, n) && matchBytes(pV1, aPattern, aMask, n))
+			return pV1;
+		if (isReadableMem(pV2, n) && matchBytes(pV2, aPattern, aMask, n))
+			return pV2;
+		if (!isReadableMem(pStart, static_cast<SIZE_T>(pEnd - pStart)))
+			return NULL;
+		byte* pSite = findBytes(pStart, pEnd, aPattern, aMask, n);
+		if (pSite != NULL && findBytes(pSite + 1, pEnd, aPattern, aMask, n) != NULL)
+			return NULL;
+		return pSite;
+	}
+
+	/*	Locates the setter and confirms the +0x218 interface offset (via toggleTurnLog's own
+		MOV ECX,[ESI+0x218]) once per process. NULL = feature off for this EXE. */
+	SmcCtrlSetRectFn getTurnLogSetRect()
+	{
+		static bool s_bDone = false;
+		static SmcCtrlSetRectFn s_pfn = NULL;
+		if (s_bDone)
+			return s_pfn;
+		s_bDone = true;
+		if (memoryPatchesDisabled())
+			return NULL;
+
+		static const byte aSetRect[] = {
+			0x55, 0x8B, 0xEC,                         // PUSH EBP; MOV EBP,ESP
+			0x8B, 0x45, 0x18,                         // MOV EAX,[EBP+0x18]  (flags)
+			0x25, 0xFF, 0xFF, 0x70, 0x00,             // AND EAX,0x0070FFFF
+			0x0D, 0x00, 0x00, 0x01, 0x00,             // OR  EAX,0x00010000
+			0x50, 0xFF, 0x75, 0x14, 0xFF, 0x75, 0x10, // PUSH EAX; PUSH h; PUSH w
+			0xFF, 0x75, 0x0C, 0xFF, 0x75, 0x08,       // PUSH y; PUSH x
+			0xE8, 0x00, 0x00, 0x00, 0x00,             // CALL FUN_007ae5ee
+			0x5D, 0xC2, 0x14, 0x00                    // POP EBP; RET 0x14
+		};
+		static const byte aSetRectMask[] = {
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+			0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF
+		};
+		static const byte aToggle[] = {
+			0x8B, 0x8E, 0x18, 0x02, 0x00, 0x00,       // MOV ECX,[ESI+0x218]
+			0x85, 0xC9, 0x74, 0x00,                   // TEST ECX,ECX; JZ
+			0x8B, 0x41, 0x24, 0x83, 0xC1, 0x24, 0x53, // MOV EAX,[ECX+0x24]; ADD ECX,0x24; PUSH EBX
+			0xFF, 0x90, 0xA8, 0x00, 0x00, 0x00        // CALL [EAX+0xA8]  (isVisible)
+		};
+		static const byte aToggleMask[] = {
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF, 0xFF, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF
+		};
+		// V1 / V2 sites: setter 0x00791BE3 / 0x00791348, toggle 0x0050B7C3 / 0x0050BB43.
+		byte* pSetRect = findUniqueSite(reinterpret_cast<byte*>(0x00791BE3),
+				reinterpret_cast<byte*>(0x00791348),
+				reinterpret_cast<byte*>(0x00700000), reinterpret_cast<byte*>(0x00880000),
+				aSetRect, aSetRectMask, ARRAYSIZE(aSetRect));
+		byte* pToggle = findUniqueSite(reinterpret_cast<byte*>(0x0050B7C3),
+				reinterpret_cast<byte*>(0x0050BB43),
+				reinterpret_cast<byte*>(0x00480000), reinterpret_cast<byte*>(0x00580000),
+				aToggle, aToggleMask, ARRAYSIZE(aToggle));
+
+		char szMsg[160];
+		sprintf(szMsg, "TurnLogPlacement: setter %p, toggle %p -> %s", pSetRect, pToggle,
+				(pSetRect != NULL && pToggle != NULL) ? "enabled" : "DISABLED");
+		gDLL->logMsg("SelfMod.log", szMsg);
+		if (pSetRect != NULL && pToggle != NULL)
+			s_pfn = reinterpret_cast<SmcCtrlSetRectFn>(pSetRect);
+		return s_pfn;
+	}
+
+	byte* getTurnLogCtrl(int iOffsetInInterface)
+	{
+		byte* pInterface = reinterpret_cast<byte*>(GC.getInterfacePtr());
+		if (pInterface == NULL || !isReadableMem(pInterface + iOffsetInInterface, sizeof(void*)))
+			return NULL;
+		byte* pCtrl = *reinterpret_cast<byte**>(pInterface + iOffsetInInterface);
+		if (pCtrl == NULL || !isReadableMem(pCtrl, kTurnLogAreaOffset + 4 * sizeof(int)))
+			return NULL;
+		return pCtrl;
+	}
+
+	bool isSaneTurnLogRect(int const* aiRect)
+	{
+		int const iWidth = aiRect[2] - aiRect[0];
+		int const iHeight = aiRect[3] - aiRect[1];
+		return iWidth >= kTurnLogMinWidth && iHeight >= kTurnLogMinHeight
+				&& iWidth <= 16384 && iHeight <= 16384
+				&& aiRect[0] > -16384 && aiRect[1] > -16384;
+	}
+
+	bool getWindowPlacementIniPath(char* szPath, int iCap)
+	{
+		return getRealismSettingsPath(kszWindowPlacementIni, szPath, iCap);
+	}
+
+	char const* const kaszRectKeys[4] = { "Left", "Top", "Right", "Bottom" };
+
+	bool readStoredTurnLogRect(int* aiRect)
+	{
+		char szPath[MAX_PATH * 2];
+		if (!getWindowPlacementIniPath(szPath, sizeof(szPath)))
+			return false;
+		for (int i = 0; i < 4; i++)
+		{
+			aiRect[i] = (int)GetPrivateProfileIntA("TurnLog", kaszRectKeys[i], -100000, szPath);
+			if (aiRect[i] == -100000)
+				return false;
+		}
+		return isSaneTurnLogRect(aiRect);
+	}
+
+	void writeStoredTurnLogRect(int const* aiRect)
+	{
+		char szPath[MAX_PATH * 2];
+		if (!getWindowPlacementIniPath(szPath, sizeof(szPath)))
+			return;
+		for (int i = 0; i < 4; i++)
+		{
+			char szValue[16];
+			sprintf(szValue, "%d", aiRect[i]);
+			WritePrivateProfileStringA("TurnLog", kaszRectKeys[i], szValue, szPath);
+		}
+	}
+
+	/*	Moves/resizes one log control to aiRect, clamped onto the current screen. */
+	void applyTurnLogRect(SmcCtrlSetRectFn pfnSetRect, byte* pCtrl, int const* aiRect)
+	{
+		int iX = aiRect[0];
+		int iY = aiRect[1];
+		int iWidth = aiRect[2] - aiRect[0];
+		int iHeight = aiRect[3] - aiRect[1];
+		int const iScreenWidth = GC.getGameINLINE().getScreenWidth();
+		int const iScreenHeight = GC.getGameINLINE().getScreenHeight();
+		if (iScreenWidth > 0 && iScreenHeight > 0)
+		{
+			iWidth = std::min(iWidth, iScreenWidth);
+			iHeight = std::min(iHeight, iScreenHeight);
+			iX = std::max(0, std::min(iX, iScreenWidth - iWidth));
+			iY = std::max(0, std::min(iY, iScreenHeight - iHeight));
+		}
+		int const* aiArea = reinterpret_cast<int const*>(pCtrl + kTurnLogAreaOffset);
+		// TEMP verification: does the setter's (x, y, w, h) land as the stored l/t/r/b?
+		char szMsg[192];
+		sprintf(szMsg, "TurnLogPlacement: ctrl %p before %d,%d,%d,%d -> set(%d,%d,%d,%d)",
+				pCtrl, aiArea[0], aiArea[1], aiArea[2], aiArea[3], iX, iY, iWidth, iHeight);
+		gDLL->logMsg("TurnLogPlacement.log", szMsg);
+		__try
+		{
+			pfnSetRect(pCtrl, NULL, iX, iY, iWidth, iHeight, 4);
+		}
+		__except (EXCEPTION_EXECUTE_HANDLER)
+		{
+			gDLL->logMsg("TurnLogPlacement.log", "TurnLogPlacement: setter raised an exception");
+			return;
+		}
+		sprintf(szMsg, "TurnLogPlacement: ctrl %p after %d,%d,%d,%d", pCtrl,
+				aiArea[0], aiArea[1], aiArea[2], aiArea[3]);
+		gDLL->logMsg("TurnLogPlacement.log", szMsg);
+	}
+}
+
+void smc::updateTurnLogPlacement()
+{
+	static byte* s_apRestoredCtrl[2] = { NULL, NULL };
+	static int s_aiStored[4] = { 0, 0, 0, 0 };
+	static bool s_bStoredRead = false;
+	static bool s_bStoredValid = false;
+
+	SmcCtrlSetRectFn const pfnSetRect = getTurnLogSetRect();
+	if (pfnSetRect == NULL)
+		return;
+
+	if (!s_bStoredRead)
+	{
+		s_bStoredRead = true;
+		s_bStoredValid = readStoredTurnLogRect(s_aiStored);
+	}
+
+	int const aiOffsets[2] = { kTurnLogOffsetInInterface, kChatLogOffsetInInterface };
+	byte* apCtrl[2];
+	for (int i = 0; i < 2; i++)
+	{
+		apCtrl[i] = getTurnLogCtrl(aiOffsets[i]);
+		if (apCtrl[i] != NULL && apCtrl[i] != s_apRestoredCtrl[i])
+		{
+			s_apRestoredCtrl[i] = apCtrl[i];
+			if (s_bStoredValid)
+				applyTurnLogRect(pfnSetRect, apCtrl[i], s_aiStored);
+		}
+	}
+
+	// Save whichever log the user changed (main first); both share the one stored rect.
+	for (int i = 0; i < 2; i++)
+	{
+		if (apCtrl[i] == NULL)
+			continue;
+		int const* aiArea = reinterpret_cast<int const*>(apCtrl[i] + kTurnLogAreaOffset);
+		if (!isSaneTurnLogRect(aiArea))
+			continue;
+		if (s_bStoredValid && aiArea[0] == s_aiStored[0] && aiArea[1] == s_aiStored[1]
+				&& aiArea[2] == s_aiStored[2] && aiArea[3] == s_aiStored[3])
+		{
+			continue;
+		}
+		for (int j = 0; j < 4; j++)
+			s_aiStored[j] = aiArea[j];
+		s_bStoredValid = true;
+		writeStoredTurnLogRect(s_aiStored);
+		break;
+	}
+}
+// MOD - END - RI - Turn Log Placement

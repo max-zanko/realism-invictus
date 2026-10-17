@@ -105,6 +105,11 @@ public:
 	// and bridges shallow inward notches, outward-only (see SelfMod.cpp). Tuned by the
 	// WALL_SMOOTH_* GlobalDefines. Call once at XML post-load, before any city is drawn.
 	void patchWallOutline();
+	// MOD - RI - Aqueduct Same Area: reroutes the aqueduct source picker's call to
+	// CvPlot::getAqueductSourceWeight through a cave that also passes the city being laid
+	// out, so sources across water score 0 (see SelfMod.cpp). Both EXE variants via
+	// signature. Call once at XML post-load, before any city is drawn.
+	void patchAqueductSource();
 private:
 	// Writes iCharUnits (clamped 1..127) into the EXE plot-help width push.
 	// Locates the operand once, caches its address, then re-applies idempotently.
@@ -158,6 +163,7 @@ private:
 	bool m_bCameraMaxDistancePatched; // MOD - RI - map-centering camera distance flip-recalc skip applied (one-shot)
 	bool m_bPediaAmphibModelOrderPatched; // MOD - RI - pedia coastal model-order jump retarget applied (one-shot)
 	bool m_bWallOutlinePatched; // MOD - RI - Wall Outline Smoothing: tracer hook installed (one-shot)
+	bool m_bAqueductSourcePatched; // MOD - RI - Aqueduct Same Area: source-picker cave installed (one-shot)
 };
 
 namespace smc
@@ -175,6 +181,10 @@ namespace smc
 	// Unlike __DATE__ it changes on every link, not only when one .cpp recompiles.
 	int getDLLLinkTime();
 	// MOD - END - RI - Bug Report
+	// MOD - RI - Turn Log Placement: restores the event log's stored rect onto each new log
+	// control instance, then stores the current rect if it changed (Realism Window
+	// Placement.ini). Call before every DLL-side toggleTurnLog/showTurnLog and on game save.
+	void updateTurnLogPlacement();
 };
 
 #endif

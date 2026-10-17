@@ -6347,7 +6347,22 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 			bReligionFounded = false;
 			bFirstBonus = false;
 
-			if (bFirst)
+			// MOD - START - RI - Religion Limit
+			// A religion slot taken before its tech's first discovery means the religion was disabled at
+			// game start (CvGame::limitReligionsToMapSize). Treat that tech as already discovered, so the
+			// first-discovery bonuses (the founding included) never fire for it.
+			bool bFirstDiscoveryVoided = false;
+			for (iI = 0; iI < GC.getNumReligionInfos(); iI++)
+			{
+				if (GC.getReligionInfo((ReligionTypes)iI).getTechPrereq() == eIndex && GC.getGameINLINE().isReligionSlotTaken((ReligionTypes)iI))
+				{
+					bFirstDiscoveryVoided = true;
+					break;
+				}
+			}
+			// MOD - END - RI - Religion Limit
+
+			if (bFirst && !bFirstDiscoveryVoided) // MOD - RI - Religion Limit
 			{
 				if (GC.getGameINLINE().countKnownTechNumTeams(eIndex) == 1)
 				{
@@ -6491,7 +6506,7 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 				}
 			}
 
-			if (bFirst)
+			if (bFirst && !bFirstDiscoveryVoided) // MOD - RI - Religion Limit
 			{
 				if (GC.getGameINLINE().countKnownTechNumTeams(eIndex) == 1)
 				{

@@ -361,6 +361,9 @@ public:
 	// MOD - START - Advanced Building Prerequisites (Civic)
 	int AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bConstCache) const;
 	// MOD - END - Advanced Building Prerequisites (Civic)
+	// MOD - START - RI - Civic Evaluation Fixes
+	int AI_stateReligionBuildingValue(ReligionTypes eReligion, bool bConstCache) const;
+	// MOD - END - RI - Civic Evaluation Fixes
 	// MOD - START - RI - Async Civic Value
 	// bAsync: UI/advisory call (e.g. tech-popup recommendations) - value without updating any cache
 	int AI_civicValue(CivicTypes eCivic, bool bAsync = false) const;

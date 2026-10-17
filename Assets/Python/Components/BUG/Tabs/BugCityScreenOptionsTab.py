@@ -81,6 +81,7 @@ class BugCityScreenOptionsTab(BugOptionsTab.BugOptionsTab):
 	def createProductionQueuePanel(self, screen, panel):
 		self.addLabel(screen, panel, "ProductionQueue", "Production Queue:")
 		self.addCheckbox(screen, panel, "CityScreen__ProductionStarted")
+		self.addCheckbox(screen, panel, "CityScreen__GroupQueueItems")
 		#left, center, right = self.addThreeColumnLayout(screen, panel, "ProductionDecay")
 		#self.addLabel(screen, left, "ProductionDecay", "Decay:")
 		#self.addCheckbox(screen, center, "CityScreen__ProductionDecayQueue")

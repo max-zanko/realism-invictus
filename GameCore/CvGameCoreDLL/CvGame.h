@@ -49,6 +49,12 @@ public:
 	// MOD - START - Graphical Paging
 	void updateGraphicalPaging();
 	// MOD - END - Graphical Paging
+	// MOD - START - RI - Promotion Glow
+	bool isPromotionGlowSelectedOnly() const { return m_bPromotionGlowSelectedOnly; }
+	void updatePromotionGlowOption();
+	void refreshPromotionGlow();
+	void updatePromotionGlow();
+	// MOD - END - RI - Promotion Glow
 	void updateScore(bool bForce = false);
 
 	DllExport void updateColoredPlots();
@@ -942,6 +948,13 @@ protected:
 	int m_iLastLookatY;
 	bool m_bWasGraphicsPagingEnabled;
 	// MOD - END - Graphical Paging (45deg)
+	// MOD - START - RI - Promotion Glow
+	// UI-only state, not serialized: the cached BUG option, whether the glow has been synced since
+	// game start/load, and the units whose glow is currently on in selected-only mode.
+	bool m_bPromotionGlowSelectedOnly;
+	bool m_bPromotionGlowSynced;
+	std::vector<IDInfo> m_aPromotionGlowUnits;
+	// MOD - END - RI - Promotion Glow
 };
 
 #endif

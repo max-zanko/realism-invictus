@@ -6764,7 +6764,7 @@
 				<ArtRef Name="building:LSYSTEM_CASTLE">
 			<Attribute Class="ArtStyle">ARTSTYLE_AFRICAN</Attribute>
 			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/castleamer/castle_africa.nif</Attribute>
-			<Scale>1.05</Scale>
+			<Scale>0.9</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_CASTLE">
 			<Attribute Class="ArtStyle">ARTSTYLE_MIDDLE_EAST,ARTSTYLE_EGYPT</Attribute>

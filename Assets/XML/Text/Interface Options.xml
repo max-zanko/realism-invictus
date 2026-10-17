@@ -2375,6 +2375,16 @@
 		<Spanish>Si se activa, usa el color cyan para proyectos que ya han sido comenzados.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_CITYSCREEN__GROUPQUEUEITEMS_TEXT</Tag>
+		<English>Group Repeated Items</English>
+		<German>Wiederholte Eintr&#228;ge zusammenfassen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_CITYSCREEN__GROUPQUEUEITEMS_HOVER</Tag>
+		<English>When checked, consecutive identical units or projects in the production queue are shown as one row, with the count after the turns (e.g. (9) x3). The turns shown are until the last one is finished; clicking the row removes one.</English>
+		<German>Aufeinanderfolgende gleiche Einheiten oder Projekte in der Produktionsliste werden als eine Zeile angezeigt, die Anzahl steht hinter den Runden (z.B. (9) x3). Die Rundenzahl gilt bis zur Fertigstellung des letzten; ein Klick auf die Zeile entfernt einen Eintrag.</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_CITYSCREEN__PRODUCTIONDECAYQUEUE_TEXT</Tag>
 		<English>Queue</English>
 		<French>Queue</French>
@@ -3109,7 +3119,17 @@
 		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__WARINDICATORS_HOVER</Tag>
 		<English>When checked, displays the icons for each active war in the upper right corner.</English>
 		<German>Wenn diese Option aktiviert ist, werden in der oberen rechten Ecke die Symbole f&#252;r jeden aktiven Krieg angezeigt.</German>
-	</TEXT>		
+	</TEXT>
+	<!-- MOD - START - RI - Promotion Glow -->
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__PROMOTIONGLOWSELECTEDONLY_TEXT</Tag>
+		<English>Promotion glow on selected units only</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__PROMOTIONGLOWSELECTEDONLY_HOVER</Tag>
+		<English>When checked, the glow marking a unit that can be promoted is only shown while that unit is selected. Takes effect when this screen is closed.</English>
+	</TEXT>
+	<!-- MOD - END - RI - Promotion Glow -->
 	<!-- ============ BUG Options Screen ============ -->
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_TITLE</Tag>

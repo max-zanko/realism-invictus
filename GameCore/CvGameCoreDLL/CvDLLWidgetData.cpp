@@ -20,6 +20,7 @@
 #include "FProfiler.h"
 #include "CvMessageControl.h"
 #include "CvBugOptions.h"
+#include "SelfMod.h" // MOD - RI - Turn Log Placement
 
 CvDLLWidgetData* CvDLLWidgetData::m_pInst = NULL;
 
@@ -1632,6 +1633,7 @@ void CvDLLWidgetData::doContactCiv(CvWidgetDataStruct &widgetDataStruct)
 		{
 			if (widgetDataStruct.m_iData1 != GC.getGameINLINE().getActivePlayer())
 			{
+				smc::updateTurnLogPlacement(); // MOD - RI - Turn Log Placement
 				gDLL->getInterfaceIFace()->showTurnLog((ChatTargetTypes)widgetDataStruct.m_iData1);
 			}
 		}
@@ -5676,9 +5678,23 @@ void CvDLLWidgetData::parseMoveHelp(CvWidgetDataStruct &widgetDataStruct, CvWStr
 	GAMETEXT.buildMoveString(szBuffer, ((TechTypes)(widgetDataStruct.m_iData1)));
 }
 
+// MOD - START - RI - Spent First-Discovery Bonus
+// Tech tree one-off grants: say when the first-discovery bonus has already happened in this game.
+// Not from the main-menu pedia: without a running game the per-game arrays are unallocated or stale.
+static void appendFirstDiscoverySpent(CvWStringBuffer &szBuffer, TechTypes eTech)
+{
+	if (eTech != NO_TECH && !szBuffer.isEmpty() && GC.getGameINLINE().isFinalInitialized() && GC.getGameINLINE().countKnownTechNumTeams(eTech) > 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_TECH_FIRST_BONUS_SPENT"));
+	}
+}
+// MOD - END - RI - Spent First-Discovery Bonus
+
 void CvDLLWidgetData::parseFreeUnitHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer)
 {
 	GAMETEXT.buildFreeUnitString(szBuffer, ((TechTypes)(widgetDataStruct.m_iData2)));
+	appendFirstDiscoverySpent(szBuffer, (TechTypes)widgetDataStruct.m_iData2); // MOD - RI - Spent First-Discovery Bonus
 }
 
 void CvDLLWidgetData::parseFeatureProductionHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer)
@@ -5709,6 +5725,7 @@ void CvDLLWidgetData::parseHappinessRateHelp(CvWidgetDataStruct &widgetDataStruc
 void CvDLLWidgetData::parseFreeTechHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer)
 {
 	GAMETEXT.buildFreeTechString(szBuffer, ((TechTypes)(widgetDataStruct.m_iData1)));
+	appendFirstDiscoverySpent(szBuffer, (TechTypes)widgetDataStruct.m_iData1); // MOD - RI - Spent First-Discovery Bonus
 }
 
 void CvDLLWidgetData::parseLOSHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer)
@@ -5843,11 +5860,30 @@ void CvDLLWidgetData::parseProcessInfoHelp(CvWidgetDataStruct &widgetDataStruct,
 void CvDLLWidgetData::parseFoundReligionHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer)
 {
 	GAMETEXT.buildFoundReligionString(szBuffer, ((TechTypes)(widgetDataStruct.m_iData1)), widgetDataStruct.m_iData2, true);
+
+	// MOD - START - RI - Spent First-Discovery Bonus
+	ReligionTypes eReligion = (ReligionTypes)widgetDataStruct.m_iData2;
+	if (eReligion != NO_RELIGION && !szBuffer.isEmpty() && GC.getGameINLINE().isFinalInitialized()) // not from the main-menu pedia
+	{
+		if (GC.getGameINLINE().isReligionFounded(eReligion))
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_TECH_RELIGION_ALREADY_FOUNDED", GC.getReligionInfo(eReligion).getTextKeyWide()));
+		}
+		else if (GC.getGameINLINE().isReligionSlotTaken(eReligion))
+		{
+			// Slot taken but never founded: disabled at game start by the religion limit (CvTeam::setHasTech)
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_TECH_RELIGION_DISABLED", GC.getReligionInfo(eReligion).getTextKeyWide()));
+		}
+	}
+	// MOD - END - RI - Spent First-Discovery Bonus
 }
 
 void CvDLLWidgetData::parseFoundCorporationHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer)
 {
 	GAMETEXT.buildFoundCorporationString(szBuffer, ((TechTypes)(widgetDataStruct.m_iData1)), widgetDataStruct.m_iData2, true);
+	appendFirstDiscoverySpent(szBuffer, (TechTypes)widgetDataStruct.m_iData1); // MOD - RI - Spent First-Discovery Bonus
 }
 
 void CvDLLWidgetData::parseFinanceNumUnits(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer)

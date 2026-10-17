@@ -477,6 +477,10 @@
 		<Spanish>[COLOR_YELLOW][BOLD]![\BOLD][COLOR_REVERT] %s1</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_RI_QUEUE_GROUPED_ITEM</Tag>
+		<English>%s1 x%s2</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUG_PRODUCTION_DECAY_THIS_TURN</Tag>
 		<English>[COLOR_WARNING_TEXT][BOLD]!![\BOLD][COLOR_REVERT] %s1</English>
 		<French>[COLOR_WARNING_TEXT][BOLD]!![\BOLD][COLOR_REVERT] %s1</French>

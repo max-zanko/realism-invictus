@@ -1837,6 +1837,10 @@ void CvGame::doControl(ControlTypes eControl)
 
 	case CONTROL_BARE_MAP:
 		gDLL->getInterfaceIFace()->toggleBareMapMode();
+		// MOD - START - RI - Promotion Glow
+		// The engine hides unit models in bare-map mode but leaves the promotion glow effect on
+		refreshPromotionGlow();
+		// MOD - END - RI - Promotion Glow
 		break;
 
 	case CONTROL_YIELDS:
@@ -1972,6 +1976,7 @@ void CvGame::doControl(ControlTypes eControl)
 	case CONTROL_TURN_LOG:
 		if (!gDLL->GetWorldBuilderMode() || gDLL->getInterfaceIFace()->isInAdvancedStart())
 		{
+			smc::updateTurnLogPlacement(); // MOD - RI - Turn Log Placement
 			gDLL->getInterfaceIFace()->toggleTurnLog();
 		}
 		break;
@@ -1979,6 +1984,7 @@ void CvGame::doControl(ControlTypes eControl)
 	case CONTROL_CHAT_ALL:
 		if (!gDLL->GetWorldBuilderMode() || gDLL->getInterfaceIFace()->isInAdvancedStart())
 		{
+			smc::updateTurnLogPlacement(); // MOD - RI - Turn Log Placement
 			gDLL->getInterfaceIFace()->showTurnLog(CHATTARGET_ALL);
 		}
 		break;
@@ -1986,6 +1992,7 @@ void CvGame::doControl(ControlTypes eControl)
 	case CONTROL_CHAT_TEAM:
 		if (!gDLL->GetWorldBuilderMode() || gDLL->getInterfaceIFace()->isInAdvancedStart())
 		{
+			smc::updateTurnLogPlacement(); // MOD - RI - Turn Log Placement
 			gDLL->getInterfaceIFace()->showTurnLog(CHATTARGET_TEAM);
 		}
 		break;

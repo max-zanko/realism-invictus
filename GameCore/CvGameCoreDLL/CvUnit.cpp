@@ -539,6 +539,14 @@ void CvUnit::setupGraphical()
 
 	CvDLLEntity::setup();
 
+	// MOD - START - RI - Promotion Glow
+	// A rebuilt entity may come up with the glow on; apply bare-map / selected-only state.
+	if (isPromotionReady())
+	{
+		gDLL->getEntityIFace()->showPromotionGlow(getUnitEntity(), isPromotionGlowWanted());
+	}
+	// MOD - END - RI - Promotion Glow
+
 	if (getGroup()->getActivityType() == ACTIVITY_INTERCEPT)
 	{
 		airCircle(true);
@@ -13090,8 +13098,10 @@ void CvUnit::setPromotionReady(bool bNewValue)
 			getGroup()->setActivityType(ACTIVITY_AWAKE);
 		}
 */
-		gDLL->getEntityIFace()->showPromotionGlow(getUnitEntity(), bNewValue);
-		
+		// MOD - START - RI - Promotion Glow
+		gDLL->getEntityIFace()->showPromotionGlow(getUnitEntity(), isPromotionGlowWanted());
+		// MOD - END - RI - Promotion Glow
+
 		if (m_bPromotionReady)
 		{
 			if (isAutoPromoting())
@@ -13124,6 +13134,30 @@ void CvUnit::testPromotionReady()
 {
 	setPromotionReady((getExperience() >= experienceNeeded()) && canAcquirePromotionAny());
 }
+
+// MOD - START - RI - Promotion Glow
+// Whether the promotion glow should be on: never in bare-map mode (the engine hides the unit but not
+// the glow), and with MainInterface__PromotionGlowSelectedOnly only while the unit is selected.
+bool CvUnit::isPromotionGlowWanted() const
+{
+	if (!isPromotionReady() || gDLL->getInterfaceIFace()->isBareMapMode())
+	{
+		return false;
+	}
+	if (!GC.getGameINLINE().isPromotionGlowSelectedOnly())
+	{
+		return true;
+	}
+	for (CLLNode<IDInfo>* pNode = gDLL->getInterfaceIFace()->headSelectionListNode(); pNode != NULL; pNode = gDLL->getInterfaceIFace()->nextSelectionListNode(pNode))
+	{
+		if (::getUnit(pNode->m_data) == this)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+// MOD - END - RI - Promotion Glow
 
 
 bool CvUnit::isDelayedDeath() const

@@ -17414,6 +17414,52 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 }
 // MOD - END - Advanced Building Prerequisites (Civic)
 
+// MOD - START - RI - Civic Evaluation Fixes
+// What our buildings of eReligion are worth: they are inactive unless it is our state religion.
+// Only the one religion's set counts - a city can hold and use only the buildings of our state religion.
+// Scaled like the existing-building value in AI_civicBuildingValue (average per city, limited buildings not
+// averaged, halved), so that keeping these and unlocking civic-gated buildings are weighed on the same scale.
+int CvPlayerAI::AI_stateReligionBuildingValue(ReligionTypes eReligion, bool bConstCache) const
+{
+	PROFILE_FUNC();
+
+	if (eReligion == NO_RELIGION || getNumCities() == 0)
+	{
+		return 0;
+	}
+
+	const CvCivilizationInfo& kCivilization = GC.getCivilizationInfo(getCivilizationType());
+	int iTotal = 0;
+
+	for (int iMem = 0; iMem < GC.getNumBuildingClassesInactiveWithoutPrereqStateReligion(); iMem++)
+	{
+		BuildingClassTypes eLoopBuildingClass = GC.getBuildingClassesInactiveWithoutStateRelgion(iMem);
+		BuildingTypes eLoopBuilding = (BuildingTypes)kCivilization.getCivilizationBuildings(eLoopBuildingClass);
+
+		if (eLoopBuilding == NO_BUILDING || GC.getBuildingInfo(eLoopBuilding).getStateReligion() != eReligion)
+		{
+			continue;
+		}
+
+		int iValue = 0;
+		int iLoop;
+		for (const CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+		{
+			// ignoring religion: counted even while inactive (while we run a civic without a state religion)
+			int iNum = pLoopCity->calculateNumActiveBuilding(eLoopBuilding, false, true);
+			if (iNum > 0)
+			{
+				iValue += iNum * pLoopCity->AI_buildingValue(eLoopBuilding, 0, 0, bConstCache, true);
+			}
+		}
+
+		iTotal += isLimitedWonderClass(eLoopBuildingClass) ? iValue : iValue / getNumCities();
+	}
+
+	return iTotal / 2;
+}
+// MOD - END - RI - Civic Evaluation Fixes
+
 // The bulk of this function has been rewriten for K-Mod. (some original code deleted, some edited by BBAI)
 // Note: the value is roughly in units of commerce per turn.
 // Also, this function could probably be made a bit more accurate and perhaps even faster if it calculated effects on a city-by-city basis,
@@ -17510,11 +17556,22 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 	int iTotalReligonCount = countTotalHasReligion();
 	ReligionTypes eBestReligion = getStateReligion();
 	int iBestReligionPopulation = 0;
-	if (kCivic.isStateReligion())
+	// MOD - START - RI - Civic Evaluation Fixes
+	// State-religion effects also sit on civics that are not state-religion civics (Caste System, Theocracy);
+	// those apply to the religion we hold, and need its population too
+	bool bStateReligionEffects = kCivic.getStateReligionHappiness() != 0 || kCivic.getStateReligionGreatPeopleRateModifier() != 0
+		|| kCivic.getStateReligionUnitProductionModifier() != 0 || kCivic.getStateReligionBuildingProductionModifier() != 0
+		|| kCivic.getStateReligionFreeExperience() != 0;
+	//if (kCivic.isStateReligion())
+	if (kCivic.isStateReligion() || bStateReligionEffects)
 	{
-		ReligionTypes temp = AI_bestReligion(); // only calculate best religion if this is a religious civic
-		if (temp != NO_RELIGION)
-			eBestReligion = temp;
+		if (kCivic.isStateReligion())
+		{
+			ReligionTypes temp = AI_bestReligion(); // only calculate best religion if this is a religious civic
+			if (temp != NO_RELIGION)
+				eBestReligion = temp;
+		}
+	// MOD - END - RI - Civic Evaluation Fixes
 
 		if (eBestReligion != NO_RELIGION)
 		{
@@ -18267,7 +18324,14 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 		iValue += 12 * iCities * iS * AI_getHappinessWeight(iS * kCivic.getNonStateReligionHappiness() * iTotalReligonCount / std::max(1, iCities), 0) / 100;
 	// K-Mod end
 	
-	if ((kCivic.getFreeExperience() > 0) || (kCivic.getMilitaryProductionModifier() > 0))
+	// MOD - START - RI - Civic Evaluation Fixes
+	// (was "> 0" on two of five inputs: penalties such as Oligarchy's and Pacifism's -25% military production were ignored,
+	// and civics with only state-religion production or experience - Organized Religion, Caste System, Militancy - were skipped)
+	//if ((kCivic.getFreeExperience() > 0) || (kCivic.getMilitaryProductionModifier() > 0))
+	if (kCivic.getFreeExperience() != 0 || kCivic.getMilitaryProductionModifier() != 0
+		|| kCivic.getStateReligionUnitProductionModifier() != 0 || kCivic.getStateReligionBuildingProductionModifier() != 0
+		|| kCivic.getStateReligionFreeExperience() != 0)
+	// MOD - END - RI - Civic Evaluation Fixes
 	// K-Mod. Experience and production modifiers
 	{
 		// Roughly speaking these are the approximations used in this section:
@@ -18362,33 +18426,9 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 
 			// getStateReligionFreeExperience, getStateReligionBuildingProductionModifier, getStateReligionUnitProductionModifier; all moved elsewhere.
 
-			if (kCivic.getStateReligionHappiness() != 0)
-			{
-				iValue += 10 * iCities * iS * AI_getHappinessWeight(iS * kCivic.getStateReligionHappiness(), 1) * iBestReligionPopulation / std::max(1, 100 * getTotalPopulation());
-			}
-			if (kCivic.getStateReligionGreatPeopleRateModifier() != 0)
-			{
-				// This is not going to be very good. I'm sorry about that. I can't think of a neat way to make it better.
-				// (The best way would involve counting GGP, weighted by the AI value for great person type,
-				// multiplied by the probability that the city will actually be able to produce a great person, and so on.
-				// But I'm worried that would be too slow / complex.)
-
-				std::vector<int> base_rates;
-				int iLoop;
-				for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity; pLoopCity = nextCity(&iLoop))
-				{
-					if (pLoopCity->isHasReligion(eBestReligion))
-						base_rates.push_back(pLoopCity->getBaseGreatPeopleRate());
-				}
-				int iGpCities = std::min((int)base_rates.size(), 3);
-				std::partial_sort(base_rates.begin(), base_rates.begin()+iGpCities, base_rates.end());
-
-				int iTempValue = 0;
-				for (int i = 0; i < iGpCities; i++)
-					iTempValue += base_rates[i];
-
-				iValue += 2 * kCivic.getStateReligionGreatPeopleRateModifier() * iTempValue / 100;
-			}
+			// MOD - START - RI - Civic Evaluation Fixes
+			// (getStateReligionHappiness, getStateReligionGreatPeopleRateModifier: moved below, out of this block)
+			// MOD - END - RI - Civic Evaluation Fixes
 
 			// apostolic palace
 			for (VoteSourceTypes i = (VoteSourceTypes)0; i < GC.getNumVoteSourceInfos(); i = (VoteSourceTypes)(i+1))
@@ -18433,6 +18473,79 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 		// TODO: Consider the effect of losing a holy city?
 	}
 	// MOD - END - Holy City Migration
+
+	// MOD - START - RI - Civic Evaluation Fixes
+	// State-religion happiness and great-people modifiers, for every civic carrying them. They were evaluated inside the
+	// block above, which only state-religion civics reach, so Caste System's and Theocracy's were ignored.
+	if (iBestReligionCities > 0)
+	{
+		if (kCivic.getStateReligionHappiness() != 0)
+		{
+			iValue += 10 * iCities * iS * AI_getHappinessWeight(iS * kCivic.getStateReligionHappiness(), 1) * iBestReligionPopulation / std::max(1, 100 * getTotalPopulation());
+		}
+		if (kCivic.getStateReligionGreatPeopleRateModifier() != 0)
+		{
+			// This is not going to be very good. I'm sorry about that. I can't think of a neat way to make it better.
+			// (The best way would involve counting GGP, weighted by the AI value for great person type,
+			// multiplied by the probability that the city will actually be able to produce a great person, and so on.
+			// But I'm worried that would be too slow / complex.)
+
+			std::vector<int> base_rates;
+			int iLoop;
+			for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity; pLoopCity = nextCity(&iLoop))
+			{
+				if (pLoopCity->isHasReligion(eBestReligion))
+					base_rates.push_back(pLoopCity->getBaseGreatPeopleRate());
+			}
+			int iGpCities = std::min((int)base_rates.size(), 3);
+			// MOD - START - RI - Civic Evaluation Fixes
+			// (was ascending: summed the three LOWEST base rates - usually 0 - instead of our best GP cities; inherited from K-Mod)
+			//std::partial_sort(base_rates.begin(), base_rates.begin()+iGpCities, base_rates.end());
+			std::partial_sort(base_rates.begin(), base_rates.begin()+iGpCities, base_rates.end(), std::greater<int>());
+			// MOD - END - RI - Civic Evaluation Fixes
+
+			int iTempValue = 0;
+			for (int i = 0; i < iGpCities; i++)
+				iTempValue += base_rates[i];
+
+			iValue += 2 * kCivic.getStateReligionGreatPeopleRateModifier() * iTempValue / 100;
+		}
+	}
+
+	// A civic that allows no state religion, in a category where another civic does, switches off every building of our
+	// state religion (temples, monasteries, cathedrals, great temple, holy place) - unless a civic we keep in another
+	// category still allows one. Charged whether or not we run the civic, against the religion we hold or would adopt.
+	if (!kCivic.isStateReligion())
+	{
+		bool bOptionHasStateReligion = false;
+		for (int iLoopCivic = 0; iLoopCivic < GC.getNumCivicInfos(); iLoopCivic++)
+		{
+			const CvCivicInfo& kLoopCivic = GC.getCivicInfo((CivicTypes)iLoopCivic);
+			if (kLoopCivic.getCivicOptionType() == kCivic.getCivicOptionType() && kLoopCivic.isStateReligion())
+			{
+				bOptionHasStateReligion = true;
+				break;
+			}
+		}
+
+		bool bOtherStateReligionCivic = false;
+		for (int iLoopOption = 0; iLoopOption < GC.getNumCivicOptionInfos(); iLoopOption++)
+		{
+			CivicTypes eLoopCivic = getCivics((CivicOptionTypes)iLoopOption);
+			if (iLoopOption != kCivic.getCivicOptionType() && eLoopCivic != NO_CIVIC && GC.getCivicInfo(eLoopCivic).isStateReligion())
+			{
+				bOtherStateReligionCivic = true;
+				break;
+			}
+		}
+
+		if (bOptionHasStateReligion && !bOtherStateReligionCivic)
+		{
+			ReligionTypes eLostReligion = (getStateReligion() != NO_RELIGION) ? getStateReligion() : AI_bestReligion();
+			iValue -= AI_stateReligionBuildingValue(eLostReligion, bAsync);
+		}
+	}
+	// MOD - END - RI - Civic Evaluation Fixes
 
 	// MOD - START - Advanced Yield and Commerce Effects
 	// Note: This code was moved here from above the commerce section and changes were made throughout
