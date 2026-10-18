@@ -680,6 +680,7 @@ CvPlot* CvSelectionGroup::lastMissionPlot()
 		// MOD - START - RI - Religion Rework
 		case MISSION_PUBLISH_THEOLOGY:
 		case MISSION_FOUND_MYSTICAL_SECT:
+		case MISSION_RALLY_FAITHFUL:
 		// MOD - END - RI - Religion Rework
 		// MOD - START - Advanced Automations
 /************************************************************************************************/
@@ -949,6 +950,7 @@ void CvSelectionGroup::startMission()
 		// MOD - START - RI - Religion Rework
 		case MISSION_PUBLISH_THEOLOGY:
 		case MISSION_FOUND_MYSTICAL_SECT:
+		case MISSION_RALLY_FAITHFUL:
 		// MOD - END - RI - Religion Rework
 			break;
 		// MOD - START - Advanced Automations
@@ -1188,6 +1190,13 @@ void CvSelectionGroup::startMission()
 				case MISSION_PUBLISH_THEOLOGY:
 				case MISSION_FOUND_MYSTICAL_SECT:
 					if (pLoopUnit->canonAction(headMissionQueueNode()->m_data.eMissionType == MISSION_PUBLISH_THEOLOGY))
+					{
+						bAction = true;
+					}
+					break;
+
+				case MISSION_RALLY_FAITHFUL:
+					if (pLoopUnit->rallyFaithful())
 					{
 						bAction = true;
 					}
@@ -1632,6 +1641,7 @@ bool CvSelectionGroup::continueMission_bulk(int iSteps)
 				// MOD - START - RI - Religion Rework
 				case MISSION_PUBLISH_THEOLOGY:
 				case MISSION_FOUND_MYSTICAL_SECT:
+				case MISSION_RALLY_FAITHFUL:
 				// MOD - END - RI - Religion Rework
 				// MOD - START - Advanced Automations
 /************************************************************************************************/
@@ -1742,6 +1752,7 @@ bool CvSelectionGroup::continueMission_bulk(int iSteps)
 			// MOD - START - RI - Religion Rework
 			case MISSION_PUBLISH_THEOLOGY:
 			case MISSION_FOUND_MYSTICAL_SECT:
+			case MISSION_RALLY_FAITHFUL:
 			// MOD - END - RI - Religion Rework
 				bDone = true;
 				break;
@@ -4400,6 +4411,11 @@ bool CvSelectionGroup::canDoMission(int iMission, int iData1, int iData2, int iF
 		case MISSION_PUBLISH_THEOLOGY:
 		case MISSION_FOUND_MYSTICAL_SECT:
 			if (pLoopUnit->canCanonAction(pPlot, iMission == MISSION_PUBLISH_THEOLOGY, bTestVisible))
+				return true;
+			break;
+
+		case MISSION_RALLY_FAITHFUL:
+			if (pLoopUnit->canRallyFaithful(pPlot, bTestVisible))
 				return true;
 			break;
 		// MOD - END - RI - Religion Rework

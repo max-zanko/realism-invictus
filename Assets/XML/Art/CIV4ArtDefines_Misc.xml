@@ -347,7 +347,7 @@
 			<Path>None</Path>
 			<!-- positive scale: city billboards use fonts from GameFont.tga -->
 			<!-- negative scale: GFC billboards (uses the interface font) -->
-			<fScale>-1</fScale>
+			<fScale>1</fScale>
 			<NIF>None</NIF>
 			<KFM>None</KFM>
 		</MiscArtInfo>

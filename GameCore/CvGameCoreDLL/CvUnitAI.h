@@ -175,7 +175,12 @@ protected:
 	bool AI_heal(int iDamagePercent = 0, int iMaxPath = MAX_INT);
 	bool AI_afterAttack();
 	bool AI_goldenAge();
-	bool AI_spreadReligion();
+	bool AI_spreadReligion(int iMinValue = 0); // MOD - RI - Religion Rework: only targets worth more than iMinValue
+	// MOD - START - RI - Religion Rework
+	int AI_religionSpreadPlayerPercent(ReligionTypes eReligion, PlayerTypes ePlayer) const;
+	int AI_rallyGainPercent(const CvCity* pCity, ReligionTypes eReligion) const;
+	bool AI_rallyFaithful(bool bDryRun, int* piBestValue = NULL);
+	// MOD - END - RI - Religion Rework
 	bool AI_spreadCorporation();
 	bool AI_spreadReligionAirlift();
 	bool AI_spreadCorporationAirlift();

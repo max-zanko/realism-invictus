@@ -283,6 +283,7 @@ class MapConstants:
 		#This variable can be used to turn off 'New world' logic and place starting positions
 		#anywhere in the world. For some mods, a new world doesn't make sense.
 		self.AllowNewWorld = True
+		self.ExpandCoast = 0 # RI - Expanded coast
 
 		#Percent of land vs. water
 		#LM - Exact Real Earth Value is 0.2889. Actual generated results are in the 24-31% range
@@ -802,6 +803,8 @@ class MapConstants:
 		selectionID            = mmap.getCustomMapOption(6)
 		# New World Rules
 		self.AllowNewWorld     = mmap.getCustomMapOption(7)
+		# RI - Expanded coast
+		self.ExpandCoast       = mmap.getCustomMapOption(8)
 
 		# <advc> Use the standard sea level option instead
 		if mc.SeaLevel == 1:
@@ -940,9 +943,10 @@ def beforeGeneration():
 	# Create mapInfo string - this should work for all maps
 	mapInfo = ""
 	for opt in range( getNumCustomMapOptions() ):
-		nam = getCustomMapOptionName( [opt] )
+		# RI - Map option text keys: translated text may be non-ASCII; MapScriptTools str()s mapInfo
+		nam = unicode(getCustomMapOptionName( [opt] )).encode("ascii", "replace")
 		sel = map.getCustomMapOption( opt )
-		txt = getCustomMapOptionDescAt( [opt,sel] )
+		txt = unicode(getCustomMapOptionDescAt( [opt,sel] )).encode("ascii", "replace")
 		mapInfo += "%27s:   %s\n" % ( nam, txt )
 
 	# Create function for mst.evalLatitude - here Ringworld3
@@ -3282,6 +3286,138 @@ def GetOppositeDirection(direction):
 	elif direction == mc.NE:
 		opposite = mc.SW
 	return opposite
+
+
+def isOneTileIsland(x, y):
+	# RI - One-tile islands: land plot whose eight neighbours are all water or off-map
+	mmap = CyGlobalContext().getMap()
+	for dx in (-1, 0, 1):
+		for dy in (-1, 0, 1):
+			if dx == 0 and dy == 0:
+				continue
+			ii = GetIndex(x + dx, y + dy)
+			if ii >= 0 and not mmap.plotByIndex(ii).isWater():
+				return False
+	return True
+
+def getRIOptionText(szKey):
+	# RI - Map option text keys
+	return CyTranslator().getText(szKey, ())
+
+def shuffledExpandCoastIndices(length):
+	# RI - Expanded coast: Fisher-Yates shuffle driven by the map generator's own random numbers
+	order = range(length)
+	for j in range(length - 1, 0, -1):
+		k = PRand.randint(0, j)
+		order[j], order[k] = order[k], order[j]
+	return order
+
+def countExpandCoastNeighbors(x, y, dist, bCardinal, matchFunc):
+	# RI - Expanded coast: plots within dist (only the four straight neighbours if bCardinal) matching matchFunc
+	count = 0
+	for dx in range(-dist, dist + 1):
+		for dy in range(-dist, dist + 1):
+			if dx == 0 and dy == 0:
+				continue
+			if bCardinal and dx != 0 and dy != 0:
+				continue
+			ii = GetIndex(x + dx, y + dy)
+			if ii >= 0 and matchFunc(ii):
+				count += 1
+	return count
+
+def isExpandCoastWater(i):
+	return tm.pData[i] == mc.WATER
+
+def isExpandCoastCoast(i):
+	return tm.pData[i] == mc.WATER and tm.tData[i] == mc.COAST
+
+def isExpandCoastOcean(i):
+	return tm.pData[i] == mc.WATER and tm.tData[i] == mc.OCEAN
+
+def isExpandCoastPeak(i):
+	return tm.pData[i] == mc.PEAK
+
+def expandCoast():
+	# RI - Expanded coast: port of MapScriptTools expandifyCoast (as used by Planet Generator).
+	# Spreads coast a few tiles out to sea, then lets some coast next to peaks drop back to ocean.
+	length = mc.width * mc.height
+	water = 0
+	for i in range(length):
+		if isExpandCoastWater(i):
+			water += 1
+	passes = 4
+	if water * 100 / length > 75:
+		passes += 1
+	for iPass in range(passes):
+		chance = 0.15
+		if iPass == 0:
+			chance = 0.07
+		for i in shuffledExpandCoastIndices(length):
+			if isExpandCoastOcean(i):
+				if countExpandCoastNeighbors(i % mc.width, i / mc.width, 1, True, isExpandCoastCoast) >= 1:
+					if PRand.random() < chance:
+						tm.tData[i] = mc.COAST
+	# allow for deeper water near cliffs
+	for i in shuffledExpandCoastIndices(length):
+		if isExpandCoastCoast(i):
+			x = i % mc.width
+			y = i / mc.width
+			if countExpandCoastNeighbors(x, y, 1, True, isExpandCoastPeak) >= 1 \
+			and countExpandCoastNeighbors(x, y, 1, True, isExpandCoastOcean) >= 1 \
+			and countExpandCoastNeighbors(x, y, 1, True, isExpandCoastWater) >= 2 \
+			and countExpandCoastNeighbors(x, y, 1, False, isExpandCoastWater) >= 5 \
+			and countExpandCoastNeighbors(x, y, 2, False, isExpandCoastWater) >= 15:
+				if PRand.random() < 0.33:
+					tm.tData[i] = mc.OCEAN
+
+
+def separateWorlds():
+	# RI - New World separation: cut every coast link between Old and New World. Coast is shared out to the
+	# nearest land (spreading from all land at once, through coast only), then each coast tile next to the
+	# other world's coast or land becomes ocean, so no coast-only route - diagonal steps included - crosses over.
+	length = mc.width * mc.height
+	owner = [-1] * length
+	queue = []
+	for i in range(length):
+		if tm.pData[i] != mc.WATER:
+			if km.areaMap.data[i] == km.newWorldID:
+				owner[i] = 1
+			else:
+				owner[i] = 0
+			queue.append(i)
+	head = 0
+	while head < len(queue):
+		i = queue[head]
+		head += 1
+		for j in getSeparateWorldsNeighbors(i):
+			if owner[j] == -1 and isExpandCoastCoast(j):
+				owner[j] = owner[i]
+				queue.append(j)
+	cut = []
+	for i in range(length):
+		if owner[i] != -1 and isExpandCoastCoast(i):
+			for j in getSeparateWorldsNeighbors(i):
+				if owner[j] != -1 and owner[j] != owner[i]:
+					cut.append(i)
+					break
+	for i in cut:
+		tm.tData[i] = mc.OCEAN
+	print "-- New World separation: %d coast tiles turned to ocean" % len(cut)
+
+def getSeparateWorldsNeighbors(i):
+	# RI - New World separation: indices of the eight neighbours of plot i that exist (wrap-aware)
+	x = i % mc.width
+	y = i / mc.width
+	result = []
+	for dx in (-1, 0, 1):
+		for dy in (-1, 0, 1):
+			if dx == 0 and dy == 0:
+				continue
+			j = GetIndex(x + dx, y + dy)
+			if j >= 0:
+				result.append(j)
+	return result
 
 
 def GetNeighbor(x, y, direction):
@@ -6008,27 +6144,29 @@ def getWrapY():
 
 def getNumCustomMapOptions():
 	mc.initialize()
-	return 8
+	return 9 # RI - Expanded coast
 
 
 def getCustomMapOptionName(argsList):
 		optionID = argsList[0]
 		if optionID == 0:
-			return "Sea Level:"
+			return getRIOptionText("TXT_KEY_MAP_PM_SEA_LEVEL")
 		elif optionID == 1:
-			return "Landmasses:"
+			return getRIOptionText("TXT_KEY_MAP_PM_LANDMASSES")
 		elif optionID == 2:
-			return "Mountains:"
+			return getRIOptionText("TXT_KEY_MAP_PM_MOUNTAINS")
 		elif optionID == 3:
-			return "Climate:"
+			return getRIOptionText("TXT_KEY_MAP_PM_CLIMATE")
 		elif optionID == 4:
-			return "Rivers:"
+			return getRIOptionText("TXT_KEY_MAP_PM_RIVERS")
 		elif optionID == 5:
-			return "Pangaeas:"
+			return getRIOptionText("TXT_KEY_MAP_PM_PANGAEAS")
 		elif optionID == 6:
-			return "World Wrap:"
+			return getRIOptionText("TXT_KEY_MAP_PM_WRAP")
 		elif optionID == 7:
-			return "Start:"
+			return getRIOptionText("TXT_KEY_MAP_PM_START")
+		elif optionID == 8: # RI - Expanded coast
+			return getRIOptionText("TXT_KEY_MAP_PM_COAST")
 		return u""
 
 
@@ -6050,6 +6188,8 @@ def getNumCustomMapOptionValues(argsList):
 			return 3
 		elif optionID == 7:
 			return 2
+		elif optionID == 8: # RI - Expanded coast
+			return 2
 		return 0
 
 
@@ -6058,27 +6198,27 @@ def getCustomMapOptionDescAt(argsList):
 	selectionID = argsList[1]
 	if optionID == 0:
 		if selectionID == 0:
-			return "Normal"
+			return getRIOptionText("TXT_KEY_MAP_PM_SEA_LEVEL_NORMAL")
 		elif selectionID == 1:
-			return "Low Tide"
+			return getRIOptionText("TXT_KEY_MAP_PM_SEA_LEVEL_LOW_TIDE")
 		elif selectionID == 2:
-			return "High Tide"
+			return getRIOptionText("TXT_KEY_MAP_PM_SEA_LEVEL_HIGH_TIDE")
 		elif selectionID == 3:
-			return "Land Ho!"
+			return getRIOptionText("TXT_KEY_MAP_PM_SEA_LEVEL_LAND_HO")
 		else:
-			return "Water World"
+			return getRIOptionText("TXT_KEY_MAP_PM_SEA_LEVEL_WATER_WORLD")
 	elif optionID == 1:
 		if selectionID == 0:
 			return "PerfectWorld 3"
 		elif selectionID == 1:
-			return "PerfectWorld 3 (Hex Grid)"
+			return getRIOptionText("TXT_KEY_MAP_PM_LANDMASSES_HEX")
 		else:
 			return "PerfectWorld 2"
 	elif optionID == 2:
 		if selectionID == 0:
-			return "Neighbor Slope"
+			return getRIOptionText("TXT_KEY_MAP_PM_MOUNTAINS_SLOPE")
 		else:
-			return "Absolute Height"
+			return getRIOptionText("TXT_KEY_MAP_PM_MOUNTAINS_HEIGHT")
 	elif optionID == 3:
 		if selectionID == 0:
 			return "PerfectWorld 3"
@@ -6086,26 +6226,31 @@ def getCustomMapOptionDescAt(argsList):
 			return "PerfectWorld 2"
 	elif optionID == 4:
 		if selectionID == 0:
-			return "Default SDK"
+			return getRIOptionText("TXT_KEY_MAP_PM_RIVERS_SDK")
 		else:
 			return "PerfectWorld 2"
 	elif optionID == 5:
 		if selectionID == 0:
-			return "Break"
+			return getRIOptionText("TXT_KEY_MAP_PM_PANGAEAS_BREAK")
 		else:
-			return "Allow"
+			return getRIOptionText("TXT_KEY_MAP_PM_PANGAEAS_ALLOW")
 	elif optionID == 6:
 		if selectionID == 0:
-			return "Cylindrical"
+			return getRIOptionText("TXT_KEY_MAP_WRAP_CYLINDER")
 		elif selectionID == 1:
-			return "Toroidal"
+			return getRIOptionText("TXT_KEY_MAP_WRAP_TOROID")
 		else:
-			return "Flat"
+			return getRIOptionText("TXT_KEY_MAP_WRAP_FLAT")
 	elif optionID == 7:
 		if selectionID == 0:
-			return "Everywhere"
+			return getRIOptionText("TXT_KEY_MAP_PM_START_EVERYWHERE")
 		else:
-			return "Old World Only"
+			return getRIOptionText("TXT_KEY_MAP_PM_START_OLD_WORLD")
+	elif optionID == 8: # RI - Expanded coast
+		if selectionID == 0:
+			return getRIOptionText("TXT_KEY_MAP_RI_COAST_ADJACENT")
+		else:
+			return getRIOptionText("TXT_KEY_MAP_RI_COAST_EXPANDED")
 	return u""
 
 
@@ -6311,6 +6456,13 @@ def generateTerrainTypes():
 	print "========================"
 	print "Generating Terrain Types"
 	print "========================"
+	# RI - Expanded coast
+	if mc.ExpandCoast == 1:
+		expandCoast()
+	# RI - New World separation: continents here are land only, so Old and New World can share coast even
+	# without the expanded coast - separate them whenever starts are Old World only
+	if mc.AllowNewWorld and km.newWorldID != -1:
+		separateWorlds()
 	if mc.LandmassGenerator == 2:
 		em = e2
 	else:
@@ -6726,6 +6878,14 @@ def addFeatures():
 	#LM - Rewrote this function, separately from AIAndy's update, to clean up
 	#my bloated mess of code that was here before.
 
+	# RI - One-tile islands: no peaks
+	for y in range(mc.height):
+		for x in range(mc.width):
+			plot = mmap.plot(x, y)
+			if plot.isPeak() and isOneTileIsland(x, y):
+				plot.setPlotType(PlotTypes.PLOT_HILLS, True, True)
+				tm.pData[GetIndex(x, y)] = mc.HILLS
+
 	print "Forest"
 	forestTiles  = []
 	forestLength = 0
@@ -6794,11 +6954,12 @@ def addFeatures():
 			plot = mmap.plot(x, y)
 			#Plains-Floodplains, Marsh, Mushrooms, Jungle, Forest
 			if not plot.isWater() and tm.tData[i] != mc.DESERT and tm.tData[i] != mc.ICE and not plot.isPeak():
-				if tm.tData[i] == mc.GRASS  and tm.pData[i] == mc.LAND and (cm.RainfallMap.data[i] * PRand.randint(50, 150) / 100) >= tm.hotMarshThreshold and cm.TemperatureMap.data[i] >= tm.jungleTemp:
+				bSwampOk = not isOneTileIsland(x, y) # RI - One-tile islands: no swamps
+				if bSwampOk and tm.tData[i] == mc.GRASS  and tm.pData[i] == mc.LAND and (cm.RainfallMap.data[i] * PRand.randint(50, 150) / 100) >= tm.hotMarshThreshold and cm.TemperatureMap.data[i] >= tm.jungleTemp:
 					plot.setFeatureType(fMarsh, -1)
-				elif tm.tData[i] == mc.GRASS  and tm.pData[i] == mc.LAND and (cm.RainfallMap.data[i] * PRand.randint(50, 150) / 100) >= tm.midMarshThreshold and cm.TemperatureMap.data[i] <  tm.jungleTemp:
+				elif bSwampOk and tm.tData[i] == mc.GRASS  and tm.pData[i] == mc.LAND and (cm.RainfallMap.data[i] * PRand.randint(50, 150) / 100) >= tm.midMarshThreshold and cm.TemperatureMap.data[i] <  tm.jungleTemp:
 					plot.setFeatureType(fMarsh, -1)
-				elif tm.tData[i] == mc.TUNDRA and tm.pData[i] == mc.LAND and (cm.RainfallMap.data[i] * PRand.randint(50, 150) / 100) >= tm.coldMarshThreshold:
+				elif bSwampOk and tm.tData[i] == mc.TUNDRA and tm.pData[i] == mc.LAND and (cm.RainfallMap.data[i] * PRand.randint(50, 150) / 100) >= tm.coldMarshThreshold:
 					plot.setFeatureType(fMarsh, -1)
 				elif abs(lat) >= 60 and PRand.random() < mc.MushroomChance:
 					plot.setFeatureType(fMushrooms, -1)

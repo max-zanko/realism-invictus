@@ -2442,6 +2442,10 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 			{
 				GAMETEXT.setCanonActionHelp(szBuffer, pHeadSelectedUnit, GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType() == MISSION_PUBLISH_THEOLOGY);
 			}
+			else if (GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType() == MISSION_RALLY_FAITHFUL)
+			{
+				GAMETEXT.setRallyFaithfulHelp(szBuffer, pHeadSelectedUnit, pMissionCity);
+			}
 			else if (GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType() == MISSION_REMOVE_RELIGION)
 			{
 				if (pMissionCity != NULL)

@@ -1240,6 +1240,7 @@ void CyEnumsPythonInterface()
 		.value("MISSION_REMOVE_RELIGION", MISSION_REMOVE_RELIGION)
 		.value("MISSION_PUBLISH_THEOLOGY", MISSION_PUBLISH_THEOLOGY) // MOD - RI - Religion Rework
 		.value("MISSION_FOUND_MYSTICAL_SECT", MISSION_FOUND_MYSTICAL_SECT) // MOD - RI - Religion Rework
+		.value("MISSION_RALLY_FAITHFUL", MISSION_RALLY_FAITHFUL) // MOD - RI - Religion Rework
 		// MOD - END - Inquisition
 		// MOD - START - Advanced Automations
 /************************************************************************************************/

@@ -1667,6 +1667,7 @@ enum MissionTypes				// Exposed to Python
 	// MOD - START - RI - Religion Rework: Great Prophet canon actions (order must match CIV4MissionInfos.xml)
 	MISSION_PUBLISH_THEOLOGY,
 	MISSION_FOUND_MYSTICAL_SECT,
+	MISSION_RALLY_FAITHFUL,
 	// MOD - END - RI - Religion Rework
 #ifdef _USRDLL
 	NUM_MISSION_TYPES

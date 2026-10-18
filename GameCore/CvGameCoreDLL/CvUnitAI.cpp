@@ -5692,10 +5692,18 @@ void CvUnitAI::AI_missionaryMove()
 	}
 	// K-Mod end
 
-	if (AI_spreadReligion())
+	// MOD - START - RI - Religion Rework: rally the faithful when that beats the best conversion
+	int iRallyValue = 0;
+	AI_rallyFaithful(true, &iRallyValue);
+	if (AI_spreadReligion(iRallyValue))
 	{
 		return;
 	}
+	if (iRallyValue > 0 && AI_rallyFaithful(false))
+	{
+		return;
+	}
+	// MOD - END - RI - Religion Rework
 
 	if (AI_spreadCorporation())
 	{
@@ -15104,7 +15112,238 @@ bool CvUnitAI::AI_goldenAge()
 
 // Returns true if a mission was pushed...
 // This function has been edited for K-Mod
-bool CvUnitAI::AI_spreadReligion()
+// MOD - START - RI - Religion Rework
+// How much a missionary of eReligion wants ePlayer's cities, in percent (0 = not at all): the weighting
+// AI_spreadReligion has always used, shared with rallying the faithful so the two values compare.
+int CvUnitAI::AI_religionSpreadPlayerPercent(ReligionTypes eReligion, PlayerTypes ePlayer) const
+{
+	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	const CvPlayer& kLoopPlayer = GET_PLAYER(ePlayer);
+	const int iI = ePlayer;
+	bool bCultureVictory = kOwner.AI_isDoVictoryStrategy(AI_VICTORY_CULTURE2);
+	bool bHasHolyCity = GET_TEAM(getTeam()).hasHolyCity(eReligion);
+	CvCity* pReligionHolyCity = GC.getGameINLINE().getHolyCity(eReligion);
+	bool bOwnShrine = (pReligionHolyCity != NULL && pReligionHolyCity->getOwnerINLINE() == getOwnerINLINE() && pReligionHolyCity->hasShrine(eReligion));
+	bool bForeignSpreadWorthwhile = (eReligion == kOwner.getStateReligion()) ? bHasHolyCity : bOwnShrine;
+
+	int iPlayerMultiplierPercent = 0;
+
+	if (kLoopPlayer.getTeam() != getTeam() && canEnterTerritory(kLoopPlayer.getTeam()))
+	{
+		//if (bHasHolyCity)
+		if (bForeignSpreadWorthwhile) // MOD - RI - Religion Rework
+		{
+			iPlayerMultiplierPercent = 100;
+			if (!bCultureVictory || (eReligion == kOwner.getStateReligion()))
+			{
+				if (kLoopPlayer.getStateReligion() == NO_RELIGION)
+				{
+					if (0 == (kLoopPlayer.getNonStateReligionHappiness()))
+					{
+						iPlayerMultiplierPercent += 600;
+					}
+				}
+				else if (kLoopPlayer.getStateReligion() == eReligion)
+				{
+					iPlayerMultiplierPercent += 300;
+				}
+				else
+				{
+					if (kLoopPlayer.hasHolyCity(kLoopPlayer.getStateReligion()))
+					{
+						iPlayerMultiplierPercent += 50;
+					}
+					else
+					{
+						iPlayerMultiplierPercent += 300;
+					}
+				}
+				
+				int iReligionCount = kLoopPlayer.countTotalHasReligion();
+				//int iCityCount = kOwner.getNumCities();
+				int iCityCount = kLoopPlayer.getNumCities(); // K-Mod!
+				//magic formula to produce normalized adjustment factor based on religious infusion
+				int iAdjustment = (100 * (iCityCount + 1));
+				iAdjustment /= ((iCityCount + 1) + iReligionCount);
+				iAdjustment = (((iAdjustment - 25) * 4) / 3);
+				
+				iAdjustment = std::max(10, iAdjustment);
+				
+				iPlayerMultiplierPercent *= iAdjustment;
+				iPlayerMultiplierPercent /= 100;
+			}
+		}
+	}
+	else if (iI == getOwnerINLINE())
+	{
+		iPlayerMultiplierPercent = (bCultureVictory ? 1600 : 400) + (kOwner.getStateReligion() == eReligion ? 100 : 0);
+	}
+	else if (bHasHolyCity && kLoopPlayer.getTeam() == getTeam())
+	{
+		iPlayerMultiplierPercent = kLoopPlayer.getStateReligion() == eReligion ? 600 : 300;
+	}
+
+	return iPlayerMultiplierPercent;
+}
+
+// The share of a conversion's worth (percent) that rallying eReligion in pCity protects or adds, from the gap
+// between its temporary Zeal / Devotion and the rally level - so a boost still running is worth little.
+int CvUnitAI::AI_rallyGainPercent(const CvCity* pCity, ReligionTypes eReligion) const
+{
+	const int iCap = GC.getDefineINT("RELIGION_RALLY_PERCENT");
+	const int iZealGap = std::max(0, iCap - pCity->getReligionZealChange(eReligion));
+	const int iDevotionGap = std::max(0, iCap - pCity->getReligionDevotionChange(eReligion));
+	if (iZealGap == 0 && iDevotionGap == 0)
+	{
+		return 0;
+	}
+	const CvPlayer& kCityOwner = GET_PLAYER(pCity->getOwnerINLINE());
+	int iGain = 0;
+
+	// A dent: the faith may lapse before the dent fades on its own (about trainPercent / decay turns),
+	// or - while an inquisition is under way here - fall to the next attempt.
+	bool bDented = (pCity->getReligionDevotionDent(eReligion) > 0);
+	if (bDented)
+	{
+		int iHorizon = GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getTrainPercent() / std::max(1, GC.getDefineINT("RELIGION_TEMP_DECAY_PERCENT"));
+		int iLoss = pCity->getReligionApostasyChance(eReligion) * iHorizon / 100;
+		ReligionTypes eOwnerState = kCityOwner.getStateReligion();
+		if (pCity->getPersecutionAngerTimer() > 0 && eOwnerState != NO_RELIGION && eOwnerState != eReligion)
+		{
+			int iStrength = kCityOwner.getReligionProjectedZeal(eOwnerState) * GC.getDefineINT("RELIGION_INQUISITOR_ZEAL_PERCENT") / 100;
+			iLoss += iStrength * 100 / std::max(1, iStrength + pCity->getReligionDevotion(eReligion));
+		}
+		iGain += std::min(100, iLoss);
+	}
+
+	if (pCity->getOwnerINLINE() == getOwnerINLINE())
+	{
+		// Zeal unhappiness: our State religion's Zeal quiets the minorities; a minority's Zeal stirs them
+		std::vector<int> aiZeal(GC.getNumReligionInfos(), 0);
+		aiZeal[eReligion] = iZealGap;
+		iGain += 30 * (pCity->getTotalReligionZealUnhappiness() - pCity->getTotalReligionZealUnhappiness(&aiZeal[0]));
+
+		// our priests' Devotion pay
+		for (int iSpecialist = 0; iSpecialist < GC.getNumSpecialistInfos(); iSpecialist++)
+		{
+			int iCount = pCity->getSpecialistCount((SpecialistTypes)iSpecialist) + pCity->getFreeSpecialistCount((SpecialistTypes)iSpecialist);
+			if (iCount > 0)
+			{
+				iGain += 20 * iCount * (pCity->getDevotionSpecialistCommerce((SpecialistTypes)iSpecialist, COMMERCE_GOLD, iDevotionGap)
+					- pCity->getDevotionSpecialistCommerce((SpecialistTypes)iSpecialist, COMMERCE_GOLD));
+			}
+		}
+
+		// a Zeal threshold it would open (a monastery), not already built or under way
+		for (int iClass = 0; iClass < GC.getNumBuildingClassInfos(); iClass++)
+		{
+			BuildingTypes eLoopBuilding = (BuildingTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(iClass);
+			if (eLoopBuilding == NO_BUILDING || pCity->getNumBuilding(eLoopBuilding) > 0 || pCity->getProductionBuilding() == eLoopBuilding)
+			{
+				continue;
+			}
+			const CvBuildingInfo& kLoopBuilding = GC.getBuildingInfo(eLoopBuilding);
+			int iRequired = kLoopBuilding.getPrereqLocalReligionZeal();
+			if (iRequired > 0 && kLoopBuilding.getReligionForStats() == eReligion && pCity->getReligionZeal(eReligion) < iRequired
+				&& pCity->getReligionZealWith(eReligion, iZealGap) >= iRequired && pCity->canConstruct(eLoopBuilding, false, true))
+			{
+				iGain += 100;
+				break;
+			}
+		}
+	}
+
+	// the holy city first - once its boost has faded to half, or a dent appears
+	if (iGain > 0 && pCity->isHolyCity(eReligion) && (bDented || iZealGap * 2 >= iCap))
+	{
+		iGain *= 2;
+	}
+
+	return std::max(0, iGain);
+}
+
+// Rally where it is worth more than bValue's best conversion. Values share AI_spreadReligion's scale:
+// (16 + 4 x population) x player weighting x share of a conversion's worth x 1000 / (path turns + 2).
+bool CvUnitAI::AI_rallyFaithful(bool bDryRun, int* piBestValue)
+{
+	PROFILE_FUNC();
+
+	if (piBestValue != NULL)
+	{
+		*piBestValue = 0;
+	}
+	ReligionTypes eReligion = getRallyReligion();
+	if (eReligion == NO_RELIGION)
+	{
+		return false;
+	}
+
+	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	CvCity* pHolyCity = GC.getGameINLINE().getHolyCity(eReligion);
+	bool bAbroad = (pHolyCity != NULL && pHolyCity->getOwnerINLINE() == getOwnerINLINE());
+
+	int iBestValue = 0;
+	CvPlot* pBestPlot = NULL;
+	CvPlot* pBestRallyPlot = NULL;
+	for (int iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (!kLoopPlayer.isAlive() || (iI != getOwnerINLINE() && !bAbroad))
+		{
+			continue;
+		}
+		int iPlayerPercent = AI_religionSpreadPlayerPercent(eReligion, (PlayerTypes)iI);
+		if (iPlayerPercent <= 0)
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pLoopCity = kLoopPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kLoopPlayer.nextCity(&iLoop))
+		{
+			if (!AI_plotValid(pLoopCity->plot()) || pLoopCity->area() != area() || !canRallyFaithful(pLoopCity->plot())
+				|| pLoopCity->plot()->isVisibleEnemyUnit(this) || kOwner.AI_plotTargetMissionAIs(pLoopCity->plot(), MISSIONAI_SPREAD, getGroup()) > 0)
+			{
+				continue;
+			}
+			int iGain = AI_rallyGainPercent(pLoopCity, eReligion);
+			int iPathTurns;
+			if (iGain <= 0 || !generatePath(pLoopCity->plot(), MOVE_NO_ENEMY_TERRITORY, true, &iPathTurns))
+			{
+				continue;
+			}
+			int iValue = (16 + pLoopCity->getPopulation() * 4) * iPlayerPercent / 100 * iGain / 100;
+			iValue *= 1000;
+			iValue /= (iPathTurns + 2);
+			if (iValue > iBestValue)
+			{
+				iBestValue = iValue;
+				pBestPlot = getPathEndTurnPlot();
+				pBestRallyPlot = pLoopCity->plot();
+			}
+		}
+	}
+
+	if (piBestValue != NULL)
+	{
+		*piBestValue = iBestValue;
+	}
+	if (bDryRun || pBestPlot == NULL || pBestRallyPlot == NULL)
+	{
+		return false;
+	}
+	if (atPlot(pBestRallyPlot))
+	{
+		getGroup()->pushMission(MISSION_RALLY_FAITHFUL);
+	}
+	else
+	{
+		getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), MOVE_NO_ENEMY_TERRITORY, false, false, MISSIONAI_SPREAD, pBestRallyPlot);
+	}
+	return true;
+}
+// MOD - END - RI - Religion Rework
+
+bool CvUnitAI::AI_spreadReligion(int iMinValue)
 {
 	PROFILE_FUNC();
 
@@ -15152,14 +15391,9 @@ bool CvUnitAI::AI_spreadReligion()
 		}
 	}
 
-	// MOD - START - RI - Religion Rework
-	// Foreign spread of a non-state religion only pays through its shrine's gold.
-	CvCity* pReligionHolyCity = GC.getGameINLINE().getHolyCity(eReligion);
-	bool bOwnShrine = (pReligionHolyCity != NULL && pReligionHolyCity->getOwnerINLINE() == getOwnerINLINE() && pReligionHolyCity->hasShrine(eReligion));
-	bool bForeignSpreadWorthwhile = (eReligion == kOwner.getStateReligion()) ? bHasHolyCity : bOwnShrine;
-	// MOD - END - RI - Religion Rework
+	// (foreign spread of a non-state religion only pays through its shrine's gold: see AI_religionSpreadPlayerPercent)
 
-	int iBestValue = 0;
+	int iBestValue = iMinValue; // MOD - RI - Religion Rework: a rally may be worth more
 	CvPlot* pBestPlot = NULL;
 	CvPlot* pBestSpreadPlot = NULL;
 
@@ -15170,63 +15404,8 @@ bool CvUnitAI::AI_spreadReligion()
 
 		if (kLoopPlayer.isAlive())
 		{
-		    int iPlayerMultiplierPercent = 0;
+		    int iPlayerMultiplierPercent = AI_religionSpreadPlayerPercent(eReligion, (PlayerTypes)iI); // MOD - RI - Religion Rework: shared with rallying
 
-			if (kLoopPlayer.getTeam() != getTeam() && canEnterTerritory(kLoopPlayer.getTeam()))
-			{
-				//if (bHasHolyCity)
-				if (bForeignSpreadWorthwhile) // MOD - RI - Religion Rework
-				{
-					iPlayerMultiplierPercent = 100;
-					if (!bCultureVictory || (eReligion == kOwner.getStateReligion()))
-					{
-						if (kLoopPlayer.getStateReligion() == NO_RELIGION)
-						{
-							if (0 == (kLoopPlayer.getNonStateReligionHappiness()))
-							{
-								iPlayerMultiplierPercent += 600;
-							}
-						}
-						else if (kLoopPlayer.getStateReligion() == eReligion)
-						{
-							iPlayerMultiplierPercent += 300;
-						}
-						else
-						{
-							if (kLoopPlayer.hasHolyCity(kLoopPlayer.getStateReligion()))
-							{
-								iPlayerMultiplierPercent += 50;
-							}
-							else
-							{
-								iPlayerMultiplierPercent += 300;
-							}
-						}
-						
-						int iReligionCount = kLoopPlayer.countTotalHasReligion();
-						//int iCityCount = kOwner.getNumCities();
-						int iCityCount = kLoopPlayer.getNumCities(); // K-Mod!
-						//magic formula to produce normalized adjustment factor based on religious infusion
-						int iAdjustment = (100 * (iCityCount + 1));
-						iAdjustment /= ((iCityCount + 1) + iReligionCount);
-						iAdjustment = (((iAdjustment - 25) * 4) / 3);
-						
-						iAdjustment = std::max(10, iAdjustment);
-						
-						iPlayerMultiplierPercent *= iAdjustment;
-						iPlayerMultiplierPercent /= 100;
-					}
-				}
-			}
-			else if (iI == getOwnerINLINE())
-			{
-				iPlayerMultiplierPercent = (bCultureVictory ? 1600 : 400) + (kOwner.getStateReligion() == eReligion ? 100 : 0);
-			}
-			else if (bHasHolyCity && kLoopPlayer.getTeam() == getTeam())
-			{
-				iPlayerMultiplierPercent = kLoopPlayer.getStateReligion() == eReligion ? 600 : 300;
-			}
-			
 			if (iPlayerMultiplierPercent > 0)
 			{
 				int iLoop;
@@ -17082,11 +17261,6 @@ bool CvUnitAI::AI_defend()
 		getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_DEFEND);
 		if (at(iStartX, iStartY) && getGroup()->readyToMove())
 		{
-			char szLog[512];	// TEMP logging while the fix is being verified
-			sprintf(szLog, "AI_defend stuck: turn %d, %S unit %d %s at (%d,%d) could not move to (%d,%d); skipping instead",
-				GC.getGameINLINE().getGameTurn(), GET_PLAYER(getOwnerINLINE()).getCivilizationDescription(0),
-				getID(), getUnitInfo().getType(), iStartX, iStartY, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
-			gDLL->logMsg("AIHang.log", szLog);
 			getGroup()->pushMission(MISSION_SKIP);
 		}
 		// MOD - END - RI - Truthful AI_defend
@@ -29523,20 +29697,6 @@ bool CvUnitAI::AI_stackAttackCity(int iPowerThreshold)
 		}
 
 		FAssert(!atPlot(pCityPlot));
-		// MOD - START - RI - Fort Assault Restraint
-		// TEMP measurement: every decision to storm a fort-defended city
-		if (GET_PLAYER(getOwnerINLINE()).AI_isFortDefendedPlot(pCityPlot))
-		{
-			const CvPlayerAI& kLogOwner = GET_PLAYER(getOwnerINLINE());
-			char szLog[512];
-			sprintf(szLog, "assault: turn %d, %S stack of %d (gunpowder %d) storms %S of %S at (%d,%d); ratio %d, era %d, can build gunpowder %d",
-				GC.getGameINLINE().getGameTurn(), kLogOwner.getCivilizationDescription(0), getGroup()->getNumUnits(),
-				kLogOwner.AI_groupHasGunpowderAttacker(getGroup()) ? 1 : 0, pCityPlot->getPlotCity()->getName().GetCString(),
-				GET_PLAYER(pCityPlot->getOwnerINLINE()).getCivilizationDescription(0), pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(),
-				getGroup()->AI_compareStacks(pCityPlot, true), kLogOwner.getCurrentEra(), kLogOwner.AI_canAssaultForts() ? 1 : 0);
-			gDLL->logMsg("FortAssault.log", szLog);
-		}
-		// MOD - END - RI - Fort Assault Restraint
 		AI_considerDOW(pCityPlot);
 		getGroup()->pushMission(MISSION_MOVE_TO, pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), pCityPlot->isVisibleEnemyDefender(this) ? MOVE_DIRECT_ATTACK : 0);
 		return true;

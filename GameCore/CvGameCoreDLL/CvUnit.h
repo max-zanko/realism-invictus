@@ -235,6 +235,9 @@ public:
 	int getNumRemovableReligions(const CvPlot* pPlot, bool bTestVisible = false) const;
 	bool canCanonAction(const CvPlot* pPlot, bool bTheology, bool bTestVisible = false) const; // Great Prophet: publish theology / found a mystical sect
 	bool canonAction(bool bTheology);
+	ReligionTypes getRallyReligion() const; // the faith a missionary carries
+	bool canRallyFaithful(const CvPlot* pPlot, bool bTestVisible = false) const;
+	bool rallyFaithful();
 	// MOD - END - RI - Religion Rework
 	// MOD - END - Inquisition
 

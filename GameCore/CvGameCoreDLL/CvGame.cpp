@@ -7140,6 +7140,15 @@ int CvGame::getSecularization() const
 }
 
 // Secularization cuts the final Zeal of every religion: a multiplier, not one more modifier.
+// MOD - START - RI - Religion Rework
+// Shrine income follows its owner's Zeal: RELIGION_SHRINE_ZEAL_PERCENT of the way from the plain income (100%)
+// to Zeal% - at 100 one to one (200 Zeal doubles it), at 50 half as far (200 Zeal: x1.5), at 0 not at all.
+int CvGame::getShrineZealPercent(int iZeal) const
+{
+	return std::max(0, 100 + (iZeal - 100) * GC.getDefineINT("RELIGION_SHRINE_ZEAL_PERCENT") / 100);
+}
+// MOD - END - RI - Religion Rework
+
 int CvGame::getSecularizationZealPercent() const
 {
 	return std::max(0, 100 - GC.getDefineINT("RELIGION_SECULARIZATION_MAX_ZEAL_PENALTY") * getSecularization() / 100);

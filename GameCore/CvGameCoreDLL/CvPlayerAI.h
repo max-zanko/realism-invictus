@@ -257,6 +257,9 @@ public:
 
 	int AI_maxGoldTrade(PlayerTypes ePlayer) const;
 	int AI_maxGoldPerTurnTrade(PlayerTypes ePlayer) const;
+	// MOD - START - RI - Healthy GPT Cap
+	int AI_healthyGoldRate() const;
+	// MOD - END - RI - Healthy GPT Cap
 	int AI_goldPerTurnTradeVal(int iGoldPerTurn) const;
 
 	//int AI_bonusVal(BonusTypes eBonus, int iChange = 1) const;

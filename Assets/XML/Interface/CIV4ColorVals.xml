@@ -379,6 +379,20 @@
 			<fBlue>0.80</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
+		<ColorVal>
+			<Type>COLOR_ZEAL_TEXT</Type>
+			<fRed>1.00</fRed>
+			<fGreen>0.60</fGreen>
+			<fBlue>0.15</fBlue>
+			<fAlpha>1.00</fAlpha>
+		</ColorVal>
+		<ColorVal>
+			<Type>COLOR_DEVOTION_TEXT</Type>
+			<fRed>0.82</fRed>
+			<fGreen>0.71</fGreen>
+			<fBlue>0.55</fBlue>
+			<fAlpha>1.00</fAlpha>
+		</ColorVal>
 <!-- Faded (half-way to COLOR_LIGHT_GREY 0.75) variants, used for names inside the greyed "potential" block.
      If you retune an identity hue above, retune its _FADED partner too (roughly (hue + 0.75) / 2 per channel). -->
 		<ColorVal>

@@ -295,7 +295,8 @@ OPTION_MapResources = 6
 OPTION_Handicap = 7
 OPTION_NoRotate = 8
 OPTION_SmoothPeaks = 9
-OPTION_MAX = OPTION_MapSeed + 1 # Add 1 because it's 1-indexed
+OPTION_ExpandCoast = 11 # RI - Expanded coast
+OPTION_MAX = OPTION_ExpandCoast + 1 # Add 1 because it's 1-indexed
 
 # Setting this to 1 will allow the buggy 1:2 ratio and the huge 6:4 ratio
 # these ratios have problems because of limitations in Civ 4's engine.  
@@ -346,6 +347,7 @@ class MapConstants :
 		self.hmHeight = 0
 		self.noRotate = 0
 		self.smoothPeaks = 1
+		self.expandCoast = 0 # RI - Expanded coast
 		self.serviceFlags = 0 # Used for concise description of flags
 		self.xtraFlags = 0 # We're running out of bits :(
 		self.AllowPangeas = False
@@ -920,6 +922,7 @@ class MapConstants :
 		   
 		self.noRotate = mmap.getCustomMapOption(OPTION_NoRotate)
 		self.smoothPeaks = mmap.getCustomMapOption(OPTION_SmoothPeaks)
+		self.expandCoast = mmap.getCustomMapOption(OPTION_ExpandCoast) # RI - Expanded coast
 	 
 		#After generating the heightmap, bands of ocean can be added to the map
 		#to allow a more consistent climate generation. These bands are useful
@@ -1281,9 +1284,10 @@ def beforeGeneration():
 	# Create mapInfo string - this should work for all maps
 	mapInfo = ""
 	for opt in range( getNumCustomMapOptions() ):
-		nam = getCustomMapOptionName( [opt] )
+		# RI - Map option text keys: translated text may be non-ASCII; MapScriptTools str()s mapInfo
+		nam = unicode(getCustomMapOptionName( [opt] )).encode("ascii", "replace")
 		sel = map.getCustomMapOption( opt )
-		txt = getCustomMapOptionDescAt( [opt,sel] )
+		txt = unicode(getCustomMapOptionDescAt( [opt,sel] )).encode("ascii", "replace")
 		mapInfo += "%27s:   %s\n" % ( nam, txt )
 
 	# Initialize MapScriptTools
@@ -1827,6 +1831,136 @@ def FindValueFromPercentLen(map, length, percent, greaterThan):
 				lastAdded = True
 	#at this point value should be in tolerance or close to it
 	return threshold
+
+def isOneTileIsland(x, y):
+	# RI - One-tile islands: land plot whose eight neighbours are all water or off-map
+	mmap = CyGlobalContext().getMap()
+	for dx in (-1, 0, 1):
+		for dy in (-1, 0, 1):
+			if dx == 0 and dy == 0:
+				continue
+			ii = GetIndex(x + dx, y + dy)
+			if ii >= 0 and not mmap.plotByIndex(ii).isWater():
+				return False
+	return True
+
+def getRIOptionText(szKey):
+	# RI - Map option text keys
+	return CyTranslator().getText(szKey, ())
+
+def shuffledExpandCoastIndices(length):
+	# RI - Expanded coast: Fisher-Yates shuffle driven by the map generator's own random numbers
+	order = range(length)
+	for j in range(length - 1, 0, -1):
+		k = PRand.randint(0, j)
+		order[j], order[k] = order[k], order[j]
+	return order
+
+def countExpandCoastNeighbors(x, y, dist, bCardinal, matchFunc):
+	# RI - Expanded coast: plots within dist (only the four straight neighbours if bCardinal) matching matchFunc
+	count = 0
+	for dx in range(-dist, dist + 1):
+		for dy in range(-dist, dist + 1):
+			if dx == 0 and dy == 0:
+				continue
+			if bCardinal and dx != 0 and dy != 0:
+				continue
+			ii = GetIndex(x + dx, y + dy)
+			if ii >= 0 and matchFunc(ii):
+				count += 1
+	return count
+
+def isExpandCoastWater(i):
+	return sm.plotMap[i] == mc.OCEAN
+
+def isExpandCoastCoast(i):
+	return sm.plotMap[i] == mc.OCEAN and sm.terrainMap[i] == mc.COAST
+
+def isExpandCoastOcean(i):
+	return sm.plotMap[i] == mc.OCEAN and sm.terrainMap[i] == mc.OCEAN
+
+def isExpandCoastPeak(i):
+	return sm.plotMap[i] == mc.PEAK
+
+def expandCoast():
+	# RI - Expanded coast: port of MapScriptTools expandifyCoast (as used by Planet Generator).
+	# Spreads coast a few tiles out to sea, then lets some coast next to peaks drop back to ocean.
+	length = mc.width * mc.height
+	water = 0
+	for i in range(length):
+		if isExpandCoastWater(i):
+			water += 1
+	passes = 4
+	if water * 100 / length > 75:
+		passes += 1
+	for iPass in range(passes):
+		chance = 0.15
+		if iPass == 0:
+			chance = 0.07
+		for i in shuffledExpandCoastIndices(length):
+			if isExpandCoastOcean(i):
+				if countExpandCoastNeighbors(i % mc.width, i / mc.width, 1, True, isExpandCoastCoast) >= 1:
+					if PRand.random() < chance:
+						sm.terrainMap[i] = mc.COAST
+	# allow for deeper water near cliffs
+	for i in shuffledExpandCoastIndices(length):
+		if isExpandCoastCoast(i):
+			x = i % mc.width
+			y = i / mc.width
+			if countExpandCoastNeighbors(x, y, 1, True, isExpandCoastPeak) >= 1 \
+			and countExpandCoastNeighbors(x, y, 1, True, isExpandCoastOcean) >= 1 \
+			and countExpandCoastNeighbors(x, y, 1, True, isExpandCoastWater) >= 2 \
+			and countExpandCoastNeighbors(x, y, 1, False, isExpandCoastWater) >= 5 \
+			and countExpandCoastNeighbors(x, y, 2, False, isExpandCoastWater) >= 15:
+				if PRand.random() < 0.33:
+					sm.terrainMap[i] = mc.OCEAN
+
+def separateWorlds():
+	# RI - New World separation: cut every coast link between Old and New World. Coast is shared out to the
+	# nearest land (spreading from all land at once, through coast only), then each coast tile next to the
+	# other world's coast or land becomes ocean, so no coast-only route - diagonal steps included - crosses over.
+	length = mc.width * mc.height
+	owner = [-1] * length
+	queue = []
+	for i in range(length):
+		if sm.plotMap[i] != mc.OCEAN:
+			if continentMap.areaMap.areaMap[i] == continentMap.newWorldID:
+				owner[i] = 1
+			else:
+				owner[i] = 0
+			queue.append(i)
+	head = 0
+	while head < len(queue):
+		i = queue[head]
+		head += 1
+		for j in getSeparateWorldsNeighbors(i):
+			if owner[j] == -1 and isExpandCoastCoast(j):
+				owner[j] = owner[i]
+				queue.append(j)
+	cut = []
+	for i in range(length):
+		if owner[i] != -1 and isExpandCoastCoast(i):
+			for j in getSeparateWorldsNeighbors(i):
+				if owner[j] != -1 and owner[j] != owner[i]:
+					cut.append(i)
+					break
+	for i in cut:
+		sm.terrainMap[i] = mc.OCEAN
+	print "-- New World separation: %d coast tiles turned to ocean" % len(cut)
+
+def getSeparateWorldsNeighbors(i):
+	# RI - New World separation: indices of the eight neighbours of plot i that exist (wrap-aware)
+	x = i % mc.width
+	y = i / mc.width
+	result = []
+	for dx in (-1, 0, 1):
+		for dy in (-1, 0, 1):
+			if dx == 0 and dy == 0:
+				continue
+			j = GetIndex(x + dx, y + dy)
+			if j >= 0:
+				result.append(j)
+	return result
 
 def GetNeighbor(x, y, direction):
 	if direction == mc.L:
@@ -6282,27 +6416,29 @@ def getCustomMapOptionName(argsList):
 	"""
 	optionID = argsList[0]
 	if optionID == OPTION_NewWorld:
-		return "Civ placement"
+		return getRIOptionText("TXT_KEY_MAP_TOTESTRA_CIV_PLACEMENT")
 	elif optionID == OPTION_Pangaea:
-		return "Pangaea Rule"
+		return getRIOptionText("TXT_KEY_MAP_TOTESTRA_PANGAEA")
 	elif optionID == OPTION_Wrap:
-		return "Wrap Option"
+		return getRIOptionText("TXT_KEY_MAP_TOTESTRA_WRAP")
 	elif optionID == OPTION_MapSeed:
-		return "Map seed"
+		return getRIOptionText("TXT_KEY_MAP_TOTESTRA_MAP_SEED")
 	elif optionID == OPTION_IslandFactor:
-		return "Continent amount"
+		return getRIOptionText("TXT_KEY_MAP_TOTESTRA_CONTINENTS")
 	elif optionID == OPTION_Patience:
-		return "Patience amount"
+		return getRIOptionText("TXT_KEY_MAP_TOTESTRA_PATIENCE")
 	elif optionID == OPTION_MapRatio:
-		return "Map ratio"
+		return getRIOptionText("TXT_KEY_MAP_TOTESTRA_RATIO")
 	elif optionID == OPTION_Handicap:
-		return "Player bonus resources"
+		return getRIOptionText("TXT_KEY_MAP_TOTESTRA_HANDICAP")
 	elif optionID == OPTION_MapResources:
-		return "Map resources"
+		return getRIOptionText("TXT_KEY_MAP_TOTESTRA_RESOURCES")
 	elif optionID == OPTION_NoRotate:
-		return "Wrap land"
+		return getRIOptionText("TXT_KEY_MAP_TOTESTRA_NO_ROTATE")
 	elif optionID == OPTION_SmoothPeaks:
-		return "Reduce Mountains"
+		return getRIOptionText("TXT_KEY_MAP_TOTESTRA_SMOOTH_PEAKS")
+	elif optionID == OPTION_ExpandCoast: # RI - Expanded coast
+		return getRIOptionText("TXT_KEY_MAP_TOTESTRA_COAST")
 
 	return u""
 	
@@ -6339,6 +6475,8 @@ def getNumCustomMapOptionValues(argsList):
 			return 2
 		elif optionID == OPTION_SmoothPeaks:
 			return 2
+		elif optionID == OPTION_ExpandCoast: # RI - Expanded coast
+			return 2
 		return 0
 	
 def getCustomMapOptionDescAt(argsList):
@@ -6352,28 +6490,28 @@ def getCustomMapOptionDescAt(argsList):
 	selectionID = argsList[1]
 	if optionID == OPTION_NewWorld:
 		if selectionID == 0:
-			return "Keep New World empty"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_NEW_WORLD_EMPTY")
 		elif selectionID == 1:
-			return "Start anywhere reasonable"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_START_ANYWHERE")
 		elif selectionID == 2:
-			return "Everyone on same landmass"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_SAME_LANDMASS")
 	elif optionID == OPTION_Pangaea:
 		if selectionID == 0:
-			return "Break Pangaeas"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_BREAK_PANGAEAS")
 		elif selectionID == 1:
-			return "Allow Pangaeas"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_ALLOW_PANGAEAS")
 	elif optionID == OPTION_Wrap:
 		if selectionID == 0:
-			return "Cylindrical"
+			return getRIOptionText("TXT_KEY_MAP_WRAP_CYLINDER")
 		elif selectionID == 1:
-			return "Toroidal"
+			return getRIOptionText("TXT_KEY_MAP_WRAP_TOROID")
 		elif selectionID == 2:
-			return "Flat"
+			return getRIOptionText("TXT_KEY_MAP_WRAP_FLAT")
 		elif selectionID == 3:
-			return "Toric w/ ice band"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_WRAP_TORIC_ICE")
 	elif optionID == OPTION_MapSeed:
 		if selectionID == 0:
-			return "Random"
+			return getRIOptionText("TXT_KEY_MAP_SCRIPT_RANDOM")
 		elif selectionID == 1:
 			return "T8"
 		elif selectionID == 2:
@@ -6381,82 +6519,87 @@ def getCustomMapOptionDescAt(argsList):
 		elif selectionID == 3:
 			return "T10"
 		elif selectionID == 4:
-			return "T285 (Big)"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_SEED_BIG")
 		elif selectionID == 5:
 			return "T324"
 		elif selectionID == 6:
-			return "T2997 (Nice)"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_SEED_NICE")
 		elif selectionID == 7:
 			return "T4677"
 		elif selectionID == 8:
-			return "T7187 (Small)"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_SEED_SMALL")
 		elif selectionID == 9:
-			return "T8207 (Chili)"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_SEED_CHILI")
 		elif selectionID == 10:
-			return "T12244 (Tiny)"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_SEED_TINY")
 		elif selectionID == 11:
 			return "T14194"
 	elif optionID == OPTION_IslandFactor:
 		if selectionID == 0:
-			return "Few (faster)"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_CONTINENTS_FEW")
 		elif selectionID == 1:
-			return "Some"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_CONTINENTS_SOME")
 		elif selectionID == 2:
-			return "Many"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_CONTINENTS_MANY")
 		elif selectionID == 3:
-			return "Lots (slow)"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_CONTINENTS_LOTS")
 	elif optionID == OPTION_Patience:
 		if selectionID == -1:
-			return "Not very (Faster mapgen)"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_PATIENCE_NOT_VERY")
 		elif selectionID == 0:
-			return "A little (faster mapgen)"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_PATIENCE_LITTLE")
 		elif selectionID == 1:
-			return "Somewhat"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_PATIENCE_SOMEWHAT")
 		elif selectionID == 2:
-			return "Extremely (nicer map)"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_PATIENCE_EXTREMELY")
 	elif optionID == OPTION_MapRatio: # Map ratio
 		if selectionID == 0: 
-			return "2:3 (Tall map)" 
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_RATIO_TALL")
 		elif selectionID == 1: 
-			return "1:1 (Square map)"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_RATIO_SQUARE")
 		elif selectionID == 2:
-			return "3:2 (Earth-like)"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_RATIO_EARTH")
 		elif selectionID == 3:
-			return "2:1 (Wide map)"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_RATIO_WIDE")
 		elif selectionID == 4:
-			return "7:1 (Ringworld)"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_RATIO_RINGWORLD")
 		elif selectionID == 5:
-			return "3:3 (Big square)"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_RATIO_BIG_SQUARE")
 		elif selectionID == 6:
-			return "6:4 (Huge earth-like; can be buggy)"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_RATIO_HUGE_EARTH")
 		elif selectionID == 7: 
-			return "1:2 (BUGGY)" 
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_RATIO_BUGGY")
 	elif optionID == OPTION_Handicap:
 		if selectionID == 0:
-			return "None (Player equal to AI)"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_HANDICAP_NONE")
 		elif selectionID == 1:
-			return "A little"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_HANDICAP_LITTLE")
 		elif selectionID == 2:
-			return "Some"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_HANDICAP_SOME")
 		elif selectionID == 3:
-			return "Lots (Easier for player)"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_HANDICAP_LOTS")
 	elif optionID == OPTION_MapResources:
 		if selectionID == 0:
-			return "Like Perfect World"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_RESOURCES_PERFECT_WORLD")
 		elif selectionID == 1:
-			return "Resources evenly spread"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_RESOURCES_EVEN")
 		elif selectionID == 2:
-			return "Full of resources"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_RESOURCES_FULL")
 	elif optionID == OPTION_NoRotate:
 		if selectionID == 0:
-			return "Fix continent split"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_NO_ROTATE_FIX")
 		else:
-			return "PerfectWorld style"
+			return getRIOptionText("TXT_KEY_MAP_TOTESTRA_NO_ROTATE_PERFECT_WORLD")
 	elif optionID == OPTION_SmoothPeaks:
 		if selectionID == 0:
-			return "No"
+			return getRIOptionText("TXT_KEY_POPUP_NO")
 		else:
-			return "Yes"
+			return getRIOptionText("TXT_KEY_POPUP_YES")
+	elif optionID == OPTION_ExpandCoast: # RI - Expanded coast
+		if selectionID == 0:
+			return getRIOptionText("TXT_KEY_MAP_RI_COAST_ADJACENT")
+		else:
+			return getRIOptionText("TXT_KEY_MAP_RI_COAST_EXPANDED")
 	return u""
 	
 def getCustomMapOptionDefault(argsList):
@@ -6628,6 +6771,12 @@ def generatePlotTypes():
 def generateTerrainTypes():
 	NiTextOut("Generating Terrain  ...")
 	print "Adding Terrain"
+	# RI - Expanded coast
+	if mc.expandCoast == 1:
+		expandCoast()
+		# RI - New World separation: expanded coast must not link Old and New World
+		if mc.AllowNewWorld and continentMap.newWorldID != -1:
+			separateWorlds()
 	gc = CyGlobalContext()
 	terrainDesert = gc.getInfoTypeForString("TERRAIN_DESERT")
 	terrainPlains = gc.getInfoTypeForString("TERRAIN_PLAINS")
@@ -7091,6 +7240,14 @@ def addFeatures():
 	FORESTEVERGREEN = 1
 	FORESTSNOWY = 2
 
+	# RI - One-tile islands: no peaks
+	for y in range(mc.height):
+		for x in range(mc.width):
+			plot = mmap.plot(x, y)
+			if plot.isPeak() and isOneTileIsland(x, y):
+				plot.setPlotType(PlotTypes.PLOT_HILLS, True, True)
+				sm.plotMap[GetIndex(x, y)] = mc.HILLS
+
 	createIce()
 
 	hotMarshTiles   = []
@@ -7127,11 +7284,12 @@ def addFeatures():
 			plot = mmap.plot(x,y)
 			#RI features, floodplains and Oasis
 			if not plot.isWater() and sm.terrainMap[i] != mc.DESERT and sm.terrainMap[i] != mc.SNOW and not plot.isPeak():
-				if sm.terrainMap[i] == mc.GRASS and sm.plotMap[i] == mc.LAND and (sm.rainFallMap[i] * PRand.randint(50, 150) / 100) >= hotMarshThreshold and sm.averageTempMap[i] >= mc.JungleTemp:
+				bSwampOk = not isOneTileIsland(x, y) # RI - One-tile islands: no swamps
+				if bSwampOk and sm.terrainMap[i] == mc.GRASS and sm.plotMap[i] == mc.LAND and (sm.rainFallMap[i] * PRand.randint(50, 150) / 100) >= hotMarshThreshold and sm.averageTempMap[i] >= mc.JungleTemp:
 					plot.setFeatureType(fMarsh, -1)
-				elif sm.terrainMap[i] == mc.GRASS and sm.plotMap[i] == mc.LAND and (sm.rainFallMap[i] * PRand.randint(50, 150) / 100) >= midMarshThreshold and sm.averageTempMap[i] <  mc.JungleTemp:
+				elif bSwampOk and sm.terrainMap[i] == mc.GRASS and sm.plotMap[i] == mc.LAND and (sm.rainFallMap[i] * PRand.randint(50, 150) / 100) >= midMarshThreshold and sm.averageTempMap[i] <  mc.JungleTemp:
 					plot.setFeatureType(fMarsh, -1)
-				elif sm.terrainMap[i] == mc.TUNDRA and sm.plotMap[i] == mc.LAND and (sm.rainFallMap[i] * PRand.randint(50, 150) / 100) >= coldMarshThreshold:
+				elif bSwampOk and sm.terrainMap[i] == mc.TUNDRA and sm.plotMap[i] == mc.LAND and (sm.rainFallMap[i] * PRand.randint(50, 150) / 100) >= coldMarshThreshold:
 					plot.setFeatureType(fMarsh, -1)
 				elif abs(lat) >= 60 and PRand.random() < mc.MushroomChance:
 					plot.setFeatureType(fMushrooms, -1)

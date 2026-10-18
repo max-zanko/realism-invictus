@@ -1559,6 +1559,51 @@ private:
 };
 // MOD - END - RI - Per-font-size GameFont metrics (billboard city size)
 
+// MOD - START - RI - Gamefont billboard bar scale
+/*	Gamefont city billboards (CITY_BILLBOARDS fScale > 0): the name and production text are gamefont nodes under
+	the bar root, so the root scale grows them along with the bar. FUN_00433930 sets their scale from a shared 0.8:
+	  V1 0x00434155: DD 05 <abs32 -> 0.8>  6A 10  D9 E1  D9 54 24 24 (copy, later read for the production node at
+	  0x004343C3)  D9 58 60 (FSTP name node +0x60)
+	To enlarge only the bar by B, the root gets an extra B (CityBillboardWidthPatch) and this FLD operand is
+	repointed at our own double = 0.8 / B, which covers both nodes. */
+static double g_dBillboardTextScale = 0.8;
+
+class BillboardTextScalePatch : RuntimePatch
+{
+public:
+	explicit BillboardTextScalePatch(int iBarPercent) : m_iBarPercent(iBarPercent) {}
+
+	void apply() // override
+	{
+		static const byte aPattern[] = {
+			0xDD, 0x05, 0x00, 0x00, 0x00, 0x00,              // FLD qword [<0.8 constant>]
+			0x6A, 0x10,                                      // PUSH 0x10
+			0xD9, 0xE1,                                      // FABS
+			0xD9, 0x54, 0x24, 0x24 };                        // FST dword [ESP+24]
+		static const byte aMask[] = {
+			0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF,
+			0xFF, 0xFF,
+			0xFF, 0xFF, 0xFF, 0xFF };
+		byte* const pBase = reinterpret_cast<byte*>(0x00434000);
+		byte* p = findBytes(pBase - 0x1000, pBase + 0x1000, aPattern, aMask, ARRAYSIZE(aPattern));
+		if (p == NULL || !unprotectPage(p + 2, 4))
+		{
+			gDLL->logMsg("SelfMod.log", "BillboardTextScalePatch: name/production text FLD not found or unprotect failed");
+			return;
+		}
+		g_dBillboardTextScale = 0.8 * 100.0 / m_iBarPercent;
+		*reinterpret_cast<double**>(p + 2) = &g_dBillboardTextScale;
+		char szMsg[128];
+		sprintf(szMsg, "BillboardTextScalePatch: name/production node scale %.3f via FLD at 0x%p", g_dBillboardTextScale, p);
+		gDLL->logMsg("SelfMod.log", szMsg);
+	}
+
+private:
+	int m_iBarPercent;
+};
+// MOD - END - RI - Gamefont billboard bar scale
+
 // MOD - START - RI - Per-font-size GameFont metrics (map signs)
 /*	Map signs (FUN_00608330, called from the OnAddSign handler) are a gamefont text node on an
 	INTERFACE_STRATEGY_BAR_MODEL plate, both sized by shared constants:
@@ -3846,7 +3891,26 @@ void Civ4BeyondSwordMods::patchCityBillboardWidth()
 	int iPercent = GC.getDefineINT(aszScale[iFont]);
 	if (iPercent <= 0)
 		iPercent = 100;
-	int const iModelPercent = cityBillboardModelPercent(iFont);
+	int iModelPercent = cityBillboardModelPercent(iFont);
+	// MOD - START - RI - Gamefont billboard bar scale: with gamefont billboards the text grows with the per-size
+	// gamefont, so the bar alone is enlarged by CITY_BILLBOARD_GAMEFONT_BAR_PERCENT_<font> (root x B, text / B;
+	// icons and city size grow with the bar). GFC billboards are unaffected.
+	CvArtInfoMisc const* pBillboardArt = ARTFILEMGR.getMiscArtInfo("CITY_BILLBOARDS");
+	if (pBillboardArt != NULL && pBillboardArt->getScale() > 0.0f)
+	{
+		static char const* const aszBar[4] = { "CITY_BILLBOARD_GAMEFONT_BAR_PERCENT_SMALL", "CITY_BILLBOARD_GAMEFONT_BAR_PERCENT_NORMAL",
+				"CITY_BILLBOARD_GAMEFONT_BAR_PERCENT_LARGE", "CITY_BILLBOARD_GAMEFONT_BAR_PERCENT_XL" };
+		int iBarPercent = GC.getDefineINT(aszBar[iFont]);
+		if (iBarPercent <= 0)
+			iBarPercent = 100;
+		iModelPercent = (iModelPercent * iBarPercent + 50) / 100;
+		BillboardTextScalePatch textPatch(iBarPercent);
+		textPatch.apply();
+		char szBarMsg[160];
+		sprintf(szBarMsg, "patchCityBillboardWidth: gamefont billboards, bar %d percent -> model %d percent", iBarPercent, iModelPercent);
+		gDLL->logMsg("SelfMod.log", szBarMsg);
+	}
+	// MOD - END - RI - Gamefont billboard bar scale
 	// MOD - START - RI - City Billboard font: draw the name/production text in the theme bold size closest to
 	// 24 px (the Normal-font billboard text) times the billboard scale, so the texture is ~1:1 on screen instead of
 	// a big font shrunk (minification aliasing). The texture then scales with the chosen size; text-to-bar
@@ -6590,24 +6654,14 @@ namespace
 			iX = std::max(0, std::min(iX, iScreenWidth - iWidth));
 			iY = std::max(0, std::min(iY, iScreenHeight - iHeight));
 		}
-		int const* aiArea = reinterpret_cast<int const*>(pCtrl + kTurnLogAreaOffset);
-		// TEMP verification: does the setter's (x, y, w, h) land as the stored l/t/r/b?
-		char szMsg[192];
-		sprintf(szMsg, "TurnLogPlacement: ctrl %p before %d,%d,%d,%d -> set(%d,%d,%d,%d)",
-				pCtrl, aiArea[0], aiArea[1], aiArea[2], aiArea[3], iX, iY, iWidth, iHeight);
-		gDLL->logMsg("TurnLogPlacement.log", szMsg);
 		__try
 		{
 			pfnSetRect(pCtrl, NULL, iX, iY, iWidth, iHeight, 4);
 		}
 		__except (EXCEPTION_EXECUTE_HANDLER)
 		{
-			gDLL->logMsg("TurnLogPlacement.log", "TurnLogPlacement: setter raised an exception");
-			return;
+			gDLL->logMsg("SelfMod.log", "applyTurnLogRect: setter raised an exception");
 		}
-		sprintf(szMsg, "TurnLogPlacement: ctrl %p after %d,%d,%d,%d", pCtrl,
-				aiArea[0], aiArea[1], aiArea[2], aiArea[3]);
-		gDLL->logMsg("TurnLogPlacement.log", szMsg);
 	}
 }
 

@@ -219,6 +219,7 @@ public:
 	void setSecularizationHelp(CvWStringBuffer& szBuffer); // MOD - RI - Religion Rework
 	void setPaganismCityHelp(CvWStringBuffer& szBuffer, const CvCity& kCity); // MOD - RI - Religion Rework
 	void setCanonActionHelp(CvWStringBuffer& szBuffer, const CvUnit* pUnit, bool bTheology); // MOD - RI - Religion Rework
+	void setRallyFaithfulHelp(CvWStringBuffer& szBuffer, const CvUnit* pUnit, const CvCity* pCity); // MOD - RI - Religion Rework
 	void setInquisitionTargetHelp(CvWStringBuffer& szBuffer, const CvCity* pCity, const CvUnit* pUnit, bool bDetails, ReligionTypes eOnly = NO_RELIGION); // MOD - RI - Religion Rework
 	// MOD - START - Congestion
 	void buildInsideCityCongestionThresholdChangeString(CvWStringBuffer& szBuffer, TechTypes eTech, bool bList = false, bool bPlayerContext = false);

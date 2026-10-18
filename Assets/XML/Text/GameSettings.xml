@@ -347,5 +347,967 @@
 			<Plural>0</Plural>
 		</Spanish>
 	</TEXT>
+	<!-- RI - Map script options: Totestra, PerfectMongoose -->
+	<TEXT>
+		<Tag>TXT_KEY_MAP_RI_COAST_ADJACENT</Tag>
+		<English>Next to land only</English>
+		<German>Nur neben Land</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_RI_COAST_EXPANDED</Tag>
+		<English>Expanded (like Planet Generator)</English>
+		<German>Erweitert (wie Planet Generator)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_CIV_PLACEMENT</Tag>
+		<English>Civ placement</English>
+		<German>Platzierung der Zivilisationen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_PANGAEA</Tag>
+		<English>Pangaea Rule</English>
+		<German>Pangaea-Regel</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_WRAP</Tag>
+		<English>Wrap Option</English>
+		<German>Weltumlauf</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_MAP_SEED</Tag>
+		<English>Map seed</English>
+		<German>Kartenstartwert</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_CONTINENTS</Tag>
+		<English>Continent amount</English>
+		<German>Anzahl der Kontinente</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_PATIENCE</Tag>
+		<English>Patience amount</English>
+		<German>Geduld</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_RATIO</Tag>
+		<English>Map ratio</English>
+		<German>Seitenverh&#228;ltnis</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_HANDICAP</Tag>
+		<English>Player bonus resources</English>
+		<German>Bonusressourcen f&#252;r Spieler</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_RESOURCES</Tag>
+		<English>Map resources</English>
+		<German>Ressourcen auf der Karte</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_NO_ROTATE</Tag>
+		<English>Wrap land</English>
+		<German>Land am Kartenrand</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_SMOOTH_PEAKS</Tag>
+		<English>Reduce Mountains</English>
+		<German>Gebirge reduzieren</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_COAST</Tag>
+		<English>Coast</English>
+		<German>K&#252;ste</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_NEW_WORLD_EMPTY</Tag>
+		<English>Keep New World empty</English>
+		<German>Neue Welt leer lassen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_START_ANYWHERE</Tag>
+		<English>Start anywhere reasonable</English>
+		<German>Start an jedem sinnvollen Ort</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_SAME_LANDMASS</Tag>
+		<English>Everyone on same landmass</English>
+		<German>Alle auf derselben Landmasse</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_BREAK_PANGAEAS</Tag>
+		<English>Break Pangaeas</English>
+		<German>Pangaeas aufbrechen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_ALLOW_PANGAEAS</Tag>
+		<English>Allow Pangaeas</English>
+		<German>Pangaeas erlauben</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_WRAP_TORIC_ICE</Tag>
+		<English>Toric w/ ice band</English>
+		<German>Torus mit Eisband</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_SEED_BIG</Tag>
+		<English>T285 (Big)</English>
+		<German>T285 (Gro&#223;)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_SEED_NICE</Tag>
+		<English>T2997 (Nice)</English>
+		<German>T2997 (Sch&#246;n)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_SEED_SMALL</Tag>
+		<English>T7187 (Small)</English>
+		<German>T7187 (Klein)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_SEED_CHILI</Tag>
+		<English>T8207 (Chili)</English>
+		<German>T8207 (Chili)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_SEED_TINY</Tag>
+		<English>T12244 (Tiny)</English>
+		<German>T12244 (Winzig)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_CONTINENTS_FEW</Tag>
+		<English>Few (faster)</English>
+		<German>Wenige (schneller)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_CONTINENTS_SOME</Tag>
+		<English>Some</English>
+		<German>Einige</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_CONTINENTS_MANY</Tag>
+		<English>Many</English>
+		<German>Viele</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_CONTINENTS_LOTS</Tag>
+		<English>Lots (slow)</English>
+		<German>Sehr viele (langsam)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_PATIENCE_NOT_VERY</Tag>
+		<English>Not very (Faster mapgen)</English>
+		<German>Kaum (schnellere Kartenerstellung)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_PATIENCE_LITTLE</Tag>
+		<English>A little (faster mapgen)</English>
+		<German>Ein wenig (schnellere Kartenerstellung)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_PATIENCE_SOMEWHAT</Tag>
+		<English>Somewhat</English>
+		<German>Etwas</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_PATIENCE_EXTREMELY</Tag>
+		<English>Extremely (nicer map)</English>
+		<German>Sehr (sch&#246;nere Karte)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_RATIO_TALL</Tag>
+		<English>2:3 (Tall map)</English>
+		<German>2:3 (Hohe Karte)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_RATIO_SQUARE</Tag>
+		<English>1:1 (Square map)</English>
+		<German>1:1 (Quadratische Karte)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_RATIO_EARTH</Tag>
+		<English>3:2 (Earth-like)</English>
+		<German>3:2 (Erd&#228;hnlich)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_RATIO_WIDE</Tag>
+		<English>2:1 (Wide map)</English>
+		<German>2:1 (Breite Karte)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_RATIO_RINGWORLD</Tag>
+		<English>7:1 (Ringworld)</English>
+		<German>7:1 (Ringwelt)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_RATIO_BIG_SQUARE</Tag>
+		<English>3:3 (Big square)</English>
+		<German>3:3 (Gro&#223;es Quadrat)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_RATIO_HUGE_EARTH</Tag>
+		<English>6:4 (Huge earth-like; can be buggy)</English>
+		<German>6:4 (Riesig, erd&#228;hnlich; kann fehlerhaft sein)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_RATIO_BUGGY</Tag>
+		<English>1:2 (BUGGY)</English>
+		<German>1:2 (FEHLERHAFT)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_HANDICAP_NONE</Tag>
+		<English>None (Player equal to AI)</English>
+		<German>Keine (Spieler gleich KI)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_HANDICAP_LITTLE</Tag>
+		<English>A little</English>
+		<German>Ein wenig</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_HANDICAP_SOME</Tag>
+		<English>Some</English>
+		<German>Einige</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_HANDICAP_LOTS</Tag>
+		<English>Lots (Easier for player)</English>
+		<German>Viele (leichter f&#252;r Spieler)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_RESOURCES_PERFECT_WORLD</Tag>
+		<English>Like Perfect World</English>
+		<German>Wie Perfect World</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_RESOURCES_EVEN</Tag>
+		<English>Resources evenly spread</English>
+		<German>Gleichm&#228;&#223;ig verteilte Ressourcen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_RESOURCES_FULL</Tag>
+		<English>Full of resources</English>
+		<German>Voller Ressourcen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_NO_ROTATE_FIX</Tag>
+		<English>Fix continent split</English>
+		<German>Geteilte Kontinente vermeiden</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_TOTESTRA_NO_ROTATE_PERFECT_WORLD</Tag>
+		<English>PerfectWorld style</English>
+		<German>Wie PerfectWorld</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PM_SEA_LEVEL</Tag>
+		<English>Sea Level:</English>
+		<German>Meeresspiegel:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PM_LANDMASSES</Tag>
+		<English>Landmasses:</English>
+		<German>Landmassen:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PM_MOUNTAINS</Tag>
+		<English>Mountains:</English>
+		<German>Gebirge:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PM_CLIMATE</Tag>
+		<English>Climate:</English>
+		<German>Klima:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PM_RIVERS</Tag>
+		<English>Rivers:</English>
+		<German>Fl&#252;sse:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PM_PANGAEAS</Tag>
+		<English>Pangaeas:</English>
+		<German>Pangaeas:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PM_WRAP</Tag>
+		<English>World Wrap:</English>
+		<German>Weltumlauf:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PM_START</Tag>
+		<English>Start:</English>
+		<German>Start:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PM_COAST</Tag>
+		<English>Coast:</English>
+		<German>K&#252;ste:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PM_SEA_LEVEL_NORMAL</Tag>
+		<English>Normal</English>
+		<German>Normal</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PM_SEA_LEVEL_LOW_TIDE</Tag>
+		<English>Low Tide</English>
+		<German>Ebbe</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PM_SEA_LEVEL_HIGH_TIDE</Tag>
+		<English>High Tide</English>
+		<German>Flut</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PM_SEA_LEVEL_LAND_HO</Tag>
+		<English>Land Ho!</English>
+		<German>Land in Sicht!</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PM_SEA_LEVEL_WATER_WORLD</Tag>
+		<English>Water World</English>
+		<German>Wasserwelt</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PM_LANDMASSES_HEX</Tag>
+		<English>PerfectWorld 3 (Hex Grid)</English>
+		<German>PerfectWorld 3 (Sechseckraster)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PM_MOUNTAINS_SLOPE</Tag>
+		<English>Neighbor Slope</English>
+		<German>Nachbarneigung</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PM_MOUNTAINS_HEIGHT</Tag>
+		<English>Absolute Height</English>
+		<German>Absolute H&#246;he</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PM_RIVERS_SDK</Tag>
+		<English>Default SDK</English>
+		<German>Standard-SDK</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PM_PANGAEAS_BREAK</Tag>
+		<English>Break</English>
+		<German>Aufbrechen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PM_PANGAEAS_ALLOW</Tag>
+		<English>Allow</English>
+		<German>Erlauben</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PM_START_EVERYWHERE</Tag>
+		<English>Everywhere</English>
+		<German>&#220;berall</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PM_START_OLD_WORLD</Tag>
+		<English>Old World Only</English>
+		<German>Nur Alte Welt</German>
+	</TEXT>
+	<!-- RI - Map script options: Planet Generator -->
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_MAP_SIZE</Tag>
+		<English>Map size override:</English>
+		<German>Kartengr&#246;&#223;e erzwingen:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_CONTINENTS</Tag>
+		<English>Continents:</English>
+		<German>Kontinente:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SEPARATION</Tag>
+		<English>Continent separation:</English>
+		<German>Abstand der Kontinente:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_DISTRIBUTION</Tag>
+		<English>Continent distribution:</English>
+		<German>Verteilung der Kontinente:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SHAPE</Tag>
+		<English>Continent shape:</English>
+		<German>Form der Kontinente:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SCATTERING</Tag>
+		<English>Continent scattering:</English>
+		<German>Inseln um Kontinente:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_CONTINENT_SIZE</Tag>
+		<English>Relative continent size:</English>
+		<German>Relative Kontinentgr&#246;&#223;e:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_OCEAN</Tag>
+		<English>Percentage of ocean:</English>
+		<German>Ozeananteil:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_LAND_NEAR_ICE</Tag>
+		<English>Land near pole ice:</English>
+		<German>Land am Polareis:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_LONELY_ISLANDS</Tag>
+		<English>Lonely islands:</English>
+		<German>Einsame Inseln:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_LONELY_ISLAND_SIZE</Tag>
+		<English>Lonely island size:</English>
+		<German>Gr&#246;&#223;e einsamer Inseln:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_ONE_TILE_ISLANDS</Tag>
+		<English>One tile islands allowed:</English>
+		<German>Inseln aus einem Feld erlaubt:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_PEAKS</Tag>
+		<English>Mountains (peaks):</English>
+		<German>Gebirge (Gipfel):</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_HILLS</Tag>
+		<English>Hills:</English>
+		<German>H&#252;gel:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_CLIMATE_VARIATION</Tag>
+		<English>Climate variation:</English>
+		<German>Klimaschwankung:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_HUMIDITY</Tag>
+		<English>Humidity:</English>
+		<German>Feuchtigkeit:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_TEMPERATURE</Tag>
+		<English>Temperature:</English>
+		<German>Temperatur:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_FLOOD_PLAINS</Tag>
+		<English>Flood plains:</English>
+		<German>Schwemmland:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_RESOURCES</Tag>
+		<English>Resources:</English>
+		<German>Ressourcen:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_MAP_SIZE_NONE</Tag>
+		<English>No override (use selected map size)</English>
+		<German>Nicht erzwingen (gew&#228;hlte Kartengr&#246;&#223;e)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_FT_RANDOM_FULL</Tag>
+		<English>First Time (FT) Random</English>
+		<German>Erstmalig zuf&#228;llig (EZ)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_FT_RANDOM</Tag>
+		<English>FT Random</English>
+		<German>EZ zuf&#228;llig</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_FT_RANDOM_ALL</Tag>
+		<English>FT Random (include all)</English>
+		<German>EZ zuf&#228;llig (alle)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_FT_RANDOM_RANGE</Tag>
+		<English>FT Random (%d1 - %d2)</English>
+		<German>EZ zuf&#228;llig (%d1 - %d2)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_FT_RANDOM_NORMAL</Tag>
+		<English>FT Random (normal)</English>
+		<German>EZ zuf&#228;llig (normal)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_CONTINENTS_FT_RANGE</Tag>
+		<English>FT Random (%d1 - %d2 continents)</English>
+		<German>EZ zuf&#228;llig (%d1 - %d2 Kontinente)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_CONTINENTS_FT_DEFAULT</Tag>
+		<English>FT Random (%d1 - %d2 continents, default)</English>
+		<German>EZ zuf&#228;llig (%d1 - %d2 Kontinente, Standard)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_CONTINENTS_ONE</Tag>
+		<English>One continent</English>
+		<German>Ein Kontinent</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_CONTINENTS_N</Tag>
+		<English>%d1 continents</English>
+		<German>%d1 Kontinente</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SEPARATION_ONE</Tag>
+		<English>Min 1 water tile (for small maps)</English>
+		<German>Mindestens 1 Wasserfeld (f&#252;r kleine Karten)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SEPARATION_N</Tag>
+		<English>Min %d1 water tiles</English>
+		<German>Mindestens %d1 Wasserfelder</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SEPARATION_RECOMMENDED</Tag>
+		<English>Min %d1 water tiles (recommended)</English>
+		<German>Mindestens %d1 Wasserfelder (empfohlen)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SEPARATION_LATE_CONTACT</Tag>
+		<English>Min %d1 water tiles (late civ contact)</English>
+		<German>Mindestens %d1 Wasserfelder (sp&#228;ter Kontakt)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SEPARATION_HUGE</Tag>
+		<English>Min %d1 water tiles (for very huge maps)</English>
+		<German>Mindestens %d1 Wasserfelder (f&#252;r sehr gro&#223;e Karten)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_DIST_SMART</Tag>
+		<English>Smart Selection (default)</English>
+		<German>Intelligente Auswahl (Standard)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_DIST_EQUATOR</Tag>
+		<English>Must have square on equator</English>
+		<German>Muss ein Feld am &#196;quator haben</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_DIST_CENTER</Tag>
+		<English>Around center</English>
+		<German>Um die Mitte</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_DIST_2ROWS</Tag>
+		<English>Two Rows</English>
+		<German>Zwei Reihen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_DIST_3ROWS</Tag>
+		<English>Three Rows</English>
+		<German>Drei Reihen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SHAPE_PER_CONTINENT</Tag>
+		<English>Smart Random for each continent</English>
+		<German>Intelligenter Zufall je Kontinent</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SHAPE_UNPREDICTABLE</Tag>
+		<English>Unpredictable (default)</English>
+		<German>Unvorhersehbar (Standard)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SHAPE_SNAKY_THIN</Tag>
+		<English>Snaky - very thin</English>
+		<German>Schlangenf&#246;rmig - sehr d&#252;nn</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SHAPE_SNAKY</Tag>
+		<English>Snaky</English>
+		<German>Schlangenf&#246;rmig</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SHAPE_SNAKY_WIDE</Tag>
+		<English>Short, wide snaky</English>
+		<German>Kurz und breit schlangenf&#246;rmig</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SHAPE_DRIFTING</Tag>
+		<English>Drifting landmass</English>
+		<German>Treibende Landmasse</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SHAPE_LANDMASS</Tag>
+		<English>Landmass</English>
+		<German>Landmasse</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SHAPE_ROUGH</Tag>
+		<English>Landmass (rough edges)</English>
+		<German>Landmasse (raue K&#252;sten)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SHAPE_ROUND</Tag>
+		<English>Round</English>
+		<German>Rund</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SCATTER_RANDOM</Tag>
+		<English>Random (without archipelago)</English>
+		<German>Zuf&#228;llig (ohne Archipel)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SCATTER_SOLID</Tag>
+		<English>Solid, no islands around</English>
+		<German>Kompakt, keine Inseln</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SCATTER_RARE_SMALL</Tag>
+		<English>Rare small islands (default)</English>
+		<German>Seltene kleine Inseln (Standard)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SCATTER_COMMON</Tag>
+		<English>Common islands</English>
+		<German>H&#228;ufige Inseln</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SCATTER_RARE_COMMON</Tag>
+		<English>Rare islands - common islands</English>
+		<German>Seltene bis h&#228;ufige Inseln</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SCATTER_RARE_MANY</Tag>
+		<English>Rare islands - many islands</English>
+		<German>Seltene bis viele Inseln</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SCATTER_COMMON_MANY</Tag>
+		<English>Common islands - many islands</English>
+		<German>H&#228;ufige bis viele Inseln</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SCATTER_VARIED</Tag>
+		<English>Coast varies alot</English>
+		<German>Stark wechselnde K&#252;ste</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SCATTER_ARCHIPELAGO</Tag>
+		<English>Archipelago continents</English>
+		<German>Archipel-Kontinente</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SIZE_RANDOM</Tag>
+		<English>Random selection</English>
+		<German>Zuf&#228;llige Auswahl</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SIZE_EQUAL</Tag>
+		<English>Equal size (default)</English>
+		<German>Gleich gro&#223; (Standard)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SIZE_PLAYERS</Tag>
+		<English>By player count</English>
+		<German>Nach Spielerzahl</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_SIZE_VARY</Tag>
+		<English>May vary</English>
+		<German>Unterschiedlich</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_RANDOM_ALL</Tag>
+		<English>Random (include all)</English>
+		<German>Zuf&#228;llig (alle)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_OCEAN_RANDOM_RANGE</Tag>
+		<English>Random (%d1%% - %d2%%)</English>
+		<German>Zuf&#228;llig (%d1%% - %d2%%)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_OCEAN_MIN</Tag>
+		<English>Minimize ocean size</English>
+		<German>Ozean minimieren</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_OCEAN_MORE</Tag>
+		<English>More than %d1%%</English>
+		<German>Mehr als %d1%%</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_OCEAN_MORE_NORMAL</Tag>
+		<English>More than %d1%% (normal)</English>
+		<German>Mehr als %d1%% (normal)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_ICE_SOMETIMES</Tag>
+		<English>Sometimes (default)</English>
+		<German>Manchmal (Standard)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_ICE_NEVER</Tag>
+		<English>Never</English>
+		<German>Nie</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_LONELY_ALL</Tag>
+		<English>Use every empty area in ocean</English>
+		<German>Jede freie Ozeanfl&#228;che nutzen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_LONELY_PERCENT</Tag>
+		<English>%d1%% of empty area</English>
+		<German>%d1%% der freien Fl&#228;che</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_LONELY_ONE</Tag>
+		<English>One island somewhere (if possible)</English>
+		<German>Eine Insel irgendwo (falls m&#246;glich)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_LONELY_N</Tag>
+		<English>%d1 islands (if possible)</English>
+		<German>%d1 Inseln (falls m&#246;glich)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_LONELY_N_DEFAULT</Tag>
+		<English>%d1 islands (if possible, default)</English>
+		<German>%d1 Inseln (falls m&#246;glich, Standard)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_LONELY_NONE</Tag>
+		<English>No islands</English>
+		<German>Keine Inseln</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_ISLAND_SMALL</Tag>
+		<English>Small</English>
+		<German>Klein</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_ISLAND_MEDIUM</Tag>
+		<English>Medium (default)</English>
+		<German>Mittel (Standard)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_ISLAND_BIG</Tag>
+		<English>Big</English>
+		<German>Gro&#223;</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_NO_DEFAULT</Tag>
+		<English>No (default)</English>
+		<German>Nein (Standard)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_PEAKS_RANDOM</Tag>
+		<English>Random (without extreme)</English>
+		<German>Zuf&#228;llig (ohne Extreme)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_NONE</Tag>
+		<English>None</English>
+		<German>Keine</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_PEAKS_FEW</Tag>
+		<English>Few peaks, Groups up to %d1</English>
+		<German>Wenige Gipfel, Gruppen bis %d1</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_PEAKS_SOME_NONE</Tag>
+		<English>Some peaks, No groups</English>
+		<German>Einige Gipfel, keine Gruppen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_PEAKS_SOME</Tag>
+		<English>Some peaks, Groups up to %d1</English>
+		<German>Einige Gipfel, Gruppen bis %d1</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_PEAKS_SOME_DEFAULT</Tag>
+		<English>Some peaks, Groups up to %d1 (default)</English>
+		<German>Einige Gipfel, Gruppen bis %d1 (Standard)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_PEAKS_MANY_NONE</Tag>
+		<English>Many peaks, No groups</English>
+		<German>Viele Gipfel, keine Gruppen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_PEAKS_MANY</Tag>
+		<English>Many peaks, Groups up to %d1</English>
+		<German>Viele Gipfel, Gruppen bis %d1</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_PEAKS_HUGE_GROUPS</Tag>
+		<English>Groups up to %d1, for fun or pain</English>
+		<German>Gruppen bis %d1, zum Spa&#223; oder zur Qual</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_PEAKS_EXTREME</Tag>
+		<English>Extreme peaks, for fun or pain</English>
+		<German>Extreme Gipfel, zum Spa&#223; oder zur Qual</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_HILLS_FEW_NONE</Tag>
+		<English>Few hills, No groups</English>
+		<German>Wenige H&#252;gel, keine Gruppen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_HILLS_FEW</Tag>
+		<English>Few hills, Groups up to %d1</English>
+		<German>Wenige H&#252;gel, Gruppen bis %d1</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_HILLS_NORMAL_NONE</Tag>
+		<English>Normal hills, No groups</English>
+		<German>Normale H&#252;gel, keine Gruppen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_HILLS_NORMAL_DEFAULT</Tag>
+		<English>Normal hills, Groups up to %d1 (default)</English>
+		<German>Normale H&#252;gel, Gruppen bis %d1 (Standard)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_HILLS_NORMAL</Tag>
+		<English>Normal hills, Groups up to %d1</English>
+		<German>Normale H&#252;gel, Gruppen bis %d1</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_HILLS_MANY_NONE</Tag>
+		<English>Many hills, No groups</English>
+		<German>Viele H&#252;gel, keine Gruppen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_HILLS_MANY</Tag>
+		<English>Many hills, Groups up to %d1</English>
+		<German>Viele H&#252;gel, Gruppen bis %d1</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_VAR_VERY_SOFT</Tag>
+		<English>Very soft</English>
+		<German>Sehr sanft</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_VAR_SOFT</Tag>
+		<English>Soft</English>
+		<German>Sanft</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_NORMAL</Tag>
+		<English>Normal</English>
+		<German>Normal</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_VAR_HARD</Tag>
+		<English>Hard</English>
+		<German>Stark</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_VAR_DRASTIC</Tag>
+		<English>Drastic</English>
+		<German>Drastisch</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_HUM_VERY_LOW</Tag>
+		<English>Very small (least plants)</English>
+		<German>Sehr gering (kaum Pflanzen)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_HUM_LOW</Tag>
+		<English>Small</English>
+		<German>Gering</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_HUM_WET</Tag>
+		<English>Wet</English>
+		<German>Feucht</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_HUM_RAINY</Tag>
+		<English>Rainy</English>
+		<German>Regnerisch</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_HUM_VERY_RAINY</Tag>
+		<English>Very rainy (many plants)</English>
+		<German>Sehr regnerisch (viele Pflanzen)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_TEMP_EXTREMELY_COLD</Tag>
+		<English>Extremely cold</English>
+		<German>Extrem kalt</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_TEMP_VERY_COLD</Tag>
+		<English>Very cold (tundra in the middle)</English>
+		<German>Sehr kalt (Tundra in der Mitte)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_TEMP_COLD</Tag>
+		<English>Cold (forests in the middle)</English>
+		<German>Kalt (W&#228;lder in der Mitte)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_TEMP_COOL</Tag>
+		<English>Cool (light jungle, no deserts)</English>
+		<German>K&#252;hl (wenig Dschungel, keine W&#252;sten)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_TEMP_FRESH</Tag>
+		<English>Fresh</English>
+		<German>Frisch</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_TEMP_WARM</Tag>
+		<English>Warm (more deserts or jungle)</English>
+		<German>Warm (mehr W&#252;ste oder Dschungel)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_TEMP_HOT</Tag>
+		<English>Hot</English>
+		<German>Hei&#223;</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_TEMP_EXTREMELY_HOT</Tag>
+		<English>Extremely hot</English>
+		<German>Extrem hei&#223;</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_FLOOD_STANDARD</Tag>
+		<English>Standard placement (default)</English>
+		<German>Standardverteilung (Standard)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_FLOOD_RARE</Tag>
+		<English>Any terrain - Rare, near fresh water</English>
+		<German>Jedes Gel&#228;nde - selten, nahe S&#252;&#223;wasser</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_FLOOD_COMMON</Tag>
+		<English>Any terrain - Common, also near oceans</English>
+		<German>Jedes Gel&#228;nde - h&#228;ufig, auch nahe Ozeanen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_FLOOD_MANY</Tag>
+		<English>Any terrain - Many (spreads more)</English>
+		<German>Jedes Gel&#228;nde - viel (breitet sich weiter aus)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_FLOOD_EXTREME</Tag>
+		<English>Any terrain - Extreme</English>
+		<German>Jedes Gel&#228;nde - extrem</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_RES_STANDARD</Tag>
+		<English>Standard generator</English>
+		<German>Standardgenerator</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_PG_CIV_PLACEMENT</Tag>
+		<English>Civ placement:</English>
+		<German>Platzierung der Zivilisationen:</German>
+	</TEXT>
 
 </Civ4GameText>

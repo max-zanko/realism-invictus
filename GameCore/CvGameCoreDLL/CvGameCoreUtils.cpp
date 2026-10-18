@@ -3987,6 +3987,7 @@ void getMissionTypeString(CvWString& szString, MissionTypes eMissionType)
 	case MISSION_REMOVE_RELIGION: szString = L"MISSION_REMOVE_RELIGION"; break;
 	case MISSION_PUBLISH_THEOLOGY: szString = L"MISSION_PUBLISH_THEOLOGY"; break; // MOD - RI - Religion Rework
 	case MISSION_FOUND_MYSTICAL_SECT: szString = L"MISSION_FOUND_MYSTICAL_SECT"; break; // MOD - RI - Religion Rework
+	case MISSION_RALLY_FAITHFUL: szString = L"MISSION_RALLY_FAITHFUL"; break; // MOD - RI - Religion Rework
 	// MOD - END - Inquisition
 
 	default: szString = CvWString::format(L"UNKOWN_MISSION(%d)", eMissionType); break;

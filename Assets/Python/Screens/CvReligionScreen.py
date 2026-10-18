@@ -353,7 +353,9 @@ class CvReligionScreen:
 		xLoop = self.X_RELIGION_START
 		for iRel in self.RELIGIONS:
 			if (gc.getGame().getReligionGameTurnFounded(iRel) >= 0):
-				szStats = u"<font=1>%d / %d</font>" % (gc.getGame().getReligionGlobalZeal(iRel), gc.getGame().getReligionGlobalDevotion(iRel))
+				szZeal = localText.changeTextColor(str(gc.getGame().getReligionGlobalZeal(iRel)), gc.getInfoTypeForString("COLOR_ZEAL_TEXT"))
+				szDevotion = localText.changeTextColor(str(gc.getGame().getReligionGlobalDevotion(iRel)), gc.getInfoTypeForString("COLOR_DEVOTION_TEXT"))
+				szStats = u"<font=1>" + szZeal + u" / " + szDevotion + u"</font>"
 				screen.setLabelAt("ReligionZealDevotion%d" % iRel, szArea, szStats, CvUtil.FONT_CENTER_JUSTIFY, xLoop, iY, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_RELIGION, iRel, 1)
 			xLoop += self.DX_RELIGION
 		# MOD - END - RI - Religion Rework

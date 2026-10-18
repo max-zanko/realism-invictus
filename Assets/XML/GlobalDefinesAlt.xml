@@ -169,7 +169,7 @@
 	</Define>
 	<Define>
 		<DefineName>RELIGION_DEVOTION_AGE_PERCENT</DefineName>
-		<iDefineIntVal>30</iDefineIntVal>
+		<iDefineIntVal>25</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>RELIGION_DEVOTION_AGE_TURNS</DefineName>
@@ -181,7 +181,7 @@
 	</Define>
 	<Define>
 		<DefineName>RELIGION_NEW_ZEAL_TURNS</DefineName>
-		<iDefineIntVal>30</iDefineIntVal>
+		<iDefineIntVal>25</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>RELIGION_RESISTANCE_BASE</DefineName>
@@ -189,7 +189,7 @@
 	</Define>
 	<Define>
 		<DefineName>RELIGION_PRESSURE_DISTANCE_FACTOR</DefineName>
-		<iDefineIntVal>20</iDefineIntVal>
+		<iDefineIntVal>40</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>RELIGION_PRESSURE_FOREIGN_PERCENT</DefineName>
@@ -211,8 +211,13 @@
 		<iDefineIntVal>25</iDefineIntVal>
 	</Define>
 	<Define>
+		<!-- Natural spread, per turn in 1/100 %: SLOPE for every 100% that pressure exceeds resistance, at most MAX (normal speed; slower speeds divide by their victory delay) -->
 		<DefineName>RELIGION_SPREAD_MAX_CHANCE</DefineName>
-		<iDefineIntVal>150</iDefineIntVal>
+		<iDefineIntVal>500</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>RELIGION_SPREAD_CHANCE_SLOPE</DefineName>
+		<iDefineIntVal>75</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>RELIGION_MISSIONARY_ZEAL_PERCENT</DefineName>
@@ -235,12 +240,22 @@
 	</Define>
 	<Define>
 		<DefineName>RELIGION_DEVOTION_CULTURE_STEP</DefineName>
-		<iDefineIntVal>50</iDefineIntVal>
+		<iDefineIntVal>100</iDefineIntVal>
 	</Define>
 	<Define>
 		<!-- AI religion valuation: +this % per point of leader flavour - FLAVOR_MILITARY on Zeal effects, FLAVOR_CULTURE on Devotion effects -->
 		<DefineName>RELIGION_AI_FLAVOR_PERCENT</DefineName>
 		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- How strongly shrine income follows its owner's Zeal: 100 = one to one (200 Zeal doubles it, 50 halves it), 50 = half as far from the plain income (200 Zeal x1.5, 50 Zeal x0.75), 0 = not at all -->
+		<DefineName>RELIGION_SHRINE_ZEAL_PERCENT</DefineName>
+		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- Rally the faithful (missionary): its religion's temporary Zeal and Devotion % in the city are raised to this, never above -->
+		<DefineName>RELIGION_RALLY_PERCENT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
 	</Define>
 	<Define>
 		<!-- Unit classes with bZealScaledInstances (missionaries): +1 per player for every this much base Zeal of the unit's religion -->
@@ -250,11 +265,11 @@
 	<Define>
 		<!-- Priests (specialists with DevotionCommerces) earn it per full STEP of their State religion's Devotion in the city above THRESHOLD -->
 		<DefineName>RELIGION_DEVOTION_SPECIALIST_THRESHOLD</DefineName>
-		<iDefineIntVal>100</iDefineIntVal>
+		<iDefineIntVal>150</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>RELIGION_DEVOTION_SPECIALIST_STEP</DefineName>
-		<iDefineIntVal>100</iDefineIntVal>
+		<iDefineIntVal>150</iDefineIntVal>
 	</Define>
 	<Define>
 		<!-- Great Prophet "publish a theological work" / "found a mystical sect": the State religion's base Zeal (resp. Devotion) rises by GAIN, the other falls by LOSS -->
@@ -298,12 +313,12 @@
 	<Define>
 		<!-- Apostasy per turn: this percent x dented / undented Devotion (never the holy city or the State religion) -->
 		<DefineName>RELIGION_APOSTASY_PERCENT</DefineName>
-		<iDefineIntVal>10</iDefineIntVal>
+		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
 	<Define>
 		<!-- Each inquisition attempt: one unhappy citizen in that city for this many turns (normal speed, scaled like unit training); attempts stack -->
 		<DefineName>RELIGION_PERSECUTION_ANGER_TURNS</DefineName>
-		<iDefineIntVal>10</iDefineIntVal>
+		<iDefineIntVal>25</iDefineIntVal>
 	</Define>
 	<Define>
 		<!-- 1: at game start, disable random surplus religions beyond one per default civ of the map size (never a leader's favourite; not in scenarios) -->
@@ -342,7 +357,7 @@
 	<Define>
 		<!-- Shock at the new holy city, as a percent of the new religion's Zeal there -->
 		<DefineName>RELIGION_SHOCK_STRENGTH_PERCENT</DefineName>
-		<iDefineIntVal>100</iDefineIntVal>
+		<iDefineIntVal>150</iDefineIntVal>
 	</Define>
 	<Define>
 		<!-- Secularization at 100 cuts every religion's final Zeal by this percent -->
@@ -910,6 +925,16 @@
 		<DefineName>AI_BONUS_MILITARY_WAR_PERCENT</DefineName>
 		<iDefineIntVal>100</iDefineIntVal> <!-- extra percent on the combat-unit share of AI bonus value (and so on bonus-producing buildings) while the team has any war plan -->
 	</Define>
+	<!-- MOD - START - RI - Healthy GPT Cap -->
+	<Define>
+		<DefineName>AI_HEALTHY_GOLD_PERCENT</DefineName>
+		<iDefineIntVal>30</iDefineIntVal> <!-- gold slider percent at which the gold-per-turn trade cap estimates a player's sustainable income -->
+	</Define>
+	<Define>
+		<DefineName>AI_HEALTHY_GOLD_PERCENT_MAX_FLAVOR</DefineName>
+		<iDefineIntVal>50</iDefineIntVal> <!-- the same percent for a leader with FLAVOR_GOLD 10; lower gold flavours scale linearly between the two -->
+	</Define>
+	<!-- MOD - END - RI - Healthy GPT Cap -->
 	<Define>
 		<DefineName>SCORE_POPULATION_FACTOR</DefineName>
 		<!--Score you get if you have the 'maximum' population possible on the current map-->
@@ -1228,6 +1253,24 @@
 	<Define>
 		<DefineName>CITY_BILLBOARD_SIZE_SMALL_PERCENT</DefineName>
 		<iDefineIntVal>75</iDefineIntVal>
+	</Define>
+	<!-- Gamefont city billboards (CITY_BILLBOARDS fScale > 0): extra bar size in percent per UI font size, so the
+	     bar fits the per-size gamefont text (name/production text keeps its size; icons and city size grow with the bar) -->
+	<Define>
+		<DefineName>CITY_BILLBOARD_GAMEFONT_BAR_PERCENT_SMALL</DefineName>
+		<iDefineIntVal>90</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>CITY_BILLBOARD_GAMEFONT_BAR_PERCENT_NORMAL</DefineName>
+		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>CITY_BILLBOARD_GAMEFONT_BAR_PERCENT_LARGE</DefineName>
+		<iDefineIntVal>112</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>CITY_BILLBOARD_GAMEFONT_BAR_PERCENT_XL</DefineName>
+		<iDefineIntVal>125</iDefineIntVal>
 	</Define>
 	<!-- MOD - END - RI - City Billboard Width -->
 	<!-- MOD - START - RI - Per-font-size GameFont -->

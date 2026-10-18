@@ -6864,7 +6864,7 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 					int iExpectedSpread = GC.getGameINLINE().countReligionLevels((ReligionTypes)kBuilding.getGlobalReligionCommerce());
 					iExpectedSpread += (GC.getNumEraInfos() - kOwner.getCurrentEra() + (eStateReligion == (ReligionTypes)(kBuilding.getGlobalReligionCommerce())? 2 : 0)) * GC.getWorldInfo(GC.getMap().getWorldSize()).getDefaultPlayers();
 					iTempValue += GC.getReligionInfo((ReligionTypes)kBuilding.getGlobalReligionCommerce()).getGlobalReligionCommerce(iI) * iExpectedSpread * 4
-						* kOwner.getReligionProjectedZeal((ReligionTypes)kBuilding.getGlobalReligionCommerce()) / 100; // MOD - RI - Religion Rework
+						* GC.getGameINLINE().getShrineZealPercent(kOwner.getReligionProjectedZeal((ReligionTypes)kBuilding.getGlobalReligionCommerce())) / 100; // MOD - RI - Religion Rework
 				}
 
 				// MOD - START - Advanced Yield and Commerce Effects

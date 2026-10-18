@@ -1665,27 +1665,6 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, bool bVisible)
 }
 
 
-// MOD - START - RI - Fort Assault Restraint
-// TEMP measurement: every combat a fort defends in
-static void logFortCombat(const CvUnit* pAttacker, const CvUnit* pDefender, bool bAttackerWon)
-{
-	if (!pDefender->isFort())
-	{
-		return;
-	}
-
-	const CvPlayerAI& kAttacker = GET_PLAYER(pAttacker->getOwnerINLINE());
-	const UnitCombatTypes eCombat = pAttacker->getUnitCombatType();
-	char szLog[512];
-	sprintf(szLog, "combat: turn %d, %S%s %s (%s) %s the fort of %S at (%d,%d); attacker era %d, can build gunpowder %d",
-		GC.getGameINLINE().getGameTurn(), kAttacker.getCivilizationDescription(0), kAttacker.isHuman() ? " (human)" : "",
-		pAttacker->getUnitInfo().getType(), (eCombat != NO_UNITCOMBAT) ? GC.getUnitCombatInfo(eCombat).getType() : "NONE",
-		bAttackerWon ? "BEAT" : "lost to", GET_PLAYER(pDefender->getOwnerINLINE()).getCivilizationDescription(0),
-		pDefender->getX_INLINE(), pDefender->getY_INLINE(), kAttacker.getCurrentEra(), kAttacker.AI_canAssaultForts() ? 1 : 0);
-	gDLL->logMsg("FortAssault.log", szLog);
-}
-// MOD - END - RI - Fort Assault Restraint
-
 void CvUnit::updateCombat(bool bQuick)
 {
 	CvWString szBuffer;
@@ -1948,9 +1927,6 @@ void CvUnit::updateCombat(bool bQuick)
 			// MOD - START - RI - Slavery in DLL
 			GET_PLAYER(pDefender->getOwnerINLINE()).doSlaveCapture(pDefender, this);
 			// MOD - END - RI - Slavery in DLL
-			// MOD - START - RI - Fort Assault Restraint
-			logFortCombat(this, pDefender, false);
-			// MOD - END - RI - Fort Assault Restraint
 
 			// report event to Python, along with some other key state
 			CvEventReporter::getInstance().combatResult(pDefender, this);
@@ -2011,9 +1987,6 @@ void CvUnit::updateCombat(bool bQuick)
 			// MOD - START - RI - Slavery in DLL
 			GET_PLAYER(getOwnerINLINE()).doSlaveCapture(this, pDefender);
 			// MOD - END - RI - Slavery in DLL
-			// MOD - START - RI - Fort Assault Restraint
-			logFortCombat(this, pDefender, true);
-			// MOD - END - RI - Fort Assault Restraint
 
 			// report event to Python, along with some other key state
 			CvEventReporter::getInstance().combatResult(this, pDefender);
@@ -3285,55 +3258,8 @@ bool CvUnit::canMoveOrAttackInto(const CvPlot* pPlot, bool bDeclareWar,
 }*/
 
 
-// MOD - START - RI - Fort Assault Restraint
-// TEMP measurement: every attack on a fort plot, with what sent the unit there. The group's head mission and mission
-// AI name the AI routine behind the attack; a mission target other than the fort's plot means the fort was in the way.
-static void logFortAttack(CvUnit* pAttacker, const CvPlot* pPlot)
-{
-	const CvPlayerAI& kAttacker = GET_PLAYER(pAttacker->getOwnerINLINE());
-	if (!kAttacker.AI_isFortDefendedPlot(pPlot))
-	{
-		return;
-	}
-
-	CvSelectionGroup* pGroup = pAttacker->getGroup();
-	CvWString szUnitAI;
-	getUnitAIString(szUnitAI, pAttacker->AI_getUnitAIType());
-	CvWString szMissionAI;
-	getMissionAIString(szMissionAI, pGroup->AI_getMissionAIType());
-	const CvPlot* pMissionAIPlot = pGroup->AI_getMissionAIPlot();
-
-	char szMission[160];
-	CLLNode<MissionData>* pMissionNode = pGroup->headMissionQueueNode();
-	if (pMissionNode != NULL)
-	{
-		sprintf(szMission, "%s to (%d,%d) flags 0x%x", GC.getMissionInfo(pMissionNode->m_data.eMissionType).getType(),
-			pMissionNode->m_data.iData1, pMissionNode->m_data.iData2, pMissionNode->m_data.iFlags);
-	}
-	else
-	{
-		sprintf(szMission, "none");
-	}
-
-	char szLog[768];
-	sprintf(szLog, "attack: turn %d, %S%s %s [%S] in a group of %d attacks the fort at (%d,%d)%s; mission %s; mission AI %S at (%d,%d); group gunpowder %d, can build gunpowder %d",
-		GC.getGameINLINE().getGameTurn(), kAttacker.getCivilizationDescription(0), kAttacker.isHuman() ? " (human)" : "",
-		pAttacker->getUnitInfo().getType(), szUnitAI.GetCString(), pGroup->getNumUnits(),
-		pPlot->getX_INLINE(), pPlot->getY_INLINE(), pPlot->isCity() ? " (city)" : "",
-		szMission, szMissionAI.GetCString(),
-		pMissionAIPlot != NULL ? pMissionAIPlot->getX_INLINE() : -1, pMissionAIPlot != NULL ? pMissionAIPlot->getY_INLINE() : -1,
-		kAttacker.AI_groupHasGunpowderAttacker(pGroup) ? 1 : 0, kAttacker.AI_canAssaultForts() ? 1 : 0);
-	gDLL->logMsg("FortAssault.log", szLog);
-}
-// MOD - END - RI - Fort Assault Restraint
-
-
 void CvUnit::attack(CvPlot* pPlot, bool bQuick)
 {
-	// MOD - START - RI - Fort Assault Restraint
-	logFortAttack(this, pPlot); // TEMP
-	// MOD - END - RI - Fort Assault Restraint
-
 	/**
 	*** Note: this assertion could fail in certain situations involving sea-patrol - Karadoc
 	**/
@@ -7330,6 +7256,85 @@ bool CvUnit::canonAction(bool bTheology)
 	if (plot()->isActiveVisible(false))
 	{
 		NotifyEntity(bTheology ? MISSION_PUBLISH_THEOLOGY : MISSION_FOUND_MYSTICAL_SECT);
+	}
+
+	kill(true);
+
+	return true;
+}
+// MOD - END - RI - Religion Rework
+
+// MOD - START - RI - Religion Rework
+// Rally the faithful: a missionary raises its religion's temporary Zeal and Devotion in a city to
+// RELIGION_RALLY_PERCENT (never above), cancelling dents. In our own cities; abroad only if we hold the
+// religion's holy city and the faith is actively persecuted there (an inquisition was attempted lately and
+// the faith is dented).
+ReligionTypes CvUnit::getRallyReligion() const
+{
+	for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
+	{
+		if (m_pUnitInfo->getReligionSpreads((ReligionTypes)iI) > 0)
+		{
+			return (ReligionTypes)iI;
+		}
+	}
+	return NO_RELIGION;
+}
+
+bool CvUnit::canRallyFaithful(const CvPlot* pPlot, bool bTestVisible) const
+{
+	ReligionTypes eReligion = getRallyReligion();
+	CvCity* pCity = (pPlot != NULL) ? pPlot->getPlotCity() : NULL;
+	if (eReligion == NO_RELIGION || pCity == NULL || !pCity->isHasReligion(eReligion))
+	{
+		return false;
+	}
+	if (pCity->getOwnerINLINE() != getOwnerINLINE())
+	{
+		CvCity* pHolyCity = GC.getGameINLINE().getHolyCity(eReligion);
+		if (pHolyCity == NULL || pHolyCity->getOwnerINLINE() != getOwnerINLINE()
+			|| pCity->getPersecutionAngerTimer() <= 0 || pCity->getReligionDevotionChange(eReligion) >= 0)
+		{
+			return false;
+		}
+	}
+	if (!bTestVisible)
+	{
+		int iCap = GC.getDefineINT("RELIGION_RALLY_PERCENT");
+		if (pCity->getReligionZealChange(eReligion) >= iCap && pCity->getReligionDevotionChange(eReligion) >= iCap)
+		{
+			return false; // already rallied
+		}
+	}
+	return true;
+}
+
+bool CvUnit::rallyFaithful()
+{
+	if (!canRallyFaithful(plot()))
+	{
+		return false;
+	}
+
+	CvCity* pCity = plot()->getPlotCity();
+	ReligionTypes eReligion = getRallyReligion();
+	int iCap = GC.getDefineINT("RELIGION_RALLY_PERCENT");
+	pCity->changeReligionZealChange(eReligion, std::max(0, iCap - pCity->getReligionZealChange(eReligion)));
+	pCity->changeReligionDevotionChange(eReligion, std::max(0, iCap - pCity->getReligionDevotionChange(eReligion)));
+	pCity->updateReligionHappiness();
+
+	CvWString szBuffer = gDLL->getText("TXT_KEY_RELIGION_RALLY_DONE", GC.getReligionInfo(eReligion).getTextKeyWide(), pCity->getNameKey());
+	gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_RELIGION_CONVERT", MESSAGE_TYPE_INFO,
+		getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pCity->getX_INLINE(), pCity->getY_INLINE());
+	if (pCity->getOwnerINLINE() != getOwnerINLINE())
+	{
+		gDLL->getInterfaceIFace()->addHumanMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_RELIGION_CONVERT", MESSAGE_TYPE_INFO,
+			getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pCity->getX_INLINE(), pCity->getY_INLINE());
+	}
+
+	if (plot()->isActiveVisible(false))
+	{
+		NotifyEntity(MISSION_RALLY_FAITHFUL);
 	}
 
 	kill(true);

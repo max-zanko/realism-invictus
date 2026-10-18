@@ -2440,8 +2440,9 @@ bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVis
 
 	// MOD - START - RI - Religion Rework
 	// Monasteries and the like need a zealous enough clergy to found them; existing ones keep working.
-	// Checked only for actual building, so the building stays listed with the reason shown.
-	if (!bTestVisible && kBuilding.getPrereqLocalReligionZeal() > 0)
+	// Checked only for actual building, so the building stays listed with the reason shown - and not for
+	// the building under construction right now, so one started on a rally survives the rally fading.
+	if (!bTestVisible && kBuilding.getPrereqLocalReligionZeal() > 0 && getProductionBuilding() != eBuilding)
 	{
 		ReligionTypes eZealReligion = kBuilding.getReligionForStats();
 		if (eZealReligion == NO_RELIGION || getReligionZeal(eZealReligion) < kBuilding.getPrereqLocalReligionZeal())
@@ -16277,7 +16278,7 @@ int CvCity::getShrineCommerce(BuildingTypes eBuilding, CommerceTypes eIndex, int
 	{
 		iCommerce = iCommerce * (100 + kOwner.getStateReligionHolyCityCommerceModifier()) / 100;
 	}
-	return iCommerce * kOwner.getReligionProjectedZeal(eReligion, iExtraZeal) / 100;
+	return iCommerce * GC.getGameINLINE().getShrineZealPercent(kOwner.getReligionProjectedZeal(eReligion, iExtraZeal)) / 100;
 }
 
 // The Zeal / Devotion % a building gives each religion in this city, for the scopes asked
@@ -16522,8 +16523,9 @@ bool CvCity::canReligionSpreadNaturally(ReligionTypes eReligion) const
 }
 
 // Chance in basis points (1/100 of a percent) that eReligion spreads here this turn.
-// A religion only spreads where its pressure exceeds the city's resistance; the chance
-// then rises with the excess, approaching RELIGION_SPREAD_MAX_CHANCE.
+// A religion only spreads where its pressure exceeds the city's resistance; the chance then rises by
+// RELIGION_SPREAD_CHANCE_SLOPE for every 100% the pressure exceeds the resistance, up to
+// RELIGION_SPREAD_MAX_CHANCE - slow in contested cities, fast where a faith overwhelms one.
 int CvCity::getReligionSpreadChance(ReligionTypes eReligion, CvCity** ppSource, int* piPressure, int* piResistance) const
 {
 	CvCity* pSource = NULL;
@@ -16538,7 +16540,8 @@ int CvCity::getReligionSpreadChance(ReligionTypes eReligion, CvCity** ppSource, 
 
 		if (iPressure > iResistance)
 		{
-			iChance = GC.getDefineINT("RELIGION_SPREAD_MAX_CHANCE") * (iPressure - iResistance) / iPressure;
+			iChance = std::min(GC.getDefineINT("RELIGION_SPREAD_MAX_CHANCE"),
+				GC.getDefineINT("RELIGION_SPREAD_CHANCE_SLOPE") * (iPressure - iResistance) / std::max(1, iResistance)); // MOD - RI - Religion Rework
 			iChance = iChance * 100 / std::max(1, GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getVictoryDelayPercent());
 		}
 	}

@@ -11695,8 +11695,36 @@ int CvPlayerAI::AI_maxGoldPerTurnTrade(PlayerTypes ePlayer) const
 		iMaxGoldPerTurn += std::min(0, getGoldPerTurnByPlayer(ePlayer));
 	}
 
-	return std::max(0, std::min(iMaxGoldPerTurn, calculateGoldRate()));
+	// MOD - START - RI - Healthy GPT Cap
+	// Clamp at the income a healthy tax rate would yield, not at the current slider's snapshot
+	//return std::max(0, std::min(iMaxGoldPerTurn, calculateGoldRate()));
+	return std::max(0, std::min(iMaxGoldPerTurn, AI_healthyGoldRate()));
+	// MOD - END - RI - Healthy GPT Cap
 }
+
+// MOD - START - RI - Healthy GPT Cap
+// Net gold per turn we would make with the gold slider at a healthy tax rate
+// (same estimate as AI_estimateBreakEvenGoldPercent, run forwards).
+// The rate rises with FLAVOR_GOLD, so gold-minded leaders commit more income to trade.
+int CvPlayerAI::AI_healthyGoldRate() const
+{
+	const int iBasePercent = GC.getDefineINT("AI_HEALTHY_GOLD_PERCENT");
+	const int iMaxPercent = GC.getDefineINT("AI_HEALTHY_GOLD_PERCENT_MAX_FLAVOR");
+	const int iFlavor = range(AI_getFlavorValue(FLAVOR_GOLD), 0, 10); // 0 for humans
+	const int iGoldPercent = iBasePercent + (iMaxPercent - iBasePercent) * iFlavor / 10;
+
+	const int iTotalRaw = calculateTotalYield(YIELD_COMMERCE);
+	const int iMultiplier = AI_averageCommerceMultiplier(COMMERCE_GOLD);
+	// gold from specialists, buildings etc. that doesn't depend on the slider
+	const int iFlatGold = getCommerceRate(COMMERCE_GOLD) - iTotalRaw * iMultiplier * getCommercePercent(COMMERCE_GOLD) / 10000;
+
+	int iRate = iTotalRaw * iMultiplier * iGoldPercent / 10000;
+	iRate += iFlatGold;
+	iRate += getGoldPerTurn();
+	iRate -= calculateInflatedCosts();
+	return iRate;
+}
+// MOD - END - RI - Healthy GPT Cap
 
 
 int CvPlayerAI::AI_goldPerTurnTradeVal(int iGoldPerTurn) const
@@ -17417,8 +17445,9 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 // MOD - START - RI - Civic Evaluation Fixes
 // What our buildings of eReligion are worth: they are inactive unless it is our state religion.
 // Only the one religion's set counts - a city can hold and use only the buildings of our state religion.
-// Scaled like the existing-building value in AI_civicBuildingValue (average per city, limited buildings not
-// averaged, halved), so that keeping these and unlocking civic-gated buildings are weighed on the same scale.
+// The sum over all our cities, converted from AI_buildingValue's ~4x commerce to AI_civicValue's ~1x commerce per turn.
+// (It was first averaged per city and halved like AI_civicBuildingValue's existing-building value, which made the
+// loss of a whole empire's temples worth about two cities' worth - cities/2 times too little.)
 int CvPlayerAI::AI_stateReligionBuildingValue(ReligionTypes eReligion, bool bConstCache) const
 {
 	PROFILE_FUNC();
@@ -17442,6 +17471,7 @@ int CvPlayerAI::AI_stateReligionBuildingValue(ReligionTypes eReligion, bool bCon
 		}
 
 		int iValue = 0;
+		int iBuildingCities = 0; // TEMP CivicValue.log
 		int iLoop;
 		for (const CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 		{
@@ -17450,13 +17480,25 @@ int CvPlayerAI::AI_stateReligionBuildingValue(ReligionTypes eReligion, bool bCon
 			if (iNum > 0)
 			{
 				iValue += iNum * pLoopCity->AI_buildingValue(eLoopBuilding, 0, 0, bConstCache, true);
+				iBuildingCities++; // TEMP CivicValue.log
 			}
 		}
 
-		iTotal += isLimitedWonderClass(eLoopBuildingClass) ? iValue : iValue / getNumCities();
+		iTotal += iValue;
+
+		// TEMP CivicValue.log - strip after the Animism test
+		if (iBuildingCities > 0 && !bConstCache)
+		{
+			char szMsg[256];
+			sprintf(szMsg, "SRBUILDING: T%d P%d %S %S cities %d sumBuildingValue %d (civic-scale %d)",
+				GC.getGameINLINE().getGameTurn(), (int)getID(), getCivilizationDescription(0),
+				GC.getBuildingInfo(eLoopBuilding).getDescription(), iBuildingCities, iValue, iValue / 4);
+			gDLL->logMsg("CivicValue.log", szMsg);
+		}
+		// TEMP end
 	}
 
-	return iTotal / 2;
+	return iTotal / 4;
 }
 // MOD - END - RI - Civic Evaluation Fixes
 
@@ -18515,6 +18557,8 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 	// A civic that allows no state religion, in a category where another civic does, switches off every building of our
 	// state religion (temples, monasteries, cathedrals, great temple, holy place) - unless a civic we keep in another
 	// category still allows one. Charged whether or not we run the civic, against the religion we hold or would adopt.
+	int iStateReligionCharge = 0; // TEMP CivicValue.log (kept separate for the log line at the end)
+	ReligionTypes eChargedReligion = NO_RELIGION; // TEMP CivicValue.log
 	if (!kCivic.isStateReligion())
 	{
 		bool bOptionHasStateReligion = false;
@@ -18542,7 +18586,9 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 		if (bOptionHasStateReligion && !bOtherStateReligionCivic)
 		{
 			ReligionTypes eLostReligion = (getStateReligion() != NO_RELIGION) ? getStateReligion() : AI_bestReligion();
-			iValue -= AI_stateReligionBuildingValue(eLostReligion, bAsync);
+			iStateReligionCharge = AI_stateReligionBuildingValue(eLostReligion, bAsync);
+			eChargedReligion = eLostReligion; // TEMP CivicValue.log
+			iValue -= iStateReligionCharge;
 		}
 	}
 	// MOD - END - RI - Civic Evaluation Fixes
@@ -19129,8 +19175,8 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 				int iShrineGoldBase = iBaseGoldPerFollower
 					* GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getTargetNumCities() * 6
 					* kGame.calculateReligionPercent(eShrineReligion) / 100;
-				int iGoldWith = iShrineGoldBase * iZealWith / 100 * (100 + kCivic.getStateReligionHolyCityCommerceModifier()) / 100;
-				int iGoldWithout = iShrineGoldBase * iZealCut / 100;
+				int iGoldWith = iShrineGoldBase * kGame.getShrineZealPercent(iZealWith) / 100 * (100 + kCivic.getStateReligionHolyCityCommerceModifier()) / 100;
+				int iGoldWithout = iShrineGoldBase * kGame.getShrineZealPercent(iZealCut) / 100;
 
 				int iTempValue = iGoldWith - iGoldWithout;
 				iTempValue *= (pHolyCity != NULL) ? pHolyCity->getTotalCommerceRateModifier(COMMERCE_GOLD) : AI_averageCommerceMultiplier(COMMERCE_GOLD);
@@ -19158,6 +19204,23 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 	}
 
 	// MOD - END - RI - Religion Rework
+
+	// MOD - START - RI - Civic Evaluation Fixes
+	// TEMP CivicValue.log - strip after the Animism test. Religion-category civics only, synchronous calls only.
+	if (!bAsync && kCivic.getCivicOptionType() == (CivicOptionTypes)GC.getInfoTypeForString("CIVICOPTION_RELIGION"))
+	{
+		char szMsg[384];
+		sprintf(szMsg, "CIVIC: T%d P%d %S %S value %d | running %d cities %d stateRel %S bestRel %S | aiWeight %d civicBuildings %d srCharge %d (%S)",
+			GC.getGameINLINE().getGameTurn(), (int)getID(), getCivilizationDescription(0), kCivic.getDescription(), iValue,
+			isCivic(eCivic) ? 1 : 0, iCities,
+			getStateReligion() != NO_RELIGION ? GC.getReligionInfo(getStateReligion()).getDescription() : L"none",
+			eBestReligion != NO_RELIGION ? GC.getReligionInfo(eBestReligion).getDescription() : L"none",
+			kCivic.getAIWeight() * iCities, iBuildingValue, iStateReligionCharge,
+			eChargedReligion != NO_RELIGION ? GC.getReligionInfo(eChargedReligion).getDescription() : L"none");
+		gDLL->logMsg("CivicValue.log", szMsg);
+	}
+	// TEMP end
+	// MOD - END - RI - Civic Evaluation Fixes
 
 	return iValue;
 }

@@ -144,27 +144,30 @@ VERSION = "0_69"
 #------------------------------------------------------
 """Dropdown options"""
 #------------------------------------------------------
+# RI - Map option text keys: a label is a TXT_KEY, a [TXT_KEY, args...] list, or a literal (map sizes).
+# The saved-defaults file matches on these labels, so they double as stable identifiers.
 # (title), (script name), (use auto random generation)
 selection_titles = [
-					["Map size override:","map_size",False], #do not use auto random generation from array
-					["Continents:","continents",True],
-					["Continent separation:","continent_separation",True],
-					["Continent distribution:","continent_distribution",True],
-					["Continent shape:","continent_shape",True],
-					["Continent scattering:","continent_scattering",False], #do not use auto random generation from array
-					["Relative continent size:","continent_size",True],
-					["Percentage of ocean:","ocean",True],
-					["Land near pole ice:","land_near_ice",True],
-					["Lonely islands:","lonely_islands",True],
-					["Lonely island size:","lonely_island_size",True],
-					["One tile islands allowed:","allow_one_tile_islands",True],
-					["Mountains (peaks):","peaks",False], #do not use auto random generation from array
-					["Hills:","hills",False], #do not use auto random generation from array
-					["Climate variation:","variation",True],
-					["Humidity:","humidity",True],
-					["Temperature:","temperature",True],
-					["Flood plains:","flood_plains",True],
-					["Resources:","bonus_generation",True],
+					["TXT_KEY_MAP_PG_MAP_SIZE","map_size",False], #do not use auto random generation from array
+					["TXT_KEY_MAP_PG_CONTINENTS","continents",True],
+					["TXT_KEY_MAP_PG_SEPARATION","continent_separation",True],
+					["TXT_KEY_MAP_PG_DISTRIBUTION","continent_distribution",True],
+					["TXT_KEY_MAP_PG_SHAPE","continent_shape",True],
+					["TXT_KEY_MAP_PG_SCATTERING","continent_scattering",False], #do not use auto random generation from array
+					["TXT_KEY_MAP_PG_CONTINENT_SIZE","continent_size",True],
+					["TXT_KEY_MAP_PG_OCEAN","ocean",True],
+					["TXT_KEY_MAP_PG_LAND_NEAR_ICE","land_near_ice",True],
+					["TXT_KEY_MAP_PG_LONELY_ISLANDS","lonely_islands",True],
+					["TXT_KEY_MAP_PG_LONELY_ISLAND_SIZE","lonely_island_size",True],
+					["TXT_KEY_MAP_PG_ONE_TILE_ISLANDS","allow_one_tile_islands",True],
+					["TXT_KEY_MAP_PG_PEAKS","peaks",False], #do not use auto random generation from array
+					["TXT_KEY_MAP_PG_HILLS","hills",False], #do not use auto random generation from array
+					["TXT_KEY_MAP_PG_CLIMATE_VARIATION","variation",True],
+					["TXT_KEY_MAP_PG_HUMIDITY","humidity",True],
+					["TXT_KEY_MAP_PG_TEMPERATURE","temperature",True],
+					["TXT_KEY_MAP_PG_FLOOD_PLAINS","flood_plains",True],
+					["TXT_KEY_MAP_PG_RESOURCES","bonus_generation",True],
+					["TXT_KEY_MAP_PG_CIV_PLACEMENT","new_world",False], # RI - New World
 					]
 # default choices, or first-time choices (later only last-time values should be remembered)
 selection_defaults = [
@@ -187,11 +190,12 @@ selection_defaults = [
 					6, #Temperature
 					1, #Flood plains
 					0, #Resources
+					1, #Civ placement (RI - New World): start anywhere reasonable
 					]
 # (selection_description), (value or random value list), (is included in "random" selection)
 selection_names_and_values = [
 					[ #Map size override:
-					["No override (use selected map size)",[0,0],False], #0,0 == bypass
+					["TXT_KEY_MAP_PG_MAP_SIZE_NONE",[0,0],False], #0,0 == bypass
 					["40 x 24",[40,24],False],
 					["48 x 28",[48,28],False],
 					["52 x 32",[52,32],False],
@@ -213,205 +217,210 @@ selection_names_and_values = [
 					["256 x 160",[256,160],False],
 					],
 					[ #Continents:
-					["First Time (FT) Random","random",False],
-					["FT Random (1 - 3 continents)",[1,2,3],False],
-					["FT Random (1 - 5 continents)",[1,2,3,4,5],False],
-					["FT Random (1 - 7 continents)",[1,2,3,4,5,6,7],False],
-					["FT Random (2 - 5 continents, default)",[2,3,4,5],False],
-					["FT Random (2 - 7 continents)",[2,3,4,5,6,7],False],
-					["FT Random (2 - 13 continents)",[2,3,4,5,6,7,8,9,10,11,12,13],False],
-					["FT Random (2 - 15 continents)",[2,3,4,5,6,7,8,9,10,11,12,13,14,15],False],
-					["FT Random (3 - 7 continents)",[3,4,5,6,7],False],
-					["FT Random (3 - 13 continents)",[3,4,5,6,7,8,9,10,11,12,13],False],
-					["FT Random (3 - 15 continents)",[3,4,5,6,7,8,9,10,11,12,13,14,15],False],
-					["FT Random (3 - 18 continents)",[3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],False],
-					["One continent",1,True], # True means this will be added to "random" selection
-					["2 continents",2,True],
-					["3 continents",3,True],
-					["4 continents",4,True],
-					["5 continents",5,True],
-					["6 continents",6,True],
-					["7 continents",7,True],
-					["8 continents",8,True],
-					["9 continents",9,True],
-					["10 continents",10,True],
-					["11 continents",11,True],
-					["12 continents",12,True],
-					["13 continents",13,True],
-					["14 continents",14,False],
-					["15 continents",15,False],
-					["16 continents",16,False],
-					["17 continents",17,False],
-					["18 continents",18,False],
+					["TXT_KEY_MAP_PG_FT_RANDOM_FULL","random",False],
+					[["TXT_KEY_MAP_PG_CONTINENTS_FT_RANGE",1,3],[1,2,3],False],
+					[["TXT_KEY_MAP_PG_CONTINENTS_FT_RANGE",1,5],[1,2,3,4,5],False],
+					[["TXT_KEY_MAP_PG_CONTINENTS_FT_RANGE",1,7],[1,2,3,4,5,6,7],False],
+					[["TXT_KEY_MAP_PG_CONTINENTS_FT_DEFAULT",2,5],[2,3,4,5],False],
+					[["TXT_KEY_MAP_PG_CONTINENTS_FT_RANGE",2,7],[2,3,4,5,6,7],False],
+					[["TXT_KEY_MAP_PG_CONTINENTS_FT_RANGE",2,13],[2,3,4,5,6,7,8,9,10,11,12,13],False],
+					[["TXT_KEY_MAP_PG_CONTINENTS_FT_RANGE",2,15],[2,3,4,5,6,7,8,9,10,11,12,13,14,15],False],
+					[["TXT_KEY_MAP_PG_CONTINENTS_FT_RANGE",3,7],[3,4,5,6,7],False],
+					[["TXT_KEY_MAP_PG_CONTINENTS_FT_RANGE",3,13],[3,4,5,6,7,8,9,10,11,12,13],False],
+					[["TXT_KEY_MAP_PG_CONTINENTS_FT_RANGE",3,15],[3,4,5,6,7,8,9,10,11,12,13,14,15],False],
+					[["TXT_KEY_MAP_PG_CONTINENTS_FT_RANGE",3,18],[3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],False],
+					["TXT_KEY_MAP_PG_CONTINENTS_ONE",1,True], # True means this will be added to "random" selection
+					[["TXT_KEY_MAP_PG_CONTINENTS_N",2],2,True],
+					[["TXT_KEY_MAP_PG_CONTINENTS_N",3],3,True],
+					[["TXT_KEY_MAP_PG_CONTINENTS_N",4],4,True],
+					[["TXT_KEY_MAP_PG_CONTINENTS_N",5],5,True],
+					[["TXT_KEY_MAP_PG_CONTINENTS_N",6],6,True],
+					[["TXT_KEY_MAP_PG_CONTINENTS_N",7],7,True],
+					[["TXT_KEY_MAP_PG_CONTINENTS_N",8],8,True],
+					[["TXT_KEY_MAP_PG_CONTINENTS_N",9],9,True],
+					[["TXT_KEY_MAP_PG_CONTINENTS_N",10],10,True],
+					[["TXT_KEY_MAP_PG_CONTINENTS_N",11],11,True],
+					[["TXT_KEY_MAP_PG_CONTINENTS_N",12],12,True],
+					[["TXT_KEY_MAP_PG_CONTINENTS_N",13],13,True],
+					[["TXT_KEY_MAP_PG_CONTINENTS_N",14],14,False],
+					[["TXT_KEY_MAP_PG_CONTINENTS_N",15],15,False],
+					[["TXT_KEY_MAP_PG_CONTINENTS_N",16],16,False],
+					[["TXT_KEY_MAP_PG_CONTINENTS_N",17],17,False],
+					[["TXT_KEY_MAP_PG_CONTINENTS_N",18],18,False],
 					],
 					[ #Continent separation:
-					["FT Random (include all)","random",False],
-					["FT Random (2 - 4)",[2,3,4],False],
-					["Min 1 water tile (for small maps)",1,True],
-					["Min 2 water tiles",2,True],
-					["Min 3 water tiles (recommended)",3,True],
-					["Min 4 water tiles (late civ contact)",4,True],
-					["Min 5 water tiles (for very huge maps)",5,True], #actually, forcing this to small map will make it huge
-					["Min 6 water tiles",6,True],
-					["Min 7 water tiles",7,True],
-					["Min 8 water tiles",8,True],
-					["Min 9 water tiles",9,True],
-					["Min 10 water tiles",10,True],
+					["TXT_KEY_MAP_PG_FT_RANDOM_ALL","random",False],
+					[["TXT_KEY_MAP_PG_FT_RANDOM_RANGE",2,4],[2,3,4],False],
+					["TXT_KEY_MAP_PG_SEPARATION_ONE",1,True],
+					[["TXT_KEY_MAP_PG_SEPARATION_N",2],2,True],
+					[["TXT_KEY_MAP_PG_SEPARATION_RECOMMENDED",3],3,True],
+					[["TXT_KEY_MAP_PG_SEPARATION_LATE_CONTACT",4],4,True],
+					[["TXT_KEY_MAP_PG_SEPARATION_HUGE",5],5,True], #actually, forcing this to small map will make it huge
+					[["TXT_KEY_MAP_PG_SEPARATION_N",6],6,True],
+					[["TXT_KEY_MAP_PG_SEPARATION_N",7],7,True],
+					[["TXT_KEY_MAP_PG_SEPARATION_N",8],8,True],
+					[["TXT_KEY_MAP_PG_SEPARATION_N",9],9,True],
+					[["TXT_KEY_MAP_PG_SEPARATION_N",10],10,True],
 					],
 					[ #Continent distribution:
-					["Smart Selection (default)","smart-random",False],
-					["Must have square on equator","equator",True],
-					["Around center","center",True],
-					["Two Rows","2rows",True],
-					["Three Rows","3rows",True],
+					["TXT_KEY_MAP_PG_DIST_SMART","smart-random",False],
+					["TXT_KEY_MAP_PG_DIST_EQUATOR","equator",True],
+					["TXT_KEY_MAP_PG_DIST_CENTER","center",True],
+					["TXT_KEY_MAP_PG_DIST_2ROWS","2rows",True],
+					["TXT_KEY_MAP_PG_DIST_3ROWS","3rows",True],
 					],
 					[ #Continent shape:
-					["Random","random",False],
-					["Smart Random for each continent","continent-random",True], #makes each continent to use different grow method
-					["Unpredictable (default)","unpredictable",True],
-					["Snaky - very thin","snaky-thin",False], #this generates some very narrow passages
-					["Snaky","snaky",True],
-					["Short, wide snaky","snaky-natural",True], #tries to keep more round shape (compared to snaky)
-					["Drifting landmass","traveling-natural",True], #tries to keep more round shape (compared to snaky)
-					["Landmass","natural",True],
-					["Landmass (rough edges)","crab",True],
-					["Round","smooth",False],
+					["TXT_KEY_MAP_SCRIPT_RANDOM","random",False],
+					["TXT_KEY_MAP_PG_SHAPE_PER_CONTINENT","continent-random",True], #makes each continent to use different grow method
+					["TXT_KEY_MAP_PG_SHAPE_UNPREDICTABLE","unpredictable",True],
+					["TXT_KEY_MAP_PG_SHAPE_SNAKY_THIN","snaky-thin",False], #this generates some very narrow passages
+					["TXT_KEY_MAP_PG_SHAPE_SNAKY","snaky",True],
+					["TXT_KEY_MAP_PG_SHAPE_SNAKY_WIDE","snaky-natural",True], #tries to keep more round shape (compared to snaky)
+					["TXT_KEY_MAP_PG_SHAPE_DRIFTING","traveling-natural",True], #tries to keep more round shape (compared to snaky)
+					["TXT_KEY_MAP_PG_SHAPE_LANDMASS","natural",True],
+					["TXT_KEY_MAP_PG_SHAPE_ROUGH","crab",True],
+					["TXT_KEY_MAP_PG_SHAPE_ROUND","smooth",False],
 					],
 					[ #Continent scattering:
-					["Random (without archipelago)","random",False],
-					["Solid, no islands around",		[0,	0,	0,	0],True],# 0,0,0,0 == bypass
-					["Rare small islands (default)",	[1,	3,	0.5,1],True], #Min, Max, ChangeChance, MaxDif
-					["Common islands",					[3,	6,	0.4,2],True],
-					["Rare islands - common islands",	[1,	5,	0.3,2],True],
-					["Rare islands - many islands",		[1,	8,	0.3,3],True],
-					["Common islands - many islands",	[3,	10,	0.4,2],True],
-					["Coast varies alot",				[1,	12,	0.3,5],True],
-					["Archipelago continents",			[8,	15,	0.5,2],False],
+					["TXT_KEY_MAP_PG_SCATTER_RANDOM","random",False],
+					["TXT_KEY_MAP_PG_SCATTER_SOLID",		[0,	0,	0,	0],True],# 0,0,0,0 == bypass
+					["TXT_KEY_MAP_PG_SCATTER_RARE_SMALL",	[1,	3,	0.5,1],True], #Min, Max, ChangeChance, MaxDif
+					["TXT_KEY_MAP_PG_SCATTER_COMMON",					[3,	6,	0.4,2],True],
+					["TXT_KEY_MAP_PG_SCATTER_RARE_COMMON",	[1,	5,	0.3,2],True],
+					["TXT_KEY_MAP_PG_SCATTER_RARE_MANY",		[1,	8,	0.3,3],True],
+					["TXT_KEY_MAP_PG_SCATTER_COMMON_MANY",	[3,	10,	0.4,2],True],
+					["TXT_KEY_MAP_PG_SCATTER_VARIED",				[1,	12,	0.3,5],True],
+					["TXT_KEY_MAP_PG_SCATTER_ARCHIPELAGO",			[8,	15,	0.5,2],False],
 					],
 					[ #Continent size:
-					["Random selection","random",False],
-					["Equal size (default)","equal",True],
-					["By player count","players",True],
-					["May vary","unpredictable",True],
+					["TXT_KEY_MAP_PG_SIZE_RANDOM","random",False],
+					["TXT_KEY_MAP_PG_SIZE_EQUAL","equal",True],
+					["TXT_KEY_MAP_PG_SIZE_PLAYERS","players",True],
+					["TXT_KEY_MAP_PG_SIZE_VARY","unpredictable",True],
 					],
 					[ #Percentage of ocean:
-					["Random (include all)","random",False],
-					["Random (60% - 70%)",[60,62,64,66,68,70],False],
-					["Random (50% - 60%)",[50,55,60],False],
-					["Random (40% - 70%)",[40,45,50,55,60,65,70],False],
-					["Minimize ocean size",0,True],
-					["More than 30%",30,True], #sometimes it may not be possible to generate very small ocean size; if algorytm meets dead end or some continent runs out of space, generation stops
-					["More than 40%",40,True],
-					["More than 50%",50,True],
-					["More than 60% (normal)",60,True],
-					["More than 70%",70,True],
-					["More than 80%",80,True],
-					["More than 90%",90,True],
+					["TXT_KEY_MAP_PG_RANDOM_ALL","random",False],
+					[["TXT_KEY_MAP_PG_OCEAN_RANDOM_RANGE",60,70],[60,62,64,66,68,70],False],
+					[["TXT_KEY_MAP_PG_OCEAN_RANDOM_RANGE",50,60],[50,55,60],False],
+					[["TXT_KEY_MAP_PG_OCEAN_RANDOM_RANGE",40,70],[40,45,50,55,60,65,70],False],
+					["TXT_KEY_MAP_PG_OCEAN_MIN",0,True],
+					[["TXT_KEY_MAP_PG_OCEAN_MORE",30],30,True], #sometimes it may not be possible to generate very small ocean size; if algorytm meets dead end or some continent runs out of space, generation stops
+					[["TXT_KEY_MAP_PG_OCEAN_MORE",40],40,True],
+					[["TXT_KEY_MAP_PG_OCEAN_MORE",50],50,True],
+					[["TXT_KEY_MAP_PG_OCEAN_MORE_NORMAL",60],60,True],
+					[["TXT_KEY_MAP_PG_OCEAN_MORE",70],70,True],
+					[["TXT_KEY_MAP_PG_OCEAN_MORE",80],80,True],
+					[["TXT_KEY_MAP_PG_OCEAN_MORE",90],90,True],
 					],
 					[ #Land near ice:
-					["Sometimes (default)",True,False],
-					["Never",False,False],
+					["TXT_KEY_MAP_PG_ICE_SOMETIMES",True,False],
+					["TXT_KEY_MAP_PG_ICE_NEVER",False,False],
 					],
 					[ #Lonely islands:
-					["Random","random",False],
-					["Use every empty area in ocean",1.0,False],
-					["75% of empty area",0.75,True],
-					["50% of empty area",0.5,True],
-					["25% of empty area",0.25,True],
-					["One island somewhere (if possible)","lonely1",True],
-					["2 islands (if possible)","lonely2",True],
-					["3 islands (if possible, default)","lonely3",True],
-					["4 islands (if possible)","lonely4",True],
-					["5 islands (if possible)","lonely5",True],
-					["No islands",0.0,True],
+					["TXT_KEY_MAP_SCRIPT_RANDOM","random",False],
+					["TXT_KEY_MAP_PG_LONELY_ALL",1.0,False],
+					[["TXT_KEY_MAP_PG_LONELY_PERCENT",75],0.75,True],
+					[["TXT_KEY_MAP_PG_LONELY_PERCENT",50],0.5,True],
+					[["TXT_KEY_MAP_PG_LONELY_PERCENT",25],0.25,True],
+					["TXT_KEY_MAP_PG_LONELY_ONE","lonely1",True],
+					[["TXT_KEY_MAP_PG_LONELY_N",2],"lonely2",True],
+					[["TXT_KEY_MAP_PG_LONELY_N_DEFAULT",3],"lonely3",True],
+					[["TXT_KEY_MAP_PG_LONELY_N",4],"lonely4",True],
+					[["TXT_KEY_MAP_PG_LONELY_N",5],"lonely5",True],
+					["TXT_KEY_MAP_PG_LONELY_NONE",0.0,True],
 					],
 					[ #Lonely island size:
-					["Small","small",True],
-					["Medium (default)","medium",True],
-					["Big","big",True],
+					["TXT_KEY_MAP_PG_ISLAND_SMALL","small",True],
+					["TXT_KEY_MAP_PG_ISLAND_MEDIUM","medium",True],
+					["TXT_KEY_MAP_PG_ISLAND_BIG","big",True],
 					],
 					[ #Allow 1-tile islands:
-					["Random","random",False],
-					["No (default)",False,True],
-					["Yes",True,True],
+					["TXT_KEY_MAP_SCRIPT_RANDOM","random",False],
+					["TXT_KEY_MAP_PG_NO_DEFAULT",False,True],
+					["TXT_KEY_POPUP_YES",True,True],
 					],
 					[ #Mountains (peaks):
-					["Random (without extreme)","random",False],
-					["None",[0,0,0],True], # [peakStartProbability,peakGrowProbability,maxPeaksInRow]
-					["Few peaks, Groups up to 3",[0.04,0.5,3],True],
-					["Few peaks, Groups up to 5",[0.03,0.6,5],True],
-					["Few peaks, Groups up to 10",[0.03,0.7,10],True],
-					["Some peaks, No groups",[0.08,0,0],True],
-					["Some peaks, Groups up to 2",[0.07,0.5,2],True],
-					["Some peaks, Groups up to 5 (default)",[0.067,0.6,5],True],
-					["Some peaks, Groups up to 7",[0.064,0.7,7],True],
-					["Some peaks, Groups up to 11",[0.061,0.8,11],True],
-					["Many peaks, No groups",[0.24,0,0],True],
-					["Many peaks, Groups up to 3",[0.2,0.5,3],True],
-					["Many peaks, Groups up to 5",[0.19,0.7,5],True],
-					["Many peaks, Groups up to 10",[0.175,0.8,10],True],
-					["Many peaks, Groups up to 14",[0.16,0.85,14],True],
-					["Groups up to 100, for fun or pain",[0.1,1,100],False],
-					["Extreme peaks, for fun or pain",[0.4,0.95,35],False],
+					["TXT_KEY_MAP_PG_PEAKS_RANDOM","random",False],
+					["TXT_KEY_MAP_PG_NONE",[0,0,0],True], # [peakStartProbability,peakGrowProbability,maxPeaksInRow]
+					[["TXT_KEY_MAP_PG_PEAKS_FEW",3],[0.04,0.5,3],True],
+					[["TXT_KEY_MAP_PG_PEAKS_FEW",5],[0.03,0.6,5],True],
+					[["TXT_KEY_MAP_PG_PEAKS_FEW",10],[0.03,0.7,10],True],
+					["TXT_KEY_MAP_PG_PEAKS_SOME_NONE",[0.08,0,0],True],
+					[["TXT_KEY_MAP_PG_PEAKS_SOME",2],[0.07,0.5,2],True],
+					[["TXT_KEY_MAP_PG_PEAKS_SOME_DEFAULT",5],[0.067,0.6,5],True],
+					[["TXT_KEY_MAP_PG_PEAKS_SOME",7],[0.064,0.7,7],True],
+					[["TXT_KEY_MAP_PG_PEAKS_SOME",11],[0.061,0.8,11],True],
+					["TXT_KEY_MAP_PG_PEAKS_MANY_NONE",[0.24,0,0],True],
+					[["TXT_KEY_MAP_PG_PEAKS_MANY",3],[0.2,0.5,3],True],
+					[["TXT_KEY_MAP_PG_PEAKS_MANY",5],[0.19,0.7,5],True],
+					[["TXT_KEY_MAP_PG_PEAKS_MANY",10],[0.175,0.8,10],True],
+					[["TXT_KEY_MAP_PG_PEAKS_MANY",14],[0.16,0.85,14],True],
+					[["TXT_KEY_MAP_PG_PEAKS_HUGE_GROUPS",100],[0.1,1,100],False],
+					["TXT_KEY_MAP_PG_PEAKS_EXTREME",[0.4,0.95,35],False],
 					],
 					[ #Hills:
-					["Random","random",False],
-					["None",[0,0,0],True], # [hillStartProbability,hillGrowProbability,maxHillsInRow]
-					["Few hills, No groups",[0.1,0,0],True],
-					["Few hills, Groups up to 2",[0.1,0.5,2],True],
-					["Few hills, Groups up to 5",[0.1,0.55,5],True],
-					["Normal hills, No groups",[0.21,0,0],True],
-					["Normal hills, Groups up to 2 (default)",[0.18,0.5,2],True],
-					["Normal hills, Groups up to 5",[0.18,0.55,5],True],
-					["Many hills, No groups",[0.4,0,0],True],
-					["Many hills, Groups up to 2",[0.35,0.5,2],True],
-					["Many hills, Groups up to 5",[0.3,0.55,5],True],
-					["Many hills, Groups up to 9",[0.25,0.7,9],True],
+					["TXT_KEY_MAP_SCRIPT_RANDOM","random",False],
+					["TXT_KEY_MAP_PG_NONE",[0,0,0],True], # [hillStartProbability,hillGrowProbability,maxHillsInRow]
+					["TXT_KEY_MAP_PG_HILLS_FEW_NONE",[0.1,0,0],True],
+					[["TXT_KEY_MAP_PG_HILLS_FEW",2],[0.1,0.5,2],True],
+					[["TXT_KEY_MAP_PG_HILLS_FEW",5],[0.1,0.55,5],True],
+					["TXT_KEY_MAP_PG_HILLS_NORMAL_NONE",[0.21,0,0],True],
+					[["TXT_KEY_MAP_PG_HILLS_NORMAL_DEFAULT",2],[0.18,0.5,2],True],
+					[["TXT_KEY_MAP_PG_HILLS_NORMAL",5],[0.18,0.55,5],True],
+					["TXT_KEY_MAP_PG_HILLS_MANY_NONE",[0.4,0,0],True],
+					[["TXT_KEY_MAP_PG_HILLS_MANY",2],[0.35,0.5,2],True],
+					[["TXT_KEY_MAP_PG_HILLS_MANY",5],[0.3,0.55,5],True],
+					[["TXT_KEY_MAP_PG_HILLS_MANY",9],[0.25,0.7,9],True],
 					],
 					[ #Climate variation:
-					["FT Random","random",False],
-					["Very soft",0.8,True],
-					["Soft",0.6,True],
-					["Normal",0.4,True],
-					["Hard",0.3,True],
-					["Drastic",0.2,True],
+					["TXT_KEY_MAP_PG_FT_RANDOM","random",False],
+					["TXT_KEY_MAP_PG_VAR_VERY_SOFT",0.8,True],
+					["TXT_KEY_MAP_PG_VAR_SOFT",0.6,True],
+					["TXT_KEY_MAP_PG_NORMAL",0.4,True],
+					["TXT_KEY_MAP_PG_VAR_HARD",0.3,True],
+					["TXT_KEY_MAP_PG_VAR_DRASTIC",0.2,True],
 					],
 					[ #Humidity:
-					["Random","random",False],
-					["Very small (least plants)",0.025,True],
-					["Small",0.2,True],
-					["Normal",0.5,True],
-					["Wet",0.61,True],
-					["Rainy",0.78,True],
-					["Very rainy (many plants)",0.95,True],
+					["TXT_KEY_MAP_SCRIPT_RANDOM","random",False],
+					["TXT_KEY_MAP_PG_HUM_VERY_LOW",0.025,True],
+					["TXT_KEY_MAP_PG_HUM_LOW",0.2,True],
+					["TXT_KEY_MAP_PG_NORMAL",0.5,True],
+					["TXT_KEY_MAP_PG_HUM_WET",0.61,True],
+					["TXT_KEY_MAP_PG_HUM_RAINY",0.78,True],
+					["TXT_KEY_MAP_PG_HUM_VERY_RAINY",0.95,True],
 					],
 					[ #Temperature:
-					["FT Random (include all)","random",False],
-					["FT Random (normal)",[15,20,25,30,35,40,45,50,55,60],False],
-					["Extremely cold",-9,True],
-					["Very cold (tundra in the middle)",10,True],
-					["Cold (forests in the middle)",20,True],
-					["Cool (light jungle, no deserts)",30,True],
-					["Fresh",35,True],
-					["Normal",45,True],
-					["Warm (more deserts or jungle)",55,True],
-					["Hot",70,True],
-					["Extremely hot",85,True],
+					["TXT_KEY_MAP_PG_FT_RANDOM_ALL","random",False],
+					["TXT_KEY_MAP_PG_FT_RANDOM_NORMAL",[15,20,25,30,35,40,45,50,55,60],False],
+					["TXT_KEY_MAP_PG_TEMP_EXTREMELY_COLD",-9,True],
+					["TXT_KEY_MAP_PG_TEMP_VERY_COLD",10,True],
+					["TXT_KEY_MAP_PG_TEMP_COLD",20,True],
+					["TXT_KEY_MAP_PG_TEMP_COOL",30,True],
+					["TXT_KEY_MAP_PG_TEMP_FRESH",35,True],
+					["TXT_KEY_MAP_PG_NORMAL",45,True],
+					["TXT_KEY_MAP_PG_TEMP_WARM",55,True],
+					["TXT_KEY_MAP_PG_TEMP_HOT",70,True],
+					["TXT_KEY_MAP_PG_TEMP_EXTREMELY_HOT",85,True],
 					],
 					[ #Flood plains: bellow zero - standart distribution method, ranging from -1 = no floods to 0.001 flood hell, above zero - floods can spread, 0 = lowest spread level
-					["Random (include all)","random",False],
-					["Standard placement (default)",-0.01,True],
-					["Any terrain - Rare, near fresh water",0,True],
-					["Any terrain - Common, also near oceans",1,False],
-					["Any terrain - Many (spreads more)",2,False],
-					["Any terrain - Extreme",3,False],
+					["TXT_KEY_MAP_PG_RANDOM_ALL","random",False],
+					["TXT_KEY_MAP_PG_FLOOD_STANDARD",-0.01,True],
+					["TXT_KEY_MAP_PG_FLOOD_RARE",0,True],
+					["TXT_KEY_MAP_PG_FLOOD_COMMON",1,False],
+					["TXT_KEY_MAP_PG_FLOOD_MANY",2,False],
+					["TXT_KEY_MAP_PG_FLOOD_EXTREME",3,False],
 					],
 					[ #Resources (bonus)
-					["Standard generator","standard",False],
+					["TXT_KEY_MAP_PG_RES_STANDARD","standard",False],
 					#["Planet generator - Rare",0.5,False],
 					#["Planet generator - Normal",1.0,False],
 					#["Planet generator - Full",1.5,False],
 					#["Planet generator - Many",3.0,False],
+					],
+					[ #Civ placement (RI - New World, ported from Totestra)
+					["TXT_KEY_MAP_TOTESTRA_NEW_WORLD_EMPTY","keep_empty",False],
+					["TXT_KEY_MAP_TOTESTRA_START_ANYWHERE","anywhere",False],
+					["TXT_KEY_MAP_TOTESTRA_SAME_LANDMASS","same_landmass",False],
 					],
 					]
 
@@ -423,6 +432,9 @@ climateTemperature = 40
 allowLandNearIce = False
 
 world = None
+
+g_oldWorldPlots = None # RI - New World: land plot indices civs may start on (None = no restriction)
+g_bOldWorldReady = False # RI - New World: g_oldWorldPlots computed for the current map
 
 landTypes = [PlotTypes.PLOT_LAND,PlotTypes.PLOT_HILLS,PlotTypes.PLOT_PEAK]
 
@@ -469,6 +481,14 @@ def getSelValue(name):
 			val = selection_names_and_values[optionIndex][selection_defaults[optionIndex]][1]
 	else:
 		return None
+def getPGText(desc):
+	# RI - Map option text keys: translate a TXT_KEY, a [TXT_KEY, args...] list, or pass a literal through
+	if isinstance(desc, list):
+		return CyTranslator().getText(desc[0], tuple(desc[1:]))
+	if desc.startswith("TXT_KEY_"):
+		return CyTranslator().getText(desc, ())
+	return unicode(desc)
+
 #------------------------------------------------------
 """MAP SETUP FUNCTIONS"""
 #------------------------------------------------------
@@ -2660,12 +2680,19 @@ def beforeInit():
 def beforeGeneration():
 	print "-- beforeGeneration()"
 
+	# RI - New World: forget the previous map's Old World
+	global g_oldWorldPlots
+	global g_bOldWorldReady
+	g_oldWorldPlots = None
+	g_bOldWorldReady = False
+
 	# Create mapInfo string - this should work for all maps
 	mapInfo = ""
 	for opt in range( getNumCustomMapOptions() ):
-		nam = getCustomMapOptionName( [opt] )
+		# RI - Map option text keys: translated text may be non-ASCII; MapScriptTools str()s mapInfo
+		nam = unicode(getCustomMapOptionName( [opt] )).encode("ascii", "replace")
 		sel = map.getCustomMapOption( opt )
-		txt = getCustomMapOptionDescAt( [opt,sel] )
+		txt = unicode(getCustomMapOptionDescAt( [opt,sel] )).encode("ascii", "replace")
 		mapInfo += "%27s:   %s\n" % ( nam, txt )
 
 	# Create function for mst.evalLatitude - here Ringworld3
@@ -2695,6 +2722,8 @@ def addRivers():
 
 	# Expand coastal waters - you may not want this
 	mst.mapPrettifier.expandifyCoast()
+	# RI - New World separation: expanded coast must not link Old and New World
+	separateWorlds()
 	# Some scripts produce more chaotic terrain than others. You can create more connected
 	# (bigger) deserts by converting surrounded plains and grass.
 	# Prettify the map - create better connected deserts and plains
@@ -2857,6 +2886,7 @@ def addFeatures():
 		if not plot.isPeak():
 			if feature == None and plot.getFeatureType() == featNone:
 				randomFeat = probabilityArray()
+				bSwampOk = not isOneTileIsland(x, y) # RI - One-tile islands: no swamps
 
 				randomFeat[distanceFromRiver * 14 * (1 - climateHumidity)] = None # how many tiles have no forest and no jungle
 				if tileTemperature > 28:
@@ -2895,7 +2925,8 @@ def addFeatures():
 					if tileTemperature > 20:
 						randomFeat[2] = featJungle
 					elif not plot.isHills():
-						randomFeat[3] = featSwamp  # Swamp on grass
+						if bSwampOk:
+							randomFeat[3] = featSwamp  # Swamp on grass
 						randomFeat[1] = featSoil1  # Andosol
 				elif terrain == terrainPlains:
 					if tileTemperature > 25:
@@ -2946,7 +2977,7 @@ def addFeatures():
 				# Features based on temperature
 				if tileTemperature > 15:
 					randomFeat[2] = featForest
-				elif tileTemperature < 5 and tileTemperature > -10 and terrain != terrainSnow and not plot.isHills():
+				elif bSwampOk and tileTemperature < 5 and tileTemperature > -10 and terrain != terrainSnow and not plot.isHills():
 					randomFeat[2] = featSwamp
 				elif tileTemperature < 10 and terrain != terrainSnow and not plot.isHills() and getRand(dice) > 0.8:
 					randomFeat[2] = featSpring
@@ -3336,6 +3367,14 @@ def getTilesAroundDistance(x,y,distance,plotTypes = None):
 							l.append([ax,ay])
 	return l
 
+def isOneTileIsland(x, y):
+	# RI - One-tile islands: land plot whose eight neighbours are all water or off-map
+	mmap = CyGlobalContext().getMap()
+	for tx, ty in getTilesAroundDistance(x, y, 1):
+		if not mmap.plot(tx, ty).isWater():
+			return False
+	return True
+
 def initClimateSettings():
 	global climateVariation
 	global climateTemperature
@@ -3424,7 +3463,182 @@ def findStartingArea(argsList):
 
 	WARNING: If	findStartingPlot() is overriden	then this function will	not	automatically be called."""
 	playerID = argsList[0]
-	CyPythonMgr().allowDefaultImpl()
+	# RI - New World: restrict starts to the Old World, scoring areas like CvPlayer::findStartingArea
+	oldWorldPlots = getOldWorldPlots()
+	if oldWorldPlots is None:
+		CyPythonMgr().allowDefaultImpl()
+		return
+	cymap = CyMap()
+	areaIDs = {}
+	for i in oldWorldPlots:
+		areaIDs[cymap.plotByIndex(i).getArea()] = True
+	minTiles = 5 + int(round(int(cymap.getWorldSize()) * 3.5)) # Totestra's minimum start island
+	bestArea = pickStartingArea(areaIDs.keys(), minTiles)
+	if bestArea == -1:
+		bestArea = pickStartingArea(areaIDs.keys(), 0)
+	return bestArea # -1 lets the engine search every area
+
+def pickStartingArea(areaIDs, minTiles):
+	# RI - New World: best area among areaIDs with at least minTiles tiles; same scoring as CvPlayer::findStartingArea
+	cymap = CyMap()
+	iCityPlots = CyGlobalContext().getNUM_CITY_PLOTS()
+	bestValue = 0
+	bestArea = -1
+	for areaID in areaIDs:
+		area = cymap.getArea(areaID)
+		if area.isNone() or area.isWater():
+			continue
+		tiles = area.getNumTiles()
+		if tiles < minTiles:
+			continue
+		numPlayers = area.getNumStartingPlots() + 1
+		tileValue = area.calculateTotalBestNatureYield() + area.countCoastalLand() * 2 + area.getNumRiverEdges() + tiles + 1
+		value = tileValue / numPlayers
+		value *= min(iCityPlots + 1, tiles + 1)
+		value /= iCityPlots + 1
+		if numPlayers <= 2:
+			value *= 4
+			value /= 3
+		if value > bestValue:
+			bestValue = value
+			bestArea = areaID
+	return bestArea
+
+def separateWorlds():
+	# RI - New World separation: cut every coast link between Old and New World. Coast is shared out to the
+	# nearest land (spreading from all land at once, through coast only), then each coast tile next to the
+	# other world's coast or land becomes ocean, so no coast-only route - diagonal steps included - crosses over.
+	oldWorldPlots = getOldWorldPlots()
+	if oldWorldPlots is None:
+		return
+	cymap = CyMap()
+	numPlots = cymap.numPlots()
+	terrainCoast = CyGlobalContext().getInfoTypeForString("TERRAIN_COAST")
+	terrainOcean = CyGlobalContext().getInfoTypeForString("TERRAIN_OCEAN")
+	isOld = [False] * numPlots
+	for i in oldWorldPlots:
+		isOld[i] = True
+	isCoast = [False] * numPlots
+	owner = [-1] * numPlots
+	queue = []
+	for i in range(numPlots):
+		plot = cymap.plotByIndex(i)
+		if plot.isWater():
+			isCoast[i] = (plot.getTerrainType() == terrainCoast)
+		else:
+			if isOld[i]:
+				owner[i] = 0
+			else:
+				owner[i] = 1
+			queue.append(i)
+	head = 0
+	while head < len(queue):
+		i = queue[head]
+		head += 1
+		for j in getSeparateWorldsNeighbors(cymap, i):
+			if owner[j] == -1 and isCoast[j]:
+				owner[j] = owner[i]
+				queue.append(j)
+	cut = []
+	for i in range(numPlots):
+		if owner[i] != -1 and isCoast[i]:
+			for j in getSeparateWorldsNeighbors(cymap, i):
+				if owner[j] != -1 and owner[j] != owner[i]:
+					cut.append(i)
+					break
+	for i in cut:
+		cymap.plotByIndex(i).setTerrainType(terrainOcean, False, False)
+	print "-- New World separation: %d coast tiles turned to ocean" % len(cut)
+
+def getSeparateWorldsNeighbors(cymap, i):
+	# RI - New World separation: indices of the eight neighbours of plot i that exist (wrap-aware)
+	plot = cymap.plotByIndex(i)
+	x = plot.getX()
+	y = plot.getY()
+	iW = cymap.getGridWidth()
+	result = []
+	for dx in (-1, 0, 1):
+		for dy in (-1, 0, 1):
+			if dx == 0 and dy == 0:
+				continue
+			nextPlot = cymap.plot(x + dx, y + dy) # wraps where the map wraps
+			if not nextPlot.isNone():
+				result.append(nextPlot.getY() * iW + nextPlot.getX())
+	return result
+
+def getOldWorldPlots():
+	# RI - New World: port of Totestra's Civ placement. Continents are land joined through water next to land
+	# (Totestra's coast rule, independent of PG's expanded coast). The biggest is Old World and the second
+	# biggest New World; 'keep_empty' adds further continents to the Old World until it holds over 60% of the
+	# land, 'same_landmass' keeps only the biggest. Returns land plot indices, or None for no restriction.
+	global g_oldWorldPlots
+	global g_bOldWorldReady
+	if g_bOldWorldReady:
+		return g_oldWorldPlots
+	g_bOldWorldReady = True
+	g_oldWorldPlots = None
+	mode = getSelValue("new_world")
+	if mode != "keep_empty" and mode != "same_landmass":
+		return None
+	cymap = CyMap()
+	iW = cymap.getGridWidth()
+	numPlots = cymap.numPlots()
+	groupOf = [-1] * numPlots
+	groupLand = []
+	for start in range(numPlots):
+		if groupOf[start] != -1:
+			continue
+		plot = cymap.plotByIndex(start)
+		if plot.isWater() and not plot.isAdjacentToLand():
+			continue
+		groupID = len(groupLand)
+		groupLand.append(0)
+		groupOf[start] = groupID
+		stack = [start]
+		while len(stack) > 0:
+			plot = cymap.plotByIndex(stack.pop())
+			if not plot.isWater():
+				groupLand[groupID] += 1
+			x = plot.getX()
+			y = plot.getY()
+			for dx in (-1, 0, 1):
+				for dy in (-1, 0, 1):
+					if dx == 0 and dy == 0:
+						continue
+					nextPlot = cymap.plot(x + dx, y + dy) # wraps where the map wraps
+					if nextPlot.isNone():
+						continue
+					j = nextPlot.getY() * iW + nextPlot.getX()
+					if groupOf[j] != -1:
+						continue
+					if nextPlot.isWater() and not nextPlot.isAdjacentToLand():
+						continue
+					groupOf[j] = groupID
+					stack.append(j)
+	bySize = range(len(groupLand))
+	bySize.sort(lambda a, b: cmp(groupLand[b], groupLand[a]))
+	if len(bySize) < 2:
+		print "-- New World: single continent, no restriction"
+		return None
+	totalLand = 0
+	for g in bySize:
+		totalLand += groupLand[g]
+	oldWorld = {bySize[0]: True}
+	oldLand = groupLand[bySize[0]]
+	if mode == "keep_empty":
+		rest = bySize[2:]
+		rest.sort(lambda a, b: cmp(b, a)) # Totestra orders the rest by ID, not size
+		for g in rest:
+			oldWorld[g] = True
+			oldLand += groupLand[g]
+			if float(oldLand) / float(totalLand) > 0.60:
+				break
+	g_oldWorldPlots = []
+	for i in range(numPlots):
+		if groupOf[i] != -1 and oldWorld.has_key(groupOf[i]) and not cymap.plotByIndex(i).isWater():
+			g_oldWorldPlots.append(i)
+	print "-- New World (%s): %d continents, Old World %d of %d land tiles" % (mode, len(bySize), oldLand, totalLand)
+	return g_oldWorldPlots
 
 def findStartingPlot(argsList):
 	"Can override to return	the	plot index at which	the	given player should	start"
@@ -3859,7 +4073,7 @@ def getNumCustomMapOptions():
 def getCustomMapOptionName(argsList):
 	#print "getCustomMapOptionName",argsList
 	index = argsList[0]
-	return unicode(selection_titles[index][0])
+	return getPGText(selection_titles[index][0]) # RI - Map option text keys
 
 def getNumCustomMapOptionValues(argsList):
 	#print "getNumCustomMapOptionValues",argsList
@@ -3881,9 +4095,9 @@ def getCustomMapOptionDescAt(argsList):
 	iSelection = argsList[1]
 	if selection_titles[iOption][1] == "map_size":
 		w, h = selection_names_and_values[iOption][iSelection][1]
-		translated_text = unicode(selection_names_and_values[iOption][iSelection][0] + getClosestMapSizeName(w, h))
+		translated_text = getPGText(selection_names_and_values[iOption][iSelection][0]) + getClosestMapSizeName(w, h) # RI - Map option text keys
 	else:
-		translated_text = unicode(selection_names_and_values[iOption][iSelection][0])
+		translated_text = getPGText(selection_names_and_values[iOption][iSelection][0]) # RI - Map option text keys
 	return translated_text
 
 def getCustomMapOptionDefault(argsList):

@@ -11343,6 +11343,18 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 	}
 	// MOD - END - Relation Caching
 
+	// MOD - START - RI - Religion Rework
+	for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
+	{
+		if (kUnit.getReligionSpreads((ReligionTypes)iI) > 0)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_UNIT_CAN_RALLY", GC.getDefineINT("RELIGION_RALLY_PERCENT")));
+			break;
+		}
+	}
+	// MOD - END - RI - Religion Rework
+
 	// MOD - START - Inquisition
 	if (kUnit.isRemoveNonStateReligion())
 	{
@@ -15655,7 +15667,9 @@ void CvGameTextMgr::buildBuildingRequiresString(CvWStringBuffer& szBuffer, Build
 			else if (pCity->getReligionZeal(eZealReligion) < iRequired)
 			{
 				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_REQUIRES_LOCAL_RELIGION_ZEAL_CURRENT", iRequired, GC.getReligionInfo(eZealReligion).getChar(), pCity->getReligionZeal(eZealReligion)));
+				// under construction: the threshold was met when it started (CvCity::canConstruct)
+				szBuffer.append(gDLL->getText((pCity->getProductionBuilding() == eBuilding) ? "TXT_KEY_REQUIRES_LOCAL_RELIGION_ZEAL_STARTED" : "TXT_KEY_REQUIRES_LOCAL_RELIGION_ZEAL_CURRENT",
+					iRequired, GC.getReligionInfo(eZealReligion).getChar(), pCity->getReligionZeal(eZealReligion)));
 			}
 		}
 		// MOD - END - RI - Religion Rework
@@ -18992,6 +19006,38 @@ void CvGameTextMgr::setCanonActionHelp(CvWStringBuffer& szBuffer, const CvUnit* 
 	int iOldProjected = kOwner.getReligionProjectedZeal(eReligion);
 	szBuffer.append(NEWLINE);
 	szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_CANON_ACTION_ZEAL", iOldProjected, iOldProjected * iNewBase / std::max(1, iOldBase)));
+}
+// MOD - END - RI - Religion Rework
+
+// MOD - START - RI - Religion Rework
+// The rally button: its religion's Zeal and Devotion here before -> after, and the dent it cancels.
+void CvGameTextMgr::setRallyFaithfulHelp(CvWStringBuffer& szBuffer, const CvUnit* pUnit, const CvCity* pCity)
+{
+	ReligionTypes eReligion = (pUnit != NULL) ? pUnit->getRallyReligion() : NO_RELIGION;
+	if (pCity == NULL || eReligion == NO_RELIGION || !pCity->isHasReligion(eReligion))
+	{
+		return;
+	}
+	int iCap = GC.getDefineINT("RELIGION_RALLY_PERCENT");
+	int iZealGap = std::max(0, iCap - pCity->getReligionZealChange(eReligion));
+	int iDevotionGap = std::max(0, iCap - pCity->getReligionDevotionChange(eReligion));
+	szBuffer.append(NEWLINE);
+	if (iZealGap == 0 && iDevotionGap == 0)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_RALLY_CAPPED"));
+		return;
+	}
+	szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_RALLY_HELP", GC.getReligionInfo(eReligion).getChar(),
+		pCity->getReligionZeal(eReligion), pCity->getReligionZealWith(eReligion, iZealGap),
+		pCity->getReligionDevotion(eReligion), pCity->getReligionDevotionWith(eReligion, iDevotionGap)));
+	int iDent = pCity->getReligionDevotionDent(eReligion);
+	if (iDent > 0)
+	{
+		int iApostasy = pCity->getReligionApostasyChance(eReligion);
+		CvWString szApostasy = CvWString::format(L"%d.%02d", iApostasy / 100, iApostasy % 100);
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_RALLY_DENT", iDent, szApostasy.GetCString()));
+	}
 }
 // MOD - END - RI - Religion Rework
 
@@ -26020,7 +26066,15 @@ void CvGameTextMgr::getFontSymbols(std::vector< std::vector<wchar> >& aacSymbols
 
 	aacSymbols.push_back(std::vector<wchar>());
 	aiMaxNumRows.push_back(3);
-	for (int iI = 0; iI < GC.getNumBonusInfos(); iI++)
+	// MOD - START - RI - Billboard font bonus budget
+	// The EXE's billboard font (FUN_00462790, the only caller) pads each group to aiMaxNumRows * 25 slots but never
+	// truncates, and pairs string positions with TGA cells one by one: more than 75 bonuses would push every symbol
+	// after them one cell late on city billboards. Billboards never draw bonus glyphs (and these slots do not line
+	// up with bonus art in the TGA anyway), so the group is capped at the 75-slot budget the gamefont layout is
+	// built for. See Docs/gamefont-billboard-investigation.md.
+	const int iBillboardBonusSlots = 3 * 25;
+	for (int iI = 0; iI < std::min(GC.getNumBonusInfos(), iBillboardBonusSlots); iI++)
+	// MOD - END - RI - Billboard font bonus budget
 	{
 		aacSymbols[aacSymbols.size() - 1].push_back((wchar) GC.getBonusInfo((BonusTypes) iI).getChar());
 	}
