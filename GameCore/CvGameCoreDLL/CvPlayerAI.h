@@ -574,6 +574,8 @@ public:
 	bool AI_hasBarbSiegeInProgress() const;
 	int AI_countBombardUnits(UnitAITypes eUnitAI = NO_UNITAI) const;
 	UnitTypes AI_bestBombardUnit(UnitAITypes eUnitAI, CvCity* pCity) const;
+	int AI_siegeWanted(int iAttackers, UnitTypes eSiege) const; // MOD - RI - Siege Requisition
+	int AI_countBombardUnitsMaking() const; // MOD - RI - Siege Requisition
 	int AI_colonialUrgency() const;
 	int AI_colonialAppetite() const;
 	bool AI_hasPreyCampaignRunning() const;

@@ -3577,9 +3577,28 @@ bool CvSelectionGroup::groupAttack(int iX, int iY, int iFlags, bool& bFailedAlre
 						{
 							if (iAttackOdds < GC.getSKIP_RANGE_ATTACK_MIN_BEST_ATTACK_ODDS())
 							{
+								bool bRangeStrike = false;
+
+								// MOD - START - RI - Bombard Before Range Strike
+								// Siege that can both bombard and ranged-strike (bombard, cannon, artillery) brings the city's
+								// defences down first. Striking the garrison instead spends its turn and leaves the walls up.
+								if (pDestPlot->isCity())
+								{
+									for (CLLNode<IDInfo>* pBombardNode = headUnitNode(); pBombardNode != NULL; pBombardNode = nextUnitNode(pBombardNode))
+									{
+										CvUnit* pBombardUnit = ::getUnit(pBombardNode->m_data);
+										if (pBombardUnit != NULL && pBombardUnit->canBombard(pBombardUnit->plot())
+											&& pBombardUnit->bombardTarget(pBombardUnit->plot()) == pDestPlot->getPlotCity()
+											&& pBombardUnit->bombard())
+										{
+											bRangeStrike = true; // the same re-pick of the attacker below applies
+										}
+									}
+								}
+								// MOD - END - RI - Bombard Before Range Strike
+
 								CvUnit* pBestRangedUnit = AI_getBestGroupRangeAttacker(pDestPlot);
 
-								bool bRangeStrike = false;
 								while (pBestRangedUnit != NULL && pBestRangedUnit->rangeStrike(pDestPlot->getX_INLINE(), pDestPlot->getY_INLINE()))
 								{
 									bRangeStrike = true;

@@ -39,6 +39,9 @@
 static int countCapableCityAttackers(const CvSelectionGroup* pGroup);
 // Units that can actually TAKE a city: can attack, can capture, and aren't combat-limited.
 static int countCaptureCapable(const CvSelectionGroup* pGroup);
+// MOD - RI - Siege Allowance (defined next to countCapableCityAttackers)
+static void ca_addGroupUnits(const CvSelectionGroup* pGroup, std::vector<CvUnit*>& aUnits);
+static int ca_siegeNeutralComposition(const std::vector<CvUnit*>& aUnits, const CvPlayerAI& kOwner, int& iCapable, int& iTotal);
 
 // Roles that ride an assault transport to fight. Only their cargo is held to the invasion composition floor,
 // both when boarding (AI_findTransport) and at launch (AI_assaultSeaTransport); defenders, medics and generals
@@ -3201,6 +3204,20 @@ static bool ca_aiWouldUpgrade(CvUnit* pUnit, const CvPlayerAI& kOwner)
 	return false;
 }
 
+// MOD - RI - Bombard Before Range Strike: can ANY unit of the group ranged-strike the target plot from where it
+// stands? A group's MISSION_RANGE_ATTACK fires every unit that can, but the old checks asked only the head unit,
+// which is usually melee - so siege stood idle beside a city whose walls were already down.
+static bool ca_groupCanRangeStrikeAt(const CvSelectionGroup* pGroup, const CvPlot* pTarget)
+{
+	for (CLLNode<IDInfo>* pNode = pGroup->headUnitNode(); pNode != NULL; pNode = pGroup->nextUnitNode(pNode))
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		if (pLoopUnit != NULL && pLoopUnit->canRangeStrikeAt(pLoopUnit->plot(), pTarget->getX_INLINE(), pTarget->getY_INLINE()))
+			return true;
+	}
+	return false;
+}
+
 // This function has been heavily edited by K-Mod and by BBAI
 
 void CvUnitAI::AI_attackCityMove()
@@ -3313,8 +3330,13 @@ void CvUnitAI::AI_attackCityMove()
 		{
 			iMinPercent /= 2;
 		}
-		int iCapable = countCapableCityAttackers(getGroup());
-		bCompositionOK = 100 * iCapable >= iMinPercent * getGroup()->getNumUnits();
+		// MOD - START - RI - Siege Allowance: siege within the per-stack allowance is neither capable nor junk
+		std::vector<CvUnit*> aCompUnits;
+		ca_addGroupUnits(getGroup(), aCompUnits);
+		int iCapable, iCompTotal;
+		ca_siegeNeutralComposition(aCompUnits, kOwner, iCapable, iCompTotal);
+		bCompositionOK = 100 * iCapable >= iMinPercent * iCompTotal;
+		// MOD - END - RI - Siege Allowance
 	}
 	// A stack must carry at least a couple of units that can actually capture the city (not bombard-only,
 	// not no-capture, not combat-limited), or it can grind the garrison forever and never plant a flag.
@@ -3411,6 +3433,9 @@ void CvUnitAI::AI_attackCityMove()
 					if (iEstDef > 0)
 						iReadyCompare = std::min(iReadyCompare, 100 * getGroup()->AI_sumStrength(pReadyCity->plot()) / iEstDef);
 				}
+				// MOD - RI - Collective Assault Appraisal: at the scene, readiness counts the whole force there too
+				if (stepDistance(getX_INLINE(), getY_INLINE(), pReadyCity->getX_INLINE(), pReadyCity->getY_INLINE()) <= 2)
+					iReadyCompare = std::max(iReadyCompare, AI_cityAssaultCombinedCompare(pReadyCity, 2));
 				if (3 * iReadyCompare >= 2 * GC.getBBAI_ATTACK_CITY_STACK_RATIO()) // can crack this one
 					bCanTakeSome = true;
 			}
@@ -3573,7 +3598,19 @@ void CvUnitAI::AI_attackCityMove()
 			// With iBase == 200, bombarding a defence bonus of 100% will reduce effective defence by 50%
 		}
 
-		bTargetTooStrong = iComparePostBombard < iAttackRatio;
+		// MOD - START - RI - Collective Assault Appraisal
+		// Whether to hold or pull back is a question about the whole force on the scene, not this group: after a
+		// multi-plot split each part alone reads too weak, retreats, and the combined strike never happens. So the
+		// hold/retreat/approach decisions use every ATTACK_CITY group of ours within 2 tiles of the city.
+		// The attack triggers below keep this group's own iComparePostBombard (plus the adjacent-only combined
+		// gate): only units next to the city can actually strike this turn.
+		int iCompareHold = iComparePostBombard;
+		if (!isBarbarian() && iStepDistToTarget <= 2)
+		{
+			iCompareHold = std::max(iCompareHold, AI_cityAssaultCombinedCompare(pTargetCity, 2));
+		}
+		bTargetTooStrong = iCompareHold < iAttackRatio;
+		// MOD - END - RI - Collective Assault Appraisal
 
 
 		if (pTargetCity->isBarbarian() && !isBarbarian())
@@ -3655,7 +3692,7 @@ void CvUnitAI::AI_attackCityMove()
 				// us here (AI_assaultSeaReinforce looks for exactly this: our fighters standing on enemy
 				// land), rather than sailing home to rebuild the same siege from scratch.
 				
-				if (!bReadyToAttack && !bReinforcementsInbound && 2 * iComparePostBombard < iAttackRatio
+				if (!bReadyToAttack && !bReinforcementsInbound && 2 * iCompareHold < iAttackRatio // MOD - RI - Collective Assault Appraisal
 					&& !pTargetCity->isBarbarian())
 				{
 					if (AI_moveToStagingCity())
@@ -3676,7 +3713,7 @@ void CvUnitAI::AI_attackCityMove()
 						return;
 					}
 
-					if (iAttackRatio/2 > iComparePostBombard && 4*iEnemyOffense/5 > kOwner.AI_localDefenceStrength(plot(), getTeam()))
+					if (iAttackRatio/2 > iCompareHold && 4*iEnemyOffense/5 > kOwner.AI_localDefenceStrength(plot(), getTeam())) // MOD - RI - Collective Assault Appraisal
 					{
 						// we don't have anywhere near enough attack power, and we are in serious danger. Which means we definitely shouldn't stick around
 						if ((!bReadyToAttack || bShouldRetreat) && AI_retreatToCity())
@@ -3732,7 +3769,7 @@ void CvUnitAI::AI_attackCityMove()
 					}
 
 					// MOD - START - Ranged Strike AI
-					if (canRangeStrikeAt(plot(), pTargetCity->plot()->getX_INLINE(), pTargetCity->plot()->getY_INLINE()))
+					if (ca_groupCanRangeStrikeAt(getGroup(), pTargetCity->plot())) // MOD - RI - Bombard Before Range Strike: any unit, not just the head
 					{
 						getGroup()->pushMission(MISSION_RANGE_ATTACK, pTargetCity->plot()->getX_INLINE(), pTargetCity->plot()->getY_INLINE(), 0, false, false, MISSIONAI_ASSAULT, pTargetCity->plot());
 						return;
@@ -3827,7 +3864,7 @@ void CvUnitAI::AI_attackCityMove()
 			// MOD - City Attack Stack Composition: this near-target march only checks raw strength vs the
 			// city, which lets all-junk border stacks out of the gate (the round-2 leak) -- so it also
 			// respects the composition floor now. Blocked stacks fall through to pillage/choke/retreat.
-			if (iComparePostBombard >= iAttackRatio && bCompositionOK && bHasCaptureCore)
+			if (iCompareHold >= iAttackRatio && bCompositionOK && bHasCaptureCore) // MOD - RI - Collective Assault Appraisal: approaching is not striking
 			{
 				if (AI_goToTargetCity(iMoveFlags, 4, pTargetCity))
 				{
@@ -18336,6 +18373,60 @@ static int countCapableCityAttackers(const CvSelectionGroup* pGroup)
 	return iCount;
 }
 
+// MOD - START - RI - Siege Allowance
+static void ca_addGroupUnits(const CvSelectionGroup* pGroup, std::vector<CvUnit*>& aUnits)
+{
+	for (CLLNode<IDInfo>* pNode = pGroup->headUnitNode(); pNode != NULL; pNode = pGroup->nextUnitNode(pNode))
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		if (pLoopUnit != NULL)
+			aUnits.push_back(pLoopUnit);
+	}
+}
+
+// Composition of a (prospective) city attack force for the capable-attacker floor. A stack needs its siege, but
+// siege is never a capable attacker, so counting it as junk made every rule fight the siege train: the floor
+// refused it at home and the trim stripped it out again. Siege up to the per-stack allowance (AI_siegeWanted,
+// sized on the force's other units) now counts as neither capable nor junk; siege beyond it is junk as before.
+// The first siege units in list order are the allowed ones. Returns how many siege units were allowed.
+static int ca_siegeNeutralComposition(const std::vector<CvUnit*>& aUnits, const CvPlayerAI& kOwner, int& iCapable, int& iTotal)
+{
+	int iSiege = 0;
+	int iNonSiege = 0;
+	UnitTypes eSiege = NO_UNIT;
+	for (size_t i = 0; i < aUnits.size(); i++)
+	{
+		if (aUnits[i]->bombardRate() > 0)
+		{
+			iSiege++;
+			if (eSiege == NO_UNIT)
+				eSiege = aUnits[i]->getUnitType();
+		}
+		else
+		{
+			iNonSiege++;
+		}
+	}
+	int iAllowed = std::min(iSiege, kOwner.AI_siegeWanted(iNonSiege, eSiege));
+
+	iCapable = 0;
+	iTotal = 0;
+	int iSiegeSeen = 0;
+	for (size_t i = 0; i < aUnits.size(); i++)
+	{
+		if (aUnits[i]->bombardRate() > 0 && iSiegeSeen < iAllowed)
+		{
+			iSiegeSeen++;
+			continue;
+		}
+		iTotal++;
+		if (kOwner.AI_isCapableCityAttacker(aUnits[i]->getUnitType(), aUnits[i]->area()))
+			iCapable++;
+	}
+	return iAllowed;
+}
+// MOD - END - RI - Siege Allowance
+
 // Units that can actually take a city: can attack (not onlyDefensive), can capture (not noCapture),
 // and can deliver the killing blow (combatLimit >= 100). Bombard-only artillery, siege and tanks fail.
 static int countCaptureCapable(const CvSelectionGroup* pGroup)
@@ -18372,29 +18463,28 @@ bool CvUnitAI::AI_allowCityAttackStackJoin(const CvSelectionGroup* pTargetGroup,
 		return true;
 	}
 
-	int iJoiningTotal;
-	int iJoiningCapable;
+	// MOD - START - RI - Siege Allowance: all three compositions count siege within the allowance as neutral
+	std::vector<CvUnit*> aJoining;
 	if (bMergeGroups)
-	{
-		iJoiningTotal = getGroup()->getNumUnits();
-		iJoiningCapable = countCapableCityAttackers(getGroup());
-	}
+		ca_addGroupUnits(getGroup(), aJoining);
 	else
-	{
-		iJoiningTotal = 1;
-		iJoiningCapable = kOwner.AI_isCapableCityAttacker(getUnitType(), area()) ? 1 : 0;
-	}
+		aJoining.push_back(const_cast<CvUnitAI*>(this));
+	std::vector<CvUnit*> aTarget;
+	ca_addGroupUnits(pTargetGroup, aTarget);
+	std::vector<CvUnit*> aCombined(aJoining);
+	aCombined.insert(aCombined.end(), aTarget.begin(), aTarget.end());
 
-	// Adding only capable units can never lower the ratio.
-	if (iJoiningCapable == iJoiningTotal)
+	int iJoiningTotal, iJoiningCapable, iTargetTotal, iTargetCapable, iTotal, iCapable;
+	ca_siegeNeutralComposition(aJoining, kOwner, iJoiningCapable, iJoiningTotal);
+	ca_siegeNeutralComposition(aTarget, kOwner, iTargetCapable, iTargetTotal);
+	ca_siegeNeutralComposition(aCombined, kOwner, iCapable, iTotal);
+
+	// Adding only capable units can never lower the ratio - nor can siege the combined force still has room for.
+	if (iJoiningCapable == iJoiningTotal || iTotal - iCapable <= iTargetTotal - iTargetCapable)
 	{
 		return true;
 	}
-
-	int iTargetTotal = pTargetGroup->getNumUnits();
-	int iTargetCapable = countCapableCityAttackers(pTargetGroup);
-	int iTotal = iJoiningTotal + iTargetTotal;
-	int iCapable = iJoiningCapable + iTargetCapable;
+	// MOD - END - RI - Siege Allowance
 
 	if (iTotal - iCapable <= 1)
 	{
@@ -18423,21 +18513,29 @@ void CvUnitAI::AI_trimNonCapableCityAttackers()
 	CvSelectionGroup* pGroup = getGroup();
 	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
 
-	int iTotal = pGroup->getNumUnits();
-	int iCapable = countCapableCityAttackers(pGroup);
+	// MOD - START - RI - Siege Allowance: the allowed siege is kept and left out of the ratio
+	std::vector<CvUnit*> aUnits;
+	ca_addGroupUnits(pGroup, aUnits);
+	int iTotal, iCapable;
+	int iAllowedSiege = ca_siegeNeutralComposition(aUnits, kOwner, iCapable, iTotal);
 	if (iCapable == 0)
 	{
 		return;
 	}
 
 	int iMinPercent = AI_CITY_ATTACK_STACK_MIN_CAPABLE_PERCENT;
-	CLLNode<IDInfo>* pUnitNode = pGroup->headUnitNode();
-	while (pUnitNode != NULL && 100 * iCapable < iMinPercent * iTotal)
+	int iSiegeSeen = 0;
+	for (size_t iU = 0; iU < aUnits.size() && 100 * iCapable < iMinPercent * iTotal; iU++)
 	{
-		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
-		pUnitNode = pGroup->nextUnitNode(pUnitNode);
+		CvUnit* pLoopUnit = aUnits[iU];
+		if (pLoopUnit->bombardRate() > 0 && iSiegeSeen < iAllowedSiege)
+		{
+			iSiegeSeen++; // same units ca_siegeNeutralComposition left out (first in list order)
+			continue;
+		}
+		// MOD - END - RI - Siege Allowance
 
-		if (pLoopUnit != NULL && pLoopUnit != this
+		if (pLoopUnit != this
 			&& !kOwner.AI_isCapableCityAttacker(pLoopUnit->getUnitType(), pLoopUnit->area()))
 		{
 			pLoopUnit->joinGroup(NULL);
@@ -18466,19 +18564,21 @@ static bool ca_scoreLess(const std::pair<int,CvUnit*>& a, const std::pair<int,Cv
 }
 
 // Combined post-bombard strength (as a % of the city's defence, like iComparePostBombard) of EVERY one of
-// our ATTACK_CITY groups standing on a tile adjacent to the city -- i.e. the whole force that can strike
-// this turn. This is the gate for the simultaneous multi-plot assault.
-int CvUnitAI::AI_cityAssaultCombinedCompare(const CvCity* pCity) const
+// our ATTACK_CITY groups standing within iRange tiles of the city. iRange 1 (adjacent) is the whole force that
+// can strike this turn - the gate for the simultaneous multi-plot assault. iRange 2 is the force on the scene,
+// used to appraise whether to hold or retreat (MOD - RI - Collective Assault Appraisal).
+int CvUnitAI::AI_cityAssaultCombinedCompare(const CvCity* pCity, int iRange) const
 {
 	if (pCity == NULL)
 		return 0;
 	CvPlot* pCityPlot = pCity->plot();
 	int iOur = 0;
 	std::vector<int> aSeen;
-	for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	for (int iDX = -iRange; iDX <= iRange; iDX++)
+	for (int iDY = -iRange; iDY <= iRange; iDY++)
 	{
-		CvPlot* pAdj = plotDirection(pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), (DirectionTypes)iI);
-		if (pAdj == NULL) continue;
+		CvPlot* pAdj = plotXY(pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), iDX, iDY);
+		if (pAdj == NULL || pAdj == pCityPlot) continue;
 		CLLNode<IDInfo>* pn = pAdj->headUnitNode();
 		while (pn != NULL)
 		{
@@ -18518,6 +18618,12 @@ bool CvUnitAI::AI_cityAssaultSpread(CvCity* pTargetCity, int iCap)
 	if (pTargetCity == NULL || getDomainType() != DOMAIN_LAND || iCap < 1 || pGroup->getNumUnits() <= iCap)
 		return false;
 	CvPlot* pCityPlot = pTargetCity->plot();
+
+	// MOD - RI - City Assault Spread Gate: a garrison that outnumbers our whole stack is congested at least as
+	// badly as we are, and splitting only hands it smaller targets - in both test saves the split halves fell
+	// below the ratio and retreated. Keep the stack whole against a bigger garrison.
+	if (pCityPlot->getNumVisibleEnemyDefenders(this) > pGroup->getNumUnits())
+		return false;
 
 	// first congestion level = smallest sub-stack worth splitting off (dynamic, per-team)
 	int iMinSub = RI_congestionOnset(getTeam(), false);
@@ -18617,6 +18723,41 @@ bool CvUnitAI::AI_cityAssaultCoAttack()
 	}
 	if (pCity == NULL)
 		return false; // city taken / gone -> resume normal behaviour
+
+	// MOD - START - RI - City Assault Spread Release
+	// The combined strike needs the gate stack we were split from. If no ATTACK_CITY group of ours other than a
+	// spread sub-stack is still within 2 tiles of the city (the gate may sit 2 out), it has withdrawn or died, and
+	// holding here only bleeds us out at the walls. Drop the reservation and let normal behaviour take over.
+	bool bSpearhead = false;
+	for (int iDX = -2; iDX <= 2 && !bSpearhead; iDX++)
+	{
+		for (int iDY = -2; iDY <= 2 && !bSpearhead; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(pCity->getX_INLINE(), pCity->getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL)
+				continue;
+			for (CLLNode<IDInfo>* pNode = pLoopPlot->headUnitNode(); pNode != NULL && !bSpearhead; pNode = pLoopPlot->nextUnitNode(pNode))
+			{
+				CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+				if (pLoopUnit == NULL || pLoopUnit->getTeam() != getTeam())
+					continue;
+				CvSelectionGroup* pLoopGroup = pLoopUnit->getGroup();
+				if (pLoopGroup == pGroup || pLoopGroup->getHeadUnit() == NULL)
+					continue;
+				if (pLoopGroup->getHeadUnit()->AI_getUnitAIType() == UNITAI_ATTACK_CITY
+					&& pLoopGroup->AI_getMissionAIType() != MISSIONAI_REINFORCE)
+				{
+					bSpearhead = true;
+				}
+			}
+		}
+	}
+	if (!bSpearhead)
+	{
+		pGroup->AI_setMissionAI(NO_MISSIONAI, NULL, NULL);
+		return false;
+	}
+	// MOD - END - RI - City Assault Spread Release
 
 	if (!atPlot(pTile))
 	{
@@ -18907,10 +19048,20 @@ bool CvUnitAI::AI_bombardCity()
 		}
 	}
 
-	if (!canBombard(plot()))
+	// MOD - START - RI - Bombard Before Range Strike: any unit in the stack can bombard, not only the head
+	// (the head is often a melee unit, which made the whole siege train skip bombarding)
+	CvUnit* pBombarder = NULL;
+	for (CLLNode<IDInfo>* pNode = getGroup()->headUnitNode(); pNode != NULL && pBombarder == NULL; pNode = getGroup()->nextUnitNode(pNode))
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		if (pLoopUnit != NULL && pLoopUnit->canBombard(plot()))
+			pBombarder = pLoopUnit;
+	}
+	if (pBombarder == NULL)
 		return false;
 
-	CvCity* pBombardCity = bombardTarget(plot());
+	CvCity* pBombardCity = pBombarder->bombardTarget(plot());
+	// MOD - END - RI - Bombard Before Range Strike
 
 	FAssertMsg(pBombardCity != NULL, "BombardCity is not assigned a valid value");
 
@@ -19244,7 +19395,7 @@ bool CvUnitAI::AI_rangeAttackCity()
 	if (pTargetCityPlot == NULL)
 		return false;
 
-	if (!canRangeStrikeAt(plot(), pTargetCityPlot->getX_INLINE(), pTargetCityPlot->getY_INLINE()))
+	if (!ca_groupCanRangeStrikeAt(getGroup(), pTargetCityPlot)) // MOD - RI - Bombard Before Range Strike: any unit, not just the head
 		return false;
 
 	int iAttackOdds = getGroup()->AI_attackOdds(pTargetCityPlot, true);
@@ -19255,6 +19406,19 @@ bool CvUnitAI::AI_rangeAttackCity()
 		if( gUnitLogLevel > 2 ) logBBAI("      Stack skipping range attack of %S with compare %d, starting odds %d, threshold %d", pTargetCityPlot->getPlotCity()->getName().GetCString(), iStackComparison, iAttackOdds);
 		return false;
 	}
+
+	// MOD - START - RI - Bombard Before Range Strike: while any of our siege can still bring this city's
+	// defences down, do that instead - MISSION_RANGE_ATTACK would spend those same units on the garrison.
+	for (CLLNode<IDInfo>* pNode = getGroup()->headUnitNode(); pNode != NULL; pNode = getGroup()->nextUnitNode(pNode))
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		if (pLoopUnit != NULL && pLoopUnit->canBombard(plot()) && pLoopUnit->bombardTarget(plot()) == pTargetCityPlot->getPlotCity())
+		{
+			getGroup()->pushMission(MISSION_BOMBARD, -1, -1, 0, false, false, MISSIONAI_ASSAULT, pTargetCityPlot);
+			return true;
+		}
+	}
+	// MOD - END - RI - Bombard Before Range Strike
 
 	getGroup()->pushMission(MISSION_RANGE_ATTACK, pTargetCityPlot->getX_INLINE(), pTargetCityPlot->getY_INLINE(), 0, false, false, MISSIONAI_ASSAULT, pTargetCityPlot);
 

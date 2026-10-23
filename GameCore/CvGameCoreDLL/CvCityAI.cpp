@@ -1456,18 +1456,16 @@ void CvCityAI::AI_chooseProduction()
 		// conditions; test them independently. (AI_bestUnitAI picks the highest-VALUED city attacker, and a
 		// tercio always beats a bombard on that scale - siege never wins a general contest of values.)
 		
-		int iWantSiege = iWantTroops / std::max(1, AI_COLONIAL_ATTACKERS_PER_SIEGE);
-		
 		// Conquest frontiers gate the ARMY exactly as they already gate the hulls above. Keying the army on
 		// iCrewableShips alone was self-perpetuating: hulls built while frontiers existed keep that count
 		// positive forever, so once the last prey city fell the civ went on raising invasion troops for a
-		// war that no longer had anywhere to happen. 
-		
-		if (iConquestFrontiers > 0 && iCrewableShips > 0 && kPlayer.AI_countBombardUnits(UNITAI_ATTACK_CITY) < iWantSiege)
+		// war that no longer had anywhere to happen.
+
+		// MOD - RI - Siege Requisition: how many depends on the kind of siege we'd build (AI_siegeWanted).
+		UnitTypes eSiege = (iConquestFrontiers > 0 && iCrewableShips > 0) ? kPlayer.AI_bestBombardUnit(UNITAI_ATTACK_CITY, this) : NO_UNIT;
+		if (eSiege != NO_UNIT && kPlayer.AI_countBombardUnits(UNITAI_ATTACK_CITY) + kPlayer.AI_countBombardUnitsMaking() < kPlayer.AI_siegeWanted(iWantTroops, eSiege))
 		{
-			UnitTypes eSiege = kPlayer.AI_bestBombardUnit(UNITAI_ATTACK_CITY, this);
-			if (eSiege != NO_UNIT
-				&& GC.getGameINLINE().getSorenRandNum(100, "AI colonial siege") < iColonialOdds
+			if (GC.getGameINLINE().getSorenRandNum(100, "AI colonial siege") < iColonialOdds
 				&& AI_chooseUnit(eSiege, UNITAI_ATTACK_CITY))
 			{
 				if (gCityLogLevel >= 2) logBBAI("      City %S builds colonial siege", getName().GetCString());
@@ -2747,6 +2745,31 @@ void CvCityAI::AI_chooseProduction()
 	} */
 
 	// Assault case now completely handled above
+
+	// MOD - START - RI - Siege Requisition
+	// The land-war siege train, asked for BY NAME and outside the unit-spending gate below - the land twin of the
+	// colonial requisition above. A civ fielding a big, aging army sits over its unit budget, so the gate stays
+	// shut for good and nothing ever asks for a city attacker; its stacks then reach enemy walls with no siege,
+	// can't crack them, and stand idle. The wanted count is small and bounded (AI_siegeWanted), so bypassing the
+	// budget can only add a siege train, never a new army.
+	if (bLandWar && !bAssault && !bFinancialTrouble && !isBarbarian())
+	{
+		UnitTypes eSiege = kPlayer.AI_bestBombardUnit(UNITAI_ATTACK_CITY, this);
+		if (eSiege != NO_UNIT)
+		{
+			int iSiege = kPlayer.AI_countBombardUnits(UNITAI_ATTACK_CITY);
+			int iAttackers = kPlayer.AI_getNumAIUnits(UNITAI_ATTACK_CITY) - iSiege;
+			if (iSiege + kPlayer.AI_countBombardUnitsMaking() < kPlayer.AI_siegeWanted(iAttackers, eSiege)
+				&& GC.getGameINLINE().getSorenRandNum(100, "AI land war siege") < iBuildUnitProb
+				&& AI_chooseUnit(eSiege, UNITAI_ATTACK_CITY))
+			{
+				if (gCityLogLevel >= 2) logBBAI("      City %S builds land war siege", getName().GetCString());
+				return;
+			}
+		}
+	}
+	// MOD - END - RI - Siege Requisition
+
 	if (!bAssault && (!bImportantCity || bDefenseWar) && (iUnitSpending < iMaxUnitSpending))
 	{
 		if (!bFinancialTrouble && (bLandWar || (bDagger && !bGetBetterUnits)))

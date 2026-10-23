@@ -91,7 +91,11 @@
 #define AI_COLONIAL_PUSH_PERCENT				(150)
 #define AI_COLONIAL_MAX_SETTLER_TRANSPORTS		(4)
 #define AI_COLONIAL_TROOPS_PER_ASSAULT_SHIP		(2)
-#define AI_COLONIAL_ATTACKERS_PER_SIEGE			(3)
+// MOD - START - RI - Siege Requisition: how much siege to ask for, by kind (see CvPlayerAI::AI_siegeWanted)
+#define AI_ATTACKERS_PER_RANGED_SIEGE			(3)		// ranged-strike siege (bombard and later) fights, so it scales with the army
+#define AI_SIEGE_PER_STACK						(4)		// bombard-only siege (catapult, trebuchet) only brings walls down
+#define AI_ATTACKERS_PER_STACK					(16)	// attackers counted as one doomstack for the bombard-only cap
+// MOD - END - RI - Siege Requisition
 #define AI_COLONIAL_MIN_SITE_VALUE				(800)
 #define AI_COLONIAL_MIN_ASSAULT_STACK			(4)
 #define AI_COLONIAL_RAZE_DISCOURAGEMENT			(100)

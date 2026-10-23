@@ -29964,6 +29964,13 @@ int CvPlayerAI::AI_bestCityUnitAIValue(UnitAITypes eUnitAI, CvCity* pCity, UnitT
 				// setting the bar (they can't take the city, so they shouldn't define the best attacker).
 				if (bAttackerOnly && GC.getUnitInfo(eLoopUnit).isOnlyDefensive())
 					continue;
+				// MOD - START - RI - City Attack Capable Bar: nor do units that can't take the city (no capture,
+				// or combat-limited). RI's medieval siege (catapult, trebuchet) is not onlyDefensive, and its value is
+				// mostly the bombard-scarcity boost - up to 5x when we own no siege - so it set the bar and turned a
+				// siege-less army entirely "non-capable": the composition floor then never let it launch.
+				if (bAttackerOnly && (GC.getUnitInfo(eLoopUnit).isNoCapture() || GC.getUnitInfo(eLoopUnit).getCombatLimit() < 100))
+					continue;
+				// MOD - END - RI - City Attack Capable Bar
 				if (NULL == pCity ? (!isLimitedUnitClass((UnitClassTypes)iI) && canTrain(eLoopUnit)) : pCity->canTrain(eLoopUnit))
 				{
 					iValue = AI_unitValue(eLoopUnit, eUnitAI, (pCity == NULL) ? NULL : pCity->area());
@@ -30260,6 +30267,43 @@ UnitTypes CvPlayerAI::AI_bestBombardUnit(UnitAITypes eUnitAI, CvCity* pCity) con
 	return eBest;
 }
 // MOD - END - RI - Island Foothold AI
+
+// MOD - START - RI - Siege Requisition
+// How many siege units a force of iAttackers city attackers should carry, given the siege unit we would build.
+// Siege that can ranged-strike (bombard and every gunpowder piece after it) is a real combat unit, so it scales
+// with the army. Bombard-only siege (catapult, trebuchet) does nothing but bring the walls down, which a few
+// per doomstack already do - more is dead weight.
+int CvPlayerAI::AI_siegeWanted(int iAttackers, UnitTypes eSiege) const
+{
+	if (eSiege == NO_UNIT || iAttackers <= 0)
+		return 0;
+
+	const CvUnitInfo& kSiege = GC.getUnitInfo(eSiege);
+	if (kSiege.getAirRange() > 0 && kSiege.getAirCombat() > 0) // matches CvUnit::isRangeStrikeCapable
+		return iAttackers / std::max(1, AI_ATTACKERS_PER_RANGED_SIEGE);
+
+	int iStacks = std::max(1, iAttackers / std::max(1, AI_ATTACKERS_PER_STACK));
+	return AI_SIEGE_PER_STACK * iStacks;
+}
+
+// Land siege units currently queued in our cities. The requisitions count these toward the wanted number, or
+// several cities choosing production in the same turn each see the shortfall and all queue one.
+int CvPlayerAI::AI_countBombardUnitsMaking() const
+{
+	int iCount = 0;
+	for (int iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
+	{
+		UnitTypes eLoopUnit = (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(iI);
+		if (eLoopUnit != NO_UNIT
+			&& GC.getUnitInfo(eLoopUnit).getDomainType() == DOMAIN_LAND
+			&& GC.getUnitInfo(eLoopUnit).getBombardRate() > 0)
+		{
+			iCount += getUnitClassMaking((UnitClassTypes)iI);
+		}
+	}
+	return iCount;
+}
+// MOD - END - RI - Siege Requisition
 
 int CvPlayerAI::AI_calculateTotalBombard(DomainTypes eDomain) const
 {
