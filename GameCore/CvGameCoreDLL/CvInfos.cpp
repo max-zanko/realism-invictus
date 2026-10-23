@@ -8548,6 +8548,7 @@ m_iWonderCostModifier(0),
 m_iWorkerSpeedModifier(0),
 m_iImprovementUpgradeRateModifier(0),
 m_iMilitaryProductionModifier(0),
+m_iProjectProductionModifier(0), // MOD - RI - Religion Rework
 m_iBaseFreeUnits(0),
 m_iBaseFreeMilitaryUnits(0),
 m_iFreeUnitsPopulationPercent(0),
@@ -8819,6 +8820,13 @@ int CvCivicInfo::getMilitaryProductionModifier() const
 {
 	return m_iMilitaryProductionModifier;
 }
+
+// MOD - START - RI - Religion Rework
+int CvCivicInfo::getProjectProductionModifier() const
+{
+	return m_iProjectProductionModifier;
+}
+// MOD - END - RI - Religion Rework
 
 int CvCivicInfo::getBaseFreeUnits() const
 {
@@ -9947,6 +9955,7 @@ bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iWorkerSpeedModifier, "iWorkerSpeedModifier");
 	pXML->GetChildXmlValByName(&m_iImprovementUpgradeRateModifier, "iImprovementUpgradeRateModifier");
 	pXML->GetChildXmlValByName(&m_iMilitaryProductionModifier, "iMilitaryProductionModifier");
+	pXML->GetChildXmlValByName(&m_iProjectProductionModifier, "iProjectProductionModifier"); // MOD - RI - Religion Rework
 	pXML->GetChildXmlValByName(&m_iBaseFreeUnits, "iBaseFreeUnits");
 	pXML->GetChildXmlValByName(&m_iBaseFreeMilitaryUnits, "iBaseFreeMilitaryUnits");
 	pXML->GetChildXmlValByName(&m_iFreeUnitsPopulationPercent, "iFreeUnitsPopulationPercent");
@@ -10951,6 +10960,7 @@ m_bNoVassalUpkeep(false),
 m_iWarWearinessModifier(0),
 m_iGlobalWarWearinessModifier(0),
 m_iEnemyWarWearinessModifier(0),
+m_iConscriptAngerModifier(0), // MOD - RI - Religion Rework
 // MOD - START - Wartime Conscription
 m_iWarConscript(0),
 m_iGlobalWarConscript(0),
@@ -11875,6 +11885,13 @@ int CvBuildingInfo::getEnemyWarWearinessModifier() const
 {
 	return m_iEnemyWarWearinessModifier;
 }
+
+// MOD - START - RI - Religion Rework
+int CvBuildingInfo::getConscriptAngerModifier() const
+{
+	return m_iConscriptAngerModifier;
+}
+// MOD - END - RI - Religion Rework
 
 // MOD - START - Wartime Conscription
 int CvBuildingInfo::getWarConscript() const
@@ -15221,6 +15238,7 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iWarWearinessModifier, "iWarWearinessModifier");
 	pXML->GetChildXmlValByName(&m_iGlobalWarWearinessModifier, "iGlobalWarWearinessModifier");
 	pXML->GetChildXmlValByName(&m_iEnemyWarWearinessModifier, "iEnemyWarWearinessModifier");
+	pXML->GetChildXmlValByName(&m_iConscriptAngerModifier, "iConscriptAngerModifier"); // MOD - RI - Religion Rework
 	// MOD - START - Wartime Conscription
 	pXML->GetChildXmlValByName(&m_iWarConscript, "iWarConscript");
 	pXML->GetChildXmlValByName(&m_iGlobalWarConscript, "iGlobalWarConscript");

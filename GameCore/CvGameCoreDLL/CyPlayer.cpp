@@ -1965,6 +1965,11 @@ int CyPlayer::getReligionProjectedZeal(int /*ReligionTypes*/ eReligion)
 {
 	return m_pPlayer ? m_pPlayer->getReligionProjectedZeal((ReligionTypes)eReligion) : 0;
 }
+
+int CyPlayer::getReligionProjectedDevotion(int /*ReligionTypes*/ eReligion)
+{
+	return m_pPlayer ? m_pPlayer->getReligionProjectedDevotion((ReligionTypes)eReligion) : 0;
+}
 // MOD - END - RI - Religion Rework
 
 int CyPlayer::countTotalHasReligion()

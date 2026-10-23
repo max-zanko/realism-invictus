@@ -2302,6 +2302,18 @@
 		<Italian>Quando &#232; selezionato, nella Schermata Cittadina viene visualizzato un contatore dei turni di Infelicit&#224; da sacrifici.</Italian>
 		<Spanish>Si est&#225; activa, muestra un contador de infelicidad en la pantalla de la ciudad.</Spanish>
 	</TEXT>
+	<!-- MOD - START - RI - Tooltip Reasons -->
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_CITYSCREEN__TOOLTIPREASONS_TEXT</Tag>
+		<English>Tooltip Reasons</English>
+		<German>Ursachen in Tooltips</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_CITYSCREEN__TOOLTIPREASONS_HOVER</Tag>
+		<English>When checked, each line of the city happiness and health tooltips shows its actual cause in grey after the flavour text.</English>
+		<German>Zeigt in den Tooltips f&#252;r Zufriedenheit und Gesundheit hinter jedem Flavourtext grau die tats&#228;chliche Ursache an.</German>
+	</TEXT>
+	<!-- MOD - END - RI - Tooltip Reasons -->
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_CITYSCREEN__ONLYPRESENTRELIGIONS_TEXT</Tag>
 		<English>Only Present Religions</English>

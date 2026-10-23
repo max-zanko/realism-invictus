@@ -340,6 +340,9 @@ public:
 	int /*TeamTypes*/getTeam();
 	int /*PlayerTypes*/getPreviousOwner();
 	int /*PlayerTypes*/getOriginalOwner();
+	// MOD - START - RI - Barbarian City Renaming
+	bool isRenameableBarbarianCity();
+	// MOD - END - RI - Barbarian City Renaming
 	int /*CultureLevelTypes*/ getCultureLevel();
 	int getCultureThreshold();
 	int getSeaPlotYield(int /*YieldTypes*/ eIndex);

@@ -712,6 +712,11 @@
 		<German>+%d1_Change[ICON_UNHAPPY]: "Wir lehnen es ab, von einer fremden Kultur beherrscht zu werden."</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_HAPPY_FEATURES</Tag>
+		<English>+%d1_Change[ICON_HAPPY]: "We love our surroundings!"</English>
+		<German>+%d1_Change[ICON_HAPPY]: "Wir lieben unsere Umgebung!"</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_AVAILABLE</Tag>
 		<English>available</English>
 		<German>verf&#252;gbar</German>
@@ -912,8 +917,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_FREE_BARBARIAN_WIN</Tag>
-		<English>Your %s1_UnitName has miraculously prevailed over a %s3_owner_adjective %s2_EnUName!</English>
-		<German>Eure Einheit %s1_UnitName hat sich wie durch ein Wunder gegen ein %s2_EnUName (%s3_owner_adjective) durchgesetzt!</German>
+		<English>Your %s1_UnitName has miraculously prevailed over a %s3_owner_adjective %s2_EnUName (free defensive win against barbarians)!</English>
+		<German>Eure Einheit %s1_UnitName hat sich wie durch ein Wunder gegen ein %s2_EnUName (%s3_owner_adjective) durchgesetzt (kostenloser Verteidigungssieg gegen Barbaren)!</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_MISC_GP_BORN</Tag>
@@ -1601,4 +1606,261 @@
 		<Spanish>No se ha descubierto ninguna fuente%s1_Adjective de [COLOR_HIGHLIGHT_TEXT]%s2_BonusName[COLOR_REVERT].</Spanish>
 	</TEXT>
 	<!-- MOD - END - RI - advc.004r - Report neutral resources -->
+	<!-- MOD - START - RI - UI scaling: short month names for the XL clock -->
+	<TEXT>
+		<Tag>TXT_KEY_MONTH_JANUARY_SHORT</Tag>
+		<English>Jan</English>
+		<French>Jan</French>
+		<German>Jan</German>
+		<Italian>Gen</Italian>
+		<Spanish>Ene</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MONTH_FEBRUARY_SHORT</Tag>
+		<English>Feb</English>
+		<French>F&#233;v</French>
+		<German>Feb</German>
+		<Italian>Feb</Italian>
+		<Spanish>Feb</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MONTH_MARCH_SHORT</Tag>
+		<English>Mar</English>
+		<French>Mar</French>
+		<German>M&#228;r</German>
+		<Italian>Mar</Italian>
+		<Spanish>Mar</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MONTH_APRIL_SHORT</Tag>
+		<English>Apr</English>
+		<French>Avr</French>
+		<German>Apr</German>
+		<Italian>Apr</Italian>
+		<Spanish>Abr</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MONTH_MAY_SHORT</Tag>
+		<English>May</English>
+		<French>Mai</French>
+		<German>Mai</German>
+		<Italian>Mag</Italian>
+		<Spanish>May</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MONTH_JUNE_SHORT</Tag>
+		<English>Jun</English>
+		<French>Jun</French>
+		<German>Jun</German>
+		<Italian>Giu</Italian>
+		<Spanish>Jun</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MONTH_JULY_SHORT</Tag>
+		<English>Jul</English>
+		<French>Jul</French>
+		<German>Jul</German>
+		<Italian>Lug</Italian>
+		<Spanish>Jul</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MONTH_AUGUST_SHORT</Tag>
+		<English>Aug</English>
+		<French>Ao&#251;</French>
+		<German>Aug</German>
+		<Italian>Ago</Italian>
+		<Spanish>Ago</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MONTH_SEPTEMBER_SHORT</Tag>
+		<English>Sep</English>
+		<French>Sep</French>
+		<German>Sep</German>
+		<Italian>Set</Italian>
+		<Spanish>Sep</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MONTH_OCTOBER_SHORT</Tag>
+		<English>Oct</English>
+		<French>Oct</French>
+		<German>Okt</German>
+		<Italian>Ott</Italian>
+		<Spanish>Oct</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MONTH_NOVEMBER_SHORT</Tag>
+		<English>Nov</English>
+		<French>Nov</French>
+		<German>Nov</German>
+		<Italian>Nov</Italian>
+		<Spanish>Nov</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MONTH_DECEMBER_SHORT</Tag>
+		<English>Dec</English>
+		<French>D&#233;c</French>
+		<German>Dez</German>
+		<Italian>Dic</Italian>
+		<Spanish>Dic</Spanish>
+	</TEXT>
+	<!-- MOD - END - RI - UI scaling: short month names for the XL clock -->
+	<!-- MOD - START - RI - Tooltip Reasons: grey cause appended to each happiness/health line -->
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_RESISTANCE</Tag>
+		<English>(City in resistance after capture)</English>
+		<German>(Stadt nach Eroberung im Widerstand)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_POPULATION</Tag>
+		<English>(Population)</English>
+		<German>(Bev&#246;lkerung)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_NO_MILITARY</Tag>
+		<English>(No military unit in the city)</English>
+		<German>(Keine Milit&#228;reinheit in der Stadt)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_FOREIGN_CULTURE</Tag>
+		<English>(Foreign culture in the city)</English>
+		<German>(Fremde Kultur in der Stadt)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_RELIGION_WAR</Tag>
+		<English>(War with a civilization whose state religion is present here)</English>
+		<German>(Krieg mit einer Zivilisation, deren Staatsreligion hier vertreten ist)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_HURRY</Tag>
+		<English>(Hurried production)</English>
+		<German>(Beschleunigte Produktion)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_DRAFT</Tag>
+		<English>(Drafted units)</English>
+		<German>(Eingezogene Einheiten)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_DEFY_RESOLUTION</Tag>
+		<English>(Defied a resolution)</English>
+		<German>(Missachtete Resolution)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_WAR_WEARINESS</Tag>
+		<English>(War weariness)</English>
+		<German>(Kriegsm&#252;digkeit)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_VASSAL</Tag>
+		<English>(Being a vassal)</English>
+		<German>(Vasallenstatus)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_VASSALS</Tag>
+		<English>(Your vassals)</English>
+		<German>(Ihre Vasallen)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ESPIONAGE</Tag>
+		<English>(Enemy espionage)</English>
+		<German>(Feindliche Spionage)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_CIVIC_DEMAND</Tag>
+		<English>(Adopted by other civilizations)</English>
+		<German>(Von anderen Zivilisationen eingef&#252;hrt)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_LARGEST_CITY</Tag>
+		<English>(One of your largest cities, from civics)</English>
+		<German>(Eine Ihrer gr&#246;&#223;ten St&#228;dte, durch Staatsformen)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_MILITARY_UNITS</Tag>
+		<English>(Military units in the city, from civics)</English>
+		<German>(Milit&#228;reinheiten in der Stadt, durch Staatsformen)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_STATE_RELIGION_BUILDINGS</Tag>
+		<English>(State religion buildings)</English>
+		<German>(Geb&#228;ude der Staatsreligion)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_BUILDINGS_CITY</Tag>
+		<English>(Buildings in this city)</English>
+		<German>(Geb&#228;ude in dieser Stadt)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_BUILDINGS_AREA</Tag>
+		<English>(Buildings on this continent)</English>
+		<German>(Geb&#228;ude auf diesem Kontinent)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_BUILDINGS_EMPIRE</Tag>
+		<English>(Empire-wide building effects)</English>
+		<German>(Reichsweite Geb&#228;udeeffekte)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_FEATURES</Tag>
+		<English>(Terrain features)</English>
+		<German>(Gel&#228;ndemerkmale)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_RESOURCES</Tag>
+		<English>(Resources)</English>
+		<German>(Ressourcen)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_RELIGIONS</Tag>
+		<English>(Religions in the city, from civics)</English>
+		<German>(Religionen in der Stadt, durch Staatsformen)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_COMMERCE_SLIDER</Tag>
+		<English>(Commerce slider, from buildings)</English>
+		<German>(Handelsregler, durch Geb&#228;ude)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_EXTRA_HAPPY</Tag>
+		<English>(Traits, civics, techs, events)</English>
+		<German>(Eigenschaften, Staatsformen, Technologien, Ereignisse)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_EXTRA_HEALTH_CIV</Tag>
+		<English>(Traits, civics, techs, projects, events)</English>
+		<German>(Eigenschaften, Staatsformen, Technologien, Projekte, Ereignisse)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_EVENTS</Tag>
+		<English>(Events)</English>
+		<German>(Ereignisse)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_RECENT_EVENT</Tag>
+		<English>(Recent event)</English>
+		<German>(K&#252;rzliches Ereignis)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_DIFFICULTY</Tag>
+		<English>(Difficulty level)</English>
+		<German>(Schwierigkeitsgrad)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ERAS</Tag>
+		<English>(Eras reached)</English>
+		<German>(Erreichte Zeitalter)</German>
+	</TEXT>
+	<!-- MOD - END - RI - Tooltip Reasons -->
+	<!-- MOD - START - RI - Barbarian City Renaming -->
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_KEEP_CAPTURED_CITY_NAME</Tag>
+		<English>Keep the city and its traditional name, %s1.</English>
+		<German>Die Stadt behalten, mitsamt ihrem traditionellen Namen %s1.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_KEEP_FLIPPED_CITY_NAME</Tag>
+		<English>Accept the city and keep its traditional name, %s1.</English>
+		<German>Die Stadt annehmen und ihren traditionellen Namen %s1 beibehalten.</German>
+	</TEXT>
+	<!-- MOD - END - RI - Barbarian City Renaming -->
 </Civ4GameText>

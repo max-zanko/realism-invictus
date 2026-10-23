@@ -495,6 +495,7 @@ public:
 	int getSecularization() const;
 	int getSecularizationZealPercent() const;
 	int getShrineZealPercent(int iZeal) const; // MOD - RI - Religion Rework: how shrine income follows its owner's Zeal
+	int getReligionFollowingPressurePercent(ReligionTypes eReligion) const; // MOD - RI - Religion Rework: % of its pressure a widely followed faith keeps
 	void updateSecularization();
 	// MOD - END - RI - Religion Rework
 

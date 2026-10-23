@@ -327,6 +327,9 @@ void CyCityPythonInterface1(python::class_<CyCity>& x)
 		.def("getTeam", &CyCity::getTeam, "int /*TeamTypes*/ ()")
 		.def("getPreviousOwner", &CyCity::getPreviousOwner, "int /*PlayerTypes*/ ()")
 		.def("getOriginalOwner", &CyCity::getOriginalOwner, "int /*PlayerTypes*/ ()")
+		// MOD - START - RI - Barbarian City Renaming
+		.def("isRenameableBarbarianCity", &CyCity::isRenameableBarbarianCity, "bool () - spawned barbarian city just taken from the barbarians, awaiting its naming choice")
+		// MOD - END - RI - Barbarian City Renaming
 		.def("getCultureLevel", &CyCity::getCultureLevel, "int /*CultureLevelTypes*/ ()")
 		.def("getCultureThreshold", &CyCity::getCultureThreshold)
 		.def("getSeaPlotYield", &CyCity::getSeaPlotYield, "int (int /*YieldTypes*/) - total YieldType for water plots")

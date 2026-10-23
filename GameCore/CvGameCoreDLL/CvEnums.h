@@ -1245,6 +1245,9 @@ enum TaskTypes				// Exposed to Python
 	// MOD - START - RI - Avoid Epidemics Limit
 	TASK_SET_ACCEPTABLE_EPIDEMIC_PERCENT,
 	// MOD - END - RI - Avoid Epidemics Limit
+	// MOD - START - RI - Barbarian City Renaming
+	TASK_NAME_ACQUIRED_CITY,
+	// MOD - END - RI - Barbarian City Renaming
 
 #ifdef _USRDLL
 	NUM_TASK_TYPES

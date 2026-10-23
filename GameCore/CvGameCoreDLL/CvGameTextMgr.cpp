@@ -9684,6 +9684,14 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 		szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_MILITARY_PRODUCTION", kCivic.getMilitaryProductionModifier()));
 	}
 
+	// MOD - START - RI - Religion Rework
+	if (kCivic.getProjectProductionModifier() != 0)
+	{
+		szHelpText.append(NEWLINE);
+		szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_PROJECT_PRODUCTION", kCivic.getProjectProductionModifier()));
+	}
+	// MOD - END - RI - Religion Rework
+
 	//	Free units population percent
 	if ((kCivic.getBaseFreeUnits() != 0) || (kCivic.getFreeUnitsPopulationPercent() != 0))
 	{
@@ -12370,6 +12378,15 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool
 				szBuffer.append(ENDCOLR);
 			// K-Mod end
 		}
+
+		// MOD - START - RI - Spent First-Discovery Bonus
+		// Built out: the tech tree marks the icon. Not from the main-menu pedia (no running game).
+		if (GC.getGameINLINE().isFinalInitialized() && GC.getGameINLINE().isUnitClassMaxedOut(eUnitClass))
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_UNIT_WORLD_UNIT_ALREADY_BUILT"));
+		}
+		// MOD - END - RI - Spent First-Discovery Bonus
 	}
 
 	if (isTeamUnitClass(eUnitClass))
@@ -13501,6 +13518,15 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 				szBuffer.append(NEWLINE);
 				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_WORLD_WONDER_LEFT", (GC.getBuildingClassInfo((BuildingClassTypes) kBuilding.getBuildingClassType()).getMaxGlobalInstances() - GC.getGameINLINE().getBuildingClassCreatedCount((BuildingClassTypes)(kBuilding.getBuildingClassType())) - GET_TEAM(GET_PLAYER(ePlayer).getTeam()).getBuildingClassMaking((BuildingClassTypes)(kBuilding.getBuildingClassType())))));
 			}
+
+			// MOD - START - RI - Spent First-Discovery Bonus
+			// Built out: the tech tree greys the icon. Not from the main-menu pedia (no running game).
+			if (GC.getGameINLINE().isFinalInitialized() && GC.getGameINLINE().isBuildingClassMaxedOut((BuildingClassTypes)kBuilding.getBuildingClassType()))
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_WONDER_ALREADY_BUILT"));
+			}
+			// MOD - END - RI - Spent First-Discovery Bonus
 		}
 
 		if (isTeamWonderClass((BuildingClassTypes)(kBuilding.getBuildingClassType())))
@@ -13541,7 +13567,17 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 		{
 			iMaxGold = iMaxGold * (100 + GET_PLAYER(ePlayer).getStateReligionHolyCityCommerceModifier()) / 100;
 		}
-		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_GOLD_PER_GLOBAL", iMaxGold));
+		// MOD - START - RI - Religion Rework: the ceiling scales with the owner's Zeal, as getShrineCommerce does
+		if (ePlayer != NO_PLAYER)
+		{
+			iMaxGold = iMaxGold * GC.getGameINLINE().getShrineZealPercent(GET_PLAYER(ePlayer).getReligionProjectedZeal(eGlobalReligion)) / 100;
+			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_GOLD_PER_GLOBAL_ZEAL", iMaxGold));
+		}
+		else
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_GOLD_PER_GLOBAL", iMaxGold));
+		}
+		// MOD - END - RI - Religion Rework
 		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_RELIGION_PERCENTAGE_WITH", GC.getReligionInfo(eGlobalReligion).getChar()));
 
 		// MOD - START - RI - Theocracy Shrine Gold Help
@@ -14042,6 +14078,21 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_WAR_WEAR_MOD", kBuilding.getWarWearinessModifier()));
 	}
+
+	// MOD - START - RI - Religion Rework
+	if (kBuilding.getConscriptAngerModifier() != 0)
+	{
+		szBuffer.append(NEWLINE);
+		if (kBuilding.getConscriptAngerModifier() <= -100)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_CONSCRIPT_ANGER_NONE"));
+		}
+		else
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_CONSCRIPT_ANGER_MOD", kBuilding.getConscriptAngerModifier()));
+		}
+	}
+	// MOD - END - RI - Religion Rework
 
 	if (kBuilding.getGlobalWarWearinessModifier() != 0)
 	{
@@ -16104,6 +16155,15 @@ void CvGameTextMgr::setProjectHelp(CvWStringBuffer &szBuffer, ProjectTypes eProj
 			{
 				szBuffer.append(gDLL->getText("TXT_KEY_PROJECT_WORLD_NUM_LEFT", (kProject.getMaxGlobalInstances() - GC.getGameINLINE().getProjectCreatedCount(eProject) - GET_TEAM(GET_PLAYER(ePlayer).getTeam()).getProjectMaking(eProject))));
 			}
+
+			// MOD - START - RI - Spent First-Discovery Bonus
+			// Built out: the tech tree greys the icon. Not from the main-menu pedia (no running game).
+			if (GC.getGameINLINE().isFinalInitialized() && GC.getGameINLINE().isProjectMaxedOut(eProject))
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_PROJECT_ALREADY_BUILT"));
+			}
+			// MOD - END - RI - Spent First-Discovery Bonus
 		}
 
 		if (isTeamProject(eProject))
@@ -16381,8 +16441,24 @@ void CvGameTextMgr::setProcessHelp(CvWStringBuffer &szBuffer, ProcessTypes eProc
 	}
 }
 
+// MOD - START - RI - Tooltip Reasons
+// Appends the mechanical cause of a happiness/health line, in grey, after its flavour text
+static void appendTipReason(CvWStringBuffer& szBuffer, bool bShow, const char* szKey)
+{
+	if (!bShow)
+	{
+		return;
+	}
+
+	CvWString szTemp;
+	szTemp.Format(L" " SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_LIGHT_GREY"), gDLL->getText(szKey).GetCString());
+	szBuffer.append(szTemp);
+}
+// MOD - END - RI - Tooltip Reasons
+
 void CvGameTextMgr::setBadHealthHelp(CvWStringBuffer &szBuffer, CvCity& city)
 {
+	const bool bReasons = getBugOptionBOOL("CityScreen__TooltipReasons", true); // MOD - RI - Tooltip Reasons
 	CvPlot* pLoopPlot;
 	FeatureTypes eFeature;
 	int iHealth;
@@ -16434,6 +16510,7 @@ void CvGameTextMgr::setBadHealthHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		if (iHealth > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_MISC_HEALTH_FROM_ESPIONAGE", iHealth));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_ESPIONAGE"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 
@@ -16462,6 +16539,7 @@ void CvGameTextMgr::setBadHealthHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		if (iHealth > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_MISC_HEALTH_FROM_CIV", iHealth));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_EXTRA_HEALTH_CIV"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 
@@ -16469,6 +16547,7 @@ void CvGameTextMgr::setBadHealthHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		if (iHealth > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_MISC_UNHEALTH_EXTRA", iHealth));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_EVENTS"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 
@@ -16505,6 +16584,7 @@ void CvGameTextMgr::setBadHealthHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		if (iHealth < 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_ERA_UNHEALTHINESS", -iHealth));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_ERAS"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 		// MOD - END - Era Effects
@@ -16526,6 +16606,7 @@ void CvGameTextMgr::setBadHealthHelp(CvWStringBuffer &szBuffer, CvCity& city)
 
 void CvGameTextMgr::setGoodHealthHelp(CvWStringBuffer &szBuffer, CvCity& city)
 {
+	const bool bReasons = getBugOptionBOOL("CityScreen__TooltipReasons", true); // MOD - RI - Tooltip Reasons
 	CvPlot* pLoopPlot;
 	FeatureTypes eFeature;
 	int iHealth;
@@ -16598,6 +16679,7 @@ void CvGameTextMgr::setGoodHealthHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		if (iHealth > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_MISC_GOOD_HEALTH_FROM_CIV", iHealth));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_EXTRA_HEALTH_CIV"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 
@@ -16605,6 +16687,7 @@ void CvGameTextMgr::setGoodHealthHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		if (iHealth > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_MISC_HEALTH_EXTRA", iHealth));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_EVENTS"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 
@@ -16620,6 +16703,7 @@ void CvGameTextMgr::setGoodHealthHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		if (iHealth > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_ERA_HEALTHINESS", iHealth));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_ERAS"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 		// MOD - END - Era Effects
@@ -16671,6 +16755,7 @@ bool CvGameTextMgr::setBuildingAdditionalHealthHelp(CvWStringBuffer &szBuffer, c
 
 void CvGameTextMgr::setAngerHelp(CvWStringBuffer &szBuffer, CvCity& city)
 {
+	const bool bReasons = getBugOptionBOOL("CityScreen__TooltipReasons", true); // MOD - RI - Tooltip Reasons
 	int iOldAngerPercent;
 	int iNewAngerPercent;
 	int iOldAnger;
@@ -16681,6 +16766,7 @@ void CvGameTextMgr::setAngerHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	if (city.isOccupation())
 	{
 		szBuffer.append(gDLL->getText("TXT_KEY_ANGER_RESISTANCE"));
+		appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_RESISTANCE"); // MOD - RI - Tooltip Reasons
 	}
 	else if (GET_PLAYER(city.getOwnerINLINE()).isAnarchy())
 	{
@@ -16707,6 +16793,7 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 		if (iAnger > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_ANGER_OVERCROWDING", iAnger));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_POPULATION"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 		iOldAngerPercent = iNewAngerPercent;
@@ -16718,6 +16805,7 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 		if (iAnger > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_ANGER_MILITARY_PROTECTION", iAnger));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_NO_MILITARY"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 		iOldAngerPercent = iNewAngerPercent;
@@ -16729,6 +16817,7 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 		if (iAnger > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_ANGER_OCCUPIED", iAnger));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_FOREIGN_CULTURE"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 		iOldAngerPercent = iNewAngerPercent;
@@ -16740,6 +16829,7 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 		if (iAnger > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_ANGER_RELIGION_FIGHT", iAnger));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_RELIGION_WAR"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 		iOldAngerPercent = iNewAngerPercent;
@@ -16751,6 +16841,7 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 		if (iAnger > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_ANGER_OPPRESSION", iAnger));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_HURRY"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 		iOldAngerPercent = iNewAngerPercent;
@@ -16762,6 +16853,7 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 		if (iAnger > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_ANGER_DRAFT", iAnger));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_DRAFT"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 		iOldAngerPercent = iNewAngerPercent;
@@ -16773,6 +16865,7 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 		if (iAnger > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_ANGER_DEFY_RESOLUTION", iAnger));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_DEFY_RESOLUTION"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 		iOldAngerPercent = iNewAngerPercent;
@@ -16797,6 +16890,7 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 		if (iAnger > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_ANGER_WAR_WEAR", iAnger));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_WAR_WEARINESS"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 		iOldAngerPercent = iNewAngerPercent;
@@ -16830,6 +16924,7 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 		if (iAnger > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_UNHAPPY_VASSAL", iAnger));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_VASSAL"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 		iOldAnger = iNewAnger;
@@ -16839,6 +16934,7 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 		if (iAnger > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_ANGER_ESPIONAGE", iAnger));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_ESPIONAGE"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 		iOldAnger = iNewAnger;
@@ -16851,6 +16947,7 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 			if (iAnger > 0)
 			{
 				szBuffer.append(gDLL->getText("TXT_KEY_ANGER_DEMAND_CIVIC", iAnger, getColoredCivicName((CivicTypes)iI).GetCString()));
+				appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_CIVIC_DEMAND"); // MOD - RI - Tooltip Reasons
 				szBuffer.append(NEWLINE);
 			}
 			iOldAngerPercent = iNewAngerPercent;
@@ -16862,6 +16959,7 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 		if (iAnger > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_ANGER_BIG_CITY", iAnger));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_LARGEST_CITY"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 		iOldAnger = iNewAnger;
@@ -16871,6 +16969,7 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 		if (iAnger > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_ANGER_MILITARY_PRESENCE", iAnger));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_MILITARY_UNITS"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 		iOldAnger = iNewAnger;
@@ -16880,6 +16979,7 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 		if (iAnger > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_ANGER_STATE_RELIGION", iAnger));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_STATE_RELIGION_BUILDINGS"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 		iOldAnger = iNewAnger;
@@ -16889,6 +16989,7 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 		if (iAnger > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_ANGER_BUILDINGS", iAnger));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_BUILDINGS_CITY"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 		iOldAnger = iNewAnger;
@@ -16898,6 +16999,7 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 		if (iAnger > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_ANGER_FEATURES", iAnger));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_FEATURES"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 		iOldAnger = iNewAnger;
@@ -16907,6 +17009,7 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 		if (iAnger > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_ANGER_BONUS", iAnger));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_RESOURCES"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 		iOldAnger = iNewAnger;
@@ -16920,6 +17023,7 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 			if (iAnger - iZealAnger > 0)
 			{
 				szBuffer.append(gDLL->getText("TXT_KEY_ANGER_RELIGIOUS_FREEDOM", iAnger - iZealAnger));
+				appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_RELIGIONS"); // MOD - RI - Tooltip Reasons
 				szBuffer.append(NEWLINE);
 			}
 			bool bState = (GET_PLAYER(city.getOwnerINLINE()).getStateReligion() != NO_RELIGION);
@@ -16943,6 +17047,7 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 		if (iAnger > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_ANGER_BAD_ENTERTAINMENT", iAnger));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_COMMERCE_SLIDER"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 		iOldAnger = iNewAnger;
@@ -16952,6 +17057,7 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 		if (iAnger > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_ANGER_BUILDINGS", iAnger));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_BUILDINGS_AREA"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 		iOldAnger = iNewAnger;
@@ -16961,6 +17067,7 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 		if (iAnger > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_ANGER_BUILDINGS", iAnger));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_BUILDINGS_EMPIRE"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 		iOldAnger = iNewAnger;
@@ -16970,6 +17077,7 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 		if (iAnger > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_ANGER_ARGH", iAnger));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_EXTRA_HAPPY"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 		iOldAnger = iNewAnger;
@@ -16979,6 +17087,7 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 		if (iAnger > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_ANGER_HANDICAP", iAnger));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_DIFFICULTY"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 		iOldAnger = iNewAnger;
@@ -16989,6 +17098,7 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 		if (iAnger > 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_ERA_ANGER", iAnger));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_ERAS"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 		iOldAnger = iNewAnger;
@@ -17005,6 +17115,7 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 
 void CvGameTextMgr::setHappyHelp(CvWStringBuffer &szBuffer, CvCity& city)
 {
+	const bool bReasons = getBugOptionBOOL("CityScreen__TooltipReasons", true); // MOD - RI - Tooltip Reasons
 	int iHappy;
 	int iTotalHappy = 0;
 
@@ -17019,6 +17130,7 @@ void CvGameTextMgr::setHappyHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		{
 			iTotalHappy += iHappy;
 			szBuffer.append(gDLL->getText("TXT_KEY_HAPPY_BIG_CITY", iHappy));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_LARGEST_CITY"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 
@@ -17027,6 +17139,7 @@ void CvGameTextMgr::setHappyHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		{
 			iTotalHappy += iHappy;
 			szBuffer.append(gDLL->getText("TXT_KEY_HAPPY_MILITARY_PRESENCE", iHappy));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_MILITARY_UNITS"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 
@@ -17035,6 +17148,7 @@ void CvGameTextMgr::setHappyHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		{
 			iTotalHappy += iHappy;
 			szBuffer.append(gDLL->getText("TXT_KEY_HAPPY_VASSAL", iHappy));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_VASSALS"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 
@@ -17043,6 +17157,7 @@ void CvGameTextMgr::setHappyHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		{
 			iTotalHappy += iHappy;
 			szBuffer.append(gDLL->getText("TXT_KEY_HAPPY_STATE_RELIGION", iHappy));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_STATE_RELIGION_BUILDINGS"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 
@@ -17051,6 +17166,7 @@ void CvGameTextMgr::setHappyHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		{
 			iTotalHappy += iHappy;
 			szBuffer.append(gDLL->getText("TXT_KEY_HAPPY_BUILDINGS", iHappy));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_BUILDINGS_CITY"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 
@@ -17059,6 +17175,7 @@ void CvGameTextMgr::setHappyHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		{
 			iTotalHappy += iHappy;
 			szBuffer.append(gDLL->getText("TXT_KEY_HAPPY_FEATURES", iHappy));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_FEATURES"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 
@@ -17067,6 +17184,7 @@ void CvGameTextMgr::setHappyHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		{
 			iTotalHappy += iHappy;
 			szBuffer.append(gDLL->getText("TXT_KEY_HAPPY_BONUS", iHappy));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_RESOURCES"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 
@@ -17075,6 +17193,7 @@ void CvGameTextMgr::setHappyHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		{
 			iTotalHappy += iHappy;
 			szBuffer.append(gDLL->getText("TXT_KEY_HAPPY_RELIGIOUS_FREEDOM", iHappy));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_RELIGIONS"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 
@@ -17083,6 +17202,7 @@ void CvGameTextMgr::setHappyHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		{
 			iTotalHappy += iHappy;
 			szBuffer.append(gDLL->getText("TXT_KEY_HAPPY_ENTERTAINMENT", iHappy));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_COMMERCE_SLIDER"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 
@@ -17091,6 +17211,7 @@ void CvGameTextMgr::setHappyHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		{
 			iTotalHappy += iHappy;
 			szBuffer.append(gDLL->getText("TXT_KEY_HAPPY_BUILDINGS", iHappy));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_BUILDINGS_AREA"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 
@@ -17099,6 +17220,7 @@ void CvGameTextMgr::setHappyHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		{
 			iTotalHappy += iHappy;
 			szBuffer.append(gDLL->getText("TXT_KEY_HAPPY_BUILDINGS", iHappy));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_BUILDINGS_EMPIRE"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 
@@ -17107,6 +17229,7 @@ void CvGameTextMgr::setHappyHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		{
 			iTotalHappy += iHappy;
 			szBuffer.append(gDLL->getText("TXT_KEY_HAPPY_YEAH", iHappy));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_EXTRA_HAPPY"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 
@@ -17115,6 +17238,7 @@ void CvGameTextMgr::setHappyHelp(CvWStringBuffer &szBuffer, CvCity& city)
 			iHappy = GC.getDefineINT("TEMP_HAPPY");
 			iTotalHappy += iHappy;
 			szBuffer.append(gDLL->getText("TXT_KEY_HAPPY_TEMP", iHappy, city.getHappinessTimer()));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_RECENT_EVENT"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 
@@ -17123,6 +17247,7 @@ void CvGameTextMgr::setHappyHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		{
 			iTotalHappy += iHappy;
 			szBuffer.append(gDLL->getText("TXT_KEY_HAPPY_HANDICAP", iHappy));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_DIFFICULTY"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 
@@ -17132,6 +17257,7 @@ void CvGameTextMgr::setHappyHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		{
 			iTotalHappy += iHappy;
 			szBuffer.append(gDLL->getText("TXT_KEY_ERA_HAPPINESS", iHappy));
+			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_ERAS"); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 		// MOD - END - Era Effects
@@ -18309,6 +18435,20 @@ void CvGameTextMgr::setReligionStatsHelp(CvWStringBuffer &szBuffer, ReligionType
 	{
 		szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_SPREAD_BLOCKED_CIVIC"));
 		return;
+	}
+
+	// MOD - RI - Religion Rework: recently purged here by a religion shock
+	if (kCity.getReligionReturnPercent(eReligion) < 100)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_SHOCK_RETURN", kCity.getReligionReturnPercent(eReligion)));
+		szBuffer.append(NEWLINE);
+	}
+	// MOD - RI - Religion Rework: a widely followed faith presses less
+	if (GC.getGameINLINE().getReligionFollowingPressurePercent(eReligion) < 100)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_FOLLOWING_PRESSURE", GC.getGameINLINE().getReligionFollowingPressurePercent(eReligion) - 100,
+			GC.getGameINLINE().calculateReligionPercent(eReligion)));
+		szBuffer.append(NEWLINE);
 	}
 
 	CvCity* pSource = NULL;
@@ -22594,6 +22734,16 @@ void CvGameTextMgr::setProductionHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	if (NO_PROJECT != eProject)
 	{
 		CvProjectInfo& project = GC.getProjectInfo(eProject);
+
+		// MOD - START - RI - Religion Rework: every project (civics)
+		int iProjectMod = GET_PLAYER(city.getOwnerINLINE()).getProjectProductionModifier();
+		if (0 != iProjectMod)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_PROD_PROJECT", iProjectMod));
+			szBuffer.append(NEWLINE);
+			iBaseModifier += iProjectMod;
+		}
+		// MOD - END - RI - Religion Rework
 
 		// Spaceship
 		if (project.isSpaceship())

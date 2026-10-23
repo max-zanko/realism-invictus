@@ -520,6 +520,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_iMaintenance = 0;
 	m_iMaintenanceModifier = 0;
 	m_iWarWearinessModifier = 0;
+	m_iConscriptAngerModifier = 0; // MOD - RI - Religion Rework
 	// MOD - START - Wartime Conscription
 	m_iWarConscript = 0;
 	// MOD - END - Wartime Conscription
@@ -619,6 +620,10 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_bInfoDirty = true;
 	m_bLayoutDirty = false;
 	m_bPlundered = false;
+	// MOD - START - RI - Exclusive power plants
+	m_bUpdatingPowerPlants = false;
+	m_bPowerPlantsDirty = false;
+	// MOD - END - RI - Exclusive power plants
 
 	m_eOwner = eOwner;
 	m_ePreviousOwner = NO_PLAYER;
@@ -1527,6 +1532,16 @@ void CvCity::doTask(TaskTypes eTask, int iData1, int iData2, bool bOption, bool 
 	case TASK_SET_EMPHASIZE:
 		AI_setEmphasize(((EmphasizeTypes)iData1), bOption);
 		break;
+
+	// MOD - START - RI - Barbarian City Renaming
+	// iData1: 1 = take a name from the owner's city list, 0 = keep the traditional name
+	case TASK_NAME_ACQUIRED_CITY:
+		if (isRenameableBarbarianCity())
+		{
+			nameAcquiredBarbarianCity(iData1 != 0);
+		}
+		break;
+	// MOD - END - RI - Barbarian City Renaming
 
 	// MOD - START - RI - Avoid Epidemics Limit
 	case TASK_SET_ACCEPTABLE_EPIDEMIC_PERCENT:
@@ -4225,7 +4240,7 @@ void CvCity::conscript()
 /* AI logging                                                                                   */
 /************************************************************************************************/
 	int iPopChange = -(getConscriptPopulation());
-	int iAngerLength = flatConscriptAngerLength();
+	int iAngerLength = getConscriptAngerLength(); // MOD - RI - Religion Rework
 	changePopulation(iPopChange);
 	changeConscriptAngerTimer(iAngerLength);
 
@@ -4816,6 +4831,7 @@ void CvCity::processBuildingActivation(BuildingTypes eBuilding, int iChange)
 		changeFreeSpecialist(kBuilding.getFreeSpecialist() * iChange);
 		changeMaintenanceModifier(kBuilding.getMaintenanceModifier() * iChange);
 		changeWarWearinessModifier(kBuilding.getWarWearinessModifier() * iChange);
+		changeConscriptAngerModifier(kBuilding.getConscriptAngerModifier() * iChange); // MOD - RI - Religion Rework
 		// MOD - START - Wartime Conscription
 		changeWarConscript(kBuilding.getWarConscript() * iChange);
 		// MOD - END - Wartime Conscription
@@ -5624,7 +5640,10 @@ int CvCity::getConscriptPercentAnger(int iExtra) const
 		return 0;
 	}
 
-	return ((((((getConscriptAngerTimer() - 1) / flatConscriptAngerLength()) + 1) * GC.getDefineINT("CONSCRIPT_POP_ANGER") * GC.getPERCENT_ANGER_DIVISOR()) / std::max(1, getPopulation() + iExtra)) + 1);
+	// MOD - START - RI - Religion Rework: buildings can soften draft unhappiness (-100: none while they stand)
+	int iAnger = ((((((getConscriptAngerTimer() - 1) / flatConscriptAngerLength()) + 1) * GC.getDefineINT("CONSCRIPT_POP_ANGER") * GC.getPERCENT_ANGER_DIVISOR()) / std::max(1, getPopulation() + iExtra)) + 1);
+	return iAnger * std::max(0, 100 + getConscriptAngerModifier()) / 100;
+	// MOD - END - RI - Religion Rework
 }
 
 int CvCity::getDefyResolutionPercentAnger(int iExtra) const
@@ -7756,6 +7775,28 @@ void CvCity::changeWarWearinessModifier(int iChange)
 	}
 }
 
+// MOD - START - RI - Religion Rework
+int CvCity::getConscriptAngerModifier() const
+{
+	return m_iConscriptAngerModifier;
+}
+
+void CvCity::changeConscriptAngerModifier(int iChange)
+{
+	if (iChange != 0)
+	{
+		m_iConscriptAngerModifier += iChange;
+
+		AI_setAssignWorkDirty(true);
+	}
+}
+
+int CvCity::getConscriptAngerLength() const
+{
+	return flatConscriptAngerLength() * std::max(0, 100 + getConscriptAngerModifier()) / 100;
+}
+// MOD - END - RI - Religion Rework
+
 
 // MOD - START - Wartime Conscription
 int CvCity::getWarConscript() const
@@ -8382,17 +8423,52 @@ bool CvCity::isSupersededPowerPlant(BuildingTypes eIndex) const
 
 void CvCity::updatePowerPlantBuildings()
 {
+	// A plant swap ripples through power-dependent bonus converters back into processBonus,
+	// which calls here again for this city. Re-entering mid-swap recursed without bound
+	// (coal off -> converter off -> fuel gone -> coal on ...), so a nested call only marks
+	// the city dirty and the outer call re-runs until activation settles.
+	if (m_bUpdatingPowerPlants)
+	{
+		m_bPowerPlantsDirty = true;
+		return;
+	}
+
+	const int iMaxPasses = 8;
 	const CvCivilizationInfo& kCivilization = GC.getCivilizationInfo(getCivilizationType());
 
-	for (int iMem = 0; iMem < GC.getNumPowerPlantBuildingClasses(); iMem++)
-	{
-		BuildingTypes eLoopBuilding = (BuildingTypes)kCivilization.getCivilizationBuildings(GC.getPowerPlantBuildingClasses(iMem));
+	m_bUpdatingPowerPlants = true;
 
-		if (eLoopBuilding != NO_BUILDING)
+	int iPass = 0;
+	do
+	{
+		m_bPowerPlantsDirty = false;
+
+		// Make before break: switch on the plant taking over before switching off the one it
+		// supersedes, so the city never passes through an unpowered state mid-swap
+		for (int iSign = 1; iSign >= -1; iSign -= 2)
 		{
-			updateNumActiveBuilding(eLoopBuilding);
+			for (int iMem = 0; iMem < GC.getNumPowerPlantBuildingClasses(); iMem++)
+			{
+				BuildingTypes eLoopBuilding = (BuildingTypes)kCivilization.getCivilizationBuildings(GC.getPowerPlantBuildingClasses(iMem));
+
+				if (eLoopBuilding != NO_BUILDING)
+				{
+					int iChange = calculateNumActiveBuilding(eLoopBuilding) - getNumActiveBuilding(eLoopBuilding);
+					if (iChange * iSign > 0)
+					{
+						updateNumActiveBuilding(eLoopBuilding);
+					}
+				}
+			}
 		}
-	}
+
+		iPass++;
+	} while (m_bPowerPlantsDirty && iPass < iMaxPasses);
+
+	FAssertMsg(!m_bPowerPlantsDirty, "Power plant activation did not settle");
+
+	m_bPowerPlantsDirty = false;
+	m_bUpdatingPowerPlants = false;
 }
 
 
@@ -10610,6 +10686,35 @@ void CvCity::setOriginalOwner(PlayerTypes eNewValue)
 {
 	m_eOriginalOwner = eNewValue;
 }
+
+
+// MOD - START - RI - Barbarian City Renaming
+// A randomly spawned barbarian city just taken from the barbarians: its new owner either renames it
+// from its own city list or keeps the traditional name (TASK_NAME_ACQUIRED_CITY)
+bool CvCity::isRenameableBarbarianCity() const
+{
+	if (GC.getGameINLINE().isOption(GAMEOPTION_NO_CITY_NAMING) || GC.getDefineINT("RENAME_BARBARIAN_CITIES") != 1)
+	{
+		return false;
+	}
+	if (isBarbarian() || getOriginalOwner() == NO_PLAYER || getPreviousOwner() == NO_PLAYER)
+	{
+		return false;
+	}
+	return GET_PLAYER(getOriginalOwner()).isBarbarian() && GET_PLAYER(getPreviousOwner()).isBarbarian() && getGameTurnFounded() > 0;
+}
+
+// Must run synced on every machine: the name choice updates Dynamic City Naming's used-name list
+void CvCity::nameAcquiredBarbarianCity(bool bOwnName)
+{
+	CyCity* pyCity = new CyCity(this);
+	CyArgsList argsList;
+	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
+	argsList.add(bOwnName ? 1 : 0);
+	gDLL->getPythonIFace()->callFunction(PYGameModule, "nameAcquiredBarbarianCity", argsList.makeFunctionArgs());
+	delete pyCity;	// python fxn must not hold on to this pointer
+}
+// MOD - END - RI - Barbarian City Renaming
 
 
 TeamTypes CvCity::getTeam() const
@@ -16344,6 +16449,32 @@ void CvCity::dentReligionDevotion(ReligionTypes eReligion, int iPoints)
 	changeReligionDevotionChange(eReligion, -(iPoints * 100 + std::max(1, kTerms.iGlobal) - 1) / std::max(1, kTerms.iGlobal));
 }
 
+// A religion shock shakes every faith it rolls against here, purged or not: iPoints of Zeal and Devotion, stored as the
+// matching temporary changes (at most -100%) and fading like any other. A purged faith keeps them - setHasReligion
+// cleared its changes, this sets them again - so it returns against them (getReligionReturnPercent) and arrives weak.
+void CvCity::shockReligionStats(ReligionTypes eReligion, int iPoints)
+{
+	if (iPoints <= 0)
+	{
+		return;
+	}
+	int iZealBase = std::max(1, GET_PLAYER(getOwnerINLINE()).getReligionPlayerZeal(eReligion));
+	int iDevotionBase = std::max(1, GET_PLAYER(getOwnerINLINE()).getReligionPlayerDevotion(eReligion));
+	int iZealTarget = std::max(-100, getReligionZealChange(eReligion) - (iPoints * 100 + iZealBase - 1) / iZealBase);
+	int iDevotionTarget = std::max(-100, getReligionDevotionChange(eReligion) - (iPoints * 100 + iDevotionBase - 1) / iDevotionBase);
+	changeReligionZealChange(eReligion, std::min(0, iZealTarget - getReligionZealChange(eReligion)));
+	changeReligionDevotionChange(eReligion, std::min(0, iDevotionTarget - getReligionDevotionChange(eReligion)));
+}
+
+int CvCity::getReligionReturnPercent(ReligionTypes eReligion) const
+{
+	if (isHasReligion(eReligion))
+	{
+		return 100;
+	}
+	return std::max(0, 100 + std::min(0, getReligionZealChange(eReligion)));
+}
+
 int CvCity::getReligionDevotionDent(ReligionTypes eReligion) const
 {
 	ReligionStatBreakdown kTerms;
@@ -16442,6 +16573,11 @@ int CvCity::getReligionPressure(ReligionTypes eReligion, CvCity** ppSource) cons
 		}
 	}
 
+	// MOD - RI - Religion Rework: a faith a religion shock recently purged here comes back against its lingering malus
+	iBestPressure = iBestPressure * getReligionReturnPercent(eReligion) / 100;
+	// and a faith already followed widely presses less
+	iBestPressure = iBestPressure * GC.getGameINLINE().getReligionFollowingPressurePercent(eReligion) / 100;
+
 	if (ppSource != NULL)
 	{
 		*ppSource = pBestSource;
@@ -16453,6 +16589,12 @@ int CvCity::getReligionPressure(ReligionTypes eReligion, CvCity** ppSource) cons
 // (the incoming one, on both sides) and a master/vassal link.
 int CvCity::getReligionDiploPercent(const CvCity& kSource, ReligionTypes eReligion) const
 {
+	// MOD - START - RI - Religion Rework: within our own borders our State religion spreads far more readily
+	if (kSource.getOwnerINLINE() == getOwnerINLINE() && eReligion == GET_PLAYER(getOwnerINLINE()).getStateReligion())
+	{
+		return GC.getDefineINT("RELIGION_PRESSURE_OWN_PERCENT");
+	}
+	// MOD - END - RI - Religion Rework
 	if (kSource.getTeam() == getTeam())
 	{
 		return 100;
@@ -16485,6 +16627,8 @@ int CvCity::getMissionarySpreadChance(PlayerTypes eMissionaryOwner, ReligionType
 	int iZeal = GET_PLAYER(eMissionaryOwner).getReligionProjectedZeal(eReligion);
 
 	int iPressure = iZeal * iSpreads * GC.getDefineINT("RELIGION_MISSIONARY_ZEAL_PERCENT") / 10000;
+	iPressure = iPressure * getReligionReturnPercent(eReligion) / 100; // MOD - RI - Religion Rework: recently purged here by a shock
+	iPressure = iPressure * GC.getGameINLINE().getReligionFollowingPressurePercent(eReligion) / 100; // MOD - RI - Religion Rework: widely followed
 	int iResistance = getReligionResistance(eReligion);
 	if (piPressure != NULL)
 	{
@@ -18942,6 +19086,7 @@ void CvCity::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iMaintenance);
 	pStream->Read(&m_iMaintenanceModifier);
 	pStream->Read(&m_iWarWearinessModifier);
+	pStream->Read(&m_iConscriptAngerModifier); // MOD - RI - Religion Rework
 	// MOD - START - Wartime Conscription
 	pStream->Read(&m_iWarConscript);
 	// MOD - END - Wartime Conscription
@@ -19296,6 +19441,7 @@ void CvCity::write(FDataStreamBase* pStream)
 	pStream->Write(m_iMaintenance);
 	pStream->Write(m_iMaintenanceModifier);
 	pStream->Write(m_iWarWearinessModifier);
+	pStream->Write(m_iConscriptAngerModifier); // MOD - RI - Religion Rework
 	// MOD - START - Wartime Conscription
 	pStream->Write(m_iWarConscript);
 	// MOD - END - Wartime Conscription

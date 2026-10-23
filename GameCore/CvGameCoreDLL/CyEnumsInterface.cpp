@@ -935,6 +935,9 @@ void CyEnumsPythonInterface()
 		// MOD - START - RI - Avoid Epidemics Limit
 		.value("TASK_SET_ACCEPTABLE_EPIDEMIC_PERCENT", TASK_SET_ACCEPTABLE_EPIDEMIC_PERCENT)
 		// MOD - END - RI - Avoid Epidemics Limit
+		// MOD - START - RI - Barbarian City Renaming
+		.value("TASK_NAME_ACQUIRED_CITY", TASK_NAME_ACQUIRED_CITY)
+		// MOD - END - RI - Barbarian City Renaming
 		.value("NUM_TASK_TYPES", NUM_TASK_TYPES)
 		;
 

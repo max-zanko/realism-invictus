@@ -161,6 +161,20 @@
 			<DetrimentTypes/>
 		</UnitClassInfo>
 		<UnitClassInfo>
+			<Type>UNITCLASS_AGITATOR</Type>
+			<Description>TXT_KEY_UNIT_AGITATOR</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>3</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
+			<DefaultUnit>UNIT_AGITATOR</DefaultUnit>
+			<Roles/>
+			<AidTypes/>
+			<DetrimentTypes/>
+		</UnitClassInfo>
+		<UnitClassInfo>
 			<Type>UNITCLASS_SETTLER</Type>
 			<Description>TXT_KEY_UNIT_SETTLER</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>

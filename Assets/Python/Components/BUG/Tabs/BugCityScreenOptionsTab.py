@@ -167,6 +167,7 @@ class BugCityScreenOptionsTab(BugOptionsTab.BugOptionsTab):
 		self.addCheckbox(screen, panel, "MiscHover__BaseCommerce")
 		self.addCheckbox(screen, panel, "CityScreen__FoodAssist")
 		self.addCheckbox(screen, panel, "CityScreen__Anger_Counter")
+		self.addCheckbox(screen, panel, "CityScreen__TooltipReasons") # MOD - RI - Tooltip Reasons
 		self.addCheckbox(screen, panel, "CityScreen__CultureTurns")
 		self.addCheckbox(screen, panel, "MainInterface__ProgressBarsTickMarks")
 		self.addCheckbox(screen, panel, "CityScreen__OnlyPresentReligions")

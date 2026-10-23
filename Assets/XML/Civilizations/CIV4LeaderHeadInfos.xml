@@ -23,7 +23,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -649,7 +649,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -1268,7 +1268,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>45</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -1887,7 +1887,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>30</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>35</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>45</iConquestVictoryWeight>
@@ -2511,7 +2511,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>15</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -3129,7 +3129,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>70</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>70</iConquestVictoryWeight>
@@ -3757,7 +3757,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -4383,7 +4383,7 @@
 			<iNoTechTradeThreshold>20</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>0</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>35</iConquestVictoryWeight>
@@ -5002,7 +5002,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>15</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -5620,7 +5620,7 @@
 			<iNoTechTradeThreshold>20</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>45</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>0</iConquestVictoryWeight>
@@ -6214,7 +6214,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>60</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>0</iConquestVictoryWeight>
@@ -6839,7 +6839,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>15</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -7442,7 +7442,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>25</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>35</iConquestVictoryWeight>
@@ -8057,7 +8057,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>40</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>5</iConquestVictoryWeight>
@@ -8672,7 +8672,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>45</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>40</iConquestVictoryWeight>
@@ -9298,7 +9298,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>35</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>60</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -9920,7 +9920,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>35</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -10539,7 +10539,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>60</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>25</iConquestVictoryWeight>
@@ -11155,7 +11155,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>40</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -11783,7 +11783,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>60</iConquestVictoryWeight>
@@ -12413,7 +12413,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>20</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>5</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -13035,7 +13035,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>25</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>35</iConquestVictoryWeight>
@@ -13646,7 +13646,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>35</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>35</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>25</iConquestVictoryWeight>
@@ -14270,7 +14270,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>20</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -14885,7 +14885,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>80</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>30</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>40</iConquestVictoryWeight>
@@ -15504,7 +15504,7 @@
 			<iNoTechTradeThreshold>20</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>0</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>60</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>40</iConquestVictoryWeight>
@@ -16123,7 +16123,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>15</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>60</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>25</iConquestVictoryWeight>
@@ -16758,7 +16758,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -17378,7 +17378,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>55</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -17993,7 +17993,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -18619,7 +18619,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -19244,7 +19244,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>0</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -20059,7 +20059,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>60</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -20681,7 +20681,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -21296,7 +21296,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>40</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -21924,7 +21924,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>50</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>50</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>5</iConquestVictoryWeight>
@@ -22551,7 +22551,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>0</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -23158,7 +23158,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>60</iConquestVictoryWeight>
@@ -23786,7 +23786,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -24403,7 +24403,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>50</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>35</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -25014,7 +25014,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>15</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>25</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>55</iConquestVictoryWeight>
@@ -25634,7 +25634,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>70</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>20</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>25</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>25</iConquestVictoryWeight>
@@ -26258,7 +26258,7 @@
 			<iNoTechTradeThreshold>7</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>35</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>40</iConquestVictoryWeight>
@@ -26878,7 +26878,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>15</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>25</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>55</iConquestVictoryWeight>
@@ -27493,7 +27493,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>35</iConquestVictoryWeight>
@@ -28108,7 +28108,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>35</iConquestVictoryWeight>
@@ -28723,7 +28723,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>25</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>60</iConquestVictoryWeight>
@@ -29341,7 +29341,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>5</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>55</iConquestVictoryWeight>
@@ -29910,7 +29910,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>0</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>60</iConquestVictoryWeight>
@@ -30525,7 +30525,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -31144,7 +31144,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>50</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>5</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -31770,7 +31770,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -32396,7 +32396,7 @@
 			<iNoTechTradeThreshold>12</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>40</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -33019,7 +33019,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>25</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>55</iConquestVictoryWeight>
@@ -33638,7 +33638,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -34255,7 +34255,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>50</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>40</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -34890,7 +34890,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -35521,7 +35521,7 @@
 			<iNoTechTradeThreshold>20</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -36149,7 +36149,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>50</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>60</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>5</iConquestVictoryWeight>
@@ -36784,7 +36784,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>35</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -37414,7 +37414,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>45</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -38010,7 +38010,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>80</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -38636,7 +38636,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>35</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>45</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>0</iConquestVictoryWeight>
@@ -39259,7 +39259,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>55</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -39878,7 +39878,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -40502,7 +40502,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>65</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -41137,7 +41137,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>35</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>35</iConquestVictoryWeight>
@@ -41763,7 +41763,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -42383,7 +42383,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>55</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>25</iConquestVictoryWeight>
@@ -43010,7 +43010,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>35</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>55</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -43641,7 +43641,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -44258,7 +44258,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>40</iConquestVictoryWeight>
@@ -44873,7 +44873,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>15</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>35</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>35</iConquestVictoryWeight>
@@ -45497,7 +45497,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>45</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>60</iConquestVictoryWeight>
@@ -46125,7 +46125,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>35</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -46746,7 +46746,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>25</iConquestVictoryWeight>
@@ -47370,7 +47370,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>25</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>15</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>60</iConquestVictoryWeight>
@@ -47989,7 +47989,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>70</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -48617,7 +48617,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>70</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>20</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -49236,7 +49236,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>35</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>35</iConquestVictoryWeight>
@@ -49855,7 +49855,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>60</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -50472,7 +50472,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>40</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>45</iConquestVictoryWeight>
@@ -51095,7 +51095,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>45</iConquestVictoryWeight>
@@ -51719,7 +51719,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>30</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -52357,7 +52357,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>25</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>25</iConquestVictoryWeight>
@@ -52968,7 +52968,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>50</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -53586,7 +53586,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>50</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -54214,7 +54214,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -54838,7 +54838,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>40</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -55422,7 +55422,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -56049,7 +56049,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>15</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -56680,7 +56680,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>20</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -57315,7 +57315,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>35</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>25</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -57947,7 +57947,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>45</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>25</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -58577,7 +58577,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>40</iConquestVictoryWeight>
@@ -59205,7 +59205,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>45</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>35</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -59820,7 +59820,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>35</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>25</iConquestVictoryWeight>
@@ -60459,7 +60459,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>45</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>0</iConquestVictoryWeight>
@@ -61049,7 +61049,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>50</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>35</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -61656,7 +61656,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>5</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>75</iConquestVictoryWeight>
@@ -62268,7 +62268,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>55</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -62877,7 +62877,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>20</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>45</iConquestVictoryWeight>
@@ -63501,7 +63501,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>50</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -64122,7 +64122,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>50</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -64743,7 +64743,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -65360,7 +65360,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>20</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>40</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>45</iConquestVictoryWeight>
@@ -65983,7 +65983,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>40</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -66606,7 +66606,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>40</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -67234,7 +67234,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>50</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -67832,7 +67832,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>50</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>35</iConquestVictoryWeight>
@@ -68436,7 +68436,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>55</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -69057,7 +69057,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>30</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>50</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>40</iConquestVictoryWeight>
@@ -69686,7 +69686,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>60</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>40</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -70312,7 +70312,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>70</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>25</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>25</iConquestVictoryWeight>
@@ -70933,7 +70933,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>20</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>40</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -71552,7 +71552,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>20</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>40</iConquestVictoryWeight>
@@ -72180,7 +72180,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>50</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>65</iConquestVictoryWeight>
@@ -72800,7 +72800,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>35</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>35</iConquestVictoryWeight>
@@ -73417,7 +73417,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>40</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -74036,7 +74036,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -74659,7 +74659,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>25</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -75278,7 +75278,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>35</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -75893,7 +75893,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>55</iConquestVictoryWeight>
@@ -76532,7 +76532,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>35</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -77151,7 +77151,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>60</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -77773,7 +77773,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>15</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>55</iConquestVictoryWeight>
@@ -78392,7 +78392,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>15</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>55</iConquestVictoryWeight>
@@ -79005,7 +79005,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>35</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>35</iConquestVictoryWeight>
@@ -79620,7 +79620,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>5</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>40</iConquestVictoryWeight>
@@ -80244,7 +80244,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>25</iConquestVictoryWeight>
@@ -80859,7 +80859,7 @@
 			<iNoTechTradeThreshold>20</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>45</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>0</iConquestVictoryWeight>
@@ -81453,7 +81453,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>60</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>45</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -82072,7 +82072,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>45</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>45</iConquestVictoryWeight>
@@ -82700,7 +82700,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>30</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -83315,7 +83315,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>5</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>50</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -83935,7 +83935,7 @@
 			<iNoTechTradeThreshold>20</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>30</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>50</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -84555,7 +84555,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>55</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -85181,7 +85181,7 @@
 			<iNoTechTradeThreshold>6</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>40</iConquestVictoryWeight>
@@ -85809,7 +85809,7 @@
 			<iNoTechTradeThreshold>8</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>50</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>35</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>40</iConquestVictoryWeight>
@@ -86429,7 +86429,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>40</iConquestVictoryWeight>
@@ -87057,7 +87057,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>35</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -87679,7 +87679,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>15</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>5</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -88303,7 +88303,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -88914,7 +88914,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>40</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -89538,7 +89538,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>30</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>25</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>35</iConquestVictoryWeight>
@@ -90154,7 +90154,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>5</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>35</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>25</iConquestVictoryWeight>
@@ -90778,7 +90778,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>15</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>45</iConquestVictoryWeight>
@@ -91417,7 +91417,7 @@
 			<iNoTechTradeThreshold>8</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>20</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>45</iConquestVictoryWeight>
@@ -92041,7 +92041,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>35</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -92665,7 +92665,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>15</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>45</iConquestVictoryWeight>
@@ -93282,7 +93282,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>100</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>5</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>45</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>45</iConquestVictoryWeight>
@@ -93897,7 +93897,7 @@
 			<iNoTechTradeThreshold>20</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>70</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -94529,7 +94529,7 @@
 			<iNoTechTradeThreshold>20</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>70</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -95157,7 +95157,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>30</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>50</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -95777,7 +95777,7 @@
 			<iNoTechTradeThreshold>7</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>35</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>40</iConquestVictoryWeight>
@@ -96397,7 +96397,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>50</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>5</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -96991,7 +96991,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>45</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>0</iConquestVictoryWeight>
@@ -97585,7 +97585,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>50</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>5</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -98210,7 +98210,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>0</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -98827,7 +98827,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>15</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>40</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>45</iConquestVictoryWeight>
@@ -99462,7 +99462,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>15</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>40</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>45</iConquestVictoryWeight>
@@ -100093,7 +100093,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>30</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>45</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -100709,7 +100709,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>40</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -101332,7 +101332,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>20</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>40</iConquestVictoryWeight>
@@ -101943,7 +101943,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -102565,7 +102565,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -103180,7 +103180,7 @@
 			<iNoTechTradeThreshold>25</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -103804,7 +103804,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -104436,7 +104436,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>60</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -105055,7 +105055,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -105681,7 +105681,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>20</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>50</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -106302,7 +106302,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>45</iConquestVictoryWeight>
@@ -106923,7 +106923,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>5</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>35</iConquestVictoryWeight>
@@ -107543,7 +107543,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -108154,7 +108154,7 @@
 			<iNoTechTradeThreshold>20</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>0</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>40</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>45</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>25</iConquestVictoryWeight>
@@ -108777,7 +108777,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>50</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>50</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -109405,7 +109405,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -110031,7 +110031,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -110650,7 +110650,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>25</iConquestVictoryWeight>
@@ -111270,7 +111270,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>35</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>40</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -111898,7 +111898,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>0</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>50</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -112524,7 +112524,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>15</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -113149,7 +113149,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>15</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -113770,7 +113770,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -114392,7 +114392,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>15</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>40</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -115007,7 +115007,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>25</iConquestVictoryWeight>
@@ -115622,7 +115622,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>70</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>25</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>25</iConquestVictoryWeight>
@@ -116250,7 +116250,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>80</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>30</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>40</iConquestVictoryWeight>
@@ -116869,7 +116869,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>80</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>45</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>45</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -117497,7 +117497,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>55</iConquestVictoryWeight>
@@ -118112,7 +118112,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>25</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>55</iConquestVictoryWeight>
@@ -118731,7 +118731,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>70</iConquestVictoryWeight>
@@ -119349,7 +119349,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>45</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>25</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -119975,7 +119975,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>40</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -120597,7 +120597,7 @@
 			<iNoTechTradeThreshold>20</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>0</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>40</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>60</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -121216,7 +121216,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>5</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>25</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>65</iConquestVictoryWeight>
@@ -121834,7 +121834,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>15</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>45</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -122459,7 +122459,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>70</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -123082,7 +123082,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -123708,7 +123708,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>5</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>25</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>35</iConquestVictoryWeight>
@@ -124336,7 +124336,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>45</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>25</iConquestVictoryWeight>
@@ -124970,7 +124970,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>20</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -125564,7 +125564,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>45</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -126186,7 +126186,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>45</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -126801,7 +126801,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>25</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>40</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>35</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>40</iConquestVictoryWeight>
@@ -127423,7 +127423,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -128040,7 +128040,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>5</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>70</iConquestVictoryWeight>
@@ -128663,7 +128663,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>20</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>5</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>45</iConquestVictoryWeight>
@@ -129287,7 +129287,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>25</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -129906,7 +129906,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>20</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -130526,7 +130526,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>60</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -131129,7 +131129,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>30</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>45</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>50</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>5</iConquestVictoryWeight>
@@ -131745,7 +131745,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -132364,7 +132364,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>50</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -132996,7 +132996,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>35</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>45</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -133620,7 +133620,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>25</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -134248,7 +134248,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>40</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -134872,7 +134872,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>35</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>45</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -135500,7 +135500,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>5</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>50</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -136130,7 +136130,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>35</iConquestVictoryWeight>
@@ -136745,7 +136745,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>50</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>5</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -137368,7 +137368,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>50</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>5</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -137983,7 +137983,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>45</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>0</iConquestVictoryWeight>
@@ -138563,7 +138563,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>45</iConquestVictoryWeight>
@@ -139194,7 +139194,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>45</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>35</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -139813,7 +139813,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>60</iConquestVictoryWeight>
@@ -140432,7 +140432,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>45</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -141041,7 +141041,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>55</iConquestVictoryWeight>
@@ -141668,7 +141668,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>55</iConquestVictoryWeight>
@@ -142290,7 +142290,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>50</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>50</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -142925,7 +142925,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -143544,7 +143544,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -144157,7 +144157,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>45</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>5</iConquestVictoryWeight>
@@ -144785,7 +144785,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>20</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>40</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>5</iConquestVictoryWeight>
@@ -145413,7 +145413,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>15</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -146013,7 +146013,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>35</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>55</iConquestVictoryWeight>
@@ -146635,7 +146635,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -147263,7 +147263,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>20</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -147891,7 +147891,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>50</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>65</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>5</iConquestVictoryWeight>
@@ -148517,7 +148517,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>15</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>25</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>35</iConquestVictoryWeight>
@@ -149136,7 +149136,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>65</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>35</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -149762,7 +149762,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>50</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>65</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>5</iConquestVictoryWeight>
@@ -150389,7 +150389,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>15</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>60</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>25</iConquestVictoryWeight>
@@ -151011,7 +151011,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>60</iConquestVictoryWeight>
@@ -151620,7 +151620,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>20</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>40</iConquestVictoryWeight>
@@ -152231,7 +152231,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -152858,7 +152858,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>20</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -153485,7 +153485,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>30</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>20</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -154098,7 +154098,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>70</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>5</iConquestVictoryWeight>
@@ -154718,7 +154718,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>30</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>35</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -155334,7 +155334,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>80</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>70</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -155957,7 +155957,7 @@
 			<iNoTechTradeThreshold>20</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>30</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -156572,7 +156572,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -157187,7 +157187,7 @@
 			<iNoTechTradeThreshold>12</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>35</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>35</iConquestVictoryWeight>
@@ -157802,7 +157802,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>15</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -158432,7 +158432,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>55</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -159064,7 +159064,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -159694,7 +159694,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>
@@ -160305,7 +160305,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>50</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -160939,7 +160939,7 @@
 			<iNoTechTradeThreshold>20</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>0</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -161554,7 +161554,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>30</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>25</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -162162,7 +162162,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>0</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -162771,7 +162771,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>100</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>5</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>35</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -163390,7 +163390,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>55</iConquestVictoryWeight>
@@ -164011,7 +164011,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>30</iConquestVictoryWeight>
@@ -164629,7 +164629,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>35</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>55</iConquestVictoryWeight>
@@ -165251,7 +165251,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>80</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>5</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>50</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>40</iConquestVictoryWeight>
@@ -165866,7 +165866,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>15</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>25</iConquestVictoryWeight>
@@ -166477,7 +166477,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>50</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>40</iConquestVictoryWeight>
@@ -167096,7 +167096,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>25</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>35</iConquestVictoryWeight>
@@ -167707,7 +167707,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -168338,7 +168338,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>20</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>40</iConquestVictoryWeight>
@@ -168953,7 +168953,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>35</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>40</iConquestVictoryWeight>
@@ -169577,7 +169577,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>70</iConquestVictoryWeight>
@@ -170201,7 +170201,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>50</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -170832,7 +170832,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>55</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -171456,7 +171456,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>45</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>25</iConquestVictoryWeight>
@@ -172084,7 +172084,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>5</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>55</iConquestVictoryWeight>
@@ -172702,7 +172702,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>5</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>25</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>65</iConquestVictoryWeight>
@@ -173313,7 +173313,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>100</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>40</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>40</iConquestVictoryWeight>
@@ -173932,7 +173932,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -174556,7 +174556,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>25</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>45</iConquestVictoryWeight>
@@ -175175,7 +175175,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>60</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>45</iConquestVictoryWeight>
@@ -175794,7 +175794,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>50</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>70</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
@@ -176413,7 +176413,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>5</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>65</iConquestVictoryWeight>
@@ -177040,7 +177040,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -177655,7 +177655,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>40</iConquestVictoryWeight>
@@ -178275,7 +178275,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>20</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>5</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>55</iConquestVictoryWeight>
@@ -178847,7 +178847,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>35</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>5</iConquestVictoryWeight>
@@ -179475,7 +179475,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>30</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>40</iConquestVictoryWeight>
@@ -180090,7 +180090,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>40</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>45</iConquestVictoryWeight>
@@ -180721,7 +180721,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>5</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>35</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>25</iConquestVictoryWeight>
@@ -181345,7 +181345,7 @@
 			<iNoTechTradeThreshold>15</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>15</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>50</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>35</iConquestVictoryWeight>
@@ -181953,7 +181953,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>5</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>10</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -182573,7 +182573,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>5</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>30</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
@@ -183199,7 +183199,7 @@
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>10</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>20</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>50</iConquestVictoryWeight>
@@ -183829,7 +183829,7 @@
 			<iNoTechTradeThreshold>10</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
-			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<iMaxGoldPerTurnTradePercent>20</iMaxGoldPerTurnTradePercent>
 			<iCultureVictoryWeight>50</iCultureVictoryWeight>
 			<iSpaceVictoryWeight>35</iSpaceVictoryWeight>
 			<iConquestVictoryWeight>15</iConquestVictoryWeight>

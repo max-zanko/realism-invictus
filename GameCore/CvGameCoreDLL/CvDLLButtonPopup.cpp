@@ -352,15 +352,25 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 			CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_RAZECITY, info.getData1(), info.getData2(), info.getData3());
 			gDLL->getInterfaceIFace()->addPopup(pInfo, GC.getGameINLINE().getActivePlayer(), false, true);
 		}
-		else if (pPopupReturn->getButtonClicked() == 0)
+		// MOD - START - RI - Barbarian City Renaming
+		//else if (pPopupReturn->getButtonClicked() == 0)
+		// 0 = keep (a spawned barbarian city takes a name from our list), 4 = keep the traditional name
+		else if (pPopupReturn->getButtonClicked() == 0 || pPopupReturn->getButtonClicked() == 4)
 		{
 			CvCity* pCity = GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getCity(info.getData1());
 			if (NULL != pCity)
 			{
 				pCity->chooseProduction();
 				CvEventReporter::getInstance().cityAcquiredAndKept(GC.getGameINLINE().getActivePlayer(), pCity);
+
+				// synced: the name choice touches Dynamic City Naming's used-name list on every machine
+				if (pCity->isRenameableBarbarianCity())
+				{
+					CvMessageControl::getInstance().sendDoTask(info.getData1(), TASK_NAME_ACQUIRED_CITY, (pPopupReturn->getButtonClicked() == 0) ? 1 : 0, -1, false, false, false, false);
+				}
 			}
 		}
+		// MOD - END - RI - Barbarian City Renaming
 		break;
 
 	case BUTTONPOPUP_DISBANDCITY:
@@ -368,15 +378,25 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 		{
 			CvMessageControl::getInstance().sendDoTask(info.getData1(), TASK_DISBAND, -1, -1, false, false, false, false);
 		}
-		else if (pPopupReturn->getButtonClicked() == 0)
+		// MOD - START - RI - Barbarian City Renaming
+		//else if (pPopupReturn->getButtonClicked() == 0)
+		// 0 = keep (a spawned barbarian city takes a name from our list), 2 = keep the traditional name
+		else if (pPopupReturn->getButtonClicked() == 0 || pPopupReturn->getButtonClicked() == 2)
 		{
 			CvCity* pCity = GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getCity(info.getData1());
 			if (NULL != pCity)
 			{
 				pCity->chooseProduction();
 				CvEventReporter::getInstance().cityAcquiredAndKept(GC.getGameINLINE().getActivePlayer(), pCity);
+
+				// synced: the name choice touches Dynamic City Naming's used-name list on every machine
+				if (pCity->isRenameableBarbarianCity())
+				{
+					CvMessageControl::getInstance().sendDoTask(info.getData1(), TASK_NAME_ACQUIRED_CITY, (pPopupReturn->getButtonClicked() == 0) ? 1 : 0, -1, false, false, false, false);
+				}
 			}
 		}
+		// MOD - END - RI - Barbarian City Renaming
 		break;
 
 	case BUTTONPOPUP_CHOOSEPRODUCTION:
@@ -1574,6 +1594,12 @@ bool CvDLLButtonPopup::launchRazeCityPopup(CvPopup* pPopup, CvPopupInfo &info)
 	}
 	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, szBuffer);
 	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_POPUP_KEEP_CAPTURED_CITY").c_str(), NULL, 0, WIDGET_GENERAL);
+	// MOD - START - RI - Barbarian City Renaming
+	if (pNewCity->isRenameableBarbarianCity())
+	{
+		gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_POPUP_KEEP_CAPTURED_CITY_NAME", pNewCity->getNameKey()).c_str(), NULL, 4, WIDGET_GENERAL);
+	}
+	// MOD - END - RI - Barbarian City Renaming
 
 	if (bRaze)
 	{
@@ -1607,6 +1633,12 @@ bool CvDLLButtonPopup::launchDisbandCityPopup(CvPopup* pPopup, CvPopupInfo &info
 	szBuffer = gDLL->getText("TXT_KEY_POPUP_FLIPPED_CITY_KEEP", pNewCity->getNameKey());
 	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, szBuffer);
 	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_POPUP_KEEP_FLIPPED_CITY").c_str(), NULL, 0, WIDGET_GENERAL);
+	// MOD - START - RI - Barbarian City Renaming
+	if (pNewCity->isRenameableBarbarianCity())
+	{
+		gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_POPUP_KEEP_FLIPPED_CITY_NAME", pNewCity->getNameKey()).c_str(), NULL, 2, WIDGET_GENERAL);
+	}
+	// MOD - END - RI - Barbarian City Renaming
 	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_POPUP_DISBAND_FLIPPED_CITY").c_str(), NULL, 1, WIDGET_GENERAL);
 	gDLL->getInterfaceIFace()->popupLaunch(pPopup, false, POPUPSTATE_IMMEDIATE);
 

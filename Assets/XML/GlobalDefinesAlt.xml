@@ -153,11 +153,11 @@
 	</Define>
 	<Define>
 		<DefineName>RELIGION_ZEAL_HOLY_CITY</DefineName>
-		<iDefineIntVal>100</iDefineIntVal>
+		<iDefineIntVal>50</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>RELIGION_DEVOTION_HOLY_CITY</DefineName>
-		<iDefineIntVal>100</iDefineIntVal>
+		<iDefineIntVal>50</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>RELIGION_DEVOTION_STATE_RELIGION</DefineName>
@@ -165,7 +165,7 @@
 	</Define>
 	<Define>
 		<DefineName>RELIGION_DEVOTION_POPULATION_PERCENT</DefineName>
-		<iDefineIntVal>5</iDefineIntVal>
+		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>RELIGION_DEVOTION_AGE_PERCENT</DefineName>
@@ -190,6 +190,41 @@
 	<Define>
 		<DefineName>RELIGION_PRESSURE_DISTANCE_FACTOR</DefineName>
 		<iDefineIntVal>40</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- Religion pressure (natural and missionary) falls by this % of the faith's world following (the advisor's influence %): 100 = a faith followed by 25% of the world spreads with -25% pressure -->
+		<DefineName>RELIGION_PRESSURE_FOLLOWING_PERCENT</DefineName>
+		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- Religion pressure between cities of the same owner, for that owner's State religion (other faiths within one civ and other players of our team: 100; foreign cities: RELIGION_PRESSURE_FOREIGN_PERCENT and its raises) -->
+		<DefineName>RELIGION_PRESSURE_OWN_PERCENT</DefineName>
+		<iDefineIntVal>250</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- AI: agitators wanted for productivity - half our cities where the productivity order's production factor is at least this (100 = it at least doubles the city's base production; 50 = adds about 60%) -->
+		<DefineName>RELIGION_AI_AGITATOR_PRODUCTION_FACTOR</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- AI: Great Prophets kept waiting in a city while a leader holding a holy city still hopes to found their favourite religion (more than this are used as usual) -->
+		<DefineName>RELIGION_AI_BANKED_PROPHETS</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- AI: a faith we founded (our only holy city) is valued x(100 + its current founding Zeal bonus x this / 100)% as a State religion - x5 at founding with the +200% bonus, fading with it -->
+		<DefineName>RELIGION_AI_FOUNDING_ZEAL_PERCENT</DefineName>
+		<iDefineIntVal>200</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- AI civics: State-religion civics are worth this per city still lacking the faith we founded (our only holy city), at its full founding Zeal bonus, fading with it -->
+		<DefineName>RELIGION_AI_FOUNDING_ZEAL_CIVIC_PER_CITY</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- AI: how much more it values adopting a faith whose holy city our team holds (on top of the existing small holy-city factor) -->
+		<DefineName>RELIGION_AI_HOLY_CITY_RELIGION_PERCENT</DefineName>
+		<iDefineIntVal>250</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>RELIGION_PRESSURE_FOREIGN_PERCENT</DefineName>
@@ -250,7 +285,7 @@
 	<Define>
 		<!-- How strongly shrine income follows its owner's Zeal: 100 = one to one (200 Zeal doubles it, 50 halves it), 50 = half as far from the plain income (200 Zeal x1.5, 50 Zeal x0.75), 0 = not at all -->
 		<DefineName>RELIGION_SHRINE_ZEAL_PERCENT</DefineName>
-		<iDefineIntVal>100</iDefineIntVal>
+		<iDefineIntVal>25</iDefineIntVal>
 	</Define>
 	<Define>
 		<!-- Rally the faithful (missionary): its religion's temporary Zeal and Devotion % in the city are raised to this, never above -->
@@ -265,11 +300,11 @@
 	<Define>
 		<!-- Priests (specialists with DevotionCommerces) earn it per full STEP of their State religion's Devotion in the city above THRESHOLD -->
 		<DefineName>RELIGION_DEVOTION_SPECIALIST_THRESHOLD</DefineName>
-		<iDefineIntVal>150</iDefineIntVal>
+		<iDefineIntVal>200</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>RELIGION_DEVOTION_SPECIALIST_STEP</DefineName>
-		<iDefineIntVal>150</iDefineIntVal>
+		<iDefineIntVal>200</iDefineIntVal>
 	</Define>
 	<Define>
 		<!-- Great Prophet "publish a theological work" / "found a mystical sect": the State religion's base Zeal (resp. Devotion) rises by GAIN, the other falls by LOSS -->
@@ -284,6 +319,36 @@
 		<!-- AI inquisitions: least value worth spending an inquisitor on (100 = one citizen) -->
 		<DefineName>RELIGION_AI_INQUISITION_MIN_VALUE</DefineName>
 		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- AI civics: for a civic with unhappiness per non-state faith that also unlocks a unit able to remove faiths (Militancy, Political Religion), the share of today's non-state faiths assumed to stay -->
+		<DefineName>RELIGION_AI_REMOVABLE_FAITH_PERCENT</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- AI civics: turns over which the hammers a project production modifier saves on the projects still ahead are spread -->
+		<DefineName>AI_CIVIC_PROJECT_HORIZON_TURNS</DefineName>
+		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- AI civics: projects behind techs we do not yet have count at this share -->
+		<DefineName>AI_CIVIC_PROJECT_FUTURE_PERCENT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- AI civics: share of our population a civic's unlimited specialists (Secular State scientists, Political Religion informants...) are assumed to employ -->
+		<DefineName>AI_CIVIC_UNLIMITED_SPECIALIST_POPULATION_PERCENT</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- AI civics: a community (or other civic building of a religion) in our cities that lack its faith, as a share of its average value where the faith is present - representatives and natural spread can carry the faith there -->
+		<DefineName>RELIGION_AI_COMMUNITY_SPREAD_PERCENT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- AI civics: cost per city, in commerce per turn, of switching between the two late-game secular civics (Secular State, Political Religion): their investments are opposite, so the AI sticks with its choice -->
+		<DefineName>RELIGION_AI_SECULAR_SWITCH_PER_CITY</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
 	</Define>
 	<Define>
 		<!-- AI civics: share of the inquisitions a civic would enable (sum over all targets) counted in its value -->
@@ -358,6 +423,11 @@
 		<!-- Shock at the new holy city, as a percent of the new religion's Zeal there -->
 		<DefineName>RELIGION_SHOCK_STRENGTH_PERCENT</DefineName>
 		<iDefineIntVal>150</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- Religion shock: every faith it rolls against in a city, purged or not, loses this % of the local shock strength as Zeal and Devotion points (temporary, at most -100%, fading); a purged faith keeps the malus and returns against it -->
+		<DefineName>RELIGION_SHOCK_DENT_PERCENT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
 	</Define>
 	<Define>
 		<!-- Secularization at 100 cuts every religion's final Zeal by this percent -->
@@ -836,6 +906,11 @@
 		<DefineName>RENAME_BARBARIAN_CITIES</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
+	<!-- RI - Barbarian City Renaming: 1 = AI renames kept barbarian cities from its own city list, 0 = AI keeps the traditional name -->
+	<Define>
+		<DefineName>AI_RENAMES_BARBARIAN_CITIES</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
 	<Define>
 		<DefineName>INITIAL_BASE_FEUDAL_BUILDINGS</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
@@ -927,12 +1002,12 @@
 	</Define>
 	<!-- MOD - START - RI - Healthy GPT Cap -->
 	<Define>
-		<DefineName>AI_HEALTHY_GOLD_PERCENT</DefineName>
-		<iDefineIntVal>30</iDefineIntVal> <!-- gold slider percent at which the gold-per-turn trade cap estimates a player's sustainable income -->
+		<DefineName>AI_HEALTHY_GOLD_MARGIN</DefineName>
+		<iDefineIntVal>10</iDefineIntVal> <!-- the gold-per-turn trade cap estimates a player's sustainable income at its break-even gold slider plus this many percent -->
 	</Define>
 	<Define>
-		<DefineName>AI_HEALTHY_GOLD_PERCENT_MAX_FLAVOR</DefineName>
-		<iDefineIntVal>50</iDefineIntVal> <!-- the same percent for a leader with FLAVOR_GOLD 10; lower gold flavours scale linearly between the two -->
+		<DefineName>AI_HEALTHY_GOLD_MARGIN_MAX_FLAVOR</DefineName>
+		<iDefineIntVal>20</iDefineIntVal> <!-- the same margin for a leader with FLAVOR_GOLD 10; lower gold flavours scale linearly between the two -->
 	</Define>
 	<!-- MOD - END - RI - Healthy GPT Cap -->
 	<Define>

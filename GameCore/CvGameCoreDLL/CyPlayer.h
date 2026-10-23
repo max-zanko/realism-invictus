@@ -487,6 +487,7 @@ public:
 	bool isNoCivicUpkeep(int /*CivicOptionTypes*/ iIndex);
 	int getHasReligionCount(int /*ReligionTypes*/ eIndex);
 	int getReligionProjectedZeal(int /*ReligionTypes*/ eReligion); // MOD - RI - Religion Rework
+	int getReligionProjectedDevotion(int /*ReligionTypes*/ eReligion); // MOD - RI - Religion Rework
 	int countTotalHasReligion();
 	int findHighestHasReligionCount();
 	// MOD - START - Holy City Migration

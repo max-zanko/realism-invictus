@@ -440,8 +440,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_RELIGION_ZEAL_PEDIA</Tag>
-		<English>[NEWLINE][TAB][ICON_ZEAL] Zeal is how keen a religion's clergy are to win new followers. It drives the spread of a religion, both naturally along trade routes and through missionaries.[PARAGRAPH:2]Every religion has its own base Zeal: missionary faiths such as Christianity and Islam have a lot, ethnic faiths such as Judaism and Taoism little. Some technologies add to the base Zeal of your state religion. Percentage modifiers from civics, leader traits, buildings, shrines and religious wonders, the holy city and the fervour of a newly founded faith are added together and applied on top. [ICON_SECULARIZATION] [LINK=CONCEPT_RELIGION_SECULARIZATION]Secularization[\LINK] then lowers the result.[PARAGRAPH:2]A religion spreads into a city on its own only when the pressure reaching it exceeds the city's resistance. Pressure is the strongest Zeal of a connected city practising the religion, weakened by distance and by borders; resistance is a base value plus the [ICON_DEVOTION] [LINK=CONCEPT_RELIGION_DEVOTION]Devotion[\LINK] of every religion already there. A missionary carries its civilization's Zeal: it always succeeds once its pressure reaches the city's resistance, and otherwise succeeds in proportion. Some buildings, such as monasteries, need enough Zeal in the city to be built.[PARAGRAPH:2]Zeal also makes a religion troublesome for rulers who do not share it. In each city, every religion other than the state religion causes 1 [ICON_UNHAPPY] unhappy citizen for each 50 Zeal it has above the state religion's Zeal in that city (0 if the state religion is absent there). Without a state religion, every religion is measured against 100 instead. Raising the state religion's Zeal in a city - with temples, cathedrals and the like - quiets its minorities. The happiness of state and non-state religions from civics applies on top.[PARAGRAPH:2]Shrines earn more where their faith is zealous: a shrine's income is multiplied by its owner's Zeal for that religion (empire-wide, before a city's own modifiers) and divided by 100, so missionary faiths draw more pilgrims than ethnic ones.</English>
-		<German>[NEWLINE][TAB][ICON_ZEAL] Eifer beschreibt, wie sehr sich die Geistlichen einer Religion um neue Anh&#228;nger bem&#252;hen. Er treibt die Ausbreitung einer Religion an, sowohl von selbst entlang der Handelswege als auch durch Missionare.[PARAGRAPH:2]Jede Religion hat ihren eigenen Grundwert an Eifer: Missionarische Glauben wie Christentum und Islam haben viel davon, ethnische Glauben wie Judentum und Taoismus wenig. Einige Technologien erh&#246;hen den Grundwert Ihrer Staatsreligion. Prozentuale Modifikatoren durch Staatsformen, Herrschereigenschaften, Geb&#228;ude, Schreine und religi&#246;se Wunder, die Heilige Stadt und den Eifer eines neu gegr&#252;ndeten Glaubens werden addiert und darauf angewandt. Die [ICON_SECULARIZATION] [LINK=CONCEPT_RELIGION_SECULARIZATION]S&#228;kularisierung[\LINK] senkt das Ergebnis anschlie&#223;end.[PARAGRAPH:2]Eine Religion breitet sich nur dann von selbst in eine Stadt aus, wenn der Druck, der sie erreicht, den Widerstand der Stadt &#252;bersteigt. Der Druck ist der st&#228;rkste Eifer einer verbundenen Stadt mit dieser Religion, geschw&#228;cht durch Entfernung und Grenzen; der Widerstand ist ein Grundwert plus die [ICON_DEVOTION] [LINK=CONCEPT_RELIGION_DEVOTION]Hingabe[\LINK] aller Religionen, die bereits dort sind. Ein Missionar tr&#228;gt den Eifer seiner Zivilisation: Er hat sicher Erfolg, sobald sein Druck den Widerstand der Stadt erreicht, sonst anteilig. Einige Geb&#228;ude, etwa Kl&#246;ster, erfordern genug Eifer in der Stadt.[PARAGRAPH:2]Eifer macht eine Religion auch f&#252;r Herrscher unbequem, die sie nicht teilen. In jeder Stadt verursacht jede Religion au&#223;er der Staatsreligion 1 [ICON_UNHAPPY] unzufriedenen B&#252;rger je 50 Eifer, den sie &#252;ber dem Eifer der Staatsreligion in dieser Stadt hat (0, wenn die Staatsreligion dort fehlt). Ohne Staatsreligion wird jede Religion stattdessen an 100 gemessen. Mehr Eifer der Staatsreligion in einer Stadt - durch Tempel, Kathedralen und dergleichen - beruhigt ihre Minderheiten. Die Zufriedenheit durch Staats- und Nicht-Staatsreligionen aus Staatsformen gilt zus&#228;tzlich.[PARAGRAPH:2]Schreine bringen mehr ein, wo ihr Glaube eifrig ist: Das Einkommen eines Schreins wird mit dem Eifer seines Besitzers f&#252;r diese Religion (reichsweit, ohne die Modifikatoren der Stadt) multipliziert und durch 100 geteilt, sodass missionarische Glauben mehr Pilger anziehen als ethnische.</German>
+		<English>[NEWLINE][TAB][ICON_ZEAL] Zeal is how keen a religion's clergy are to win new followers. It drives the spread of a religion, both naturally along trade routes and through missionaries.[PARAGRAPH:2]Every religion has its own base Zeal: missionary faiths such as Christianity and Islam have a lot, ethnic faiths such as Judaism and Taoism little. Some technologies add to the base Zeal of your state religion. Percentage modifiers from civics, leader traits, buildings, shrines and religious wonders, the holy city and the fervour of a newly founded faith are added together and applied on top. [ICON_SECULARIZATION] [LINK=CONCEPT_RELIGION_SECULARIZATION]Secularization[\LINK] then lowers the result.[PARAGRAPH:2]A religion spreads into a city on its own only when the pressure reaching it exceeds the city's resistance. Pressure is the strongest Zeal of a connected city practising the religion, weakened by distance and by borders; resistance is a base value plus the [ICON_DEVOTION] [LINK=CONCEPT_RELIGION_DEVOTION]Devotion[\LINK] of every religion already there. A missionary carries its civilization's Zeal: it always succeeds once its pressure reaches the city's resistance, and otherwise succeeds in proportion. Some buildings, such as monasteries, need enough Zeal in the city to be built.[PARAGRAPH:2]Zeal also makes a religion troublesome for rulers who do not share it. In each city, every religion other than the state religion causes 1 [ICON_UNHAPPY] unhappy citizen for each 50 Zeal it has above the state religion's Zeal in that city (0 if the state religion is absent there). Without a state religion, every religion is measured against 100 instead. Raising the state religion's Zeal in a city - with temples, cathedrals and the like - quiets its minorities. The happiness of state and non-state religions from civics applies on top.[PARAGRAPH:2]Shrines earn more where their faith is zealous: a shrine's income rises by a quarter of every point of its owner's Zeal for that religion above 100 (empire-wide, before a city's own modifiers), and falls the same way below it, so missionary faiths draw more pilgrims than ethnic ones.</English>
+		<German>[NEWLINE][TAB][ICON_ZEAL] Eifer beschreibt, wie sehr sich die Geistlichen einer Religion um neue Anh&#228;nger bem&#252;hen. Er treibt die Ausbreitung einer Religion an, sowohl von selbst entlang der Handelswege als auch durch Missionare.[PARAGRAPH:2]Jede Religion hat ihren eigenen Grundwert an Eifer: Missionarische Glauben wie Christentum und Islam haben viel davon, ethnische Glauben wie Judentum und Taoismus wenig. Einige Technologien erh&#246;hen den Grundwert Ihrer Staatsreligion. Prozentuale Modifikatoren durch Staatsformen, Herrschereigenschaften, Geb&#228;ude, Schreine und religi&#246;se Wunder, die Heilige Stadt und den Eifer eines neu gegr&#252;ndeten Glaubens werden addiert und darauf angewandt. Die [ICON_SECULARIZATION] [LINK=CONCEPT_RELIGION_SECULARIZATION]S&#228;kularisierung[\LINK] senkt das Ergebnis anschlie&#223;end.[PARAGRAPH:2]Eine Religion breitet sich nur dann von selbst in eine Stadt aus, wenn der Druck, der sie erreicht, den Widerstand der Stadt &#252;bersteigt. Der Druck ist der st&#228;rkste Eifer einer verbundenen Stadt mit dieser Religion, geschw&#228;cht durch Entfernung und Grenzen; der Widerstand ist ein Grundwert plus die [ICON_DEVOTION] [LINK=CONCEPT_RELIGION_DEVOTION]Hingabe[\LINK] aller Religionen, die bereits dort sind. Ein Missionar tr&#228;gt den Eifer seiner Zivilisation: Er hat sicher Erfolg, sobald sein Druck den Widerstand der Stadt erreicht, sonst anteilig. Einige Geb&#228;ude, etwa Kl&#246;ster, erfordern genug Eifer in der Stadt.[PARAGRAPH:2]Eifer macht eine Religion auch f&#252;r Herrscher unbequem, die sie nicht teilen. In jeder Stadt verursacht jede Religion au&#223;er der Staatsreligion 1 [ICON_UNHAPPY] unzufriedenen B&#252;rger je 50 Eifer, den sie &#252;ber dem Eifer der Staatsreligion in dieser Stadt hat (0, wenn die Staatsreligion dort fehlt). Ohne Staatsreligion wird jede Religion stattdessen an 100 gemessen. Mehr Eifer der Staatsreligion in einer Stadt - durch Tempel, Kathedralen und dergleichen - beruhigt ihre Minderheiten. Die Zufriedenheit durch Staats- und Nicht-Staatsreligionen aus Staatsformen gilt zus&#228;tzlich.[PARAGRAPH:2]Schreine bringen mehr ein, wo ihr Glaube eifrig ist: Das Einkommen eines Schreins steigt um ein Viertel jedes Punktes Eifer seines Besitzers f&#252;r diese Religion &#252;ber 100 (reichsweit, ohne die Modifikatoren der Stadt) und sinkt ebenso darunter, sodass missionarische Glauben mehr Pilger anziehen als ethnische.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_RELIGION_DEVOTION</Tag>
@@ -722,5 +722,90 @@
 		<Tag>TXT_KEY_REQUIRES_LOCAL_RELIGION_ZEAL_STARTED</Tag>
 		<English>[ICON_BULLET]Needs %d1[ICON_ZEAL] of %F2_RelIcon to start (currently %d3[ICON_ZEAL]); construction under way continues</English>
 		<German>[ICON_BULLET]Erfordert %d1[ICON_ZEAL] von %F2_RelIcon zum Beginn (derzeit %d3[ICON_ZEAL]); laufender Bau wird fortgesetzt</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AGITATOR</Tag>
+		<English>Agitator</English>
+		<German>Agitator</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AGITATOR_PEDIA</Tag>
+		<English>Where the state itself is the object of devotion, the old faiths are rivals to be argued down. Agitators carry the party line into the cities: from the meeting hall and the factory floor they denounce the priests, call the workers to greater effort, and rouse the people to defend the motherland.</English>
+		<German>Wo der Staat selbst Gegenstand der Verehrung ist, sind die alten Glauben Rivalen, die es niederzureden gilt. Agitatoren tragen die Parteilinie in die St&#228;dte: In Versammlungss&#228;len und Fabrikhallen prangern sie die Priester an, rufen die Arbeiter zu gr&#246;&#223;erem Einsatz auf und wecken im Volk den Willen, das Vaterland zu verteidigen.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AGITATOR_STRATEGY</Tag>
+		<English>Available under Political Religion. In your own cities, an agitator can agitate against religion (removing the most zealous faith in the city like an inquisitor, with a fixed strength that Secularization does not weaken), agitate for productivity (+15[ICON_PRODUCTION] for 10 turns) or agitate to defend the motherland (half the war weariness and no draft unhappiness for 10 turns). The agitator is used up.</English>
+		<German>Unter Politischer Religion verf&#252;gbar. In Ihren eigenen St&#228;dten kann ein Agitator gegen Religion agitieren (er entfernt den eifrigsten Glauben der Stadt wie ein Inquisitor, mit fester St&#228;rke, die die S&#228;kularisierung nicht schw&#228;cht), f&#252;r Produktivit&#228;t agitieren (+15[ICON_PRODUCTION] f&#252;r 10 Runden) oder zur Verteidigung des Vaterlandes agitieren (halbe Kriegsm&#252;digkeit und keine Unzufriedenheit durch Einberufung f&#252;r 10 Runden). Der Agitator wird dabei verbraucht.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AGITATION_PRODUCTION</Tag>
+		<English>Agitation for Productivity</English>
+		<German>Agitation f&#252;r Produktivit&#228;t</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AGITATION_PRODUCTION_PEDIA</Tag>
+		<English>Posters, rallies and production quotas: for a while, the city works harder for the common cause.</English>
+		<German>Plakate, Kundgebungen und Produktionsquoten: Eine Zeit lang arbeitet die Stadt h&#228;rter f&#252;r die gemeinsame Sache.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AGITATION_PRODUCTION_STRATEGY</Tag>
+		<English>Created by an agitator. Gives +15[ICON_PRODUCTION] for 10 turns; most useful in a city that makes little production of its own.</English>
+		<German>Wird von einem Agitator geschaffen. Gibt +15[ICON_PRODUCTION] f&#252;r 10 Runden; am n&#252;tzlichsten in einer Stadt, die selbst wenig Produktion erzeugt.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AGITATION_DEFENCE</Tag>
+		<English>Agitation to Defend the Motherland</English>
+		<German>Agitation zur Verteidigung des Vaterlandes</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AGITATION_DEFENCE_PEDIA</Tag>
+		<English>The motherland is in danger! For a while, the city bears the burdens of war without complaint, and its sons answer the call to arms willingly.</English>
+		<German>Das Vaterland ist in Gefahr! Eine Zeit lang tr&#228;gt die Stadt die Lasten des Krieges klaglos, und ihre S&#246;hne folgen dem Ruf zu den Waffen bereitwillig.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AGITATION_DEFENCE_STRATEGY</Tag>
+		<English>Created by an agitator. For 10 turns, halves war weariness in the city and removes unhappiness from the draft.</English>
+		<German>Wird von einem Agitator geschaffen. Halbiert f&#252;r 10 Runden die Kriegsm&#252;digkeit in der Stadt und beseitigt die Unzufriedenheit durch Einberufung.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_CONSCRIPT_ANGER_NONE</Tag>
+		<English>[ICON_BULLET]No unhappiness from the draft</English>
+		<German>[ICON_BULLET]Keine Unzufriedenheit durch Einberufung</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_CONSCRIPT_ANGER_MOD</Tag>
+		<English>[ICON_BULLET]%D1%% unhappiness from the draft</English>
+		<German>[ICON_BULLET]%D1%% Unzufriedenheit durch Einberufung</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_AGITATE_RELIGION</Tag>
+		<English>Agitate against Religion</English>
+		<German>Gegen Religion agitieren</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PROJECT_PRODUCTION</Tag>
+		<English>[ICON_BULLET]%D1_Mod%% Project Production</English>
+		<German>[ICON_BULLET]%D1_Mod%% Projektproduktion</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_HELP_PROD_PROJECT</Tag>
+		<English>[ICON_BULLET]%D1%%[ICON_PRODUCTION] for building a project</English>
+		<German>[ICON_BULLET]%D1%%[ICON_PRODUCTION] f&#252;r den Bau eines Projekts</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_SHOCK_RETURN</Tag>
+		<English>[ICON_BULLET]Recently purged here by a religion shock: returns at %d1%% of its pressure (fading)</English>
+		<German>[ICON_BULLET]K&#252;rzlich durch einen religi&#246;sen Schock verdr&#228;ngt: kehrt mit %d1%% seines Drucks zur&#252;ck (schwindet)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_SCREEN_ZEAL_DEVOTION_OURS</Tag>
+		<English>[ICON_ZEAL] / [ICON_DEVOTION] yours</English>
+		<German>[ICON_ZEAL] / [ICON_DEVOTION] eigene</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_FOLLOWING_PRESSURE</Tag>
+		<English>[ICON_BULLET]%D1%% pressure: already followed by %d2%% of the world</English>
+		<German>[ICON_BULLET]%D1%% Druck: bereits von %d2%% der Welt befolgt</German>
 	</TEXT>
 </Civ4GameText>

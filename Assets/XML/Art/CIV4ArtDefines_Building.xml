@@ -108,6 +108,26 @@
 			<Button>Art/Interface/Buttons/Buildings/divine_right_of_kings.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_AGITATION_PRODUCTION</Type>
+			<LSystem>NONE</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>20.1</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Generic/WaypointMoveActor.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/actions/agitate_production.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_AGITATION_DEFENCE</Type>
+			<LSystem>NONE</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>20.1</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Generic/WaypointMoveActor.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/actions/agitate_defence.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_FLAG6</Type>
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>

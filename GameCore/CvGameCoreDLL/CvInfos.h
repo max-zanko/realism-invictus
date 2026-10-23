@@ -2013,6 +2013,7 @@ public:
 	int getWorkerSpeedModifier() const;				// Exposed to Python
 	int getImprovementUpgradeRateModifier() const;				// Exposed to Python
 	int getMilitaryProductionModifier() const;				// Exposed to Python
+	int getProjectProductionModifier() const; // MOD - RI - Religion Rework: % on every project
 	int getBaseFreeUnits() const;				// Exposed to Python
 	int getBaseFreeMilitaryUnits() const;				// Exposed to Python
 	int getFreeUnitsPopulationPercent() const;				// Exposed to Python
@@ -2190,6 +2191,7 @@ protected:
 	int m_iWorkerSpeedModifier;
 	int m_iImprovementUpgradeRateModifier;
 	int m_iMilitaryProductionModifier;
+	int m_iProjectProductionModifier; // MOD - RI - Religion Rework
 	int m_iBaseFreeUnits;											
 	int m_iBaseFreeMilitaryUnits;								
 	int m_iFreeUnitsPopulationPercent;						
@@ -2644,6 +2646,7 @@ public:
 	int getWarWearinessModifier() const;				// Exposed to Python
 	int getGlobalWarWearinessModifier() const;				// Exposed to Python
 	int getEnemyWarWearinessModifier() const;				// Exposed to Python
+	int getConscriptAngerModifier() const; // MOD - RI - Religion Rework: % on draft unhappiness in the city (-100 = none)
 	// MOD - START - Wartime Conscription
 	int getWarConscript() const;				// Exposed to Python
 	int getGlobalWarConscript() const;				// Exposed to Python
@@ -3129,6 +3132,7 @@ protected:
 	int m_iWarWearinessModifier;
 	int m_iGlobalWarWearinessModifier;
 	int m_iEnemyWarWearinessModifier;
+	int m_iConscriptAngerModifier; // MOD - RI - Religion Rework
 	// MOD - START - Wartime Conscription
 	int m_iWarConscript;
 	int m_iGlobalWarConscript;

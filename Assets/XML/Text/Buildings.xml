@@ -6943,6 +6943,11 @@
 		<German>[SPACE]pro Stadt mit der Religion %F1_RelIcon</German>
 	</TEXT>   
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_GOLD_PER_GLOBAL_ZEAL</Tag>
+		<English>[SPACE]Up to %d1[ICON_GOLD] per turn (based on map size and [ICON_ZEAL] Zeal)</English>
+		<German>[SPACE]Bis zu %d1[ICON_GOLD] pro Runde (abh&#228;ngig von Kartengr&#246;&#223;e und [ICON_ZEAL] Eifer)</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_INACTIVE</Tag>
 		<English>[COLOR_WARNING_TEXT]Inactive[COLOR_REVERT]</English>
 		<German>[COLOR_WARNING_TEXT]Inaktiv[COLOR_REVERT]</German>

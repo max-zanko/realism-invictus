@@ -162,6 +162,9 @@ public:
 
 	TechTypes AI_bestTech(int iMaxPathLength = 1, bool bFreeTech = false, bool bAsync = false, TechTypes eIgnoreTech = NO_TECH, AdvisorTypes eIgnoreAdvisor = NO_ADVISOR) const;
 	bool AI_isUnwantedReligionTech(TechTypes eTech) const; // MOD - RI - Religion Rework
+	ReligionTypes AI_getFoundingFavourite() const; // MOD - RI - Religion Rework: our favourite, whose holy city we hold, while its founding Zeal lasts
+	bool AI_isAwaitingFavouriteReligion() const; // MOD - RI - Religion Rework: we hold a holy city, but still hope to found our favourite
+	bool AI_isFavouriteReligionWithinReach() const; // MOD - RI - Religion Rework: ...and its founding tech is one we can research now
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                      03/18/10                                jdog5000      */
 /*                                                                                              */
@@ -324,6 +327,10 @@ public:
 	UnitTypes AI_inquisitorUnit(bool bIgnoreCivic) const;
 	int AI_inquisitionTargets(CvArea* pArea, int* piTotalValue = NULL) const;
 	int AI_inquisitionCityValue(const CvUnit* pUnit, const CvCity* pCity, ReligionTypes* peTarget = NULL) const;
+	UnitTypes AI_agitatorUnit() const;
+	int AI_neededAgitators(CvArea* pArea) const;
+	int AI_agitationProductionValue(const CvCity* pCity, BuildingTypes eBuilding, int* piRatio = NULL, int* piFactor = NULL, bool* pbUrgent = NULL) const;
+	int AI_agitationDefenceValue(const CvCity* pCity, BuildingTypes eBuilding, int* piSavedTimes100 = NULL) const;
 	// MOD - END - RI - Religion Rework
 	// MOD - END - Inquisition
 	int AI_neededExecutives(CvArea* pArea, CorporationTypes eCorporation) const;

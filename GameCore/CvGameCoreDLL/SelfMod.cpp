@@ -172,6 +172,18 @@ static char g_bridgeArtKeys[7][64] = {
 };
 static char* g_pBridgeArtKey = g_bridgeArtKeys[0];
 
+// MOD - START - RI - Bridge art rebuild
+/*	Called from the FUN_005f9280 match cave: an existing bridge is reused only if the art
+	key it was built with (its g_bridgeArtKeys row, stamped at +0x7D) reads the same as the
+	key for the route now on that edge. Rows sharing text (WOOD_BRIDGE) count as equal. */
+static int __stdcall bridgeArtKeyMatches(int iStoredRow)
+{
+	if (iStoredRow < 0 || iStoredRow >= (int)ARRAYSIZE(g_bridgeArtKeys))
+		return 0;
+	return strcmp(g_bridgeArtKeys[iStoredRow], g_pBridgeArtKey) == 0;
+}
+// MOD - END - RI - Bridge art rebuild
+
 /*	Detected BtS EXE variant: 0 = not detected / unrecognised, 1 = V1 (GoG /
 	non-Steam BtS 3.19), 2 = V2 (Steam / beta Steam).  Written only by
 	detectExeVersion() below; consumers (FlagArtKeyPatch, BridgeRouteTypePatch,
@@ -1993,7 +2005,17 @@ public:
 	    re-execute the displaced CMP/MOV/JNZ bytes.
 
 	Cave block layout: [0..63] four 16-byte PUSH caves; [64..255] four 48-byte
-	FUN_005f8ef0 caves (40 bytes EBP, 43 bytes EDI).
+	FUN_005f8ef0 caves (40 bytes EBP, 43 bytes EDI); [256..351] the two 48-byte
+	FUN_005f9280 caves of part (c).
+
+	(c) RI - Bridge art rebuild. FUN_005f9280 reuses an existing bridge object
+	    when plot (+0x74), edge (+0x78) and vanilla kind (+0x80) match, so a
+	    Road -> Paved upgrade (both kind 0) kept the wooden NIF. A tag cave after
+	    CALL FUN_005f89a0 stamps the new object's g_bridgeArtKeys row into the
+	    padding byte +0x7D, and a match cave also requires bridgeArtKeyMatches()
+	    for that row. A mismatching object stays flagged at +0x7C and the
+	    FUN_005f8ef0 cleanup loop destroys it; a fresh one is built. Docks
+	    (kind 2) keep the vanilla match. Both caves install or neither does.
 
 	V1 addresses (GoG / non-Steam BtS 3.19):
 	  PUSH sites:  005f8a10, 005f8a87 (imm 0x00CA9130)
@@ -2008,7 +2030,10 @@ public:
 	  EF sites:    005f90c2 EBP 13b → 005f90cf
 	               005f90e4 EDI 16b → 005f90f4
 	               005f91d8 EBP 13b → 005f91e5
-	               005f91fa EDI 16b → 005f920a                                  */
+	               005f91fa EDI 16b → 005f920a
+	Part (c) sites (V2 = V1 + 0x80):
+	  match:       005f92cd 8b → hit 005f92da / miss 005f92d5
+	  tag:         005f9354 5b → 005f9359                                       */
 class BridgeRouteTypePatch : public RuntimePatch
 {
 public:
@@ -2065,12 +2090,16 @@ public:
 		DWORD const uiPtrAddr     = reinterpret_cast<DWORD>(&g_pBridgeArtKey);
 		DWORD const uiArtKeysBase = reinterpret_cast<DWORD>(g_bridgeArtKeys);
 
-		//	Single allocation: 4×16 PUSH caves then 4×48 EF caves = 256 bytes
+		//	Single allocation: 4×16 PUSH caves, 4×48 EF caves, then 2×48 part (c)
+		//	caves = 352 bytes
 		static const int kPushCaveStride = 16;  // 14 bytes used
 		static const int kEfCaveStride   = 48;  // 43 bytes used (EDI max)
+		// MOD - START - RI - Bridge art rebuild
+		static const int kArtCaveStride  = 48;  // 41 bytes used (match cave)
+		// MOD - END - RI - Bridge art rebuild
 		byte* const pCaveBlock = reinterpret_cast<byte*>(VirtualAlloc(
 			NULL,
-			4 * kPushCaveStride + 4 * kEfCaveStride,
+			4 * kPushCaveStride + 4 * kEfCaveStride + 2 * kArtCaveStride,
 			MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
 		if (!pCaveBlock)
 		{
@@ -2228,6 +2257,143 @@ public:
 		sprintf(szMsg, "BridgeRouteTypePatch: installed %d/4 caves in FUN_005f8ef0",
 				iEfPatched);
 		gDLL->logMsg("SelfMod.log", szMsg);
+
+		// MOD - START - RI - Bridge art rebuild
+		// ================================================================
+		// Part 3 — art-key match + tag caves in FUN_005f9280
+		//
+		//  match (8 bytes displaced):
+		//    3B A8 80 00 00 00  CMP EBP,[EAX+0x80]   ; EBP = kind, EAX = object
+		//    74 05              JZ  hit
+		//  Cave: vanilla CMP; JNZ miss; CMP EBP,2; JZ hit (dock);
+		//        PUSH ECX/EDX; push byte [EAX+0x7D]; CALL bridgeArtKeyMatches;
+		//        POP EDX/ECX; TEST; JZ miss; hit: JMP; miss: JMP
+		//    Both targets reload EAX, so it is not preserved.
+		//
+		//  tag (5 bytes displaced, right after CALL FUN_005f89a0):
+		//    8B 47 04  85 C0    MOV EAX,[EDI+4] / TEST EAX,EAX
+		//  Cave: PUSH EAX; row = ([ptr] - base) >> 6; MOV [ESI+0x7D],AL;
+		//        POP EAX; [displaced]; JMP ret       ; ESI = new object
+		// ================================================================
+
+		static const uint kMatchSite[2]  = { 0x005f92cdu, 0x005f934du };
+		static const uint kMatchHit[2]   = { 0x005f92dau, 0x005f935au };
+		static const uint kMatchMiss[2]  = { 0x005f92d5u, 0x005f9355u };
+		static const uint kTagSite[2]    = { 0x005f9354u, 0x005f93d4u };
+		static const uint kTagReturn[2]  = { 0x005f9359u, 0x005f93d9u };
+
+		static const byte kMatchBytes[8] = {
+			0x3B, 0xA8, 0x80, 0x00, 0x00, 0x00, 0x74, 0x05
+		};
+		static const byte kTagBytes[5] = {
+			0x8B, 0x47, 0x04, 0x85, 0xC0
+		};
+
+		int const iV = iVersion - 1;
+		byte* const pMatch = reinterpret_cast<byte*>(kMatchSite[iV]);
+		byte* const pTag   = reinterpret_cast<byte*>(kTagSite[iV]);
+
+		//	Both or neither: with only the match cave, +0x7D is allocator garbage
+		//	and every bridge would be rebuilt on every scan.
+		if (!matchBytes(pMatch, kMatchBytes, NULL, 8) ||
+			!matchBytes(pTag, kTagBytes, NULL, 5))
+		{
+			sprintf(szMsg,
+				"BridgeRouteTypePatch: art-key sites 0x%08X/0x%08X validation FAILED;"
+				" skipping part 3", kMatchSite[iV], kTagSite[iV]);
+			gDLL->logMsg("SelfMod.log", szMsg);
+			return;
+		}
+		if (!unprotectPage(reinterpret_cast<LPVOID>(pMatch), 8) ||
+			!unprotectPage(reinterpret_cast<LPVOID>(pTag), 5))
+		{
+			gDLL->logMsg("SelfMod.log",
+				"BridgeRouteTypePatch: unprotectPage FAILED for art-key sites;"
+				" skipping part 3");
+			return;
+		}
+
+		byte* const pArtCaveBase = pEfCaveBase + 4 * kEfCaveStride;
+
+		// ---- match cave ----
+		byte* pCave = pArtCaveBase;
+		int ic = 0;
+
+		pCave[ic++] = 0x3B; pCave[ic++] = 0xA8;                         // CMP EBP,[EAX+0x80]
+		*reinterpret_cast<DWORD*>(pCave + ic) = 0x00000080u; ic += 4;
+		pCave[ic++] = 0x75; int const iJnzMiss = ic++;                  // JNZ miss
+		pCave[ic++] = 0x83; pCave[ic++] = 0xFD; pCave[ic++] = 0x02;    // CMP EBP,2
+		pCave[ic++] = 0x74; int const iJzHit = ic++;                    // JZ hit
+		pCave[ic++] = 0x51;                                             // PUSH ECX
+		pCave[ic++] = 0x52;                                             // PUSH EDX
+		pCave[ic++] = 0x0F; pCave[ic++] = 0xB6;
+		pCave[ic++] = 0x40; pCave[ic++] = 0x7D;                         // MOVZX EAX,byte [EAX+0x7D]
+		pCave[ic++] = 0x50;                                             // PUSH EAX
+		pCave[ic++] = 0xE8;                                             // CALL helper
+		*reinterpret_cast<INT32*>(pCave + ic) = static_cast<INT32>(
+			reinterpret_cast<DWORD>(&bridgeArtKeyMatches)
+			- (reinterpret_cast<DWORD>(pCave + ic) + 4)); ic += 4;
+		pCave[ic++] = 0x5A;                                             // POP EDX
+		pCave[ic++] = 0x59;                                             // POP ECX
+		pCave[ic++] = 0x85; pCave[ic++] = 0xC0;                         // TEST EAX,EAX
+		pCave[ic++] = 0x74; int const iJzMiss = ic++;                   // JZ miss
+		int const iHit = ic;
+		pCave[ic++] = 0xE9;                                             // hit: JMP
+		*reinterpret_cast<INT32*>(pCave + ic) = static_cast<INT32>(
+			kMatchHit[iV] - (reinterpret_cast<DWORD>(pCave + ic) + 4)); ic += 4;
+		int const iMiss = ic;
+		pCave[ic++] = 0xE9;                                             // miss: JMP
+		*reinterpret_cast<INT32*>(pCave + ic) = static_cast<INT32>(
+			kMatchMiss[iV] - (reinterpret_cast<DWORD>(pCave + ic) + 4)); ic += 4;
+		pCave[iJnzMiss] = static_cast<byte>(iMiss - (iJnzMiss + 1));
+		pCave[iJzHit]   = static_cast<byte>(iHit  - (iJzHit + 1));
+		pCave[iJzMiss]  = static_cast<byte>(iMiss - (iJzMiss + 1));
+		//	ic == 41
+
+		FAssert(ic <= kArtCaveStride);
+		byte* const pMatchCave = pCave;
+
+		// ---- tag cave ----
+		pCave = pArtCaveBase + kArtCaveStride;
+		ic = 0;
+
+		pCave[ic++] = 0x50;                                             // PUSH EAX
+		pCave[ic++] = 0xA1;                                             // MOV EAX,[g_pBridgeArtKey]
+		*reinterpret_cast<DWORD*>(pCave + ic) = uiPtrAddr;     ic += 4;
+		pCave[ic++] = 0x2D;                                             // SUB EAX,base
+		*reinterpret_cast<DWORD*>(pCave + ic) = uiArtKeysBase; ic += 4;
+		pCave[ic++] = 0xC1; pCave[ic++] = 0xE8; pCave[ic++] = 0x06;    // SHR EAX,6
+		pCave[ic++] = 0x88; pCave[ic++] = 0x46; pCave[ic++] = 0x7D;    // MOV [ESI+0x7D],AL
+		pCave[ic++] = 0x58;                                             // POP EAX
+		for (int j = 0; j < 5; j++)
+			pCave[ic++] = pTag[j];                                      // displaced MOV/TEST
+		pCave[ic++] = 0xE9;                                             // JMP ret
+		*reinterpret_cast<INT32*>(pCave + ic) = static_cast<INT32>(
+			kTagReturn[iV] - (reinterpret_cast<DWORD>(pCave + ic) + 4)); ic += 4;
+		//	ic == 28
+
+		FAssert(ic <= kArtCaveStride);
+		byte* const pTagCave = pCave;
+
+		// ---- write both sites ----
+		pTag[0] = 0xE9;
+		*reinterpret_cast<INT32*>(pTag + 1) = static_cast<INT32>(
+			reinterpret_cast<DWORD>(pTagCave) - (kTagSite[iV] + 5));
+		FlushInstructionCache(GetCurrentProcess(), pTag, 5);
+
+		pMatch[0] = 0xE9;
+		*reinterpret_cast<INT32*>(pMatch + 1) = static_cast<INT32>(
+			reinterpret_cast<DWORD>(pMatchCave) - (kMatchSite[iV] + 5));
+		for (int j = 5; j < 8; j++)
+			pMatch[j] = 0x90;
+		FlushInstructionCache(GetCurrentProcess(), pMatch, 8);
+
+		sprintf(szMsg,
+			"BridgeRouteTypePatch: art-key match cave at 0x%p (patch 0x%08X),"
+			" tag cave at 0x%p (patch 0x%08X)",
+			pMatchCave, kMatchSite[iV], pTagCave, kTagSite[iV]);
+		gDLL->logMsg("SelfMod.log", szMsg);
+		// MOD - END - RI - Bridge art rebuild
 	}
 };
 

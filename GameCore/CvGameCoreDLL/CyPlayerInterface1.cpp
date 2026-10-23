@@ -467,6 +467,7 @@ void CyPlayerPythonInterface1(python::class_<CyPlayer>& x)
 		.def("isNoCivicUpkeep", &CyPlayer::isNoCivicUpkeep, "bool (int /*CivicOptionTypes*/ iIndex)")
 		.def("getHasReligionCount", &CyPlayer::getHasReligionCount)
 		.def("getReligionProjectedZeal", &CyPlayer::getReligionProjectedZeal, "int (int eReligion) - the Zeal our missionaries carry") // MOD - RI - Religion Rework
+		.def("getReligionProjectedDevotion", &CyPlayer::getReligionProjectedDevotion, "int (int eReligion) - our Devotion level for the religion, before a city's own modifiers") // MOD - RI - Religion Rework
 		.def("countTotalHasReligion", &CyPlayer::countTotalHasReligion, "int () - ")
 		.def("getHasCorporationCount", &CyPlayer::getHasCorporationCount)
 		.def("countTotalHasCorporation", &CyPlayer::countTotalHasCorporation, "int () - ")

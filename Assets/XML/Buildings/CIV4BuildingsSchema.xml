@@ -209,6 +209,7 @@
 	<ElementType name="iWarWearinessModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iGlobalWarWearinessModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iEnemyWarWearinessModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="iConscriptAngerModifier" content="textOnly" dt:type="int"/> <!-- MOD - RI - Religion Rework -->
 	<!-- MOD - START - Wartime Conscription -->
 	<ElementType name="iGlobalWarConscript" content="textOnly" dt:type="int"/>
 	<!-- MOD - END - Wartime Conscription -->
@@ -754,6 +755,7 @@
 		<element type="iWarWearinessModifier"/>
 		<element type="iGlobalWarWearinessModifier"/>
 		<element type="iEnemyWarWearinessModifier"/>
+		<element type="iConscriptAngerModifier" minOccurs="0"/> <!-- MOD - RI - Religion Rework -->
 		<!-- MOD - START - Wartime Conscription -->
 		<element type="iGlobalWarConscript" minOccurs="0"/>
 		<!-- MOD - END - Wartime Conscription -->

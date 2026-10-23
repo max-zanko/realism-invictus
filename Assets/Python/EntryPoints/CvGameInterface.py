@@ -298,4 +298,9 @@ def ChooseLeaderSpecificCityName(argsList):
 	szName = DynamicCityNaming.selectCityName(argsList)
 	#print ("szName", szName)
 	return szName
+
+# RI - Barbarian City Renaming: called from CvCity::nameAcquiredBarbarianCity
+def nameAcquiredBarbarianCity(argsList):
+	pCity, bOwnName = argsList
+	DynamicCityNaming.nameAcquiredBarbarianCity(pCity, bOwnName)
 ## Dynamic City Naming ##

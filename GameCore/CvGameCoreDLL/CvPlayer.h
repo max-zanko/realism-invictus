@@ -662,6 +662,8 @@ public:
 	int getMilitaryProductionModifier() const;																											// Exposed to Python
 	void changeMilitaryProductionModifier(int iChange);
 
+	int getProjectProductionModifier() const; // MOD - RI - Religion Rework: % on every project, from civics
+	void changeProjectProductionModifier(int iChange); // MOD - RI - Religion Rework
 	int getSpaceProductionModifier() const;																																// Exposed to Python  
 	void changeSpaceProductionModifier(int iChange);
 
@@ -1261,6 +1263,7 @@ public:
 	int getStateReligionProjectedZeal() const; // our state religion's Zeal with our player-layer modifiers; 0 without one
 	CivicTypes getSecularizationImmuneCivic() const; // MOD - RI - Religion Rework: the civic that shields our Zeal, if any
 	int getSecularizationZealPercent(ReligionTypes eReligion) const; // MOD - RI - Religion Rework: % of a religion's Zeal Secularization leaves us (100 for our State religion if immune)
+	int getReligionProjectedDevotion(ReligionTypes eReligion) const; // MOD - RI - Religion Rework: Devotion with player-layer and religion-wide modifiers (our level, before a city's own)
 	int getReligionProjectedZeal(ReligionTypes eReligion, int iExtraPercent = 0) const; // Zeal with player-layer and religion-wide modifiers and Secularization: what our missionaries carry
 	int getReligionCivicZealModifier(ReligionTypes eReligion) const;
 	int getReligionCivicDevotionModifier(ReligionTypes eReligion) const;
@@ -1653,6 +1656,7 @@ protected:
 	int m_iWorkerSpeedModifier;
 	int m_iImprovementUpgradeRateModifier;
 	int m_iMilitaryProductionModifier;
+	int m_iProjectProductionModifier; // MOD - RI - Religion Rework
 	int m_iSpaceProductionModifier;
 	int m_iCityDefenseModifier;
 	int m_iNumNukeUnits;

@@ -2115,7 +2115,7 @@ void CvDLLWidgetData::parseConscriptHelp(CvWidgetDataStruct &widgetDataStruct, C
 				szBuffer.append(gDLL->getText("TXT_KEY_MISC_HURRY_POP", iConscriptPopulation));
 			}
 
-			iConscriptAngerLength = pHeadSelectedCity->flatConscriptAngerLength();
+			iConscriptAngerLength = pHeadSelectedCity->getConscriptAngerLength(); // MOD - RI - Religion Rework
 
 			if (iConscriptAngerLength > 0)
 			{
@@ -2448,10 +2448,21 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 			}
 			else if (GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType() == MISSION_REMOVE_RELIGION)
 			{
+				// a secular agitator's "most vulnerable" removal
+				if (pHeadSelectedUnit->isSecularAgitator() && GC.getActionInfo(widgetDataStruct.m_iData1).getMissionData() == NO_RELIGION)
+				{
+					szTemp.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_HIGHLIGHT_TEXT"), gDLL->getText("TXT_KEY_ACTION_AGITATE_RELIGION").GetCString());
+					szBuffer.assign(szTemp);
+				}
 				if (pMissionCity != NULL)
 				{
 					szBuffer.append(NEWLINE);
-					GAMETEXT.setInquisitionTargetHelp(szBuffer, pMissionCity, pHeadSelectedUnit, true, (ReligionTypes)GC.getActionInfo(widgetDataStruct.m_iData1).getMissionData());
+					ReligionTypes eOnly = (ReligionTypes)GC.getActionInfo(widgetDataStruct.m_iData1).getMissionData();
+					if (pHeadSelectedUnit->isSecularAgitator()) // MOD - RI - Religion Rework: its one target, the most zealous faith
+					{
+						eOnly = pHeadSelectedUnit->getAgitatorTargetReligion(pMissionCity->plot());
+					}
+					GAMETEXT.setInquisitionTargetHelp(szBuffer, pMissionCity, pHeadSelectedUnit, true, eOnly);
 				}
 			}
 			// MOD - END - RI - Religion Rework

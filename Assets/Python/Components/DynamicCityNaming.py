@@ -2570,6 +2570,16 @@ def renameVarietyCity(pCity, iNewOwner):
 					CyInterface().addMessage(iPlayer, False, 15, CyTranslator().getText('TXT_KEY_MESSAGE_CITY_RENAMED', (oldname, newname)), '', 0, '', gc.getInfoTypeForString('COLOR_WHITE'), -1, -1, False, False)
 
 
+def nameAcquiredBarbarianCity(pCity, bOwnName):
+	'RI - Barbarian City Renaming: names a spawned barbarian city once its new owner has decided to keep it'
+	'bOwnName: take a name from the owner list; otherwise keep the traditional name, swapped for a variety name if there is one'
+	iOwner = pCity.getOwner()
+	if bOwnName:
+		pCity.setName(gc.getPlayer(iOwner).getNewCityName(), True)
+	else:
+		renameVarietyCity(pCity, iOwner)
+
+
 def addCityToUsedList(sBannedName):
 	'Adds the given city name to the list of used city names if not already on it'
 	lCurrentList = sd.getUsedCityNames()

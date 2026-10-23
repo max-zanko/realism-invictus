@@ -38,6 +38,15 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_SCOUT_BERBER</Tag>
+		<English>Scout (Proto-Berber)</English>
+		<German>
+			<Text>Proto-Berberischer Sp&#228;her</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_SCOUT_ASIAN</Tag>
 		<English>Scout (Asian)</English>
 		<German>

@@ -615,6 +615,11 @@
 			<Path>Art/Interface/Screens/TechTree/Defensive_Pacts.dds</Path>
 		</InterfaceArtInfo>
 		<InterfaceArtInfo>
+			<!-- RI: tech tree overlay greying a world wonder/project that is already built (not obsolete) -->
+			<Type>INTERFACE_TECH_DIMMED</Type>
+			<Path>Art/Interface/Screens/TechTree/dimmed.dds</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
 			<Type>INTERFACE_TECH_FREETECH</Type>
 			<Path>Art/Interface/Screens/TechTree/Free_Technology.dds</Path>
 		</InterfaceArtInfo>

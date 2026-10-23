@@ -225,6 +225,20 @@ def isScoreboardMinor(pPlayer, eHunterGatherer):
 	return eHunterGatherer >= 0 and pPlayer.hasTrait(eHunterGatherer)
 # RI - Scoreboard Hunter-Gatherers - end
 
+# RI - UI scaling: XL clock uses short month names so the date fits - start
+def shortenClockMonths(szDate):
+	if not RIUIScale.isXL():
+		return szDate
+	for i in range(gc.getNumMonthInfos()):
+		kMonth = gc.getMonthInfo(i)
+		szShortKey = str(kMonth.getTextKey()) + "_SHORT"	# getText wants char*, getTextKey returns unicode
+		szShort = localText.getText(szShortKey, ())
+		# a missing key comes back as the key itself or "XML key <key> not found"
+		if szShort.find(szShortKey) < 0:
+			szDate = szDate.replace(kMonth.getDescription(), szShort)
+	return szDate
+# RI - UI scaling: XL clock uses short month names so the date fits - end
+
 class CvMainInterface:
 	"Main Interface Screen"
 	
@@ -4055,10 +4069,15 @@ class CvMainInterface:
 
 					actions = CyInterface().getActionsToShow()
 					for i in actions:
-						screen.appendMultiListButton( self.MAIN_MULTILIST_ID, gc.getActionInfo(i).getButton(), 0, WidgetTypes.WIDGET_ACTION, i, -1, False )
+						# MOD - START - RI - Religion Rework: a secular agitator's "most vulnerable" removal has its own button
+						szActionButton = gc.getActionInfo(i).getButton()
+						if (gc.getActionInfo(i).getMissionType() == MissionTypes.MISSION_REMOVE_RELIGION and gc.getActionInfo(i).getMissionData() == -1 and gc.getUnitInfo(pHeadSelectedUnit.getUnitType()).getPrereqReligion() == -1):
+							szActionButton = "Art/Interface/Buttons/actions/agitate_religion.dds"
+						screen.appendMultiListButton( self.MAIN_MULTILIST_ID, szActionButton, 0, WidgetTypes.WIDGET_ACTION, i, -1, False )
 						
 						if ( not CyInterface().canHandleAction(i, False) ):
-							screen.disableMultiListButton( self.MAIN_MULTILIST_ID, 0, iCount, gc.getActionInfo(i).getButton() )
+							screen.disableMultiListButton( self.MAIN_MULTILIST_ID, 0, iCount, szActionButton )
+						# MOD - END - RI - Religion Rework
 							
 						if ( pHeadSelectedUnit.isActionRecommended(i) ):#or gc.getActionInfo(i).getCommandType() == CommandTypes.COMMAND_PROMOTION ):
 							screen.enableMultiListPulse( self.MAIN_MULTILIST_ID, True, 0, iCount )
@@ -5078,7 +5097,7 @@ class CvMainInterface:
 					bFirst = False
 				else:
 					g_szTimeText += u" - "
-				szDateGA = unicode(CyGameTextMgr().getInterfaceTimeStr(ePlayer))
+				szDateGA = shortenClockMonths(unicode(CyGameTextMgr().getInterfaceTimeStr(ePlayer)))
 				if(ClockOpt.isUseEraColor()):
 					iEraColor = ClockOpt.getEraColor(gc.getEraInfo(gc.getPlayer(ePlayer).getCurrentEra()).getType())
 					if (iEraColor >= 0):
@@ -5091,7 +5110,7 @@ class CvMainInterface:
 			
 			Ex: 10:37 - Turn 220 - GA (3) 1925
 			"""
-			g_szTimeText = localText.getText("TXT_KEY_TIME_TURN", (CyGame().getGameTurn(), )) + u" - " + unicode(CyGameTextMgr().getInterfaceTimeStr(ePlayer))
+			g_szTimeText = localText.getText("TXT_KEY_TIME_TURN", (CyGame().getGameTurn(), )) + u" - " + shortenClockMonths(unicode(CyGameTextMgr().getInterfaceTimeStr(ePlayer)))
 			if (CyUserProfile().isClockOn()):
 				g_szTimeText = getClockText() + u" - " + g_szTimeText
 # BUG - NJAGC - end
@@ -5965,7 +5984,7 @@ class CvMainInterface:
 					sTableHeight = yResolution - 225 - 206 - iDevotionRow # MOD - RI - Religion Rework: the bottom edge stays put
 					#sTableHeight -= (self.iFreeSpecialistRow + self.iMaxPerColumn) * 26 + 6
 					sTableHeight -= (8) * 26 + 6
-					sTableHeight -= 25
+					sTableHeight -= 25 + 25   # MOD - RI - UI scaling: 25px shorter at every font size (top fixed, bottom edge rises)
 					#screen.addTableControlGFC( "BonusTable", nColumn * 3, xResolution - 252, 85, 250, min(sTableHeight, nRow * 26), False, True, 0, 0, TableStyles.TABLE_STYLE_STANDARD )
 					iBonusXL = 20 * getattr(self, "iXL", 0)   # MOD - RI - UI scaling: XL - table 20px wider (starts 20px left), the extra split between the two health-value columns (2 & 4)
 					screen.addTableControlGFC( "BonusTable", 6, xResolution - 252 - iBonusXL, 90 + iDevotionRow, 259 + iBonusXL, sTableHeight, False, True, 0, 0, TableStyles.TABLE_STYLE_CITY ) # MOD - RI - Religion Rework: one Devotion line lower
@@ -5989,7 +6008,7 @@ class CvMainInterface:
 						iNumBonus = pHeadSelectedCity.getNumBonuses(iBonus)
 						sBonus = u"<font=1>%c</font>" %(gc.getBonusInfo(iBonus).getChar())
 						if iNumBonus > 1:
-							sBonus += u"<font=1>(%d)</font>" %(iNumBonus)	
+							sBonus += u"<font=1>%d</font>" %(iNumBonus)	# MOD - RI - UI scaling: no parentheses, so the count fits at XL
 						iRow = iRow0
 						#sHappy = ""
 						sHealth = ""

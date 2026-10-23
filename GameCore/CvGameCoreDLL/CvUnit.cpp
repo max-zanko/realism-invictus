@@ -6876,6 +6876,13 @@ bool CvUnit::canRemoveReligion(const CvPlot* pPlot, ReligionTypes eReligion, boo
 		return false;
 	}
 
+	// MOD - START - RI - Religion Rework: a secular agitator works in its owner's own cities, bound by no faith's rules
+	if (isSecularAgitator())
+	{
+		return (pCity->getOwnerINLINE() == getOwnerINLINE());
+	}
+	// MOD - END - RI - Religion Rework
+
 	if (GC.getGameINLINE().isRequireStateReligionForReligionRemoval())
 	{
 		if (eStateReligion == NO_RELIGION)
@@ -6955,6 +6962,13 @@ bool CvUnit::canRemoveReligion(const CvPlot* pPlot, bool bTestVisible) const
 		}
 
 	}
+
+	// MOD - START - RI - Religion Rework: a secular agitator works in its owner's own cities, bound by no faith's rules
+	if (isSecularAgitator())
+	{
+		return (bCanRemove && pCity->getOwnerINLINE() == getOwnerINLINE());
+	}
+	// MOD - END - RI - Religion Rework
 
 	if (GC.getGameINLINE().isRequireStateReligionForReligionRemoval())
 	{
@@ -7049,6 +7063,31 @@ int CvUnit::getNumRemovableReligions(const CvPlot* pPlot, bool bTestVisible) con
 	return iCount;
 }
 
+bool CvUnit::isSecularAgitator() const
+{
+	return (m_pUnitInfo->isRemoveNonStateReligion() && m_pUnitInfo->getPrereqReligion() == NO_RELIGION);
+}
+
+// A secular agitator has no choice of faith: it agitates against the most zealous one it may remove here.
+ReligionTypes CvUnit::getAgitatorTargetReligion(const CvPlot* pPlot) const
+{
+	ReligionTypes eBest = NO_RELIGION;
+	int iBestZeal = -1;
+	CvCity* pCity = (pPlot != NULL) ? pPlot->getPlotCity() : NULL;
+	if (pCity != NULL)
+	{
+		for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
+		{
+			if (canRemoveReligion(pPlot, (ReligionTypes)iI) && pCity->getReligionZeal((ReligionTypes)iI) > iBestZeal)
+			{
+				iBestZeal = pCity->getReligionZeal((ReligionTypes)iI);
+				eBest = (ReligionTypes)iI;
+			}
+		}
+	}
+	return eBest;
+}
+
 // The removable religion here with the best chance: what "most vulnerable" targets.
 ReligionTypes CvUnit::getBestRemoveReligion(const CvPlot* pPlot, int* piChance) const
 {
@@ -7084,7 +7123,8 @@ bool CvUnit::removeReligion()
 		return false;
 	}
 
-	ReligionTypes eReligion = getBestRemoveReligion(plot());
+	// MOD - RI - Religion Rework: an inquisitor's generic order takes the most vulnerable faith, an agitator's the most zealous
+	ReligionTypes eReligion = isSecularAgitator() ? getAgitatorTargetReligion(plot()) : getBestRemoveReligion(plot());
 	if (eReligion == NO_RELIGION)
 	{
 		return false;

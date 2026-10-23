@@ -1509,4 +1509,19 @@
 		<English>[COLOR_WARNING_TEXT]Disabled in this game: %s1 will not be founded (religion limit for this map size).[COLOR_REVERT]</English>
 		<German>[COLOR_WARNING_TEXT]In diesem Spiel deaktiviert: %s1 wird nicht gegr&#252;ndet (Religionslimit f&#252;r diese Kartengr&#246;&#223;e).[COLOR_REVERT]</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WONDER_ALREADY_BUILT</Tag>
+		<English>[COLOR_WARNING_TEXT]Already built in this game.[COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT]In diesem Spiel bereits erbaut.[COLOR_REVERT]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_ALREADY_BUILT</Tag>
+		<English>[COLOR_WARNING_TEXT]Already completed in this game.[COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT]In diesem Spiel bereits fertiggestellt.[COLOR_REVERT]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WORLD_UNIT_ALREADY_BUILT</Tag>
+		<English>[COLOR_WARNING_TEXT]Already trained in this game.[COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT]In diesem Spiel bereits ausgebildet.[COLOR_REVERT]</German>
+	</TEXT>
 </Civ4GameText>

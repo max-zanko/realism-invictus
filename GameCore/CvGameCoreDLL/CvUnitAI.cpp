@@ -5763,7 +5763,8 @@ void CvUnitAI::AI_inquisitorMove()
 {
 	PROFILE_FUNC();
 
-	if (AI_removeReligion())
+	// MOD - RI - Religion Rework: a secular agitator chooses among its three orders
+	if (isSecularAgitator() ? AI_agitatorMove() : AI_removeReligion())
 	{
 		return;
 	}
@@ -6855,6 +6856,35 @@ bool CvUnitAI::AI_greatPersonMove()
 {
 	const CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
 
+	// MOD - START - RI - Religion Rework
+	// While we still hope to found our favourite religion, bank a few Great Prophets for it (its shrine, its canon):
+	// up to RELIGION_AI_BANKED_PROPHETS wait in a city of ours; any beyond that are used as usual.
+	if (m_pUnitInfo->isProphetActions() && kPlayer.AI_isAwaitingFavouriteReligion())
+	{
+		int iProphets = 0;
+		int iLoop;
+		for (CvUnit* pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
+		{
+			if (pLoopUnit->getUnitInfo().isProphetActions())
+			{
+				iProphets++;
+			}
+		}
+		if (iProphets <= GC.getDefineINT("RELIGION_AI_BANKED_PROPHETS"))
+		{
+			if (plot()->isCity() && plot()->getOwnerINLINE() == getOwnerINLINE())
+			{
+				getGroup()->pushMission(MISSION_SKIP);
+				return true;
+			}
+			if (AI_retreatToCity())
+			{
+				return true;
+			}
+		}
+	}
+	// MOD - END - RI - Religion Rework
+
 	enum
 	{
 		GP_SLOW,
@@ -6878,6 +6908,7 @@ bool CvUnitAI::AI_greatPersonMove()
 	bool bCanWork = m_pUnitInfo->getWorkRate() > 0;
 	// MOD - START - RI - Religion Rework
 	CvCity* pShrineCity = NULL; // a shrine within reach is chosen outright (the closest)
+	const bool bAwaitingFavourite = kPlayer.AI_isAwaitingFavouriteReligion(); // then no prophet is spent on the faith we hold
 	CvPlot* pShrinePlot = NULL;
 	BuildingTypes eShrine = NO_BUILDING;
 	int iShrinePathTurns = MAX_INT;
@@ -6916,7 +6947,8 @@ bool CvUnitAI::AI_greatPersonMove()
 					if (eBuilding != NO_BUILDING)
 					{
 						if ((m_pUnitInfo->getForceBuildings(eBuilding) || m_pUnitInfo->getBuildings(eBuilding)) &&
-							canConstruct(pLoopCity->plot(), eBuilding))
+							canConstruct(pLoopCity->plot(), eBuilding)
+							&& !(bAwaitingFavourite && GC.getBuildingInfo(eBuilding).getGlobalReligionCommerce() != NO_RELIGION)) // MOD - RI - Religion Rework
 						{
 							// Note, building value is roughly 4x the value of the commerce it provides.
 							// so we * 25 to match the scale of specialist value.
@@ -7020,7 +7052,7 @@ bool CvUnitAI::AI_greatPersonMove()
 	MissionTypes eBestCanon = NO_MISSION;
 	int iTheologyValue = 0;
 	int iMysticValue = 0;
-	if (canCanonAction(plot(), true))
+	if (!bAwaitingFavourite && canCanonAction(plot(), true))
 	{
 		iTheologyValue = kPlayer.AI_canonActionValue(true) * 100;
 		if (iTheologyValue > iBestValue)
@@ -7032,7 +7064,7 @@ bool CvUnitAI::AI_greatPersonMove()
 			eBestBuilding = NO_BUILDING;
 		}
 	}
-	if (canCanonAction(plot(), false)) // each is barred on its own when it would push a stat below the minimum
+	if (!bAwaitingFavourite && canCanonAction(plot(), false)) // each is barred on its own when it would push a stat below the minimum
 	{
 		iMysticValue = kPlayer.AI_canonActionValue(false) * 100;
 		if (iMysticValue > iBestValue)
@@ -15125,6 +15157,12 @@ int CvUnitAI::AI_religionSpreadPlayerPercent(ReligionTypes eReligion, PlayerType
 	CvCity* pReligionHolyCity = GC.getGameINLINE().getHolyCity(eReligion);
 	bool bOwnShrine = (pReligionHolyCity != NULL && pReligionHolyCity->getOwnerINLINE() == getOwnerINLINE() && pReligionHolyCity->hasShrine(eReligion));
 	bool bForeignSpreadWorthwhile = (eReligion == kOwner.getStateReligion()) ? bHasHolyCity : bOwnShrine;
+	// MOD - START - RI - Religion Rework: while we await our favourite, our own cities only - and nothing once it is in reach
+	if (kOwner.AI_isAwaitingFavouriteReligion() && (ePlayer != getOwnerINLINE() || kOwner.AI_isFavouriteReligionWithinReach()))
+	{
+		return 0;
+	}
+	// MOD - END - RI - Religion Rework
 
 	int iPlayerMultiplierPercent = 0;
 
@@ -15614,6 +15652,118 @@ bool CvUnitAI::AI_removeReligion()
 }
 // MOD - END - RI - Religion Rework
 // MOD - END - Inquisition
+
+// MOD - START - RI - Religion Rework
+// A secular agitator: in one of our own cities, agitate against a religion or create one of its timed effect buildings
+// (productivity; defend the motherland) - whichever is worth most after the journey.
+bool CvUnitAI::AI_agitatorMove()
+{
+	PROFILE_FUNC();
+
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	BuildingTypes eProduction = NO_BUILDING;
+	BuildingTypes eDefence = NO_BUILDING;
+	for (int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+	{
+		if (m_pUnitInfo->getBuildings(iI))
+		{
+			const CvBuildingInfo& kBuilding = GC.getBuildingInfo((BuildingTypes)iI);
+			if (kBuilding.getWarWearinessModifier() < 0 || kBuilding.getConscriptAngerModifier() < 0)
+			{
+				eDefence = (BuildingTypes)iI;
+			}
+			else if (kBuilding.getYieldChange(YIELD_PRODUCTION) > 0)
+			{
+				eProduction = (BuildingTypes)iI;
+			}
+		}
+	}
+
+	int iBestValue = 0;
+	CvPlot* pBestPlot = NULL;
+	CvPlot* pBestTargetPlot = NULL;
+	ReligionTypes eBestReligion = NO_RELIGION;
+	BuildingTypes eBestBuilding = NO_BUILDING;
+	int iLoop;
+	for (CvCity* pLoopCity = kOwner.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoop))
+	{
+		CvPlot* pCityPlot = pLoopCity->plot();
+		if (!AI_plotValid(pCityPlot) || pLoopCity->area() != area() || pCityPlot->isVisibleEnemyUnit(this)
+			|| kOwner.AI_plotTargetMissionAIs(pCityPlot, MISSIONAI_REMOVE_RELIGION, getGroup()) > 0
+			|| kOwner.AI_plotTargetMissionAIs(pCityPlot, MISSIONAI_CONSTRUCT, getGroup()) > 0)
+		{
+			continue;
+		}
+
+		ReligionTypes eTarget = NO_RELIGION;
+		int iRemoveValue = kOwner.AI_inquisitionCityValue(this, pLoopCity, &eTarget);
+		int iDefenceValue = (eDefence != NO_BUILDING && canConstruct(pCityPlot, eDefence)) ? kOwner.AI_agitationDefenceValue(pLoopCity, eDefence) : 0;
+		int iProductionValue = (eProduction != NO_BUILDING && canConstruct(pCityPlot, eProduction)) ? kOwner.AI_agitationProductionValue(pLoopCity, eProduction) : 0;
+
+		int iCityValue = 0;
+		ReligionTypes eCityReligion = NO_RELIGION;
+		BuildingTypes eCityBuilding = NO_BUILDING;
+		if (iRemoveValue > iCityValue)
+		{
+			iCityValue = iRemoveValue;
+			eCityReligion = eTarget;
+		}
+		if (iDefenceValue > iCityValue)
+		{
+			iCityValue = iDefenceValue;
+			eCityReligion = NO_RELIGION;
+			eCityBuilding = eDefence;
+		}
+		if (iProductionValue > iCityValue)
+		{
+			iCityValue = iProductionValue;
+			eCityReligion = NO_RELIGION;
+			eCityBuilding = eProduction;
+		}
+
+		int iPathTurns = 0;
+		bool bPath = (iCityValue > 0 && generatePath(pCityPlot, MOVE_NO_ENEMY_TERRITORY, true, &iPathTurns));
+
+		if (!bPath)
+		{
+			continue;
+		}
+		int iValue = iCityValue * 1000 / (iPathTurns + 1);
+		if (iValue > iBestValue)
+		{
+			iBestValue = iValue;
+			pBestPlot = getPathEndTurnPlot();
+			pBestTargetPlot = pCityPlot;
+			eBestReligion = eCityReligion;
+			eBestBuilding = eCityBuilding;
+		}
+	}
+
+	if (pBestPlot == NULL || pBestTargetPlot == NULL)
+	{
+		return false;
+	}
+
+	if (atPlot(pBestTargetPlot))
+	{
+		if (eBestBuilding != NO_BUILDING)
+		{
+			getGroup()->pushMission(MISSION_CONSTRUCT, eBestBuilding);
+		}
+		else
+		{
+			// an agitator has only its generic order (against the most zealous faith, which eBestReligion already is)
+			getGroup()->pushMission(MISSION_REMOVE_RELIGION, NO_RELIGION);
+		}
+		return true;
+	}
+
+	FAssert(!atPlot(pBestPlot));
+	getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), MOVE_NO_ENEMY_TERRITORY, false, false,
+		(eBestBuilding != NO_BUILDING) ? MISSIONAI_CONSTRUCT : MISSIONAI_REMOVE_RELIGION, pBestTargetPlot);
+	return true;
+}
+// MOD - END - RI - Religion Rework
 
 // K-Mod: I've basically rewritten this whole function.
 // Returns true if a mission was pushed...

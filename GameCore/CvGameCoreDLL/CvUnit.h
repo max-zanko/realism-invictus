@@ -233,6 +233,8 @@ public:
 	int getRemoveReligionChance(ReligionTypes eReligion, const CvCity* pCity, int* piStrength = NULL, int* piDevotion = NULL) const; // percent
 	ReligionTypes getBestRemoveReligion(const CvPlot* pPlot, int* piChance = NULL) const; // the most vulnerable faith here
 	int getNumRemovableReligions(const CvPlot* pPlot, bool bTestVisible = false) const;
+	bool isSecularAgitator() const; // removes religions without one of its own: only in its owner's cities, at a fixed strength
+	ReligionTypes getAgitatorTargetReligion(const CvPlot* pPlot) const; // what an agitator agitates against here: the most zealous removable faith
 	bool canCanonAction(const CvPlot* pPlot, bool bTheology, bool bTestVisible = false) const; // Great Prophet: publish theology / found a mystical sect
 	bool canonAction(bool bTheology);
 	ReligionTypes getRallyReligion() const; // the faith a missionary carries

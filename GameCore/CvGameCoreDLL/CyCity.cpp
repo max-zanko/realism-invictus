@@ -1547,6 +1547,13 @@ int /*PlayerTypes*/ CyCity::getOriginalOwner()
 	return m_pCity ? m_pCity->getOriginalOwner() : NO_PLAYER;
 }
 
+// MOD - START - RI - Barbarian City Renaming
+bool CyCity::isRenameableBarbarianCity()
+{
+	return m_pCity ? m_pCity->isRenameableBarbarianCity() : false;
+}
+// MOD - END - RI - Barbarian City Renaming
+
 int /*CultureLevelTypes*/ CyCity::getCultureLevel()
 {
 	return m_pCity ? m_pCity->getCultureLevel() : NO_CULTURELEVEL;

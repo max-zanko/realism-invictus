@@ -570,6 +570,11 @@ public:
 	int getHurryAngerTimer() const;																				// Exposed to Python
 	void changeHurryAngerTimer(int iChange);												// Exposed to Python
 
+	// MOD - START - RI - Religion Rework
+	int getConscriptAngerModifier() const; // % on draft unhappiness, from buildings (-100 = none)
+	void changeConscriptAngerModifier(int iChange);
+	int getConscriptAngerLength() const; // the anger one draft adds here: flatConscriptAngerLength scaled by the modifier
+	// MOD - END - RI - Religion Rework
 	int getConscriptAngerTimer() const;																		// Exposed to Python
 	void changeConscriptAngerTimer(int iChange);										// Exposed to Python
 
@@ -776,6 +781,11 @@ public:
 
 	PlayerTypes getOriginalOwner() const;										// Exposed to Python
 	void setOriginalOwner(PlayerTypes eNewValue);
+
+	// MOD - START - RI - Barbarian City Renaming
+	bool isRenameableBarbarianCity() const;										// Exposed to Python
+	void nameAcquiredBarbarianCity(bool bOwnName);
+	// MOD - END - RI - Barbarian City Renaming
 
 	CultureLevelTypes getCultureLevel() const;									// Exposed to Python
 	int getCultureThreshold() const;											// Exposed to Python
@@ -1193,6 +1203,8 @@ public:
 	void getBuildingReligionStatExtras(BuildingTypes eBuilding, int iScopes, int* aiZeal, int* aiDevotion) const; // adds to both arrays
 	// Stage 5: missions dent Devotion (absolute points, stored as the matching temporary %); dented faiths may lapse
 	void dentReligionDevotion(ReligionTypes eReligion, int iPoints);
+	void shockReligionStats(ReligionTypes eReligion, int iPoints); // religion shock: Zeal and Devotion malus, kept even if the faith was purged
+	int getReligionReturnPercent(ReligionTypes eReligion) const; // % of incoming pressure an absent faith keeps here (100 unless recently purged)
 	int getReligionDevotionDent(ReligionTypes eReligion) const; // Devotion points currently lost to dents
 	int getReligionApostasyChance(ReligionTypes eReligion) const; // basis points per turn
 	int getReligionPressure(ReligionTypes eReligion, CvCity** ppSource = NULL) const;
@@ -1414,6 +1426,7 @@ protected:
 	int m_iMaintenance;
 	int m_iMaintenanceModifier;
 	int m_iWarWearinessModifier;
+	int m_iConscriptAngerModifier; // MOD - RI - Religion Rework
 	// MOD - START - Wartime Conscription
 	int m_iWarConscript;
 	// MOD - END - Wartime Conscription
@@ -1515,6 +1528,12 @@ protected:
 	bool m_bInfoDirty;
 	bool m_bLayoutDirty;
 	bool m_bPlundered;
+	// MOD - START - RI - Exclusive power plants
+	// Transient, not serialized: guard updatePowerPlantBuildings against re-entry from the
+	// bonus ripple a plant swap causes (power-dependent converters feeding processBonus)
+	bool m_bUpdatingPowerPlants;
+	bool m_bPowerPlantsDirty;
+	// MOD - END - RI - Exclusive power plants
 
 	PlayerTypes m_eOwner;
 	PlayerTypes m_ePreviousOwner;

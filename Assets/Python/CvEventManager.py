@@ -1617,11 +1617,9 @@ class CvEventManager:
 
 		## Dynamic City Naming ##
 		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_CITY_NAMING):
-			# If this is a randomly spawned barbarian city
-			if gc.getPlayer(pCity.getOriginalOwner()).isBarbarian() and gc.getPlayer(iPreviousOwner).isBarbarian() and pCity.getGameTurnFounded() > 0 and gc.getDefineINT("RENAME_BARBARIAN_CITIES") == 1:	
-				name = pNewOwner.getNewCityName()
-				pCity.setName(name,true)
-			else:
+			# RI - Barbarian City Renaming: a randomly spawned barbarian city is named once it is kept, not razed
+			# (onCityAcquiredAndKept for the AI, TASK_NAME_ACQUIRED_CITY from the keep popup for humans)
+			if not pCity.isRenameableBarbarianCity():
 				DynamicCityNaming.renameVarietyCity(pCity, iNewOwner)
 		## Dynamic City Naming ##
 		#### messages - wonder captured start ####		
@@ -1667,6 +1665,13 @@ class CvEventManager:
 		'Called when city conquered and not razed'
 		'Not called when city traded or liberated'
 		iOwner,pCity = argsList
+
+		## Dynamic City Naming ##
+		# RI - Barbarian City Renaming: the AI's choice is a GlobalDefine; a human's comes from the keep popup
+		# (that path fires this event on the local machine only, so it must not rename here)
+		if not gc.getPlayer(pCity.getOwner()).isHuman() and pCity.isRenameableBarbarianCity():
+			DynamicCityNaming.nameAcquiredBarbarianCity(pCity, gc.getDefineINT("AI_RENAMES_BARBARIAN_CITIES") == 1)
+		## Dynamic City Naming ##
 
 		CvUtil.pyPrint('City Acquired and Kept Event: %s' %(pCity.getName()))
 	

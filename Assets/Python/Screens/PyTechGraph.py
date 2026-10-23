@@ -70,6 +70,7 @@ class PyTechGraph:
 		self.ARROW_HEAD = ArtFileMgr.getInterfaceArtInfo("ARROW_HEAD").getPath()
 		
 		self.OBSOLETE = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_RED_X").getPath()
+		self.DIMMED = ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_DIMMED").getPath()   # MOD - RI - Spent First-Discovery Bonus
 		
 		# MOD - RI - Spent First-Discovery Bonus: icons for one-off grants to the first discoverer
 		self.ONE_OFF_WIDGETS = (WidgetTypes.WIDGET_HELP_FREE_UNIT, WidgetTypes.WIDGET_HELP_FREE_TECH, WidgetTypes.WIDGET_HELP_FOUND_RELIGION, WidgetTypes.WIDGET_HELP_FOUND_CORPORATION)
@@ -299,7 +300,7 @@ class PyTechGraph:
 						szObsoleteTechIconID = szTechIconID + "Obsolete"
 						screen.addDDSGFCAt(self.record(szObsoleteTechIconID), szTechPanelID, self.OBSOLETE, iIconX, self.TECH_PANEL_BORDER_TOP + self.TECH_PANEL_PADDING_TOP + self.ICON_TEXTURE_SIZE + self.ICON_SPACING, self.ICON_TEXTURE_SIZE, self.ICON_TEXTURE_SIZE, icon.eWidgetType, icon.iData1, icon.iData2, icon.bOption)
 					# MOD - START - RI - Spent First-Discovery Bonus
-					if (icon.eWidgetType in self.ONE_OFF_WIDGETS):
+					if (self.isOneOffIcon(icon.eWidgetType, icon.iData1)):
 						entry = [szTechIconID, szTechPanelID, iIconX, self.TECH_PANEL_BORDER_TOP + self.TECH_PANEL_PADDING_TOP + self.ICON_TEXTURE_SIZE + self.ICON_SPACING, icon.eWidgetType, icon.iData1, icon.iData2, icon.bOption, False]
 						self.aOneOffIcons.append(entry)
 						self.updateOneOffIcon(screen, entry)
@@ -423,13 +424,32 @@ class PyTechGraph:
 				screen.setActivation(szTechNameID, ActivationTypes.ACTIVATE_MIMICPARENTFOCUS)
 	
 	# MOD - START - RI - Spent First-Discovery Bonus
+	# One-off icons: first-discovery grants, plus world wonders, world projects and world units
+	def isOneOffIcon(self, eWidgetType, iData1):
+		if (eWidgetType in self.ONE_OFF_WIDGETS):
+			return True
+		if (eWidgetType == WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING):
+			return isWorldWonderClass(gc.getBuildingInfo(iData1).getBuildingClassType())
+		if (eWidgetType == WidgetTypes.WIDGET_PEDIA_JUMP_TO_PROJECT):
+			return isWorldProject(iData1)
+		if (eWidgetType == WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT):
+			return isWorldUnitClass(gc.getUnitInfo(iData1).getUnitClassType())
+		return False
+	
 	# Mirrors CvTeam::setHasTech: a grant goes to the first team to discover the tech. A religion is
 	# spent once its slot is taken: founded, or disabled at game start by the religion limit.
+	# A world wonder, world project or world unit is spent once built out (created counts never drop).
 	def isOneOffSpent(self, eWidgetType, iData1, iData2):
 		game = gc.getGame()
 		if (not game.isFinalInitialized()):
 			# Main-menu pedia: no running game, the per-game arrays are unallocated or stale
 			return False
+		if (eWidgetType == WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING):
+			return game.isBuildingClassMaxedOut(gc.getBuildingInfo(iData1).getBuildingClassType(), 0)
+		if (eWidgetType == WidgetTypes.WIDGET_PEDIA_JUMP_TO_PROJECT):
+			return game.isProjectMaxedOut(iData1, 0)
+		if (eWidgetType == WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT):
+			return game.isUnitClassMaxedOut(gc.getUnitInfo(iData1).getUnitClassType(), 0)
 		if (eWidgetType == WidgetTypes.WIDGET_HELP_FREE_UNIT):
 			return game.countKnownTechNumTeams(iData2) > 0
 		if (eWidgetType == WidgetTypes.WIDGET_HELP_FOUND_RELIGION):
@@ -437,7 +457,9 @@ class PyTechGraph:
 		return game.countKnownTechNumTeams(iData1) > 0
 	
 	# entry = [iconID, panelID, x, y, widget, data1, data2, option, bShownSpent]. Spent is one-way,
-	# so an icon is only ever changed once: religions grey out, other grants get the red X.
+	# so an icon is only ever changed once: religions grey out, wonders/projects/world units get the
+	# built-out overlay
+	# (not the red X, which means obsolete), other grants get the red X.
 	def updateOneOffIcon(self, screen, entry):
 		if (entry[8] or not self.isOneOffSpent(entry[4], entry[5], entry[6])):
 			return
@@ -445,7 +467,12 @@ class PyTechGraph:
 		if (entry[4] == WidgetTypes.WIDGET_HELP_FOUND_RELIGION):
 			screen.changeDDSGFC(entry[0], gc.getReligionInfo(entry[6]).getButtonDisabled())
 		else:
-			screen.addDDSGFCAt(self.record(entry[0] + "Spent"), entry[1], self.OBSOLETE, entry[2], entry[3], self.ICON_TEXTURE_SIZE, self.ICON_TEXTURE_SIZE, entry[4], entry[5], entry[6], entry[7])
+			# screen.enable(False) does not grey a DDSGFC image, so overlay one (same widget, so hover and click still work)
+			if (entry[4] in (WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, WidgetTypes.WIDGET_PEDIA_JUMP_TO_PROJECT, WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT)):
+				szOverlay = self.DIMMED
+			else:
+				szOverlay = self.OBSOLETE
+			screen.addDDSGFCAt(self.record(entry[0] + "Spent"), entry[1], szOverlay, entry[2], entry[3], self.ICON_TEXTURE_SIZE, self.ICON_TEXTURE_SIZE, entry[4], entry[5], entry[6], entry[7])
 	# MOD - END - RI - Spent First-Discovery Bonus
 	
 	def getTechPanelState(self, eTech):

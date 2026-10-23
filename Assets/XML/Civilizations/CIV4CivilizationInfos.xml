@@ -3338,6 +3338,14 @@
 					<UnitType>UNIT_WORKER_BERBER</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_SCOUT</UnitClassType>
+					<UnitType>UNIT_SCOUT_BERBER</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_WARRIOR</UnitClassType>
+					<UnitType>UNIT_BERBER_WARRIOR</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_MILITIA</UnitClassType>
 					<UnitType>UNIT_MILITIA_BERBER</UnitType>
 				</Unit>

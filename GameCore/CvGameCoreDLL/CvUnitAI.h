@@ -186,6 +186,7 @@ protected:
 	bool AI_spreadCorporationAirlift();
 	// MOD - START - Inquisition
 	bool AI_removeReligion();
+	bool AI_agitatorMove(); // MOD - RI - Religion Rework
 	// MOD - END - Inquisition
 	bool AI_discover(bool bThisTurnOnly = false, bool bFirstResearchOnly = false);
 	bool AI_lead(std::vector<UnitAITypes>& aeAIUnitTypes);

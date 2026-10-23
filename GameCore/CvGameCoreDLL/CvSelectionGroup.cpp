@@ -4422,12 +4422,14 @@ bool CvSelectionGroup::canDoMission(int iMission, int iData1, int iData2, int iF
 
 		case MISSION_REMOVE_RELIGION:
 			// MOD - START - RI - Religion Rework: a named faith; "most vulnerable" only when there is a choice
+			// (a secular agitator: only its own "agitate" order, against the most zealous faith - never a named one)
 			if (iData1 == NO_RELIGION)
 			{
-				if (pLoopUnit->getNumRemovableReligions(pPlot, bTestVisible) > 1)
+				if (pLoopUnit->getNumRemovableReligions(pPlot, bTestVisible) > (pLoopUnit->isSecularAgitator() ? 0 : 1))
 					return true;
 			}
-			else if (iData1 >= 0 && iData1 < GC.getNumReligionInfos() && pLoopUnit->canRemoveReligion(pPlot, (ReligionTypes)iData1, bTestVisible))
+			else if (iData1 >= 0 && iData1 < GC.getNumReligionInfos() && !pLoopUnit->isSecularAgitator()
+				&& pLoopUnit->canRemoveReligion(pPlot, (ReligionTypes)iData1, bTestVisible))
 				return true;
 			// MOD - END - RI - Religion Rework
 			break;

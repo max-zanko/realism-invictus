@@ -104,7 +104,7 @@
 			<!--<iAdditionalTechTransferFreeCityCommerce>0</iAdditionalTechTransferFreeCityCommerce>-->
 			<iAdditionalTechTransferCommerceRateModifier>0</iAdditionalTechTransferCommerceRateModifier>
 			<iVassalTechTransferCommerceRateModifier>0</iVassalTechTransferCommerceRateModifier>
-			<iAIWeightPercent>20</iAIWeightPercent>
+			<iAIWeightPercent>10</iAIWeightPercent>
 			<iAIWeightPercentSeparatism>150</iAIWeightPercentSeparatism>			
 			<bFlexiblePercent>1</bFlexiblePercent>
 			<Button>Art/Interface/Buttons/Process/ProcessCulture.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,16</Button>

@@ -2954,6 +2954,19 @@ void CvCityAI::AI_chooseProduction()
 				}
 			}
 		}
+		// MOD - START - RI - Religion Rework: secular agitators (Political Religion: no State religion)
+		else if (kPlayer.AI_agitatorUnit() != NO_UNIT && GC.getGameINLINE().getSorenRandNum(100, "AI Build Agitator") < ((bLandWar) ? 20 : 10))
+		{
+			int iNeededAgitators = kPlayer.AI_neededAgitators(area());
+			if (iNeededAgitators > kPlayer.countRemoveNonStateReligionUnits(area(), NO_RELIGION, true))
+			{
+				if (AI_chooseUnit(UNITAI_INQUISITOR))
+				{
+					return;
+				}
+			}
+		}
+		// MOD - END - RI - Religion Rework
 	}
 	// MOD - END - Inquisition
 
@@ -10236,7 +10249,9 @@ void CvCityAI::AI_doDraft(bool bForce)
 			}
 
 			// Large cities want a little spare happiness
-			int iHappyDiff = GC.getDefineINT("CONSCRIPT_POP_ANGER") - iConscriptPop + (bGoodValue ? 0 : getPopulation()/10);
+			// MOD - RI - Religion Rework: no reserve for draft anger the city will not get (Motherland agitation)
+			int iHappyDiff = GC.getDefineINT("CONSCRIPT_POP_ANGER") * std::max(0, 100 + getConscriptAngerModifier()) / 100
+				- iConscriptPop + (bGoodValue ? 0 : getPopulation()/10);
 
 			if ((bGoodValue || bLandWar) && angryPopulation(iHappyDiff) == 0)
 			{

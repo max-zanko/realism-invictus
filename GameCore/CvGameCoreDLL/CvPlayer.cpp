@@ -1083,6 +1083,7 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	m_iImprovementUpgradeRateModifier = 0;
 	m_iMilitaryProductionModifier = 0;
 	m_iSpaceProductionModifier = 0;
+	m_iProjectProductionModifier = 0; // MOD - RI - Religion Rework
 	m_iCityDefenseModifier = 0;
 	m_iNumNukeUnits = 0; 
 	m_iNumOutsideUnits = 0; 
@@ -3486,7 +3487,11 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 							|| GET_TEAM(getTeam()).isOpenBorders(GET_PLAYER(eHighestCulturePlayer).getTeam()) 
 							|| GET_TEAM(GET_PLAYER(eHighestCulturePlayer).getTeam()).isVassal(getTeam())));
 
-				if (bRaze || bGift)
+				// MOD - START - RI - Barbarian City Renaming
+				//if (bRaze || bGift)
+				// a spawned barbarian city always gets the popup, for its naming choice
+				if (bRaze || bGift || pNewCity->isRenameableBarbarianCity())
+				// MOD - END - RI - Barbarian City Renaming
 				{
 					CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_RAZECITY);
 					pInfo->setData1(pNewCity->getID());
@@ -8908,7 +8913,7 @@ int CvPlayer::getProductionModifier(BuildingTypes eBuilding) const
 
 int CvPlayer::getProductionModifier(ProjectTypes eProject) const
 {
-	int iMultiplier = 0;
+	int iMultiplier = getProjectProductionModifier(); // MOD - RI - Religion Rework: every project
 
 	if (GC.getProjectInfo(eProject).isSpaceship())
 	{
@@ -12074,6 +12079,18 @@ int CvPlayer::getSpaceProductionModifier() const
 	return m_iSpaceProductionModifier;
 }
 
+
+// MOD - START - RI - Religion Rework
+int CvPlayer::getProjectProductionModifier() const
+{
+	return m_iProjectProductionModifier;
+}
+
+void CvPlayer::changeProjectProductionModifier(int iChange)
+{
+	m_iProjectProductionModifier += iChange;
+}
+// MOD - END - RI - Religion Rework
 
 void CvPlayer::changeSpaceProductionModifier(int iChange)
 {
@@ -17233,6 +17250,16 @@ int CvPlayer::getStateReligionProjectedZeal() const
 	return getReligionProjectedZeal(eState);
 }
 
+// MOD - START - RI - Religion Rework
+// The Devotion counterpart of getReligionProjectedZeal (Secularization never lowers Devotion)
+int CvPlayer::getReligionProjectedDevotion(ReligionTypes eReligion) const
+{
+	const CvGame& kGame = GC.getGameINLINE();
+	int iModifier = 100 + getReligionTotalDevotionModifier(eReligion) + kGame.getReligionDevotionMultiplierPercent(eReligion) - 100;
+	return getReligionPlayerDevotion(eReligion) * std::max(0, iModifier) / 100;
+}
+// MOD - END - RI - Religion Rework
+
 int CvPlayer::getReligionProjectedZeal(ReligionTypes eReligion, int iExtraPercent) const
 {
 	const CvGame& kGame = GC.getGameINLINE();
@@ -22118,6 +22145,7 @@ void CvPlayer::processCivics(CivicTypes eCivic, int iChange)
 	changeWorkerSpeedModifier(kCivic.getWorkerSpeedModifier() * iChange);
 	changeImprovementUpgradeRateModifier(kCivic.getImprovementUpgradeRateModifier() * iChange);
 	changeMilitaryProductionModifier(kCivic.getMilitaryProductionModifier() * iChange);
+	changeProjectProductionModifier(kCivic.getProjectProductionModifier() * iChange); // MOD - RI - Religion Rework
 	changeBaseFreeUnits(kCivic.getBaseFreeUnits() * iChange);
 	changeBaseFreeMilitaryUnits(kCivic.getBaseFreeMilitaryUnits() * iChange);
 	changeFreeUnitsPopulationPercent(kCivic.getFreeUnitsPopulationPercent() * iChange);
@@ -22344,6 +22372,7 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iWorkerSpeedModifier);
 	pStream->Read(&m_iImprovementUpgradeRateModifier);
 	pStream->Read(&m_iMilitaryProductionModifier);
+	pStream->Read(&m_iProjectProductionModifier); // MOD - RI - Religion Rework
 	pStream->Read(&m_iSpaceProductionModifier);
 	pStream->Read(&m_iCityDefenseModifier);
 	pStream->Read(&m_iNumNukeUnits);
@@ -23043,6 +23072,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	pStream->Write(m_iWorkerSpeedModifier);
 	pStream->Write(m_iImprovementUpgradeRateModifier);
 	pStream->Write(m_iMilitaryProductionModifier);
+	pStream->Write(m_iProjectProductionModifier); // MOD - RI - Religion Rework
 	pStream->Write(m_iSpaceProductionModifier);
 	pStream->Write(m_iCityDefenseModifier);
 	pStream->Write(m_iNumNukeUnits);

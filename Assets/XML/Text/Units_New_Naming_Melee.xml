@@ -128,6 +128,15 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_BERBER_WARRIOR</Tag>
+		<English>Warrior (Proto-Berber)</English>
+		<German>
+			<Text>Proto-Berberischer Krieger</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_MONGOL_WARRIOR</Tag>
 		<English>Warrior (Altaic)</English>
 		<German>

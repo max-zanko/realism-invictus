@@ -96,7 +96,7 @@ class CvReligionScreen:
 # MOD - END - More Religions
 		self.H_RELIGION_AREA = RIUIScale.scaleUp(275) - 100
 		self.H_SCROLL_OFFSET = RIUIScale.scaleUp(20)
-		self.H_RELIGION_EXTRA = RIUIScale.scaleUp(20) # MOD - RI - Religion Rework: room for the Zeal / Devotion row
+		self.H_RELIGION_EXTRA = RIUIScale.scaleUp(40) # MOD - RI - Religion Rework: room for the two Zeal / Devotion rows (worldwide, ours)
 
 # MOD - START - More Religions
 #		self.X_CITY1_AREA = 45
@@ -319,7 +319,7 @@ class CvReligionScreen:
 				if pHolyCity.isNone():
 					szFounded = u"<font=1>" + localText.getText("TXT_KEY_NONE", ()) + u"</font>"
 					screen.setLabelAt("", szArea, szFounded, CvUtil.FONT_CENTER_JUSTIFY, xLoop, self.Y_HOLY_CITY, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-				elif not pHolyCity.isRevealed(gc.getPlayer(self.iActivePlayer).getTeam(), False):
+				elif not pHolyCity.isRevealed(gc.getPlayer(self.iActivePlayer).getTeam(), False) and not CyGame().isDebugMode(): # MOD - RI - debug mode sees every holy city
 					szFounded = u"<font=1>" + localText.getText("TXT_KEY_UNKNOWN", ()) + u"</font>"
 					screen.setLabelAt("", szArea, szFounded, CvUtil.FONT_CENTER_JUSTIFY, xLoop, self.Y_HOLY_CITY, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 				else:
@@ -357,6 +357,20 @@ class CvReligionScreen:
 				szDevotion = localText.changeTextColor(str(gc.getGame().getReligionGlobalDevotion(iRel)), gc.getInfoTypeForString("COLOR_DEVOTION_TEXT"))
 				szStats = u"<font=1>" + szZeal + u" / " + szDevotion + u"</font>"
 				screen.setLabelAt("ReligionZealDevotion%d" % iRel, szArea, szStats, CvUtil.FONT_CENTER_JUSTIFY, xLoop, iY, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_RELIGION, iRel, 1)
+			xLoop += self.DX_RELIGION
+
+		# Ours: our State religion's Zeal / Devotion with our modifiers (before a city's own)
+		iY = self.Y_INFLUENCE + RIUIScale.scaleUp(40)
+		screen.setLabelAt("", szArea, u"<font=1>" + localText.getText("TXT_KEY_RELIGION_SCREEN_ZEAL_DEVOTION_OURS", ()) + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, self.LEFT_EDGE_TEXT, iY, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		pOurs = gc.getPlayer(self.iActivePlayer)
+		iOurState = pOurs.getStateReligion()
+		xLoop = self.X_RELIGION_START
+		for iRel in self.RELIGIONS:
+			if (iRel == iOurState):
+				szZeal = localText.changeTextColor(str(pOurs.getReligionProjectedZeal(iRel)), gc.getInfoTypeForString("COLOR_ZEAL_TEXT"))
+				szDevotion = localText.changeTextColor(str(pOurs.getReligionProjectedDevotion(iRel)), gc.getInfoTypeForString("COLOR_DEVOTION_TEXT"))
+				szStats = u"<font=1>" + szZeal + u" / " + szDevotion + u"</font>"
+				screen.setLabelAt("ReligionZealDevotionOurs%d" % iRel, szArea, szStats, CvUtil.FONT_CENTER_JUSTIFY, xLoop, iY, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_RELIGION, iRel, 1)
 			xLoop += self.DX_RELIGION
 		# MOD - END - RI - Religion Rework
 
@@ -403,7 +417,7 @@ class CvReligionScreen:
 						iMissionaries_Active[iRel] += 1
 
 			# number of cities...
-			iY = self.Y_INFLUENCE + RIUIScale.scaleUp(40) # MOD - RI - Religion Rework: one row down
+			iY = self.Y_INFLUENCE + RIUIScale.scaleUp(60) # MOD - RI - Religion Rework: two rows down
 			screen.setLabelAt("", szArea, self.szCities, CvUtil.FONT_LEFT_JUSTIFY, self.LEFT_EDGE_TEXT, iY, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 			xLoop = self.X_RELIGION_START
@@ -414,7 +428,7 @@ class CvReligionScreen:
 				xLoop += self.DX_RELIGION
 
 			# number of temples...
-			iY = self.Y_INFLUENCE + RIUIScale.scaleUp(60) # MOD - RI - Religion Rework: one row down
+			iY = self.Y_INFLUENCE + RIUIScale.scaleUp(80) # MOD - RI - Religion Rework: two rows down
 			screen.setLabelAt("", szArea, self.szTemples, CvUtil.FONT_LEFT_JUSTIFY, self.LEFT_EDGE_TEXT, iY, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 			xLoop = self.X_RELIGION_START
@@ -425,7 +439,7 @@ class CvReligionScreen:
 				xLoop += self.DX_RELIGION
 
 			# number of monasteries...
-			iY = self.Y_INFLUENCE + RIUIScale.scaleUp(80) # MOD - RI - Religion Rework: one row down
+			iY = self.Y_INFLUENCE + RIUIScale.scaleUp(100) # MOD - RI - Religion Rework: two rows down
 			screen.setLabelAt("", szArea, self.szMonastaries, CvUtil.FONT_LEFT_JUSTIFY, self.LEFT_EDGE_TEXT, iY, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 			xLoop = self.X_RELIGION_START
@@ -436,7 +450,7 @@ class CvReligionScreen:
 				xLoop += self.DX_RELIGION
 
 			# number of missionaries...
-			iY = self.Y_INFLUENCE + RIUIScale.scaleUp(100) # MOD - RI - Religion Rework: one row down
+			iY = self.Y_INFLUENCE + RIUIScale.scaleUp(120) # MOD - RI - Religion Rework: two rows down
 			screen.setLabelAt("", szArea, self.szMissionaries, CvUtil.FONT_LEFT_JUSTIFY, self.LEFT_EDGE_TEXT, iY, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 			xLoop = self.X_RELIGION_START

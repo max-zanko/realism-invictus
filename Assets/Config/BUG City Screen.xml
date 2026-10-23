@@ -69,6 +69,10 @@
 			<option id="Anger_Counter" key="Anger Counter" 
 					type="boolean" default="True" 
 					get="isShowAngerCounter" dirtyBit="CityScreen"/>
+
+			<!-- MOD - RI - Tooltip Reasons -->
+			<option id="TooltipReasons" key="Tooltip Reasons"
+					type="boolean" default="True"/>
 			
 			<!-- Show Only Present and Extra Religions/Corporations by johny smith -->
 			<option id="OnlyPresentReligions" key="Only Present Religions" 

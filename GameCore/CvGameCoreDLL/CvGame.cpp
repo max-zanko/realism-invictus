@@ -7139,8 +7139,14 @@ int CvGame::getSecularization() const
 	return m_iSecularization;
 }
 
-// Secularization cuts the final Zeal of every religion: a multiplier, not one more modifier.
 // MOD - START - RI - Religion Rework
+// A faith already followed widely spreads with less pressure: -RELIGION_PRESSURE_FOLLOWING_PERCENT% of its world
+// following (the advisor's influence %) - 25% of the world, -25% at 100.
+int CvGame::getReligionFollowingPressurePercent(ReligionTypes eReligion) const
+{
+	return std::max(0, 100 - calculateReligionPercent(eReligion) * GC.getDefineINT("RELIGION_PRESSURE_FOLLOWING_PERCENT") / 100);
+}
+
 // Shrine income follows its owner's Zeal: RELIGION_SHRINE_ZEAL_PERCENT of the way from the plain income (100%)
 // to Zeal% - at 100 one to one (200 Zeal doubles it), at 50 half as far (200 Zeal: x1.5), at 0 not at all.
 int CvGame::getShrineZealPercent(int iZeal) const
@@ -7149,6 +7155,7 @@ int CvGame::getShrineZealPercent(int iZeal) const
 }
 // MOD - END - RI - Religion Rework
 
+// Secularization cuts the final Zeal of every religion: a multiplier, not one more modifier.
 int CvGame::getSecularizationZealPercent() const
 {
 	return std::max(0, 100 - GC.getDefineINT("RELIGION_SECULARIZATION_MAX_ZEAL_PENALTY") * getSecularization() / 100);
@@ -7288,6 +7295,13 @@ void CvGame::doReligionShock(ReligionTypes eReligion, CvCity* pHolyCity)
 				if (bPurge)
 				{
 					pLoopCity->setHasReligion(eLoopReligion, false, false, true);
+				}
+				// MOD - START - RI - Religion Rework: purged or not, the faith is shaken here - and a purged one finds it hard to return
+				int iDentPoints = iShock * GC.getDefineINT("RELIGION_SHOCK_DENT_PERCENT") / 100;
+				pLoopCity->shockReligionStats(eLoopReligion, iDentPoints);
+				// MOD - END - RI - Religion Rework
+				if (bPurge)
+				{
 
 					if (kLoopPlayer.isHuman())
 					{
