@@ -16443,7 +16443,7 @@ void CvGameTextMgr::setProcessHelp(CvWStringBuffer &szBuffer, ProcessTypes eProc
 
 // MOD - START - RI - Tooltip Reasons
 // Appends the mechanical cause of a happiness/health line, in grey, after its flavour text
-static void appendTipReason(CvWStringBuffer& szBuffer, bool bShow, const char* szKey)
+static void appendTipReasonText(CvWStringBuffer& szBuffer, bool bShow, const CvWString& szReason)
 {
 	if (!bShow)
 	{
@@ -16451,8 +16451,34 @@ static void appendTipReason(CvWStringBuffer& szBuffer, bool bShow, const char* s
 	}
 
 	CvWString szTemp;
-	szTemp.Format(L" " SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_LIGHT_GREY"), gDLL->getText(szKey).GetCString());
+	szTemp.Format(L" " SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_LIGHT_GREY"), szReason.GetCString());
 	szBuffer.append(szTemp);
+}
+
+static void appendTipReason(CvWStringBuffer& szBuffer, bool bShow, const char* szKey)
+{
+	if (bShow)
+	{
+		appendTipReasonText(szBuffer, bShow, gDLL->getText(szKey));
+	}
+}
+
+// iFadeTurns as returned by the CvPlayerAI::AI_get*AttitudeFadeTurns helpers: <0 cause active, 0 never fades, >0 turns left
+static void appendTipFadeReason(CvWStringBuffer& szBuffer, bool bShow, int iFadeTurns, const char* szActiveKey, const char* szFadingKey, const char* szPermanentKey = NULL)
+{
+	if (!bShow)
+	{
+		return;
+	}
+
+	if (iFadeTurns > 0)
+	{
+		appendTipReasonText(szBuffer, bShow, gDLL->getText(szFadingKey, iFadeTurns));
+	}
+	else
+	{
+		appendTipReason(szBuffer, bShow, (iFadeTurns == 0 && szPermanentKey != NULL) ? szPermanentKey : szActiveKey);
+	}
 }
 // MOD - END - RI - Tooltip Reasons
 
@@ -17708,6 +17734,14 @@ bool CvGameTextMgr::setResumableValueTimes10ChangeHelp(CvWStringBuffer &szBuffer
 // This function has been effectly rewritten for K-Mod. (there were a lot of things to change.)
 void CvGameTextMgr::setBonusHelp(CvWStringBuffer &szBuffer, BonusTypes eBonus, bool bCivilopediaText)
 {
+	// MOD - START - RI - Pedia Resource Civilization Context
+	setBonusHelpCiv(szBuffer, eBonus, bCivilopediaText, GC.getGameINLINE().getActiveCivilizationType());
+}
+
+// eCivilization picks whose units and buildings are listed; NO_CIVILIZATION lists the class defaults
+void CvGameTextMgr::setBonusHelpCiv(CvWStringBuffer &szBuffer, BonusTypes eBonus, bool bCivilopediaText, CivilizationTypes eCivilization)
+{
+	// MOD - END - RI - Pedia Resource Civilization Context
 	if (NO_BONUS == eBonus)
 	{
 		return;
@@ -17787,7 +17821,9 @@ void CvGameTextMgr::setBonusHelp(CvWStringBuffer &szBuffer, BonusTypes eBonus, b
 	// K-Mod. Only display the perks of the bonus if it is not already obsolete
 	if (bCivilopediaText || GC.getGameINLINE().getActiveTeam() == NO_TEAM || !GET_TEAM(GC.getGameINLINE().getActiveTeam()).isBonusObsolete(eBonus))
 	{
-		CivilizationTypes eCivilization = GC.getGameINLINE().getActiveCivilizationType();
+		// MOD - START - RI - Pedia Resource Civilization Context
+		//CivilizationTypes eCivilization = GC.getGameINLINE().getActiveCivilizationType();
+		// MOD - END - RI - Pedia Resource Civilization Context
 
 		// MOD - START - Relation Caching
 		for (int iRel = 0; iRel < kBonus.getNumRelatedBuildingClasses(); iRel++)
@@ -17822,6 +17858,83 @@ void CvGameTextMgr::setBonusHelp(CvWStringBuffer &szBuffer, BonusTypes eBonus, b
 			}
 		}
 		// MOD - END - Relation Caching
+
+		// MOD - START - RI - Bonus Production Modifiers in Pedia
+		// Grouped by modifier, largest first. The pedia only: a hover tooltip would grow far too long.
+		if (bCivilopediaText)
+		{
+			std::map<int, CvWString> mapProductionMods;
+
+			for (int iRel = 0; iRel < kBonus.getNumRelatedUnitClasses(); iRel++)
+			{
+				UnitClassTypes eLoopUnitClass = (UnitClassTypes)kBonus.getRelatedUnitClasses(iRel);
+				UnitTypes eLoopUnit;
+				if (eCivilization == NO_CIVILIZATION)
+				{
+					eLoopUnit = (UnitTypes)GC.getUnitClassInfo(eLoopUnitClass).getDefaultUnitIndex();
+				}
+				else
+				{
+					eLoopUnit = (UnitTypes)GC.getCivilizationInfo(eCivilization).getCivilizationUnits(eLoopUnitClass);
+				}
+
+				if (eLoopUnit != NO_UNIT && GC.getUnitInfo(eLoopUnit).getBonusProductionModifier(eBonus) != 0)
+				{
+					CvWString& szList = mapProductionMods[GC.getUnitInfo(eLoopUnit).getBonusProductionModifier(eBonus)];
+					if (!szList.empty())
+					{
+						szList.append(L", ");
+					}
+					szList.append(CvWString::format(L"<link=literal>%s</link>", GC.getUnitInfo(eLoopUnit).getDescription()));
+				}
+			}
+
+			for (int iRel = 0; iRel < kBonus.getNumRelatedBuildingClasses(); iRel++)
+			{
+				BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes)kBonus.getRelatedBuildingClasses(iRel);
+				BuildingTypes eLoopBuilding;
+				if (eCivilization == NO_CIVILIZATION)
+				{
+					eLoopBuilding = (BuildingTypes)GC.getBuildingClassInfo(eLoopBuildingClass).getDefaultBuildingIndex();
+				}
+				else
+				{
+					eLoopBuilding = (BuildingTypes)GC.getCivilizationInfo(eCivilization).getCivilizationBuildings(eLoopBuildingClass);
+				}
+
+				if (eLoopBuilding != NO_BUILDING && GC.getBuildingInfo(eLoopBuilding).getBonusProductionModifier(eBonus) != 0)
+				{
+					CvWString& szList = mapProductionMods[GC.getBuildingInfo(eLoopBuilding).getBonusProductionModifier(eBonus)];
+					if (!szList.empty())
+					{
+						szList.append(L", ");
+					}
+					szList.append(getColoredBuildingName(eLoopBuilding));
+				}
+			}
+
+			// projects are not in the relation cache, and there are few of them
+			for (int iI = 0; iI < GC.getNumProjectInfos(); iI++)
+			{
+				if (GC.getProjectInfo((ProjectTypes)iI).getBonusProductionModifier(eBonus) != 0)
+				{
+					CvWString& szList = mapProductionMods[GC.getProjectInfo((ProjectTypes)iI).getBonusProductionModifier(eBonus)];
+					if (!szList.empty())
+					{
+						szList.append(L", ");
+					}
+					szList.append(CvWString::format(L"<link=literal>%s</link>", GC.getProjectInfo((ProjectTypes)iI).getDescription()));
+				}
+			}
+
+			for (std::map<int, CvWString>::reverse_iterator it = mapProductionMods.rbegin(); it != mapProductionMods.rend(); ++it)
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_BONUS_PRODUCTION_MODIFIER", it->first));
+				szBuffer.append(it->second);
+			}
+		}
+		// MOD - END - RI - Bonus Production Modifiers in Pedia
 
 		// MOD - START - Religion Affected Bonuses
 		CvWString szTempBuffer;
@@ -19711,7 +19824,7 @@ void CvGameTextMgr::buildDefensivePactString(CvWStringBuffer &szBuffer, TechType
 		{
 			szBuffer.append(NEWLINE);
 		}
-		szBuffer.append(gDLL->getText("TXT_KEY_MISC_ENABLES_DEFENSIVE_PACTS"));
+		szBuffer.append(gDLL->getText(isPactAlliance() ? "TXT_KEY_MISC_ENABLES_DEFENSIVE_PACTS_ALLIANCE" : "TXT_KEY_MISC_ENABLES_DEFENSIVE_PACTS")); // MOD - RI - Pact Naming
 	}
 }
 
@@ -20896,6 +21009,10 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 	// advc.sha:
 	bool bSHowHiddenAttitude = (GC.getDefineINT("SHOW_HIDDEN_ATTITUDE") == 1 || g.isDebugMode());
 	bool bObscurePersonality = (g.isOption(GAMEOPTION_RANDOM_PERSONALITIES) && !g.isDebugMode());
+	// MOD - START - RI - Tooltip Reasons
+	const bool bReasons = getBugOptionBOOL("Scores__AttitudeReasons", true);
+	const bool bAlliance = isPactAlliance();
+	// MOD - END - RI - Tooltip Reasons
 	// K-Mod end
 
 	// (K-Mod note: vassal information has been moved from here to a new function)
@@ -20910,6 +21027,7 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_LAND_TARGET", iAttitudeChange).GetCString());
 			szBreakdown.append(NEWLINE);
 			szBreakdown.append(szTempBuffer);
+			appendTipReason(szBreakdown, bReasons, "TXT_KEY_TIP_REASON_ATT_CLOSE_BORDERS"); // MOD - RI - Tooltip Reasons
 			iTotal += iAttitudeChange;
 		}
 		// <advc.sha>
@@ -20921,6 +21039,7 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_WAR", iAttitudeChange).GetCString());
 			szBreakdown.append(NEWLINE);
 			szBreakdown.append(szTempBuffer);
+			appendTipReason(szBreakdown, bReasons, "TXT_KEY_TIP_REASON_ATT_WAR"); // MOD - RI - Tooltip Reasons
 			iTotal += iAttitudeChange;
 		}
 
@@ -20930,6 +21049,7 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_PEACE", iAttitudeChange).GetCString());
 			szBreakdown.append(NEWLINE);
 			szBreakdown.append(szTempBuffer);
+			appendTipReason(szBreakdown, bReasons, "TXT_KEY_TIP_REASON_ATT_PEACE"); // MOD - RI - Tooltip Reasons
 			iTotal += iAttitudeChange;
 		}
 
@@ -20939,6 +21059,7 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_SAME_RELIGION", iAttitudeChange).GetCString());
 			szBreakdown.append(NEWLINE);
 			szBreakdown.append(szTempBuffer);
+			appendTipReason(szBreakdown, bReasons, "TXT_KEY_TIP_REASON_ATT_SAME_RELIGION"); // MOD - RI - Tooltip Reasons
 			iTotal += iAttitudeChange;
 		}
 
@@ -20948,6 +21069,7 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_DIFFERENT_RELIGION", iAttitudeChange).GetCString());
 			szBreakdown.append(NEWLINE);
 			szBreakdown.append(szTempBuffer);
+			appendTipReason(szBreakdown, bReasons, "TXT_KEY_TIP_REASON_ATT_DIFFERENT_RELIGION"); // MOD - RI - Tooltip Reasons
 			iTotal += iAttitudeChange;
 		}
 		
@@ -20958,6 +21080,7 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_RELIGIOUS_ZEAL", iAttitudeChange).GetCString());
 			szBreakdown.append(NEWLINE);
 			szBreakdown.append(szTempBuffer);
+			appendTipReason(szBreakdown, bReasons, "TXT_KEY_TIP_REASON_ATT_ZEAL"); // MOD - RI - Tooltip Reasons
 			iTotal += iAttitudeChange;
 		}
 		// MOD - END - RI - Religion Rework
@@ -20970,6 +21093,7 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 				szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_DIFFERENT_IDEOLOGY_USCOM", iAttitudeChange).GetCString());
 				szBreakdown.append(NEWLINE);
 				szBreakdown.append(szTempBuffer);
+				appendTipReason(szBreakdown, bReasons, "TXT_KEY_TIP_REASON_ATT_IDEOLOGY"); // MOD - RI - Tooltip Reasons
 				iTotal += iAttitudeChange;
 			}
 			else
@@ -20977,6 +21101,7 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 				szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_DIFFERENT_IDEOLOGY_THEMCOM", iAttitudeChange).GetCString());
 				szBreakdown.append(NEWLINE);
 				szBreakdown.append(szTempBuffer);
+				appendTipReason(szBreakdown, bReasons, "TXT_KEY_TIP_REASON_ATT_IDEOLOGY"); // MOD - RI - Tooltip Reasons
 				iTotal += iAttitudeChange;
 			}				
 		}		
@@ -20987,6 +21112,7 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_BONUS_TRADE", iAttitudeChange).GetCString());
 			szBreakdown.append(NEWLINE);
 			szBreakdown.append(szTempBuffer);
+			appendTipFadeReason(szBreakdown, bReasons, kPlayer.AI_getBonusTradeAttitudeFadeTurns(eTargetPlayer), "TXT_KEY_TIP_REASON_ATT_BONUS_TRADE", "TXT_KEY_TIP_REASON_ATT_BONUS_TRADE_FADING"); // MOD - RI - Tooltip Reasons
 			iTotal += iAttitudeChange;
 		}
 
@@ -20996,24 +21122,45 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_OPEN_BORDERS", iAttitudeChange).GetCString());
 			szBreakdown.append(NEWLINE);
 			szBreakdown.append(szTempBuffer);
+			appendTipReason(szBreakdown, bReasons, "TXT_KEY_TIP_REASON_ATT_OPEN_BORDERS"); // MOD - RI - Tooltip Reasons
 			iTotal += iAttitudeChange;
 		}
 
 		iAttitudeChange = kPlayer.AI_getDefensivePactAttitude(eTargetPlayer);
 		if ((iPass == 0) ? (iAttitudeChange > 0) : (iAttitudeChange < 0))
 		{
-			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_DEFENSIVE_PACT", iAttitudeChange).GetCString());
+			// MOD - START - RI - Pact Naming: a vassal link gets its own flavour, an Alliance is named as such
+			bool bVassalLink = kTeam.isVassal(GET_PLAYER(eTargetPlayer).getTeam()) || GET_TEAM(GET_PLAYER(eTargetPlayer).getTeam()).isVassal(eTeam);
+			const char* szPactKey = bAlliance ? "TXT_KEY_MISC_ATTITUDE_DEFENSIVE_PACT_ALLIANCE" : "TXT_KEY_MISC_ATTITUDE_DEFENSIVE_PACT";
+			if (bVassalLink)
+			{
+				szPactKey = kTeam.isVassal(GET_PLAYER(eTargetPlayer).getTeam()) ? "TXT_KEY_MISC_ATTITUDE_VASSAL_OVERLORD" : "TXT_KEY_MISC_ATTITUDE_VASSAL_SUBJECT";
+			}
+			// MOD - END - RI - Pact Naming
+			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText(szPactKey, iAttitudeChange).GetCString());
 			szBreakdown.append(NEWLINE);
 			szBreakdown.append(szTempBuffer);
+			// MOD - START - RI - Tooltip Reasons
+			if (bVassalLink)
+			{
+				appendTipReason(szBreakdown, bReasons, "TXT_KEY_TIP_REASON_ATT_VASSAL");
+			}
+			else
+			{
+				appendTipFadeReason(szBreakdown, bReasons, kPlayer.AI_getDefensivePactAttitudeFadeTurns(eTargetPlayer),
+						bAlliance ? "TXT_KEY_TIP_REASON_ATT_ALLIANCE" : "TXT_KEY_TIP_REASON_ATT_PACT", bAlliance ? "TXT_KEY_TIP_REASON_ATT_ALLIANCE_FADING" : "TXT_KEY_TIP_REASON_ATT_PACT_FADING");
+			}
+			// MOD - END - RI - Tooltip Reasons
 			iTotal += iAttitudeChange;
 		}
 
 		iAttitudeChange = kPlayer.AI_getRivalDefensivePactAttitude(eTargetPlayer);
 		if ((iPass == 0) ? (iAttitudeChange > 0) : (iAttitudeChange < 0))
 		{
-			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_RIVAL_DEFENSIVE_PACT", iAttitudeChange).GetCString());
+			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText(bAlliance ? "TXT_KEY_MISC_ATTITUDE_RIVAL_DEFENSIVE_PACT_ALLIANCE" : "TXT_KEY_MISC_ATTITUDE_RIVAL_DEFENSIVE_PACT", iAttitudeChange).GetCString());
 			szBreakdown.append(NEWLINE);
 			szBreakdown.append(szTempBuffer);
+			appendTipReason(szBreakdown, bReasons, bAlliance ? "TXT_KEY_TIP_REASON_ATT_RIVAL_ALLIANCE" : "TXT_KEY_TIP_REASON_ATT_RIVAL_PACT"); // MOD - RI - Tooltip Reasons
 			iTotal += iAttitudeChange;
 		}
 
@@ -21024,6 +21171,7 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_ALLIANCE_BLOC", iAttitudeChange).GetCString());
 			szBreakdown.append(NEWLINE);
 			szBreakdown.append(szTempBuffer);
+			appendTipReason(szBreakdown, bReasons, "TXT_KEY_TIP_REASON_ATT_ALLIANCE_BLOC"); // MOD - RI - Tooltip Reasons
 			iTotal += iAttitudeChange;
 		}
 		// MOD - END - RI - Alliance-bloc attitude penalty
@@ -21034,6 +21182,7 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_RIVAL_VASSAL", iAttitudeChange).GetCString());
 			szBreakdown.append(NEWLINE);
 			szBreakdown.append(szTempBuffer);
+			appendTipReason(szBreakdown, bReasons, "TXT_KEY_TIP_REASON_ATT_RIVAL_VASSAL"); // MOD - RI - Tooltip Reasons
 			iTotal += iAttitudeChange;
 		}
 
@@ -21043,6 +21192,7 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_SHARE_WAR", iAttitudeChange).GetCString());
 			szBreakdown.append(NEWLINE);
 			szBreakdown.append(szTempBuffer);
+			appendTipReason(szBreakdown, bReasons, "TXT_KEY_TIP_REASON_ATT_SHARE_WAR"); // MOD - RI - Tooltip Reasons
 			iTotal += iAttitudeChange;
 		}
 
@@ -21052,6 +21202,7 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_FAVORITE_CIVIC", iAttitudeChange).GetCString());
 			szBreakdown.append(NEWLINE);
 			szBreakdown.append(szTempBuffer);
+			appendTipReason(szBreakdown, bReasons, "TXT_KEY_TIP_REASON_ATT_FAVORITE_CIVIC"); // MOD - RI - Tooltip Reasons
 			iTotal += iAttitudeChange;
 		}
 
@@ -21062,6 +21213,7 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_FAVORITE_RELIGION", iAttitudeChange).GetCString());
 			szBreakdown.append(NEWLINE);
 			szBreakdown.append(szTempBuffer);
+			appendTipReason(szBreakdown, bReasons, "TXT_KEY_TIP_REASON_ATT_FAVORITE_RELIGION"); // MOD - RI - Tooltip Reasons
 			iTotal += iAttitudeChange;
 		}
 		// MOD - END - Favorite Religion
@@ -21072,6 +21224,7 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_TRADE", iAttitudeChange).GetCString());
 			szBreakdown.append(NEWLINE);
 			szBreakdown.append(szTempBuffer);
+			appendTipReasonText(szBreakdown, bReasons, gDLL->getText("TXT_KEY_TIP_REASON_ATT_TRADE_FADING", kPlayer.AI_getTradeAttitudeFadeTurns(eTargetPlayer))); // MOD - RI - Tooltip Reasons
 			iTotal += iAttitudeChange;
 		}
 
@@ -21081,6 +21234,7 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_RIVAL_TRADE", iAttitudeChange).GetCString());
 			szBreakdown.append(NEWLINE);
 			szBreakdown.append(szTempBuffer);
+			appendTipReasonText(szBreakdown, bReasons, gDLL->getText("TXT_KEY_TIP_REASON_ATT_RIVAL_TRADE_FADING", kPlayer.AI_getRivalTradeAttitudeFadeTurns(eTargetPlayer))); // MOD - RI - Tooltip Reasons
 			iTotal += iAttitudeChange;
 		}
 		// advc.130r: Commented out
@@ -21089,6 +21243,7 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_FREEDOM", iAttitudeChange).GetCString());
 			szBreakdown.append(NEWLINE);
 			szBreakdown.append(szTempBuffer);
+			appendTipReason(szBreakdown, bReasons, "TXT_KEY_TIP_REASON_ATT_FREEDOM"); // MOD - RI - Tooltip Reasons
 			iTotal += iAttitudeChange;
 		}
 
@@ -21098,6 +21253,7 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText(((iAttitudeChange > 0) ? "TXT_KEY_MISC_ATTITUDE_EXTRA_GOOD" : "TXT_KEY_MISC_ATTITUDE_EXTRA_BAD"), iAttitudeChange).GetCString());
 			szBreakdown.append(NEWLINE);
 			szBreakdown.append(szTempBuffer);
+			appendTipReason(szBreakdown, bReasons, "TXT_KEY_TIP_REASON_EVENTS"); // MOD - RI - Tooltip Reasons
 			iTotal += iAttitudeChange;
 		} 
 		// <advc.sha>
@@ -21113,6 +21269,7 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 						iAttitudeChange).GetCString());
 				szBreakdown.append(NEWLINE);
 				szBreakdown.append(szTempBuffer);
+				appendTipReason(szBreakdown, bReasons, "TXT_KEY_TIP_REASON_ATT_TEAM_SIZE"); // MOD - RI - Tooltip Reasons
 				iTotal += iAttitudeChange;
 			}
 			// MOD - START - RI - Bottom-Half Attitude
@@ -21122,6 +21279,7 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 				szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_BOTTOM_HALF", iAttitudeChange).GetCString());
 				szBreakdown.append(NEWLINE);
 				szBreakdown.append(szTempBuffer);
+				appendTipReason(szBreakdown, bReasons, "TXT_KEY_TIP_REASON_ATT_BOTTOM_HALF"); // MOD - RI - Tooltip Reasons
 				iTotal += iAttitudeChange;
 			}
 			// MOD - END - RI - Bottom-Half Attitude
@@ -21138,6 +21296,7 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 							TEXT_COLOR("COLOR_POSITIVE_TEXT"), szRankText.GetCString());
 					szBreakdown.append(NEWLINE);
 					szBreakdown.append(szTempBuffer);
+					appendTipReason(szBreakdown, bReasons, (g.getPlayerRank(ePlayer) < g.getPlayerRank(eTargetPlayer)) ? "TXT_KEY_TIP_REASON_ATT_THEY_OUTRANK" : "TXT_KEY_TIP_REASON_ATT_YOU_OUTRANK"); // MOD - RI - Tooltip Reasons
 					iTotal += iAttitudeChange;
 				}
 				if(iAttitudeChange < 0 && iPass != 0)
@@ -21146,6 +21305,7 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 							TEXT_COLOR("COLOR_NEGATIVE_TEXT"), szRankText.GetCString());
 					szBreakdown.append(NEWLINE);
 					szBreakdown.append(szTempBuffer);
+					appendTipReason(szBreakdown, bReasons, (g.getPlayerRank(ePlayer) < g.getPlayerRank(eTargetPlayer)) ? "TXT_KEY_TIP_REASON_ATT_THEY_OUTRANK" : "TXT_KEY_TIP_REASON_ATT_YOU_OUTRANK"); // MOD - RI - Tooltip Reasons
 					iTotal += iAttitudeChange;
 				}
 				iAttitudeChange = kPlayer.AI_getFirstImpressionAttitude(eTargetPlayer);
@@ -21158,6 +21318,7 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 							iAttitudeChange).GetCString());
 					szBreakdown.append(NEWLINE);
 					szBreakdown.append(szTempBuffer);
+					appendTipReason(szBreakdown, bReasons, "TXT_KEY_TIP_REASON_ATT_FIRST_IMPRESSION"); // MOD - RI - Tooltip Reasons
 					iTotal += iAttitudeChange;
 				}
 			}
@@ -21210,6 +21371,10 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 						GC.getMemoryInfo((MemoryTypes)iI).getDescription()).GetCString());
 				szBreakdown.append(NEWLINE);
 				szBreakdown.append(szTempBuffer);
+				// MOD - START - RI - Tooltip Reasons: decay rates would give a hidden personality away, as advc.004q avoids above
+				appendTipFadeReason(szBreakdown, bReasons, bObscurePersonality ? -1 : kPlayer.AI_getMemoryAttitudeFadeTurns(eTargetPlayer, (MemoryTypes)iI),
+						"TXT_KEY_TIP_REASON_ATT_MEMORY", "TXT_KEY_TIP_REASON_ATT_MEMORY_FADING", "TXT_KEY_TIP_REASON_ATT_MEMORY_PERMANENT");
+				// MOD - END - RI - Tooltip Reasons
 				iTotal += iAttitudeChange;
 			}
 		}
@@ -21412,7 +21577,7 @@ void CvGameTextMgr::getTradeString(CvWStringBuffer& szBuffer, const TradeData& t
 		szBuffer.append(gDLL->getText("TXT_KEY_MISC_OPEN_BORDERS"));
 		break;
 	case TRADE_DEFENSIVE_PACT:
-		szBuffer.append(gDLL->getText("TXT_KEY_MISC_DEFENSIVE_PACT"));
+		szBuffer.append(gDLL->getText(isPactAlliance() ? "TXT_KEY_MISC_DEFENSIVE_PACT_ALLIANCE" : "TXT_KEY_MISC_DEFENSIVE_PACT")); // MOD - RI - Pact Naming
 		break;
 	case TRADE_PERMANENT_ALLIANCE:
 		szBuffer.append(gDLL->getText("TXT_KEY_MISC_PERMANENT_ALLIANCE"));
@@ -22939,7 +23104,7 @@ void CvGameTextMgr::parseLeaderLineHelp(CvWStringBuffer &szBuffer, PlayerTypes e
 	{
 		if (thisTeam.isDefensivePact(otherTeam.getID()))
 		{
-			szBuffer.append(gDLL->getText("TXT_KEY_MISC_DEFENSIVE_PACT"));
+			szBuffer.append(gDLL->getText(isPactAlliance() ? "TXT_KEY_MISC_DEFENSIVE_PACT_ALLIANCE" : "TXT_KEY_MISC_DEFENSIVE_PACT")); // MOD - RI - Pact Naming
 			szBuffer.append(NEWLINE);
 		}
 		if (thisTeam.isOpenBorders(otherTeam.getID()))

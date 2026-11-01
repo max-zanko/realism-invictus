@@ -42,6 +42,7 @@ public:
 	std::wstring getDetrimentHelp(int iDetriment, bool bCivilopediaText);
 	// MOD - END - Detriments
 	std::wstring getBonusHelp(int iBonus, bool bCivilopediaText);
+	std::wstring getBonusHelpCiv(int iBonus, bool bCivilopediaText, int iCivilization); // MOD - RI - Pedia Resource Civilization Context
 	std::wstring getReligionHelpCity(int iReligion, CyCity* pCity, bool bCityScreen, bool bForceReligion, bool bForceState, bool bNoStateReligion);
 	std::wstring getCorporationHelpCity(int iCorporation, CyCity* pCity, bool bCityScreen, bool bForceCorporation);
 	// MOD - START - Improved Civilopedia

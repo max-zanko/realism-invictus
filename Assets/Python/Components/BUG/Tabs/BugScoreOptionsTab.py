@@ -29,6 +29,7 @@ class BugScoreOptionsTab(BugOptionsTab.BugOptionsTab):
 		self.addCheckbox(screen, left, "Scores__ShowDead")
 		self.addCheckbox(screen, left, "Scores__TagDead")
 		self.addCheckbox(screen, left, "Scores__GreyDead")
+		self.addCheckbox(screen, left, "Scores__AttitudeReasons") # MOD - RI - Tooltip Reasons
 		
 		self.addLabel(screen, right, "Scores_New_Columns", "Additional Columns:")
 		col1L, col1R, col2, col3 = self.addMultiColumnLayout(screen, right, 4, "Scores_Power_Column")

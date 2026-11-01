@@ -245,6 +245,10 @@ DllExport CvCity* getCity(IDInfo city);	// Exposed to Python
 DllExport CvUnit* getUnit(IDInfo unit);	// Exposed to Python
 
 inline bool isCycleGroup(const CvSelectionGroup* pGroup) { return pGroup->getNumUnits() > 0 && !pGroup->isWaiting() && !pGroup->isAutomated(); } // K-Mod
+// MOD - START - RI - Pact Naming
+// Defensive pacts are offensive alliances under BBAI_DEFENSIVE_PACT_BEHAVIOR 2; UI text names them accordingly
+inline bool isPactAlliance() { return GC.getBBAI_DEFENSIVE_PACT_BEHAVIOR() > 1; }
+// MOD - END - RI - Pact Naming
 bool isBeforeUnitCycle(const CvUnit* pFirstUnit, const CvUnit* pSecondUnit);
 bool isBeforeGroupOnPlot(const CvSelectionGroup* pFirstGroup, const CvSelectionGroup* pSecondGroup); // K-Mod
 int groupCycleDistance(const CvSelectionGroup* pFirstGroup, const CvSelectionGroup* pSecondGroup); // K-Mod

@@ -131,11 +131,14 @@ class CvPediaBuilding(CvPediaPage.CvPediaPage):
 				screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szBuildingType.upper() + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
 
 		if (info.getProductionCost() > 0):
-			if (ePlayer == -1):
-				szCost = localText.getText("TXT_KEY_PEDIA_COST", ((info.getProductionCost() * gc.getDefineINT("BUILDING_PRODUCTION_PERCENT"))/100,))
-			else:
-				szCost = localText.getText("TXT_KEY_PEDIA_COST", (gc.getPlayer(ePlayer).getBuildingProductionNeeded(self.eBuilding),))
-			screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szCost.upper() + u" %c" % gc.getYieldInfo(YieldTypes.YIELD_PRODUCTION).getChar() + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
+			# MOD - START - RI - Pedia base values
+			iBaseCost = (info.getProductionCost() * gc.getDefineINT("BUILDING_PRODUCTION_PERCENT"))/100
+			iCost = iBaseCost
+			if (ePlayer != -1):
+				iCost = gc.getPlayer(ePlayer).getBuildingProductionNeeded(self.eBuilding)
+			szCost = localText.getText("TXT_KEY_PEDIA_COST", (iCost,))
+			screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szCost.upper() + u" %c" % gc.getYieldInfo(YieldTypes.YIELD_PRODUCTION).getChar() + self.getModifiedSuffix(iCost, iBaseCost) + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
+			# MOD - END - RI - Pedia base values
 
 		iPower = info.getPowerValue()
 		if iPower > 0:
@@ -162,31 +165,37 @@ class CvPediaBuilding(CvPediaPage.CvPediaPage):
 				szCommerce = (u"%s: %s%i %c" % (gc.getCommerceInfo(k).getDescription().upper(), szSign, iCommerceChange, gc.getCommerceInfo(k).getChar()))
 				screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szCommerce + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
 		
-		iHappiness = info.getHappiness()
+		# MOD - START - RI - Pedia base values
+		iBaseHappiness = info.getHappiness()
+		iHappiness = iBaseHappiness
+		happySources = []
+		iBaseHealth = info.getHealth()
+		iHealth = iBaseHealth
+		healthSources = []
 		if (ePlayer != -1):
 			if (self.eBuilding == gc.getCivilizationInfo(gc.getPlayer(ePlayer).getCivilizationType()).getCivilizationBuildings(info.getBuildingClassType())):
 				iHappiness += gc.getPlayer(ePlayer).getExtraBuildingHappiness(self.eBuilding)
-		
-		if (iHappiness > 0):
-			szText = localText.getText("TXT_KEY_PEDIA_HAPPY", (iHappiness,)).upper()
-			screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szText + u" %c" % CyGame().getSymbolID(FontSymbols.HAPPY_CHAR) + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
-		
-		elif (iHappiness < 0):
-			szText = localText.getText("TXT_KEY_PEDIA_UNHAPPY", (-iHappiness,)).upper()
-			screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szText + u" %c" % CyGame().getSymbolID(FontSymbols.UNHAPPY_CHAR) + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
-		
-		iHealth = info.getHealth()
-		if (ePlayer != -1):
-			if (self.eBuilding == gc.getCivilizationInfo(gc.getPlayer(ePlayer).getCivilizationType()).getCivilizationBuildings(info.getBuildingClassType())):
+				happySources = self.getExtraBuildingSources(info, ePlayer, iHappiness - iBaseHappiness, False)
 				iHealth += gc.getPlayer(ePlayer).getExtraBuildingHealth(self.eBuilding)
-		
-		if (iHealth > 0):
+				healthSources = self.getExtraBuildingSources(info, ePlayer, iHealth - iBaseHealth, True)
+
+		# A modifier can cancel a base value out; the line stays so the base is still shown.
+		if (iHappiness > 0 or (iHappiness == 0 and iBaseHappiness > 0)):
+			szText = localText.getText("TXT_KEY_PEDIA_HAPPY", (iHappiness,)).upper()
+			screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szText + u" %c" % CyGame().getSymbolID(FontSymbols.HAPPY_CHAR) + self.getModifiedSuffix(iHappiness, iBaseHappiness, happySources) + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
+
+		elif (iHappiness < 0 or (iHappiness == 0 and iBaseHappiness < 0)):
+			szText = localText.getText("TXT_KEY_PEDIA_UNHAPPY", (-iHappiness,)).upper()
+			screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szText + u" %c" % CyGame().getSymbolID(FontSymbols.UNHAPPY_CHAR) + self.getModifiedSuffix(iHappiness, iBaseHappiness, happySources) + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
+
+		if (iHealth > 0 or (iHealth == 0 and iBaseHealth > 0)):
 			szText = localText.getText("TXT_KEY_PEDIA_HEALTHY", (iHealth,)).upper()
-			screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szText + u" %c" % CyGame().getSymbolID(FontSymbols.HEALTHY_CHAR) + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
-		
-		elif (iHealth < 0):
+			screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szText + u" %c" % CyGame().getSymbolID(FontSymbols.HEALTHY_CHAR) + self.getModifiedSuffix(iHealth, iBaseHealth, healthSources) + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
+
+		elif (iHealth < 0 or (iHealth == 0 and iBaseHealth < 0)):
 			szText = localText.getText("TXT_KEY_PEDIA_UNHEALTHY", (-iHealth,)).upper()
-			screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szText + u" %c" % CyGame().getSymbolID(FontSymbols.UNHEALTHY_CHAR) + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
+			screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szText + u" %c" % CyGame().getSymbolID(FontSymbols.UNHEALTHY_CHAR) + self.getModifiedSuffix(iHealth, iBaseHealth, healthSources) + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
+		# MOD - END - RI - Pedia base values
 		
 		if (info.getGreatPeopleRateChange() != 0):
 			szText = localText.getText("TXT_KEY_PEDIA_GREAT_PEOPLE", (info.getGreatPeopleRateChange(),)).upper()
@@ -198,7 +207,63 @@ class CvPediaBuilding(CvPediaPage.CvPediaPage):
 			screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szText + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
 		
 		screen.updateListBox(self.STATS_ID)
-	
+
+	# MOD - START - RI - Pedia base values
+	def getExtraBuildingSources(self, info, ePlayer, iExtra, bHealth):
+		"""Splits the player's extra happiness (or health) on this building into (szName, iAmount)
+		sources, mirroring what feeds changeExtraBuildingHappiness/Health. Events are not recorded
+		anywhere, so whatever the known sources do not account for is reported as Other."""
+		if (iExtra == 0):
+			return []
+
+		pPlayer = gc.getPlayer(ePlayer)
+		eBuildingClass = info.getBuildingClassType()
+		sources = []
+
+		# Buildings (Stonehenge and the like); team-shared ones also count from teammates' cities
+		if (not bHealth):
+			for eLoopBuilding in range(gc.getNumBuildingInfos()):
+				kLoopBuilding = gc.getBuildingInfo(eLoopBuilding)
+				iChange = kLoopBuilding.getBuildingHappinessChanges(eBuildingClass)
+				if (iChange != 0):
+					iCount = 0
+					for iLoopPlayer in range(gc.getMAX_PLAYERS()):
+						pLoopPlayer = gc.getPlayer(iLoopPlayer)
+						if (pLoopPlayer.isAlive() and pLoopPlayer.getTeam() == pPlayer.getTeam() and (iLoopPlayer == ePlayer or kLoopBuilding.isTeamShare())):
+							pLoopCity, iter = pLoopPlayer.firstCity(False)
+							while pLoopCity:
+								iCount += pLoopCity.getNumActiveBuilding(eLoopBuilding)
+								pLoopCity, iter = pLoopPlayer.nextCity(iter, False)
+					if (iCount > 0):
+						sources.append((kLoopBuilding.getDescription(), iChange * iCount))
+
+		# Civics
+		for eCivic in range(gc.getNumCivicInfos()):
+			if (pPlayer.isCivic(eCivic)):
+				if (bHealth):
+					iChange = gc.getCivicInfo(eCivic).getBuildingHealthChanges(eBuildingClass)
+				else:
+					iChange = gc.getCivicInfo(eCivic).getBuildingHappinessChanges(eBuildingClass)
+				if (iChange != 0):
+					sources.append((gc.getCivicInfo(eCivic).getDescription(), iChange))
+
+		# Traits
+		if (not bHealth):
+			for eTrait in range(gc.getNumTraitInfos()):
+				if (pPlayer.hasTrait(eTrait)):
+					iChange = info.getHappinessTraits(eTrait)
+					if (iChange != 0):
+						sources.append((gc.getTraitInfo(eTrait).getDescription(), iChange))
+
+		iAttributed = 0
+		for (szName, iAmount) in sources:
+			iAttributed += iAmount
+		if (iAttributed != iExtra):
+			sources.append((localText.getText("TXT_KEY_PEDIA_SOURCE_OTHER", ()), iExtra - iAttributed))
+
+		return sources
+	# MOD - END - RI - Pedia base values
+
 	def drawRequires(self, screen, info, ePlayer):
 		screen.addPanel(self.record(self.REQUIRES_PANEL_ID), localText.getText("TXT_KEY_PEDIA_REQUIRES", ()), "", False, True, self.REQUIRES_PANEL_X, self.REQUIRES_PANEL_Y, self.REQUIRES_PANEL_W, self.REQUIRES_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)
 		

@@ -12069,7 +12069,7 @@ VoteSelectionData* CvGame::addVoteSelection(VoteSourceTypes eVoteSource)
 					{
 						if (isValidVoteSelection(eVoteSource, kData))
 						{
-							kData.szText = gDLL->getText("TXT_KEY_POPUP_ELECTION_DEFENSIVE_PACT", getVoteRequired(kData.eVote, eVoteSource), countPossibleVote(kData.eVote, eVoteSource));
+							kData.szText = gDLL->getText(isPactAlliance() ? "TXT_KEY_POPUP_ELECTION_DEFENSIVE_PACT_ALLIANCE" : "TXT_KEY_POPUP_ELECTION_DEFENSIVE_PACT", getVoteRequired(kData.eVote, eVoteSource), countPossibleVote(kData.eVote, eVoteSource)); // MOD - RI - Pact Naming
 							pData->aVoteOptions.push_back(kData);
 						}
 					}

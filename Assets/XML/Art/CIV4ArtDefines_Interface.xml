@@ -1802,6 +1802,16 @@
 			<Path>Art/Interface/Widgets/checkboxon.dds</Path>
 		</InterfaceArtInfo>
 		<!-- MOD - END - Improved Civilopedia -->
+		<!-- MOD - START - RI - Cancel widget with hover highlight -->
+		<InterfaceArtInfo>
+			<Type>INTERFACE_CANCEL</Type>
+			<Path>Art/Interface/Widgets/cancel.dds</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>INTERFACE_CANCEL_HIGHLIGHT</Type>
+			<Path>Art/Interface/Widgets/cancel_highlight.dds</Path>
+		</InterfaceArtInfo>
+		<!-- MOD - END - RI - Cancel widget with hover highlight -->
 
 		<!-- MOD - START - Epidemics -->
 		<InterfaceArtInfo>

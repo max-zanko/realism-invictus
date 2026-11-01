@@ -88,11 +88,14 @@ class CvPediaProject(CvPediaPage.CvPediaPage):
 #			screen.attachTextGFC(self.STATS_ID, "", szProjectType.upper(), FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		
 		if (info.getProductionCost() > 0):
-			if (ePlayer == -1):
-				szCost = localText.getText("TXT_KEY_PEDIA_COST", ((info.getProductionCost() * gc.getDefineINT("PROJECT_PRODUCTION_PERCENT"))/100,))
-			else:
-				szCost = localText.getText("TXT_KEY_PEDIA_COST", (gc.getPlayer(ePlayer).getProjectProductionNeeded(self.eProject),))
-			screen.appendListBoxString(self.STATS_ID, u"<font=3>" + szCost.upper() + u"%c" % gc.getYieldInfo(YieldTypes.YIELD_PRODUCTION).getChar() + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
+			# MOD - START - RI - Pedia base values
+			iBaseCost = (info.getProductionCost() * gc.getDefineINT("PROJECT_PRODUCTION_PERCENT"))/100
+			iCost = iBaseCost
+			if (ePlayer != -1):
+				iCost = gc.getPlayer(ePlayer).getProjectProductionNeeded(self.eProject)
+			szCost = localText.getText("TXT_KEY_PEDIA_COST", (iCost,))
+			screen.appendListBoxString(self.STATS_ID, u"<font=3>" + szCost.upper() + u"%c" % gc.getYieldInfo(YieldTypes.YIELD_PRODUCTION).getChar() + self.getModifiedSuffix(iCost, iBaseCost) + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
+			# MOD - END - RI - Pedia base values
 #			screen.attachTextGFC(self.STATS_ID, "", szCost.upper() + u"%c" % gc.getYieldInfo(YieldTypes.YIELD_PRODUCTION).getChar(), FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 	
 	def drawRequires(self, screen, info):

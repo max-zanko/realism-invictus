@@ -167,10 +167,13 @@ class CvPediaTech(CvPediaPage.CvPediaPage):
 		self.drawCivilopedia(screen, info, "TXT_KEY_CIVILOPEDIA_HISTORY")
 
 	def drawStats(self, screen, info, ePlayer):
-		if (ePlayer == -1):
-			szCostText = localText.getText("TXT_KEY_PEDIA_COST", ( info.getResearchCost(), ) ) + u"%c" % (gc.getCommerceInfo(CommerceTypes.COMMERCE_RESEARCH).getChar())
-		else:
-			szCostText = localText.getText("TXT_KEY_PEDIA_COST", ( gc.getTeam(gc.getGame().getActiveTeam()).getResearchCost(self.eTech), ) ) + u"%c" % (gc.getCommerceInfo(CommerceTypes.COMMERCE_RESEARCH).getChar())
+		# MOD - START - RI - Pedia base values
+		iBaseCost = info.getResearchCost()
+		iCost = iBaseCost
+		if (ePlayer != -1):
+			iCost = gc.getTeam(gc.getGame().getActiveTeam()).getResearchCost(self.eTech)
+		szCostText = localText.getText("TXT_KEY_PEDIA_COST", (iCost,)) + u"%c" % (gc.getCommerceInfo(CommerceTypes.COMMERCE_RESEARCH).getChar()) + self.getModifiedSuffix(iCost, iBaseCost)
+		# MOD - END - RI - Pedia base values
 		screen.setLabel(self.record(self.COST_ID), "Background", u"<font=4>" + szCostText.upper() + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, self.COST_X + 25, self.COST_Y, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 	def drawPrereqs(self, screen, info):

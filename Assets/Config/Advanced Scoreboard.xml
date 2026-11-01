@@ -25,6 +25,10 @@
 					type="boolean" default="True" 
 					get="isGreyOutDeadCivs" set="setGreyOutDeadCivs" dirtyBit="Score"/>
 			
+			<!-- MOD - RI - Tooltip Reasons -->
+			<option id="AttitudeReasons" key="Attitude Reasons"
+					type="boolean" default="True"/>
+			
 			<!-- Minor Civs -->
 			<option id="ShowMinor" key="Show Minor Civilizations" 
 					type="boolean" default="True" 

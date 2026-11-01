@@ -10,6 +10,7 @@ import TradeUtil
 
 # BUG - Mac Support - start
 import BugUtil
+import CvUtil  # MOD - RI - Pact Naming
 BugUtil.fixSets(globals())
 # BUG - Mac Support - end
 
@@ -388,7 +389,7 @@ class MoreCiv4lertsEvent( AbstractMoreCiv4lertsEvent):
 			self.PrevAvailDefensivePactTrades = currentTrades
 			if (newTrades):
 				players = self.buildPlayerString(newTrades)
-				message = localText.getText("TXT_KEY_MORECIV4LERTS_DEFENSIVE_PACT", (players,))
+				message = localText.getText(CvUtil.pactKey("TXT_KEY_MORECIV4LERTS_DEFENSIVE_PACT"), (players,))  # MOD - RI - Pact Naming
 				self._addMessageNoIcon(iActivePlayer, message)
 		
 		if (BeginTurn and self.getCheckForPermanentAlliance()):

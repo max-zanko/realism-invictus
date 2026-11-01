@@ -76,7 +76,7 @@ class WBTradeScreen:
 		if iType == TradeableItems.TRADE_OPEN_BORDERS:
 			return CyTranslator().getText("[ICON_OPENBORDERS]", ()) + CyTranslator().getText("TXT_KEY_MISC_OPEN_BORDERS", ())
 		if iType == TradeableItems.TRADE_DEFENSIVE_PACT:
-			return CyTranslator().getText("[ICON_DEFENSIVEPACT]", ()) + CyTranslator().getText("TXT_KEY_MISC_DEFENSIVE_PACT", ())
+			return CyTranslator().getText("[ICON_DEFENSIVEPACT]", ()) + CyTranslator().getText(CvUtil.pactKey("TXT_KEY_MISC_DEFENSIVE_PACT"), ())
 		if iType == TradeableItems.TRADE_SURRENDER:
 			return CyTranslator().getText("TXT_KEY_MISC_CAPITULATE", ())
 		if iType == TradeableItems.TRADE_VASSAL:

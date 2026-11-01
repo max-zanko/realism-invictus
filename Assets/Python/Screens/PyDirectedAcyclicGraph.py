@@ -457,11 +457,19 @@ class PyDirectedAcyclicGraph(object):
 			screen.setActivation(self.GRAPH_ID, ActivationTypes.ACTIVATE_MIMICPARENT)
 		
 		offset = 0
+		iMaxDepth = 0   # MOD - RI - explicit scroll extent
 		for mGraph in self.mGraphs:
 			#draw arrows first so they'll go under the buttons if there is overlap
 			self.drawGraphArrows(screen, mGraph, offset)
 			self.drawGraphElements(screen, mGraph, offset)
 			offset = self.getPosition(0, mGraph.width, offset)[1]
+			iMaxDepth = mGraph.depth
+
+		# MOD - RI - set the scroll extent explicitly (as PyTechGraph does); the panel is reused across
+		# civ switches and its auto-computed extent went stale, cutting off the bottom rows
+		iViewW = self.getPosition(iMaxDepth, 0, 0)[0] - self.SPACING_X + self.MARGIN_X
+		iViewH = offset + self.MARGIN_Y
+		screen.setViewMin(self.GRAPH_ID, iViewW, iViewH)
 	
 	def drawGraphElements(self, screen, mGraph, offset):
 		for x in range(mGraph.depth):

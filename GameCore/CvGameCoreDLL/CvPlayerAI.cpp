@@ -9857,6 +9857,66 @@ int CvPlayerAI::AI_getBottomHalfAttitude(PlayerTypes ePlayer) const
 }
 // MOD - END - RI - Bottom-Half Attitude
 
+// MOD - START - RI - Tooltip Reasons
+// Turns until an attitude term drops to 0 if nothing renews it, mirroring the decay in AI_doCounter and the
+// formulas of the matching AI_get*Attitude. -1 while the cause is still active, 0 if the term never fades.
+int CvPlayerAI::AI_getMemoryAttitudeFadeTurns(PlayerTypes ePlayer, MemoryTypes eMemory) const
+{
+	CvLeaderHeadInfo& kPersonality = GC.getLeaderHeadInfo(getPersonalityType());
+	int iPercent = abs(kPersonality.getMemoryAttitudePercent(eMemory));
+	int iDecayRand = kPersonality.getMemoryDecayRand(eMemory);
+	if (iPercent == 0)
+	{
+		return -1;
+	}
+	if (iDecayRand <= 0)
+	{
+		return 0;
+	}
+	// One count is lost with probability 1/iDecayRand per turn; the term is 0 below the smallest count giving 100%
+	int iMinCount = (100 + iPercent - 1) / iPercent;
+	return std::max(1, AI_getMemoryCount(ePlayer, eMemory) - iMinCount + 1) * iDecayRand;
+}
+
+int CvPlayerAI::AI_getBonusTradeAttitudeFadeTurns(PlayerTypes ePlayer) const
+{
+	int iDivisor = abs(GC.getLeaderHeadInfo(getPersonalityType()).getBonusTradeAttitudeDivisor());
+	if (iDivisor == 0 || getNumTradeBonusImports(ePlayer) > 0)
+	{
+		return -1;
+	}
+	int iRate = GET_PLAYER(ePlayer).getNumCities() / 4 + 1;
+	return std::max(1, (AI_getBonusTradeCounter(ePlayer) - iDivisor + iRate) / iRate);
+}
+
+int CvPlayerAI::AI_getDefensivePactAttitudeFadeTurns(PlayerTypes ePlayer) const
+{
+	CvTeamAI const& kTeam = GET_TEAM(getTeam());
+	TeamTypes eTheirTeam = GET_PLAYER(ePlayer).getTeam();
+	int iDivisor = abs(GC.getLeaderHeadInfo(getPersonalityType()).getDefensivePactAttitudeDivisor());
+	if (iDivisor == 0 || kTeam.isDefensivePact(eTheirTeam) || kTeam.isVassal(eTheirTeam) || GET_TEAM(eTheirTeam).isVassal(getTeam()))
+	{
+		return -1;
+	}
+	return std::max(1, kTeam.AI_getDefensivePactCounter(eTheirTeam) - iDivisor + 1);
+}
+
+// Gifts and trade surplus are diluted by the has-met counter, which grows every turn
+int CvPlayerAI::AI_getTradeAttitudeFadeTurns(PlayerTypes ePlayer) const
+{
+	int iValue = AI_getPeacetimeGrantValue(ePlayer) + std::max(0, AI_getPeacetimeTradeValue(ePlayer) - GET_PLAYER(ePlayer).AI_getPeacetimeTradeValue(getID()));
+	return std::max(1, iValue / 5 - GET_TEAM(getTeam()).AI_getHasMetCounter(GET_PLAYER(ePlayer).getTeam()));
+}
+
+int CvPlayerAI::AI_getRivalTradeAttitudeFadeTurns(PlayerTypes ePlayer) const
+{
+	CvTeamAI const& kTeam = GET_TEAM(getTeam());
+	TeamTypes eTheirTeam = GET_PLAYER(ePlayer).getTeam();
+	int iValue = kTeam.AI_getEnemyPeacetimeGrantValue(eTheirTeam) + kTeam.AI_getEnemyPeacetimeTradeValue(eTheirTeam) / 3;
+	return std::max(1, iValue / 10 - kTeam.AI_getHasMetCounter(eTheirTeam));
+}
+// MOD - END - RI - Tooltip Reasons
+
 int CvPlayerAI::AI_getLostWarAttitude(PlayerTypes ePlayer) const
 {
 	FAssertMsg(false, "this function is obsolete");

@@ -161,6 +161,15 @@ std::wstring CyGameTextMgr::getBonusHelp(int iBonus, bool bCivilopediaText)
 	return szBuffer.getCString();
 }
 
+// MOD - START - RI - Pedia Resource Civilization Context
+std::wstring CyGameTextMgr::getBonusHelpCiv(int iBonus, bool bCivilopediaText, int iCivilization)
+{
+	CvWStringBuffer szBuffer;
+	GAMETEXT.setBonusHelpCiv(szBuffer, (BonusTypes)iBonus, bCivilopediaText, (CivilizationTypes)iCivilization);
+	return szBuffer.getCString();
+}
+// MOD - END - RI - Pedia Resource Civilization Context
+
 std::wstring CyGameTextMgr::getReligionHelpCity(int iReligion, CyCity* pCity, bool bCityScreen, bool bForceReligion, bool bForceState, bool bNoStateReligion)
 {
 	CvWStringBuffer szBuffer;

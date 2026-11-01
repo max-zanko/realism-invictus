@@ -846,6 +846,15 @@ bool CvDLLWidgetData::executeAction( CvWidgetDataStruct &widgetData )
 
 	case WIDGET_RESEARCH:
 	case WIDGET_TECH_TREE:
+		// MOD - START - RI - Tech pedia right-click
+		// Right-clicking bare tech-panel area makes the EXE send a phantom left-button-up for
+		// WIDGET_TECH_TREE while the right button is still held (the real right-up follows and opens
+		// the pedia via executeAltAction). Ignore it so a pedia right-click doesn't queue the tech.
+		if (widgetData.m_eWidgetType == WIDGET_TECH_TREE && (GetAsyncKeyState(VK_RBUTTON) & 0x8000))
+		{
+			break;
+		}
+		// MOD - END - RI - Tech pedia right-click
 		doResearch(widgetData);
 		break;
 
@@ -5127,7 +5136,7 @@ void CvDLLWidgetData::parseTradeItem(CvWidgetDataStruct &widgetDataStruct, CvWSt
 			szBuffer.append(gDLL->getText("TXT_KEY_TRADE_OPEN_BORDERS"));
 			break;
 		case TRADE_DEFENSIVE_PACT:
-			szBuffer.append(gDLL->getText("TXT_KEY_TRADE_DEFENSIVE_PACT"));
+			szBuffer.append(gDLL->getText(isPactAlliance() ? "TXT_KEY_TRADE_DEFENSIVE_PACT_ALLIANCE" : "TXT_KEY_TRADE_DEFENSIVE_PACT")); // MOD - RI - Pact Naming
 			break;
 		case TRADE_PERMANENT_ALLIANCE:
 			szBuffer.append(gDLL->getText("TXT_KEY_TRADE_PERMANENT_ALLIANCE"));

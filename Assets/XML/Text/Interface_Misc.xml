@@ -919,7 +919,17 @@
 		<Tag>TXT_KEY_MISC_FREE_BARBARIAN_WIN</Tag>
 		<English>Your %s1_UnitName has miraculously prevailed over a %s3_owner_adjective %s2_EnUName (free defensive win against barbarians)!</English>
 		<German>Eure Einheit %s1_UnitName hat sich wie durch ein Wunder gegen ein %s2_EnUName (%s3_owner_adjective) durchgesetzt (kostenloser Verteidigungssieg gegen Barbaren)!</German>
-	</TEXT>	
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_FREE_BARBARIAN_WINS_LEFT</Tag>
+		<English>%d1 free [NUM1:win:wins] left.</English>
+		<German>Noch %d1 [NUM1:kostenloser Sieg:kostenlose Siege] &#252;brig.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_FREE_BARBARIAN_WINS_NONE_LEFT</Tag>
+		<English>That was your last free win.</English>
+		<German>Das war Euer letzter kostenloser Sieg.</German>
+	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_GP_BORN</Tag>
 		<English>%s2_CityName is now home to %s1_GPName!</English>
@@ -1215,7 +1225,7 @@
 		</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_MISC_ATTITUDE_DEFENSIVE_PACT</Tag>
+		<Tag>TXT_KEY_MISC_ATTITUDE_DEFENSIVE_PACT_ALLIANCE</Tag>
 		<English>%D1: "Our Alliance proves that we are close friends."</English>
 		<French>%D1 : "Notre pacte de d&#233;fense prouve la solidit&#233; de notre amiti&#233;."</French>
 		<German>%D1: "Unser Verteidigungsb&#252;ndnis unterstreicht unsere freundschaftliche Verbundenheit."</German>
@@ -1223,7 +1233,7 @@
 		<Spanish>%D1: "Nuestro acuerdo de protecci&#243;n demuestra que somos muy amigos."</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_MISC_ATTITUDE_RIVAL_DEFENSIVE_PACT</Tag>
+		<Tag>TXT_KEY_MISC_ATTITUDE_RIVAL_DEFENSIVE_PACT_ALLIANCE</Tag>
 		<English>%D1: "We are upset that you are allied to our rivals."</English>
 		<French>%D1 : "Nous sommes contrari&#233;s d'apprendre que vous avez sign&#233; un pacte de d&#233;fense avec nos ennemis."</French>
 		<German>%D1: "Wir sch&#228;tzen es gar nicht, dass Ihr Verteidigungsb&#252;ndnisse mit unseren Gegnern schlie&#223;t!"</German>
@@ -1235,7 +1245,7 @@
 		<English>%D1: "Our alliances leave us little goodwill for those outside our bloc."</English>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_MISC_DEFENSIVE_PACT</Tag>
+		<Tag>TXT_KEY_MISC_DEFENSIVE_PACT_ALLIANCE</Tag>
 		<English>Alliance</English>
 		<French>Pacte de d&#233;fense</French>
 		<German>Verteidigungsb&#252;ndnis</German>
@@ -1243,7 +1253,7 @@
 		<Spanish>Acuerdo de protecci&#243;n</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_MISC_ENABLES_DEFENSIVE_PACTS</Tag>
+		<Tag>TXT_KEY_MISC_ENABLES_DEFENSIVE_PACTS_ALLIANCE</Tag>
 		<English>[ICON_BULLET]Enables Alliances</English>
 		<French>[ICON_BULLET]Permet les pactes de d&#233;fense</French>
 		<German>[ICON_BULLET]Erm&#246;glicht Verteidigungsb&#252;ndnisse</German>
@@ -1298,7 +1308,7 @@
 		</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_TRADE_DEFENSIVE_PACT</Tag>
+		<Tag>TXT_KEY_TRADE_DEFENSIVE_PACT_ALLIANCE</Tag>
 		<English>An Alliance - Each Party Agrees to Automatically Declare War if the Other Party is Attacked by or Attacks a Third Party</English>
 		<French>Pacte d'assistance mutuelle : chaque partie accepte de d&#233;clarer automatiquement la guerre si l'autre est attaqu&#233;e (remarque : ce pacte est automatiquement annul&#233; si l'une des civilisations d&#233;clare la guerre &#224; une troisi&#232;me).</French>
 		<German>Ein Verteidigungsb&#252;ndnis - Beide Parteien stimmen zu, den Angreifern der anderen Partei automatisch den Krieg zu erkl&#228;ren. (Hinweis: Dieses B&#252;ndnis wird automatisch hinf&#228;llig, wenn eine der beiden Zivilisationen einer dritten Partei den Krieg erkl&#228;rt.)</German>
@@ -1306,7 +1316,7 @@
 		<Spanish>Un acuerdo de protecci&#243;n mutua: cada parte accede a declarar autom&#225;ticamente la guerra si alguien ataca a la otra (nota: este pacto queda revocado autom&#225;ticamente si cualquier parte le declara la guerra a un tercero).</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_TRADE_DEFENSIVE_PACT_STRING</Tag>
+		<Tag>TXT_KEY_TRADE_DEFENSIVE_PACT_STRING_ALLIANCE</Tag>
 		<English>Alliance</English>
 		<French>
 			<Text>Pacte de d&#233;fense</Text>
@@ -1863,4 +1873,193 @@
 		<German>Die Stadt annehmen und ihren traditionellen Namen %s1 beibehalten.</German>
 	</TEXT>
 	<!-- MOD - END - RI - Barbarian City Renaming -->
+	<!-- MOD - START - RI - Tooltip Reasons: diplomacy attitude -->
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_CLOSE_BORDERS</Tag>
+		<English>(Shared borders)</English>
+		<German>(Gemeinsame Grenzen)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_WAR</Tag>
+		<English>(At war)</English>
+		<German>(Im Krieg)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_PEACE</Tag>
+		<English>(Turns at peace; reset by war)</English>
+		<German>(Runden im Frieden; durch Krieg zur&#252;ckgesetzt)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_SAME_RELIGION</Tag>
+		<English>(Same state religion)</English>
+		<German>(Gleiche Staatsreligion)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_DIFFERENT_RELIGION</Tag>
+		<English>(Different state religion)</English>
+		<German>(Andere Staatsreligion)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_ZEAL</Tag>
+		<English>(Your state religion's Zeal exceeds theirs)</English>
+		<German>(Der Eifer Ihrer Staatsreligion &#252;bertrifft deren Eifer)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_IDEOLOGY</Tag>
+		<English>(Opposing ideologies)</English>
+		<German>(Gegens&#228;tzliche Ideologien)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_BONUS_TRADE</Tag>
+		<English>(Resources you trade them)</English>
+		<German>(Ressourcen, die Sie liefern)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_BONUS_TRADE_FADING</Tag>
+		<English>(Past resource trade; gone in %d1 [NUM1:turn:turns] on average)</English>
+		<German>(Fr&#252;herer Ressourcenhandel; verschwindet im Schnitt in %d1 [NUM1:Runde:Runden])</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_OPEN_BORDERS</Tag>
+		<English>(Open Borders, current or past; does not fade)</English>
+		<German>(Offene Grenzen, aktuell oder fr&#252;her; verblasst nicht)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_VASSAL</Tag>
+		<English>(Vassal relationship)</English>
+		<German>(Vasallenverh&#228;ltnis)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_PACT</Tag>
+		<English>(Your Defensive Pact)</English>
+		<German>(Ihr Verteidigungspakt)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_PACT_FADING</Tag>
+		<English>(Former Defensive Pact; gone in %d1 [NUM1:turn:turns] on average)</English>
+		<German>(Fr&#252;herer Verteidigungspakt; verschwindet im Schnitt in %d1 [NUM1:Runde:Runden])</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_ALLIANCE</Tag>
+		<English>(Your Alliance)</English>
+		<German>(Ihr B&#252;ndnis)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_ALLIANCE_FADING</Tag>
+		<English>(Former Alliance; gone in %d1 [NUM1:turn:turns] on average)</English>
+		<German>(Fr&#252;heres B&#252;ndnis; verschwindet im Schnitt in %d1 [NUM1:Runde:Runden])</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_RIVAL_PACT</Tag>
+		<English>(Your Defensive Pacts with others)</English>
+		<German>(Ihre Verteidigungspakte mit anderen)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_RIVAL_ALLIANCE</Tag>
+		<English>(Your Alliances with others)</English>
+		<German>(Ihre B&#252;ndnisse mit anderen)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_ALLIANCE_BLOC</Tag>
+		<English>(Their Alliances you are not part of)</English>
+		<German>(B&#252;ndnisse dieser Zivilisation, denen Sie nicht angeh&#246;ren)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_RIVAL_VASSAL</Tag>
+		<English>(Your vassals)</English>
+		<German>(Ihre Vasallen)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_SHARE_WAR</Tag>
+		<English>(Wars fought on the same side; does not fade)</English>
+		<German>(Gemeinsam gef&#252;hrte Kriege; verblasst nicht)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_FAVORITE_CIVIC</Tag>
+		<English>(You run their favorite civic)</English>
+		<German>(Sie nutzen deren Lieblingsstaatsform)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_FAVORITE_RELIGION</Tag>
+		<English>(Your state religion is their favorite)</English>
+		<German>(Ihre Staatsreligion ist deren Lieblingsreligion)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_TRADE_FADING</Tag>
+		<English>(Gifts and favorable trades; gone in %d1 [NUM1:turn:turns] on average without new deals)</English>
+		<German>(Geschenke und vorteilhafte Abkommen; verschwinden ohne neue Abkommen im Schnitt in %d1 [NUM1:Runde:Runden])</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_RIVAL_TRADE_FADING</Tag>
+		<English>(Trading with their worst enemy; gone in %d1 [NUM1:turn:turns] on average without new deals)</English>
+		<German>(Handel mit deren Erzfeind; verschwindet ohne neue Abkommen im Schnitt in %d1 [NUM1:Runde:Runden])</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_FREEDOM</Tag>
+		<English>(You granted them independence)</English>
+		<German>(Sie haben ihnen die Unabh&#228;ngigkeit gew&#228;hrt)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_TEAM_SIZE</Tag>
+		<English>(Your team has more members)</English>
+		<German>(Ihr Team hat mehr Mitglieder)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_BOTTOM_HALF</Tag>
+		<English>(Both in the bottom half of the score ranking)</English>
+		<German>(Beide in der unteren H&#228;lfte der Punktewertung)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_THEY_OUTRANK</Tag>
+		<English>(They outrank you in score)</English>
+		<German>(H&#246;here Punktzahl als Sie)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_YOU_OUTRANK</Tag>
+		<English>(You outrank them in score)</English>
+		<German>(Sie haben die h&#246;here Punktzahl)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_FIRST_IMPRESSION</Tag>
+		<English>(Leader personality and difficulty)</English>
+		<German>(Pers&#246;nlichkeit des Anf&#252;hrers und Schwierigkeitsgrad)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_MEMORY</Tag>
+		<English>(Remembered)</English>
+		<German>(Erinnerung)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_MEMORY_FADING</Tag>
+		<English>(Remembered; gone in %d1 [NUM1:turn:turns] on average)</English>
+		<German>(Erinnerung; verblasst im Schnitt in %d1 [NUM1:Runde:Runden])</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_MEMORY_PERMANENT</Tag>
+		<English>(Remembered; does not fade)</English>
+		<German>(Erinnerung; verblasst nicht)</German>
+	</TEXT>
+	<!-- MOD - END - RI - Tooltip Reasons: diplomacy attitude -->
+	<!-- MOD - START - RI - Pact Naming: Alliance variants (BBAI_DEFENSIVE_PACT_BEHAVIOR 2) and vassal flavour -->
+	<TEXT>
+		<Tag>TXT_KEY_MISC_PLAYERS_SIGN_DEFENSIVE_PACT_ALLIANCE</Tag>
+		<English>%s1 signs an alliance with %s2</English>
+		<German>%s1 schlie&#223;t ein B&#252;ndnis mit %s2</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_ELECTION_DEFENSIVE_PACT_ALLIANCE</Tag>
+		<English>Sign an alliance with all members (Requires %d1_ReqNum of %d2_TotNum Total Votes)</English>
+		<German>B&#252;ndnis mit allen Mitgliedern schlie&#223;en (Erfordert %d1_ReqNum von insgesamt %d2_TotNum Stimmen)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_VASSAL_OVERLORD</Tag>
+		<English>%D1: "You protect us as our overlord."</English>
+		<German>%D1: "Ihr besch&#252;tzt uns als unser Oberherr."</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_VASSAL_SUBJECT</Tag>
+		<English>%D1: "As our vassal, you enjoy our trust."</English>
+		<German>%D1: "Als unser Vasall genie&#223;t Ihr unser Vertrauen."</German>
+	</TEXT>
+	<!-- MOD - END - RI - Pact Naming -->
 </Civ4GameText>

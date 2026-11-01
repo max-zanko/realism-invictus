@@ -34,6 +34,7 @@ void CyGameTextMgrInterface()
 		.def("getDetrimentHelp", &CyGameTextMgr::getDetrimentHelp, "wstring (int iDetriment, bool bCivilopediaText)")
 		// MOD - END - Detriments
 		.def("getBonusHelp", &CyGameTextMgr::getBonusHelp, "wstring (int iBonus, bool bCivilopediaText)")
+		.def("getBonusHelpCiv", &CyGameTextMgr::getBonusHelpCiv, "wstring (int iBonus, bool bCivilopediaText, int iCivilization)") // MOD - RI - Pedia Resource Civilization Context
 		.def("getReligionHelpCity", &CyGameTextMgr::getReligionHelpCity, "wstring (int iReligion, CyCity* pCity, bool bCityScreen, bool bForceReligion, bool bForceState)")
 		.def("getCorporationHelpCity", &CyGameTextMgr::getCorporationHelpCity, "wstring (int iCorporation, CyCity* pCity, bool bCityScreen, bool bForceCorporation)")
 		// MOD - START - Improved Civilopedia

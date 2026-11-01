@@ -24,14 +24,23 @@ localText = CyTranslator()
 
 class CvPediaSectionWorld(CvPediaSection):
 	"Civilopedia Section for World"
-
+	
 	def __init__(self, main):
 		super(CvPediaSectionWorld, self).__init__(main, CivilopediaSectionTypes.CIVILOPEDIA_SECTION_WORLD, "TXT_KEY_PEDIA_SECTION_WORLD", "World")
+		
+		# MOD - START - RI - Pedia Resource Civilization Context
+		# Every civ sees every resource, so these modes leave the list alone and only change the page's units and buildings
+		bonusModes = [
+			("TXT_KEY_PEDIA_MODE_ALL", CivilopediaModeTypes.CIVILOPEDIA_MODE_ALL),
+			("TXT_KEY_PEDIA_MODE_CIVILIZATION", CivilopediaModeTypes.CIVILOPEDIA_MODE_CIVILIZATION),
+			("TXT_KEY_PEDIA_MODE_ACTIVE_PLAYER", CivilopediaModeTypes.CIVILOPEDIA_MODE_ACTIVE_PLAYER)
+		]
+		# MOD - END - RI - Pedia Resource Civilization Context
 		
 		self.views = [
 			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_WORLD_BASE_TERRAIN, "TXT_KEY_PEDIA_VIEW_WORLD_BASE_TERRAIN", CivilopediaPageTypes.CIVILOPEDIA_PAGE_TERRAIN, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TERRAIN, lambda: self.getTerrainInfos()),	# MOD - RI - Hills/Peak pedia entries
 			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_WORLD_TERRAIN_FEATURES, "TXT_KEY_PEDIA_VIEW_WORLD_TERRAIN_FEATURES", CivilopediaPageTypes.CIVILOPEDIA_PAGE_FEATURE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_FEATURE, lambda: self.getInfos(gc.getNumFeatureInfos(), gc.getFeatureInfo)),
-			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_WORLD_RESOURCES, "TXT_KEY_PEDIA_VIEW_WORLD_RESOURCES", CivilopediaPageTypes.CIVILOPEDIA_PAGE_BONUS, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS, lambda: self.getInfos(gc.getNumBonusInfos(), gc.getBonusInfo)),
+			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_WORLD_RESOURCES, "TXT_KEY_PEDIA_VIEW_WORLD_RESOURCES", CivilopediaPageTypes.CIVILOPEDIA_PAGE_BONUS, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS, lambda: self.getInfos(gc.getNumBonusInfos(), gc.getBonusInfo), bonusModes),	# MOD - RI - Pedia Resource Civilization Context
 			CvPediaViewImprovements(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_WORLD_IMPROVEMENTS, "TXT_KEY_PEDIA_VIEW_WORLD_IMPROVEMENTS"),
 			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_WORLD_MAP_SIZES, "TXT_KEY_PEDIA_VIEW_WORLD_MAP_SIZES", CivilopediaPageTypes.CIVILOPEDIA_PAGE_WORLD, WidgetTypes.WIDGET_PEDIA_JUMP_TO_WORLD, lambda: self.getInfos(gc.getNumWorldInfos(), gc.getWorldInfo), [], []),
 			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_WORLD_ROUTES, "TXT_KEY_PEDIA_VIEW_WORLD_ROUTES", CivilopediaPageTypes.CIVILOPEDIA_PAGE_ROUTE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_ROUTE, lambda: self.getInfos(gc.getNumRouteInfos(), gc.getRouteInfo), [], []),
@@ -49,7 +58,7 @@ class CvPediaSectionWorld(CvPediaSection):
 		}
 		
 		self.setDefaults()
-
+	
 	# MOD - START - RI - Hills/Peak pedia entries
 	def getTerrainInfos(self):
 		# Hills and Peak are bGraphicalOnly (plot types rather than terrains), so getInfos drops them

@@ -179,7 +179,7 @@ class PyTechGraph:
 		self.VIEWPORT_WIDTH = self.TECH_GRAPH_PADDING_LEFT + self.aiColumnX[-1] + self.aiColumnWidth[-1] + self.TECH_GRAPH_PADDING_RIGHT + 10
 		self.VIEWPORT_HEIGHT = self.TECH_GRAPH_PADDING_TOP + ((iMaxGridY - 1) * self.ROW_STEPPING) + self.TECH_PANEL_HEIGHT + self.TECH_GRAPH_PADDING_BOTTOM
 	
-	def draw(self):
+	def draw(self, bKeepVisible=False):   # MOD - RI - bKeepVisible: skip hide/show so the scroll panel keeps wheel focus
 		BugUtil.debug("PyTechGraph: draw (%i, %i)", self.graph.getCivilization(), self.graph.getPlayer())
 		
 		if (not self.isEmptyOfElements()):
@@ -202,8 +202,9 @@ class PyTechGraph:
 			screen.addScrollPanel(self.record(self.TECH_GRAPH_ID), u"", self.TECH_GRAPH_X, self.TECH_GRAPH_Y, self.TECH_GRAPH_W, self.TECH_GRAPH_H, PanelStyles.PANEL_STYLE_STANDARD)
 			screen.setActivation(self.TECH_GRAPH_ID, ActivationTypes.ACTIVATE_NORMAL)
 		
-		screen.hide(self.TECH_GRAPH_ID)
-		
+		if (not bKeepVisible):
+			screen.hide(self.TECH_GRAPH_ID)
+
 		# Place the tech blocks
 		self.drawPanels(screen)
 		
@@ -211,8 +212,9 @@ class PyTechGraph:
 		self.drawArrows(screen)
 		
 		screen.setViewMin(self.TECH_GRAPH_ID, self.VIEWPORT_WIDTH, self.VIEWPORT_HEIGHT)
-		
-		screen.show(self.TECH_GRAPH_ID)
+
+		if (not bKeepVisible):
+			screen.show(self.TECH_GRAPH_ID)
 		
 		self.timer.logSpan("total")
 	
@@ -221,10 +223,10 @@ class PyTechGraph:
 		self.calculateLayout()
 		self.draw()
 	
-	def redraw(self):
+	def redraw(self, bKeepVisible=False):
 		self.clearElements()
 		self.calculateLayout()
-		self.draw()
+		self.draw(bKeepVisible)
 	
 	def drawPanels(self, screen):
 		BugUtil.debug("PyTechGraph: drawPanels")

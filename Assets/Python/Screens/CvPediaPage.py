@@ -238,7 +238,31 @@ class CvPediaPage(CvPediaScreen):
 	
 	def drawStats(self, screen, info, ePlayer):
 		return
-	
+
+	# MOD - START - RI - Pedia base values
+	def getModifiedSuffix(self, iValue, iBase, sources = []):
+		"""Parenthesised note for a value the active game has modified: the base value, or the
+		sources of the change when the value has no base. Sources are (szName, iAmount) pairs."""
+		if (iValue == iBase):
+			return u""
+
+		if (iBase == 0 and len(sources) > 0):
+			if (len(sources) == 1):
+				szNote = sources[0][0]
+			else:
+				notes = []
+				for (szName, iAmount) in sources:
+					if (iAmount > 0):
+						notes.append(u"%s +%d" % (szName, iAmount))
+					else:
+						notes.append(u"%s %d" % (szName, iAmount))
+				szNote = u", ".join(notes)
+		else:
+			szNote = localText.getText("TXT_KEY_PEDIA_BASE_VALUE", (iBase,))
+
+		return u" (" + szNote.upper() + u")"
+	# MOD - END - RI - Pedia base values
+
 	def drawEffects(self, screen, szText):
 		screen.addPanel(self.record(self.EFFECTS_PANEL_ID), localText.getText("TXT_KEY_PEDIA_EFFECTS", ()), "", True, False, self.EFFECTS_PANEL_X, self.EFFECTS_PANEL_Y, self.EFFECTS_PANEL_W, self.EFFECTS_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)
 		screen.addMultilineText(self.record(self.EFFECTS_TEXT_ID), szText, self.EFFECTS_PANEL_X+5, self.EFFECTS_PANEL_Y+38, self.EFFECTS_PANEL_W-10, self.EFFECTS_PANEL_H-43, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)

@@ -458,11 +458,14 @@ class CvPediaUnit(CvPediaPage.CvPediaPage):
 		screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szMovement.upper() + u"%c" % CyGame().getSymbolID(FontSymbols.MOVES_CHAR) + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
 
 		if (info.getProductionCost() >= 0 and not info.isFound()):
-			if ePlayer == -1:
-				szCost = localText.getText("TXT_KEY_PEDIA_COST", ((info.getProductionCost() * gc.getDefineINT("UNIT_PRODUCTION_PERCENT"))/100,))
-			else:
-				szCost = localText.getText("TXT_KEY_PEDIA_COST", ( gc.getPlayer(ePlayer).getUnitProductionNeeded(self.eUnit), ) )
-			screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szCost.upper() + u"%c" % gc.getYieldInfo(YieldTypes.YIELD_PRODUCTION).getChar() + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
+			# MOD - START - RI - Pedia base values
+			iBaseCost = (info.getProductionCost() * gc.getDefineINT("UNIT_PRODUCTION_PERCENT"))/100
+			iCost = iBaseCost
+			if ePlayer != -1:
+				iCost = gc.getPlayer(ePlayer).getUnitProductionNeeded(self.eUnit)
+			szCost = localText.getText("TXT_KEY_PEDIA_COST", (iCost,))
+			screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szCost.upper() + u"%c" % gc.getYieldInfo(YieldTypes.YIELD_PRODUCTION).getChar() + self.getModifiedSuffix(iCost, iBaseCost) + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
+			# MOD - END - RI - Pedia base values
 
 		if (info.getAirRange() > 0):
 			szRange = localText.getText("TXT_KEY_PEDIA_RANGE", ( info.getAirRange(), ) )

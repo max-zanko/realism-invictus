@@ -17,6 +17,11 @@
 		<German>[SPACE]auf Gel&#228;ndefeld</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BONUS_PRODUCTION_MODIFIER</Tag>
+		<English>[ICON_BULLET]%D1_Mod%% [ICON_PRODUCTION] for[SPACE]</English>
+		<German>[ICON_BULLET]%D1_Mod%% [ICON_PRODUCTION] f&#252;r[SPACE]</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BONUS_CONVERTER_ACTIVATED</Tag>
 		<English>[NUM2:A:Some] %s2_BuildingName in %s1_cityName started working thanks to a supply of %s3_BonusName.</English>
 		<German>[NUM2:A:Some] %s2_BuildingName in %s1_cityName fing an zu arbeiten dank einer Lieferung von %s3_BonusName.</German>

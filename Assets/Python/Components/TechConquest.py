@@ -17,7 +17,7 @@ gc = CyGlobalContext()
 
 def onCityAcquired(argsList):
 	eOldOwner, ePlayer, pOldCity, bConquest, bTrade = argsList
-	if (bConquest):
+	if (bConquest and not gc.getPlayer(eOldOwner).isBarbarian()):
 		pOldTeam = gc.getTeam(gc.getPlayer(eOldOwner).getTeam())
 		pNewOwner = gc.getPlayer(ePlayer)
 		pNewTeam = gc.getTeam(pNewOwner.getTeam())

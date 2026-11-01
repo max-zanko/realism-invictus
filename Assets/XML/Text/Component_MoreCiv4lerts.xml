@@ -135,12 +135,22 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MORECIV4LERTS_DEFENSIVE_PACT</Tag>
+		<English>[COLOR_TECH_TEXT]Will Sign a Defensive Pact: %s1[COLOR_REVERT]</English>
+		<French>[COLOR_TECH_TEXT]Signera un Pacte D&#233;fensif : %s1[COLOR_REVERT]</French>
+		<German>[COLOR_TECH_TEXT]Wird einem "Verteidigungsb&#252;ndnis" zustimmen: %s1[COLOR_REVERT]</German>
+		<Italian>[COLOR_TECH_TEXT]Firmer&#224; un Patto Difensivo: %s1[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_TECH_TEXT]%s1 firmar&#225; un Acuerdo de Protecci&#243;n[COLOR_REVERT]</Spanish>
+	</TEXT>
+	<!-- MOD - START - RI - Pact Naming -->
+	<TEXT>
+		<Tag>TXT_KEY_MORECIV4LERTS_DEFENSIVE_PACT_ALLIANCE</Tag>
 		<English>[COLOR_TECH_TEXT]Will Sign an Alliance: %s1[COLOR_REVERT]</English>
 		<French>[COLOR_TECH_TEXT]Signera un Pacte D&#233;fensif : %s1[COLOR_REVERT]</French>
 		<German>[COLOR_TECH_TEXT]Wird einem "Verteidigungsb&#252;ndnis" zustimmen: %s1[COLOR_REVERT]</German>
 		<Italian>[COLOR_TECH_TEXT]Firmer&#224; un Patto Difensivo: %s1[COLOR_REVERT]</Italian>
 		<Spanish>[COLOR_TECH_TEXT]%s1 firmar&#225; un Acuerdo de Protecci&#243;n[COLOR_REVERT]</Spanish>
 	</TEXT>
+	<!-- MOD - END - RI - Pact Naming -->
 	<TEXT>
 		<Tag>TXT_KEY_MORECIV4LERTS_PERMANENT_ALLIANCE</Tag>
 		<English>[COLOR_TECH_TEXT]Will Sign a Permanent Alliance: %s1[COLOR_REVERT]</English>

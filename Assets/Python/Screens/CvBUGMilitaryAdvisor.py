@@ -515,7 +515,7 @@ class CvMilitaryAdvisor:
 			self.iconGrid.setHeader(self.Col_Vassals, localText.getText("TXT_KEY_MILITARY_SITREP_VASSALS", ()), 3)
 
 		if bDefPacts:
-			self.iconGrid.setHeader(self.Col_DefPacts, localText.getText("TXT_KEY_MILITARY_SITREP_DEFPACTS", ()), 3)
+			self.iconGrid.setHeader(self.Col_DefPacts, localText.getText(CvUtil.pactKey("TXT_KEY_MILITARY_SITREP_DEFPACTS"), ()), 3)
 
 		self.iconGrid.createColumnGroup("", 1)
 		self.iconGrid.createColumnGroup("", 1) # wheooh

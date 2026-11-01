@@ -13,6 +13,7 @@ from BugUtil import Timer
 # globals
 gc = CyGlobalContext()
 localText = CyTranslator()
+ArtFileMgr = CyArtFileMgr()
 
 class CvPediaView(CvPediaScreen):
 	"Civilopedia View"
@@ -61,12 +62,8 @@ class CvPediaView(CvPediaScreen):
 		
 		self.SEARCH_PANEL_ID = "Pedia" + self.section.szWidget + "SearchPanel"
 		self.SEARCH_LABEL_ID = "Pedia" + self.section.szWidget + "SearchLabel"
-		self.CLEAR_SEARCH_FILTER_LABEL_ID = "Pedia" + self.section.szWidget + "ClearFilterLabel"
-		self.CLEAR_SEARCH_FILTER_OVERLAY_ID = "Pedia" + self.section.szWidget + "ClearFilterOverlay"
+		self.CLEAR_SEARCH_FILTER_BUTTON_ID = "Pedia" + self.section.szWidget + "ClearFilterButton"   # MOD - RI - Pedia clear-filter hover: image button replaces the glyph label + click overlay
 		self.ITEM_PANEL_ID = "Pedia" + self.section.szWidget + "PrimaryItemPanel"
-		
-		self.CLEAR_SEARCH_FILTER_TEXT = u"%c" % CyGame().getSymbolID(FontSymbols.CANCEL_CHAR)
-		self.CLEAR_SEARCH_FILTER_OVERLAY_TEXT = u"    "
 	
 	def update(self, fDelta):
 		if (not self.isEmpty()):
@@ -200,11 +197,11 @@ class CvPediaView(CvPediaScreen):
 			self.SEARCH_LABEL_Y = self.SEARCH_PANEL_Y + 8 - iFilterUp
 			self.SEARCH_LABEL_DEFAULT = u"Type to filter..."
 			
-			self.CLEAR_SEARCH_FILTER_LABEL_X = self.SEARCH_PANEL_X + self.SEARCH_PANEL_W - 5
-			self.CLEAR_SEARCH_FILTER_LABEL_Y = self.SEARCH_PANEL_Y + 10
-			
-			self.CLEAR_SEARCH_FILTER_OVERLAY_X = self.CLEAR_SEARCH_FILTER_LABEL_X
-			self.CLEAR_SEARCH_FILTER_OVERLAY_Y = self.CLEAR_SEARCH_FILTER_LABEL_Y - 5
+			# MOD - START - RI - Pedia clear-filter hover
+			self.CLEAR_SEARCH_FILTER_BUTTON_SIZE = RIUIScale.scale(24)
+			self.CLEAR_SEARCH_FILTER_BUTTON_X = self.SEARCH_PANEL_X + self.SEARCH_PANEL_W - self.CLEAR_SEARCH_FILTER_BUTTON_SIZE
+			self.CLEAR_SEARCH_FILTER_BUTTON_Y = self.SEARCH_PANEL_Y + (self.SEARCH_PANEL_H - self.CLEAR_SEARCH_FILTER_BUTTON_SIZE) / 2 + 4
+			# MOD - END - RI - Pedia clear-filter hover
 		
 		self.ITEM_PANEL_X = self.main.VIEW_AREA_X
 		self.ITEM_PANEL_Y = iViewY + 2
@@ -282,11 +279,10 @@ class CvPediaView(CvPediaScreen):
 		else:
 			screen.modifyLabel(self.SEARCH_LABEL_ID, szSearchString, CvUtil.FONT_LEFT_JUSTIFY)
 		
-		if (not self.CLEAR_SEARCH_FILTER_LABEL_ID in self.widgets):
-			screen.setLabel(self.record(self.CLEAR_SEARCH_FILTER_LABEL_ID), "Background", self.CLEAR_SEARCH_FILTER_TEXT, CvUtil.FONT_RIGHT_JUSTIFY, self.CLEAR_SEARCH_FILTER_LABEL_X, self.CLEAR_SEARCH_FILTER_LABEL_Y, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_PEDIA_CLEAR_SEARCH_FILTER, -1, -1)
-		
-		if (not self.CLEAR_SEARCH_FILTER_OVERLAY_ID in self.widgets):
-			screen.setText(self.record(self.CLEAR_SEARCH_FILTER_OVERLAY_ID), "Background", self.CLEAR_SEARCH_FILTER_OVERLAY_TEXT, CvUtil.FONT_RIGHT_JUSTIFY, self.CLEAR_SEARCH_FILTER_OVERLAY_X, self.CLEAR_SEARCH_FILTER_OVERLAY_Y, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_PEDIA_CLEAR_SEARCH_FILTER, -1, -1)
+		# MOD - START - RI - Pedia clear-filter hover
+		if (not self.CLEAR_SEARCH_FILTER_BUTTON_ID in self.widgets):
+			screen.setImageButton(self.record(self.CLEAR_SEARCH_FILTER_BUTTON_ID), ArtFileMgr.getInterfaceArtInfo("INTERFACE_CANCEL").getPath(), self.CLEAR_SEARCH_FILTER_BUTTON_X, self.CLEAR_SEARCH_FILTER_BUTTON_Y, self.CLEAR_SEARCH_FILTER_BUTTON_SIZE, self.CLEAR_SEARCH_FILTER_BUTTON_SIZE, WidgetTypes.WIDGET_PEDIA_CLEAR_SEARCH_FILTER, -1, -1)
+		# MOD - END - RI - Pedia clear-filter hover
 	
 	def syncItemPanel(self, screen):
 		timer = Timer(self.section.szWidget + ": Prep Item Pane")
@@ -391,4 +387,11 @@ class CvPediaView(CvPediaScreen):
 				iSelection = screen.getSelectedPullDownID(self.CIVILIZATION_DROPDOWN_ID)
 				eCivilization = screen.getPullDownData(self.CIVILIZATION_DROPDOWN_ID, iSelection)
 				self.section.setCivilization(eCivilization)
+		# MOD - START - RI - Pedia clear-filter hover
+		elif (input.getFunctionName() == self.CLEAR_SEARCH_FILTER_BUTTON_ID):
+			if (input.getNotifyCode() == NotifyCode.NOTIFY_CURSOR_MOVE_ON):
+				self.getScreen().changeImageButton(self.CLEAR_SEARCH_FILTER_BUTTON_ID, ArtFileMgr.getInterfaceArtInfo("INTERFACE_CANCEL_HIGHLIGHT").getPath())
+			elif (input.getNotifyCode() == NotifyCode.NOTIFY_CURSOR_MOVE_OFF):
+				self.getScreen().changeImageButton(self.CLEAR_SEARCH_FILTER_BUTTON_ID, ArtFileMgr.getInterfaceArtInfo("INTERFACE_CANCEL").getPath())
+		# MOD - END - RI - Pedia clear-filter hover
 

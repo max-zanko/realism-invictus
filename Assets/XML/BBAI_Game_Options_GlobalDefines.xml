@@ -19,7 +19,7 @@
 			0 : Default BTS
 			1 : Defensive pacts do not cancel when a player has war declared on them
 			2 : Turns defensive pacts into alliances, so they are now also offensive pacts.  Plus pacts
-				do not cancel when war is declared.  Does not change name/description in game.
+				do not cancel when war is declared.  RI: also renames them to Alliances in the UI (isPactAlliance).
 		 -->
 		<DefineName>BBAI_DEFENSIVE_PACT_BEHAVIOR</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>

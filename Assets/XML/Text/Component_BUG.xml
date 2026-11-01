@@ -895,12 +895,22 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MILITARY_SITREP_DEFPACTS</Tag>
+		<English>Def. Pacts</English>
+		<French>Pactes D&#233;fensifs</French>
+		<German>Vert.b&#252;nd.</German>
+		<Italian>Patti Difensivi</Italian>
+		<Spanish>Pactos Defensivos</Spanish>
+	</TEXT>
+	<!-- MOD - START - RI - Pact Naming -->
+	<TEXT>
+		<Tag>TXT_KEY_MILITARY_SITREP_DEFPACTS_ALLIANCE</Tag>
 		<English>Alliances</English>
 		<French>Pactes D&#233;fensifs</French>
 		<German>Vert.b&#252;nd.</German>
 		<Italian>Patti Difensivi</Italian>
 		<Spanish>Pactos Defensivos</Spanish>
 	</TEXT>
+	<!-- MOD - END - RI - Pact Naming -->
 	<TEXT>
 		<Tag>TXT_KEY_MILITARY_THREAT_INDEX_LOW</Tag>
 		<English>Low</English>

@@ -368,7 +368,7 @@ class WBTeamScreen:
 		sColor = CyTranslator().getText("[COLOR_WARNING_TEXT]", ())
 		if pTeam.isDefensivePactTrading():
 			sColor = CyTranslator().getText("[COLOR_POSITIVE_TEXT]", ())
-		screen.setTableText("WBAbilities", 0, iRow, "<font=3>" + sColor + CyTranslator().getText("TXT_KEY_MISC_DEFENSIVE_PACT",()) + "</font></color>", CyArtFileMgr().getInterfaceArtInfo("INTERFACE_TECH_DEFENSIVEPACT").getPath(), lAbilities[5][0], lAbilities[5][1], -1, CvUtil.FONT_LEFT_JUSTIFY )
+		screen.setTableText("WBAbilities", 0, iRow, "<font=3>" + sColor + CyTranslator().getText(CvUtil.pactKey("TXT_KEY_MISC_DEFENSIVE_PACT"),()) + "</font></color>", CyArtFileMgr().getInterfaceArtInfo("INTERFACE_TECH_DEFENSIVEPACT").getPath(), lAbilities[5][0], lAbilities[5][1], -1, CvUtil.FONT_LEFT_JUSTIFY )
 
 		iRow = screen.appendTableRow("WBAbilities")
 		sColor = CyTranslator().getText("[COLOR_WARNING_TEXT]", ())

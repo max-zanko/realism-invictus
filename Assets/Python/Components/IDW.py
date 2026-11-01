@@ -45,6 +45,7 @@ class IDW:
 		if pPlot.getNumVisibleEnemyDefenders(pWinner) > 1: return
 		if pPlot.isCity():
 			pCity = pPlot.getPlotCity()
+			if pCity.getOwner() != iLosePlayer: return
 			if pCity.isDisorder(): return
 			iMaxRandom = (gc.getNumCultureLevelInfos() - 1) * 100
 			if CyGame().getSorenRandNum(iMaxRandom, "Resistance Chance") >= pCity.getCultureLevel() * pPlot.calculateCulturePercent(iLosePlayer): return

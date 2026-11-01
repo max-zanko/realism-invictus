@@ -193,6 +193,18 @@ def getScoreComponent(iRawScore, iInitial, iMax, iFactor, bExponential, bFinal, 
 
 	return int(iScore)
 	
+# MOD - START - RI - Pact Naming
+def isPactAlliance():
+	"True when defensive pacts behave as offensive alliances (BBAI_DEFENSIVE_PACT_BEHAVIOR 2), mirrors isPactAlliance() in the DLL"
+	return gc.getDefineINT("BBAI_DEFENSIVE_PACT_BEHAVIOR") > 1
+
+def pactKey(szKey):
+	"Returns the Alliance variant (<key>_ALLIANCE) of a pact text key when pacts are alliances"
+	if isPactAlliance():
+		return szKey + "_ALLIANCE"
+	return szKey
+# MOD - END - RI - Pact Naming
+
 def getOppositeCardinalDirection(dir):
 	return (dir + 2) % CardinalDirectionTypes.NUM_CARDINALDIRECTION_TYPES
 

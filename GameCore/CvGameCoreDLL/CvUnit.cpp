@@ -1537,8 +1537,32 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, bool bVisible)
 					// MOD - START - RI - Free Win Combat Log
 					combat_log.push_back(-(getDamage() - iFreeWinDamageBefore));
 					// MOD - END - RI - Free Win Combat Log
-					cdDefenderDetails.iCurrHitPoints = currHitPoints();
+					// MOD - START - RI - Free Win Logging
+					//cdDefenderDetails.iCurrHitPoints = currHitPoints();
+					cdAttackerDetails.iCurrHitPoints = currHitPoints();
+					// MOD - END - RI - Free Win Logging
 					GET_PLAYER(pDefender->getOwnerINLINE()).changeWinsVsBarbs(1);
+					// MOD - START - RI - Free Win Logging
+					// the free-win strike never reached the Combat Log, which just stopped after the last regular hit
+					if (isHuman() || pDefender->isHuman())
+					{
+						CyArgsList pyArgs;
+						pyArgs.add(gDLL->getPythonIFace()->makePythonObject(&cdAttackerDetails));
+						pyArgs.add(gDLL->getPythonIFace()->makePythonObject(&cdDefenderDetails));
+						pyArgs.add(1);
+						pyArgs.add(getDamage() - iFreeWinDamageBefore);
+						CvEventReporter::getInstance().genericEvent("combatLogHit", pyArgs.makeFunctionArgs());
+					}
+					if (pDefender->isHuman())
+					{
+						CvPlayer& kFreeWinPlayer = GET_PLAYER(pDefender->getOwnerINLINE());
+						int iFreeWinsLeft = std::max(0, GC.getHandicapInfo(kFreeWinPlayer.getHandicapType()).getFreeWinsVsBarbs() - kFreeWinPlayer.getWinsVsBarbs());
+						CvWString szFreeWin = gDLL->getText("TXT_KEY_MISC_FREE_BARBARIAN_WIN", pDefender->getNameKey(), getNameKey(), getVisualCivAdjective(getTeam()));
+						szFreeWin += L" ";
+						szFreeWin += (iFreeWinsLeft > 0) ? gDLL->getText("TXT_KEY_MISC_FREE_BARBARIAN_WINS_LEFT", iFreeWinsLeft) : gDLL->getText("TXT_KEY_MISC_FREE_BARBARIAN_WINS_NONE_LEFT");
+						gDLL->getInterfaceIFace()->addCombatMessage(pDefender->getOwnerINLINE(), szFreeWin);
+					}
+					// MOD - END - RI - Free Win Logging
 					break;
 				}
 			
@@ -1891,7 +1915,15 @@ void CvUnit::updateCombat(bool bQuick)
 			if (isMiracleWon())
 			{
 				szBuffer = gDLL->getText("TXT_KEY_MISC_FREE_BARBARIAN_WIN", pDefender->getNameKey(), getNameKey(), getVisualCivAdjective(getTeam()));
-				gDLL->getInterfaceIFace()->addHumanMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_UNITGIFTED", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());					
+				// MOD - START - RI - Free Win Logging
+				// say how many free wins remain, and log as a minor event: INFO messages leave the Event Log after 2 turns
+				CvPlayer& kFreeWinPlayer = GET_PLAYER(pDefender->getOwnerINLINE());
+				int iFreeWinsLeft = std::max(0, GC.getHandicapInfo(kFreeWinPlayer.getHandicapType()).getFreeWinsVsBarbs() - kFreeWinPlayer.getWinsVsBarbs());
+				szBuffer += L" ";
+				szBuffer += (iFreeWinsLeft > 0) ? gDLL->getText("TXT_KEY_MISC_FREE_BARBARIAN_WINS_LEFT", iFreeWinsLeft) : gDLL->getText("TXT_KEY_MISC_FREE_BARBARIAN_WINS_NONE_LEFT");
+				//gDLL->getInterfaceIFace()->addHumanMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_UNITGIFTED", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+				gDLL->getInterfaceIFace()->addHumanMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_UNITGIFTED", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+				// MOD - END - RI - Free Win Logging
 			}
 
 			if (!m_pUnitInfo->isHiddenNationality() && !pDefender->getUnitInfo().isHiddenNationality())

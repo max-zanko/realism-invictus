@@ -760,7 +760,7 @@ class CvForeignAdvisor:
 		if bRedraw:
 			screen.addCheckBoxGFC("ToggleWar", ButtonArt, ButtonBorder, x - 15, y - 24 + RIUIScale.scaleUp(14), iButtonSize, iButtonSize, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_IMAGE)
 		y += 3 * self.MARGIN_LEGEND
-		screen.setLabel(self.getNextWidgetName(), "", u"<font=2>" + localText.getText("TXT_KEY_TRADE_DEFENSIVE_PACT_STRING", ()) + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, x, y-10, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.setLabel(self.getNextWidgetName(), "", u"<font=2>" + localText.getText(CvUtil.pactKey("TXT_KEY_TRADE_DEFENSIVE_PACT_STRING"), ()) + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, x, y-10, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		if bRedraw:
 			screen.addCheckBoxGFC("ToggleDefensive", ButtonArt, ButtonBorder, x - 15, y - 24 + RIUIScale.scaleUp(14), iButtonSize, iButtonSize, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_IMAGE)
 		y += 3 * self.MARGIN_LEGEND

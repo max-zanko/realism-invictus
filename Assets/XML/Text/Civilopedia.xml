@@ -532,6 +532,16 @@
 		<English>Military Power: %d1</English>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_PEDIA_BASE_VALUE</Tag>
+		<English>Base %d1</English>
+		<German>Basis %d1</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_SOURCE_OTHER</Tag>
+		<English>Other</English>
+		<German>Sonstiges</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIQUE_BUILDINGS</Tag>
 		<English>Unique Buildings</English>
 		<French>B&#226;timents Uniques</French>

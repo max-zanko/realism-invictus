@@ -245,6 +245,13 @@ public:
 	// MOD - START - RI - Bottom-Half Attitude
 	int AI_getBottomHalfAttitude(PlayerTypes ePlayer) const;
 	// MOD - END - RI - Bottom-Half Attitude
+	// MOD - START - RI - Tooltip Reasons
+	int AI_getMemoryAttitudeFadeTurns(PlayerTypes ePlayer, MemoryTypes eMemory) const;
+	int AI_getBonusTradeAttitudeFadeTurns(PlayerTypes ePlayer) const;
+	int AI_getDefensivePactAttitudeFadeTurns(PlayerTypes ePlayer) const;
+	int AI_getTradeAttitudeFadeTurns(PlayerTypes ePlayer) const;
+	int AI_getRivalTradeAttitudeFadeTurns(PlayerTypes ePlayer) const;
+	// MOD - END - RI - Tooltip Reasons
 	//int AI_getLowRankAttitude(PlayerTypes ePlayer) const; // advc.sha
 	int AI_getLostWarAttitude(PlayerTypes ePlayer) const;
 	//int AI_getKnownPlayerRank(PlayerTypes ePlayer) const; // advc.sha

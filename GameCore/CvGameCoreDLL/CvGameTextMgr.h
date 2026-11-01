@@ -126,6 +126,9 @@ public:
 	bool setResumableValueTimes10ChangeHelp(CvWStringBuffer &szBuffer, const CvWString& szStart, const CvWString& szSpace, const CvWString& szEnd, int iValue, int iSymbol, bool bPercent = false, bool bNewLine = false, bool bStarted = false);
 // BUG - Resumable Value Change Help - end
 	void setBonusHelp(CvWStringBuffer &szBuffer, BonusTypes eBonus, bool bCivilopediaText = false);
+	// MOD - START - RI - Pedia Resource Civilization Context
+	void setBonusHelpCiv(CvWStringBuffer &szBuffer, BonusTypes eBonus, bool bCivilopediaText, CivilizationTypes eCivilization);
+	// MOD - END - RI - Pedia Resource Civilization Context
 	void setReligionHelp(CvWStringBuffer &szBuffer, ReligionTypes eReligion, bool bCivilopedia = false);
 	void setReligionHelpCity(CvWStringBuffer &szBuffer, ReligionTypes eReligion, CvCity *pCity, bool bCityScreen = false, bool bForceReligion = false, bool bForceState = false, bool bNoStateReligion = false);
 	void setReligionStatsHelp(CvWStringBuffer &szBuffer, ReligionTypes eReligion, const CvCity& kCity); // MOD - RI - Religion Rework

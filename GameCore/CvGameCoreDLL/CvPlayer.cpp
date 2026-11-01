@@ -28185,7 +28185,7 @@ bool CvPlayer::getItemTradeString(PlayerTypes eOtherPlayer, bool bOffer, bool bS
 		szString = gDLL->getText("TXT_KEY_TRADE_OPEN_BORDERS_STRING");
 		break;
 	case TRADE_DEFENSIVE_PACT:
-		szString = gDLL->getText("TXT_KEY_TRADE_DEFENSIVE_PACT_STRING");
+		szString = gDLL->getText(isPactAlliance() ? "TXT_KEY_TRADE_DEFENSIVE_PACT_STRING_ALLIANCE" : "TXT_KEY_TRADE_DEFENSIVE_PACT_STRING"); // MOD - RI - Pact Naming
 		break;
 	case TRADE_PERMANENT_ALLIANCE:
 		szString = gDLL->getText("TXT_KEY_TRADE_PERMANENT_ALLIANCE_STRING");

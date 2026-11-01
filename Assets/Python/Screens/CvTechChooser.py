@@ -134,7 +134,7 @@ class CvTechChooser:
 			self.m_iWarmRedraw += 1
 			if (self.m_iWarmRedraw >= 2):
 				self.m_iWarmRedraw = -1
-				self.graph.redraw()
+				self.graph.redraw(True)   # MOD - RI - keep the panel shown: hide/show here drops its wheel focus
 
 		if (CyInterface().isDirty(InterfaceDirtyBits.Advanced_Start_DIRTY_BIT)):
 			CyInterface().setDirty(InterfaceDirtyBits.Advanced_Start_DIRTY_BIT, False)

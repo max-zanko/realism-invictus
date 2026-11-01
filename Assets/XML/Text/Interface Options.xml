@@ -400,6 +400,18 @@
 		<Italian>Quando &#232; selezionato, le Civilt&#224; scomparse verranno colorate in grigio nel Pannello del Punteggio.</Italian>
 		<Spanish>Cuando est&#225; activa, las civilizaciones eliminadas usar&#225;n el gris cuando sean mostradas.</Spanish>
 	</TEXT>
+	<!-- MOD - START - RI - Tooltip Reasons -->
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_SCORES__ATTITUDEREASONS_TEXT</Tag>
+		<English>Attitude Reasons</English>
+		<German>Ursachen der Haltung</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_SCORES__ATTITUDEREASONS_HOVER</Tag>
+		<English>When checked, each line of a leader's attitude breakdown shows its actual cause in grey after the flavour text, including how long fading factors take to wear off.</English>
+		<German>Zeigt in der Aufschl&#252;sselung der Haltung eines Anf&#252;hrers hinter jedem Flavourtext grau die tats&#228;chliche Ursache an, einschlie&#223;lich der Dauer, bis verblassende Faktoren verschwinden.</German>
+	</TEXT>
+	<!-- MOD - END - RI - Tooltip Reasons -->
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_SCORES__DELTA_TEXT</Tag>
 		<English>Score Delta</English>

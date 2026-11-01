@@ -100,6 +100,7 @@
 
 from CvPythonExtensions import *
 import BugUtil
+import CvUtil  # MOD - RI - Pact Naming
 import DiplomacyUtil
 import GameUtil
 import PlayerUtil
@@ -518,7 +519,7 @@ def initTradeableItems():
 	addPlainTrade("vassal", TradeableItems.TRADE_VASSAL, "TXT_KEY_TRADE_VASSAL_TREATY_STRING")
 	addPlainTrade("capitulation", TradeableItems.TRADE_SURRENDER, "TXT_KEY_TRADE_CAPITULATE_STRING")
 	addPlainTrade("open borders", TradeableItems.TRADE_OPEN_BORDERS, "TXT_KEY_TRADE_OPEN_BORDERS_STRING")
-	addPlainTrade("defensive pact", TradeableItems.TRADE_DEFENSIVE_PACT, "TXT_KEY_TRADE_DEFENSIVE_PACT_STRING")
+	addPlainTrade("defensive pact", TradeableItems.TRADE_DEFENSIVE_PACT, CvUtil.pactKey("TXT_KEY_TRADE_DEFENSIVE_PACT_STRING"))  # MOD - RI - Pact Naming
 	addPlainTrade("alliance", TradeableItems.TRADE_PERMANENT_ALLIANCE, "TXT_KEY_TRADE_PERMANENT_ALLIANCE_STRING")
 	addComplexTrade("peace treaty", TradeableItems.TRADE_PEACE_TREATY, getTradePeaceDeal)
 	addComplexTrade("technology", TradeableItems.TRADE_TECHNOLOGIES, getTradeTech)

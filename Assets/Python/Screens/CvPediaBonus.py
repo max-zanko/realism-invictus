@@ -20,6 +20,11 @@ class CvPediaBonus(CvPediaPage.CvPediaPage):
 		
 		self.eBonus = -1
 		
+		# MOD - START - RI - Pedia Resource Civilization Context
+		self.eMode = CivilopediaModeTypes.CIVILOPEDIA_MODE_ALL
+		self.eCivilization = 0
+		# MOD - END - RI - Pedia Resource Civilization Context
+		
 		self.IMPROVEMENTS_PANEL_ID = self.szWidget + "ImprovementsPanel"
 		self.REQUIRES_PANEL_ID = self.szWidget + "RequiresPanel"
 		self.CONSUMED_BY_PANEL_ID = self.szWidget + "ConsumedByPanel"
@@ -37,6 +42,73 @@ class CvPediaBonus(CvPediaPage.CvPediaPage):
 	
 	def getInfo(self):
 		return gc.getBonusInfo(self.eBonus)
+	
+	# MOD - START - RI - Pedia Resource Civilization Context
+	def setMode(self, eMode):
+		# The section shares one mode between its views; skip the ones the resources view does not offer (Active game),
+		# as the view itself does, so the page and its list never disagree.
+		if (eMode not in (CivilopediaModeTypes.CIVILOPEDIA_MODE_ALL, CivilopediaModeTypes.CIVILOPEDIA_MODE_CIVILIZATION, CivilopediaModeTypes.CIVILOPEDIA_MODE_ACTIVE_PLAYER)):
+			return
+		
+		if (gc.getGame().getActivePlayer() == -1 and eMode == CivilopediaModeTypes.CIVILOPEDIA_MODE_ACTIVE_PLAYER):
+			eMode = CivilopediaModeTypes.CIVILOPEDIA_MODE_ALL
+		
+		if (self.eMode == eMode):
+			return
+		
+		self.eMode = eMode
+		self.redraw()
+	
+	def setCivilization(self, eCivilization):
+		if (self.eCivilization == eCivilization):
+			return
+		
+		self.eCivilization = eCivilization
+		
+		if (self.eMode == CivilopediaModeTypes.CIVILOPEDIA_MODE_CIVILIZATION):
+			self.redraw()
+	
+	def updatePlayerContext(self):
+		if (gc.getGame().getActivePlayer() != -1):
+			self.setMode(CivilopediaModeTypes.CIVILOPEDIA_MODE_ACTIVE_PLAYER)
+		else:
+			self.setMode(CivilopediaModeTypes.CIVILOPEDIA_MODE_ALL)
+	
+	def redraw(self):
+		if (not self.isEmpty()):
+			self.clear()
+			self.calculateLayout()
+			if (self.getScreen().isActive()):
+				self.draw()
+	
+	def getEffectiveCivilization(self):
+		"Civilization whose units and buildings the page lists; -1 lists the class defaults"
+		if (self.eMode == CivilopediaModeTypes.CIVILOPEDIA_MODE_CIVILIZATION):
+			return self.eCivilization
+		elif (self.eMode == CivilopediaModeTypes.CIVILOPEDIA_MODE_ACTIVE_PLAYER):
+			ePlayer = gc.getGame().getActivePlayer()
+			if (ePlayer != -1):
+				return gc.getPlayer(ePlayer).getCivilizationType()
+		return -1
+	
+	def getCivBuilding(self, eBuildingClass, eCiv):
+		if eCiv != -1:
+			return gc.getCivilizationInfo(eCiv).getCivilizationBuildings(eBuildingClass)
+		return gc.getBuildingClassInfo(eBuildingClass).getRepresentativeBuilding()
+	
+	def getCivUnit(self, eUnitClass, eCiv):
+		if eCiv != -1:
+			return gc.getCivilizationInfo(eCiv).getCivilizationUnits(eUnitClass)
+		return gc.getUnitClassInfo(eUnitClass).getRepresentativeUnit()
+	
+	def getUnitButton(self, eUnit, eCiv):
+		# the active player's own button keeps any per-player art; a picked civ shows that civ's style
+		if (self.eMode == CivilopediaModeTypes.CIVILOPEDIA_MODE_ACTIVE_PLAYER and eCiv != -1):
+			return gc.getPlayer(gc.getGame().getActivePlayer()).getUnitButton(eUnit)
+		elif (eCiv != -1):
+			return gc.getUnitInfo(eUnit).getStyledButton(eCiv)
+		return gc.getUnitInfo(eUnit).getButton()
+	# MOD - END - RI - Pedia Resource Civilization Context
 	
 	def calculateLayout(self):
 		self.calculateTitleLayout()
@@ -92,16 +164,19 @@ class CvPediaBonus(CvPediaPage.CvPediaPage):
 		screen = self.getScreen()
 		info = self.getInfo()
 		ePlayer = gc.getGame().getActivePlayer()
+		eCiv = self.getEffectiveCivilization()	# MOD - RI - Pedia Resource Civilization Context
 		
 		self.drawTitle(screen, info, ePlayer)
 		self.drawSynopsis(screen, info, ePlayer)
 		self.drawAnimation(screen)
 		self.drawRequires(screen, info)
-		self.drawConsumedBy(screen, info, ePlayer)
-		self.drawProducedBy(screen, info, ePlayer)
-		self.drawImprovements(screen, info, ePlayer)
-		self.drawAllows(screen, info, ePlayer)
-		self.drawEffects(screen, CyGameTextMgr().getBonusHelp(self.eBonus, True)[1:])
+		# MOD - START - RI - Pedia Resource Civilization Context
+		self.drawConsumedBy(screen, info, eCiv)
+		self.drawProducedBy(screen, info, eCiv)
+		self.drawImprovements(screen, info, eCiv)
+		self.drawAllows(screen, info, eCiv)
+		self.drawEffects(screen, CyGameTextMgr().getBonusHelpCiv(self.eBonus, True, eCiv)[1:])
+		# MOD - END - RI - Pedia Resource Civilization Context
 		self.drawCivilopedia(screen, info, "TXT_KEY_PEDIA_DESCRIPTION")
 	
 	def drawAnimation(self, screen):
@@ -138,43 +213,37 @@ class CvPediaBonus(CvPediaPage.CvPediaPage):
 			screen.attachImageButton( self.REQUIRES_PANEL_ID, "", gc.getTechInfo(eTech).getButton(), self.main.COMMON_ICON_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, eTech, 1, False )
 			screen.attachLabel(self.REQUIRES_PANEL_ID, "", u"(" + localText.getText("TXT_KEY_PEDIA_BONUS_TRADE", ()) + u")")
 	
-	def drawConsumedBy(self, screen, info, ePlayer):
+	def drawConsumedBy(self, screen, info, eCiv):	# MOD - RI - Pedia Resource Civilization Context
 		screen.addPanel(self.record(self.CONSUMED_BY_PANEL_ID), localText.getText("TXT_KEY_PEDIA_CONSUMED_BY", ()), "", False, True, self.CONSUMED_BY_PANEL_X, self.CONSUMED_BY_PANEL_Y, self.CONSUMED_BY_PANEL_W, self.CONSUMED_BY_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)
 		
 		screen.attachLabel(self.CONSUMED_BY_PANEL_ID, "", "  ")
 		
 		for iRel in range(info.getNumRelatedBuildingClasses()):
 			eLoopBuildingClass = info.getRelatedBuildingClasses(iRel)
-			if ePlayer != -1:
-				eLoopBuilding = gc.getCivilizationInfo(gc.getPlayer(ePlayer).getCivilizationType()).getCivilizationBuildings(eLoopBuildingClass)
-			else:
-				eLoopBuilding = gc.getBuildingClassInfo(eLoopBuildingClass).getRepresentativeBuilding()
+			eLoopBuilding = self.getCivBuilding(eLoopBuildingClass, eCiv)	# MOD - RI - Pedia Resource Civilization Context
 			if eLoopBuilding != -1:
 				pLoopBuilding = gc.getBuildingInfo(eLoopBuilding)
 				if pLoopBuilding.isConsumerOfBonus(self.eBonus):
 					screen.attachImageButton(self.CONSUMED_BY_PANEL_ID, "", pLoopBuilding.getButton(), self.main.COMMON_ICON_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, eLoopBuilding, -1, False)
 	
-	def drawProducedBy(self, screen, info, ePlayer):
+	def drawProducedBy(self, screen, info, eCiv):	# MOD - RI - Pedia Resource Civilization Context
 		screen.addPanel(self.record(self.PRODUCED_BY_PANEL_ID), localText.getText("TXT_KEY_PEDIA_PRODUCED_BY", ()), "", False, True, self.PRODUCED_BY_PANEL_X, self.PRODUCED_BY_PANEL_Y, self.PRODUCED_BY_PANEL_W, self.PRODUCED_BY_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)
 		
 		screen.attachLabel(self.PRODUCED_BY_PANEL_ID, "", "  ")
 		
 		for iRel in range(info.getNumRelatedBuildingClasses()):
 			eLoopBuildingClass = info.getRelatedBuildingClasses(iRel)
-			if ePlayer != -1:
-				eLoopBuilding = gc.getCivilizationInfo(gc.getPlayer(ePlayer).getCivilizationType()).getCivilizationBuildings(eLoopBuildingClass)
-			else:
-				eLoopBuilding = gc.getBuildingClassInfo(eLoopBuildingClass).getRepresentativeBuilding()
+			eLoopBuilding = self.getCivBuilding(eLoopBuildingClass, eCiv)	# MOD - RI - Pedia Resource Civilization Context
 			if eLoopBuilding != -1:
 				pLoopBuilding = gc.getBuildingInfo(eLoopBuilding)
 				if pLoopBuilding.isProducerOfBonus(self.eBonus) or pLoopBuilding.getFreeBonus() == self.eBonus:
 					screen.attachImageButton(self.PRODUCED_BY_PANEL_ID, "", pLoopBuilding.getButton(), self.main.COMMON_ICON_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, eLoopBuilding, -1, False)
 	
-	def drawImprovements(self, screen, info, ePlayer):
+	def drawImprovements(self, screen, info, eCiv):	# MOD - RI - Pedia Resource Civilization Context
 		screen.addPanel(self.record(self.IMPROVEMENTS_PANEL_ID), localText.getText("TXT_KEY_PEDIA_CATEGORY_IMPROVEMENT", ()), "", True, True, self.IMPROVEMENTS_PANEL_X, self.IMPROVEMENTS_PANEL_Y, self.IMPROVEMENTS_PANEL_W, self.IMPROVEMENTS_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)
 		
 		for eLoopImprovement in range(gc.getNumImprovementInfos()):
-			if ePlayer == -1 or gc.getCivilizationInfo(gc.getPlayer(ePlayer).getCivilizationType()).canProduceImprovement(eLoopImprovement):
+			if eCiv == -1 or gc.getCivilizationInfo(eCiv).canProduceImprovement(eLoopImprovement):	# MOD - RI - Pedia Resource Civilization Context
 				pLoopImprovement = gc.getImprovementInfo(eLoopImprovement)
 				bFirst = True
 				szYield = u""
@@ -205,7 +274,7 @@ class CvPediaBonus(CvPediaPage.CvPediaPage):
 					#screen.attachLabel(childPanelName, "", szYield)
 					screen.attachLabel(childPanelName, "", u"<font=4>" + szYield + u"</font>") # K-Mod
 	
-	def drawAllows(self, screen, info, ePlayer):
+	def drawAllows(self, screen, info, eCiv):	# MOD - RI - Pedia Resource Civilization Context
 		screen.addPanel(self.record(self.ALLOWS_PANEL_ID), localText.getText("TXT_KEY_PEDIA_ALLOWS", ()), "", False, True, self.ALLOWS_PANEL_X, self.ALLOWS_PANEL_Y, self.ALLOWS_PANEL_W, self.ALLOWS_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)
 		
 		screen.attachLabel(self.ALLOWS_PANEL_ID, "", "  ")
@@ -213,10 +282,7 @@ class CvPediaBonus(CvPediaPage.CvPediaPage):
 		# Buildings
 		for iRel in range(info.getNumRelatedBuildingClasses()):
 			eLoopBuildingClass = info.getRelatedBuildingClasses(iRel)
-			if ePlayer != -1:
-				eLoopBuilding = gc.getCivilizationInfo(gc.getPlayer(ePlayer).getCivilizationType()).getCivilizationBuildings(eLoopBuildingClass)
-			else:
-				eLoopBuilding = gc.getBuildingClassInfo(eLoopBuildingClass).getRepresentativeBuilding()
+			eLoopBuilding = self.getCivBuilding(eLoopBuildingClass, eCiv)	# MOD - RI - Pedia Resource Civilization Context
 			if eLoopBuilding != -1:
 				pLoopBuilding = gc.getBuildingInfo(eLoopBuilding)
 				bNeedsBonus = False
@@ -234,10 +300,7 @@ class CvPediaBonus(CvPediaPage.CvPediaPage):
 		# Units
 		for iRel in range(info.getNumRelatedUnitClasses()):
 			eLoopUnitClass = info.getRelatedUnitClasses(iRel)
-			if ePlayer != -1:
-				eLoopUnit = gc.getCivilizationInfo(gc.getPlayer(ePlayer).getCivilizationType()).getCivilizationUnits(eLoopUnitClass)
-			else:
-				eLoopUnit = gc.getUnitClassInfo(eLoopUnitClass).getRepresentativeUnit()
+			eLoopUnit = self.getCivUnit(eLoopUnitClass, eCiv)	# MOD - RI - Pedia Resource Civilization Context
 			if eLoopUnit != -1:
 				pLoopUnit = gc.getUnitInfo(eLoopUnit)
 				bNeedsBonus = False
@@ -250,8 +313,5 @@ class CvPediaBonus(CvPediaPage.CvPediaPage):
 						bNeedsBonus = True
 						break
 				if bNeedsBonus:
-					if ePlayer != -1:
-						szButton = gc.getPlayer(ePlayer).getUnitButton(eLoopUnit)
-					else:
-						szButton = pLoopUnit.getButton()
+					szButton = self.getUnitButton(eLoopUnit, eCiv)	# MOD - RI - Pedia Resource Civilization Context
 					screen.attachImageButton(self.ALLOWS_PANEL_ID, "", szButton, self.main.COMMON_ICON_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT, eLoopUnit, -1, False)
