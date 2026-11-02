@@ -15022,6 +15022,10 @@ int CvCityAI::AI_cityThreat(bool bDangerPercent)
 						if (getPreviousOwner() == iI)
 							iCivFactor = iCivFactor * 3/2;
 
+						// MOD - START - RI - Human Reputation
+						iCivFactor = iCivFactor * GET_TEAM(getTeam()).AI_humanThreatPercent(kLoopPlayer.getTeam()) / 100;
+						// MOD - END - RI - Human Reputation
+
 						// Don't get too comfortable if kLoopPlayer is using a conquest strategy.
 						if (kLoopPlayer.AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST4 | AI_VICTORY_DOMINATION4))
 							iCivFactor = std::max(100, iCivFactor);

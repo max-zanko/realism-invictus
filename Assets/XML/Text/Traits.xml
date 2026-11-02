@@ -29,13 +29,13 @@
 	<!-- MOD - START - Trait Attitude Modifier -->
 	<TEXT>
 		<Tag>TXT_KEY_MISC_ATTITUDE_TRAIT</Tag>
-		<English>%D1: "We find you really charming" (from traits)</English>
-		<German>%D1: "Wir finden Sie sehr charmant" (aus Merkmalen)</German>
+		<English>%D1: "We find you really charming"</English>
+		<German>%D1: "Wir finden Sie sehr charmant"</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_ATTITUDE_TRAIT_NEG</Tag>
-		<English>%D1: "We find you really hard to deal with" (from traits)</English>
-		<German>%D1: "Wir finden es sehr schwer, mit Ihnen umzugehen" (aus Merkmalen)</German>
+		<English>%D1: "We find you really hard to deal with"</English>
+		<German>%D1: "Wir finden es sehr schwer, mit Ihnen umzugehen"</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_ATTITUDE</Tag>

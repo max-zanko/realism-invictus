@@ -94,6 +94,7 @@ public:
 	
 	int getElapsedGameTurns();
 	int getMaxTurns() const;
+	int getPeaceTreatyLength() const; // MOD - RI - Speed-Scaled Truce
 	void setMaxTurns(int iNewValue);
 	void changeMaxTurns(int iChange);
 	int getMaxCityElimination() const;

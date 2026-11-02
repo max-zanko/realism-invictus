@@ -4949,6 +4949,19 @@ int CvGame::getMaxTurns() const
 	return GC.getInitCore().getMaxTurns();
 }
 
+// MOD - START - RI - Speed-Scaled Truce
+// Peace treaties, and the lock on cancelling any deal, last PEACE_TREATY_LENGTH turns scaled by game speed.
+int CvGame::getPeaceTreatyLength() const
+{
+	const int iBase = GC.getDefineINT("PEACE_TREATY_LENGTH");
+	if (getGameSpeedType() == NO_GAMESPEED) // no game yet
+	{
+		return iBase;
+	}
+	return std::max(1, (iBase * GC.getGameSpeedInfo(getGameSpeedType()).getGrowthPercent()) / 100);
+}
+// MOD - END - RI - Speed-Scaled Truce
+
 
 void CvGame::setMaxTurns(int iNewValue)
 {

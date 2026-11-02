@@ -16596,8 +16596,8 @@ void CvGameTextMgr::setBadHealthHelp(CvWStringBuffer &szBuffer, CvCity& city)
 			{
 				wchar szTempBuffer[1024];
 
-				swprintf(szTempBuffer, 1024, L" (%+d%%)", city.getUnhealthyPopulationModifier());
-				szBuffer.append(szTempBuffer);
+				swprintf(szTempBuffer, 1024, L"(%+d%%)", city.getUnhealthyPopulationModifier());
+				appendTipReasonText(szBuffer, true, szTempBuffer); // MOD - RI - Tooltip Reasons: grey, like the other explanations
 			}
 /*
 ** K-Mod end
@@ -17059,7 +17059,10 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 				if (iThis > 0)
 				{
 					szBuffer.append(gDLL->getText(bState ? "TXT_KEY_ANGER_RELIGION_ZEAL" : "TXT_KEY_ANGER_RELIGION_ZEAL_BASELINE", iThis,
-						GC.getReligionInfo((ReligionTypes)iI).getChar(), city.getReligionZeal((ReligionTypes)iI), city.getReligionZealReference()));
+						GC.getReligionInfo((ReligionTypes)iI).getChar()));
+					// Tooltip Reasons: the Zeal comparison in grey, always shown
+					appendTipReasonText(szBuffer, true, gDLL->getText(bState ? "TXT_KEY_TIP_REASON_ZEAL_DETAIL" : "TXT_KEY_TIP_REASON_ZEAL_DETAIL_BASELINE",
+						city.getReligionZeal((ReligionTypes)iI), city.getReligionZealReference()));
 					szBuffer.append(NEWLINE);
 					iZealAnger -= iThis;
 				}
@@ -17264,7 +17267,7 @@ void CvGameTextMgr::setHappyHelp(CvWStringBuffer &szBuffer, CvCity& city)
 			iHappy = GC.getDefineINT("TEMP_HAPPY");
 			iTotalHappy += iHappy;
 			szBuffer.append(gDLL->getText("TXT_KEY_HAPPY_TEMP", iHappy, city.getHappinessTimer()));
-			appendTipReason(szBuffer, bReasons, "TXT_KEY_TIP_REASON_RECENT_EVENT"); // MOD - RI - Tooltip Reasons
+			appendTipReasonText(szBuffer, true, gDLL->getText(bReasons ? "TXT_KEY_TIP_REASON_RECENT_EVENT_TURNS" : "TXT_KEY_TIP_REASON_TURNS", city.getHappinessTimer())); // MOD - RI - Tooltip Reasons
 			szBuffer.append(NEWLINE);
 		}
 
@@ -21393,6 +21396,29 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText((iAttitudeChange > 0) ? "TXT_KEY_MISC_ATTITUDE_TRAIT" : "TXT_KEY_MISC_ATTITUDE_TRAIT_NEG", iAttitudeChange).GetCString());
 			szBreakdown.append(NEWLINE);
 			szBreakdown.append(szTempBuffer);
+			// MOD - START - RI - Tooltip Reasons: always grey "(from traits)"; with reasons on, the traits are named
+			// (plain names: a coloured name's </color> would end the grey early)
+			if (bReasons)
+			{
+				CvWString szTraits;
+				for (int iTrait = 0; iTrait < GC.getNumTraitInfos(); iTrait++)
+				{
+					if (GET_PLAYER(eTargetPlayer).hasTrait((TraitTypes)iTrait) && GC.getTraitInfo((TraitTypes)iTrait).getAttitudeModifier() != 0)
+					{
+						if (!szTraits.empty())
+						{
+							szTraits += L", ";
+						}
+						szTraits += GC.getTraitInfo((TraitTypes)iTrait).getDescription();
+					}
+				}
+				appendTipReasonText(szBreakdown, true, gDLL->getText("TXT_KEY_TIP_REASON_ATT_TRAITS_NAMED", szTraits.GetCString()));
+			}
+			else
+			{
+				appendTipReason(szBreakdown, true, "TXT_KEY_TIP_REASON_ATT_TRAITS");
+			}
+			// MOD - END - RI - Tooltip Reasons
 			iTotal += iAttitudeChange;
 		}
 		// MOD - END - Trait Attitude Modifier
@@ -21583,7 +21609,7 @@ void CvGameTextMgr::getTradeString(CvWStringBuffer& szBuffer, const TradeData& t
 		szBuffer.append(gDLL->getText("TXT_KEY_MISC_PERMANENT_ALLIANCE"));
 		break;
 	case TRADE_PEACE_TREATY:
-		szBuffer.append(gDLL->getText("TXT_KEY_MISC_PEACE_TREATY", GC.getDefineINT("PEACE_TREATY_LENGTH")));
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_PEACE_TREATY", GC.getGameINLINE().getPeaceTreatyLength())); // MOD - RI - Speed-Scaled Truce
 		break;
 	case TRADE_TECHNOLOGIES:
 		szBuffer.assign(CvWString::format(L"%s", GC.getTechInfo((TechTypes)tradeData.m_iData).getDescription()));
@@ -23069,6 +23095,23 @@ void CvGameTextMgr::parseLeaderHeadHelp(CvWStringBuffer &szBuffer, PlayerTypes e
 			if (eOtherPlayer != eThisPlayer)
 			{
 				getAttitudeString(szBuffer, eThisPlayer, eOtherPlayer);
+				// MOD - START - RI - Human Reputation
+				// Show how this AI reads the human's record once it is past half of either cap (no number given).
+				if (!kPlayer.isHuman() && GET_TEAM(eOtherTeam).isHuman())
+				{
+					int iRep = GET_TEAM(kPlayer.getTeam()).AI_getHumanReputation(eOtherTeam);
+					if (2 * iRep > CvTeamAI::AI_humanReputationTrustCap())
+					{
+						szBuffer.append(NEWLINE);
+						szBuffer.append(gDLL->getText("TXT_KEY_MISC_REPUTATION_PEACEFUL"));
+					}
+					else if (-2 * iRep > CvTeamAI::AI_humanReputationWaryCap())
+					{
+						szBuffer.append(NEWLINE);
+						szBuffer.append(gDLL->getText("TXT_KEY_MISC_REPUTATION_AGGRESSIVE"));
+					}
+				}
+				// MOD - END - RI - Human Reputation
 				getActiveDealsString(szBuffer, eThisPlayer, eOtherPlayer);
 			}
 			getWarWearinessString(szBuffer, eThisPlayer, eOtherPlayer);

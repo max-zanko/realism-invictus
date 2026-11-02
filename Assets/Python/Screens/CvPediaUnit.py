@@ -184,7 +184,11 @@ class CvPediaUnit(CvPediaPage.CvPediaPage):
 			iSynGrow = 50
 
 		self.calculateTitleLayout()
-		self.calculateTwoColumnLayout(433 + iColGrow, 0)
+		# Left column takes a share of the page rather than a fixed width, with today's 433 as the floor
+		# so low resolutions are unchanged; iColGrow still widens it at Large/XL on top of that.
+		iAvailableW = self.main.PAGE_AREA_W - self.main.COMMON_MARGIN_W
+		iColumn1W = max(433, iAvailableW * 30 / 100) + iColGrow
+		self.calculateTwoColumnLayout(iColumn1W, 0)
 		self.calculateSynopsisLayout(self.COLUMN1_W)
 		# Grow the synopsis taller at Large/XL AND grow the stats text field inside it by the same
 		# amount (the field's final height is set in calculateModelSelectLayout, which reads iSynGrow).

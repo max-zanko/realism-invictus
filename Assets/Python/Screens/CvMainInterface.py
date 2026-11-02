@@ -7137,6 +7137,19 @@ class CvMainInterface:
 					screen.show( "SelectedUnitPanel" )
 					iRow += 1
 
+					# MOD - START - RI - XP before level on unit panel
+					if ((pHeadSelectedUnit.getExperience() > 0) and not pHeadSelectedUnit.isFighting()):
+						szLeftBuffer = localText.getText("INTERFACE_PANE_EXPERIENCE", ()) + ":"
+						szRightBuffer = u"(%d/%d)" %(pHeadSelectedUnit.getExperience(), pHeadSelectedUnit.experienceNeeded())
+						szBuffer = szLeftBuffer + "  " + szRightBuffer
+						screen.appendTableRow( "SelectedUnitText" )
+						screen.setTableText( "SelectedUnitText", 0, iRow, szLeftBuffer, "", WidgetTypes.WIDGET_HELP_SELECTED, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
+						screen.setTableText( "SelectedUnitText", 1, iRow, szRightBuffer, "", WidgetTypes.WIDGET_HELP_SELECTED, -1, -1, CvUtil.FONT_RIGHT_JUSTIFY )
+						screen.show( "SelectedUnitText" )
+						screen.show( "SelectedUnitPanel" )
+						iRow += 1
+					# MOD - END - RI - XP before level on unit panel
+
 					# MOD - START - RI - Hide level 1 on unit panel
 					# Every unit starts at level 1 (incl. civilians); only show it once promoted
 					if (pHeadSelectedUnit.getLevel() > 1):
@@ -7145,17 +7158,6 @@ class CvMainInterface:
 						szLeftBuffer = localText.getText("INTERFACE_PANE_LEVEL", ())
 						szRightBuffer = u"%d" %(pHeadSelectedUnit.getLevel())
 						
-						szBuffer = szLeftBuffer + "  " + szRightBuffer
-						screen.appendTableRow( "SelectedUnitText" )
-						screen.setTableText( "SelectedUnitText", 0, iRow, szLeftBuffer, "", WidgetTypes.WIDGET_HELP_SELECTED, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
-						screen.setTableText( "SelectedUnitText", 1, iRow, szRightBuffer, "", WidgetTypes.WIDGET_HELP_SELECTED, -1, -1, CvUtil.FONT_RIGHT_JUSTIFY )
-						screen.show( "SelectedUnitText" )
-						screen.show( "SelectedUnitPanel" )
-						iRow += 1
-
-					if ((pHeadSelectedUnit.getExperience() > 0) and not pHeadSelectedUnit.isFighting()):
-						szLeftBuffer = localText.getText("INTERFACE_PANE_EXPERIENCE", ()) + ":"
-						szRightBuffer = u"(%d/%d)" %(pHeadSelectedUnit.getExperience(), pHeadSelectedUnit.experienceNeeded())
 						szBuffer = szLeftBuffer + "  " + szRightBuffer
 						screen.appendTableRow( "SelectedUnitText" )
 						screen.setTableText( "SelectedUnitText", 0, iRow, szLeftBuffer, "", WidgetTypes.WIDGET_HELP_SELECTED, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )

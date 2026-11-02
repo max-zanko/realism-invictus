@@ -84,7 +84,7 @@ class WBTradeScreen:
 		if iType == TradeableItems.TRADE_PERMANENT_ALLIANCE:
 			return CyTranslator().getText("TXT_KEY_MISC_PERMANENT_ALLIANCE", ())
 		if iType == TradeableItems.TRADE_PEACE_TREATY:
-			iTurns = gc.getDefineINT("PEACE_TREATY_LENGTH") - (CyGame().getGameTurn() - iTurn)
+			iTurns = CyGame().getPeaceTreatyLength() - (CyGame().getGameTurn() - iTurn)
 			return CyTranslator().getText("TXT_KEY_MISC_PEACE_TREATY", (iTurns,))
 		if iType == TradeableItems.TRADE_GOLD_PER_TURN:
 			return CyTranslator().getText("[ICON_GOLD]", ()) + CyTranslator().getText("TXT_KEY_MISC_GOLD_PER_TURN", (iData,))

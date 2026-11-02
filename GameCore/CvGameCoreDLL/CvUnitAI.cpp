@@ -602,7 +602,10 @@ bool CvUnitAI::AI_follow(bool bFirst)
 
 	if (isEnemy(plot()->getTeam()))
 	{
-		if (canPillage(plot()))
+		//if (canPillage(plot()))
+		// MOD - START - RI - Prudent Fort Pillage
+		if (canPillage(plot()) && !AI_isFortWorthHolding(plot()))
+		// MOD - END - RI - Prudent Fort Pillage
 		{
 			getGroup()->pushMission(MISSION_PILLAGE);
 			return true;
@@ -3723,7 +3726,10 @@ void CvUnitAI::AI_attackCityMove()
 					}
 					if (getGroup()->AI_getMissionAIType() == MISSIONAI_PILLAGE && plot()->defenseModifier(getTeam(), false) > 0)
 					{
-						if (isEnemy(plot()->getTeam()) && canPillage(plot()))
+						//if (isEnemy(plot()->getTeam()) && canPillage(plot()))
+						// MOD - START - RI - Prudent Fort Pillage
+						if (isEnemy(plot()->getTeam()) && canPillage(plot()) && !AI_isFortWorthHolding(plot()))
+						// MOD - END - RI - Prudent Fort Pillage
 						{
 							getGroup()->pushMission(MISSION_PILLAGE, -1, -1, 0, false, false, MISSIONAI_PILLAGE, plot());
 							return;
@@ -6270,11 +6276,21 @@ bool CvUnitAI::AI_medicDraftAndShadow(int iMaxPath)
 		getGroup()->pushMission(MISSION_SKIP, -1, -1, 0, false, false, MISSIONAI_SHADOW, NULL, pBestTarget);
 		return true;
 	}
+	// MOD - START - RI - GG No Enemy Territory
+	// The target stack is never in enemy territory (guard above), but a long path to it could cut through enemy land.
+	/*
 	if (generatePath(pBestTarget->plot(), MOVE_IGNORE_DANGER, true, NULL, iMaxPath))
 	{
 		getGroup()->pushMission(MISSION_MOVE_TO_UNIT, pBestTarget->getOwnerINLINE(), pBestTarget->getID(), MOVE_IGNORE_DANGER, false, false, MISSIONAI_SHADOW, NULL, pBestTarget);
 		return true;
 	}
+	*/
+	if (generatePath(pBestTarget->plot(), MOVE_IGNORE_DANGER | MOVE_NO_ENEMY_TERRITORY, true, NULL, iMaxPath))
+	{
+		getGroup()->pushMission(MISSION_MOVE_TO_UNIT, pBestTarget->getOwnerINLINE(), pBestTarget->getID(), MOVE_IGNORE_DANGER | MOVE_NO_ENEMY_TERRITORY, false, false, MISSIONAI_SHADOW, NULL, pBestTarget);
+		return true;
+	}
+	// MOD - END - RI - GG No Enemy Territory
 	return false;
 }
 
@@ -6366,7 +6382,14 @@ void CvUnitAI::AI_generalMove()
 					getGroup()->pushMission(MISSION_SKIP, -1, -1, 0, false, false, MISSIONAI_SHADOW, NULL, pShadowed);
 					return;
 				}
+				// MOD - START - RI - GG No Enemy Territory
+				// We're already forward: only catch up if we reach the stack this turn, so we never end a turn alone in hostile land.
+				// Otherwise fall through to the draft/retreat logic below.
+				/*
 				if (generatePath(pShadowed->plot(), 0, true, NULL, iMedicRange))
+				*/
+				if (generatePath(pShadowed->plot(), 0, true, NULL, 1))
+				// MOD - END - RI - GG No Enemy Territory
 				{
 					getGroup()->pushMission(MISSION_MOVE_TO_UNIT, pShadowed->getOwnerINLINE(), pShadowed->getID(), 0, false, false, MISSIONAI_SHADOW, NULL, pShadowed);
 					return;
@@ -6390,7 +6413,12 @@ void CvUnitAI::AI_generalMove()
 
 		// No assault to join: provide defensive medical support instead. iMax = 1 means a second idle medic skips a garrison that already has one and moves to a different city's stack,
 		// so medics spread across cities rather than piling into one. MISSIONAI_SHADOW is not counted as a defender, so this does not corrupt garrison/defender bookkeeping.
+		// MOD - START - RI - GG No Enemy Territory
+		/*
 		if (AI_shadow(UNITAI_CITY_DEFENSE, 1, -1, false, false, iMedicRange))
+		*/
+		if (AI_shadow(UNITAI_CITY_DEFENSE, 1, -1, false, false, iMedicRange, NO_MISSIONAI, MOVE_NO_ENEMY_TERRITORY))
+		// MOD - END - RI - GG No Enemy Territory
 		{
 			return;
 		}
@@ -16281,6 +16309,16 @@ bool CvUnitAI::AI_lead(std::vector<UnitAITypes>& aeUnitAITypes)
 	bool bNeedLeader = true;
 	// MOD - END - Realism Great General Logic
 
+	// MOD - START - RI - GG No Enemy Territory
+	// A lone general must not march through enemy land to reach its target (the final step onto the target's plot is still allowed).
+	// Barbarians are at war with everyone, so they keep the old flags.
+	int iLeadFlags = MOVE_AVOID_ENEMY_WEIGHT_3;
+	if (!kOwner.isBarbarian())
+	{
+		iLeadFlags |= MOVE_NO_ENEMY_TERRITORY;
+	}
+	// MOD - END - RI - GG No Enemy Territory
+
 	CvUnit* pBestUnit = NULL;
 	CvPlot* pBestPlot = NULL;
 
@@ -16327,7 +16365,12 @@ bool CvUnitAI::AI_lead(std::vector<UnitAITypes>& aeUnitAITypes)
 						{
 							if( pLoopUnit->combatLimit() == 100 )
 							{
+								// MOD - START - RI - GG No Enemy Territory
+								/*
 								if (generatePath(pLoopUnit->plot(), MOVE_AVOID_ENEMY_WEIGHT_3, true))
+								*/
+								if (generatePath(pLoopUnit->plot(), iLeadFlags, true))
+								// MOD - END - RI - GG No Enemy Territory
 								{
 									// pick the unit with the highest current strength
 									int iCombatStrength = pLoopUnit->currCombatStr(NULL, NULL);
@@ -16393,7 +16436,12 @@ bool CvUnitAI::AI_lead(std::vector<UnitAITypes>& aeUnitAITypes)
 		else
 		{
 			FAssert(!atPlot(pBestPlot));
+			// MOD - START - RI - GG No Enemy Territory
+			/*
 			getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), MOVE_AVOID_ENEMY_WEIGHT_3);
+			*/
+			getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), iLeadFlags);
+			// MOD - END - RI - GG No Enemy Territory
 			return true;
 		}
 	}
@@ -25471,6 +25519,16 @@ bool CvUnitAI::AI_retreatToCity(bool bPrimary, bool bPrioritiseAirlift, int iMax
 {
 	PROFILE_FUNC();
 
+	// MOD - START - RI - Prudent Fort Pillage
+	// Leaving a fort we held on enemy ground: deny it to the enemy first, provided the stack keeps the moves to go on.
+	// Returning true lets the group update loop come straight back here with the fort gone.
+	if (isEnemy(plot()->getTeam(), plot()) && canPillage(plot()) && AI_isFortWorthHolding(plot()) && AI_groupHasSpareMove())
+	{
+		getGroup()->pushMission(MISSION_PILLAGE, -1, -1, 0, false, false, MISSIONAI_PILLAGE, plot());
+		return true;
+	}
+	// MOD - END - RI - Prudent Fort Pillage
+
 	//int iCurrentDanger = GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot());
 	int iCurrentDanger = getGroup()->alwaysInvisible() ? 0 : GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot()); // K-Mod
 
@@ -29002,6 +29060,14 @@ int CvUnitAI::AI_pillageValue(CvPlot* pPlot, int iBonusValueThreshold)
 		return 0;
 	}
 
+	// MOD - START - RI - Prudent Fort Pillage
+	// pillage takes the improvement before the route, so the road under a fort must not be the reason to destroy it
+	if (getDomainType() != DOMAIN_AIR && AI_isFortWorthHolding(pPlot))
+	{
+		return 0;
+	}
+	// MOD - END - RI - Prudent Fort Pillage
+
 	int iValue = 0;
 
 	int iBonusValue = 0;
@@ -29114,6 +29180,145 @@ int CvUnitAI::AI_pillageValue(CvPlot* pPlot, int iBonusValueThreshold)
 
 	return iValue;
 }
+
+// MOD - START - RI - Prudent Fort Pillage
+// True when this unit would receive aid from pPlot's improvement while standing there. A non-raider stack keeps such
+// a fort rather than pillage the ground it fights from; it denies the fort to the enemy only on the way out
+// (AI_retreatToCity). Raider groups (UNITAI_PILLAGE head - attack units always outrank it for head) pillage as before.
+bool CvUnitAI::AI_isFortWorthHolding(const CvPlot* pPlot) const
+{
+	if (getDomainType() != DOMAIN_LAND || AI_getUnitAIType() == UNITAI_PILLAGE)
+	{
+		return false;
+	}
+	return pPlot->AI_improvementAidStrengthEstimate(this) > 0;
+}
+
+// The stack is holding this tile. An empty enemy fort next to it is where counter-attacks come from: fort aid travels
+// with an attacker leaving the plot, and the owner gets the tile defence. Send one unit (never the head, the one with
+// the most moves left) to pillage it. If it can't step back the same turn, it only goes when it would hold the cleared
+// tile against the enemy attack strength around it.
+void CvUnitAI::AI_scrubAdjacentForts(int iFlags)
+{
+	if (getDomainType() != DOMAIN_LAND || getGroup()->getNumUnits() < 2)
+	{
+		return;
+	}
+
+	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		CvPlot* pAdjacentPlot = plotDirection(getX_INLINE(), getY_INLINE(), (DirectionTypes)iI);
+		if (pAdjacentPlot == NULL || !isEnemy(pAdjacentPlot->getTeam(), pAdjacentPlot))
+		{
+			continue;
+		}
+
+		ImprovementTypes eImprovement = pAdjacentPlot->getImprovementType();
+		if (eImprovement == NO_IMPROVEMENT)
+		{
+			continue;
+		}
+		const CvImprovementInfo& kImprovement = GC.getImprovementInfo(eImprovement);
+		if (kImprovement.getDefenseModifier() <= 0 && kImprovement.getNumAidTypes() == 0)
+		{
+			continue;
+		}
+		if (pAdjacentPlot->isVisibleEnemyUnit(this))
+		{
+			continue; // occupied: an attack target, not a pillage target
+		}
+
+		// Held by us or an ally (team mate, vassal, master, pact partner - pacts are RI's alliances): theirs to keep.
+		// A civ that merely shares our enemy is a rival for the spoils, so a fort it holds is still fair game.
+		bool bAllyHolds = false;
+		CLLNode<IDInfo>* pPlotUnitNode = pAdjacentPlot->headUnitNode();
+		while (pPlotUnitNode != NULL && !bAllyHolds)
+		{
+			CvUnit* pPlotUnit = ::getUnit(pPlotUnitNode->m_data);
+			pPlotUnitNode = pAdjacentPlot->nextUnitNode(pPlotUnitNode);
+
+			TeamTypes eUnitTeam = pPlotUnit->getTeam();
+			bAllyHolds = (eUnitTeam == getTeam()
+				|| GET_TEAM(eUnitTeam).isVassal(getTeam())
+				|| GET_TEAM(getTeam()).isVassal(eUnitTeam)
+				|| GET_TEAM(getTeam()).isDefensivePact(eUnitTeam));
+		}
+		if (bAllyHolds)
+		{
+			continue;
+		}
+
+		CvUnit* pBestUnit = NULL;
+		int iBestMovesLeft = 0;
+		CLLNode<IDInfo>* pUnitNode = getGroup()->headUnitNode();
+		while (pUnitNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = getGroup()->nextUnitNode(pUnitNode);
+
+			if (pLoopUnit == this || !pLoopUnit->canPillage(pAdjacentPlot) || !pLoopUnit->canMoveInto(pAdjacentPlot))
+			{
+				continue;
+			}
+			// must still have moves after stepping in, or it can't pillage this turn
+			if (pLoopUnit->movesLeft() - pAdjacentPlot->movementCost(pLoopUnit, plot()) <= 0)
+			{
+				continue;
+			}
+			if (pLoopUnit->movesLeft() > iBestMovesLeft)
+			{
+				iBestMovesLeft = pLoopUnit->movesLeft();
+				pBestUnit = pLoopUnit;
+			}
+		}
+		if (pBestUnit == NULL)
+		{
+			continue;
+		}
+
+		bool bCanReturn = pBestUnit->movesLeft() - pAdjacentPlot->movementCost(pBestUnit, plot()) - GC.getMOVE_DENOMINATOR() > 0;
+		if (!bCanReturn)
+		{
+			// the fort is gone once pillaged, so it is rated on bare ground
+			int iOurDefence = pBestUnit->currEffectiveStr(pAdjacentPlot, NULL);
+			iOurDefence *= 100 + 4 * pBestUnit->firstStrikes() + 2 * pBestUnit->chanceFirstStrikes();
+			iOurDefence /= 100;
+			int iEnemyOffence = kOwner.AI_localAttackStrength(pAdjacentPlot, NO_TEAM, DOMAIN_LAND, 1);
+			if (iOurDefence <= iEnemyOffence)
+			{
+				continue;
+			}
+		}
+
+		pBestUnit->joinGroup(NULL);
+		CvSelectionGroup* pDetached = pBestUnit->getGroup();
+		pDetached->pushMission(MISSION_MOVE_TO, pAdjacentPlot->getX_INLINE(), pAdjacentPlot->getY_INLINE(), iFlags, false, false, MISSIONAI_PILLAGE, pAdjacentPlot);
+		pDetached->pushMission(MISSION_PILLAGE, -1, -1, 0, true, false, MISSIONAI_PILLAGE, pAdjacentPlot);
+		if (bCanReturn)
+		{
+			pDetached->pushMission(MISSION_MOVE_TO, getX_INLINE(), getY_INLINE(), iFlags, true);
+		}
+	}
+}
+
+// True when every unit in the group keeps at least a full move after one of them pillages.
+bool CvUnitAI::AI_groupHasSpareMove() const
+{
+	CLLNode<IDInfo>* pUnitNode = getGroup()->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = getGroup()->nextUnitNode(pUnitNode);
+		if (pLoopUnit->movesLeft() <= GC.getMOVE_DENOMINATOR())
+		{
+			return false;
+		}
+	}
+	return true;
+}
+// MOD - END - RI - Prudent Fort Pillage
 
 // K-Mod.
 // Return the value of the best nuke target in the range specified, and set pBestTarget to be the specific target plot.
@@ -30423,7 +30628,11 @@ bool CvUnitAI::AI_choke(int iRange, bool bDefensive, int iFlags)
 		if (atPlot(pBestPlot))
 		{
 			FAssert(atPlot(pEndTurnPlot));
-			if (canPillage(plot()))
+			// MOD - START - RI - Prudent Fort Pillage
+			AI_scrubAdjacentForts(iFlags);
+			//if (canPillage(plot()))
+			if (canPillage(plot()) && !AI_isFortWorthHolding(plot()))
+			// MOD - END - RI - Prudent Fort Pillage
 				getGroup()->pushMission(MISSION_PILLAGE, -1, -1, iFlags, false, false, MISSIONAI_CHOKE, pChokedCityPlot);
 			else
 				// MOD - START - Ranged Strike AI

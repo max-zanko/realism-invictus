@@ -1766,6 +1766,15 @@ void CvTeam::declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan, 
 	}
 	// K-Mod end.
 
+	// MOD - START - RI - Human Reputation
+	// A human starting a war of their own (not a pact or vassal drag-in, not on barbarians) loses all accrued
+	// trust with everyone who knows them, and is marked as aggressive on top.
+	if (bPrimaryDoW && isHuman() && !GET_TEAM(eTeam).isBarbarian() && !GET_TEAM(eTeam).isMinorCiv())
+	{
+		CvTeamAI::AI_witnessHumanAggression(getID(), eTeam, GC.getDefineINT("HUMAN_REPUTATION_DOW_PENALTY"), true, "declared war");
+	}
+	// MOD - END - RI - Human Reputation
+
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
 	{
 		if (GET_PLAYER((PlayerTypes)iI).isAlive())

@@ -11,7 +11,8 @@
 	</Define>
 	<Define>
 		<DefineName>PEACE_TREATY_LENGTH</DefineName>
-		<iDefineIntVal>15</iDefineIntVal>
+		<!-- Peace treaty (and deal cancel lock) length at a game speed with 100 growth percent; scaled by the speed's growth percent. -->
+		<iDefineIntVal>10</iDefineIntVal>
 	</Define>
 	<Define>
 		<!-- BtS 20; raised so the worst city congestion (PROMOTION_CONGESTED_CITY6, -20 friendly heal) still leaves healing possible -->
@@ -1067,6 +1068,38 @@
 		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
 	<!-- MOD - END - RI - War Tension -->
+	<!-- MOD - START - RI - Human Reputation -->
+	<Define>
+		<DefineName>HUMAN_REPUTATION_TRUST_CAP</DefineName>
+		<!-- Turns (game-speed scaled) of a known human starting no war and seizing no foreign city for the AI to fully trust them. Trust grows by one per turn. -->
+		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>HUMAN_REPUTATION_WARY_CAP</DefineName>
+		<!-- Floor of the reputation (game-speed scaled turns): how far below neutral repeated aggression can push it. -->
+		<iDefineIntVal>150</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>HUMAN_REPUTATION_DOW_PENALTY</DefineName>
+		<!-- A human's own war declaration (not barbarian, not a pact/vassal drag-in) wipes accrued trust, then subtracts this many scaled turns. -->
+		<iDefineIntVal>75</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>HUMAN_REPUTATION_CAPTURE_PENALTY</DefineName>
+		<!-- Scaled turns subtracted per city a human conquers from someone else (recaptures of their own and barbarian cities are free). No trust wipe. -->
+		<iDefineIntVal>15</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>HUMAN_REPUTATION_MIN_THREAT_PERCENT</DefineName>
+		<!-- Peacetime threat the AI computes from a fully trusted human, as a percent of normal (city threat, strategy paranoia, defensive-pact fear). -->
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>HUMAN_REPUTATION_MAX_THREAT_PERCENT</DefineName>
+		<!-- Peacetime threat the AI computes from a human at the wary floor, as a percent of normal. -->
+		<iDefineIntVal>150</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - Human Reputation -->
 	<!-- MOD - START - RI - Alliance-bloc attitude penalty -->
 	<Define>
 		<DefineName>ALLIANCE_BLOC_ATTITUDE_PENALTY</DefineName>
@@ -1215,6 +1248,16 @@
 		<DefineName>AI_GIFT_COMMON_ENEMY_RAND_DIVISOR</DefineName>
 		<!-- The give-help contact chance is this many times better when the recipient is at war with the AI worst enemy. -->
 		<iDefineIntVal>4</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>AI_GIFT_FRIENDSHIP_SCORE_PERCENT</DefineName>
+		<!-- A recipient scoring at most this percent of the AI score gets the full friendship gift chance; above it the chance falls. -->
+		<iDefineIntVal>80</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>AI_GIFT_FRIENDSHIP_SCORE_EXPONENT</DefineName>
+		<!-- Above that score the friendship gift chance is divided by (recipient score / that score) to this power. -->
+		<iDefineIntVal>3</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>AI_ASK_HELP_THRESHOLD_PERCENT</DefineName>

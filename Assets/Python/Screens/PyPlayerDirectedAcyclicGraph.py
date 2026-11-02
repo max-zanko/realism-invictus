@@ -55,6 +55,6 @@ class PyPlayerDirectedAcyclicGraph(PyDirectedAcyclicGraph):
 		return self.ePlayer
 	
 	def redraw(self):
-		self.clearElements()
+		self.clear()   # MOD - RI - recreate the scroll panel too: a reused panel's scroll extent never shrinks
 		self.calculateLayout()
 		self.draw()

@@ -149,6 +149,13 @@ public:
 	bool AI_isThreateningPower(TeamTypes eTeam) const; // Realism: graduated threat (power scaled by hostility)
 	bool AI_isThreatenedByStrongerPower() const; // Realism: any looming threat -> seek defensive pacts
 	int AI_threatPactRelaxation() const; // Realism: DP willingness relaxation, diminishing with existing pacts
+	// MOD - START - RI - Human Reputation
+	int AI_getHumanReputation(TeamTypes eIndex) const; // how we see a human team: + peaceful, - aggressive (in turns)
+	int AI_humanThreatPercent(TeamTypes eTeam) const; // scales our computed threat from a human team; 100 = neutral
+	static int AI_humanReputationTrustCap();
+	static int AI_humanReputationWaryCap();
+	static void AI_witnessHumanAggression(TeamTypes eAggressor, TeamTypes eVictim, int iPenalty, bool bResetTrust, const char* szCause);
+	// MOD - END - RI - Human Reputation
 	bool AI_refuseWar(TeamTypes eWarTeam) const; // K-Mod. (is war an acceptable side effect for event choices, vassal deals, etc)
 	bool AI_acceptSurrender( TeamTypes eSurrenderTeam ) const;
 	bool AI_isOkayVassalTarget( TeamTypes eTeam ) const;
@@ -284,6 +291,9 @@ protected:
 	// MOD - START - Border Statistics Cache
 	int* m_aiAdjacentLandPlotsCache;
 	// MOD - END - Border Statistics Cache
+	// MOD - START - RI - Human Reputation
+	int* m_aiHumanReputation;
+	// MOD - END - RI - Human Reputation
 
 	WarPlanTypes* m_aeWarPlan;
 

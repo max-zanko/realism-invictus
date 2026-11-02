@@ -1846,9 +1846,26 @@
 		<German>(Ereignisse)</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_TIP_REASON_RECENT_EVENT</Tag>
-		<English>(Recent event)</English>
-		<German>(K&#252;rzliches Ereignis)</German>
+		<Tag>TXT_KEY_TIP_REASON_RECENT_EVENT_TURNS</Tag>
+		<English>(Recent event; %d1 [NUM1:turn:turns] left)</English>
+		<German>(K&#252;rzliches Ereignis; noch %d1 [NUM1:Runde:Runden])</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_TURNS</Tag>
+		<English>(%d1 [NUM1:turn:turns])</English>
+		<French>(%d1 [NUM1:tour:tours])</French>
+		<German>(%d1 [NUM1:Runde:Runden])</German>
+		<Italian>(%d1 [NUM1:turno:turni])</Italian>
+		<Spanish>(%d1 [NUM1:turno:turnos])</Spanish>
+	</TEXT>
+	<!-- Vanilla text without its turn count, which the DLL now appends in grey -->
+	<TEXT>
+		<Tag>TXT_KEY_HAPPY_TEMP</Tag>
+		<English>%D1_Change[ICON_HAPPY]: "Past events went well!"</English>
+		<French>%D1_Change[ICON_HAPPY]: "La r&#233;ussite nous sourit !"</French>
+		<German>%D1_Change[ICON_HAPPY]: "Die vergangenen Ereignisse liefen gut!"</German>
+		<Italian>%D1_Change[ICON_HAPPY]: "Gli eventi passati sono andati bene!"</Italian>
+		<Spanish>%D1_Change [ICON_HAPPY]: "&#161;Los acontecimientos pasados han ido bien!"</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TIP_REASON_DIFFICULTY</Tag>
@@ -2039,6 +2056,16 @@
 		<English>(Remembered; does not fade)</English>
 		<German>(Erinnerung; verblasst nicht)</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_TRAITS</Tag>
+		<English>(from traits)</English>
+		<German>(aus Merkmalen)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ATT_TRAITS_NAMED</Tag>
+		<English>(from traits: %s1)</English>
+		<German>(aus Merkmalen: %s1)</German>
+	</TEXT>
 	<!-- MOD - END - RI - Tooltip Reasons: diplomacy attitude -->
 	<!-- MOD - START - RI - Pact Naming: Alliance variants (BBAI_DEFENSIVE_PACT_BEHAVIOR 2) and vassal flavour -->
 	<TEXT>
@@ -2062,4 +2089,16 @@
 		<German>%D1: "Als unser Vasall genie&#223;t Ihr unser Vertrauen."</German>
 	</TEXT>
 	<!-- MOD - END - RI - Pact Naming -->
+	<!-- MOD - START - RI - Human Reputation -->
+	<TEXT>
+		<Tag>TXT_KEY_MISC_REPUTATION_PEACEFUL</Tag>
+		<English>[COLOR_POSITIVE_TEXT]Considers you peaceful[COLOR_REVERT]</English>
+		<German>[COLOR_POSITIVE_TEXT]H&#228;lt Euch f&#252;r friedfertig[COLOR_REVERT]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_REPUTATION_AGGRESSIVE</Tag>
+		<English>[COLOR_NEGATIVE_TEXT]Considers you aggressive[COLOR_REVERT]</English>
+		<German>[COLOR_NEGATIVE_TEXT]H&#228;lt Euch f&#252;r aggressiv[COLOR_REVERT]</German>
+	</TEXT>
+	<!-- MOD - END - RI - Human Reputation -->
 </Civ4GameText>

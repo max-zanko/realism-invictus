@@ -64,6 +64,9 @@ CvTeamAI::CvTeamAI()
 	// MOD - START - Border Statistics Cache
 	m_aiAdjacentLandPlotsCache = new int[MAX_TEAMS];
 	// MOD - END - Border Statistics Cache
+	// MOD - START - RI - Human Reputation
+	m_aiHumanReputation = new int[MAX_TEAMS];
+	// MOD - END - RI - Human Reputation
 
 	AI_reset(true);
 }
@@ -88,6 +91,9 @@ CvTeamAI::~CvTeamAI()
 	// MOD - START - Border Statistics Cache
 	SAFE_DELETE_ARRAY(m_aiAdjacentLandPlotsCache);
 	// MOD - END - Border Statistics Cache
+	// MOD - START - RI - Human Reputation
+	SAFE_DELETE_ARRAY(m_aiHumanReputation);
+	// MOD - END - RI - Human Reputation
 	SAFE_DELETE_ARRAY(m_aeWarPlan);
 }
 
@@ -141,6 +147,9 @@ void CvTeamAI::AI_reset(bool bConstructor)
 		// MOD - START - Border Statistics Cache
 		m_aiAdjacentLandPlotsCache[iI] = 0;
 		// MOD - END - Border Statistics Cache
+		// MOD - START - RI - Human Reputation
+		m_aiHumanReputation[iI] = 0;
+		// MOD - END - RI - Human Reputation
 		m_aeWarPlan[iI] = NO_WARPLAN;
 
 		if (!bConstructor && getID() != NO_TEAM)
@@ -162,6 +171,9 @@ void CvTeamAI::AI_reset(bool bConstructor)
 			// MOD - START - Border Statistics Cache
 			kLoopTeam.m_aiAdjacentLandPlotsCache[getID()] = 0;
 			// MOD - END - Border Statistics Cache
+			// MOD - START - RI - Human Reputation
+			kLoopTeam.m_aiHumanReputation[getID()] = 0;
+			// MOD - END - RI - Human Reputation
 			kLoopTeam.m_aeWarPlan[getID()] = NO_WARPLAN;
 		}
 	}
@@ -3930,9 +3942,86 @@ bool CvTeamAI::AI_isThreateningPower(TeamTypes eTeam) const
 		case ATTITUDE_CAUTIOUS: iThresholdPercent = 65;  break;
 		default: return false; // pleased / friendly: not a threat
 		}
+		// MOD - START - RI - Human Reputation
+		// A human with a peaceful record must be much stronger before we feel threatened; a warmonger less so.
+		iThresholdPercent = std::min(100, iThresholdPercent * AI_humanThreatPercent(eTeam) / 100);
+		// MOD - END - RI - Human Reputation
 	}
 	return 100 * getPower(true) <= iThresholdPercent * GET_TEAM(eTeam).getPower(true);
 }
+
+// MOD - START - RI - Human Reputation
+// Each AI team keeps a running view of every human team it knows: trust accrues one point per turn (AI_doCounter)
+// up to the trust cap; starting a war or seizing someone else's city costs points, down to minus the wary cap.
+// The value scales the threat the AI would otherwise compute (city threat, strategy paranoia, defensive-pact fear).
+static int humanReputationTurns(int iTurns)
+{
+	return iTurns * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getVictoryDelayPercent() / 100;
+}
+
+int CvTeamAI::AI_humanReputationTrustCap()
+{
+	return std::max(1, humanReputationTurns(GC.getDefineINT("HUMAN_REPUTATION_TRUST_CAP")));
+}
+
+int CvTeamAI::AI_humanReputationWaryCap()
+{
+	return std::max(1, humanReputationTurns(GC.getDefineINT("HUMAN_REPUTATION_WARY_CAP")));
+}
+
+int CvTeamAI::AI_getHumanReputation(TeamTypes eIndex) const
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < MAX_TEAMS, "eIndex is expected to be within maximum bounds (invalid Index)");
+	return m_aiHumanReputation[eIndex];
+}
+
+int CvTeamAI::AI_humanThreatPercent(TeamTypes eTeam) const
+{
+	if (eTeam == getID() || eTeam < 0 || eTeam >= MAX_CIV_TEAMS || !GET_TEAM(eTeam).isHuman())
+	{
+		return 100;
+	}
+	int iRep = m_aiHumanReputation[eTeam];
+	if (iRep > 0)
+	{
+		return 100 - (100 - GC.getDefineINT("HUMAN_REPUTATION_MIN_THREAT_PERCENT")) * iRep / AI_humanReputationTrustCap();
+	}
+	if (iRep < 0)
+	{
+		return 100 + (GC.getDefineINT("HUMAN_REPUTATION_MAX_THREAT_PERCENT") - 100) * -iRep / AI_humanReputationWaryCap();
+	}
+	return 100;
+}
+
+// iPenalty is in unscaled define turns. Only teams that already know the aggressor take note.
+void CvTeamAI::AI_witnessHumanAggression(TeamTypes eAggressor, TeamTypes eVictim, int iPenalty, bool bResetTrust, const char* szCause)
+{
+	if (!GET_TEAM(eAggressor).isHuman())
+	{
+		return;
+	}
+	iPenalty = humanReputationTurns(iPenalty);
+	const int iWaryCap = AI_humanReputationWaryCap();
+
+	for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
+	{
+		CvTeamAI& kObserver = GET_TEAM((TeamTypes)iI);
+		if (iI == eAggressor || !kObserver.isAlive() || !kObserver.isHasMet(eAggressor))
+		{
+			continue;
+		}
+		int iOld = kObserver.m_aiHumanReputation[eAggressor];
+		int iNew = std::max(-iWaryCap, (bResetTrust ? std::min(iOld, 0) : iOld) - iPenalty);
+		kObserver.m_aiHumanReputation[eAggressor] = iNew;
+
+		char szMsg[256];
+		sprintf(szMsg, "AI_witnessHumanAggression: team %d sees team %d %s (victim team %d): reputation %d -> %d",
+			iI, (int)eAggressor, szCause, (int)eVictim, iOld, iNew);
+		gDLL->logMsg("HumanReputation.log", szMsg);
+	}
+}
+// MOD - END - RI - Human Reputation
 
 // And here we ultimately decide if we're currently afraid of anyone
 bool CvTeamAI::AI_isThreatenedByStrongerPower() const
@@ -5768,6 +5857,10 @@ void CvTeamAI::read(FDataStreamBase* pStream)
 		pStream->Read(m_aiStrengthMemory.size(), &m_aiStrengthMemory[0]);
 	}
 	// K-Mod end
+
+	// MOD - START - RI - Human Reputation
+	pStream->Read(MAX_TEAMS, m_aiHumanReputation);
+	// MOD - END - RI - Human Reputation
 }
 
 
@@ -5800,6 +5893,10 @@ void CvTeamAI::write(FDataStreamBase* pStream)
 	FAssert(m_aiStrengthMemory.size() > 0);
 	pStream->Write(m_aiStrengthMemory.size(), &m_aiStrengthMemory[0]); // uiFlag >= 1
 	// K-Mod end
+
+	// MOD - START - RI - Human Reputation
+	pStream->Write(MAX_TEAMS, m_aiHumanReputation);
+	// MOD - END - RI - Human Reputation
 }
 
 // K-Mod - AI tactical memory.
@@ -6168,6 +6265,15 @@ void CvTeamAI::AI_doCounter()
 				if (isHasMet((TeamTypes)iI))
 				{
 					AI_changeHasMetCounter(((TeamTypes)iI), 1);
+
+					// MOD - START - RI - Human Reputation
+					// Every turn a known human goes without starting a war or seizing a city earns a little trust
+					// (aggression is subtracted as it happens, in AI_witnessHumanAggression).
+					if (GET_TEAM((TeamTypes)iI).isHuman())
+					{
+						m_aiHumanReputation[iI] = std::min(AI_humanReputationTrustCap(), m_aiHumanReputation[iI] + 1);
+					}
+					// MOD - END - RI - Human Reputation
 				}
 
 				if (isOpenBorders((TeamTypes)iI))

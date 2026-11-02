@@ -202,11 +202,26 @@ void CvDeal::addTrades(CLinkList<TradeData>* pFirstList, CLinkList<TradeData>* p
 	{
 		if (!isPeaceDealBetweenOthers(pFirstList, pSecondList))
 		{
+			// MOD - START - RI - Gift Truce
+			// A side that hands over nothing but a peace treaty is not trading, so a gift that carries a truce still counts as a grant
+			bool bFirstGives = false;
+			bool bSecondGives = false;
+			if (pFirstList != NULL)
+			{
+				for (CLLNode<TradeData>* pNode = pFirstList->head(); pNode && !bFirstGives; pNode = pFirstList->next(pNode))
+					bFirstGives = (pNode->m_data.m_eItemType != TRADE_PEACE_TREATY);
+			}
+			if (pSecondList != NULL)
+			{
+				for (CLLNode<TradeData>* pNode = pSecondList->head(); pNode && !bSecondGives; pNode = pSecondList->next(pNode))
+					bSecondGives = (pNode->m_data.m_eItemType != TRADE_PEACE_TREATY);
+			}
+			// MOD - END - RI - Gift Truce
 			if ((pSecondList != NULL) && (pSecondList->getLength() > 0))
 			{
 				int iValue = GET_PLAYER(getFirstPlayer()).AI_dealVal(getSecondPlayer(), pSecondList, true);
 
-				if ((pFirstList != NULL) && (pFirstList->getLength() > 0))
+				if (bFirstGives) // MOD - RI - Gift Truce
 				{
 					GET_PLAYER(getFirstPlayer()).AI_changePeacetimeTradeValue(getSecondPlayer(), iValue);
 				}
@@ -219,7 +234,7 @@ void CvDeal::addTrades(CLinkList<TradeData>* pFirstList, CLinkList<TradeData>* p
 			{
 				int iValue = GET_PLAYER(getSecondPlayer()).AI_dealVal(getFirstPlayer(), pFirstList, true);
 
-				if ((pSecondList != NULL) && (pSecondList->getLength() > 0))
+				if (bSecondGives) // MOD - RI - Gift Truce
 				{
 					GET_PLAYER(getSecondPlayer()).AI_changePeacetimeTradeValue(getFirstPlayer(), iValue);
 				}
@@ -315,7 +330,7 @@ void CvDeal::doTurn()
 	{
 		if (getLengthSecondTrades() > 0)
 		{
-			iValue = (GET_PLAYER(getFirstPlayer()).AI_dealVal(getSecondPlayer(), getSecondTrades()) / GC.getDefineINT("PEACE_TREATY_LENGTH"));
+			iValue = (GET_PLAYER(getFirstPlayer()).AI_dealVal(getSecondPlayer(), getSecondTrades()) / GC.getGameINLINE().getPeaceTreatyLength()); // MOD - RI - Speed-Scaled Truce
 
 			if (getLengthFirstTrades() > 0)
 			{
@@ -329,7 +344,7 @@ void CvDeal::doTurn()
 
 		if (getLengthFirstTrades() > 0)
 		{
-			iValue = (GET_PLAYER(getSecondPlayer()).AI_dealVal(getFirstPlayer(), getFirstTrades()) / GC.getDefineINT("PEACE_TREATY_LENGTH"));
+			iValue = (GET_PLAYER(getSecondPlayer()).AI_dealVal(getFirstPlayer(), getFirstTrades()) / GC.getGameINLINE().getPeaceTreatyLength()); // MOD - RI - Speed-Scaled Truce
 
 			if (getLengthSecondTrades() > 0)
 			{
@@ -959,9 +974,9 @@ bool CvDeal::startTrade(TradeData trade, PlayerTypes eFromPlayer, PlayerTypes eT
 
 		GET_PLAYER(eFromPlayer).revolution(paeNewCivics, true);
 
-		if (GET_PLAYER(eFromPlayer).AI_getCivicTimer() < GC.getDefineINT("PEACE_TREATY_LENGTH"))
+		if (GET_PLAYER(eFromPlayer).AI_getCivicTimer() < GC.getGameINLINE().getPeaceTreatyLength()) // MOD - RI - Speed-Scaled Truce
 		{
-			GET_PLAYER(eFromPlayer).AI_setCivicTimer(GC.getDefineINT("PEACE_TREATY_LENGTH"));
+			GET_PLAYER(eFromPlayer).AI_setCivicTimer(GC.getGameINLINE().getPeaceTreatyLength()); // MOD - RI - Speed-Scaled Truce
 		}
 		if( gTeamLogLevel >= 2 )
 		{
@@ -975,9 +990,9 @@ bool CvDeal::startTrade(TradeData trade, PlayerTypes eFromPlayer, PlayerTypes eT
 		// f1rpo (advc.001v): bForce=true, mirroring the CvPlayer::revolution call above.
 		GET_PLAYER(eFromPlayer).convert((ReligionTypes)trade.m_iData, true);
 
-		if (GET_PLAYER(eFromPlayer).AI_getReligionTimer() < GC.getDefineINT("PEACE_TREATY_LENGTH"))
+		if (GET_PLAYER(eFromPlayer).AI_getReligionTimer() < GC.getGameINLINE().getPeaceTreatyLength()) // MOD - RI - Speed-Scaled Truce
 		{
-			GET_PLAYER(eFromPlayer).AI_setReligionTimer(GC.getDefineINT("PEACE_TREATY_LENGTH"));
+			GET_PLAYER(eFromPlayer).AI_setReligionTimer(GC.getGameINLINE().getPeaceTreatyLength()); // MOD - RI - Speed-Scaled Truce
 		}
 		if( gTeamLogLevel >= 2 )
 		{
@@ -1241,7 +1256,7 @@ bool CvDeal::isCancelable(PlayerTypes eByPlayer, CvWString* pszReason)
 
 int CvDeal::turnsToCancel(PlayerTypes eByPlayer)
 {
-	return (getInitialGameTurn() + GC.getDefineINT("PEACE_TREATY_LENGTH") - GC.getGameINLINE().getGameTurn());
+	return (getInitialGameTurn() + GC.getGameINLINE().getPeaceTreatyLength() - GC.getGameINLINE().getGameTurn()); // MOD - RI - Speed-Scaled Truce
 }
 
 // static

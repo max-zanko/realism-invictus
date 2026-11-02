@@ -11785,7 +11785,7 @@ int CvPlayerAI::AI_maxGoldPerTurnTrade(PlayerTypes ePlayer) const
 
 	if (isHuman() || (GET_PLAYER(ePlayer).getTeam() == getTeam()))
 	{
-		iMaxGoldPerTurn = (calculateGoldRate() + (getGold() / GC.getDefineINT("PEACE_TREATY_LENGTH")));
+		iMaxGoldPerTurn = (calculateGoldRate() + (getGold() / GC.getGameINLINE().getPeaceTreatyLength())); // MOD - RI - Speed-Scaled Truce
 	}
 	else
 	{
@@ -11833,7 +11833,7 @@ int CvPlayerAI::AI_healthyGoldRate() const
 
 int CvPlayerAI::AI_goldPerTurnTradeVal(int iGoldPerTurn) const
 {
-	int iValue = iGoldPerTurn * GC.getDefineINT("PEACE_TREATY_LENGTH");
+	int iValue = iGoldPerTurn * GC.getGameINLINE().getPeaceTreatyLength(); // MOD - RI - Speed-Scaled Truce
 	iValue *= AI_goldTradeValuePercent();
 	iValue /= 100;
 	
@@ -12574,7 +12574,7 @@ int CvPlayerAI::AI_bonusTradeVal(BonusTypes eBonus, PlayerTypes ePlayer, int iCh
 		iValue /= 2;
 	}
 
-	return (iValue * GC.getDefineINT("PEACE_TREATY_LENGTH"));
+	return (iValue * GC.getGameINLINE().getPeaceTreatyLength()); // MOD - RI - Speed-Scaled Truce
 }
 
 
@@ -21855,6 +21855,23 @@ void CvPlayerAI::AI_doReligion()
 	}
 }
 
+// MOD - START - RI - Gift Truce
+// Like accepted tribute, an accepted gift binds both sides to a peace treaty; returns false where no treaty can be signed.
+bool CvPlayerAI::AI_addGiftTruce(PlayerTypes eRecipient, CLinkList<TradeData>& ourList, CLinkList<TradeData>& theirList) const
+{
+	const TeamTypes eTeam = GET_PLAYER(eRecipient).getTeam();
+	if (!GET_TEAM(getTeam()).canChangeWarPeace(eTeam) || !GET_TEAM(eTeam).canChangeWarPeace(getTeam()))
+	{
+		return false;
+	}
+	TradeData item;
+	setTradeItem(&item, TRADE_PEACE_TREATY);
+	ourList.insertAtEnd(item);
+	theirList.insertAtEnd(item);
+	return true;
+}
+// MOD - END - RI - Gift Truce
+
 void CvPlayerAI::AI_doDiplo()
 {
 	PROFILE_FUNC();
@@ -22625,7 +22642,8 @@ void CvPlayerAI::AI_doDiplo()
 									// MOD - START - RI - AI Gold Gifts
 									// Gifts of gold, to humans and AIs alike: a share of our treasury, as long as we keep a floor of our reserve
 									// target. Three reasons, each its own roll against the give-help contact chance: the recipient is at war with
-									// our worst enemy (much better odds); we like them; we fear them (they are much stronger). Same size in every case.
+									// our worst enemy (much better odds); we like them (worse odds unless they clearly trail us in score);
+									// we fear them (they are much stronger). Same size in every case.
 									if ((GET_TEAM(getTeam()).getLeaderID() == getID()) && (AI_getContactTimer(((PlayerTypes)iI), CONTACT_GIVE_HELP) == 0))
 									{
 										const TeamTypes eGiftTeam = GET_PLAYER((PlayerTypes)iI).getTeam();
@@ -22638,13 +22656,23 @@ void CvPlayerAI::AI_doDiplo()
 											const TeamTypes eWorstEnemy = GET_TEAM(getTeam()).AI_getWorstEnemy();
 											bool bGift = false;
 
+											// friendship roll: contact rand times (their score / our discounted score) ^ exponent, never below the
+											// contact rand, so only a clearly trailing recipient gets the base chance and a leading one is rarely helped
+											const int iScoreRatio = range((GC.getGameINLINE().getPlayerScore((PlayerTypes)iI) * 10000)
+												/ std::max(1, GC.getGameINLINE().getPlayerScore(getID()) * GC.getDefineINT("AI_GIFT_FRIENDSHIP_SCORE_PERCENT")), 100, 1000);
+											int iFriendRand = std::max(1, iGiftRand);
+											for (int iK = 0; iK < GC.getDefineINT("AI_GIFT_FRIENDSHIP_SCORE_EXPONENT"); iK++)
+											{
+												iFriendRand = std::min(MAX_UNSIGNED_SHORT, (iFriendRand * iScoreRatio) / 100);
+											}
+
 											if ((eWorstEnemy != NO_TEAM) && (eWorstEnemy != eGiftTeam) && atWar(eGiftTeam, eWorstEnemy)
 												&& (GC.getGameINLINE().getSorenRandNum(std::max(1, iGiftRand / std::max(1, GC.getDefineINT("AI_GIFT_COMMON_ENEMY_RAND_DIVISOR"))), "AI Gift Common Enemy") == 0))
 											{
 												bGift = true;
 											}
 											else if ((AI_getAttitude((PlayerTypes)iI) > GC.getLeaderHeadInfo(getPersonalityType()).getNoGiveHelpAttitudeThreshold())
-												&& (GC.getGameINLINE().getSorenRandNum(std::max(1, iGiftRand), "AI Gift Friendship") == 0))
+												&& (GC.getGameINLINE().getSorenRandNum(iFriendRand, "AI Gift Friendship") == 0))
 											{
 												bGift = true;
 											}
@@ -22665,6 +22693,10 @@ void CvPlayerAI::AI_doDiplo()
 													ourList.clear();
 													theirList.clear();
 													ourList.insertAtEnd(item);
+													// MOD - START - RI - Gift Truce
+													// gifts can buy safety, and turning one down keeps the recipient free to attack; an AI recipient refuses while it plans war on us
+													const bool bTruce = AI_addGiftTruce((PlayerTypes)iI, ourList, theirList);
+													// MOD - END - RI - Gift Truce
 
 													AI_changeContactTimer(((PlayerTypes)iI), CONTACT_GIVE_HELP, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_GIVE_HELP));
 
@@ -22674,11 +22706,12 @@ void CvPlayerAI::AI_doDiplo()
 														FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
 														pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_GIVE_HELP"));
 														pDiplo->setAIContact(true);
+														pDiplo->setOurOfferList(theirList); // MOD - RI - Gift Truce: the recipient's side of the treaty
 														pDiplo->setTheirOfferList(ourList);
 														gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
 														abContacted[eGiftTeam] = true;
 													}
-													else
+													else if (!bTruce || (GET_TEAM(eGiftTeam).AI_getWarPlan(getTeam()) == NO_WARPLAN)) // MOD - RI - Gift Truce
 													{
 														GC.getGameINLINE().implementDeal(getID(), ((PlayerTypes)iI), &ourList, &theirList);
 														// the recipient remembers the gift (humans have no attitudes to adjust)
@@ -22727,9 +22760,11 @@ void CvPlayerAI::AI_doDiplo()
 														if (eBestGiveTech != NO_TECH)
 														{
 															ourList.clear();
+															theirList.clear(); // MOD - RI - Gift Truce
 
 															setTradeItem(&item, TRADE_TECHNOLOGIES, eBestGiveTech);
 															ourList.insertAtEnd(item);
+															AI_addGiftTruce((PlayerTypes)iI, ourList, theirList); // MOD - RI - Gift Truce
 
 															if (!(abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()]))
 															{
@@ -22738,6 +22773,7 @@ void CvPlayerAI::AI_doDiplo()
 																FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
 																pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_GIVE_HELP"));
 																pDiplo->setAIContact(true);
+																pDiplo->setOurOfferList(theirList); // MOD - RI - Gift Truce: the recipient's side of the treaty
 																pDiplo->setTheirOfferList(ourList);
 																gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
 																abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
@@ -26087,6 +26123,10 @@ void CvPlayerAI::AI_updateStrategyHash()
 						{
 							iTempParanoia += 50;
 						}
+
+						// MOD - START - RI - Human Reputation
+						iTempParanoia = iTempParanoia * kTeam.AI_humanThreatPercent(kLoopPlayer.getTeam()) / 100;
+						// MOD - END - RI - Human Reputation
 
 						if( iTempParanoia > 0 )
 						{

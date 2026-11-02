@@ -184,6 +184,9 @@ public:
 	int getElapsedGameTurns() const;																		// Exposed to Python
 	void incrementElapsedGameTurns();
 
+	// MOD - START - RI - Speed-Scaled Truce
+	int getPeaceTreatyLength() const;														// Exposed to Python
+	// MOD - END - RI - Speed-Scaled Truce
 	int getMaxTurns() const;																			// Exposed to Python
 	void setMaxTurns(int iNewValue);															// Exposed to Python
 	void changeMaxTurns(int iChange);															// Exposed to Python

@@ -145,27 +145,42 @@ class CvPediaBuilding(CvPediaPage.CvPediaPage):
 			szPower = localText.getText("TXT_KEY_PEDIA_POWER", (iPower,))
 			screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szPower.upper() + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
 
+		# MOD - START - RI - Pedia base values
+		eBuildingClass = info.getBuildingClassType()
+
 		for k in range(YieldTypes.NUM_YIELD_TYPES):
-			iYieldChange = info.getYieldChange(k)
-			if (iYieldChange != 0):
+			iBaseYield = info.getYieldChange(k)
+			iYieldChange = iBaseYield
+			yieldSources = []
+			if (ePlayer != -1):
+				iYieldChange += gc.getPlayer(ePlayer).getBuildingYieldChange(eBuildingClass, k)
+				yieldSources = self.getGlobalBuildingChangeSources(info, ePlayer, iYieldChange - iBaseYield, False, k)
+			if (iYieldChange != 0 or iBaseYield != 0):
 				if (iYieldChange > 0):
 					szSign = "+"
 				else:
 					szSign = ""
 				szYield = (u"%s: %s%i %c" % (gc.getYieldInfo(k).getDescription().upper(), szSign, iYieldChange, gc.getYieldInfo(k).getChar()))
-				screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szYield + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
-		
+				screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szYield + self.getModifiedSuffix(iYieldChange, iBaseYield, yieldSources) + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
+
 		for k in range(CommerceTypes.NUM_COMMERCE_TYPES):
-			iCommerceChange = info.getObsoleteSafeCommerceChange(k) + info.getCommerceChange(k)
-			if (iCommerceChange != 0):
+			iBaseCommerce = info.getObsoleteSafeCommerceChange(k) + info.getCommerceChange(k)
+			iCommerceChange = iBaseCommerce
+			commerceSources = []
+			if (ePlayer != -1):
+				pPlayer = gc.getPlayer(ePlayer)
+				iCommerceChange += pPlayer.getBuildingCommerceChange(eBuildingClass, k)
+				if (info.getReligionType() != -1 and info.getReligionType() == pPlayer.getStateReligion()):
+					iCommerceChange += pPlayer.getStateReligionBuildingCommerce(k)
+				commerceSources = self.getGlobalBuildingChangeSources(info, ePlayer, iCommerceChange - iBaseCommerce, True, k)
+			if (iCommerceChange != 0 or iBaseCommerce != 0):
 				if (iCommerceChange > 0):
 					szSign = "+"
 				else:
 					szSign = ""
 				szCommerce = (u"%s: %s%i %c" % (gc.getCommerceInfo(k).getDescription().upper(), szSign, iCommerceChange, gc.getCommerceInfo(k).getChar()))
-				screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szCommerce + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
-		
-		# MOD - START - RI - Pedia base values
+				screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szCommerce + self.getModifiedSuffix(iCommerceChange, iBaseCommerce, commerceSources) + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
+
 		iBaseHappiness = info.getHappiness()
 		iHappiness = iBaseHappiness
 		happySources = []
@@ -220,22 +235,12 @@ class CvPediaBuilding(CvPediaPage.CvPediaPage):
 		eBuildingClass = info.getBuildingClassType()
 		sources = []
 
-		# Buildings (Stonehenge and the like); team-shared ones also count from teammates' cities
+		# Buildings (Stonehenge and the like)
 		if (not bHealth):
 			for eLoopBuilding in range(gc.getNumBuildingInfos()):
-				kLoopBuilding = gc.getBuildingInfo(eLoopBuilding)
-				iChange = kLoopBuilding.getBuildingHappinessChanges(eBuildingClass)
+				iChange = gc.getBuildingInfo(eLoopBuilding).getBuildingHappinessChanges(eBuildingClass)
 				if (iChange != 0):
-					iCount = 0
-					for iLoopPlayer in range(gc.getMAX_PLAYERS()):
-						pLoopPlayer = gc.getPlayer(iLoopPlayer)
-						if (pLoopPlayer.isAlive() and pLoopPlayer.getTeam() == pPlayer.getTeam() and (iLoopPlayer == ePlayer or kLoopBuilding.isTeamShare())):
-							pLoopCity, iter = pLoopPlayer.firstCity(False)
-							while pLoopCity:
-								iCount += pLoopCity.getNumActiveBuilding(eLoopBuilding)
-								pLoopCity, iter = pLoopPlayer.nextCity(iter, False)
-					if (iCount > 0):
-						sources.append((kLoopBuilding.getDescription(), iChange * iCount))
+					self.addBuildingSource(sources, ePlayer, eLoopBuilding, iChange)
 
 		# Civics
 		for eCivic in range(gc.getNumCivicInfos()):
@@ -255,13 +260,62 @@ class CvPediaBuilding(CvPediaPage.CvPediaPage):
 					if (iChange != 0):
 						sources.append((gc.getTraitInfo(eTrait).getDescription(), iChange))
 
+		self.addOtherSource(sources, iExtra)
+		return sources
+
+	def getGlobalBuildingChangeSources(self, info, ePlayer, iExtra, bCommerce, eType):
+		"""Splits the player's extra yield (or commerce) on this building class into (szName, iAmount)
+		sources, mirroring what CvPlayer::processBuilding feeds: other buildings' global building
+		yield/commerce changes, and state religion building commerce."""
+		if (iExtra == 0):
+			return []
+
+		pPlayer = gc.getPlayer(ePlayer)
+		eBuildingClass = info.getBuildingClassType()
+		bStateReligion = (bCommerce and info.getReligionType() != -1 and info.getReligionType() == pPlayer.getStateReligion())
+		sources = []
+
+		for eLoopBuilding in range(gc.getNumBuildingInfos()):
+			kLoopBuilding = gc.getBuildingInfo(eLoopBuilding)
+			iChange = 0
+			if (bCommerce):
+				for iMem in range(kLoopBuilding.getNumGlobalBuildingCommerceChanges()):
+					if (kLoopBuilding.getGlobalBuildingCommerceChangeBuildingClass(iMem) == eBuildingClass and kLoopBuilding.getGlobalBuildingCommerceChangeCommerce(iMem) == eType):
+						iChange += kLoopBuilding.getGlobalBuildingCommerceChangeValue(iMem)
+				if (bStateReligion):
+					iChange += kLoopBuilding.getStateReligionCommerce(eType)
+			else:
+				for iMem in range(kLoopBuilding.getNumGlobalBuildingYieldChanges()):
+					if (kLoopBuilding.getGlobalBuildingYieldChangeBuildingClass(iMem) == eBuildingClass and kLoopBuilding.getGlobalBuildingYieldChangeYield(iMem) == eType):
+						iChange += kLoopBuilding.getGlobalBuildingYieldChangeValue(iMem)
+			if (iChange != 0):
+				self.addBuildingSource(sources, ePlayer, eLoopBuilding, iChange)
+
+		self.addOtherSource(sources, iExtra)
+		return sources
+
+	def addBuildingSource(self, sources, ePlayer, eSourceBuilding, iChange):
+		"Adds a building's per-copy change times its active copies: own cities, plus teammates' if team-shared"
+		kSourceBuilding = gc.getBuildingInfo(eSourceBuilding)
+		eTeam = gc.getPlayer(ePlayer).getTeam()
+		iCount = 0
+		for iLoopPlayer in range(gc.getMAX_PLAYERS()):
+			pLoopPlayer = gc.getPlayer(iLoopPlayer)
+			if (pLoopPlayer.isAlive() and pLoopPlayer.getTeam() == eTeam and (iLoopPlayer == ePlayer or kSourceBuilding.isTeamShare())):
+				pLoopCity, iter = pLoopPlayer.firstCity(False)
+				while pLoopCity:
+					iCount += pLoopCity.getNumActiveBuilding(eSourceBuilding)
+					pLoopCity, iter = pLoopPlayer.nextCity(iter, False)
+		if (iCount > 0):
+			sources.append((kSourceBuilding.getDescription(), iChange * iCount))
+
+	def addOtherSource(self, sources, iExtra):
+		"Whatever the known sources do not account for (events are not recorded anywhere) is reported as Other"
 		iAttributed = 0
 		for (szName, iAmount) in sources:
 			iAttributed += iAmount
 		if (iAttributed != iExtra):
 			sources.append((localText.getText("TXT_KEY_PEDIA_SOURCE_OTHER", ()), iExtra - iAttributed))
-
-		return sources
 	# MOD - END - RI - Pedia base values
 
 	def drawRequires(self, screen, info, ePlayer):

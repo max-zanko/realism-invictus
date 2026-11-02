@@ -83,6 +83,7 @@ void CyGamePythonInterface()
 		.def("getGameTurnYear", &CyGame::getGameTurnYear)
 		.def("getElapsedGameTurns", &CyGame::getElapsedGameTurns, "int () - Elapsed turns thus far")
 		.def("getMaxTurns", &CyGame::getMaxTurns)
+		.def("getPeaceTreatyLength", &CyGame::getPeaceTreatyLength, "int () - peace treaty and deal-lock length in turns, scaled by game speed") // MOD - RI - Speed-Scaled Truce
 		.def("setMaxTurns", &CyGame::setMaxTurns)
 		.def("changeMaxTurns", &CyGame::changeMaxTurns)
 		.def("getMaxCityElimination", &CyGame::getMaxCityElimination)

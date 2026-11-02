@@ -465,14 +465,26 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ANGER_RELIGION_ZEAL</Tag>
-		<English>+%d1_Change[ICON_UNHAPPY]: %F2_RelIcon zealous minority (%d3[ICON_ZEAL] vs %d4[ICON_ZEAL] of your State [ICON_RELIGION] here)</English>
-		<German>+%d1_Change[ICON_UNHAPPY]: %F2_RelIcon eifrige Minderheit (%d3[ICON_ZEAL] gegen %d4[ICON_ZEAL] Ihrer Staatsreligion [ICON_RELIGION] hier)</German>
+		<English>+%d1_Change[ICON_UNHAPPY]: %F2_RelIcon zealous minority</English>
+		<German>+%d1_Change[ICON_UNHAPPY]: %F2_RelIcon eifrige Minderheit</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ANGER_RELIGION_ZEAL_BASELINE</Tag>
-		<English>+%d1_Change[ICON_UNHAPPY]: %F2_RelIcon zealous faith (%d3[ICON_ZEAL] vs %d4[ICON_ZEAL] without a State [ICON_RELIGION])</English>
-		<German>+%d1_Change[ICON_UNHAPPY]: %F2_RelIcon eifriger Glaube (%d3[ICON_ZEAL] gegen %d4[ICON_ZEAL] ohne Staatsreligion [ICON_RELIGION])</German>
+		<English>+%d1_Change[ICON_UNHAPPY]: %F2_RelIcon zealous faith</English>
+		<German>+%d1_Change[ICON_UNHAPPY]: %F2_RelIcon eifriger Glaube</German>
 	</TEXT>
+	<!-- MOD - START - RI - Tooltip Reasons: grey Zeal comparison after the two lines above -->
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ZEAL_DETAIL</Tag>
+		<English>(%d1[ICON_ZEAL] vs %d2[ICON_ZEAL] of your State [ICON_RELIGION] here)</English>
+		<German>(%d1[ICON_ZEAL] gegen %d2[ICON_ZEAL] Ihrer Staatsreligion [ICON_RELIGION] hier)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIP_REASON_ZEAL_DETAIL_BASELINE</Tag>
+		<English>(%d1[ICON_ZEAL] vs %d2[ICON_ZEAL] without a State [ICON_RELIGION])</English>
+		<German>(%d1[ICON_ZEAL] gegen %d2[ICON_ZEAL] ohne Staatsreligion [ICON_RELIGION])</German>
+	</TEXT>
+	<!-- MOD - END - RI - Tooltip Reasons -->
 	<TEXT>
 		<Tag>TXT_KEY_RELIGION_PANE_ZEAL</Tag>
 		<English>Zeal</English>

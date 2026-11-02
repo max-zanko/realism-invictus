@@ -3046,6 +3046,18 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 
 	eOldOwner = pOldCity->getOwnerINLINE();
 	eOriginalOwner = pOldCity->getOriginalOwner();
+
+	// MOD - START - RI - Human Reputation
+	// Seizing someone else's city costs a human some standing with everyone who knows them - including in a war
+	// they did not start, if they use it to expand. Recapturing their own cities and taking barbarian ones is free.
+	if (bConquest && isHuman() && !GET_PLAYER(eOldOwner).isBarbarian() && !GET_PLAYER(eOldOwner).isMinorCiv()
+		&& (eOriginalOwner == NO_PLAYER || GET_PLAYER(eOriginalOwner).getTeam() != getTeam()))
+	{
+		CvTeamAI::AI_witnessHumanAggression(getTeam(), GET_PLAYER(eOldOwner).getTeam(),
+			GC.getDefineINT("HUMAN_REPUTATION_CAPTURE_PENALTY"), false, "captured a city");
+	}
+	// MOD - END - RI - Human Reputation
+
 	eHighestCulturePlayer = pOldCity->findHighestCulture();
 	iGameTurnFounded = pOldCity->getGameTurnFounded();
 	iPopulation = pOldCity->getPopulation();
@@ -28191,7 +28203,7 @@ bool CvPlayer::getItemTradeString(PlayerTypes eOtherPlayer, bool bOffer, bool bS
 		szString = gDLL->getText("TXT_KEY_TRADE_PERMANENT_ALLIANCE_STRING");
 		break;
 	case TRADE_PEACE_TREATY:
-		szString = gDLL->getText("TXT_KEY_TRADE_PEACE_TREATY_STRING", GC.getDefineINT("PEACE_TREATY_LENGTH"));
+		szString = gDLL->getText("TXT_KEY_TRADE_PEACE_TREATY_STRING", GC.getGameINLINE().getPeaceTreatyLength()); // MOD - RI - Speed-Scaled Truce
 		break;
 	case TRADE_TECHNOLOGIES:
 		szString = GC.getTechInfo((TechTypes)zTradeData.m_iData).getDescription();

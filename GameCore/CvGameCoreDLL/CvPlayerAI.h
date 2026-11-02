@@ -303,6 +303,9 @@ public:
 	void AI_clearHireOffers();
 	bool AI_buildHirePayment(PlayerTypes eSeller, TradeableItems eItem, TeamTypes eTarget, CLinkList<TradeData>& ourList, CLinkList<TradeData>& theirList) const;
 	// MOD - END - RI - Hired War Offers
+	// MOD - START - RI - Gift Truce
+	bool AI_addGiftTruce(PlayerTypes eRecipient, CLinkList<TradeData>& ourList, CLinkList<TradeData>& theirList) const;
+	// MOD - END - RI - Gift Truce
 
 	int AI_civicTradeVal(CivicTypes eCivic, PlayerTypes ePlayer) const;
 	DenialTypes AI_civicTrade(CivicTypes eCivic, PlayerTypes ePlayer) const;

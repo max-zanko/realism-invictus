@@ -311,6 +311,13 @@ int CyGame::getMaxTurns() const
 	return (NULL != m_pGame ? m_pGame->getMaxTurns() : -1);
 }
 
+// MOD - START - RI - Speed-Scaled Truce
+int CyGame::getPeaceTreatyLength() const
+{
+	return (NULL != m_pGame ? m_pGame->getPeaceTreatyLength() : -1);
+}
+// MOD - END - RI - Speed-Scaled Truce
+
 void CyGame::setMaxTurns(int iNewValue)
 {
 	if (NULL != m_pGame)

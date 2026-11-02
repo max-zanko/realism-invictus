@@ -363,6 +363,11 @@ protected:
 
 	bool AI_defendPlot(CvPlot* pPlot);
 	int AI_pillageValue(CvPlot* pPlot, int iBonusValueThreshold = 0);
+	// MOD - START - RI - Prudent Fort Pillage
+	bool AI_isFortWorthHolding(const CvPlot* pPlot) const;
+	void AI_scrubAdjacentForts(int iFlags);
+	bool AI_groupHasSpareMove() const;
+	// MOD - END - RI - Prudent Fort Pillage
 	//int AI_nukeValue(CvCity* pCity);
 	int AI_nukeValue(CvPlot* pCenterPlot, int iSearchRange, CvPlot*& pBestTarget, int iCivilianTargetWeight = 50) const; // K-Mod
 	bool AI_canPillage(CvPlot& kPlot) const;
