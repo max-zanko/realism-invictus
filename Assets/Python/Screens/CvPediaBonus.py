@@ -6,6 +6,7 @@ import CvPediaPage
 import ScreenInput
 import CvScreenEnums
 import string
+import PyBonusChainGraph	# MOD - RI - Resource Chain Chart
 
 # globals
 gc = CyGlobalContext()
@@ -167,6 +168,7 @@ class CvPediaBonus(CvPediaPage.CvPediaPage):
 		eCiv = self.getEffectiveCivilization()	# MOD - RI - Pedia Resource Civilization Context
 		
 		self.drawTitle(screen, info, ePlayer)
+		self.drawChainChartLink(screen)	# MOD - RI - Resource Chain Chart
 		self.drawSynopsis(screen, info, ePlayer)
 		self.drawAnimation(screen)
 		self.drawRequires(screen, info)
@@ -179,6 +181,15 @@ class CvPediaBonus(CvPediaPage.CvPediaPage):
 		# MOD - END - RI - Pedia Resource Civilization Context
 		self.drawCivilopedia(screen, info, "TXT_KEY_PEDIA_DESCRIPTION")
 	
+	# MOD - START - RI - Resource Chain Chart
+	def drawChainChartLink(self, screen):
+		# Only for resources a building makes or consumes; the rest have no chain to show
+		if (not PyBonusChainGraph.isBonusInChain(self.eBonus)):
+			return
+		szText = u"<font=3>" + localText.getText("TXT_KEY_PEDIA_BONUS_CHAIN_CHART_LINK", ()) + u"</font>"
+		screen.setText(self.record(self.szWidget + "ChainChartLink"), "", szText, CvUtil.FONT_RIGHT_JUSTIFY, self.TITLE_PANEL_X + self.TITLE_PANEL_W - 10, self.TITLE_Y + 4, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS_CHAIN_CHART, -1, -1)
+	# MOD - END - RI - Resource Chain Chart
+
 	def drawAnimation(self, screen):
 		screen.addPanel(self.record(self.ANIMATION_BACKGROUND_ID),"", "", True, False, self.BACKGROUND_X, self.BACKGROUND_Y, self.BACKGROUND_W, self.BACKGROUND_H, PanelStyles.PANEL_STYLE_BLUE50)
 		screen.addBonusGraphicGFC(self.record(self.ANIMATION_ID), self.eBonus, self.ANIMATION_X, self.ANIMATION_Y, self.ANIMATION_W, self.ANIMATION_H, WidgetTypes.WIDGET_GENERAL, -1, -1, self.ANIMATION_ROTATION_X, self.ANIMATION_ROTATION_Z, self.ANIMATION_SCALE, True)

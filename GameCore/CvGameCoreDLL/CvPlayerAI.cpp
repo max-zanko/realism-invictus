@@ -6714,6 +6714,9 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bFreeTech, b
 				bool bMaybeMissing = false; // if we don't know if we have the bonus or not
 				bool bDefinitelyMissing = false; // if we can see the bonuses, and we know we don't have any.
 
+				// MOD - START - RI - Converted Bonus Availability
+				// "Or" resources: definitely missing only if every alternative is (see AI_techUnitValue)
+				/*
 				for (int iK = 0; iK < GC.getNUM_ROUTE_PREREQ_OR_BONUSES(); ++iK)
 				{
 					BonusTypes ePrereqBonus = (BonusTypes)GC.getRouteInfo(eRoute).getPrereqOrBonus(iK);
@@ -6738,11 +6741,48 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bFreeTech, b
 						}
 					}
 				}
+				*/
+				{
+					bool bAnyOr = false;
+					bool bHaveOr = false;
+					bool bAllOrDefinitelyMissing = true;
+					for (int iK = 0; iK < GC.getNUM_ROUTE_PREREQ_OR_BONUSES(); ++iK)
+					{
+						BonusTypes eOrBonus = (BonusTypes)GC.getRouteInfo(eRoute).getPrereqOrBonus(iK);
+						if (eOrBonus == NO_BONUS)
+						{
+							continue;
+						}
+						bAnyOr = true;
+						if (hasBonus(eOrBonus))
+						{
+							bHaveOr = true;
+							break;
+						}
+						if (!AI_isBonusDefinitelyMissing(eOrBonus))
+						{
+							bAllOrDefinitelyMissing = false;
+						}
+					}
+					if (bAnyOr && !bHaveOr)
+					{
+						if (bAllOrDefinitelyMissing)
+						{
+							bDefinitelyMissing = true;
+						}
+						else
+						{
+							bMaybeMissing = true;
+						}
+					}
+				}
 				BonusTypes ePrereqBonus = (BonusTypes)GC.getRouteInfo(eRoute).getPrereqBonus();
 				if (ePrereqBonus != NO_BONUS && !hasBonus(ePrereqBonus))
 				{
-					if ((kTeam.isHasTech((TechTypes)(GC.getBonusInfo(ePrereqBonus).getTechReveal())) || kTeam.isForceRevealedBonus(ePrereqBonus)) &&
-						countOwnedBonuses(ePrereqBonus) == 0)
+					//if ((kTeam.isHasTech((TechTypes)(GC.getBonusInfo(ePrereqBonus).getTechReveal())) || kTeam.isForceRevealedBonus(ePrereqBonus)) &&
+					//	countOwnedBonuses(ePrereqBonus) == 0)
+					if (AI_isBonusDefinitelyMissing(ePrereqBonus))
+					// MOD - END - RI - Converted Bonus Availability
 					{							
 						bDefinitelyMissing = true;
 					}
@@ -7514,12 +7554,21 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bFreeTech, b
 		
 		iValue += iFlavorValue * std::min(iCityCount, iCityTarget) / std::max(1, iCityTarget);
 		
+		// MOD - START - RI - Personality Option Polarity
+		// r5578 renamed !AI_PLAYS_TO_WIN to this option without dropping the negation, so the personality
+		// multiplier ran only with the option OFF (default ON). The second flavour loop that used to sit here
+		// also added the same sum to iFlavorValue again, doubling the multiplier; it is gone.
+		/*
 		if (!GC.getGameINLINE().isOption(GAMEOPTION_AI_PERSONALITY_MATTERS_MORE))
 		{
 			for (int iJ = 0; iJ < GC.getNumFlavorTypes(); iJ++)
 			{
 				iFlavorValue += AI_getFlavorValue((FlavorTypes)iJ) * kTechInfo.getFlavorValue(iJ) * 5;
 			}
+		*/
+		if (GC.getGameINLINE().isOption(GAMEOPTION_AI_PERSONALITY_MATTERS_MORE))
+		{
+		// MOD - END - RI - Personality Option Polarity
 			iValue *= (100 + (iFlavorValue * 3));
 			iValue /= 100;
 		}	
@@ -8566,6 +8615,10 @@ int CvPlayerAI::AI_techUnitValue(TechTypes eTech, int iPathLength, bool& bEnable
 		}
 		*/
 
+		// MOD - START - RI - Converted Bonus Availability
+		// "Or" resources: definitely missing only if every alternative is. (K-Mod let the first definitely-missing
+		// alternative stick even when a later one was merely unknown.)
+		/*
 		for (int iI = 0; iI < kLoopUnit.getNumPrereqOrBonuses(); ++iI)
 		{
 			BonusTypes ePrereqBonus = (BonusTypes)kLoopUnit.getPrereqOrBonuses(iI);
@@ -8587,14 +8640,46 @@ int CvPlayerAI::AI_techUnitValue(TechTypes eTech, int iPathLength, bool& bEnable
 				}
 			}
 		}
+		*/
+		if (kLoopUnit.getNumPrereqOrBonuses() > 0)
+		{
+			bool bHaveOr = false;
+			bool bAllOrDefinitelyMissing = true;
+			for (int iI = 0; iI < kLoopUnit.getNumPrereqOrBonuses(); ++iI)
+			{
+				BonusTypes ePrereqBonus = (BonusTypes)kLoopUnit.getPrereqOrBonuses(iI);
+				if (hasBonus(ePrereqBonus))
+				{
+					bHaveOr = true;
+					break;
+				}
+				if (!AI_isBonusDefinitelyMissing(ePrereqBonus))
+				{
+					bAllOrDefinitelyMissing = false;
+				}
+			}
+			if (!bHaveOr)
+			{
+				if (bAllOrDefinitelyMissing)
+				{
+					bDefinitelyMissing = true;
+				}
+				else
+				{
+					bMaybeMissing = true;
+				}
+			}
+		}
 
 		for (int iI = 0; iI < kLoopUnit.getNumPrereqAndBonuses(); iI++)
 		{
 			BonusTypes ePrereqBonus = (BonusTypes)kLoopUnit.getPrereqAndBonuses(iI);
 			if (!hasBonus(ePrereqBonus))
 			{
-				if ((kTeam.isHasTech((TechTypes)(GC.getBonusInfo(ePrereqBonus).getTechReveal())) || kTeam.isForceRevealedBonus(ePrereqBonus)) &&
-					countOwnedBonuses(ePrereqBonus) == 0)
+				//if ((kTeam.isHasTech((TechTypes)(GC.getBonusInfo(ePrereqBonus).getTechReveal())) || kTeam.isForceRevealedBonus(ePrereqBonus)) &&
+				//	countOwnedBonuses(ePrereqBonus) == 0)
+				if (AI_isBonusDefinitelyMissing(ePrereqBonus))
+				// MOD - END - RI - Converted Bonus Availability
 				{
 					bDefinitelyMissing = true;
 					break;
@@ -18791,7 +18876,10 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 		iTempValue *= AI_yieldWeight(YIELD_PRODUCTION);
 		iTempValue /= 100;
 		
-		if (!GC.getGameINLINE().isOption(GAMEOPTION_AI_PERSONALITY_MATTERS_MORE))
+		// MOD - START - RI - Personality Option Polarity
+		//if (!GC.getGameINLINE().isOption(GAMEOPTION_AI_PERSONALITY_MATTERS_MORE))
+		if (GC.getGameINLINE().isOption(GAMEOPTION_AI_PERSONALITY_MATTERS_MORE))
+		// MOD - END - RI - Personality Option Polarity
 		{
 			iTempValue *= (100 + AI_getFlavorValue(FLAVOR_MILITARY) * 4);
 			iTempValue /= 100;
@@ -30491,6 +30579,92 @@ int CvPlayerAI::AI_getMaxBonusConverters(BuildingTypes eBuilding) const
 	return iMaxConverters;
 }
 // MOD - END - Bonus Converters - AI
+
+// MOD - START - RI - Converted Bonus Availability
+// True when we can see that we have no source of eBonus. Manufactured goods (no reveal tech, never placed
+// on the map - same test as hasBonusKnowledge) were judged by the plot count like everything else, which
+// is always 0 for them: Bronze for axemen read as missing even with the Copper our Bronze Forge would use.
+// They are now judged only by the buildings that make them (converter output or free bonus), map
+// resources only by the plot count.
+bool CvPlayerAI::AI_isBonusDefinitelyMissing(BonusTypes eBonus, int iDepth) const
+{
+	if (hasBonus(eBonus))
+	{
+		return false;
+	}
+
+	const CvBonusInfo& kBonus = GC.getBonusInfo(eBonus);
+
+	if (kBonus.getTechReveal() != NO_TECH || kBonus.getPlacementOrder() >= 0)
+	{
+		// Found on the map
+		return GET_TEAM(getTeam()).isBonusRevealed(eBonus) && countOwnedBonuses(eBonus) == 0;
+	}
+
+	// Manufactured: available if some building we can build makes it and has its own resources available
+	if (iDepth >= 3) // chains are short; the cap only guards against a cyclic XML setup
+	{
+		return true;
+	}
+
+	const CvCivilizationInfo& kCiv = GC.getCivilizationInfo(getCivilizationType());
+	for (int iRel = 0; iRel < kBonus.getNumRelatedBuildingClasses(); iRel++)
+	{
+		BuildingTypes eBuilding = (BuildingTypes)kCiv.getCivilizationBuildings(kBonus.getRelatedBuildingClasses(iRel));
+		if (eBuilding == NO_BUILDING)
+		{
+			continue;
+		}
+
+		const CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
+		bool bConverts = kBuilding.isBonusConverter() && kBuilding.getProducedBonusIndex(eBonus) >= 0;
+		bool bGrants = kBuilding.getFreeBonus() == eBonus && kBuilding.getNumFreeBonuses() > 0;
+		if (!bConverts && !bGrants)
+		{
+			continue;
+		}
+
+		bool bAvailable = true;
+
+		// Converter inputs
+		if (bConverts)
+		{
+			for (int iIn = 0; bAvailable && iIn < kBuilding.getNumConsumedBonuses(); iIn++)
+			{
+				if (AI_isBonusDefinitelyMissing((BonusTypes)kBuilding.getConsumedBonusType(iIn), iDepth + 1))
+				{
+					bAvailable = false;
+				}
+			}
+		}
+
+		// The building's own resource prerequisites
+		for (int iPre = 0; bAvailable && iPre < kBuilding.getNumPrereqAndBonuses(); iPre++)
+		{
+			if (AI_isBonusDefinitelyMissing((BonusTypes)kBuilding.getPrereqAndBonuses(iPre), iDepth + 1))
+			{
+				bAvailable = false;
+			}
+		}
+		if (bAvailable && kBuilding.getNumPrereqOrBonuses() > 0)
+		{
+			bool bAnyOr = false;
+			for (int iPre = 0; !bAnyOr && iPre < kBuilding.getNumPrereqOrBonuses(); iPre++)
+			{
+				bAnyOr = !AI_isBonusDefinitelyMissing((BonusTypes)kBuilding.getPrereqOrBonuses(iPre), iDepth + 1);
+			}
+			bAvailable = bAnyOr;
+		}
+
+		if (bAvailable)
+		{
+			return false;
+		}
+	}
+
+	return true;
+}
+// MOD - END - RI - Converted Bonus Availability
 
 int CvPlayerAI::AI_getUnitClassWeight(UnitClassTypes eUnitClass) const
 {

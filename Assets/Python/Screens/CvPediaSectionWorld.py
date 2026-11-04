@@ -16,6 +16,8 @@ from CvPediaImprovement import CvPediaImprovement
 from CvPediaWorld import CvPediaWorld
 from CvPediaRoute import CvPediaRoute
 from CvPediaHandicap import CvPediaHandicap
+from CvPediaViewBonusChainChart import CvPediaViewBonusChainChart	# MOD - RI - Resource Chain Chart
+from CvPediaBonusChainChart import CvPediaBonusChainChart	# MOD - RI - Resource Chain Chart
 
 # globals
 gc = CyGlobalContext()
@@ -41,6 +43,7 @@ class CvPediaSectionWorld(CvPediaSection):
 			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_WORLD_BASE_TERRAIN, "TXT_KEY_PEDIA_VIEW_WORLD_BASE_TERRAIN", CivilopediaPageTypes.CIVILOPEDIA_PAGE_TERRAIN, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TERRAIN, lambda: self.getTerrainInfos()),	# MOD - RI - Hills/Peak pedia entries
 			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_WORLD_TERRAIN_FEATURES, "TXT_KEY_PEDIA_VIEW_WORLD_TERRAIN_FEATURES", CivilopediaPageTypes.CIVILOPEDIA_PAGE_FEATURE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_FEATURE, lambda: self.getInfos(gc.getNumFeatureInfos(), gc.getFeatureInfo)),
 			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_WORLD_RESOURCES, "TXT_KEY_PEDIA_VIEW_WORLD_RESOURCES", CivilopediaPageTypes.CIVILOPEDIA_PAGE_BONUS, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS, lambda: self.getInfos(gc.getNumBonusInfos(), gc.getBonusInfo), bonusModes),	# MOD - RI - Pedia Resource Civilization Context
+			CvPediaViewBonusChainChart(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_WORLD_RESOURCE_CHAINS, "TXT_KEY_PEDIA_VIEW_WORLD_RESOURCE_CHAINS"),	# MOD - RI - Resource Chain Chart
 			CvPediaViewImprovements(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_WORLD_IMPROVEMENTS, "TXT_KEY_PEDIA_VIEW_WORLD_IMPROVEMENTS"),
 			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_WORLD_MAP_SIZES, "TXT_KEY_PEDIA_VIEW_WORLD_MAP_SIZES", CivilopediaPageTypes.CIVILOPEDIA_PAGE_WORLD, WidgetTypes.WIDGET_PEDIA_JUMP_TO_WORLD, lambda: self.getInfos(gc.getNumWorldInfos(), gc.getWorldInfo), [], []),
 			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_WORLD_ROUTES, "TXT_KEY_PEDIA_VIEW_WORLD_ROUTES", CivilopediaPageTypes.CIVILOPEDIA_PAGE_ROUTE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_ROUTE, lambda: self.getInfos(gc.getNumRouteInfos(), gc.getRouteInfo), [], []),
@@ -51,6 +54,7 @@ class CvPediaSectionWorld(CvPediaSection):
 			CivilopediaPageTypes.CIVILOPEDIA_PAGE_TERRAIN : CvPediaTerrain(self),
 			CivilopediaPageTypes.CIVILOPEDIA_PAGE_FEATURE : CvPediaFeature(self),
 			CivilopediaPageTypes.CIVILOPEDIA_PAGE_BONUS : CvPediaBonus(self),
+			CivilopediaPageTypes.CIVILOPEDIA_PAGE_BONUS_CHAIN_CHART : CvPediaBonusChainChart(self),	# MOD - RI - Resource Chain Chart
 			CivilopediaPageTypes.CIVILOPEDIA_PAGE_IMPROVEMENT : CvPediaImprovement(self),
 			CivilopediaPageTypes.CIVILOPEDIA_PAGE_WORLD : CvPediaWorld(self),
 			CivilopediaPageTypes.CIVILOPEDIA_PAGE_ROUTE : CvPediaRoute(self),

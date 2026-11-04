@@ -179,6 +179,16 @@
 		<German>Geb&#228;ude-Tabelle</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_PEDIA_VIEW_WORLD_RESOURCE_CHAINS</Tag>
+		<English>Resource Production Chains</English>
+		<German>Ressourcen-Produktionsketten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_BONUS_CHAIN_CHART_LINK</Tag>
+		<English>Production chains</English>
+		<German>Produktionsketten</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_PEDIA_VIEW_SOCIETY_CIVILIZATIONS</Tag>
 		<English>Civilizations</English>
 		<German>

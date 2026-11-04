@@ -116,9 +116,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CHI</Tag>
-		<English>Chi Savant</English>
+		<English>Feng Shui Master</English>
 		<German>
-			<Text>Chi-Gelehrter</Text>
+			<Text>Feng-Shui-Meister</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

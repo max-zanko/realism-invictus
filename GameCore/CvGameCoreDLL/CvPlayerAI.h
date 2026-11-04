@@ -626,6 +626,9 @@ public:
 	// MOD - START - Bonus Converters - AI
 	int AI_getMaxBonusConverters(BuildingTypes eBuilding) const;
 	// MOD - END - Bonus Converters - AI
+	// MOD - START - RI - Converted Bonus Availability
+	bool AI_isBonusDefinitelyMissing(BonusTypes eBonus, int iDepth = 0) const;
+	// MOD - END - RI - Converted Bonus Availability
 
 	int AI_getUnitClassWeight(UnitClassTypes eUnitClass) const;
 	int AI_getUnitCombatWeight(UnitCombatTypes eUnitCombat) const;

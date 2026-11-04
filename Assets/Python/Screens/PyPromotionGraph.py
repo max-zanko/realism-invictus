@@ -15,6 +15,7 @@ class PyPromotionGraph(PyDirectedAcyclicGraph):
 
 	def __init__(self, container, szWidget):
 		super(PyPromotionGraph, self).__init__(container, szWidget)
+		self.LAYOUT_STARTS = self.CHART_LAYOUT_STARTS	# MOD - RI - Best-of-N Layout
 	
 	def calculateLayout(self):
 		super(PyPromotionGraph, self).calculateLayout()

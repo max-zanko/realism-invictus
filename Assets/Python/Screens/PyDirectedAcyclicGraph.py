@@ -7,6 +7,7 @@
 ##
 
 import string
+import random	# MOD - RI - Best-of-N Layout
 
 from CvPythonExtensions import *
 
@@ -53,6 +54,8 @@ class MGraph:
 class PyDirectedAcyclicGraph(object):
 	"Directed Acyclic Graph"
 	
+	CHART_LAYOUT_STARTS = 8	# MOD - RI - Best-of-N Layout: starts tried by the charts that opt in
+	
 	def __init__(self, container, szGraphID):
 		self.container = container
 		
@@ -83,6 +86,12 @@ class PyDirectedAcyclicGraph(object):
 		#their own trees.  Using the SplitOutgoing list will just put a commoner at the start of each of the 3 trees
 		#unitSplitOutgoing = [UNIT_DWARVEN_SOLDIER]
 		self.splitOutgoing = []
+		
+		# MOD - START - RI - Best-of-N Layout
+		# Starting orders the layout tries, keeping the one with the fewest crossings (see orderGraph).
+		# 1 keeps the original single-pass behaviour; a chart opts in with CHART_LAYOUT_STARTS.
+		self.LAYOUT_STARTS = 1
+		# MOD - END - RI - Best-of-N Layout
 	
 	def cacheArtInfo(self):
 		self.LINE_ARROW = ArtFileMgr.getInterfaceArtInfo("LINE_ARROW").getPath()
@@ -302,130 +311,17 @@ class PyDirectedAcyclicGraph(object):
 							nextDummy -= 1
 						nodeA.connectsTo.add(elementB)
 						nodeB.connectsFrom.add(nextDummy + 1)
+						# MOD - START - RI - Long Link Fix
+						# The walk above left nodeA on the last dummy, so every later long link of this
+						# element compared against the dummy's column, got no dummies of its own and was
+						# drawn straight across the columns in between, through unrelated icons.
+						nodeA = nodeA1
+						# MOD - END - RI - Long Link Fix
 						
 
-			#Now we can build the matrix from the order data
-			#make sure the matrix is <depth> deep
-			while(len(mGraph.matrix) < mGraph.depth):
-				mGraph.matrix.append([])
-			
-			#fill out node.y and the matrix
-			for (element, node) in mGraph.graph.iteritems():
-				node.y = len(mGraph.matrix[node.x])
-				mGraph.matrix[node.x].append(element)
-				if (node.y >= mGraph.width):
-					mGraph.width = node.y + 1
-
-			#make all rows of the matrix the same width
-			for row in mGraph.matrix:
-				row.extend(["E"] * (mGraph.width - len(row)))
-			
-			#finally, do the Sugiyama algorithm: iteratively step through layer by layer, swapping
-			#two elements in layer i, if they cause fewer crosses or give a shorter line length from
-			#layer i-1, then work back from the other end.  Repeat until no changes are made
-			
-			doneA = False
-			iterlimit = 10
-			while (not doneA and iterlimit > 0):
-				doneA = True
-				iterlimit -= 1
-				for dir in [1, -1]:
-					start = 1
-					end = mGraph.depth
-					if (dir == -1):
-						start = mGraph.depth - 2
-						end = -1
-					for x in range(start, end, dir):
-						doneB = False
-						while (not doneB):
-							doneB = True
-							for y in range(mGraph.width - 1, 0, -1):
-								medA = -1.0
-								medB = -1.0
-								elementA = mGraph.matrix[x][y-1]
-								elementB = mGraph.matrix[x][y]
-								nodeA = 0
-								nodeB = 0
-								setA = 0
-								setB = 0
-								if (elementA != "E"):
-									nodeA = mGraph.graph[elementA]
-									setA = nodeA.connectsFrom
-									if (dir == -1):
-										setA = nodeA.connectsTo
-									medA = self.getMedianY(mGraph, setA)
-								if (elementB != "E"):
-									nodeB = mGraph.graph[elementB]
-									setB = nodeB.connectsFrom
-									if (dir == -1):
-										setB = nodeB.connectsTo
-									medB = self.getMedianY(mGraph, setB)
-
-								if (medA < 0 and medB < 0):
-									continue
-								if (medA > -1 and medB > -1):
-									if (medA > medB):
-										self.swap(mGraph, x, y-1, y)
-										doneB = False
-								if (medA == -1 and medB < y):
-									self.swap(mGraph, x, y-1, y)
-									doneB = False
-								if (medB == -1 and medA >= y):
-									self.swap(mGraph, x, y-1, y)
-									doneB = False
-							if (doneB == False):
-								doneA = False
-						doneB = False
-						while (not doneB):
-							doneB = True
-							for y in range(1, mGraph.width):
-								elementA = mGraph.matrix[x][y-1]
-								elementB = mGraph.matrix[x][y]
-								if (elementA == "E" or elementB == "E"):
-									continue
-								nodeA = mGraph.graph[elementA]
-								nodeB = mGraph.graph[elementB]
-								setA = nodeA.connectsFrom
-								setB = nodeB.connectsFrom
-								if (dir == -1):
-									setA = nodeA.connectsTo
-									setB = nodeB.connectsTo
-								crosses = 0
-								crossesFlipped = 0
-								for a in setA:
-									yA = mGraph.graph[a].y
-									for b in setB:
-										yB = mGraph.graph[b].y
-										if (yB < yA):
-											crosses += 1
-										elif (yB > yA):
-											crossesFlipped += 1
-								if (crossesFlipped < crosses):
-									self.swap(mGraph, x, y-1, y)
-									doneB = False
-							if (doneB == False):
-								doneA = False
-						
-						#this is a fix for median float->int conversions throwing off the list
-						if (mGraph.matrix[x][-1] == "E"):
-							sum = 0.0
-							num = 0.0
-							for y in range(mGraph.width - 1):
-								element = mGraph.matrix[x][y]
-								if (element != "E"):
-									node = mGraph.graph[element]
-									seto = node.connectsFrom
-									if (dir == -1):
-										seto = node.connectsTo
-									sum += y - self.getMedianY(mGraph, seto)
-									num += 1
-							if (num > 0 and sum / num < -0.5):
-								for y in range(mGraph.width - 1, 0, -1):
-									element = mGraph.matrix[x][y-1]
-									mGraph.matrix[x][y] = element
-									if (element != "E"):
-										mGraph.graph[element].y = y
-								mGraph.matrix[x][0] = "E"
+			# MOD - START - RI - Best-of-N Layout
+			self.orderGraph(mGraph)
+			# MOD - END - RI - Best-of-N Layout
 		
 		#CvUtil.pyPrint("4:\n" + str(self.mGraphs))
 		
@@ -440,6 +336,187 @@ class PyDirectedAcyclicGraph(object):
 					self.mGraphs[i] = self.mGraphs[i-1]
 					self.mGraphs[i-1] = temp
 		return
+	
+	# MOD - START - RI - Best-of-N Layout
+	def orderGraph(self, mGraph):
+		"Fills mGraph.matrix and each node.y for one connected graph"
+		# The ordering in sortMatrix is a local search, and where it ends up depends heavily on the order
+		# it starts from (dict order). With LAYOUT_STARTS > 1 it also runs from fixed shuffles of that
+		# order and keeps the arrangement with the fewest line crossings. The first start is the
+		# unshuffled one, so the result is never worse than with a single start.
+		elements = mGraph.graph.keys()
+		iStarts = max(1, self.LAYOUT_STARTS)
+		best = None
+		for iStart in range(iStarts):
+			order = list(elements)
+			if (iStart > 0):
+				random.Random(iStart).shuffle(order)
+			mGraph.matrix = []
+			mGraph.width = 0
+			self.buildMatrix(mGraph, order)
+			self.sortMatrix(mGraph)
+			if (iStarts == 1):
+				return
+			iCrossings = self.countCrossings(mGraph)
+			if (best is None or iCrossings < best[0]):
+				ys = {}
+				for (element, node) in mGraph.graph.iteritems():
+					ys[element] = node.y
+				best = (iCrossings, [list(row) for row in mGraph.matrix], mGraph.width, ys)
+				if (iCrossings == 0):
+					break
+		(iCrossings, matrix, width, ys) = best
+		mGraph.matrix = matrix
+		mGraph.width = width
+		for (element, y) in ys.iteritems():
+			mGraph.graph[element].y = y
+	
+	def buildMatrix(self, mGraph, order):
+		"Builds the matrix from the order data, placing elements in the given order"
+		#make sure the matrix is <depth> deep
+		while(len(mGraph.matrix) < mGraph.depth):
+			mGraph.matrix.append([])
+		
+		#fill out node.y and the matrix
+		for element in order:
+			node = mGraph.graph[element]
+			node.y = len(mGraph.matrix[node.x])
+			mGraph.matrix[node.x].append(element)
+			if (node.y >= mGraph.width):
+				mGraph.width = node.y + 1
+		
+		#make all rows of the matrix the same width
+		for row in mGraph.matrix:
+			row.extend(["E"] * (mGraph.width - len(row)))
+	
+	def sortMatrix(self, mGraph):
+		"Reorders each column of the matrix to reduce crossings (moved unchanged out of build)"
+		#finally, do the Sugiyama algorithm: iteratively step through layer by layer, swapping
+		#two elements in layer i, if they cause fewer crosses or give a shorter line length from
+		#layer i-1, then work back from the other end.  Repeat until no changes are made
+		
+		doneA = False
+		iterlimit = 10
+		while (not doneA and iterlimit > 0):
+			doneA = True
+			iterlimit -= 1
+			for dir in [1, -1]:
+				start = 1
+				end = mGraph.depth
+				if (dir == -1):
+					start = mGraph.depth - 2
+					end = -1
+				for x in range(start, end, dir):
+					doneB = False
+					while (not doneB):
+						doneB = True
+						for y in range(mGraph.width - 1, 0, -1):
+							medA = -1.0
+							medB = -1.0
+							elementA = mGraph.matrix[x][y-1]
+							elementB = mGraph.matrix[x][y]
+							nodeA = 0
+							nodeB = 0
+							setA = 0
+							setB = 0
+							if (elementA != "E"):
+								nodeA = mGraph.graph[elementA]
+								setA = nodeA.connectsFrom
+								if (dir == -1):
+									setA = nodeA.connectsTo
+								medA = self.getMedianY(mGraph, setA)
+							if (elementB != "E"):
+								nodeB = mGraph.graph[elementB]
+								setB = nodeB.connectsFrom
+								if (dir == -1):
+									setB = nodeB.connectsTo
+								medB = self.getMedianY(mGraph, setB)
+
+							if (medA < 0 and medB < 0):
+								continue
+							if (medA > -1 and medB > -1):
+								if (medA > medB):
+									self.swap(mGraph, x, y-1, y)
+									doneB = False
+							if (medA == -1 and medB < y):
+								self.swap(mGraph, x, y-1, y)
+								doneB = False
+							if (medB == -1 and medA >= y):
+								self.swap(mGraph, x, y-1, y)
+								doneB = False
+						if (doneB == False):
+							doneA = False
+					doneB = False
+					while (not doneB):
+						doneB = True
+						for y in range(1, mGraph.width):
+							elementA = mGraph.matrix[x][y-1]
+							elementB = mGraph.matrix[x][y]
+							if (elementA == "E" or elementB == "E"):
+								continue
+							nodeA = mGraph.graph[elementA]
+							nodeB = mGraph.graph[elementB]
+							setA = nodeA.connectsFrom
+							setB = nodeB.connectsFrom
+							if (dir == -1):
+								setA = nodeA.connectsTo
+								setB = nodeB.connectsTo
+							crosses = 0
+							crossesFlipped = 0
+							for a in setA:
+								yA = mGraph.graph[a].y
+								for b in setB:
+									yB = mGraph.graph[b].y
+									if (yB < yA):
+										crosses += 1
+									elif (yB > yA):
+										crossesFlipped += 1
+							if (crossesFlipped < crosses):
+								self.swap(mGraph, x, y-1, y)
+								doneB = False
+						if (doneB == False):
+							doneA = False
+					
+					#this is a fix for median float->int conversions throwing off the list
+					if (mGraph.matrix[x][-1] == "E"):
+						sum = 0.0
+						num = 0.0
+						for y in range(mGraph.width - 1):
+							element = mGraph.matrix[x][y]
+							if (element != "E"):
+								node = mGraph.graph[element]
+								seto = node.connectsFrom
+								if (dir == -1):
+									seto = node.connectsTo
+								sum += y - self.getMedianY(mGraph, seto)
+								num += 1
+						if (num > 0 and sum / num < -0.5):
+							for y in range(mGraph.width - 1, 0, -1):
+								element = mGraph.matrix[x][y-1]
+								mGraph.matrix[x][y] = element
+								if (element != "E"):
+									mGraph.graph[element].y = y
+							mGraph.matrix[x][0] = "E"
+	
+	def countCrossings(self, mGraph):
+		"Number of pairs of lines that cross between neighbouring columns"
+		iCrossings = 0
+		for x in range(mGraph.depth - 1):
+			edges = []
+			for element in mGraph.matrix[x]:
+				if (element == "E"):
+					continue
+				yFrom = mGraph.graph[element].y
+				for target in mGraph.graph[element].connectsTo:
+					edges.append((yFrom, mGraph.graph[target].y))
+			for i in range(len(edges)):
+				(yA1, yA2) = edges[i]
+				for j in range(i + 1, len(edges)):
+					(yB1, yB2) = edges[j]
+					if ((yA1 - yB1) * (yA2 - yB2) < 0):
+						iCrossings += 1
+		return iCrossings
+	# MOD - END - RI - Best-of-N Layout
 	
 	################## Drawing ###################
 	

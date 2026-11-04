@@ -2692,17 +2692,19 @@
 		<EffectInfo>
 			<Type>EFFECT_BLOOD_THRUST</Type>
 			<Description>Blood splatter effect</Description>
-			<fScale>4.0</fScale>
-			<fUpdateRate>0.2</fUpdateRate>
-			<Path>Art/Effects/fx_sword_hit_thrust.nif</Path>
+			<fScale>1.0</fScale>
+			<fUpdateRate>0.4</fUpdateRate>
+			<Path>Art/Effects/Blood/fx_blood_thrust.nif</Path>
+			<bSticky>1</bSticky>
 			<bIsProjectile>0</bIsProjectile>
 		</EffectInfo>
 		<EffectInfo>
 			<Type>EFFECT_BLOOD_SLASH</Type>
 			<Description>Blood spray effect</Description>
-			<fScale>3.5</fScale>
-			<fUpdateRate>0.2</fUpdateRate>
-			<Path>Art/Effects/fx_sword_hit_slash.nif</Path>
+			<fScale>1.0</fScale>
+			<fUpdateRate>0.4</fUpdateRate>
+			<Path>Art/Effects/Blood/fx_blood_slash.nif</Path>
+			<bSticky>1</bSticky>
 			<bIsProjectile>0</bIsProjectile>
 		</EffectInfo>
 		<EffectInfo>

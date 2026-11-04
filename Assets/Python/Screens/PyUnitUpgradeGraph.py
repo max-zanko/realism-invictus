@@ -15,6 +15,7 @@ class PyUnitUpgradeGraph(PyPlayerDirectedAcyclicGraph):
 	
 	def __init__(self, container, szWidget):
 		super(PyUnitUpgradeGraph, self).__init__(container, szWidget)
+		self.LAYOUT_STARTS = self.CHART_LAYOUT_STARTS	# MOD - RI - Best-of-N Layout
 	
 	def getNumberOfElements(self):
 		return gc.getNumUnitClassInfos()

@@ -1031,6 +1031,12 @@ bool CvDLLWidgetData::executeAction( CvWidgetDataStruct &widgetData )
 		doPediaPage(CIVILOPEDIA_PAGE_BUILDING_UPGRADE_CHART, widgetData);
 		break;
 
+	// MOD - START - RI - Resource Chain Chart
+	case WIDGET_PEDIA_JUMP_TO_BONUS_CHAIN_CHART:
+		doPediaPage(CIVILOPEDIA_PAGE_BONUS_CHAIN_CHART, widgetData);
+		break;
+	// MOD - END - RI - Resource Chain Chart
+
 	case WIDGET_PEDIA_JUMP_TO_PROJECT:
 		doPediaPage(CIVILOPEDIA_PAGE_PROJECT, widgetData);
 		break;

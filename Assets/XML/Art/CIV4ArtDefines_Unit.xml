@@ -84068,7 +84068,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_INQUISITOR_CHRISTIAN</Type>
-			<Button>Art/Interface/Buttons/Units/inquisitor.dds</Button>
+			<Button>Art/Interface/Buttons/Units/inquisitor_christian.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -84092,7 +84092,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_INQUISITOR_ISLAM</Type>
-			<Button>Art/Interface/Buttons/Units/inquisitor.dds</Button>
+			<Button>Art/Interface/Buttons/Units/inquisitor_islam.dds</Button>
 			<fScale>0.46</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -84116,7 +84116,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_INQUISITOR_JUDAISM</Type>
-			<Button>Art/Interface/Buttons/Units/inquisitor.dds</Button>
+			<Button>Art/Interface/Buttons/Units/inquisitor_jewish.dds</Button>
 			<fScale>0.46</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -84140,7 +84140,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_INQUISITOR_HINDUISM</Type>
-			<Button>Art/Interface/Buttons/Units/inquisitor.dds</Button>
+			<Button>Art/Interface/Buttons/Units/inquisitor_hindu.dds</Button>
 			<fScale>0.46</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -84164,7 +84164,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_INQUISITOR_BUDDHISM</Type>
-			<Button>Art/Interface/Buttons/Units/inquisitor.dds</Button>
+			<Button>Art/Interface/Buttons/Units/inquisitor_buddhist.dds</Button>
 			<fScale>0.46</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -84188,7 +84188,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_INQUISITOR_TAOISM</Type>
-			<Button>Art/Interface/Buttons/Units/inquisitor.dds</Button>
+			<Button>Art/Interface/Buttons/Units/inquisitor_tao.dds</Button>
 			<fScale>0.46</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -84212,7 +84212,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_INQUISITOR_ZOROASTRIANISM</Type>
-			<Button>Art/Interface/Buttons/Units/inquisitor.dds</Button>
+			<Button>Art/Interface/Buttons/Units/inquisitor_zoro.dds</Button>
 			<fScale>0.46</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -84236,7 +84236,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_INQUISITOR_SOLAR_CULT</Type>
-			<Button>Art/Interface/Buttons/Units/inquisitor.dds</Button>
+			<Button>Art/Interface/Buttons/Units/inquisitor_solar.dds</Button>
 			<fScale>0.46</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -84260,7 +84260,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_INQUISITOR_SOLAR_CULT_ATENISM</Type>
-			<Button>Art/Interface/Buttons/Units/inquisitor.dds</Button>
+			<Button>Art/Interface/Buttons/Units/inquisitor_solar.dds</Button>
 			<fScale>0.46</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -84284,7 +84284,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_INQUISITOR_SOLAR_CULT_ATENISM_AFRICAN</Type>
-			<Button>Art/Interface/Buttons/Units/inquisitor.dds</Button>
+			<Button>Art/Interface/Buttons/Units/inquisitor_solar.dds</Button>
 			<fScale>0.46</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -84308,7 +84308,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_INQUISITOR_SOLAR_CULT_MEDITERRANEAN</Type>
-			<Button>Art/Interface/Buttons/Units/inquisitor.dds</Button>
+			<Button>Art/Interface/Buttons/Units/inquisitor_solar.dds</Button>
 			<fScale>0.46</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -84332,7 +84332,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_INQUISITOR_SOLAR_CULT_JAPAN</Type>
-			<Button>Art/Interface/Buttons/Units/inquisitor.dds</Button>
+			<Button>Art/Interface/Buttons/Units/inquisitor_solar.dds</Button>
 			<fScale>0.46</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -84356,7 +84356,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_INQUISITOR_ORTHODOX</Type>
-			<Button>Art/Interface/Buttons/Units/inquisitor.dds</Button>
+			<Button>Art/Interface/Buttons/Units/inquisitor_orth.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -84937,9 +84937,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Missionary/Taoist/TaoistMissionary.nif</NIF>
-			<KFM>Art/Units/Missionary/Taoist/TaoistMissionary.kfm</KFM>
-			<SHADERNIF>Art/Units/Missionary/Taoist/TaoistMissionary_FX.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Default/LN_Chi/Engineer.nif</NIF>
+			<KFM>Art/Units/GreatPeople/Engineer/Engineer.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Default/LN_Chi/Engineer.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -84963,7 +84963,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Default/LN_Zoro_Dastur/Confucian_missionary.nif</NIF>
 			<KFM>Art/Units/Unique/Default/LN_Zoro_Dastur/Confucian_missionary.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Default/LN_Zoro_Dastur/Confucian_Missionary_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Default/LN_Zoro_Dastur/Confucian_Missionary.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
