@@ -381,9 +381,18 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MUSKETMAN_CHINA</Tag>
-		<English>Arquebusier (Chedian Chong)</English>
+		<English>Arquebusier (Green Standard)</English>
 		<German>
 			<Text>Che Dian Chong-Sch&#252;tze</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MUSKETMAN_SOUTH_CHINA</Tag>
+		<English>Arquebusier (Ming)</English>
+		<German>
+			<Text>S&#252;dchina-Che Dian Chong-Sch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -734,7 +743,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FUSILIER_CHINA</Tag>
-		<English>Line Infantry (Green Standard)</English>
+		<English>Line Infantry (Xiang Army)</English>
 		<German>
 			<Text>F&#252;silier der gr&#252;nen Standarte</Text>
 			<Gender>Male</Gender>
@@ -4557,7 +4566,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BAZOOKA_SOUTH_CHINA</Tag>
-		<English>Anti-Tank Infantry (Kuomingtang)</English>
+		<English>Anti-Tank Infantry (Kuomintang)</English>
 		<German>
 			<Text>Kuomintang-Bazooka-Sch&#252;tze</Text>
 			<Gender>Male</Gender>
@@ -5274,7 +5283,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MACHINE_GUN_SOUTH_CHINA</Tag>
-		<English>Heavy Machine Gun (Kuomingtang)</English>
+		<English>Heavy Machine Gun (Kuomintang)</English>
 		<German>
 			<Text>S&#252;dchinesischer MG-Sch&#252;tze</Text>
 			<Gender>Male</Gender>

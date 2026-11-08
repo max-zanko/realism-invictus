@@ -178,7 +178,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BEERHALL_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Beer hall[COLOR_REVERT], the Celtic replacement for the [COLOR_BUILDING_TEXT]Tavern[COLOR_REVERT] provides one free XP to melee units and one more happy face with wheat, in addition to the Tavern bonuses.</English>
+		<English>The [COLOR_BUILDING_TEXT]Beer hall[COLOR_REVERT], the Celtic replacement for the [COLOR_BUILDING_TEXT]Tavern[COLOR_REVERT], provides one free XP to melee units and one more happy face with wheat, in addition to the Tavern bonuses.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -198,12 +198,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BLAST_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Blast furnace[COLOR_REVERT] provides a strong production bonus with copper,coal and iron, provides a free Craftsman and an additional Craftsman slot. It also adds unhealthiness in cities.</English>
+		<English>The [COLOR_BUILDING_TEXT]Blast furnace[COLOR_REVERT] provides a strong production bonus with copper, coal and iron, provides a free Craftsman and an additional Craftsman slot. It also adds unhealthiness in cities.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BLETCHLEY_PARK_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Betchley Park[COLOR_REVERT] boosts both your espionage defense and your espionage capacities. It gives +1 espionage to [COLOR_BUILDING_TEXT]Universities[COLOR_REVERT].</English>
+		<English>[COLOR_BUILDING_TEXT]Bletchley Park[COLOR_REVERT] boosts both your espionage defense and your espionage capacities. It gives +1 espionage to [COLOR_BUILDING_TEXT]Universities[COLOR_REVERT].</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -218,7 +218,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BRANDEBURG_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Brandeburg Gate[COLOR_REVERT] is the German replacement for the [COLOR_BUILDING_TEXT]Mt. Rushmore[COLOR_REVERT].</English>
+		<English>The [COLOR_BUILDING_TEXT]Brandenburg Gate[COLOR_REVERT] is the German replacement for the [COLOR_BUILDING_TEXT]Mt. Rushmore[COLOR_REVERT].</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -328,7 +328,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_CENTRAL_BUREAUCRACY_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Cental Bureaucracy[COLOR_REVERT] provides +1 global health and a culture bonus per specialist.</English>
+		<English>The [COLOR_BUILDING_TEXT]Central Bureaucracy[COLOR_REVERT] provides +1 global health and a culture bonus per specialist.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -342,8 +342,13 @@
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_CHINESE_PREFECTURE_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Prefecture Administration[COLOR_REVERT], the Chinese replacement for the [COLOR_BUILDING_TEXT]Courthouse[COLOR_REVERT], provides various small bonuses and allows more specialists.</English>
+		<German> Not translated. </German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_CHINESE_PROVINCIAL_GOVERNMENT_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Provincial Government[COLOR_REVERT], the Chinese replacement for the [COLOR_BUILDING_TEXT]Courthouse[COLOR_REVERT], provides various small bonuses and allows more specialists.</English>
+		<English>The [COLOR_BUILDING_TEXT]Provincial Government[COLOR_REVERT] reduces city maintenance and improves every Canal belonging to the city by +1 food, production and commerce. The number that can be built depends on how many [COLOR_BUILDING_TEXT]Courthouses[COLOR_REVERT] the empire has.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -699,7 +704,7 @@ Trench War provides unique upgrades to gunpowder units.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ENGLISH_STOCK_EXCHANGE_STRATEGY</Tag>
-		<English>A [COLOR_BUILDING_TEXT]Insurance Company[COLOR_REVERT], the English replacement for a [COLOR_BUILDING_TEXT]Bank[COLOR_REVERT], increases a city's production of wealth even more than a [COLOR_BUILDING_TEXT]Bank[COLOR_REVERT].</English>
+		<English>An [COLOR_BUILDING_TEXT]Insurance Company[COLOR_REVERT], the English replacement for a [COLOR_BUILDING_TEXT]Bank[COLOR_REVERT], increases a city's production of wealth even more than a [COLOR_BUILDING_TEXT]Bank[COLOR_REVERT].</English>
 		<German>Die englische [COLOR_BUILDING_TEXT]Versicherungsgesellschaft[COLOR_REVERT] ersetzt die [COLOR_BUILDING_TEXT]Bank[COLOR_REVERT], bewirkt jedoch einen noch gr&#246;&#223;eren Anstieg des Wohlstands einer Stadt.</German>
 	</TEXT>	
 	<TEXT>
@@ -1074,7 +1079,7 @@ Trench War provides unique upgrades to gunpowder units.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_LABOR_CAMP_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Labor Camp[COLOR_REVERT] provides a production bonus, -1 unhappiness and lowers the war weariness at the cost of one health and a epidemic malus.</English>
+		<English>The [COLOR_BUILDING_TEXT]Labor Camp[COLOR_REVERT] provides a production bonus, -1 unhappiness and lowers the war weariness at the cost of one health and an epidemic malus.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1344,7 +1349,7 @@ Trench War provides unique upgrades to gunpowder units.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_PHARMA_COMPANY_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Pharmaceutical Company[COLOR_REVERT] produces Pharmaceuticals resource.</English>
+		<English>The [COLOR_BUILDING_TEXT]Pharmaceutical Company[COLOR_REVERT] produces the Pharmaceuticals resource.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1389,7 +1394,7 @@ Trench War provides unique upgrades to gunpowder units.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_RAILSTATION_STRATEGY</Tag>
-		<English>A [COLOR_BUILDING_TEXT]Railway Station[COLOR_REVERT] provides a free trade route and icreases your trade route income.</English>
+		<English>A [COLOR_BUILDING_TEXT]Railway Station[COLOR_REVERT] provides a free trade route and increases your trade route income.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1484,7 +1489,7 @@ Trench War provides unique upgrades to gunpowder units.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SENATE_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Senate[COLOR_REVERT] boosts your culture and GP rate, and gives +1 happiness in you capital city.</English>
+		<English>The [COLOR_BUILDING_TEXT]Senate[COLOR_REVERT] boosts your culture and GP rate, and gives +1 happiness in your capital city.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1514,7 +1519,7 @@ Trench War provides unique upgrades to gunpowder units.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SMOKEHOUSE_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Smokehouses[COLOR_REVERT] stock food to help increase a city's growth rate. They add health if your city have access to [COLOR_HIGHLIGHT_TEXT]Deer[COLOR_REVERT], [COLOR_HIGHLIGHT_TEXT]Cattle[COLOR_REVERT], [COLOR_HIGHLIGHT_TEXT]Sheep[COLOR_REVERT] and [COLOR_HIGHLIGHT_TEXT]Pigs[COLOR_REVERT].</English>
+		<English>[COLOR_BUILDING_TEXT]Smokehouses[COLOR_REVERT] stock food to help increase a city's growth rate. They add health if your city has access to [COLOR_HIGHLIGHT_TEXT]Deer[COLOR_REVERT], [COLOR_HIGHLIGHT_TEXT]Cattle[COLOR_REVERT], [COLOR_HIGHLIGHT_TEXT]Sheep[COLOR_REVERT] and [COLOR_HIGHLIGHT_TEXT]Pigs[COLOR_REVERT].</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1789,7 +1794,7 @@ Trench War provides unique upgrades to gunpowder units.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_URANIBORG_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Copernicus' Observatory[COLOR_REVERT] grants a bonus to research and a +1 research to [COLOR_BUILDING_TEXT]Observatories[COLOR_REVERT].</English>
+		<English>[COLOR_BUILDING_TEXT]Copernicus' Observatory[COLOR_REVERT] grants a bonus to research and a +1 research to [COLOR_BUILDING_TEXT]Observatories[COLOR_REVERT].</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1809,7 +1814,7 @@ Trench War provides unique upgrades to gunpowder units.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_WAR_EAGLE_POLE_STRATEGY</Tag>
-		<English>The Algonquin replace the [COLOR_BUILDING_TEXT]Monument[COLOR_REVERT] with the [COLOR_BUILDING_TEXT]War Eagle Pole[COLOR_REVERT], which provides a culture boost and increases your military prodution. Never obsolete.</English>
+		<English>The Algonquin replace the [COLOR_BUILDING_TEXT]Monument[COLOR_REVERT] with the [COLOR_BUILDING_TEXT]War Eagle Pole[COLOR_REVERT], which provides a culture boost and increases your military production. Never obsolete.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1859,7 +1864,7 @@ Trench War provides unique upgrades to gunpowder units.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ZULU_IKHANDA_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Ikhandas[COLOR_REVERT], the Zulu replacements for [COLOR_BUILDING_TEXT]Baracks[COLOR_REVERT], grant experience points to troops built in their cities and generate +1 food.</English>
+		<English>[COLOR_BUILDING_TEXT]Ikhandas[COLOR_REVERT], the Zulu replacements for [COLOR_BUILDING_TEXT]Barracks[COLOR_REVERT], grant experience points to troops built in their cities and generate +1 food.</English>
 		<German>Die [COLOR_BUILDING_TEXT]Ikhandas[COLOR_REVERT] der Zulu ersetzen die [COLOR_BUILDING_TEXT]Kasernen[COLOR_REVERT]. Sie gew&#228;hren den in der Stadt ausgebildeten Truppen zus&#228;tzliche Erfahrungspunkte und reduzieren die st&#228;dtischen Unterhaltskosten.</German>
 	</TEXT>
 	<TEXT>

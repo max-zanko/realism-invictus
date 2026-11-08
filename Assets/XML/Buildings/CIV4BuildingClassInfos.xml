@@ -1328,6 +1328,18 @@
 			<VictoryThresholds/>
 		</BuildingClassInfo>
 		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_CHINESE_PROVINCIAL_GOVERNMENT</Type>
+			<Description>TXT_KEY_BUILDING_CHINESE_PROVINCIAL_GOVERNMENT</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>NONE</DefaultBuilding>
+			<VictoryThresholds/>
+		</BuildingClassInfo>
+		<BuildingClassInfo>
 			<Type>BUILDINGCLASS_MAYOR</Type>
 			<Description>TXT_KEY_BUILDING_MAYOR</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>

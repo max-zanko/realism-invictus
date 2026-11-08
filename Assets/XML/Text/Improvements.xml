@@ -208,7 +208,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILD_OFFSHORE_PLATFORM_GAS</Tag>
-		<English>Build a [LINK=IMPROVEMENT_OFFSHORE_PLATFORM_GAS]Offshore Gas Platform[\LINK]</English>
+		<English>Build an [LINK=IMPROVEMENT_OFFSHORE_PLATFORM_GAS]Offshore Gas Platform[\LINK]</English>
 		<German>[LINK=IMPROVEMENT_OFFSHORE_PLATFORM_GAS]Bohrplattform[\LINK] errichten</German>
 	</TEXT>
 	<TEXT>
@@ -253,7 +253,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILD_PLANTATION_INDUSTRIAL</Tag>
-		<English>Build a [LINK=IMPROVEMENT_PLANTATION_INDUSTRIAL]Industrial Plantation[\LINK]</English>
+		<English>Build an [LINK=IMPROVEMENT_PLANTATION_INDUSTRIAL]Industrial Plantation[\LINK]</English>
 		<German>[LINK=IMPROVEMENT_PLANTATION_INDUSTRIAL]Industrielle Plantage[\LINK] errichten</German>
 	</TEXT>
 	<TEXT>
@@ -328,7 +328,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILD_WELL</Tag>
-		<English>Build a [LINK=IMPROVEMENT_WELL_GAS]Oil Well[\LINK]</English>
+		<English>Build an [LINK=IMPROVEMENT_WELL_GAS]Oil Well[\LINK]</English>
 		<German>Build a [LINK=IMPROVEMENT_WELL_GAS]&#214;l-Tiefpumpe[\LINK]</German>
 	</TEXT>	
 	<TEXT>
@@ -358,7 +358,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CULTIVATION_SUCCESS</Tag>
-		<English>Your %s2 was successful, a new %s1 resource appeared!</English>
+		<English>Your %s2 was successful; a new %s1 resource appeared!</English>
 		<German>Ihr %s2 war erfolgreich, eine neue %s1 Ressource ist erschienen!</German>
 	</TEXT>
 	<TEXT>

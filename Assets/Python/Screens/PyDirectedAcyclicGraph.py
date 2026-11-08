@@ -356,6 +356,7 @@ class PyDirectedAcyclicGraph(object):
 			self.buildMatrix(mGraph, order)
 			self.sortMatrix(mGraph)
 			if (iStarts == 1):
+				self.straightenRows(mGraph)	# MOD - RI - Straight Rows
 				return
 			iCrossings = self.countCrossings(mGraph)
 			if (best is None or iCrossings < best[0]):
@@ -370,7 +371,8 @@ class PyDirectedAcyclicGraph(object):
 		mGraph.width = width
 		for (element, y) in ys.iteritems():
 			mGraph.graph[element].y = y
-	
+		self.straightenRows(mGraph)	# MOD - RI - Straight Rows
+
 	def buildMatrix(self, mGraph, order):
 		"Builds the matrix from the order data, placing elements in the given order"
 		#make sure the matrix is <depth> deep
@@ -517,6 +519,118 @@ class PyDirectedAcyclicGraph(object):
 						iCrossings += 1
 		return iCrossings
 	# MOD - END - RI - Best-of-N Layout
+
+	# MOD - START - RI - Straight Rows
+	# The ordering above only decides the top-to-bottom order within each column; rows were then filled
+	# without regard to neighbours, so one-to-one links were often drawn as diagonals. This pass keeps each
+	# column's order (so crossings are unchanged), links each element with at most one neighbour on each
+	# side into a straight run (Brandes-Koepf style alignment), and gives every run a single row.
+	def straightenRows(self, mGraph):
+		"Reassigns node.y so that as many links as the column order allows are drawn horizontally"
+		columns = []
+		for row in mGraph.matrix:
+			columns.append([element for element in row if element != "E"])
+		best = None
+		for dir in [1, -1]:
+			run = self.alignRuns(mGraph, columns, dir)
+			ys = self.compactRuns(columns, run)
+			iDiagonals = 0
+			for (element, node) in mGraph.graph.iteritems():
+				for target in node.connectsTo:
+					if (ys[target] != ys[element]):
+						iDiagonals += 1
+			key = (iDiagonals, max(ys.values()))
+			if (best is None or key < best[0]):
+				best = (key, ys)
+		ys = best[1]
+		mGraph.width = max(ys.values()) + 1
+		mGraph.matrix = []
+		for column in columns:
+			row = ["E"] * mGraph.width
+			for element in column:
+				mGraph.graph[element].y = ys[element]
+				row[ys[element]] = element
+			mGraph.matrix.append(row)
+
+	def alignRuns(self, mGraph, columns, dir):
+		"Maps each element to the first element of its straight run; dir 1 aligns with predecessors, -1 with successors"
+		index = {}
+		for column in columns:
+			for i in range(len(column)):
+				index[column[i]] = i
+		alignedTo = {}
+		if (dir == 1):
+			xs = range(1, len(columns))
+		else:
+			xs = range(len(columns) - 2, -1, -1)
+		for x in xs:
+			lastIndex = -1	# alignments in one column pair must not cross
+			for element in columns[x]:
+				if (dir == 1):
+					neighbours = list(mGraph.graph[element].connectsFrom)
+				else:
+					neighbours = list(mGraph.graph[element].connectsTo)
+				if (len(neighbours) == 0):
+					continue
+				neighbours.sort(lambda a, b: cmp(index[a], index[b]))
+				n = len(neighbours)
+				candidates = [neighbours[(n - 1) / 2]]
+				if (n % 2 == 0):
+					candidates.append(neighbours[n / 2])
+				if (element < 0):
+					# dummy nodes of a long link: keep the link straight first
+					for u in neighbours:
+						if (u < 0):
+							candidates.insert(0, u)
+							break
+				for u in candidates:
+					if (not alignedTo.has_key(u) and lastIndex < index[u]):
+						alignedTo[u] = element
+						lastIndex = index[u]
+						break
+		run = {}
+		for column in columns:
+			for element in column:
+				run[element] = element
+		order = columns
+		if (dir == -1):
+			order = columns[::-1]
+		for column in order:
+			for element in column:
+				if (alignedTo.has_key(element)):
+					run[alignedTo[element]] = run[element]
+		return run
+
+	def compactRuns(self, columns, run):
+		"Gives each run the topmost row that keeps it below the run above it in every column"
+		below = {}
+		incoming = {}
+		for r in run.values():
+			below[r] = set()
+			incoming[r] = 0
+		for column in columns:
+			for i in range(1, len(column)):
+				a = run[column[i - 1]]
+				b = run[column[i]]
+				if (b not in below[a]):
+					below[a].add(b)
+					incoming[b] += 1
+		rows = {}
+		queue = [r for r in incoming.keys() if incoming[r] == 0]
+		for r in queue:
+			rows[r] = 0
+		while (len(queue) > 0):
+			a = queue.pop()
+			for b in below[a]:
+				rows[b] = max(rows.get(b, 0), rows[a] + 1)
+				incoming[b] -= 1
+				if (incoming[b] == 0):
+					queue.append(b)
+		ys = {}
+		for element in run.keys():
+			ys[element] = rows[run[element]]
+		return ys
+	# MOD - END - RI - Straight Rows
 	
 	################## Drawing ###################
 	

@@ -18,7 +18,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_AUTOCRACY</Tag>
-		<English>U.N. Resolution A/RES/2263 A (XXI) "Declaration of Autocratic rule" (Global Civic - Autocracy)</English>
+		<English>U.N. Resolution A/RES/2263 A (XXI) "Declaration of Autocratic Rule" (Global Civic - Autocracy)</English>
 		<German>U.N. Resolution A/RES/2263 A (XXI) "Internationale Verpflichtung zu b&#252;rgelichen und politischen Rechten von freien St&#228;dten" (Globale Staatsform - Despotismus)</German>
 	</TEXT>
 	<TEXT>
@@ -28,7 +28,7 @@
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_BUREAUCRACY</Tag>
-		<English>U.N. Resolution A/RES/21725 A#3 12.423.5 (III/IIa/ter) "Universal Declaration of Regulation of Maintenance of Procedure on which all further Procedures for Establisment of Declarations, Acts, Resolutions etc. are henceforth to be based (see paragraphs 1.1, 1.2, 1.5-1.8, 1.11)" (Global Civic - Civil Service)</English>
+		<English>U.N. Resolution A/RES/21725 A#3 12.423.5 (III/IIa/ter) "Universal Declaration of Regulation of Maintenance of Procedure on which all further Procedures for Establishment of Declarations, Acts, Resolutions etc. are henceforth to be based (see paragraphs 1.1, 1.2, 1.5-1.8, 1.11)" (Global Civic - Civil Service)</English>
 		<German>U.N. Resolution A/RES/21725 A #3 $12 Abs. 423 Sec. 5 (III/IIa/bis) "Allgemeiner Erkl&#228;rung f&#252;r die Regulation der Aufrechterhaltung von Verfahren, von denen sich alle weiteren Verfahren f&#252;r die Einrichtung von Erkl&#228;rungn, Gesetzen, Resolutionen, usw. von nun an abzuleiten haben. (siehe &#167;1, &#167;2.1, &#167;2.5-2.8, &#167;2.11, &#167;381.1b)" (Globale Staatsform - B&#252;rokratie)</German>
 	</TEXT>
 	<TEXT>
@@ -38,7 +38,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_CHAIRMAN</Tag>
-		<English>Elect the chairman of Communist International</English>
+		<English>Elect the chairman of the Communist International</English>
 		<German>Den Vorsitzenden der Kommunistischen Internationale w&#228;hlen</German>
 	</TEXT>	
 	<TEXT>
@@ -48,12 +48,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_CIVIL_SERVICE</Tag>
-		<English>U.N. Resolution A/RES/21725 A#3 12.423.5 (III/IIa/bis) "Universal Declaration of Regulation of Maintenance of Procedure on which all further Procedures for Establisment of Declarations, Acts, Resolutions etc. are henceforth to be based (see paragraphs 1.1, 1.2, 1.5-1.8, 1.11)" (Global Civic - Civil Service)</English>
+		<English>U.N. Resolution A/RES/21725 A#3 12.423.5 (III/IIa/bis) "Universal Declaration of Regulation of Maintenance of Procedure on which all further Procedures for Establishment of Declarations, Acts, Resolutions etc. are henceforth to be based (see paragraphs 1.1, 1.2, 1.5-1.8, 1.11)" (Global Civic - Civil Service)</English>
 		<German>U.N. Resolution A/RES/21725 A #3 $12 Abs. 423 Sec. 5 (III/IIa/bis) "Allgemeiner Erkl&#228;rung f&#252;r die Regulation der Aufrechterhaltung von Verfahren, von denen sich alle weiteren Verfahren f&#252;r die Einrichtung von Erkl&#228;rungn, Gesetzen, Resolutionen, usw. von nun an abzuleiten haben. (siehe &#167;1, &#167;2.1, &#167;2.5-2.8, &#167;2.11, &#167;381.1b)" (Globale Staatsform - &#214;ffentlicher Dienst)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_COLLECTIVISM</Tag>
-		<English>U.N. Resolution A/RES/207 A (III) "Declaration on State Control Policies enforcement" (Global Civic - Collectivism)</English>
+		<English>U.N. Resolution A/RES/207 A (III) "Declaration on State Control Policies Enforcement" (Global Civic - Collectivism)</English>
 		<German>U.N. Resolution A/RES/207 A (III) "Allgemeine Regulation von Zwangarbeitsverh&#228;ltnissen" (Globale Staatsform - Kollektivismus)</German>
 	</TEXT>
 	<TEXT>
@@ -78,12 +78,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_DICTATORSHIP</Tag>
-		<English>U.N. Resolution A/RES/2400 A (XXII) "International Covenant on Abolition of All Civil and Political Rights" (Global Civic - Dictatorship)</English>
+		<English>U.N. Resolution A/RES/2400 A (XXII) "International Covenant on the Abolition of All Civil and Political Rights" (Global Civic - Dictatorship)</English>
 		<German>U.N. Resolution A/RES/2400 A (XXII) "Internationales Abkommen zur Aufhebung der B&#252;rgerrechte" (Globale Staatsform - Diktatur)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_EMANCIPATION</Tag>
-		<English>U.N. Resolution A/RES/2106 A (XX) "International Convention on the Land Rights" (Global Civic - Tenant Farmers)</English>
+		<English>U.N. Resolution A/RES/2106 A (XX) "International Convention on Land Rights" (Global Civic - Tenant Farmers)</English>
 		<German>U.N. Resolution A/RES/2106 A (XX) "Internationales Abkommen zur Beseitigung aller Formen von Erzwungenen sozialen Ungleichheiten" (Globale Staatsform - Freie B&#252;rger)</German>
 	</TEXT>
 	<TEXT>
@@ -158,7 +158,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_PACIFISM</Tag>
-		<English>U.N. Resolution A/RES/36/55 "Declaration on the Elimination of All Forms of Agression Inherent in Religion or Belief" (Global Civic - Toleration)</English>
+		<English>U.N. Resolution A/RES/36/55 "Declaration on the Elimination of All Forms of Aggression Inherent in Religion or Belief" (Global Civic - Toleration)</English>
 		<German>U.N. Resolution (Globale Staatsform - Toleranz)</German>
 	</TEXT>
 	<TEXT>

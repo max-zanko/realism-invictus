@@ -13,7 +13,7 @@
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_ALLIANCES_HELP</Tag>
-		<English>Two civilizations can form a Military Alliance which works same as vanilla Defensive Pact, but can also be used offensively</English>
+		<English>Two civilizations can form a Military Alliance which works the same as a vanilla Defensive Pact, but can also be used offensively</English>
 		<German>Zwei Zivilisationen k&#246;nnen ein Milit&#228;rb&#252;ndnis bilden, das genauso funktioniert wie ein Standard-Verteidigungspakt, aber auch offensiv eingesetzt werden kann</German>
 	</TEXT>	
 	<TEXT>
@@ -93,7 +93,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_AHEAD_HELP</Tag>
-		<English>The cost of technologies will not be adjusted depending on in-game calendar date</English>
+		<English>The cost of technologies will not be adjusted depending on the in-game calendar date</English>
     <German>Die Kosten f&#252;r Technologien werden nicht abh&#228;ngig vom Kalenderdatum im Spiel angepasst</German>
 	</TEXT>
 	<TEXT>
@@ -153,7 +153,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_REBELLIONS_HELP</Tag>
-		<English>Under civic of Slavery and Serfdom, no hostile rebel units will spawn</English>
+		<English>Under the Slavery and Serfdom civics, no hostile rebel units will spawn</English>
     <German>Unter Sklaverei und Leibeigenschaft werden keine feindlichen Rebelleneinheiten erscheinen</German>
 	</TEXT>
 	<TEXT>
@@ -213,7 +213,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_PROTECT_VALUABLE_UNITS_HELP</Tag>
-		<English>Valuable units will be witheld from combat when they are badly damaged</English>
+		<English>Valuable units will be withheld from combat when they are badly damaged</English>
     <German>Wertvolle Einheiten werden werden vor dem Kampf zur&#252;ckgehalten, wenn sie stark besch&#228;digt sind</German>
 	</TEXT>
 	<TEXT>

@@ -145,6 +145,8 @@ Civ4BeyondSwordMods::Civ4BeyondSwordMods()
 	, m_bPediaAmphibModelOrderPatched(false) // MOD - RI - Pedia coastal model order
 	, m_bWallOutlinePatched(false) // MOD - RI - Wall Outline Smoothing
 	, m_bAqueductSourcePatched(false) // MOD - RI - Aqueduct Same Area
+	, m_bLSystemPlotJitterPatched(false) // MOD - RI - Farm growth jitter
+	, m_bLSystemCropAreaOffsetPatched(false) // MOD - RI - Farm growth offset
 {
 }
 
@@ -4679,6 +4681,10 @@ void Civ4BeyondSwordMods::patchPediaAmphibModelOrder()
 	     trace step and refused if a sample is under water or more than
 	     WALL_SMOOTH_MAX_DIP below the lower endpoint (river beds are carved into the
 	     heightmap), so the wall keeps following river banks and shores.
+	     No removal may leave a neighbouring convex corner (an outward tip) sharper than
+	     WALL_SMOOTH_MIN_CORNER_ANGLE degrees, and concave corners sharper than that are
+	     bridged with no depth cap (see wallTryRemove: the EXE's miter offset turns sharp
+	     corners into long spikes).
 	  2. Straightening: drop vertices turning less than WALL_SMOOTH_MIN_ANGLE degrees
 	     (reflex ones under rule 1; convex ones only within half a trace step of the
 	     chord), so leftover stair corners lose their posts.
@@ -4709,10 +4715,12 @@ static float g_fWallSmoothMinEdge = 0.0f;	// layout cells
 static float g_fWallSmoothMinIndentAngle = 0.0f;	// degrees
 static float g_fWallSmoothMaxIndentDepth = 0.0f;	// layout cells
 static float g_fWallSmoothMaxDip = 0.0f;	// world units
+static float g_fWallSmoothMinCornerAngle = 0.0f;	// degrees
 // Per-build land-check counters, logged by wallTraceHook.
 static int g_iWallRefusedWater = 0;
 static int g_iWallRefusedDip = 0;
 static float g_fWallDeepestDip = 0.0f;
+static int g_iWallRefusedSharp = 0;
 static int g_iWallSmoothLogs = 0;
 
 // Twice the signed area of a->b->c; > 0 = counter-clockwise turn at b.
@@ -4748,6 +4756,12 @@ static float wallTurnDeg(WallPt const& a, WallPt const& b, WallPt const& c)
 {
 	double const fDot = (b.x - a.x) * (c.x - b.x) + (b.y - a.y) * (c.y - b.y);
 	return (float)(atan2(fabs((double)wallCross(a, b, c)), fDot) * 57.29577951);
+}
+
+// Angle between the two edges meeting at b, in degrees (180 = straight on, 0 = reversal).
+static float wallCornerDeg(WallPt const& a, WallPt const& b, WallPt const& c)
+{
+	return 180.0f - wallTurnDeg(a, b, c);
 }
 
 // True if no other ring vertex lies in the triangle (i-1, i, i+1), boundary included.
@@ -4824,15 +4838,36 @@ static bool wallChordRefused(WallChordList const& aRefused, WallPt const& a, Wal
 	return false;
 }
 
-/*	Removes vertex i unless it is reflex and its chord fails the land check, in which case
-	the chord is remembered as refused. Convex removals stay within half a trace step of
-	the chord, so they never reach water and skip the check. */
+/*	Removes vertex i unless that would sharpen a neighbouring convex corner below
+	WALL_SMOOTH_MIN_CORNER_ANGLE, or it is reflex and its chord fails the land check; a
+	refused chord is remembered. The corner rule exists because the EXE then offsets every
+	vertex outward by WALL_OFFSET_AMOUNT / sin(corner / 2) (FUN_004aa030, a miter): a sharp
+	outward tip is flung far out and drags its two edges into a long spike. Only convex
+	neighbours are guarded: bridging a narrow notch passes through a transiently sharp
+	concave corner, which the next removal clears (concave corners still sharp at the end
+	are bridged by pass 1 with no depth cap). A neighbour already sharper than the limit
+	does not block (the stock trace only has 90/270 degree corners).
+	Convex removals stay within half a trace step of the chord, so they never reach water
+	and skip the land check. */
 static bool wallTryRemove(std::vector<WallPt>& ring, int i, float fOrient,
 	WallChordList& aRefused, float fSampleStep)
 {
 	int const n = (int)ring.size();
+	WallPt const& z = ring[(i + n - 2) % n];
 	WallPt const a = ring[(i + n - 1) % n];
 	WallPt const c = ring[(i + 1) % n];
+	WallPt const& d = ring[(i + 2) % n];
+	float const fPrevNew = wallCornerDeg(z, a, c);
+	float const fNextNew = wallCornerDeg(a, c, d);
+	if ((fPrevNew < g_fWallSmoothMinCornerAngle && fPrevNew < wallCornerDeg(z, a, ring[i]) &&
+			fOrient * wallCross(z, a, c) > 0.0f) ||
+		(fNextNew < g_fWallSmoothMinCornerAngle && fNextNew < wallCornerDeg(ring[i], c, d) &&
+			fOrient * wallCross(a, c, d) > 0.0f))
+	{
+		g_iWallRefusedSharp++;
+		aRefused.push_back(std::make_pair(a, c));
+		return false;
+	}
 	if (fOrient * wallCross(a, ring[i], c) < 0.0f && !wallChordOnLand(a, c, fSampleStep))
 	{
 		aRefused.push_back(std::make_pair(a, c));
@@ -4895,7 +4930,9 @@ static void wallSimplify(std::vector<WallPt>& ring, float fCell)
 			float const d = wallSegDist(b, a, c);
 			// Bridge shallow concave corners, and sharp ones (acute indents) up to the depth cap.
 			bool const bSharp = (180.0f - wallTurnDeg(a, b, c) < g_fWallSmoothMinIndentAngle);
-			if ((d <= fTol || (bSharp && d <= fIndentDepth)) && d < fBest &&
+			// Concave corners sharper than the minimum are bridged whatever their depth.
+			if ((d <= fTol || (bSharp && d <= fIndentDepth) ||
+				180.0f - wallTurnDeg(a, b, c) < g_fWallSmoothMinCornerAngle) && d < fBest &&
 				wallChordClear(ring, i) && !wallChordRefused(aRefused, a, c))
 			{
 				iBest = i;
@@ -4977,6 +5014,7 @@ static void __fastcall wallTraceHook(void* pBuilder, void* edxDummy, WallPolylin
 	g_iWallRefusedWater = 0;
 	g_iWallRefusedDip = 0;
 	g_fWallDeepestDip = 0.0f;
+	g_iWallRefusedSharp = 0;
 	wallSimplify(ring, 3.0f * fStep);
 	for (size_t i = 0; i < ring.size(); i++)
 		pOut->pBegin[i] = ring[i];
@@ -4985,10 +5023,16 @@ static void __fastcall wallTraceHook(void* pBuilder, void* edxDummy, WallPolylin
 	if (g_iWallSmoothLogs < 50)
 	{
 		g_iWallSmoothLogs++;
-		char szMsg[192];
+		int const nOut = (int)ring.size();
+		float fSharpest = 180.0f;
+		for (int i = 0; i < nOut; i++)
+			fSharpest = std::min(fSharpest,
+				wallCornerDeg(ring[(i + nOut - 1) % nOut], ring[i], ring[(i + 1) % nOut]));
+		char szMsg[256];
 		sprintf(szMsg, "WallOutlineSmoothing: %d -> %d corners (trace step %.3f);"
-			" refused %d water / %d dip, deepest dip %.2f", iCount - 1, (int)ring.size(), fStep,
-			g_iWallRefusedWater, g_iWallRefusedDip, g_fWallDeepestDip);
+			" refused %d water / %d dip / %d sharp, deepest dip %.2f, sharpest corner %.1f",
+			iCount - 1, nOut, fStep, g_iWallRefusedWater, g_iWallRefusedDip,
+			g_iWallRefusedSharp, g_fWallDeepestDip, fSharpest);
 		gDLL->logMsg("SelfMod.log", szMsg);
 	}
 }
@@ -5046,9 +5090,9 @@ public:
 			FlushInstructionCache(GetCurrentProcess(), pCall, 5);
 			sprintf(szMsg, "WallOutlinePatch: CALL at 0x%p -> wallTraceHook (tracer 0x%p);"
 				" tolerance %.2f, min angle %.1f, min edge %.2f, indent angle %.1f / depth %.2f,"
-				" max dip %.2f", pCall, pTarget, g_fWallSmoothTolerance, g_fWallSmoothMinAngle,
-				g_fWallSmoothMinEdge, g_fWallSmoothMinIndentAngle, g_fWallSmoothMaxIndentDepth,
-				g_fWallSmoothMaxDip);
+				" max dip %.2f, min corner %.1f", pCall, pTarget, g_fWallSmoothTolerance,
+				g_fWallSmoothMinAngle, g_fWallSmoothMinEdge, g_fWallSmoothMinIndentAngle,
+				g_fWallSmoothMaxIndentDepth, g_fWallSmoothMaxDip, g_fWallSmoothMinCornerAngle);
 			gDLL->logMsg("SelfMod.log", szMsg);
 			return;
 		}
@@ -5071,6 +5115,7 @@ void Civ4BeyondSwordMods::patchWallOutline()
 	g_fWallSmoothMinIndentAngle = GC.getDefineFLOAT("WALL_SMOOTH_MIN_INDENT_ANGLE");
 	g_fWallSmoothMaxIndentDepth = GC.getDefineFLOAT("WALL_SMOOTH_MAX_INDENT_DEPTH");
 	g_fWallSmoothMaxDip = GC.getDefineFLOAT("WALL_SMOOTH_MAX_DIP");
+	g_fWallSmoothMinCornerAngle = GC.getDefineFLOAT("WALL_SMOOTH_MIN_CORNER_ANGLE");
 	if (g_fWallSmoothTolerance <= 0.0f)
 	{
 		gDLL->logMsg("SelfMod.log", "WallOutlinePatch: WALL_SMOOTH_TOLERANCE <= 0; not installed");
@@ -5216,6 +5261,279 @@ void Civ4BeyondSwordMods::patchAqueductSource()
 	patch.apply();
 }
 // MOD - END - RI - Aqueduct Same Area
+
+// MOD - START - RI - Farm growth jitter
+/*	The plot LSystem fills a goal's crop budget from a priority heap. The plot priority
+	function (V1 FUN_00492290) scores a node as
+	  1/d + fPriorityBoost + rand01 * 0.0001
+	with d its (corner-blended) distance from the plot origin, so the random term only
+	breaks exact distance ties: partly grown farms grow in regular rings. The 0.0001 is a
+	float constant shared by 18 instructions, so repoint only this FMUL's operand at our own
+	float, set from LSYSTEM_PLOT_PRIORITY_JITTER. Uniform [0, J) jitter of ~0.02 mixes the
+	outer rings (1/d gaps ~0.01 there) while keeping the inner ones ordered; a full budget
+	still fills every cell. Applies to every plot LSystem; city layouts use another function.
+	  C7 44 24 0C 6F 12 83 3A   MOV  [ESP+0xC], 0.001f
+	  D8 0D <abs32>             FMUL float [<0.0001f>]   <- operand at +10
+	  D9 5C 24 14               FSTP [ESP+0x14] */
+static float g_fLSystemPlotJitter = 0.0001f;
+
+namespace
+{
+class LSystemPlotJitterPatch : RuntimePatch
+{
+public:
+	explicit LSystemPlotJitterPatch(float fJitter) : m_fJitter(fJitter) {}
+
+	void apply() // override
+	{
+		// Per EXE variant: { MOV site, address of the shared 0.0001f constant }.
+		static const struct { DWORD site, constant; } aVariants[] = {
+			{ 0x004922E6, 0x00B169B0 },   // V1 (GoG / non-Steam 3.19)
+			{ 0x00492506, 0x00AD0FF8 } }; // V2 (Steam)
+		static const byte aPrefix[] = { 0xC7, 0x44, 0x24, 0x0C, 0x6F, 0x12, 0x83, 0x3A, 0xD8, 0x0D };
+		static const byte aSuffix[] = { 0xD9, 0x5C, 0x24, 0x14 };
+		char szMsg[160];
+		for (int i = 0; i < (int)(sizeof(aVariants) / sizeof(aVariants[0])); i++)
+		{
+			byte* const pSite = reinterpret_cast<byte*>(aVariants[i].site);
+			if (!isReadableMem(pSite, 18)
+					|| !matchBytes(pSite, aPrefix, NULL, ARRAYSIZE(aPrefix))
+					|| *reinterpret_cast<DWORD*>(pSite + 10) != aVariants[i].constant
+					|| !matchBytes(pSite + 14, aSuffix, NULL, ARRAYSIZE(aSuffix)))
+				continue;
+			float const* pConst = reinterpret_cast<float const*>(aVariants[i].constant);
+			if (!isReadableMem(pConst, sizeof(float)) || *pConst < 0.00009f || *pConst > 0.00011f)
+				continue;
+			if (!unprotectPage(pSite + 10, 4))
+			{
+				gDLL->logMsg("SelfMod.log", "LSystemPlotJitterPatch: unprotectPage FAILED");
+				return;
+			}
+			g_fLSystemPlotJitter = m_fJitter;
+			*reinterpret_cast<float**>(pSite + 10) = &g_fLSystemPlotJitter;
+			FlushInstructionCache(GetCurrentProcess(), pSite + 10, 4);
+			sprintf(szMsg, "LSystemPlotJitterPatch: V%d FMUL at 0x%p -> jitter %.4f", i + 1, pSite + 8, m_fJitter);
+			gDLL->logMsg("SelfMod.log", szMsg);
+			return;
+		}
+		gDLL->logMsg("SelfMod.log", "LSystemPlotJitterPatch: no matching variant; skipped");
+	}
+
+private:
+	float m_fJitter;
+};
+} // (end of unnamed namespace)
+
+void Civ4BeyondSwordMods::patchLSystemPlotJitter()
+{
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
+	if (m_bLSystemPlotJitterPatched)
+		return;
+	m_bLSystemPlotJitterPatched = true;
+	// <= 0 or a missing define (reads 0) keeps the engine's own tie-break jitter
+	float const fJitter = GC.getDefineFLOAT("LSYSTEM_PLOT_PRIORITY_JITTER");
+	if (fJitter <= 0.0f)
+		return;
+	LSystemPlotJitterPatch patch(fJitter);
+	patch.apply();
+}
+// MOD - END - RI - Farm growth jitter
+
+// MOD - START - RI - Farm growth offset
+/*	The plot LSystem's doLayout (V1 FUN_00491880) sums a crop budget over the plot's goals:
+	a goal's iCropArea if non-zero, else (sum of the plot's yields) x iCropAreaMultiplier.
+	The product is linear in yield, so a farm cannot start as just the farmhouse and still
+	fill the square at the same yield. This turns the product into
+	  max(0, yield x multiplier - LSYSTEM_CROP_AREA_OFFSET)
+	for every multiplier goal (farms; corn's x120/x6 goals lose the same constant).
+	V1 code around the site (sum loop, then the multiply and the add into the budget):
+	  00491c77 33 FF              XOR  EDI,EDI
+	  00491c79 FF 15 [A]          CALL [CvGlobals::getInstance]
+	  00491c7f 8B C8              MOV  ECX,EAX
+	  00491c81 FF 15 [B]          CALL [CvGlobals::getNUM_YIELD_TYPES]
+	  00491c87 85 C0              TEST EAX,EAX
+	  00491c89 7E 29              JLE  00491cb4
+	  00491c8b EB 03              JMP  00491c90       ; + 3 padding bytes
+	  00491c90 8B 8D 20 01 00 00  MOV  ECX,[EBP+0x120] ; loop head (plot)
+	  00491c96 56                 PUSH ESI
+	  00491c97 FF 15 [C]          CALL [CvPlot::getYield]
+	  00491c9d 03 F8              ADD  EDI,EAX
+	  00491c9f 83 C6 01           ADD  ESI,1
+	  00491ca2 FF 15 [A]          CALL [CvGlobals::getInstance]
+	  00491ca8 8B C8              MOV  ECX,EAX
+	  00491caa FF 15 [B]          CALL [getNUM_YIELD_TYPES]   <- site, JMP cave + NOP
+	  00491cb0 3B F0              CMP  ESI,EAX
+	  00491cb2 7C DC              JL   00491c90
+	  00491cb4 0F AF FB           IMUL EDI,EBX                 ; EBX = multiplier
+	  00491cb7 01 7C 24 24        ADD  [ESP+0x24],EDI          ; budget += product
+	The IMUL is only 3 bytes and 00491cb7 is a jump target, so the hook replaces the last
+	loop-condition CALL instead and the cave redoes CMP/JL/IMUL before the offset. 00491cb4
+	stays intact for the JLE path (no yield types, never taken). Cave (32 bytes):
+	  FF 15 [B]        CALL [getNUM_YIELD_TYPES]   ; ECX already the CvGlobals instance
+	  3B F0            CMP  ESI,EAX
+	  0F 8C rel32      JL   loop head
+	  0F AF FB         IMUL EDI,EBX
+	  81 EF imm32      SUB  EDI,offset
+	  7D 02            JGE  +2
+	  33 FF            XOR  EDI,EDI
+	  E9 rel32         JMP  00491cb7
+	EAX keeps the original call's result, as in the unpatched flow. The V2 (Steam) address
+	is unknown, so the pattern is searched for in a window around the V1 function; the
+	import slots are wildcards, checked for consistency between the two calls of each. */
+namespace
+{
+class LSystemCropAreaOffsetPatch : RuntimePatch
+{
+public:
+	explicit LSystemCropAreaOffsetPatch(int iOffset) : m_iOffset(iOffset) {}
+
+	void apply() // override
+	{
+		static const byte aPattern[] = {
+			0x33, 0xFF,                         //  0 XOR EDI,EDI
+			0xFF, 0x15, 0x00, 0x00, 0x00, 0x00, //  2 CALL [A]
+			0x8B, 0xC8,                         //  8 MOV ECX,EAX
+			0xFF, 0x15, 0x00, 0x00, 0x00, 0x00, // 10 CALL [B]
+			0x85, 0xC0,                         // 16 TEST EAX,EAX
+			0x7E, 0x29,                         // 18 JLE +0x29
+			0xEB, 0x03,                         // 20 JMP +3
+			0x00, 0x00, 0x00,                   // 22 padding
+			0x8B, 0x8D, 0x20, 0x01, 0x00, 0x00, // 25 MOV ECX,[EBP+0x120]   <- loop head
+			0x56,                               // 31 PUSH ESI
+			0xFF, 0x15, 0x00, 0x00, 0x00, 0x00, // 32 CALL [CvPlot::getYield]
+			0x03, 0xF8,                         // 38 ADD EDI,EAX
+			0x83, 0xC6, 0x01,                   // 40 ADD ESI,1
+			0xFF, 0x15, 0x00, 0x00, 0x00, 0x00, // 43 CALL [A]
+			0x8B, 0xC8,                         // 49 MOV ECX,EAX
+			0xFF, 0x15, 0x00, 0x00, 0x00, 0x00, // 51 CALL [B]              <- site
+			0x3B, 0xF0,                         // 57 CMP ESI,EAX
+			0x7C, 0xDC,                         // 59 JL loop head
+			0x0F, 0xAF, 0xFB,                   // 61 IMUL EDI,EBX
+			0x01, 0x7C, 0x24, 0x24              // 64 ADD [ESP+0x24],EDI    <- return
+		};
+		static const byte aMask[] = {
+			0xFF, 0xFF,
+			0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF,
+			0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF,
+			0xFF, 0xFF,
+			0xFF, 0xFF,
+			0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+			0xFF,
+			0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF,
+			0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF,
+			0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF,
+			0xFF, 0xFF,
+			0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF, 0xFF, 0xFF
+		};
+		int const n = ARRAYSIZE(aPattern);
+		int const iLoopHead = 25;
+		int const iSite = 51;
+		int const iReturn = 64;
+		// V1 site is 0x00491CAA; V2's jitter site sits 0x220 higher, so search both sides.
+		DWORD const dwWindowStart = 0x00491000;
+		DWORD const dwWindowEnd = 0x00493000;
+		char szMsg[256];
+		if (!isReadableMem(reinterpret_cast<void const*>(dwWindowStart), dwWindowEnd - dwWindowStart))
+		{
+			gDLL->logMsg("SelfMod.log", "LSystemCropAreaOffsetPatch: search window unreadable; skipped");
+			return;
+		}
+		byte* pFound = NULL;
+		int iHits = 0;
+		for (DWORD dw = dwWindowStart; dw + n <= dwWindowEnd; dw++)
+		{
+			byte* const p = reinterpret_cast<byte*>(dw);
+			if (!matchBytes(p, aPattern, aMask, n))
+				continue;
+			// both getInstance calls and both getNUM_YIELD_TYPES calls must use the same slot
+			if (*reinterpret_cast<DWORD*>(p + 4) != *reinterpret_cast<DWORD*>(p + 45) ||
+				*reinterpret_cast<DWORD*>(p + 12) != *reinterpret_cast<DWORD*>(p + 53))
+			{
+				continue;
+			}
+			pFound = p;
+			iHits++;
+		}
+		if (iHits != 1)
+		{
+			sprintf(szMsg, "LSystemCropAreaOffsetPatch: %d pattern matches (need 1); skipped", iHits);
+			gDLL->logMsg("SelfMod.log", szMsg);
+			return;
+		}
+		byte* const pSite = pFound + iSite;
+		byte* const pLoopHead = pFound + iLoopHead;
+		byte* const pReturn = pFound + iReturn;
+		DWORD const dwSlot = *reinterpret_cast<DWORD*>(pSite + 2);
+		byte* const pCave = reinterpret_cast<byte*>(
+			VirtualAlloc(NULL, 64, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
+		if (pCave == NULL)
+		{
+			gDLL->logMsg("SelfMod.log", "LSystemCropAreaOffsetPatch: VirtualAlloc FAILED");
+			return;
+		}
+		int ic = 0;
+		pCave[ic++] = 0xFF; pCave[ic++] = 0x15;								// CALL [slot]
+		*reinterpret_cast<DWORD*>(pCave + ic) = dwSlot;
+		ic += 4;
+		pCave[ic++] = 0x3B; pCave[ic++] = 0xF0;								// CMP ESI,EAX
+		pCave[ic++] = 0x0F; pCave[ic++] = 0x8C;								// JL loop head
+		*reinterpret_cast<INT32*>(pCave + ic) = static_cast<INT32>(pLoopHead - (pCave + ic + 4));
+		ic += 4;
+		pCave[ic++] = 0x0F; pCave[ic++] = 0xAF; pCave[ic++] = 0xFB;			// IMUL EDI,EBX
+		pCave[ic++] = 0x81; pCave[ic++] = 0xEF;								// SUB EDI,offset
+		*reinterpret_cast<INT32*>(pCave + ic) = static_cast<INT32>(m_iOffset);
+		ic += 4;
+		pCave[ic++] = 0x7D; pCave[ic++] = 0x02;								// JGE +2
+		pCave[ic++] = 0x33; pCave[ic++] = 0xFF;								// XOR EDI,EDI
+		pCave[ic++] = 0xE9;													// JMP return
+		*reinterpret_cast<INT32*>(pCave + ic) = static_cast<INT32>(pReturn - (pCave + ic + 4));
+		ic += 4;
+		// ic == 32
+		if (!unprotectPage(pSite, 6))
+		{
+			gDLL->logMsg("SelfMod.log", "LSystemCropAreaOffsetPatch: unprotectPage FAILED");
+			VirtualFree(pCave, 0, MEM_RELEASE);
+			return;
+		}
+		pSite[0] = 0xE9;
+		*reinterpret_cast<INT32*>(pSite + 1) = static_cast<INT32>(pCave - (pSite + 5));
+		pSite[5] = 0x90;
+		FlushInstructionCache(GetCurrentProcess(), pSite, 6);
+		sprintf(szMsg, "LSystemCropAreaOffsetPatch: CALL at 0x%p -> cave 0x%p, offset %d", pSite, pCave, m_iOffset);
+		gDLL->logMsg("SelfMod.log", szMsg);
+	}
+
+private:
+	int m_iOffset;
+};
+} // (end of unnamed namespace)
+
+void Civ4BeyondSwordMods::patchLSystemCropAreaOffset()
+{
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
+	if (m_bLSystemCropAreaOffsetPatched)
+		return;
+	m_bLSystemCropAreaOffsetPatched = true;
+	// <= 0 or a missing define (reads 0) keeps the engine's linear budget
+	int const iOffset = GC.getDefineINT("LSYSTEM_CROP_AREA_OFFSET");
+	if (iOffset <= 0)
+		return;
+	LSystemCropAreaOffsetPatch patch(iOffset);
+	patch.apply();
+}
+// MOD - END - RI - Farm growth offset
 
 
 void Civ4BeyondSwordMods::patchFlagArtKey()

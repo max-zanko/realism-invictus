@@ -9,7 +9,7 @@
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_INTERFACE_1</Tag>
-		<English>Ever forget to build that Barracks?  [ALT +M] -OR- [ALT + CTRL + R] will allow you to set up reminders so you don't forget again!</English>
+		<English>Ever forget to build that Barracks?  [ALT + M] -OR- [ALT + CTRL + R] will allow you to set up reminders so you don't forget again!</English>
 		<German>Mit den Tastenkombinationen [ALT + M] oder [STRG + ALT + R] lassen sich Erinnerungen verfassen, die nach einer festgelegten Anzahl Runden wieder erscheinen.</German>
 	</TEXT>
 	<TEXT>
@@ -64,7 +64,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_6</Tag>
-		<English>Free Market civic works best if there are many civilizations to sign open borders with; conversely, Protectionism does not require any trading partners.</English>
+		<English>The Free Market civic works best if there are many civilizations to sign open borders with; conversely, Protectionism does not require any trading partners.</English>
 		<German>Bevor Technolgien erforscht werden, die die F&#228;higkeiten der Bautrupps erweitern, sollte zun&#228;chst das Umland erkundet werden, um die dort verf&#252;gbaren Ressourcen m&#246;glichst schnell erschlie&#223;en und nutzen zu k&#246;nnen.</German>
 	</TEXT>
 	<TEXT>
@@ -84,7 +84,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_10</Tag>
-		<English>If you have two or more cities on a landmass different from your where your capital is, you start paying additional "colonial" maintenance costs for those cities.</English>
+		<English>If you have two or more cities on a landmass other than the one your capital is on, you start paying additional "colonial" maintenance costs for those cities.</English>
 		<German>Wenn Sie zwei oder mehr St&#228;dte auf einem anderen Landgebiet als dem Ihrer Hauptstadt besitzen, m&#252;ssen Sie f&#252;r diese St&#228;dte zus&#228;tzliche "Kolonial"-Unterhaltskosten zahlen.</German>
 	</TEXT>
 	<TEXT>
@@ -99,7 +99,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_13</Tag>
-		<English>Fertile soils are especially important to France (plains), Ethiopia (grassland), Carthage (grassland) and Dravida (both type). These civs can cultivate important luxury resources on fertile soil plots.</English>
+		<English>Fertile soils are especially important to France (plains), Ethiopia (grassland), Carthage (grassland) and Dravida (both types). These civs can cultivate important luxury resources on fertile soil plots.</English>
 		<German>Zwischen &#228;hnlichen Zivilisationen sollten Handelsverbindungen gekn&#252;pft werden, um einen Diplomatiemalus zu vermeiden.</German>
 	</TEXT>
 	<TEXT>
@@ -109,7 +109,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_15</Tag>
-		<English>Strength of rebel slaves and serfs is determined by the strength of irregular units currently available to you.</English>
+		<English>The strength of rebel slaves and serfs is determined by the strength of irregular units currently available to you.</English>
 		<German>Marineeinheiten sollten in der N&#228;he von Meeres-Ressourcen stationiert und mit dem Auftrag "Seepatrouille" versehen werden, um diese zu verteidigen.</German>
 	</TEXT>
 	<TEXT>
@@ -174,7 +174,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_6</Tag>
-		<English>Bear in mind that stack aid bonus is decided not on the numbers of units present, but on their relative base strength. One str 6 swordsman will provide as much aid as three str 2 warriors.</English>
+		<English>Bear in mind that the stack aid bonus is decided not on the numbers of units present, but on their relative base strength. One str 6 swordsman will provide as much aid as three str 2 warriors.</English>
 		<German>Achten Sie auf eine ausgewogene Forschung. Investieren Sie zu viel Zeit in ein bestimmtes Forschungsprojekt, vernachl&#228;ssigen Sie unweigerlich die Erforschung preiswerterer oder &#228;lterer Technologien.</German>
 	</TEXT>
 	<TEXT>
@@ -234,7 +234,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_18</Tag>
-		<English>Each religion except for Solar Cult also has a unique unit associated with it - for example, Judaism has diaspora merchants, that will help you earn that extra cash.</English>
+		<English>Each religion except for Solar Cult also has a unique unit associated with it - for example, Judaism has diaspora merchants, who will help you earn that extra cash.</English>
 		<German>Sollten Sie die Chance haben, eine H&#252;tten-Modernisierung zu pl&#252;ndern, nutzen Sie sie! Schlie&#223;lich sparen Sie sich dadurch eine Menge Zeit f&#252;r die Modernisierung. Und das erbeutete Gold kann sich auch sehen lassen!</German>
 	</TEXT>
 	<TEXT>
@@ -349,7 +349,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_41</Tag>
-		<English>Under Secular State you can construct religious communities, they allow the construction of representatives that can spread religion! Note that the ability to construct communities comes later in the tech tree than the civic itself.</English>
+		<English>Under Secular State you can construct religious communities; they allow the construction of representatives that can spread religion! Note that the ability to construct communities comes later in the tech tree than the civic itself.</English>
 		<German>Weltwunder haben einzigartige Vorteile und inspirieren Ihre Untertanen. Aus diesem Grund bringen St&#228;dte, in denen Sie Weltwunder oder Nationale Wunder errichten, mehr Gro&#223;e Pers&#246;nlichkeiten hervor.</German>
 	</TEXT>
 	<TEXT>
@@ -369,7 +369,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_1</Tag>
-		<English>Each time you advance to a next art era, you get a +10% bonus to all generated culture and unlock 5 new Great Works to be constructed by your Great Artists.</English>
+		<English>Each time you advance to the next art era, you get a +10% bonus to all generated culture and unlock 5 new Great Works to be constructed by your Great Artists.</English>
 		<German>Drehen Sie das Mausrad, um zu zoomen.</German>
 	</TEXT>
 	<TEXT>
@@ -389,7 +389,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_5</Tag>
-		<English>Many siege units in Realism Invictus cannot attack directly; instead, they use ranged bombardment ability to damage nearby enemy units. When attacked, however, they may defend normally.</English>
+		<English>Many siege units in Realism Invictus cannot attack directly; instead, they use a ranged bombardment ability to damage nearby enemy units. When attacked, however, they may defend normally.</English>
 		<German>Dr&#252;cken Sie [STRG + PFEIL LINKS] oder [STRG + RECHTS], um die Kamera in 45-Grad-Schritten zu drehen.</German>
 	</TEXT>
 	<TEXT>
@@ -409,12 +409,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_9</Tag>
-		<English>Don't fear to lag behind in techs for some time - with Tech Transfer and some friendly advanced civs, you can catch up pretty quickly.</English>
+		<English>Don't be afraid to lag behind in techs for some time - with Tech Transfer and some friendly advanced civs, you can catch up pretty quickly.</English>
 		<German>Haben Sie mehrere Einheiten ausgew&#228;hlt, k&#246;nnen Sie der gesamten Gruppe Befehle erteilen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_10</Tag>
-		<English>Ranged cavalry is ideal for raiding enemy territory; it is also very good for picking off enemy units from a large stack in field.</English>
+		<English>Ranged cavalry is ideal for raiding enemy territory; it is also very good for picking off enemy units from a large stack in the field.</English>
 		<German>Nach einem Rechtsklick auf ein Transportschiff gehen die Einheiten automatisch an Bord.</German>
 	</TEXT>
 	<TEXT>
@@ -429,7 +429,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_13</Tag>
-		<English>Railroads increase productiveness of some improvements.</English>
+		<English>Railroads increase the productiveness of some improvements.</English>
 		<German>Dr&#252;cken Sie [DRUCK], um einen Screenshot zu machen und unter "Civ4\Screenshots" zu speichern.</German>
 	</TEXT>
 	<TEXT>
@@ -459,7 +459,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_19</Tag>
-		<English>Adopting Theocracy requires you have a state religion and prevents from switching out of it while you run Theocracy. This includes disabling switching to civics that would cause you to lose your state religion.</English>
+		<English>Adopting Theocracy requires that you have a state religion and prevents you from switching out of it while you run Theocracy. This includes disabling switching to civics that would cause you to lose your state religion.</English>
 		<German>Die Einf&#252;hrung einer Theokratie erfordert eine Staatsreligion und verhindert, dass diese w&#228;hrend der Laufzeit der Theokratie gewechselt werden kann. Dies schlie&#223;t auch die Deaktivierung des Wechsels zu Staatsformen ein, die zum Verlust der Staatsreligion f&#252;hren w&#252;rden.</German>
 	</TEXT>
 	<TEXT>
@@ -469,7 +469,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_21</Tag>
-		<English>"Avoid growth" button in the city screen prevents a population increase even with surplus food, and as such can be used to preempt unhappiness. Learn to make good use of it! There are also some new buttons that can limit city growth to prevent it becoming unhappy or unhealthy.</English>
+		<English>The "Avoid growth" button in the city screen prevents a population increase even with surplus food, and as such can be used to preempt unhappiness. Learn to make good use of it! There are also some new buttons that can limit city growth to prevent it from becoming unhappy or unhealthy.</English>
 		<German>Dr&#252;cken Sie im Stadt-Bildschirm [STRG + Zahl], um die Produktionsliste zu speichern. Dr&#252;cken Sie in einer beliebigen anderen Stadt die gew&#252;nschte Zifferntaste, wenn Sie die Produktionsliste laden m&#246;chten.</German>
 	</TEXT>
 	<TEXT>
@@ -479,7 +479,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_23</Tag>
-		<English>Slave farms when running slavery civic initially produce more food than regular ones, but they don't benefit from techs and so will grow obsolete over time.</English>
+		<English>Slave farms, when running the Slavery civic, initially produce more food than regular ones, but they don't benefit from techs and so will grow obsolete over time.</English>
 		<German>Im Stadt-Bildschirm k&#246;nnen Sie mit [PFEIL LINKS] und [PFEIL RECHTS] durch Ihre St&#228;dte schalten.</German>
 	</TEXT>
 	<TEXT>
@@ -504,7 +504,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_28</Tag>
-		<English>Did you know that you can get detailed rundown of the factors influencing your epidemic chances in a particular city from a drop-down tooltip when hovering your pointer over the epidemic rate?</English>
+		<English>Did you know that you can get a detailed rundown of the factors influencing your epidemic chances in a particular city from a drop-down tooltip when hovering your pointer over the epidemic rate?</English>
 		<German>Blenden Sie das Gel&#228;nderaster mit [STRG + T] ein/aus.</German>
 	</TEXT>
 	<TEXT>
@@ -514,7 +514,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_30</Tag>
-		<English>Missionaries for early religions require later techs to be constructed. This means that they will likely not be available to you immediately after you founded that religion.</English>
+		<English>Missionaries for early religions require later techs to be constructed. This means that they will likely not be available to you immediately after you found that religion.</English>
 		<German>Dr&#252;cken Sie [PAUSE], um den Runden-Timer anzuhalten.</German>
 	</TEXT>
 	<TEXT>

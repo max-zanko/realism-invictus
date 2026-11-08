@@ -1145,6 +1145,7 @@ public:
 	void setFeatAccomplished(FeatTypes eIndex, bool bNewValue);																	// Exposed to Python
 
 	DllExport bool isOption(PlayerOptionTypes eIndex) const;																		// Exposed to Python
+	bool isHumanOption(PlayerOptionTypes eIndex) const; // MOD - RI - Autoplay Ignores Player Options
 	DllExport void setOption(PlayerOptionTypes eIndex, bool bNewValue);													// Exposed to Python
 
 	bool isLoyalMember(VoteSourceTypes eVoteSource) const;																		// Exposed to Python

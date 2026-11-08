@@ -4986,6 +4986,10 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType>
+					<BuildingType>BUILDING_CHINESE_PREFECTURE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_CHINESE_PROVINCIAL_GOVERNMENT</BuildingClassType>
 					<BuildingType>BUILDING_CHINESE_PROVINCIAL_GOVERNMENT</BuildingType>
 				</Building>
 				<Building>
@@ -19611,11 +19615,11 @@
 				</Unit>				
 				<Unit>
 					<UnitClassType>UNITCLASS_AXEMAN</UnitClassType>
-					<UnitType>UNIT_AXEMAN_CHINA</UnitType>
+					<UnitType>UNIT_AXEMAN_SOUTH_CHINA</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_SWORDSMAN</UnitClassType>
-					<UnitType>UNIT_SWORDSMAN_CHINA</UnitType>
+					<UnitType>UNIT_SWORDSMAN_SOUTH_CHINA</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_LATE_SWORDSMAN</UnitClassType>
@@ -19631,7 +19635,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_MILITIA</UnitClassType>
-					<UnitType>UNIT_MILITIA_ASIAN</UnitType>
+					<UnitType>UNIT_MILITIA_SOUTH_CHINA</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_SPEARMAN</UnitClassType>
@@ -19679,7 +19683,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_CUIRASSIER</UnitClassType>
-					<UnitType>UNIT_CUIRASSIER_CHINA</UnitType>
+					<UnitType>UNIT_CUIRASSIER_SOUTH_CHINA</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_HORSEMAN</UnitClassType>
@@ -19787,7 +19791,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_MUSKETMAN</UnitClassType>
-					<UnitType>UNIT_MUSKETMAN_CHINA</UnitType>
+					<UnitType>UNIT_MUSKETMAN_SOUTH_CHINA</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_FUSILIER</UnitClassType>

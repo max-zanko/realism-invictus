@@ -604,7 +604,7 @@ bool CvUnitAI::AI_follow(bool bFirst)
 	{
 		//if (canPillage(plot()))
 		// MOD - START - RI - Prudent Fort Pillage
-		if (canPillage(plot()) && !AI_isFortWorthHolding(plot()))
+		if (canPillage(plot()) && !AI_isFortWorthHolding(plot()) && !AI_isImprovementWorthSparing(plot(), plot()->getImprovementType())) // MOD - RI - Spare Unique Improvements
 		// MOD - END - RI - Prudent Fort Pillage
 		{
 			getGroup()->pushMission(MISSION_PILLAGE);
@@ -1169,7 +1169,7 @@ bool CvUnitAI::AI_bestCityBuild(CvCity* pCity, CvPlot** ppBestPlot, BuildTypes* 
 			if (pLoopPlot && pLoopPlot != pIgnorePlot && pLoopPlot->getWorkingCity() == pCity && AI_plotValid(pLoopPlot)) // K-Mod
 			{
 				if (pLoopPlot->getImprovementType() == NO_IMPROVEMENT ||
-					!GET_PLAYER(getOwnerINLINE()).isOption(PLAYEROPTION_SAFE_AUTOMATION) ||
+					!GET_PLAYER(getOwnerINLINE()).isHumanOption(PLAYEROPTION_SAFE_AUTOMATION) || // MOD - RI - Autoplay Ignores Player Options
 					pLoopPlot->getImprovementType() == GC.getDefineINT("RUINS_IMPROVEMENT"))
 				{
 					int iValue = pCity->AI_getBestBuildValue(iI);
@@ -2200,6 +2200,13 @@ void CvUnitAI::AI_workerMove()
 			return;
 		}
 	}
+
+	// MOD - START - RI - Improvement Adjacency Yields
+	if (pCity != NULL && AI_improveCityFringe(pCity))
+	{
+		return;
+	}
+	// MOD - END - RI - Improvement Adjacency Yields
 
 	if (bCanRoute)
 	{
@@ -3728,7 +3735,7 @@ void CvUnitAI::AI_attackCityMove()
 					{
 						//if (isEnemy(plot()->getTeam()) && canPillage(plot()))
 						// MOD - START - RI - Prudent Fort Pillage
-						if (isEnemy(plot()->getTeam()) && canPillage(plot()) && !AI_isFortWorthHolding(plot()))
+						if (isEnemy(plot()->getTeam()) && canPillage(plot()) && !AI_isFortWorthHolding(plot()) && !AI_isImprovementWorthSparing(plot(), plot()->getImprovementType())) // MOD - RI - Spare Unique Improvements
 						// MOD - END - RI - Prudent Fort Pillage
 						{
 							getGroup()->pushMission(MISSION_PILLAGE, -1, -1, 0, false, false, MISSIONAI_PILLAGE, plot());
@@ -4001,7 +4008,7 @@ void CvUnitAI::AI_attackCityMove()
 	if (getGroup()->AI_getMissionAIType() == MISSIONAI_PILLAGE)
 	{
 		CvPlot* pMissionPlot = getGroup()->AI_getMissionAIPlot();
-		if (pMissionPlot && canPillage(pMissionPlot) && isEnemy(pMissionPlot->getTeam(), pMissionPlot))
+		if (pMissionPlot && canPillage(pMissionPlot) && isEnemy(pMissionPlot->getTeam(), pMissionPlot) && !AI_isImprovementWorthSparing(pMissionPlot, pMissionPlot->getImprovementType())) // MOD - RI - Spare Unique Improvements
 		{
 			if (atPlot(pMissionPlot))
 			{
@@ -6939,6 +6946,12 @@ bool CvUnitAI::AI_greatPersonMove()
 		{
 			if (plot()->isCity() && plot()->getOwnerINLINE() == getOwnerINLINE())
 			{
+				// MOD - START - RI - Great Person Evacuation
+				if (AI_greatPersonEscape())
+				{
+					return true;
+				}
+				// MOD - END - RI - Great Person Evacuation
 				getGroup()->pushMission(MISSION_SKIP);
 				return true;
 			}
@@ -7438,9 +7451,80 @@ bool CvUnitAI::AI_greatPersonMove()
 //	FAssert(iScoreThreshold > 0);
 //  Assert disabled as it would harmlessly trigger on slaves all the time 
 	if (gUnitLogLevel > 2) logBBAI("    %S chooses 'wait' with their %S (value: %d, dead time: %d)", GET_PLAYER(getOwnerINLINE()).getCivilizationDescription(0), getName(0).GetCString(), iScoreThreshold, GC.getGameINLINE().getGameTurn() - getGameTurnCreated());
+	// MOD - START - RI - Great Person Evacuation
+	if (AI_greatPersonEscape())
+	{
+		return true;
+	}
+	// MOD - END - RI - Great Person Evacuation
 	return false;
 }
 // K-Mod end
+
+// MOD - START - RI - Great Person Evacuation
+// A great person kept for later in one of our cities: if enemies can reach the city and its defences are
+// already damaged (a real siege, not a lone raider), move to a safe city. If none is reachable, use the
+// great person on the spot rather than lose it with the city.
+bool CvUnitAI::AI_greatPersonEscape()
+{
+	if (m_pUnitInfo->getWorkRate() > 0 || alwaysInvisible()) // slaves; great spies can't be attacked
+	{
+		return false;
+	}
+
+	CvCity* pCity = plot()->getPlotCity();
+	if (pCity == NULL || pCity->getOwnerINLINE() != getOwnerINLINE())
+	{
+		return false;
+	}
+
+	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	if (pCity->getDefenseDamage() <= 0 || kOwner.AI_getPlotDanger(plot()) <= 0)
+	{
+		return false;
+	}
+
+	// Evacuate: the closest other city of ours with no danger, reached by a path that avoids danger
+	CvPlot* pBestPlot = NULL;
+	int iShortestPath = MAX_INT;
+	int iLoop;
+	for (CvCity* pLoopCity = kOwner.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoop))
+	{
+		if (pLoopCity == pCity || !AI_plotValid(pLoopCity->plot()))
+		{
+			continue;
+		}
+		if (kOwner.AI_getPlotDanger(pLoopCity->plot()) > 0)
+		{
+			continue;
+		}
+		int iPathTurns;
+		if (generatePath(pLoopCity->plot(), 0, true, &iPathTurns) && iPathTurns < iShortestPath)
+		{
+			iShortestPath = iPathTurns;
+			pBestPlot = getPathEndTurnPlot();
+		}
+	}
+	if (pBestPlot != NULL)
+	{
+		getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_RETREAT);
+		return true;
+	}
+
+	// Trapped: bulb whatever the overshoot - losing the great person wastes all of it
+	if (canDiscover(plot()))
+	{
+		getGroup()->pushMission(MISSION_DISCOVER);
+		return true;
+	}
+	if (AI_goldenAge())
+	{
+		return true;
+	}
+
+	return false;
+}
+// MOD - END - RI - Great Person Evacuation
 
 // Edited heavily for K-Mod
 void CvUnitAI::AI_spyMove()
@@ -23603,6 +23687,90 @@ bool CvUnitAI::AI_improveCity(CvCity* pCity)
 	return false;
 }
 
+// MOD - START - RI - Improvement Adjacency Yields
+// Last-resort job once pCity has nothing else to build: put an adjacency source on an owned plot outside every
+// city radius, cardinally next to a receiver pCity works. Valued only by what it gives those neighbours (its own
+// yield is unworkable). Unimproved, bonus-free plots only, and never a build that removes a feature, so it can't
+// tear anything up, fight the bonus pass, or deforest for +1.
+bool CvUnitAI::AI_improveCityFringe(CvCity* pCity)
+{
+	PROFILE_FUNC();
+
+	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	int iFoodMultiplier = 0, iProductionMultiplier = 0, iCommerceMultiplier = 0, iDesiredFoodChange = 0;
+	bool bMultipliers = false;
+
+	int iBestValue = 0;
+	CvPlot* pBestPlot = NULL;
+	BuildTypes eBestBuild = NO_BUILD;
+
+	for (int iI = 0; iI < NUM_CITY_PLOTS; iI++)
+	{
+		CvPlot* pReceiverPlot = plotCity(pCity->getX_INLINE(), pCity->getY_INLINE(), iI);
+		if (pReceiverPlot == NULL || pReceiverPlot->getWorkingCity() != pCity)
+			continue;
+		ImprovementTypes eReceiver = pReceiverPlot->getImprovementType();
+		if (eReceiver == NO_IMPROVEMENT || !GC.getImprovementInfo(eReceiver).isAdjacencyReceiver())
+			continue;
+
+		for (int iDir = 0; iDir < NUM_CARDINALDIRECTION_TYPES; iDir++)
+		{
+			CvPlot* pLoopPlot = plotCardinalDirection(pReceiverPlot->getX_INLINE(), pReceiverPlot->getY_INLINE(), (CardinalDirectionTypes)iDir);
+			if (pLoopPlot == NULL || pLoopPlot->isCityRadius() || pLoopPlot->getOwnerINLINE() != getOwnerINLINE())
+				continue;
+			if (pLoopPlot->getImprovementType() != NO_IMPROVEMENT || pLoopPlot->getNonObsoleteBonusType(getTeam()) != NO_BONUS)
+				continue;
+			if (!AI_plotValid(pLoopPlot) || pLoopPlot->isVisibleEnemyUnit(this))
+				continue;
+			if (kOwner.AI_plotTargetMissionAIs(pLoopPlot, MISSIONAI_BUILD, getGroup()) > 0)
+				continue;
+
+			for (int iJ = 0; iJ < GC.getNumImprovementInfos(); iJ++)
+			{
+				ImprovementTypes eSource = (ImprovementTypes)iJ;
+				const CvImprovementInfo& kSource = GC.getImprovementInfo(eSource);
+				if (!kSource.isAdjacencySource())
+					continue;
+
+				if (!bMultipliers)
+				{
+					pCity->AI_getYieldMultipliers(iFoodMultiplier, iProductionMultiplier, iCommerceMultiplier, iDesiredFoodChange);
+					bMultipliers = true;
+				}
+				// same weights as AI_getImprovementValue
+				int iValue = pLoopPlot->calculateAdjacentImprovementYieldProvided(eSource, YIELD_FOOD, getOwnerINLINE()) * iFoodMultiplier
+					+ pLoopPlot->calculateAdjacentImprovementYieldProvided(eSource, YIELD_PRODUCTION, getOwnerINLINE()) * 80 * iProductionMultiplier / 100
+					+ pLoopPlot->calculateAdjacentImprovementYieldProvided(eSource, YIELD_COMMERCE, getOwnerINLINE()) * 40 * iCommerceMultiplier / 100;
+				if (iValue <= iBestValue)
+					continue;
+
+				for (int iRel = 0; iRel < kSource.getNumBuilds(); iRel++)
+				{
+					BuildTypes eBuild = (BuildTypes)kSource.getBuilds(iRel);
+					if (!canBuild(pLoopPlot, eBuild))
+						continue;
+					if (pLoopPlot->getFeatureType() != NO_FEATURE && GC.getBuildInfo(eBuild).isFeatureRemove(pLoopPlot->getFeatureType()))
+						continue;
+					iBestValue = iValue;
+					pBestPlot = pLoopPlot;
+					eBestBuild = eBuild;
+					break;
+				}
+			}
+		}
+	}
+
+	if (pBestPlot == NULL || !generatePath(pBestPlot, 0, true))
+	{
+		return false;
+	}
+
+	getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_BUILD, pBestPlot);
+	getGroup()->pushMission(MISSION_BUILD, eBestBuild, -1, 0, true, false, MISSIONAI_BUILD, pBestPlot);
+	return true;
+}
+// MOD - END - RI - Improvement Adjacency Yields
+
 bool CvUnitAI::AI_improveLocalPlot(int iRange, CvCity* pIgnoreCity)
 {
 	
@@ -23677,7 +23845,7 @@ bool CvUnitAI::AI_improveLocalPlot(int iRange, CvCity* pIgnoreCity)
 			if (!canBuild(pLoopPlot, pCity->AI_getBestBuild(iIndex)))
 				continue;
 
-			if (GET_PLAYER(getOwnerINLINE()).isOption(PLAYEROPTION_SAFE_AUTOMATION))
+			if (GET_PLAYER(getOwnerINLINE()).isHumanOption(PLAYEROPTION_SAFE_AUTOMATION)) // MOD - RI - Autoplay Ignores Player Options
 			{
 				if (pLoopPlot->getImprovementType() != NO_IMPROVEMENT && pLoopPlot->getImprovementType() != GC.getDefineINT("RUINS_IMPROVEMENT"))
 					continue;
@@ -24039,7 +24207,7 @@ bool CvUnitAI::AI_irrigateTerritory()
 				{
 					eImprovement = pLoopPlot->getImprovementType();
 
-					if ((eImprovement == NO_IMPROVEMENT) || !(GET_PLAYER(getOwnerINLINE()).isOption(PLAYEROPTION_SAFE_AUTOMATION) && !(eImprovement == (GC.getDefineINT("RUINS_IMPROVEMENT")))))
+					if ((eImprovement == NO_IMPROVEMENT) || !(GET_PLAYER(getOwnerINLINE()).isHumanOption(PLAYEROPTION_SAFE_AUTOMATION) && !(eImprovement == (GC.getDefineINT("RUINS_IMPROVEMENT"))))) // MOD - RI - Autoplay Ignores Player Options
 					{
 						if ((eImprovement == NO_IMPROVEMENT) || !(GC.getImprovementInfo(eImprovement).isCarriesIrrigation()))
 						{
@@ -24088,7 +24256,7 @@ bool CvUnitAI::AI_irrigateTerritory()
 
 										// K-Mod. (I didn't want it to be this way...)
 										/* original bts code
-										if (GET_PLAYER(getOwnerINLINE()).isOption(PLAYEROPTION_LEAVE_FORESTS))
+										if (GET_PLAYER(getOwnerINLINE()).isHumanOption(PLAYEROPTION_LEAVE_FORESTS)) // MOD - RI - Autoplay Ignores Player Options
 										{
 											if (pLoopPlot->getFeatureType() != NO_FEATURE)
 											{
@@ -24107,7 +24275,7 @@ bool CvUnitAI::AI_irrigateTerritory()
 											{
 												const CvFeatureInfo& kFeatureInfo = GC.getFeatureInfo(pLoopPlot->getFeatureType());
 												if ((GC.getGame().getGwEventTally() >= 0 && kFeatureInfo.getWarmingDefense() > 0) ||
-													(GET_PLAYER(getOwnerINLINE()).isOption(PLAYEROPTION_LEAVE_FORESTS) && kFeatureInfo.getYieldChange(YIELD_PRODUCTION) > 0))
+													(GET_PLAYER(getOwnerINLINE()).isHumanOption(PLAYEROPTION_LEAVE_FORESTS) && kFeatureInfo.getYieldChange(YIELD_PRODUCTION) > 0)) // MOD - RI - Autoplay Ignores Player Options
 												{
 													bValid = false;
 												}
@@ -24602,7 +24770,7 @@ bool CvUnitAI::AI_fortTerritory(bool bCanal, bool bAirbase)
 							{
 								bool bValid = true;
 
-								if (GET_PLAYER(getOwnerINLINE()).isOption(PLAYEROPTION_LEAVE_FORESTS))
+								if (GET_PLAYER(getOwnerINLINE()).isHumanOption(PLAYEROPTION_LEAVE_FORESTS)) // MOD - RI - Autoplay Ignores Player Options
 								{
 									if (pLoopPlot->getFeatureType() != NO_FEATURE)
 									{
@@ -24717,7 +24885,7 @@ bool CvUnitAI::AI_improveBonus() // K-Mod. (all that junk wasn't being used anyw
 						{
 							bDoImprove = true;
 						}
-						else if (!GET_PLAYER(getOwnerINLINE()).isOption(PLAYEROPTION_SAFE_AUTOMATION))
+						else if (!GET_PLAYER(getOwnerINLINE()).isHumanOption(PLAYEROPTION_SAFE_AUTOMATION)) // MOD - RI - Autoplay Ignores Player Options
                         {
                         	bDoImprove = true;
                         }
@@ -24732,7 +24900,7 @@ bool CvUnitAI::AI_improveBonus() // K-Mod. (all that junk wasn't being used anyw
 						BuildTypes eBestTempBuild = NO_BUILD;
 
 						if (eImprovement != NO_IMPROVEMENT &&
-							((kOwner.isOption(PLAYEROPTION_SAFE_AUTOMATION) && eImprovement != GC.getDefineINT("RUINS_IMPROVEMENT")) ||
+							((kOwner.isHumanOption(PLAYEROPTION_SAFE_AUTOMATION) && eImprovement != GC.getDefineINT("RUINS_IMPROVEMENT")) || // MOD - RI - Autoplay Ignores Player Options
 							kOwner.doesImprovementConnectBonus(eImprovement, eNonObsoleteBonus)))
 						{
 							bDoImprove = false;
@@ -24766,7 +24934,7 @@ bool CvUnitAI::AI_improveBonus() // K-Mod. (all that junk wasn't being used anyw
 									{
 										if (canBuild(pLoopPlot, eBuild))
 										{
-											if ((pLoopPlot->getFeatureType() == NO_FEATURE) || !GC.getBuildInfo(eBuild).isFeatureRemove(pLoopPlot->getFeatureType()) || !kOwner.isOption(PLAYEROPTION_LEAVE_FORESTS))
+											if ((pLoopPlot->getFeatureType() == NO_FEATURE) || !GC.getBuildInfo(eBuild).isFeatureRemove(pLoopPlot->getFeatureType()) || !kOwner.isHumanOption(PLAYEROPTION_LEAVE_FORESTS)) // MOD - RI - Autoplay Ignores Player Options
 											{
 												int iValue = 10000;
 
@@ -29136,6 +29304,14 @@ int CvUnitAI::AI_pillageValue(CvPlot* pPlot, int iBonusValueThreshold)
 	}*/
 	ImprovementTypes eImprovement = pPlot->getImprovementDuration() > 20 ? pPlot->getImprovementType() : pPlot->getRevealedImprovementType(getTeam(), false);
 
+	// MOD - START - RI - Spare Unique Improvements
+	// pillage takes the improvement before the route, so a road on this plot must not be the reason to destroy it either
+	if (AI_isImprovementWorthSparing(pPlot, eImprovement))
+	{
+		return 0;
+	}
+	// MOD - END - RI - Spare Unique Improvements
+
 	if (eImprovement != NO_IMPROVEMENT)
 	{
 		// MOD - START - Advanced Yield and Commerce Effects
@@ -29180,6 +29356,55 @@ int CvUnitAI::AI_pillageValue(CvPlot* pPlot, int iBonusValueThreshold)
 
 	return iValue;
 }
+
+// MOD - START - RI - Spare Unique Improvements
+// True when pPlot's unique improvement should be left standing: whoever ends up with the city keeps it, and a unique
+// improvement is likely better than what could replace it, so that holds for a civ's own uniques as well. Once the city
+// is out of reach this no longer applies, and the improvement is pillaged like any other.
+bool CvUnitAI::AI_isImprovementWorthSparing(const CvPlot* pPlot, ImprovementTypes eImprovement) const
+{
+	if (isBarbarian() || getDomainType() == DOMAIN_AIR || eImprovement == NO_IMPROVEMENT
+		|| !GC.getImprovementInfo(eImprovement).isUniqueImprovement())
+	{
+		return false;
+	}
+	CvCity* pCity = pPlot->getWorkingCity();
+	return pCity != NULL && AI_hasCityCaptureProspect(pCity);
+}
+
+// True when this group plus the groups heading for pCity come close enough to its defence to make capture realistic.
+// The bar is deliberately below BBAI_ATTACK_CITY_STACK_RATIO: this asks whether the city is within reach, not whether
+// to attack it this turn.
+bool CvUnitAI::AI_hasCityCaptureProspect(CvCity* pCity) const
+{
+	PROFILE_FUNC();
+
+	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	const CvPlot* pCityPlot = pCity->plot();
+
+	int iDefence;
+	if (pCityPlot->isVisible(getTeam(), false))
+	{
+		iDefence = kOwner.AI_localDefenceStrength(pCityPlot, NO_TEAM, DOMAIN_LAND, 0);
+	}
+	else
+	{
+		iDefence = GET_TEAM(getTeam()).AI_getStrengthMemory(pCityPlot);
+		if (iDefence <= 0)
+		{
+			iDefence = kOwner.AI_estimateCityDefence(pCity); // never scouted is not the same as undefended
+		}
+	}
+
+	const int iRatio = GC.getDefineINT("AI_PILLAGE_CAPTURE_PROSPECT_RATIO");
+	int iForce = getGroup()->AI_sumStrength(pCityPlot, DOMAIN_LAND);
+	if (100 * iForce < iRatio * iDefence) // the group loop below is the expensive part
+	{
+		iForce += kOwner.AI_cityTargetStrengthByPath(pCity, getGroup(), 6);
+	}
+	return 100 * iForce >= iRatio * iDefence;
+}
+// MOD - END - RI - Spare Unique Improvements
 
 // MOD - START - RI - Prudent Fort Pillage
 // True when this unit would receive aid from pPlot's improvement while standing there. A non-raider stack keeps such
@@ -30631,7 +30856,7 @@ bool CvUnitAI::AI_choke(int iRange, bool bDefensive, int iFlags)
 			// MOD - START - RI - Prudent Fort Pillage
 			AI_scrubAdjacentForts(iFlags);
 			//if (canPillage(plot()))
-			if (canPillage(plot()) && !AI_isFortWorthHolding(plot()))
+			if (canPillage(plot()) && !AI_isFortWorthHolding(plot()) && !AI_isImprovementWorthSparing(plot(), plot()->getImprovementType())) // MOD - RI - Spare Unique Improvements
 			// MOD - END - RI - Prudent Fort Pillage
 				getGroup()->pushMission(MISSION_PILLAGE, -1, -1, iFlags, false, false, MISSIONAI_CHOKE, pChokedCityPlot);
 			else
@@ -31427,7 +31652,7 @@ void CvUnitAI::AI_borderPatrol()
 {
 	PROFILE_FUNC();
 	
-	bool bStayInBorders = GET_PLAYER(getOwnerINLINE()).isOption(PLAYEROPTION_BORDER_STAY_IN_BORDERS);
+	bool bStayInBorders = GET_PLAYER(getOwnerINLINE()).isHumanOption(PLAYEROPTION_BORDER_STAY_IN_BORDERS); // MOD - RI - Autoplay Ignores Player Options
 
 	if (AI_returnToBorders())
 	{
@@ -31629,7 +31854,7 @@ bool CvUnitAI::AI_patrolBorders()
 					}
 					if (pLoopPlot->getOwnerINLINE() != getOwnerINLINE())
 					{
-						if (GET_PLAYER(getOwnerINLINE()).isOption(PLAYEROPTION_BORDER_STAY_IN_BORDERS))
+						if (GET_PLAYER(getOwnerINLINE()).isHumanOption(PLAYEROPTION_BORDER_STAY_IN_BORDERS)) // MOD - RI - Autoplay Ignores Player Options
 						{
 							iValue = -1;
 						}

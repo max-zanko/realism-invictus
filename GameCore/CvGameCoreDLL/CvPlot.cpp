@@ -5991,6 +5991,12 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 
 			updateIrrigated();
 			updateYield();
+			// MOD - START - RI - Improvement Adjacency Yields
+			if (getImprovementType() != NO_IMPROVEMENT && GC.getImprovementInfo(getImprovementType()).isAdjacencySource())
+			{
+				updateAdjacentImprovementYields();
+			}
+			// MOD - END - RI - Improvement Adjacency Yields
 
 			if (bUpdatePlotGroup)
 			{
@@ -6714,6 +6720,13 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue)
 
 		updateIrrigated();
 		updateYield();
+		// MOD - START - RI - Improvement Adjacency Yields
+		if ((eOldImprovement != NO_IMPROVEMENT && GC.getImprovementInfo(eOldImprovement).isAdjacencySource())
+			|| (getImprovementType() != NO_IMPROVEMENT && GC.getImprovementInfo(getImprovementType()).isAdjacencySource()))
+		{
+			updateAdjacentImprovementYields();
+		}
+		// MOD - END - RI - Improvement Adjacency Yields
 
 		for (iI = 0; iI < NUM_CITY_PLOTS; ++iI)
 		{
@@ -7293,7 +7306,7 @@ int CvPlot::calculateTotalBestNatureYield(TeamTypes eTeam) const
 /************************************************************************************************/
 // MOD - START - Advanced Yield and Commerce Effects
 //int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, YieldTypes eYield, PlayerTypes ePlayer, bool bOptimal, bool bBestRoute) const
-int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, YieldTypes eYield, PlayerTypes ePlayer, bool bOptimal, bool bBestRoute, const CvCity* pWorkingCity) const
+int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, YieldTypes eYield, PlayerTypes ePlayer, bool bOptimal, bool bBestRoute, const CvCity* pWorkingCity, bool bDisplay) const // MOD - RI - Improvement Adjacency Yields: bDisplay
 // MOD - END - Advanced Yield and Commerce Effects
 {
 	PROFILE_FUNC();
@@ -7425,6 +7438,9 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 			iYield += GET_TEAM(GET_PLAYER(ePlayer).getTeam()).getImprovementIrrigatedYieldChange(eImprovement, eYield);
 		}
 		// MOD - END - Advanced Yield and Commerce Effects
+		// MOD - START - RI - Improvement Adjacency Yields
+		iYield += calculateAdjacentImprovementYieldChange(eImprovement, eYield, ePlayer, bDisplay);
+		// MOD - END - RI - Improvement Adjacency Yields
 	}
 
 	if (ePlayer != NO_PLAYER)
@@ -7442,6 +7458,95 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                       END                                                  */
 /************************************************************************************************/
+
+
+// MOD - START - RI - Improvement Adjacency Yields
+// Yield eImprovement on this plot receives from same-owner improvements in the four cardinal neighbours.
+// bDisplay reads the active team's revealed state, as calculateYield does for this plot itself.
+int CvPlot::calculateAdjacentImprovementYieldChange(ImprovementTypes eImprovement, YieldTypes eYield, PlayerTypes ePlayer, bool bDisplay) const
+{
+	if (ePlayer == NO_PLAYER || !GC.getImprovementInfo(eImprovement).isAdjacencyReceiver())
+	{
+		return 0;
+	}
+
+	const CvImprovementInfo& kImprovement = GC.getImprovementInfo(eImprovement);
+	TeamTypes eActiveTeam = GC.getGameINLINE().getActiveTeam();
+	int iYield = 0;
+
+	for (int iI = 0; iI < NUM_CARDINALDIRECTION_TYPES; ++iI)
+	{
+		CvPlot* pAdjacentPlot = plotCardinalDirection(getX_INLINE(), getY_INLINE(), (CardinalDirectionTypes)iI);
+		if (pAdjacentPlot == NULL)
+		{
+			continue;
+		}
+
+		ImprovementTypes eAdjacent;
+		PlayerTypes eAdjacentOwner;
+		if (bDisplay)
+		{
+			eAdjacent = pAdjacentPlot->getRevealedImprovementType(eActiveTeam, false);
+			eAdjacentOwner = pAdjacentPlot->getRevealedOwner(eActiveTeam, false);
+		}
+		else
+		{
+			eAdjacent = pAdjacentPlot->getImprovementType();
+			eAdjacentOwner = pAdjacentPlot->getOwnerINLINE();
+		}
+
+		if (eAdjacent != NO_IMPROVEMENT && eAdjacentOwner == ePlayer)
+		{
+			iYield += kImprovement.getAdjacentImprovementYieldChange(eAdjacent, eYield);
+		}
+	}
+
+	return iYield;
+}
+
+// Yield eSource on this plot gives to receivers in the four cardinal neighbours (AI valuation only).
+int CvPlot::calculateAdjacentImprovementYieldProvided(ImprovementTypes eSource, YieldTypes eYield, PlayerTypes ePlayer) const
+{
+	if (eSource == NO_IMPROVEMENT || ePlayer == NO_PLAYER || getOwnerINLINE() != ePlayer
+		|| !GC.getImprovementInfo(eSource).isAdjacencySource())
+	{
+		return 0;
+	}
+
+	int iYield = 0;
+
+	for (int iI = 0; iI < NUM_CARDINALDIRECTION_TYPES; ++iI)
+	{
+		CvPlot* pAdjacentPlot = plotCardinalDirection(getX_INLINE(), getY_INLINE(), (CardinalDirectionTypes)iI);
+		if (pAdjacentPlot == NULL || pAdjacentPlot->getOwnerINLINE() != ePlayer)
+		{
+			continue;
+		}
+
+		ImprovementTypes eAdjacent = pAdjacentPlot->getImprovementType();
+		if (eAdjacent != NO_IMPROVEMENT && GC.getImprovementInfo(eAdjacent).isAdjacencyReceiver())
+		{
+			iYield += GC.getImprovementInfo(eAdjacent).getAdjacentImprovementYieldChange(eSource, eYield);
+		}
+	}
+
+	return iYield;
+}
+
+// Recompute yields of receivers next to this plot after its source improvement or owner changed.
+void CvPlot::updateAdjacentImprovementYields()
+{
+	for (int iI = 0; iI < NUM_CARDINALDIRECTION_TYPES; ++iI)
+	{
+		CvPlot* pAdjacentPlot = plotCardinalDirection(getX_INLINE(), getY_INLINE(), (CardinalDirectionTypes)iI);
+		if (pAdjacentPlot != NULL && pAdjacentPlot->getImprovementType() != NO_IMPROVEMENT
+			&& GC.getImprovementInfo(pAdjacentPlot->getImprovementType()).isAdjacencyReceiver())
+		{
+			pAdjacentPlot->updateYield();
+		}
+	}
+}
+// MOD - END - RI - Improvement Adjacency Yields
 
 
 int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay) const
@@ -7516,7 +7621,7 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay) const
 			{
 				pWorkingCity = NULL; // Someone else's city
 			}
-			iYield += calculateImprovementYieldChange(eImprovement, eYield, ePlayer, false, false, pWorkingCity);
+			iYield += calculateImprovementYieldChange(eImprovement, eYield, ePlayer, false, false, pWorkingCity, bDisplay); // MOD - RI - Improvement Adjacency Yields: bDisplay
 		}
 		// MOD - END - Advanced Yield and Commerce Effects
 	}

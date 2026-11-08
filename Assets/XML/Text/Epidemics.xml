@@ -8,7 +8,7 @@
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_REAPER_PEDIA</Tag>
-		<English>[TAB]This is not real building, this represent epidemic strike in this city.</English>
+		<English>[TAB]This is not a real building; it represents an epidemic striking this city.</English>
 		<German>[TAB]Dies ist kein echtes Geb&#228;ude, dies symbolisiert nur, da&#223; eine Seuche Ihre Stadt heim sucht.</German>
 	</TEXT>
 	<TEXT>
@@ -46,12 +46,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EPIDEMIC_STRIKE_TRADE</Tag>
-		<English>An epidemic spreads to %s1 through trade network!</English>
+		<English>An epidemic spreads to %s1 through the trade network!</English>
 		<German>&#220;ber das Handelsnetzwerk breitet sich eine Epidemie auf %s1 aus!</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_EPIDEMIC_STRIKE_END</Tag>
-		<English>Epidemic in %s1 has ended.</English>
+		<English>The epidemic in %s1 has ended.</English>
 		<German>Die Seuche in %s1 wurde besiegt!</German>
 	</TEXT>
 	<TEXT>
@@ -131,12 +131,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HANDICAP_EPIDEMIC_TRADE_ROUTE_RATE</Tag>
-		<English>[ICON_BULLET]Epidemic rate per infected trade routes: %s1_rate</English>
+		<English>[ICON_BULLET]Epidemic rate per infected trade route: %s1_rate</English>
 		<German>[ICON_BULLET]Seuchenquote pro infizierten Handelsweg: %s1_rate</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_MIN_TURNS</Tag>
-		<English>Epidemic for at least %d1 turns !</English>
+		<English>Epidemic for at least %d1 turns!</English>
 		<German>Seuche f&#252;r (mindestens) %d1 Runden!</German>
 	</TEXT>
 	<TEXT>

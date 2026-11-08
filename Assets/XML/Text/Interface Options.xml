@@ -806,7 +806,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_SCORES__POWERLOWRATIO_HOVER</Tag>
-		<English>Power ratings less than or equal to this value are shown in in the Low Color.</English>
+		<English>Power ratings less than or equal to this value are shown in the Low Color.</English>
 		<French>Power ratings less than or equal to this value are shown in in the Low Color.</French>
 		<German>Niedrige Machtverh&#228;ltnisse kleiner oder gleich diesem Wert erscheinen in der definierten Farbe</German>
 		<Italian>Consente di selezionare il valore limite perch&#232; un Rapporto di Forza venga considerato "basso" (e quindi visualizzato col relativo colore).</Italian>
@@ -1883,7 +1883,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__BUGMA_HOVER</Tag>
-		<English>When checked, uses the BUG Militiary Advisor (requires restart).</English>
+		<English>When checked, uses the BUG Military Advisor (requires restart).</English>
 		<French>When checked, uses the BUG Militiary Advisor (requires restart).</French>
 		<German>Aktiviert den verbesserten Milit&#228;rberater der BUG Mod (erfordert Neustart)</German>
 		<Italian>Quando &#232; selezionato, utilizza il Consigliere Militare del BUG Mod (&#232; richiesto un  perch&#232; il cambiamento abbia effetto).</Italian>
@@ -2035,7 +2035,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__BUGGRAPHSLOGSCALE_HOVER</Tag>
-		<English>When checked, displays graphs are displayed in Log(10) scale.</English>
+		<English>When checked, graphs are displayed in Log(10) scale.</English>
 		<French>When checked, displays graphs are displayed in Log(10) scale.</French>
 		<German>Zeigt Diagramme in einer logarithmischen Darstellung an</German>
 		<Italian>Quando &#232; selezionato, mostra i Grafici in scala logaritmica (su base 10).</Italian>
@@ -6627,7 +6627,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_PLE__LEAD_BY_GG_INDICATOR_HOVER</Tag>
-		<English>Places a star on units that are lead by a Great General.</English>
+		<English>Places a star on units that are led by a Great General.</English>
 		<French>Une &#233;toile dor&#233;e indiquera une unit&#233; qui contient un G&#233;n&#233;ral Illustre.</French>
 		<German>F&#252;gt den Einheitensymbolen von Einheiten, die von Gro&#223;en Gener&#228;len gef&#252;hrt werden, einen kleinen goldenen Stern hinzu</German>
 		<Italian>Visualizza una piccola stella dorata sulle Unit&#224; guidate da un Grande Generale.</Italian>

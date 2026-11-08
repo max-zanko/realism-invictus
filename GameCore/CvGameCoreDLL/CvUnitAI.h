@@ -102,6 +102,7 @@ protected:
 	void AI_engineerMove();
 	void AI_greatSpyMove(); // K-Mod
 	bool AI_greatPersonMove(); // K-Mod
+	bool AI_greatPersonEscape(); // MOD - RI - Great Person Evacuation
 	void AI_spyMove();
 	void AI_ICBMMove();
 	void AI_workerSeaMove();
@@ -261,6 +262,7 @@ protected:
 	bool AI_carrierSeaTransport();
 	bool AI_connectPlot(CvPlot* pPlot, int iRange = 0);
 	bool AI_improveCity(CvCity* pCity);
+	bool AI_improveCityFringe(CvCity* pCity); // MOD - RI - Improvement Adjacency Yields
 	bool AI_improveLocalPlot(int iRange, CvCity* pIgnoreCity);
 	bool AI_nextCityToImprove(CvCity* pCity);
 	bool AI_nextCityToImproveAirlift();
@@ -368,6 +370,10 @@ protected:
 	void AI_scrubAdjacentForts(int iFlags);
 	bool AI_groupHasSpareMove() const;
 	// MOD - END - RI - Prudent Fort Pillage
+	// MOD - START - RI - Spare Unique Improvements
+	bool AI_isImprovementWorthSparing(const CvPlot* pPlot, ImprovementTypes eImprovement) const;
+	bool AI_hasCityCaptureProspect(CvCity* pCity) const;
+	// MOD - END - RI - Spare Unique Improvements
 	//int AI_nukeValue(CvCity* pCity);
 	int AI_nukeValue(CvPlot* pCenterPlot, int iSearchRange, CvPlot*& pBestTarget, int iCivilianTargetWeight = 50) const; // K-Mod
 	bool AI_canPillage(CvPlot& kPlot) const;

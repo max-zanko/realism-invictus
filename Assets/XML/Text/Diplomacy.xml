@@ -43,7 +43,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_DECLARE_WAR_5</Tag>
-		<English>The time for talking is over, [CT_NAME]! We shall shall settle this on the field of battle! ([OUR_NAME] declares war!)</English>
+		<English>The time for talking is over, [CT_NAME]! We shall settle this on the field of battle! ([OUR_NAME] declares war!)</English>
 		<German>Die Zeit der Verhandlungen ist vorbei, [CT_NAME]! Regeln wir die Sache auf dem Schlachtfeld! ([OUR_NAME] erkl&#228;rt Euch den Krieg!)</German>
 	</TEXT>
 	<TEXT>
@@ -319,7 +319,7 @@
 	<!--First Contact from Wikipedia (http://en.wikipedia.org/wiki/Edicts_of_Ashoka) thanks, Ambassador!-->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_ASHOKA_3</Tag>
-		<English>Contact is good. One should listen to and respect the doctrines professed by others. What you have to say,[CT_NAME]?</English>
+		<English>Contact is good. One should listen to and respect the doctrines professed by others. What do you have to say,[CT_NAME]?</English>
 		<German>M&#246;get Ihr stets mit Frieden und Gl&#252;ck gesegnet sein, [CT_NAME]. Ich bin [OUR_NAME] von [OUR_CIV_SHORT].</German>
 	</TEXT>
 	<TEXT>
@@ -551,7 +551,7 @@
 	<!-- BEGIN BOHDAN KHMELNYTSKY adapted from http://en.wikipedia.org/wiki/Bohdan_Khmelnytsky-->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_BOHDAN_KHMELNYTSKY_1</Tag>
-		<English>I already did more than was thinking before, now I will obtain what I revised recently. I will liberate all people! Before I was fighting for the insults and injustice caused to me, now I will fight for our Orthodox faith. And all people will help me in that all the way and I won't back off from the people as they are our right hand. And for the purpose lest you won't attack cossacks by conquering peasants, I will have two, three hundred thousands of them.</English>
+		<English>I already did more than was thinking before, now I will obtain what I revised recently. I will liberate all people! Before I was fighting for the insults and injustice caused to me, now I will fight for our Orthodox faith. And all people will help me in that all the way and I won't back off from the people as they are our right hand. And for the purpose lest you won't attack Cossacks by conquering peasants, I will have two, three hundred thousands of them.</English>
 		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
 	</TEXT>
 	<!-- END BOHDAN KHMELNYTSKY-->
@@ -721,7 +721,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_CATHERINE_2</Tag>
-		<English>Dobra pazhalovat, [CT_NAME]. I am, as you no doubt have heard, [OUR_NAME], Czarina of the [OUR_EMPIRE]. In politics, a capable ruler must be guided by circumstances, conjectures and conjunctions. Conjunctions, [CT_NAME]; think of the possibilites!</English>
+		<English>Dobra pazhalovat, [CT_NAME]. I am, as you no doubt have heard, [OUR_NAME], Czarina of the [OUR_EMPIRE]. In politics, a capable ruler must be guided by circumstances, conjectures and conjunctions. Conjunctions, [CT_NAME]; think of the possibilities!</English>
 		<German>Oh, hallo, [CT_NAME]. Es ist mir eine Freude, Euch endlich einmal kennen zu lernen! Mir ist immer an der Vertiefung meiner Beziehungen zu anderen Staatsoberh&#228;uptern gelegen, wenn Ihr versteht ...</German>
 	</TEXT>
 	<TEXT>
@@ -1282,14 +1282,14 @@
 	<!-- BEGIN FREDERICK III/Denmark from (http://en.wikipedia.org/wiki/Frederick_III_of_Denmark)-->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_FREDERICK_III_1</Tag>
-		<English>I know how harrowing and dreadful war is [CT_NAME]. Actively I will leading the defense of the realm and I will not flee. I will die in my nest, if necessary! War or Peace?</English>
+		<English>I know how harrowing and dreadful war is [CT_NAME]. Actively I will lead the defense of the realm and I will not flee. I will die in my nest, if necessary! War or Peace?</English>
 		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
 	</TEXT>
 	<!-- END FREDERICK III-->	
 	<!-- BEGIN FREDERICK WILLIAM/Brandeburg-Prussia from (http://en.wikipedia.org/wiki/Frederick_William_III_of_Prussia)-->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_FREDERICK_WILLIAM_1</Tag>
-		<English>I have a heightened sense of duty, [CT_NAME]. I belive that every civil servant has a dual obligation: to the sovereign and to the country. It can occur that the two are not compatible; then, the duty to the country is higher.</English>
+		<English>I have a heightened sense of duty, [CT_NAME]. I believe that every civil servant has a dual obligation: to the sovereign and to the country. It can occur that the two are not compatible; then, the duty to the country is higher.</English>
 		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
 	</TEXT>
 	<!-- END FREDERICK WILLIAM-->		
@@ -1303,7 +1303,7 @@
 	<!-- BEGIN FRANCESCO MOLIN/Venice adapted from italian wiki(http://it.wikipedia.org/wiki/Francesco_Molin)-->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_FRANCESCO_MOLIN_1</Tag>
-		<English>I'm [OUR_NAME], Doge of [OUR_EMPIRE]. Come [CT_NAME], let's take a some wine, and discuss some issues. Do you know the phrase: L'&#232; un Mulino, non da vento, non da acqua, ma da vino!?</English>
+		<English>I'm [OUR_NAME], Doge of [OUR_EMPIRE]. Come [CT_NAME], let's take some wine, and discuss some issues. Do you know the phrase: L'&#232; un Mulino, non da vento, non da acqua, ma da vino!?</English>
 		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
 	</TEXT>
 	<!-- END FRANCESCO MOLIN/Venice -->
@@ -1537,7 +1537,7 @@
 	</TEXT>	
 	<TEXT>
 		<Tag>AI_DIPLO_GREETINGS_ATT_FUR_LEADER_GENGHIS_KHAN_1</Tag>
-		<English>Not even a mighty warrior like you can brake a frail arrow when it is multiplied and supported by its fellows. If you only knew how many [OUR_BEST_UNIT]s we have!</English>
+		<English>Not even a mighty warrior like you can break a frail arrow when it is multiplied and supported by its fellows. If you only knew how many [OUR_BEST_UNIT]s we have!</English>
 		<German>Und UNS nennt man Barbaren?!</German>
 	</TEXT>	
 	<TEXT>
@@ -1552,7 +1552,7 @@
 	</TEXT>	
 	<TEXT>
 		<Tag>AI_DIPLO_DEMAND_TRIBUTE_POWER_STRONGER_GENGHIS_KHAN_1</Tag>
-		<English>When you find a hungry tiger at your door, commen sense says that you feed him.</English>
+		<English>When you find a hungry tiger at your door, common sense says that you feed him.</English>
 		<German>Wenn ein hungriger Tiger Z&#228;hne fletschend vor Euch steht, solltet Ihr ihn f&#252;ttern!</German>
 	</TEXT>	
 	<!-- END GENGHIS-->
@@ -1725,7 +1725,7 @@
 	</TEXT>	
 	<TEXT>
 		<Tag>AI_DIPLO_GREETINGS_ATT_FUR_LEADER_HATSHEPSUT_1</Tag>
-		<English>I have restored that which was in ruins, I have raised up that which was unfinished. I have no fear neither of you nor your allies, [CT_NAME]. Be brief, then begone!</English>
+		<English>I have restored that which was in ruins, I have raised up that which was unfinished. I have no fear of either you or your allies, [CT_NAME]. Be brief, then begone!</English>
 		<German>Kniet nieder, [CT_NAME] - wie es einem gottgleichen Wesen wie mir geb&#252;hrt!</German>
 	</TEXT>	
 	<TEXT>
@@ -1742,14 +1742,14 @@
 	<!-- BEGIN HAYAM WURUK adapted from http://en.wikipedia.org/wiki/Nagarakretagama-->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_HAYAM_WURUK_1</Tag>
-		<English>[CT_NAME], in honor of peace between our peoples I will make a ceremony that will last seven days. There will be colorful pageants to shine on the your reign and of your descendants.</English>
+		<English>[CT_NAME], in honor of peace between our peoples I will make a ceremony that will last seven days. There will be colorful pageants to shine on your reign and of your descendants.</English>
 		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
 	</TEXT>
 	<!-- END HAYAM WURUK-->	
 	<!-- BEGIN HENRI IV/France first contact from BrainyQuote (http://www.brainyquote.com/quotes/quotes/h/henryiv144099.html#ixzz1gR3i3zMS) -->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_HENRI_1</Tag>
-		<English>I want there to be no peasant in my kingdom so poor that he cannot have a chicken in his pot every Sunday. And you [CT_NAME], How you care about your people?</English>
+		<English>I want there to be no peasant in my kingdom so poor that he cannot have a chicken in his pot every Sunday. And you [CT_NAME], How do you care about your people?</English>
 		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
 	</TEXT>
 	<!-- END HENRI IV-->	
@@ -2185,7 +2185,7 @@
 	<!-- BEGIN KRISHNADEVARAYA/Dravida first contact from (http://www.gutenberg.org/cache/epub/3310/pg3310.html)  -->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_KRISHNADEVARAYA_1</Tag>
-		<English>I have a cherished an special fondness for you, [CT_NAME]. Let me tell you a story: I was determined to attack the Adil Shah and once for all to capture the disputed fortress of of Raichur. My army consisted of about a million of men, if the camp-followers be included; for the fighting men alone, numbered about 736,000, with 550 elephants. The troops advanced in eleven great...</English>
+		<English>I have a cherished and special fondness for you, [CT_NAME]. Let me tell you a story: I was determined to attack the Adil Shah and once for all to capture the disputed fortress of Raichur. My army consisted of about a million of men, if the camp-followers be included; for the fighting men alone, numbered about 736,000, with 550 elephants. The troops advanced in eleven great...</English>
 		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
 	</TEXT>
 	<!-- END KRISHNADEVARAYA-->
@@ -2240,7 +2240,7 @@
 	<!-- BEGIN KUCHUM/Siberian Khanate first contact from (http://www.islamicity.com/forum/forum_posts.asp?TID=331) -->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_KUCHUM_1</Tag>
-		<English>Time is the hunter, we are it's prey, As we pass each hour of everyday, we are not aware, until it's too late, What we take for granted, will seal our fate. Time gives no favour, hears no cry, Of the honest truth or the blatant lie, For in the end, what games we play, Time will have the final say. What time we have, is ours to keep, A gift on loan, while awake or asleep, To spend as we wish, our distance run, When our time is up, our time has come.</English>
+		<English>Time is the hunter, we are its prey, As we pass each hour of everyday, we are not aware, until it's too late, What we take for granted, will seal our fate. Time gives no favour, hears no cry, Of the honest truth or the blatant lie, For in the end, what games we play, Time will have the final say. What time we have, is ours to keep, A gift on loan, while awake or asleep, To spend as we wish, our distance run, When our time is up, our time has come.</English>
 		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
 	</TEXT>
 	<!-- END KUCHUM-->	
@@ -2329,7 +2329,7 @@
 	<!-- BEGIN MAHMUD GHAZNI/Ghaznavid Empire first contact from (http://en.wikipedia.org/wiki/Mahmud_of_Ghazni / http://www.britannica.com/EBchecked/topic/358248/Mahmud) -->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_MAHMUD_GHAZNI_1</Tag>
-		<English>I'm Yamin ad-Dawlah Abd al-Qa?im Ma?mud Ibn Seb&#252;ktegin of the Kingdom of Ghazna. The first ruler to carry the title of Sultan. They call me an insatiable invader and an intrepid marauder, but I prefer to be known as great warrior, and the no less eminent as a patron of art and literature.</English>
+		<English>I'm Yamin ad-Dawlah Abd al-Qasim Mahmud Ibn Seb&#252;ktegin of the Kingdom of Ghazna. The first ruler to carry the title of Sultan. They call me an insatiable invader and an intrepid marauder, but I prefer to be known as great warrior, and the no less eminent as a patron of art and literature.</English>
 		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
 	</TEXT>
 	<!-- END MAHMUD GHAZNI-->	
@@ -2343,7 +2343,7 @@
 	<!-- BEGIN MANDUKHAI KHATUN/Mongol adapted from http://en.wikipedia.org/wiki/Mandukhai_Khatun-->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_MANDUKHAI_KHATUN_1</Tag>
-		<English>In my last victory [CT_NAME], as punishment I ordered the losers followed five codes. Among them, eat steak WITHOUT a knife. Is not it better to have my friendship than this humiliation?</English>
+		<English>In my last victory [CT_NAME], as punishment I ordered the losers to follow five codes. Among them, eat steak WITHOUT a knife. Is not it better to have my friendship than this humiliation?</English>
 		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
 	</TEXT>
 	<!-- END MANDUKHAI KHATUN-->	
@@ -2492,7 +2492,7 @@
 	<!-- BEGIN MENELIK II/Ethiopia first contact based from Wikipedia (http://en.wikipedia.org/wiki/Menelik_II_of_Ethiopia) -->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_MENELIK_II_1</Tag>
-		<English>I am the Emperor of [OUR_EMPIRE], [OUR_NAME]. The territories north of the [CT_CIV_SHORT] lands do not belong to nor are under my rule. These lands is not peopled by Abysinnians and not interests us. We will defend our territories but it will not fight for foreign lands.</English>
+		<English>I am the Emperor of [OUR_EMPIRE], [OUR_NAME]. The territories north of the [CT_CIV_SHORT] lands do not belong to nor are under my rule. These lands are not peopled by Abyssinians and do not interest us. We will defend our territories but it will not fight for foreign lands.</English>
 		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
 	</TEXT>
 	<!-- END MENELIK_II-->
@@ -2604,7 +2604,7 @@
 	<!-- BEGIN NADER SHAH AFSHAR/Persian first contact adapted from (http://www.britannica.com/EBchecked/topic/401451/Nadir-Shah) -->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_NADER_1</Tag>
-		<English>I'm [OUR_NAME], ruler and conqueror who created a [OUR_EMPIRE] that stretched from the [CT_CIV_SHORT] river to the [OUR_CIV_ADJ] Mountains. What you bring to me, [CT_NAME]?</English>
+		<English>I'm [OUR_NAME], ruler and conqueror who created a [OUR_EMPIRE] that stretched from the [CT_CIV_SHORT] river to the [OUR_CIV_ADJ] Mountains. What do you bring to me, [CT_NAME]?</English>
 		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
 	</TEXT>
 	<!-- END NADER-->
@@ -2661,7 +2661,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_DEMAND_TRIBUTE_POWER_EQUAL_NAPOLEON_1</Tag>
-		<English>Few things are brought to a sucessful issue by impetuous desire, but most by calm and prudent forethought. I have now aligned several divisions of my [OUR_BEST_UNIT] close to your borders. You'd do well to consider giving [OUR_CIV_SHORT] this.</English>
+		<English>Few things are brought to a successful issue by impetuous desire, but most by calm and prudent forethought. I have now aligned several divisions of my [OUR_BEST_UNIT] close to your borders. You'd do well to consider giving [OUR_CIV_SHORT] this.</English>
 		<German>Ich werde es so kurz wie m&#246;glich machen: Kommt unseren Forderungen nach oder tragt die Konsequenzen! Mehr gibt's dazu nicht zu sagen!</German>
 	</TEXT>	
 	<TEXT>
@@ -3092,7 +3092,7 @@
 	<!-- BEGIN SAM_HOUSTON/Texas from (http://en.wikipedia.org/wiki/Sam_Houston)-->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_SAM_HOUSTON_1</Tag>
-		<English>Let me tell you what is coming. After the sacrifice of countless millions of treasure and hundreds of thousands of lives, I want the win the independence if God be not against me, but I doubt it. I tell you that, while I believe with you in the doctrine of states rights, the U.S. is determined to preserve this Union. I need your help to prevent this.</English>
+		<English>Let me tell you what is coming. After the sacrifice of countless millions of treasure and hundreds of thousands of lives, I want to win the independence if God be not against me, but I doubt it. I tell you that, while I believe with you in the doctrine of states rights, the U.S. is determined to preserve this Union. I need your help to prevent this.</English>
 		<German>Seid gegr&#252;&#223;t, [CT_NAME]! Es ist mir eine Ehre, Eure Bekanntschaft zu machen! M&#246;gen die G&#246;tter Euch mit einem Reich segnen, das dem Ruhm und der Pracht des meinen nacheifert!</German>
 	</TEXT>
 	<!-- END SAM_HOUSTON-->
@@ -3523,7 +3523,7 @@
 	<!-- BEGIN SEJONG/Korea adapted from http://aeneas.byzantinewalls.org/2011/12/13/quotes-from-king-sejong-the-great/-->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_SEJONG_1</Tag>
-		<English>The people are the roots of a nation, and the roots should be strong so as to create a peaceful nation, [CT_NAME]. However, leading a sheltered existence inside a palace, I am not aware of all the going-ons among the people. If there are any matters that cause anguish to the ours peoples, you should report them to me without failing.</English>
+		<English>The people are the roots of a nation, and the roots should be strong so as to create a peaceful nation, [CT_NAME]. However, leading a sheltered existence inside a palace, I am not aware of all the going-ons among the people. If there are any matters that cause anguish to our peoples, you should report them to me without failing.</English>
 		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
 	</TEXT>
 	<!-- END SEJONG-->
@@ -3622,7 +3622,7 @@
 	<!-- BEGIN TRAJAN/Rome first contact from Dissertation (in Portuguese) of Thiago Stadler - EPISTOL&#193;RIO CRUZADO ENTRE PL&#205;NIO, O JOVEM E TRAJANO (98 - 113 D.C) page 112 - (http://dspace.c3sl.ufpr.br/dspace/bitstream/handle/1884/23498/STADLER,%20PDF%20CORRETO.pdf?sequence=1)-->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_TRAJAN_1</Tag>
-		<English>I pray to the gods that all your projects to meet with happiness, and that the glory of your empire is renewed and increased by your outstanding virtues, [CT_NAME]. </English>
+		<English>I pray to the gods that all your projects meet with happiness, and that the glory of your empire is renewed and increased by your outstanding virtues, [CT_NAME]. </English>
 		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
 	</TEXT>
 	<!-- END TRAJAN -->
@@ -5034,7 +5034,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_THANKS_29</Tag>
-		<English>May the bond between [OUR_NAME] and [CT_NAME] grow ever stronger!.</English>
+		<English>May the bond between [OUR_NAME] and [CT_NAME] grow ever stronger!</English>
 		<German>M&#246;ge das Band zwischen [OUR_NAME] und [CT_NAME] stetig st&#228;rker werden!</German>
 	</TEXT>
 	<TEXT>
@@ -5699,7 +5699,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_DEMAND_REJECTED_POWER_EQUAL_1</Tag>
-		<English>Foolish stubborness will lead to your destruction, [CT_NAME].</English>
+		<English>Foolish stubbornness will lead to your destruction, [CT_NAME].</English>
 		<German>Eure t&#246;richte Sturheit wird Euch irgendwann noch den Kopf kosten, [CT_NAME]!</German>
 	</TEXT>
 	<TEXT>

@@ -8,7 +8,7 @@
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
 		<Tag>TXT_KEY_HANDICAP_TITAN_HELP</Tag>
-		<English>All the difficulty of Diety but AI spawns with one settler instead of two.</English>
+		<English>All the difficulty of Deity but AI spawns with one settler instead of two.</English>
 		<German>Selbe Schwierigkeit wie Gottheit, aber KI f&#228;ngt mit einem Siedler statt zwei an.</German>
 	</TEXT>
 	<TEXT>
@@ -986,7 +986,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_PG_SCATTER_VARIED</Tag>
-		<English>Coast varies alot</English>
+		<English>Coast varies a lot</English>
 		<German>Stark wechselnde K&#252;ste</German>
 	</TEXT>
 	<TEXT>

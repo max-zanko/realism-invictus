@@ -20679,7 +20679,34 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 					appendConditionalChange(szBuffer, szPotential, bSeg, true, iChange, iLastActive, iLastPotential, szFirstBuffer, szRoute);
 				}
 			}
+
+			// MOD - START - RI - Improvement Adjacency Yields
+			// Adjacent improvements (plot-conditional, like routes: always active). Own list per change value,
+			// so they never merge into a preceding route/tech line with the same value.
+			if (kImprovement.isAdjacencyReceiver())
+			{
+				int iLastAdjacent = 0;
+				for (ImprovementTypes eLoopImprovement = (ImprovementTypes)0; eLoopImprovement < GC.getNumImprovementInfos(); eLoopImprovement = (ImprovementTypes)(eLoopImprovement+1))
+				{
+					int iChange = kImprovement.getAdjacentImprovementYieldChange(eLoopImprovement, eLoopYield);
+					if (iChange != 0)
+					{
+						szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM_ADJACENT", iChange, GC.getYieldInfo(eLoopYield).getChar()).c_str());
+						setListHelp(szBuffer, szFirstBuffer, getColoredImprovementName(eLoopImprovement), L", ", (iChange != iLastAdjacent));
+						iLastAdjacent = iChange;
+					}
+				}
+			}
+			// MOD - END - RI - Improvement Adjacency Yields
 		}
+
+		// MOD - START - RI - Improvement Adjacency Yields
+		if (kImprovement.isAdjacencyReceiver())
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM_ADJACENT_HELP"));
+		}
+		// MOD - END - RI - Improvement Adjacency Yields
 
 		// MOD - START - RI - Emit segregated potential sources under a greyed header
 		appendPotentialSection(szBuffer, szPotential);

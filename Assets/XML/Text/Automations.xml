@@ -39,7 +39,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACTION_AUTOMATE_PILLAGE_HELP</Tag>
-		<English>Send the unit to search and destroy enemy's improvements</English>
+		<English>Send the unit to search and destroy enemy improvements</English>
 		<French>Envoie l'unit&#239;&#191;&#189; pour rechercher et d&#239;&#191;&#189;truire les am&#239;&#191;&#189;nagements de terrain ennemis.</French>
 		<German>Erteilen Sie einer Einheit diesen Befehl, sucht diese nach Modernisierungen des Gegners um sie zu zerst&#239;&#191;&#189;ren.</German>
 		<Italian>Send the unit to search and destroy enemy's improvements</Italian>
@@ -199,7 +199,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACTION_AUTOMATE_UPGRADING_HELP</Tag>
-		<English>Will Upgrade to New Units whenever possible.</English>
+		<English>Will upgrade to new units whenever possible.</English>
 		<French>Am&#239;&#191;&#189;liore automatiquement les Unit&#239;&#191;&#189;s lorsque c'est possible.</French>
 		<German>Erteilen Sie einer Einheit diesen Befehl, modernisiert diese sich wann immer es m&#239;&#191;&#189;glich ist zu einer neuen Einheit.</German>
 		<Italian>Will Upgrade to New Units whenever possible.</Italian>
@@ -287,7 +287,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CAN_NOT_AUTOMATE_PROTECT_YOURSELF</Tag>
-		<English>[COLOR_WARNING_TEXT]You can not protect yourself![COLOR_REVERT]</English>
+		<English>[COLOR_WARNING_TEXT]You cannot protect yourself![COLOR_REVERT]</English>
 		<French>[COLOR_WARNING_TEXT]You can not protect yourself![COLOR_REVERT]</French>
 		<German>[COLOR_WARNING_TEXT]Sie k&#239;&#191;&#189;nnen sich nicht sebst besch&#239;&#191;&#189;tzen![COLOR_REVERT]</German>
 		<Italian>[COLOR_WARNING_TEXT]You can not protect yourself![COLOR_REVERT]</Italian>
@@ -295,7 +295,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CHOOSE_UNIT_TO_SHADOW</Tag>
-		<English>Select a unit to protect :</English>
+		<English>Select a unit to protect:</English>
 		<French>Select a unit to protect :</French>
 		<German>W&#239;&#191;&#189;hlen Sie eine zu sch&#239;&#191;&#189;tzende Einheit :</German>
 		<Italian>Select a unit to protect :</Italian>
@@ -311,7 +311,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_WAIT_FOR_TECH_HELP</Tag>
-		<English>Allows selection of a of the desired discovery tech. The unit will sleep until that tech becomes available to research, and then will be consumed in researching it.</English>
+		<English>Allows selection of the desired discovery tech. The unit will sleep until that tech becomes available to research, and then will be consumed in researching it.</English>
 		<French>Allows selection of a of the desired discovery tech. The unit will sleep until that tech becomes available to research, and then will be consumed in researching it.</French>
 		<German>Erm&#239;&#191;&#189;glicht die Auswahl einer Technologie. Die Einheit wird schlafen, bis diese Technologie der Forschung zur Verf&#239;&#191;&#189;gung steht, und dann wird sie verbraucht, um sie zu erforschen.</German>
 		<Italian>Allows selection of a of the desired discovery tech. The unit will sleep until that tech becomes available to research, and then will be consumed in researching it.</Italian>
@@ -319,7 +319,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CHOOSE_TECH_TO_WAIT_FOR</Tag>
-		<English>Choose Your Desired Discovery :</English>
+		<English>Choose Your Desired Discovery:</English>
 		<French>Choose Your Desired Discovery :</French>
 		<German>W&#239;&#191;&#189;hlen Sie Ihre Technoogie aus, die Sie entdecken m&#239;&#191;&#189;chten :</German>
 		<Italian>Choose Your Desired Discovery :</Italian>

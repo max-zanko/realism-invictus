@@ -393,6 +393,19 @@
 	<ElementType name="RouteYieldChanges" content="eltOnly">
 		<element type="RouteYieldChange" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<!-- MOD - START - RI - Improvement Adjacency Yields -->
+	<ElementType name="ImprovementType" content="textOnly"/>
+	<ElementType name="AdjacentYields" content="eltOnly">
+		<element type="iYield" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="AdjacentImprovementYieldChange" content="eltOnly">
+		<element type="ImprovementType"/>
+		<element type="AdjacentYields"/>
+	</ElementType>
+	<ElementType name="AdjacentImprovementYieldChanges" content="eltOnly">
+		<element type="AdjacentImprovementYieldChange" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<!-- MOD - END - RI - Improvement Adjacency Yields -->
 	<ElementType name="PrereqTech" content="textOnly"/>
 	<ElementType name="TechYields" content="eltOnly">
 		<element type="iYield" minOccurs="0" maxOccurs="*"/>
@@ -564,6 +577,9 @@
 		<element type="TechIrrigatedYieldChanges"/>
 		<!-- MOD - END - Advanced Yield and Commerce Effects -->
 		<element type="RouteYieldChanges"/>
+		<!-- MOD - START - RI - Improvement Adjacency Yields -->
+		<element type="AdjacentImprovementYieldChanges" minOccurs="0"/>
+		<!-- MOD - END - RI - Improvement Adjacency Yields -->
 		<element type="WorldSoundscapeAudioScript" minOccurs="0"/>
 		<!-- MOD - START - Aid -->
 		<element type="AidTypes"/>

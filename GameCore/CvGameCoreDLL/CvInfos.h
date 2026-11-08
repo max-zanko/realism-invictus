@@ -4627,6 +4627,12 @@ public:
 	// MOD - END - Advanced Yield and Commerce Effects
 	int getRouteYieldChanges(int i, int j) const;				// Exposed to Python
 	int* getRouteYieldChangesArray(int i);				// For Moose - CvWidgetData XXX
+	// MOD - START - RI - Improvement Adjacency Yields
+	int getAdjacentImprovementYieldChange(int iImprovement, int iYield) const;
+	bool isAdjacencyReceiver() const;
+	bool isAdjacencySource() const;
+	void cacheAdjacencySource();
+	// MOD - END - RI - Improvement Adjacency Yields
 
 	int getImprovementBonusYield(int i, int j) const;				// Exposed to Python
 	bool isImprovementBonusMakesValid(int i) const;				// Exposed to Python
@@ -4772,6 +4778,11 @@ protected:
 	int** m_ppiTechIrrigatedYieldChanges;
 	// MOD - END - Advanced Yield and Commerce Effects
 	int** m_ppiRouteYieldChanges;
+	// MOD - START - RI - Improvement Adjacency Yields
+	int* m_piAdjacentImprovementYieldChanges; // [improvement * NUM_YIELD_TYPES + yield]; NULL unless the tag is present
+	bool m_bAdjacencyReceiver; // any non-zero entry above
+	bool m_bAdjacencySource; // some receiver lists this improvement (cacheAdjacencySource)
+	// MOD - END - RI - Improvement Adjacency Yields
 
 	CvImprovementBonusInfo* m_paImprovementBonus;
 

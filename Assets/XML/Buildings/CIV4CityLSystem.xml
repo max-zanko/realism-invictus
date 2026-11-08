@@ -3735,6 +3735,413 @@
 			<Attribute Class="Rotation">90,270</Attribute>
 			<Scale>0.9</Scale>
 		</ArtRef>
+		<!-- MOD - START - RI - 3x1/1x3 generic houses moved back from Leaf_3x2 -->
+		<!-- LEAF 3x1 NATIVES EAST GENERICS -->
+		<ArtRef Name="generic:nativeamerican_east.nif::3x1_01">
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Attribute Class="Era">ERA_MEDIEVAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_NATIVE</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:nativeamerican_east.nif::3x1_02">
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Attribute Class="Era">ERA_MEDIEVAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_NATIVE</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:nativeamerican_east.nif::1x3_01">
+			<Attribute Class="Rotation">90,270</Attribute>
+			<Attribute Class="Era">ERA_MEDIEVAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_NATIVE</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:nativeamerican_east.nif::1x3_02">
+			<Attribute Class="Rotation">90,270</Attribute>
+			<Attribute Class="Era">ERA_MEDIEVAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_NATIVE</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
+		</ArtRef>
+		<!-- LEAF 3x1 NATIVES WEST GENERICS -->
+		<ArtRef Name="generic:nativeamerican_plains.nif::3x1_01">
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_NATIVE</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:nativeamerican_plains.nif::3x1_02">
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_NATIVE</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:nativeamerican_plains.nif::1x3_01">
+			<Attribute Class="Rotation">90,270</Attribute>
+			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_NATIVE</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:nativeamerican_plains.nif::1x3_02">
+			<Attribute Class="Rotation">90,270</Attribute>
+			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_NATIVE</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
+		</ArtRef>
+		<!-- ASIAN ANCIENT/CLASSICAL/MEDIEVAL -->
+		<ArtRef Name="generic:an_asian1.nif::3x1_01">
+			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:an_asian.nif::3x1_01">
+			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:an_asian1.nif::3x1_02">
+			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:an_asian1.nif::1x3_01">
+			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">90,270</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:an_asian1.nif::1x3_02">
+			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">90,270</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:an_asian.nif::1x3_01">
+			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
+			<Attribute Class="Rotation">90,270</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:an_asian.nif::1x3_02">
+			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
+			<Attribute Class="Rotation">90,270</Attribute>
+		</ArtRef>
+		<!-- ASIAN RENAISSANCE/INDUSTRIAL -->
+		<ArtRef Name="generic:med_asian.nif::3x1_01">
+			<Attribute Class="Era">ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN,ARTSTYLE_MONGOLIA</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:med_asian.nif::3x1_02">
+			<Attribute Class="Era">ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN,ARTSTYLE_MONGOLIA</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:med_asian.nif::1x3_01">
+			<Attribute Class="Era">ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN,ARTSTYLE_MONGOLIA</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">90,270</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:med_asian.nif::1x3_02">
+			<Attribute Class="Era">ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN,ARTSTYLE_MONGOLIA</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">90,270</Attribute>
+		</ArtRef>
+		<!-- EGYPT ANCIENT/CLASSICAL -->
+		<ArtRef Name="generic:an_egyptian.nif::3x1_01">
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Attribute Class="Era">ERA_ANCIENT</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_EGYPT</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
+			<Scale>0.9</Scale>
+		</ArtRef>
+		<ArtRef Name="generic:an_Egyptian.nif::1x3_01">
+			<Attribute Class="Rotation">90,270</Attribute>
+			<Attribute Class="Era">ERA_ANCIENT</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_EGYPT</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
+			<Scale>0.9</Scale>
+		</ArtRef>
+		<!-- EGYPT/MIDDLE_EAST RENAISSANCE/INDUSTRIAL -->
+		<ArtRef Name="generic:ren_eastern.nif::3x1_01">
+			<Attribute Class="Era">ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_EGYPT,ARTSTYLE_MIDDLE_EAST,ARTSTYLE_INDIA</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>1.1</Scale>
+		</ArtRef>
+		<ArtRef Name="generic:ren_eastern.nif::3x1_02">
+			<Attribute Class="Era">ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_EGYPT,ARTSTYLE_MIDDLE_EAST,ARTSTYLE_INDIA</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:ren_eastern.nif::1x3_01">
+			<Attribute Class="Era">ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_EGYPT,ARTSTYLE_MIDDLE_EAST,ARTSTYLE_INDIA</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">90,270</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:ren_eastern.nif::1x3_02">
+			<Attribute Class="Era">ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_EGYPT,ARTSTYLE_MIDDLE_EAST,ARTSTYLE_INDIA</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">90,270</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:clas_eu.nif::3x1_01">
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_SOUTH_EUROPEAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:clas_eu.nif::1x3_01">
+			<Attribute Class="Rotation">90,270</Attribute>
+			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_SOUTH_EUROPEAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:an_eu.nif::3x1_01">
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Attribute Class="Era">ERA_ANCIENT</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_GRECO_ROMAN,ARTSTYLE_SOUTH_EUROPEAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:an_eu.nif::1x3_01">
+			<Attribute Class="Rotation">90,270</Attribute>
+			<Attribute Class="Era">ERA_ANCIENT</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_GRECO_ROMAN,ARTSTYLE_SOUTH_EUROPEAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
+		</ArtRef>		
+		<!-- classical northern european -->	
+		<ArtRef Name="generic:colony_euro_early.nif::3x1_01">
+			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_EUROPEAN,ARTSTYLE_BARBARIAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:colony_euro_early.nif::3x1_02">
+			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_EUROPEAN,ARTSTYLE_BARBARIAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:colony_euro_early.nif::1x3_01">
+			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_EUROPEAN,ARTSTYLE_BARBARIAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">90,270</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:colony_euro_early.nif::1x3_02">
+			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_EUROPEAN,ARTSTYLE_BARBARIAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">90,270</Attribute>
+		</ArtRef>	
+		<!-- Roman -->
+		<ArtRef Name="generic:greco_roman.nif::3x1_01">
+			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_GRECO_ROMAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:greco_roman.nif::3x1_02">
+			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_GRECO_ROMAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:greco_roman.nif::1x3_01">
+			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_GRECO_ROMAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">90,270</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:greco_roman.nif::1x3_02">
+			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_GRECO_ROMAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">90,270</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:native_american.nif::3x1_01">
+			<Attribute Class="Era">ERA_ANCIENT</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_MESOAMERICA,ARTSTYLE_SOUTH_AMERICA</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:native_american.nif::3x1_02">
+			<Attribute Class="Era">ERA_ANCIENT</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_MESOAMERICA,ARTSTYLE_SOUTH_AMERICA</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:native_american.nif::1x3_01">
+			<Attribute Class="Era">ERA_ANCIENT</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_MESOAMERICA,ARTSTYLE_SOUTH_AMERICA</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">90,270</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:native_american.nif::1x3_02">
+			<Attribute Class="Era">ERA_ANCIENT</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_MESOAMERICA,ARTSTYLE_SOUTH_AMERICA</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">90,270</Attribute>
+		</ArtRef>
+		<!-- MOD - END - RI -->
+		<!-- MOD - START - RI - stock Leaf_3x1 generics restored, extended to the RI art styles split from a vanilla style
+		     (only where that style has no 3x1 houses of its own). Each gets a batch group no other cityset of that
+		     style/era uses, since different citysets may only mix across batch groups. -->
+		<ArtRef Name="generic:an_eu.nif::3x1_01">
+			<Attribute Class="Era">ERA_ANCIENT</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_AFRICAN,ARTSTYLE_BARBARIAN,ARTSTYLE_EUROPEAN,ARTSTYLE_RUSSIAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:an_eu.nif::1x3_01">
+			<Attribute Class="Era">ERA_ANCIENT</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_AFRICAN,ARTSTYLE_BARBARIAN,ARTSTYLE_EUROPEAN,ARTSTYLE_RUSSIAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
+			<Attribute Class="Rotation">90,270</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:an_eu.nif::3x1_01">
+			<Attribute Class="Era">ERA_ANCIENT</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_MAGYAR,ARTSTYLE_MONGOLIA</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:an_eu.nif::1x3_01">
+			<Attribute Class="Era">ERA_ANCIENT</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_MAGYAR,ARTSTYLE_MONGOLIA</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">90,270</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:an_eu.nif::3x1_01">
+			<Attribute Class="Era">ERA_ANCIENT</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_EGYPT,ARTSTYLE_INDIA,ARTSTYLE_MIDDLE_EAST</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:2</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:an_eu.nif::1x3_01">
+			<Attribute Class="Era">ERA_ANCIENT</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_EGYPT,ARTSTYLE_INDIA,ARTSTYLE_MIDDLE_EAST</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:2</Attribute>
+			<Attribute Class="Rotation">90,270</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:an_eu.nif::3x1_01">
+			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_SOUTH_AMERICA,ARTSTYLE_EGYPT</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:an_eu.nif::1x3_01">
+			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_SOUTH_AMERICA,ARTSTYLE_EGYPT</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
+			<Attribute Class="Rotation">90,270</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:an_eu.nif::3x1_01">
+			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_MESOAMERICA,ARTSTYLE_RUSSIAN,ARTSTYLE_MAGYAR</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:an_eu.nif::1x3_01">
+			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_MESOAMERICA,ARTSTYLE_RUSSIAN,ARTSTYLE_MAGYAR</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
+			<Attribute Class="Rotation">90,270</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:an_eu.nif::3x1_01">
+			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_MIDDLE_EAST,ARTSTYLE_INDIA</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:2</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:an_eu.nif::1x3_01">
+			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_MIDDLE_EAST,ARTSTYLE_INDIA</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:2</Attribute>
+			<Attribute Class="Rotation">90,270</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:asian.nif::3x1_01">
+			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN,ARTSTYLE_MONGOLIA</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:2</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:asian.nif::3x1_02">
+			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN,ARTSTYLE_MONGOLIA</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:2</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:asian.nif::1x3_01">
+			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN,ARTSTYLE_MONGOLIA</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:2</Attribute>
+			<Attribute Class="Rotation">90,270</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:asian.nif::1x3_02">
+			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN,ARTSTYLE_MONGOLIA</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:2</Attribute>
+			<Attribute Class="Rotation">90,270</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:greco_roman.nif::3x1_01">
+			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_SOUTH_EUROPEAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:2</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:greco_roman.nif::3x1_02">
+			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_SOUTH_EUROPEAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:2</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:greco_roman.nif::1x3_01">
+			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_SOUTH_EUROPEAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:2</Attribute>
+			<Attribute Class="Rotation">90,270</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:greco_roman.nif::1x3_02">
+			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_SOUTH_EUROPEAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:2</Attribute>
+			<Attribute Class="Rotation">90,270</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:greco_roman.nif::3x1_01">
+			<Attribute Class="Era">ERA_RENAISSANCE</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_GRECO_ROMAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:2</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:greco_roman.nif::3x1_02">
+			<Attribute Class="Era">ERA_RENAISSANCE</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_GRECO_ROMAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:2</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:greco_roman.nif::1x3_01">
+			<Attribute Class="Era">ERA_RENAISSANCE</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_GRECO_ROMAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:2</Attribute>
+			<Attribute Class="Rotation">90,270</Attribute>
+		</ArtRef>
+		<ArtRef Name="generic:greco_roman.nif::1x3_02">
+			<Attribute Class="Era">ERA_RENAISSANCE</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_GRECO_ROMAN</Attribute>
+			<Attribute Class="Scalar">iBatchGroup:2</Attribute>
+			<Attribute Class="Rotation">90,270</Attribute>
+		</ArtRef>
+		<!-- MOD - END - RI -->
 		<ArtRef Name="building:LSYSTEM_3x1">
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>1.0</Scale>
@@ -5048,263 +5455,7 @@
 	<LNode Name="Leaf_3x2">
 		<Width>3</Width>
 		<Height>2</Height>
-		<!-- LEAF 3x1 NATIVES EAST GENERICS -->
-		<ArtRef Name="generic:nativeamerican_east.nif::3x1_01">
-			<Attribute Class="Rotation">0,180</Attribute>
-			<Attribute Class="Era">ERA_MEDIEVAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_NATIVE</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:nativeamerican_east.nif::3x1_02">
-			<Attribute Class="Rotation">0,180</Attribute>
-			<Attribute Class="Era">ERA_MEDIEVAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_NATIVE</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:nativeamerican_east.nif::1x3_01">
-			<Attribute Class="Rotation">90,270</Attribute>
-			<Attribute Class="Era">ERA_MEDIEVAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_NATIVE</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:nativeamerican_east.nif::1x3_02">
-			<Attribute Class="Rotation">90,270</Attribute>
-			<Attribute Class="Era">ERA_MEDIEVAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_NATIVE</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
-		</ArtRef>
-		<!-- LEAF 3x1 NATIVES WEST GENERICS -->
-		<ArtRef Name="generic:nativeamerican_plains.nif::3x1_01">
-			<Attribute Class="Rotation">0,180</Attribute>
-			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_NATIVE</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:nativeamerican_plains.nif::3x1_02">
-			<Attribute Class="Rotation">0,180</Attribute>
-			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_NATIVE</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:nativeamerican_plains.nif::1x3_01">
-			<Attribute Class="Rotation">90,270</Attribute>
-			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_NATIVE</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:nativeamerican_plains.nif::1x3_02">
-			<Attribute Class="Rotation">90,270</Attribute>
-			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_NATIVE</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
-		</ArtRef>
-		<!-- ASIAN ANCIENT/CLASSICAL/MEDIEVAL -->
-		<ArtRef Name="generic:an_asian1.nif::3x1_01">
-			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
-			<Attribute Class="Rotation">0,180</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:an_asian.nif::3x1_01">
-			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
-			<Attribute Class="Rotation">0,180</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:an_asian1.nif::3x1_02">
-			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
-			<Attribute Class="Rotation">0,180</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:an_asian1.nif::1x3_01">
-			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
-			<Attribute Class="Rotation">90,270</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:an_asian1.nif::1x3_02">
-			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
-			<Attribute Class="Rotation">90,270</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:an_asian.nif::1x3_01">
-			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
-			<Attribute Class="Rotation">90,270</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:an_asian.nif::1x3_02">
-			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
-			<Attribute Class="Rotation">90,270</Attribute>
-		</ArtRef>
-		<!-- ASIAN RENAISSANCE/INDUSTRIAL -->
-		<ArtRef Name="generic:med_asian.nif::3x1_01">
-			<Attribute Class="Era">ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN,ARTSTYLE_MONGOLIA</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
-			<Attribute Class="Rotation">0,180</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:med_asian.nif::3x1_02">
-			<Attribute Class="Era">ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN,ARTSTYLE_MONGOLIA</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
-			<Attribute Class="Rotation">0,180</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:med_asian.nif::1x3_01">
-			<Attribute Class="Era">ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN,ARTSTYLE_MONGOLIA</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
-			<Attribute Class="Rotation">90,270</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:med_asian.nif::1x3_02">
-			<Attribute Class="Era">ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN,ARTSTYLE_MONGOLIA</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
-			<Attribute Class="Rotation">90,270</Attribute>
-		</ArtRef>
-		<!-- EGYPT ANCIENT/CLASSICAL -->
-		<ArtRef Name="generic:an_egyptian.nif::3x1_01">
-			<Attribute Class="Rotation">0,180</Attribute>
-			<Attribute Class="Era">ERA_ANCIENT</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_EGYPT</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
-			<Scale>0.9</Scale>
-		</ArtRef>
-		<ArtRef Name="generic:an_Egyptian.nif::1x3_01">
-			<Attribute Class="Rotation">90,270</Attribute>
-			<Attribute Class="Era">ERA_ANCIENT</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_EGYPT</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
-			<Scale>0.9</Scale>
-		</ArtRef>
-		<!-- EGYPT/MIDDLE_EAST RENAISSANCE/INDUSTRIAL -->
-		<ArtRef Name="generic:ren_eastern.nif::3x1_01">
-			<Attribute Class="Era">ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_EGYPT,ARTSTYLE_MIDDLE_EAST,ARTSTYLE_INDIA</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
-			<Attribute Class="Rotation">0,180</Attribute>
-			<Scale>1.1</Scale>
-		</ArtRef>
-		<ArtRef Name="generic:ren_eastern.nif::3x1_02">
-			<Attribute Class="Era">ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_EGYPT,ARTSTYLE_MIDDLE_EAST,ARTSTYLE_INDIA</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
-			<Attribute Class="Rotation">0,180</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:ren_eastern.nif::1x3_01">
-			<Attribute Class="Era">ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_EGYPT,ARTSTYLE_MIDDLE_EAST,ARTSTYLE_INDIA</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
-			<Attribute Class="Rotation">90,270</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:ren_eastern.nif::1x3_02">
-			<Attribute Class="Era">ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_EGYPT,ARTSTYLE_MIDDLE_EAST,ARTSTYLE_INDIA</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
-			<Attribute Class="Rotation">90,270</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:clas_eu.nif::3x1_01">
-			<Attribute Class="Rotation">0,180</Attribute>
-			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_SOUTH_EUROPEAN</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:clas_eu.nif::1x3_01">
-			<Attribute Class="Rotation">90,270</Attribute>
-			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_SOUTH_EUROPEAN</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:an_eu.nif::3x1_01">
-			<Attribute Class="Rotation">0,180</Attribute>
-			<Attribute Class="Era">ERA_ANCIENT</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_GRECO_ROMAN,ARTSTYLE_SOUTH_EUROPEAN</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:an_eu.nif::1x3_01">
-			<Attribute Class="Rotation">90,270</Attribute>
-			<Attribute Class="Era">ERA_ANCIENT</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_GRECO_ROMAN,ARTSTYLE_SOUTH_EUROPEAN</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:0</Attribute>
-		</ArtRef>		
-		<!-- classical northern european -->	
-		<ArtRef Name="generic:colony_euro_early.nif::3x1_01">
-			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_EUROPEAN,ARTSTYLE_BARBARIAN</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
-			<Attribute Class="Rotation">0,180</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:colony_euro_early.nif::3x1_02">
-			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_EUROPEAN,ARTSTYLE_BARBARIAN</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
-			<Attribute Class="Rotation">0,180</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:colony_euro_early.nif::1x3_01">
-			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_EUROPEAN,ARTSTYLE_BARBARIAN</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
-			<Attribute Class="Rotation">90,270</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:colony_euro_early.nif::1x3_02">
-			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_EUROPEAN,ARTSTYLE_BARBARIAN</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
-			<Attribute Class="Rotation">90,270</Attribute>
-		</ArtRef>	
-		<!-- Roman -->
-		<ArtRef Name="generic:greco_roman.nif::3x1_01">
-			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_GRECO_ROMAN</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
-			<Attribute Class="Rotation">0,180</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:greco_roman.nif::3x1_02">
-			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_GRECO_ROMAN</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
-			<Attribute Class="Rotation">0,180</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:greco_roman.nif::1x3_01">
-			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_GRECO_ROMAN</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
-			<Attribute Class="Rotation">90,270</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:greco_roman.nif::1x3_02">
-			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_GRECO_ROMAN</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
-			<Attribute Class="Rotation">90,270</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:native_american.nif::3x1_01">
-			<Attribute Class="Era">ERA_ANCIENT</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_MESOAMERICA,ARTSTYLE_SOUTH_AMERICA</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
-			<Attribute Class="Rotation">0,180</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:native_american.nif::3x1_02">
-			<Attribute Class="Era">ERA_ANCIENT</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_MESOAMERICA,ARTSTYLE_SOUTH_AMERICA</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
-			<Attribute Class="Rotation">0,180</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:native_american.nif::1x3_01">
-			<Attribute Class="Era">ERA_ANCIENT</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_MESOAMERICA,ARTSTYLE_SOUTH_AMERICA</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
-			<Attribute Class="Rotation">90,270</Attribute>
-		</ArtRef>
-		<ArtRef Name="generic:native_american.nif::1x3_02">
-			<Attribute Class="Era">ERA_ANCIENT</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_MESOAMERICA,ARTSTYLE_SOUTH_AMERICA</Attribute>
-			<Attribute Class="Scalar">iBatchGroup:1</Attribute>
-			<Attribute Class="Rotation">90,270</Attribute>
-		</ArtRef>
+		<!-- MOD - RI - the 41 generic 3x1/1x3 houses that used to sit here were moved to Leaf_3x1 -->
 		<!-- LEAF 3x1 BUILDINGS -->
 		<ArtRef Name="building:LSYSTEM_ISLAMIC_MONASTERY">
 			<Attribute Class="Rotation">0,180</Attribute>
@@ -7930,7 +8081,9 @@
 		</ArtRef>
 	</LProduction>
 	<!-- 4x2 node ***************************** -->
+	<!-- MOD - RI - goal-only as in stock BtS: Leaf_4x2 has no generic filler art -->
 	<LProduction From="Node_4x2">
+		<Attribute Class="Scalar">bGoalOnly:1</Attribute>
 		<To Name="Leaf_4x2"/>
 		<ArtRef Name="decoration:an_city_lot.nif::4x2">
 			<Attribute Class="Era">ERA_ANCIENT</Attribute>
@@ -8038,7 +8191,9 @@
 		</ArtRef>
 	</LProduction>
 	<!-- 3x2 node ***************************** -->
+	<!-- MOD - RI - goal-only as in stock BtS: Leaf_3x2 has no generic filler art -->
 	<LProduction From="Node_3x2">
+		<Attribute Class="Scalar">bGoalOnly:1</Attribute>
 		<To Name="Leaf_3x2"/>
 		<ArtRef Name="decoration:an_city_lot.nif::3x2">
 			<Attribute Class="Era">ERA_ANCIENT</Attribute>

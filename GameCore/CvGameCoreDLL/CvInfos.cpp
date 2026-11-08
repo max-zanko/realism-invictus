@@ -19674,6 +19674,11 @@ m_ppiTechYieldChanges(NULL),
 m_ppiTechIrrigatedYieldChanges(NULL),
 // MOD - END - Advanced Yield and Commerce Effects
 m_ppiRouteYieldChanges(NULL),
+// MOD - START - RI - Improvement Adjacency Yields
+m_piAdjacentImprovementYieldChanges(NULL),
+m_bAdjacencyReceiver(false),
+m_bAdjacencySource(false),
+// MOD - END - RI - Improvement Adjacency Yields
 m_paImprovementBonus(NULL)
 {
 }
@@ -19712,6 +19717,9 @@ CvImprovementInfo::~CvImprovementInfo()
 	// MOD - END - RI - Producing Builds Cache
 	SAFE_DELETE_ARRAY(m_pbTerrainMakesValid);
 	SAFE_DELETE_ARRAY(m_pbFeatureMakesValid);
+	// MOD - START - RI - Improvement Adjacency Yields
+	SAFE_DELETE_ARRAY(m_piAdjacentImprovementYieldChanges);
+	// MOD - END - RI - Improvement Adjacency Yields
 
 	if (m_paImprovementBonus != NULL)
 	{
@@ -20124,6 +20132,52 @@ int* CvImprovementInfo::getRouteYieldChangesArray(int i)
 {
 	return m_ppiRouteYieldChanges[i];
 }
+
+// MOD - START - RI - Improvement Adjacency Yields
+int CvImprovementInfo::getAdjacentImprovementYieldChange(int iImprovement, int iYield) const
+{
+	FASSERT_BOUNDS(0, GC.getNumImprovementInfos(), iImprovement, "CvImprovementInfo::getAdjacentImprovementYieldChange");
+	FASSERT_BOUNDS(0, NUM_YIELD_TYPES, iYield, "CvImprovementInfo::getAdjacentImprovementYieldChange");
+	if (m_piAdjacentImprovementYieldChanges == NULL)
+	{
+		return 0;
+	}
+	return m_piAdjacentImprovementYieldChanges[iImprovement * NUM_YIELD_TYPES + iYield];
+}
+
+bool CvImprovementInfo::isAdjacencyReceiver() const
+{
+	return m_bAdjacencyReceiver;
+}
+
+bool CvImprovementInfo::isAdjacencySource() const
+{
+	return m_bAdjacencySource;
+}
+
+// Eager post-load pass: an improvement is a source if any receiver lists it.
+void CvImprovementInfo::cacheAdjacencySource()
+{
+	ImprovementTypes eImprovement = (ImprovementTypes)GC.getInfoTypeForString(getType());
+	m_bAdjacencySource = false;
+	for (int iI = 0; iI < GC.getNumImprovementInfos() && !m_bAdjacencySource; iI++)
+	{
+		const CvImprovementInfo& kReceiver = GC.getImprovementInfo((ImprovementTypes)iI);
+		if (!kReceiver.isAdjacencyReceiver())
+		{
+			continue;
+		}
+		for (int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+		{
+			if (kReceiver.getAdjacentImprovementYieldChange(eImprovement, iYield) != 0)
+			{
+				m_bAdjacencySource = true;
+				break;
+			}
+		}
+	}
+}
+// MOD - END - RI - Improvement Adjacency Yields
 
 int CvImprovementInfo::getImprovementBonusYield(int i, int j) const
 {
@@ -20884,6 +20938,58 @@ bool CvImprovementInfo::readPass2(CvXMLLoadUtility* pXML)
 
 	pXML->GetChildXmlValByName(szTextVal, "ImprovementUpgrade");
 	m_iImprovementUpgrade = GC.getInfoTypeForString(szTextVal);
+
+	// MOD - START - RI - Improvement Adjacency Yields
+	// Read in pass 2: entries name other improvements, which may be defined later in the file.
+	SAFE_DELETE_ARRAY(m_piAdjacentImprovementYieldChanges);
+	m_bAdjacencyReceiver = false;
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "AdjacentImprovementYieldChanges"))
+	{
+		if (pXML->SkipToNextVal())
+		{
+			int iNumSibs = gDLL->getXMLIFace()->GetNumChildren(pXML->GetXML());
+			if (gDLL->getXMLIFace()->SetToChild(pXML->GetXML()))
+			{
+				for (int j = 0; j < iNumSibs; j++)
+				{
+					pXML->GetChildXmlValByName(szTextVal, "ImprovementType");
+					int iIndex = pXML->FindInInfoClass(szTextVal);
+
+					if (iIndex > -1 && gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "AdjacentYields"))
+					{
+						int* piYields = NULL;
+						pXML->SetYields(&piYields);
+						gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+
+						if (piYields != NULL)
+						{
+							if (m_piAdjacentImprovementYieldChanges == NULL)
+							{
+								pXML->InitList(&m_piAdjacentImprovementYieldChanges, GC.getNumImprovementInfos() * NUM_YIELD_TYPES);
+							}
+							for (int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+							{
+								m_piAdjacentImprovementYieldChanges[iIndex * NUM_YIELD_TYPES + iYield] = piYields[iYield];
+								if (piYields[iYield] != 0)
+								{
+									m_bAdjacencyReceiver = true;
+								}
+							}
+							SAFE_DELETE_ARRAY(piYields);
+						}
+					}
+
+					if (!gDLL->getXMLIFace()->NextSibling(pXML->GetXML()))
+					{
+						break;
+					}
+				}
+				gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+			}
+		}
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+	// MOD - END - RI - Improvement Adjacency Yields
 
 	return true;
 }

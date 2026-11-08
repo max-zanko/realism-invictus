@@ -4860,6 +4860,16 @@
 			<Button>Art/Interface/Buttons/Buildings/chinese_provincial_governement.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_CHINESE_PREFECTURE</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Prefecture government/chibuilding1.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/chinese_prefecture_governement.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_HERMITAGE_GOL_GUMBAZ</Type>
 			<LSystem>LSYSTEM_3x3</LSystem>
 			<bAnimated>0</bAnimated>

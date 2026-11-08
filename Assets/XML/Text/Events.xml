@@ -602,7 +602,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_PESTILENCE_1</Tag>
-		<English>A plague of locusts have swarmed over a Pasture near %s2_city, destroying all the livestock there.</English>
+		<English>A plague of locusts has swarmed over a Pasture near %s2_city, destroying all the livestock there.</English>
 		<German>Das Weideland in der N&#228;he der Stadt %s2_city ist einer Heuschreckenplage zum Opfer gefallen, die den gesamten Viehbestand vernichtet hat.</German>
 	</TEXT>
 	<TEXT>
@@ -617,7 +617,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_PESTILENCE_4</Tag>
-		<English>A plague of locusts have swarmed over a Plantation near %s2_city, destroying all the crops there.</English>
+		<English>A plague of locusts has swarmed over a Plantation near %s2_city, destroying all the crops there.</English>
 		<German>Auf einer Plantage in der N&#228;he von %s2_city hat es eine Heuschreckenplage gegeben. S&#228;mtliches dort angebautes Getreide wurde vernichtet.</German>
 	</TEXT>
 	<TEXT>
@@ -667,7 +667,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_JOYOUS_WEDDING</Tag>
-		<English>A joyous marriage in the %s3_religion_adjective tradition has forged new bonds between %s1_civ_adjective and %s4_civ_adjective peoples, who both adore the new couple and are pleased with the behavior of the inlaws from the other nation.</English>
+		<English>A joyous marriage in the %s3_religion_adjective tradition has forged new bonds between %s1_civ_adjective and %s4_civ_adjective peoples, who both adore the new couple and are pleased with the behavior of the in-laws from the other nation.</English>
 		<German>Durch eine fr&#246;hliche %s3:3_religion_adjective Hochzeit wurde ein neues Band zwischen der %s1:2_civ_adjective und der %s4:2_civ_adjective Bev&#246;lkerung gekn&#252;pft. Das Brautpaar wird auf beiden Seiten gleicherma&#223;en verehrt und man freut sich &#252;ber die neu hinzugewonnene Schwiegerverwandtschaft in der jeweils anderen Nation.</German>
 	</TEXT>
 	<TEXT>
@@ -717,7 +717,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_WEDDING_FEUD</Tag>
-		<English>Nobles from a %s4_civ_adjective family are angry with their new %s1_civ_adjective inlaws for holding a %s3_religion_adjective wedding against their wishes. This event has drawn great interest within these nations as feuding has broken out over the dispute.</English>
+		<English>Nobles from a %s4_civ_adjective family are angry with their new %s1_civ_adjective in-laws for holding a %s3_religion_adjective wedding against their wishes. This event has drawn great interest within these nations as feuding has broken out over the dispute.</English>
 		<German>Die Mitglieder einer %s4:2_civ_adjective Adelsfamilie sind w&#252;tend auf ihre neue %s1:3_civ_adjective Schwiegerverwandtschaft, weil gegen ihren Wunsch eine %s3:3_religion_adjective Trauungszeremonie abgehalten wurde. Dieses Ereignis erregt die Gem&#252;ter in der Bev&#246;lkerung und hat einen Streit zwischen den beiden Nationen ausgel&#246;st.</German>
 	</TEXT>
 	<TEXT>
@@ -787,7 +787,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_LEFT_AT_ALTAR_2</Tag>
-		<English>Two prominent families, one from our people and one from the %s1_civ_adjective Empire, are feuding over their children. A groom, from our family, jilted his would-be bride by walking his cold feet right on out of the temple, insulting and outraging his would-be inlaws.</English>
+		<English>Two prominent families, one from our people and one from the %s1_civ_adjective Empire, are feuding over their children. A groom, from our family, jilted his would-be bride by walking his cold feet right on out of the temple, insulting and outraging his would-be in-laws.</English>
 		<German>Zwischen zwei prominenten Familien, einer aus unserem Volk und einer aus dem %s1:2_civ_adjective Reich, ist eine Fehde ausgebrochen, weil der Br&#228;utigam, der aus unserer Bev&#246;lkerung stammt, kalte F&#252;&#223;e bekommen und seine Braut im Tempel sitzen gelassen hat. Seine Beinahe-Schwiegerverwandten sind angesichts dieses Verhaltens beleidigt und emp&#246;rt.</German>
 	</TEXT>
 	<TEXT>
@@ -1792,7 +1792,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_INFLUENZA_1</Tag>
-		<English>Spend whatever is necessary to quarrantine the city.</English>
+		<English>Spend whatever is necessary to quarantine the city.</English>
 		<German>Tut, was immer notwendig ist, um die Stadt unter Quarant&#228;ne zu stellen.</German>
 	</TEXT>
 	<TEXT>
@@ -1892,12 +1892,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_WININGMONKS</Tag>
-		<English>%s1_civ_adjective monks who have grown their vinyards over the years are now producing Wines in significant quantities.</English>
+		<English>%s1_civ_adjective monks who have grown their vineyards over the years are now producing Wines in significant quantities.</English>
 		<German>Die M&#246;nche des %s1:2_civ_adjective Reichs, die schon seit Jahren Wein anbauen, produzieren erstaunliche Mengen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_WININGMONKS_1</Tag>
-		<English>Monks from the Monastery in %s2_city have grown their private vinyards large enough for them to become nationally significant.</English>
+		<English>Monks from the Monastery in %s2_city have grown their private vineyards large enough for them to become nationally significant.</English>
 		<German>Die M&#246;nche des Klosters von %s2_city haben so gro&#223;e Weing&#228;rten, dass sie landesweit bekannt sind.</German>
 	</TEXT>
 	<TEXT>
@@ -2702,7 +2702,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_CLASSIC_LITERATURE_DONE_1</Tag>
-		<English>Congratulations! You have met the goals of your scholars and built for them enough [COLOR_BUILDING_TEXT]Libraries[COLOR_REVERT] to store their newly recorded works. Please choose a reward from among the benefits your new treasure trove of written literature are able to provide to you.</English>
+		<English>Congratulations! You have met the goals of your scholars and built for them enough [COLOR_BUILDING_TEXT]Libraries[COLOR_REVERT] to store their newly recorded works. Please choose a reward from among the benefits your new treasure trove of written literature is able to provide to you.</English>
 		<German>Gl&#252;ckwunsch! Sie haben die Forderungen Ihrer Gelehrten erf&#252;llt und genug [COLOR_BUILDING_TEXT]Bibliotheken[COLOR_REVERT] gebaut, in denen sie ihre neuen Werke lagern k&#246;nnen. W&#228;hlen Sie eine Belohnung aus den Vorteilen aus, die Ihr neuer Wissensschatz Ihnen bieten kann.</German>
 	</TEXT>
 	<TEXT>
@@ -3794,7 +3794,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_HEALING_PLANT_6</Tag>
-		<English>Our experiments have been a resounding success! We now posess much better treatments!</English>
+		<English>Our experiments have been a resounding success! We now possess much better treatments!</English>
 		<German>Die Versuchsreihen f&#252;r ein neues Heilmittel sind ein durchschlagender Erfolg. Wir besitzen jetzt deutlich bessere Behandlungsm&#246;glichkeiten!</German>
 	</TEXT>
 	<TEXT>
@@ -4169,7 +4169,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_ANTIMONARCHISTS_2</Tag>
-		<English>It's a valid point, our clerics need more influence.</English>
+		<English>It's a valid point; our clerics need more influence.</English>
 		<German>Nun gut, ich gew&#228;hre den Geistlichen mehr Einfluss.</German>
 	</TEXT>
 	<TEXT>
@@ -4329,7 +4329,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MEDIEVAL_MILITARY_REFORM_1</Tag>
-		<English>What is wrong with our army ? Let's do ... nothing!</English>
+		<English>What is wrong with our army? Let's do ... nothing!</English>
 		<German>Was soll an unserem Heer falsch sein? Tun wir ... nichts!</German>
 	</TEXT>
 	<TEXT>
@@ -4475,7 +4475,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_3</Tag>
-		<English>Replace the provincinal governor with a more lenient one.</English>
+		<English>Replace the provincial governor with a more lenient one.</English>
 		<German>Ersetzt den Provinzgouverneur durch einen nachsichtigeren.</German>
 	</TEXT>
 		<TEXT>

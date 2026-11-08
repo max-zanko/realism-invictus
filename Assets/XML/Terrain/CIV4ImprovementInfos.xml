@@ -2701,14 +2701,14 @@
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_CHINESE_CANAL</ArtDefineTag>
 			<PrereqNatureYields>
-				<iYield>0</iYield>
+				<iYield>1</iYield>
 				<iYield>0</iYield>
 				<iYield>0</iYield>
 			</PrereqNatureYields>
 			<YieldChanges>
+				<iYieldChange>-1</iYieldChange>
 				<iYieldChange>0</iYieldChange>
-				<iYieldChange>2</iYieldChange>
-				<iYieldChange>1</iYieldChange>
+				<iYieldChange>0</iYieldChange>
 			</YieldChanges>
 			<bUniqueImprovement>1</bUniqueImprovement>
 			<ImpPrereqCivic>NONE</ImpPrereqCivic>
@@ -2733,7 +2733,7 @@
 			<iFeatureGrowth>0</iFeatureGrowth>
 			<iUpgradeTime>0</iUpgradeTime>
 			<iAirBombDefense>5</iAirBombDefense>
-			<iDefenseModifier>10</iDefenseModifier>
+			<iDefenseModifier>0</iDefenseModifier>
 			<iHappiness>0</iHappiness>
 			<iPillageGold>5</iPillageGold>
 			<iEpidemicModifier>0</iEpidemicModifier>
@@ -2761,11 +2761,11 @@
 					</TechYields>
 				</TechYieldChange>
 				<TechYieldChange>
-					<PrereqTech>TECH_GUILDS</PrereqTech>
+					<PrereqTech>TECH_MILL_MACHINERY</PrereqTech>
 					<TechYields>
-						<iYield>0</iYield>
-						<iYield>0</iYield>
 						<iYield>1</iYield>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
 					</TechYields>
 				</TechYieldChange>
 				<TechYieldChange>
@@ -2796,6 +2796,96 @@
 					</RouteYields>
 				</RouteYieldChange>
 			</RouteYieldChanges>
+			<AdjacentImprovementYieldChanges>
+				<AdjacentImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
+					<AdjacentYields>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+					</AdjacentYields>
+				</AdjacentImprovementYieldChange>
+				<AdjacentImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_FARM_SLAVE</ImprovementType>
+					<AdjacentYields>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+					</AdjacentYields>
+				</AdjacentImprovementYieldChange>
+				<AdjacentImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_FARM_MECHANIZED</ImprovementType>
+					<AdjacentYields>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+					</AdjacentYields>
+				</AdjacentImprovementYieldChange>
+				<AdjacentImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_CAMP_TIMBER</ImprovementType>
+					<AdjacentYields>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+					</AdjacentYields>
+				</AdjacentImprovementYieldChange>				
+				<AdjacentImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_MINE</ImprovementType>
+					<AdjacentYields>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+					</AdjacentYields>
+				</AdjacentImprovementYieldChange>
+				<AdjacentImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_QUARRY</ImprovementType>
+					<AdjacentYields>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+					</AdjacentYields>
+				</AdjacentImprovementYieldChange>
+				<AdjacentImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_LUMBERMILL</ImprovementType>
+					<AdjacentYields>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+					</AdjacentYields>
+				</AdjacentImprovementYieldChange>				
+				<AdjacentImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_QUARRY_SALT</ImprovementType>
+					<AdjacentYields>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+					</AdjacentYields>
+				</AdjacentImprovementYieldChange>
+				<AdjacentImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_TOWN</ImprovementType>
+					<AdjacentYields>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+					</AdjacentYields>
+				</AdjacentImprovementYieldChange>
+				<AdjacentImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_MINE_PRECIOUS</ImprovementType>
+					<AdjacentYields>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+					</AdjacentYields>
+				</AdjacentImprovementYieldChange>
+				<AdjacentImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_CHINESE_CANAL</ImprovementType>
+					<AdjacentYields>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+					</AdjacentYields>
+				</AdjacentImprovementYieldChange>
+			</AdjacentImprovementYieldChanges>
 			<AidTypes/>
 			<DetrimentTypes/>
 			<bGraphicalOnly>0</bGraphicalOnly>
@@ -8229,7 +8319,7 @@
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_TIMAR_OTTOMAN</ArtDefineTag>
 			<PrereqNatureYields/>
 			<YieldChanges>
-				<iYieldChange>2</iYieldChange>
+				<iYieldChange>0</iYieldChange>
 				<iYieldChange>0</iYieldChange>
 				<iYieldChange>0</iYieldChange>
 			</YieldChanges>
@@ -8285,6 +8375,32 @@
 			</TechYieldChanges>
 			<TechIrrigatedYieldChanges/>
 			<RouteYieldChanges/>
+			<AdjacentImprovementYieldChanges>
+				<AdjacentImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
+					<AdjacentYields>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+					</AdjacentYields>
+				</AdjacentImprovementYieldChange>
+				<AdjacentImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_FARM_SLAVE</ImprovementType>
+					<AdjacentYields>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+					</AdjacentYields>
+				</AdjacentImprovementYieldChange>
+				<AdjacentImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_TIMAR_OTTOMAN</ImprovementType>
+					<AdjacentYields>
+						<iYield>-1</iYield>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+					</AdjacentYields>
+				</AdjacentImprovementYieldChange>				
+			</AdjacentImprovementYieldChanges>			
 			<AidTypes/>
 			<DetrimentTypes/>
 			<bGraphicalOnly>0</bGraphicalOnly>
@@ -8488,7 +8604,7 @@
 				</TechYieldChange>
 			</TechYieldChanges>
 			<TechIrrigatedYieldChanges/>
-			<RouteYieldChanges/>
+			<RouteYieldChanges/>				
 			<AidTypes>
 				<AidType>AID_FORT</AidType>
 			</AidTypes>

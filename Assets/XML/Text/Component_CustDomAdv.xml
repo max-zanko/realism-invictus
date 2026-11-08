@@ -71,7 +71,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CDA_RELOAD</Tag>
-		<English>[COLOR_HIGHLIGHT_TEXT]Reload[COLOR_REVERT][NEWLINE]Load the pages from disk to revert any chanes you have made</English>
+		<English>[COLOR_HIGHLIGHT_TEXT]Reload[COLOR_REVERT][NEWLINE]Load the pages from disk to revert any changes you have made</English>
 		<French>[COLOR_HIGHLIGHT_TEXT]Reload[COLOR_REVERT][NEWLINE]Load the pages from disk to revert any chanes you have made</French>
 		<German>[COLOR_HIGHLIGHT_TEXT]Neu laden[COLOR_REVERT][NEWLINE]L&#228;dt die gespeicherten Einstellungen und macht die vorgenommenen Ver&#228;nderungen r&#252;ckg&#228;ngig</German>
 		<Italian>[COLOR_HIGHLIGHT_TEXT]Ricarica[COLOR_REVERT][NEWLINE]Carica le pagine dal disco per annullare ogni modifica fatta</Italian>

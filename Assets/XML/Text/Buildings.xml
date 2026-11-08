@@ -3064,7 +3064,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_HEROIC_EPIC_GERMANY</Tag>
-		<English>Niebelungenlied</English>
+		<English>Nibelungenlied</English>
 		<German>
 			<Text>Niebelungenlied</Text>
 			<Gender>Female</Gender>
@@ -3562,6 +3562,15 @@
 		<English>Provincial Government</English>
 		<German>
 			<Text>Landesregierung</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_CHINESE_PREFECTURE</Tag>
+		<English>Prefecture Administration</English>
+		<German>
+			<Text>Pr&#228;fekturverwaltung</Text>
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</German>

@@ -935,6 +935,16 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	smc::BtS_EXE.patchAqueductSource();
 	// MOD - END - RI - Aqueduct Same Area
 
+	// MOD - START - RI - Farm growth jitter: applied at startup, before any plot is laid
+	// out on load, so partly grown farms fill irregularly (see SelfMod.cpp).
+	smc::BtS_EXE.patchLSystemPlotJitter();
+	// MOD - END - RI - Farm growth jitter
+
+	// MOD - START - RI - Farm growth offset: applied at startup, before any plot is laid
+	// out on load, so farms start as just the farmhouse (see SelfMod.cpp).
+	smc::BtS_EXE.patchLSystemCropAreaOffset();
+	// MOD - END - RI - Farm growth offset
+
 	// MOD - START - RI - City Billboard Width: applied at startup, before the map (and so every
 	// city billboard) is built on load; the in-game screen-dims hook runs after that.
 	smc::BtS_EXE.patchCityBillboardWidth();
@@ -970,6 +980,14 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	{
 		GC.getImprovementInfo((ImprovementTypes)i).cacheRelations();
 	}
+
+	// MOD - START - RI - Improvement Adjacency Yields
+	// Separate pass: every receiver must be read before any source flag is computed.
+	for (int i=0; i < GC.getNumImprovementInfos(); ++i)
+	{
+		GC.getImprovementInfo((ImprovementTypes)i).cacheAdjacencySource();
+	}
+	// MOD - END - RI - Improvement Adjacency Yields
 
 	for (int i=0; i < GC.getNumUnitInfos(); ++i)
 	{

@@ -855,6 +855,15 @@ bool CvDLLWidgetData::executeAction( CvWidgetDataStruct &widgetData )
 			break;
 		}
 		// MOD - END - RI - Tech pedia right-click
+		// MOD - START - RI - Research bar on city screen
+		// The main-interface research bar (iData1 = -1) also shows on the city screen, but the tech
+		// chooser it opens appears under the city screen and only hides the bar. Ignore it there.
+		if (widgetData.m_eWidgetType == WIDGET_RESEARCH && widgetData.m_iData1 == -1
+			&& gDLL->getInterfaceIFace()->isCityScreenUp())
+		{
+			break;
+		}
+		// MOD - END - RI - Research bar on city screen
 		doResearch(widgetData);
 		break;
 

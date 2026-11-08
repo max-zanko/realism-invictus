@@ -574,15 +574,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_SLAVE_STICK</Tag>
-		<English>Revolting Slave</English>
-		<German>
-			<Text>Revoltierender Sklave</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_SOLAR_CULT_MISSIONARY</Tag>
 		<English>Solar Priest</English>
 		<German>

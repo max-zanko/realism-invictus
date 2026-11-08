@@ -16312,6 +16312,15 @@ bool CvPlayer::isOption(PlayerOptionTypes eIndex) const
 	return m_abOptions[eIndex];
 }
 
+// MOD - START - RI - Autoplay Ignores Player Options
+// Standing orders a human gives their own automated units (leave old improvements, leave forests, stay in borders).
+// A player run by the AI, autoplay included, plays as a full AI and ignores them.
+bool CvPlayer::isHumanOption(PlayerOptionTypes eIndex) const
+{
+	return isHuman() && isOption(eIndex);
+}
+// MOD - END - RI - Autoplay Ignores Player Options
+
 
 void CvPlayer::setOption(PlayerOptionTypes eIndex, bool bNewValue)
 {

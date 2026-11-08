@@ -53,7 +53,7 @@ Recommended Use: Attacking tanks and submarines
 		<Tag>TXT_KEY_UNIT_GUNSHIP_EAST_BLOC_STRATEGY</Tag>
 		<English>[NEWLINE]Role: Helicopter
 Category: Helicopter
-Strong Against: Armor, Sumbarines
+Strong Against: Armor, Submarines
 Weak Against: Air Defense (SAM)
 Recommended Use: Attacking tanks and submarines
 
@@ -168,7 +168,7 @@ Strong Against: City Defenders, Melee Units, units fighting in the desert
 Weak Against: Charge Mounted, Ranged Mounted, Recon, Gunpowder
 Recommended Use: Offense in both cities and in the field and promotion along Holy War doctrine, which will make them excellent attackers (but very vulnerable on the defense, so guard them well!)
 
-The [COLOR_UNIT_TEXT]Crusaders[COLOR_REVERT] don't need any tech to build, only the Christianity state relgion. They always start with Holy War doctrine.</English>
+The [COLOR_UNIT_TEXT]Crusaders[COLOR_REVERT] don't need any tech to build, only the Christianity state religion. They always start with Holy War doctrine.</English>
 		<French>Les [COLOR_UNIT_TEXT]Crois&#233;[COLOR_REVERT] n'ont besoin d'aucune technologie pour etre construit, la religion d'&#233;tat chr&#233;tienne suffit. C'est l'une des unit&#233;s les plus puissantes au debut de l'&#232;re, ne peut etre mise &#224; niveau.</French>
 		<German>Der [COLOR_UNIT_TEXT]Kreuzritter[COLOR_REVERT] ben&#246;tigt keine Technologie, nur die christliche Staatsreligion. Er ist eine der st&#228;rksten Einheiten in
 bestimmten Epochen kann aber nicht modernisiert werden.</German>
@@ -256,7 +256,7 @@ Recommended Use: Decisive against its predecessor, the Jet Fighter fulfills the 
 		<English>[NEWLINE]Role: Irregulars
 Category: Melee Unit
 Strong Against: No direct combat advantages
-Weak Against: Recond, charge mounted, ranged mounted
+Weak Against: Recon, charge mounted, ranged mounted
 Recommended Use: Convenient alternative unit for food rich and production poor civilizations, or those lacking strategic resources. Individually weak, they can nevertheless be cheaply trained and used en masse to great effect, and also can make good frontline units in conjunction with various stack aid bonuses.
 
 The [COLOR_UNIT_TEXT]Warband[COLOR_REVERT] is a cheap unit that can be built with food.</English>
@@ -934,7 +934,7 @@ The [COLOR_UNIT_TEXT]armoured carrack "Santa Anna"[COLOR_REVERT] is a unique car
 Category: Gunpowder Unit
 Strong Against: City defenders, Machine Guns, Heavy Machine Guns, Armor, Artillery
 Weak Against: No immediate counter
-Recommended Use: This powerful line of amphibious assault units are adept against all opponents, and particularly useful in attacking cities. With their amphibious ability, they are able to attack from the water immediately and without penalty.
+Recommended Use: This powerful line of amphibious assault units is adept against all opponents, and particularly useful in attacking cities. With their amphibious ability, they are able to attack from the water immediately and without penalty.
 
 The [COLOR_UNIT_TEXT]US Marine Corps[COLOR_REVERT] is a line of American National Units. Reflecting the unique structure of Marine Corps within the US military, it provides the Americans with units from WW1 era to modern day.</English>
 		<French> Not translated. </French>
@@ -1000,7 +1000,7 @@ Strong Against: Melee (very)
 Weak Against: Recon (slightly), Charge Mounted, Ranged Mounted
 Recommended Use: Very powerful melee unit hunters which do not require a strategic resource and which also benefit from an early-available technological prerequisite.
 
-The [COLOR_UNIT_TEXT]Eagle Warrior[COLOR_REVERT] is an Aztec National Unit. A strong hand-to-hand warrior, it receives for free the promos "Combat I" and "Hit and run".</English>
+The [COLOR_UNIT_TEXT]Eagle Warrior[COLOR_REVERT] is an Aztec National Unit. A strong hand-to-hand warrior, it receives for free the promos "Combat I" and "Hit and Run".</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -1081,7 +1081,7 @@ The [COLOR_UNIT_TEXT]Farfanes[COLOR_REVERT] upgrade to the [COLOR_UNIT_TEXT]Blac
 Category: Melee Unit
 Strong Against: City defenders, Melee
 Weak Against: Recon, Charge Mounted
-Recommended Use: Particularly suited for city raiding, the Barbary Pirate is one of the only units typically capable of attacking castled cities with Lonbowmen prior to gunpowder, and is otherwise still strong in the field. 
+Recommended Use: Particularly suited for city raiding, the Barbary Pirate is one of the only units typically capable of attacking castled cities with Longbowmen prior to gunpowder, and is otherwise still strong in the field. 
 
 The [COLOR_UNIT_TEXT]Barbary Pirate[COLOR_REVERT] is a powerful city raider. It receives a strong city attack bonus, as well as the free promo "Amphibious".</English>
 		<French> Not translated. </French>
@@ -1153,7 +1153,7 @@ Strong Against: Melee (very)
 Weak Against: Recon, Charge Mounted, Ranged Mounted
 Recommended Use: Use this very powerful melee counter to great effect against your enemies, as nothing of the category can match it on the offensive until the end of the Medieval Era. It also becomes available early and does not require a strategic resource. 
 
-The [COLOR_UNIT_TEXT]Galatikoi Kleruchoi[COLOR_REVERT] is a powerful melee unit, that can outmatch even the heaviest infantries. It receives the free promos "Mercenary" and "Shock". </English>
+The [COLOR_UNIT_TEXT]Galatikoi Kleruchoi[COLOR_REVERT] is a powerful melee unit, that can outmatch even the heaviest infantry. It receives the free promos "Mercenary" and "Shock". </English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -1193,7 +1193,7 @@ The [COLOR_UNIT_TEXT]Man'o'War[COLOR_REVERT] is the master of the seas! It recei
 Category: Gunpowder Unit
 Strong Against: Line Infantry, Siege
 Weak Against: Grenadiers (slightly)
-Recommended Use: This unit behaves like a stronger version Line Infantry, with powerful bonuses fighting in cities and amphibiously. It also is competent on the offensive against the succeding generation of warfare. 
+Recommended Use: This unit behaves like a stronger version Line Infantry, with powerful bonuses fighting in cities and amphibiously. It also is competent on the offensive against the succeeding generation of warfare. 
 
 Assaulting cities and landing on foreign lands are their duties. The [COLOR_UNIT_TEXT]Royal Marines[COLOR_REVERT] receive the free promos "Amphibious" and "Urban Combat II".</English>
 		<French> Not translated. </French>
@@ -1292,7 +1292,7 @@ Strong Against: Melee
 Weak Against: No contemporary counter
 Recommended Use: The Canari guard benefits from reduced terrain movement cost and a direct buff in defense against the Archery Units which would otherwise be its only immediate counter.
 
-The [COLOR_UNIT_TEXT]Canari Guard[COLOR_REVERT] is an Incan National Unit. It receives for free the promos "Drill II" and "Hit and run".</English>
+The [COLOR_UNIT_TEXT]Canari Guard[COLOR_REVERT] is an Incan National Unit. It receives for free the promos "Drill II" and "Hit and Run".</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -1372,7 +1372,7 @@ The [COLOR_UNIT_TEXT]Zealot[COLOR_REVERT] is a strong, cheap and quickly built d
 Category: Melee Unit
 Strong Against: Melee, strong all-purpose per high strength
 Weak Against: Lacks hard counter until Line Infantry
-Recommended Use: Among the highest strength melee units of the entire game and useful for any combat puprpose, the Kensei also receives considerable bonuses in defense against gunpowder units, making its viability last well beyond that of any other melee unit. It is also benefits from two movement points and is able to attack multiple times per turn.
+Recommended Use: Among the highest strength melee units of the entire game and useful for any combat purpose, the Kensei also receives considerable bonuses in defense against gunpowder units, making its viability last well beyond that of any other melee unit. It is also benefits from two movement points and is able to attack multiple times per turn.
 
 The [COLOR_UNIT_TEXT]Kensei[COLOR_REVERT] is one of the best melee units. It receives for free the promotion "Blitz".</English>
 		<French> Not translated. </French>
@@ -1401,7 +1401,7 @@ Category: Ranged Mounted
 Strong Against: Melee, Ranged Mounted, Siege 
 Weak Against: Longbows, city defenders
 
-This powerful mounted unit([COLOR_UNIT_TEXT]Ballita Elephant[COLOR_REVERT]) will attack Mounted units in stack, before other units, meaning its major bonus against mounted bonus will never go waste.</English>
+This powerful mounted unit([COLOR_UNIT_TEXT]Ballista Elephant[COLOR_REVERT]) will attack Mounted units in a stack, before other units, meaning its major bonus against mounted bonus will never go to waste.</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -1733,7 +1733,7 @@ The [COLOR_UNIT_TEXT]Paramilitary[COLOR_REVERT] is a cheap and no resource neede
 Category: Siege Weapon
 Strong Against: Ranged attack targets
 Weak Against: Almost any attacker
-Recommended Use: The Balista is uniquely capable of ranged attack long before this becomes standardly available with the Bombard, and also inflicts significant collateral damage upon its targets. Use it to soften enemy units before finishing them off with other units, but protect it well as it is quite vulnerable on its own. 
+Recommended Use: The Ballista is uniquely capable of ranged attack long before this becomes standardly available with the Bombard, and also inflicts significant collateral damage upon its targets. Use it to soften enemy units before finishing them off with other units, but protect it well as it is quite vulnerable on its own. 
 
 The [COLOR_UNIT_TEXT]Ballista[COLOR_REVERT] is a strong Roman artillery unit. It receives for free the promos "Pacification I" and "Land Tactics".</English>
 		<French> Not translated. </French>
@@ -1977,7 +1977,7 @@ The [COLOR_UNIT_TEXT]Zhayedan[COLOR_REVERT] is an elite Persian offensive heavy 
 Category: Capital Ship Unit
 Strong Against: Sailing ships (overwhelmingly), Gunboats (very), Ironclads (slightly)
 Weak Against: Pre-Dreadnoughts, Cruisers (slightly), Coastal Submarines
-Recommended Use: Devastating against any wooden ships which remain, use the Armoured Cruiser to assert naval superiority and support ground units on coasts and during sieges. Dominant at sea when it arrives, beware its relatively short heydey, as it soon becomes outclassed by more modern vessels such as submarines and stronger capital ships.</English>
+Recommended Use: Devastating against any wooden ships which remain, use the Armoured Cruiser to assert naval superiority and support ground units on coasts and during sieges. Dominant at sea when it arrives, beware its relatively short heyday, as it soon becomes outclassed by more modern vessels such as submarines and stronger capital ships.</English>
 </TEXT>
 <TEXT><Tag>TXT_KEY_UNIT_PREDREADNOUGHT_STRATEGY</Tag>
 		<English>[NEWLINE]Role: Naval Superiority
@@ -2021,7 +2021,7 @@ Recommended Use: Decisive against submarines with their possession of depth char
 Category: Submarine Unit
 Strong Against: Battleships (slightly), Ballistic Submarines
 Weak Against: Modern Destroyers, Gunships, Attack Submarines (slightly), Battleships (slightly)  
-Recommended Use: The Attack Submarine represents the peak of modern naval warfare and survives the obsolesence of dominant surface vessels. Use it to hunt enemy capital ships and Ballistic Submarines, but beware its susceptibility to the Modern Destroyer, and keep in mind its ability to hide from most units and strike from the unknown.</English>
+Recommended Use: The Attack Submarine represents the peak of modern naval warfare and survives the obsolescence of dominant surface vessels. Use it to hunt enemy capital ships and Ballistic Submarines, but beware its susceptibility to the Modern Destroyer, and keep in mind its ability to hide from most units and strike from the unknown.</English>
 </TEXT>
 <TEXT><Tag>TXT_KEY_UNIT_NUCLEAR_SUBMARINE_STRATEGY</Tag>
 		<English>[NEWLINE]Role: Submarine
@@ -2051,7 +2051,7 @@ Recommended Use: A formidable vessel during the adolescence of metal navies, use
 Category: Air Unit
 Strong Against: Aerial bombardment targets
 Weak Against: Fighters, Point-Defense Infantry 
-Recommended Use: Having a shorter range and less resilience to interception than the Strategic Bomber, this unit is nevertheless superior when it comes to targetted strikes against units and as such inflicts greater collateral damage and lacks the former's penalty against naval units. Use it conjunction with your ground forces to powerful effect.
+Recommended Use: Having a shorter range and less resilience to interception than the Strategic Bomber, this unit is nevertheless superior when it comes to targeted strikes against units and as such inflicts greater collateral damage and lacks the former's penalty against naval units. Use it conjunction with your ground forces to powerful effect.
 
 The [COLOR_UNIT_TEXT]Tactical Bomber[COLOR_REVERT] is a bomber aircraft with an intended primary role of tactical bombing-attacking tactical targets, such as enemy's troops and military equipment. This implies that either aircraft's range or ordnance is insufficient to use it effectively as a strategic bomber.</English>
 		<French> Not translated. </French>
@@ -2450,7 +2450,7 @@ The [COLOR_UNIT_TEXT]Mysorean Rocket[COLOR_REVERT] is a powerful Dravidian Natio
 		<Tag>TXT_KEY_UNIT_CHEROKEE_RAIDERS_STRATEGY</Tag>
 		<English>[NEWLINE]Role: National Unit
 Category: Recon 
-Strong Against: Melee (overwhelmingly), Archery (overwhelmgingly), Gunpowder, Siege, units defending in rough terrain
+Strong Against: Melee (overwhelmingly), Archery (overwhelmingly), Gunpowder, Siege, units defending in rough terrain
 Weak Against: City defenders
 
 The [COLOR_UNIT_TEXT]Cherokee Raiders[COLOR_REVERT] is a powerful Cherokee National Unit. It can quickly be built thanks to food production and receives for free the promos "Forward Observers" and "River Combat". </English>
@@ -2481,7 +2481,7 @@ Strong Against: Archery, Melee
 Weak Against: Recon, Ranged Mounted, Charge Mounted
 Recommended Use: Train this powerful unit to attack enemy archers and melee units. It benefits from the religious promotion lines without requiring a special civic, which enables them to become capable attackers but fragile on the defensive. 
 
-The [COLOR_UNIT_TEXT]Katara Warrior[COLOR_REVERT] is a unique Indian and Dravidian unit. It can be built only if Hinduism is the State Religion and with an Hindu Temple. </English>
+The [COLOR_UNIT_TEXT]Katara Warrior[COLOR_REVERT] is a unique Indian and Dravidian unit. It can be built only if Hinduism is the State Religion and with a Hindu Temple. </English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -2572,7 +2572,7 @@ Category: Ranged Mounted Unit
 Strong Against: Overwhelmingly strong against everything except for Gunpowder 
 Weak Against: Gunpowder 
 
-[COLOR_UNIT_TEXT]The Horde[COLOR_REVERT] is a powerful Barbarian unit that is [COLOR_NEGATIVE_TEXT]unanvailable in regular games[COLOR_REVERT] and is only present in the Crusades scenario. Protect your cities, [COLOR_UNIT_TEXT]The Horde[COLOR_REVERT] likes razing them! </English>
+[COLOR_UNIT_TEXT]The Horde[COLOR_REVERT] is a powerful Barbarian unit that is [COLOR_NEGATIVE_TEXT]unavailable in regular games[COLOR_REVERT] and is only present in the Crusades scenario. Protect your cities, [COLOR_UNIT_TEXT]The Horde[COLOR_REVERT] likes razing them! </English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -2612,7 +2612,7 @@ Strong Against: Melee (very), Siege
 Weak Against: Charge Mounted (slightly), Late Horse Archer (slightly)
 Recommended Use: Arriving somewhat earlier than comparable heavy infantry, the Saqaliba is quite strong all melee units and is only somewhat weak against the prevailing cavalry of its day. Use it for any purpose with its good versatility owing to high base strength. 
 
-The [COLOR_UNIT_TEXT]Saqaliba[COLOR_REVERT] is a Egyptian melee unit that can outmatch most of the heaviest infantries. It receives free promos "Mercenary" and "Shock". </English>
+The [COLOR_UNIT_TEXT]Saqaliba[COLOR_REVERT] is an Egyptian melee unit that can outmatch most of the heaviest infantry. It receives free promos "Mercenary" and "Shock". </English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -2640,7 +2640,7 @@ Strong Against: Arquebusiers (overwhelmingly), Irregulars (very)
 Weak Against: Riflemen (overwhelmingly), Line Infantry (slightly) Light Infantry (slightly)
 Recommended Use: The Impi is especially resilient against gunpowder units, and is actually possesses a great advantage against their earlier renditions. Not until the era of industrialized warfare are they properly subdued. Additionally, they are particularly fast and benefit from a significant chance to withdraw from combat.
 
-The [COLOR_UNIT_TEXT]Impi[COLOR_REVERT] is a powerful Zulu National Unit. It receives free promos "Tactics" and "Hit and run". </English>
+The [COLOR_UNIT_TEXT]Impi[COLOR_REVERT] is a powerful Zulu National Unit. It receives free promos "Tactics" and "Hit and Run". </English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -2736,7 +2736,7 @@ The [COLOR_UNIT_TEXT]Varangian Guard[COLOR_REVERT] is a Greek National Unit. It 
 Category: Escort Unit
 Strong Against: All Sailing Ship units (decisively), Gunboats, Steam Frigate (slightly, in coast)
 Weak Against: Armored Cruiser (slightly), Escort (very slightly), all subsequent generation metal ships  
-Recommended Use: Quickly obsoleted and relatively weak even among its peers, the Ironclad nevetheless makes a sudden and absolute end of the dominance of any kind of wooden ship and signals the beginning of a new era of naval warfare.
+Recommended Use: Quickly obsoleted and relatively weak even among its peers, the Ironclad nevertheless makes a sudden and absolute end of the dominance of any kind of wooden ship and signals the beginning of a new era of naval warfare.
 
 The [COLOR_UNIT_TEXT]Ironclad[COLOR_REVERT] is very slow and comparatively cheap, but powerful. It can bombard enemy city fortifications but traverses ocean spaces very slowly.</English>
 		<French>Le [COLOR_UNIT_TEXT]cuirass&#233; &#224; vapeur[COLOR_REVERT] est tr&#232;s lent, mais puissant. Il peut bombarder les fortifications des villes enemies, mais ne peut pas naviguer en haute mer.</French>
@@ -2819,7 +2819,7 @@ The [COLOR_UNIT_TEXT]Mehal Sefari[COLOR_REVERT] is an Ethiopian National Unit. I
 Category: Gunpowder Unit
 Strong Against: Gunpowder, city attackers, units fighting in hills
 Weak Against: Armor, Machine Guns
-Recommended Use: Much like its predecessor Mehal Sefari but belonging to the next generation of infantry, the Kebur Zabagna is a strong infantry unit which recevies bonuses against other Gunpowder units, as well as in hills and defending cities.
+Recommended Use: Much like its predecessor Mehal Sefari but belonging to the next generation of infantry, the Kebur Zabagna is a strong infantry unit which receives bonuses against other Gunpowder units, as well as in hills and defending cities.
 
 The [COLOR_UNIT_TEXT]Kebur Zabagna[COLOR_REVERT] is an Ethiopian National Unit. It receives free promotions "Pinch I" and "City Garrison IV". </English>
 		<French> Not translated. </French>
@@ -2833,9 +2833,9 @@ The [COLOR_UNIT_TEXT]Kebur Zabagna[COLOR_REVERT] is an Ethiopian National Unit. 
 Category: Recon Unit
 Strong Against: Line Infantry, Light Infantry, Units fighting in jungle and in swamp
 Weak Against: Riflemen (slightly), Modern Cavalry
-Recommended Use: Fast and capable infantry which arrives earlier than proper Riflemen and requires no strategic resource, the Dahomey Amazons are excellent guerrila fighters and particularly capable in jungle and swampy environments.
+Recommended Use: Fast and capable infantry which arrives earlier than proper Riflemen and requires no strategic resource, the Dahomey Amazons are excellent guerrilla fighters and particularly capable in jungle and swampy environments.
 
-The [COLOR_UNIT_TEXT]Dahomey Amazons[COLOR_REVERT] are a Malinese National Unit. It receives free promotions "Suppressive Fire" and "Hit and run". </English>
+The [COLOR_UNIT_TEXT]Dahomey Amazons[COLOR_REVERT] are a Malinese National Unit. It receives free promotions "Suppressive Fire" and "Hit and Run". </English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -2936,7 +2936,7 @@ Category: Gunpowder Unit
 Strong Against: Melee (overwhelmingly), units defending in hills and forests, city attackers
 Weak Against: Grenadiers
 
-The [COLOR_UNIT_TEXT]Grenzer[COLOR_REVERT] is an Austrian National Unit. It receives the free promotions "Hit and run" and "Drill IV". </English>
+The [COLOR_UNIT_TEXT]Grenzer[COLOR_REVERT] is an Austrian National Unit. It receives the free promotions "Hit and Run" and "Drill IV". </English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -3343,7 +3343,7 @@ Build this melee unit to counter charge mounted units, to contest enemy melee un
 Category: Melee Unit
 Strong Against: City attackers, Siege
 Weak Against: Arquebusier (very), Ranged Mounted, Heavy Infantry
-Recommended Use: The Pikemen is a strategically interesting all-purpose unit, in that its counter against Charge Mounted makes it approximately equal on the battlefield to the erstwhile more powerful heavy cavalry of its day, but otherwise on a relatively equal footing with most other units. It remains susceptical to Ranged Mounted and is still outclassed by proper heavy infantry in the field.
+Recommended Use: The Pikemen is a strategically interesting all-purpose unit, in that its counter against Charge Mounted makes it approximately equal on the battlefield to the erstwhile more powerful heavy cavalry of its day, but otherwise on a relatively equal footing with most other units. It remains susceptible to Ranged Mounted and is still outclassed by proper heavy infantry in the field.
 
 Build this melee unit with high power to counter charge mounted units and to defend cities. Recommended promotions: formation, city garrison, shock.</English>
 		<French>Cette unit&#233; de combat rapproch&#233; b&#233;n&#233;ficie d'un important bonus face aux unit&#233;s mont&#233;es enemies. </French>
@@ -3433,7 +3433,7 @@ Build this archery unit to defend cities, to protect your army against mounted u
 		<Tag>TXT_KEY_UNIT_HORSE_ARCHER_STRATEGY</Tag>
 		<English>[NEWLINE]Role: Mounted, Flanking
 Category: Ranged Mounted Unit
-Strong Against: Melee, Charge Mounted, Siege (slightly), Skirkisher (slightly)
+Strong Against: Melee, Charge Mounted, Siege (slightly), Skirmisher (slightly)
 Weak Against: Archery, city defenders
 Recommended Use: One of the most advantageous units obtainable, the Horse Archer is powerful against all categories of contemporary enemy units in the field except the archers, which are more likely to be encountered in cities and can easily be avoided due to high mobility anyway. While powerful in battle, you can also use them effectively to rampage your enemy's countryside.
 
@@ -3449,7 +3449,7 @@ Build this ranged mounted unit to attack charge mounted and melee units in the f
 Category: Charge Mounted Unit
 Strong Against: Melee, Longbowmen (in the field, slightly), Crossbowmen (in the field) Siege
 Weak Against: City defenders, Late Horse Archer (slightly)
-Recommended Use: Powerful heavy cavalry which boasts the strength of heavy infantry in conjunction with mobility, and which can take on any unit of its day in the open field. Well-promoted, it remains viable cavalry even through the succeding era. Note that one must either run the Feudal Aristocracy civic or have the Conqueror trait in order to train it.
+Recommended Use: Powerful heavy cavalry which boasts the strength of heavy infantry in conjunction with mobility, and which can take on any unit of its day in the open field. Well-promoted, it remains viable cavalry even through the succeeding era. Note that one must either run the Feudal Aristocracy civic or have the Conqueror trait in order to train it.
 
 Build this charge mounted unit to strengthen your army in the field and to give your troops powerful mobility aid. Recommended promotions: flanking, combat.</English>
 		<French>Ce sont les unit&#233;s les plus puissantes du jeu avant l'invention de la poudre &#224; canon. Ils r&#232;gnent en ma&#238;tre sur le champ de bataille jusqu'&#224; l'apparition des [COLOR_UNIT_TEXT]grenadiers[COLOR_REVERT] et des [COLOR_UNIT_TEXT]canons[COLOR_REVERT].</French>
@@ -3599,7 +3599,7 @@ Recommended Use: A powerful core unit, the Medium Tank is moderately more effect
 Category: Melee Unit
 Strong Against: Charge Mounted (offense), Melee (offense)
 Weak Against: Gunpowder, Heavy Infantry (slightly)
-Recommended Use: Powerful amphibious assault unit of the medieval era. Almost on peer with all pre-gunpowder opponents on the offensive, it has little technilogical prerequisite and so can be acquired rather early to decisive effect.
+Recommended Use: Powerful amphibious assault unit of the medieval era. Almost on peer with all pre-gunpowder opponents on the offensive, it has little technological prerequisite and so can be acquired rather early to decisive effect.
 
 [COLOR_UNIT_TEXT]Jomsvikings[COLOR_REVERT] have excellent offensive capabilities, and are able to challenge other melee units outside cities.</English>
 		<French> Not translated. </French>

@@ -110,6 +110,15 @@ public:
 	// out, so sources across water score 0 (see SelfMod.cpp). Both EXE variants via
 	// signature. Call once at XML post-load, before any city is drawn.
 	void patchAqueductSource();
+	// MOD - RI - Farm growth jitter: repoints the plot LSystem priority's 0.0001 random-term
+	// multiplier at LSYSTEM_PLOT_PRIORITY_JITTER so crop budgets fill irregularly (see
+	// SelfMod.cpp). Both EXE variants via signature. Call once at XML post-load.
+	void patchLSystemPlotJitter();
+	// MOD - RI - Farm growth offset: subtracts LSYSTEM_CROP_AREA_OFFSET from each goal's
+	// yield x iCropAreaMultiplier crop budget (clamped at 0) in the plot LSystem's doLayout,
+	// so farms start as just the farmhouse (see SelfMod.cpp). Located by signature. Call
+	// once at XML post-load.
+	void patchLSystemCropAreaOffset();
 private:
 	// Writes iCharUnits (clamped 1..127) into the EXE plot-help width push.
 	// Locates the operand once, caches its address, then re-applies idempotently.
@@ -164,6 +173,8 @@ private:
 	bool m_bPediaAmphibModelOrderPatched; // MOD - RI - pedia coastal model-order jump retarget applied (one-shot)
 	bool m_bWallOutlinePatched; // MOD - RI - Wall Outline Smoothing: tracer hook installed (one-shot)
 	bool m_bAqueductSourcePatched; // MOD - RI - Aqueduct Same Area: source-picker cave installed (one-shot)
+	bool m_bLSystemPlotJitterPatched; // MOD - RI - Farm growth jitter: priority jitter operand repointed (one-shot)
+	bool m_bLSystemCropAreaOffsetPatched; // MOD - RI - Farm growth offset: crop budget cave installed (one-shot)
 };
 
 namespace smc

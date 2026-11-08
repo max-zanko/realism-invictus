@@ -1269,9 +1269,18 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CUIRASSIER_CHINA</Tag>
-		<English>Cuirassier (Ming)</English>
+		<English>Cuirassier (Banner Cavalry)</English>
 		<German>
 			<Text>Ming-K&#252;rassier</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CUIRASSIER_SOUTH_CHINA</Tag>
+		<English>Cuirassier (Liaodong Cavalry)</English>
+		<German>
+			<Text>S&#252;dming-K&#252;rassier</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

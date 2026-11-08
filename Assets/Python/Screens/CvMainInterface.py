@@ -558,6 +558,10 @@ class CvMainInterface:
 			self.CITY_STATUS_RIGHT_BG_W -= 20
 		self.CITY_STATUS_RIGHT_BG_H = 60 + 3 * (RIUIScale.scale(27) - 27)   # MOD - RI - UI scaling (#2): match the left status bg (production bar spans both)
 		
+		# MOD - RI - UI scaling: the research bar (iTopBarH tall at y=2) also shows on the city screen;
+		# at Large/XL it reaches into the city-name background panel. Lower that panel's top edge (and the
+		# city-scroll arrows on its left) by the bar's growth, keeping its bottom edge. 0 at Small/Normal.
+		self.iCityTopDrop = max(0, RIUIScale.scale(27) - 27)
 		self.CITY_TOP_LINE_BG_ID = "CityTopLineBackground"
 		self.CITY_TOP_LINE_BG_X = 0
 		self.CITY_TOP_LINE_BG_Y = -2
@@ -566,11 +570,11 @@ class CvMainInterface:
 		
 		self.CITY_NAME_BG_ID = "CityNameBackground"
 		self.CITY_NAME_BG_X = 260 + self.iWiden2   # MOD - RI - UI scaling: shift left edge right to clear the +40-wider left column at XL
-		self.CITY_NAME_BG_Y = 31
+		self.CITY_NAME_BG_Y = 31 + self.iCityTopDrop
 		self.CITY_NAME_BG_W = self.SCREEN_W - (260*2) - self.iWiden2
 		if RIUIScale.isXL():   # MOD - RI - UI scaling: XL - pull the name bar right edge in 20px so it clears the right panel (grown left 20 for the resource table)
 			self.CITY_NAME_BG_W -= 20
-		self.CITY_NAME_BG_H = RIUIScale.scale(38)   # MOD - RI - UI scaling (#1): taller city-name bar
+		self.CITY_NAME_BG_H = RIUIScale.scale(38) - self.iCityTopDrop   # MOD - RI - UI scaling (#1): taller city-name bar; minus iCityTopDrop so the lowered top keeps the bottom edge fixed
 		
 		self.MAIN_BOTTOM_LEFT_BG_ID = "MainBottomLeftBackground"
 		self.MAIN_BOTTOM_LEFT_BG_LARGE_ID = "MainBottomLeftBackgroundLarge"
@@ -1156,13 +1160,13 @@ class CvMainInterface:
 
 		self.CITY_SCROLL_MINUS_ID = "CityScrollMinus"
 		self.CITY_SCROLL_MINUS_X = 274 + self.iWiden2   # MOD - RI - UI scaling: shift right to clear the +40-wider left column at XL
-		self.CITY_SCROLL_MINUS_Y = 32
+		self.CITY_SCROLL_MINUS_Y = 32 + self.iCityTopDrop
 		self.CITY_SCROLL_MINUS_W = 32
 		self.CITY_SCROLL_MINUS_H = 32
 		
 		self.CITY_SCROLL_PLUS_ID = "CityScrollPlus"
 		self.CITY_SCROLL_PLUS_X = 288 + self.iWiden2   # MOD - RI - UI scaling: shift right to clear the +40-wider left column at XL
-		self.CITY_SCROLL_PLUS_Y = 32
+		self.CITY_SCROLL_PLUS_Y = 32 + self.iCityTopDrop
 		self.CITY_SCROLL_PLUS_W = 32
 		self.CITY_SCROLL_PLUS_H = 32
 		
@@ -4934,45 +4938,45 @@ class CvMainInterface:
 							screen.setLabel( "EraText", "Background", szText, CvUtil.FONT_RIGHT_JUSTIFY, 344 - 80*getattr(self, "iSmall", 0) + 80*getattr(self, "iXL", 0), 6 - 3*getattr(self, "iXL", 0), -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )   # MOD - RI - UI scaling: Era label 80px left at Small, 3px up at XL
 						screen.show( "EraText" )
 # BUG - NJAGC - end
-					if (gc.getPlayer(ePlayer).isAnarchy()):
-						szText = localText.getText("INTERFACE_ANARCHY", (gc.getPlayer(ePlayer).getAnarchyTurns(), ))
-						screen.setText( self.MAIN_RESEARCH_BAR_TEXT_ID, "Background", szText, CvUtil.FONT_CENTER_JUSTIFY, self.MAIN_RESEARCH_BAR_TEXT_X, self.MAIN_RESEARCH_BAR_TEXT_Y - 5, -0.4, FontTypes.GAME_FONT, WidgetTypes.WIDGET_RESEARCH, -1, -1 )
-					elif (gc.getPlayer(ePlayer).getCurrentResearch() != -1):
-						szText = CyGameTextMgr().getResearchStr(ePlayer)
-						screen.setText( self.MAIN_RESEARCH_BAR_TEXT_ID, "Background", szText, CvUtil.FONT_CENTER_JUSTIFY, self.MAIN_RESEARCH_BAR_TEXT_X, self.MAIN_RESEARCH_BAR_TEXT_Y - 5, -0.4, FontTypes.GAME_FONT, WidgetTypes.WIDGET_RESEARCH, -1, -1 )
-						screen.show( self.MAIN_RESEARCH_BAR_TEXT_ID )
-						
-						researchProgress = gc.getTeam(gc.getPlayer(ePlayer).getTeam()).getResearchProgress(gc.getPlayer(ePlayer).getCurrentResearch())
-						overflowResearch = (gc.getPlayer(ePlayer).getOverflowResearch() * gc.getPlayer(ePlayer).calculateResearchModifier(gc.getPlayer(ePlayer).getCurrentResearch()))/100
-						researchCost = gc.getTeam(gc.getPlayer(ePlayer).getTeam()).getResearchCost(gc.getPlayer(ePlayer).getCurrentResearch())
-						researchRate = gc.getPlayer(ePlayer).calculateResearchRate(-1)
-						
-						screen.setBarPercentage( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_STORED, float(researchProgress + overflowResearch) / researchCost )
-						if ( researchCost >  researchProgress + overflowResearch):
-							screen.setBarPercentage( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_RATE, float(researchRate) / (researchCost - researchProgress - overflowResearch))
-						else:
-							screen.setBarPercentage( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_RATE, 0.0 )
-						
-						# MOD - START - Tech Transfer
-						if (gc.getPlayer(gc.getGame().getActivePlayer()).isCurrentResearchTechTransfer()):
-							screen.setStackedBarColors( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_STORED, gc.getInfoTypeForString("COLOR_TECH_TRANSFER_RESEARCH_STORED") )
-							screen.setStackedBarColors( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_RATE, gc.getInfoTypeForString("COLOR_TECH_TRANSFER_RESEARCH_RATE") )
-						else:
-							screen.setStackedBarColors( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_STORED, gc.getInfoTypeForString("COLOR_RESEARCH_STORED") )
-							screen.setStackedBarColors( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_RATE, gc.getInfoTypeForString("COLOR_RESEARCH_RATE") )
-						# MOD - END - Tech Transfer
-						
-						screen.show( self.MAIN_RESEARCH_BAR_ID )
-						if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_AHEAD):
-							iTechEra = CyGame().getAheadOfTimeEra() + 1
-							sTechEraIcon = "AHEAD_ERA" + str(iTechEra)
-							screen.changeDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo(sTechEraIcon).getPath())
-							screen.show( self.MAIN_AHEAD_ID )
-							screen.moveToFront( self.MAIN_AHEAD_ID )
+				if (gc.getPlayer(ePlayer).isAnarchy()):
+					szText = localText.getText("INTERFACE_ANARCHY", (gc.getPlayer(ePlayer).getAnarchyTurns(), ))
+					screen.setText( self.MAIN_RESEARCH_BAR_TEXT_ID, "Background", szText, CvUtil.FONT_CENTER_JUSTIFY, self.MAIN_RESEARCH_BAR_TEXT_X, self.MAIN_RESEARCH_BAR_TEXT_Y - 5, -0.4, FontTypes.GAME_FONT, WidgetTypes.WIDGET_RESEARCH, -1, -1 )
+				elif (gc.getPlayer(ePlayer).getCurrentResearch() != -1):
+					szText = CyGameTextMgr().getResearchStr(ePlayer)
+					screen.setText( self.MAIN_RESEARCH_BAR_TEXT_ID, "Background", szText, CvUtil.FONT_CENTER_JUSTIFY, self.MAIN_RESEARCH_BAR_TEXT_X, self.MAIN_RESEARCH_BAR_TEXT_Y - 5, -0.4, FontTypes.GAME_FONT, WidgetTypes.WIDGET_RESEARCH, -1, -1 )
+					screen.show( self.MAIN_RESEARCH_BAR_TEXT_ID )
 					
+					researchProgress = gc.getTeam(gc.getPlayer(ePlayer).getTeam()).getResearchProgress(gc.getPlayer(ePlayer).getCurrentResearch())
+					overflowResearch = (gc.getPlayer(ePlayer).getOverflowResearch() * gc.getPlayer(ePlayer).calculateResearchModifier(gc.getPlayer(ePlayer).getCurrentResearch()))/100
+					researchCost = gc.getTeam(gc.getPlayer(ePlayer).getTeam()).getResearchCost(gc.getPlayer(ePlayer).getCurrentResearch())
+					researchRate = gc.getPlayer(ePlayer).calculateResearchRate(-1)
+					
+					screen.setBarPercentage( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_STORED, float(researchProgress + overflowResearch) / researchCost )
+					if ( researchCost >  researchProgress + overflowResearch):
+						screen.setBarPercentage( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_RATE, float(researchRate) / (researchCost - researchProgress - overflowResearch))
+					else:
+						screen.setBarPercentage( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_RATE, 0.0 )
+					
+					# MOD - START - Tech Transfer
+					if (gc.getPlayer(gc.getGame().getActivePlayer()).isCurrentResearchTechTransfer()):
+						screen.setStackedBarColors( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_STORED, gc.getInfoTypeForString("COLOR_TECH_TRANSFER_RESEARCH_STORED") )
+						screen.setStackedBarColors( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_RATE, gc.getInfoTypeForString("COLOR_TECH_TRANSFER_RESEARCH_RATE") )
+					else:
+						screen.setStackedBarColors( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_STORED, gc.getInfoTypeForString("COLOR_RESEARCH_STORED") )
+						screen.setStackedBarColors( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_RATE, gc.getInfoTypeForString("COLOR_RESEARCH_RATE") )
+					# MOD - END - Tech Transfer
+					
+					screen.show( self.MAIN_RESEARCH_BAR_ID )
+					if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_AHEAD) and not CyInterface().isCityScreenUp():   # MOD - RI - research bar on city screen: era icon stays main-map only
+						iTechEra = CyGame().getAheadOfTimeEra() + 1
+						sTechEraIcon = "AHEAD_ERA" + str(iTechEra)
+						screen.changeDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo(sTechEraIcon).getPath())
+						screen.show( self.MAIN_AHEAD_ID )
+						screen.moveToFront( self.MAIN_AHEAD_ID )
+				
 # BUG - Progress Bar - Tick Marks - start
-						if MainOpt.isShowpBarTickMarks():
-							self.pBarResearchBar.drawTickMarks(screen, researchProgress + overflowResearch, researchCost, researchRate, researchRate, False)
+					if MainOpt.isShowpBarTickMarks():
+						self.pBarResearchBar.drawTickMarks(screen, researchProgress + overflowResearch, researchCost, researchRate, researchRate, False)
 # BUG - Progress Bar - Tick Marks - end
 
 # BUG - Great Person Bar - start
@@ -6620,7 +6624,7 @@ class CvMainInterface:
 					szNewBuffer = "<font=4>"
 					szNewBuffer = szNewBuffer + szBuffer
 					szNewBuffer = szNewBuffer + "</font>"
-					screen.setLabel( "DefenseText", "Background", szBuffer, CvUtil.FONT_RIGHT_JUSTIFY, xResolution - 270 - 20 * getattr(self, "iXL", 0), 40, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_DEFENSE, -1, -1 )   # MOD - RI - UI scaling: XL - city defence line 20px left
+					screen.setLabel( "DefenseText", "Background", szBuffer, CvUtil.FONT_RIGHT_JUSTIFY, xResolution - 270 - 20 * getattr(self, "iXL", 0), 40 + getattr(self, "iCityTopDrop", 0), -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_DEFENSE, -1, -1 )   # MOD - RI - UI scaling: XL - city defence line 20px left
 					screen.show( "DefenseText" )
 
 				if ( pHeadSelectedCity.getCultureLevel != CultureLevelTypes.NO_CULTURELEVEL ):

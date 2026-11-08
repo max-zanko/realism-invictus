@@ -8909,7 +8909,7 @@ int CvCityAI::AI_totalBestBuildValue(CvArea* pArea)
 			{
 				if (pLoopPlot->area() == pArea)
 				{
-					if ((pLoopPlot->getImprovementType() == NO_IMPROVEMENT) || !(GET_PLAYER(getOwnerINLINE()).isOption(PLAYEROPTION_SAFE_AUTOMATION) && !(pLoopPlot->getImprovementType() == (GC.getDefineINT("RUINS_IMPROVEMENT")))))
+					if ((pLoopPlot->getImprovementType() == NO_IMPROVEMENT) || !(GET_PLAYER(getOwnerINLINE()).isHumanOption(PLAYEROPTION_SAFE_AUTOMATION) && !(pLoopPlot->getImprovementType() == (GC.getDefineINT("RUINS_IMPROVEMENT"))))) // MOD - RI - Autoplay Ignores Player Options
 					{
 						iTotalValue += AI_getBestBuildValue(iI);
 					}
@@ -9492,7 +9492,7 @@ int CvCityAI::AI_getImprovementValue(CvPlot* pPlot, ImprovementTypes eImprovemen
 					{
 						if (eNonObsoleteBonus == NO_BONUS)
 						{
-							if (kOwner.isOption(PLAYEROPTION_LEAVE_FORESTS))
+							if (kOwner.isHumanOption(PLAYEROPTION_LEAVE_FORESTS)) // MOD - RI - Autoplay Ignores Player Options
 							{
 								bValid = false;
 							}
@@ -9612,6 +9612,14 @@ int CvCityAI::AI_getImprovementValue(CvPlot* pPlot, ImprovementTypes eImprovemen
 			weighted_final_yields[iJ] += pPlot->calculateNatureYield((YieldTypes)iJ, getTeam(), bIgnoreFeature);
 			weighted_yield_diffs[iJ] = weighted_final_yields[iJ] - (weighted_yield_diffs[iJ] + pPlot->calculateNatureYield((YieldTypes)iJ, getTeam()));
 		}
+		// MOD - START - RI - Improvement Adjacency Yields
+		// What the improvement on this plot gives its cardinal neighbours: building a source gains it, replacing one loses it.
+		for (int iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
+		{
+			weighted_yield_diffs[iJ] += pPlot->calculateAdjacentImprovementYieldProvided(eImprovement, (YieldTypes)iJ, getOwnerINLINE())
+				- pPlot->calculateAdjacentImprovementYieldProvided(pPlot->getImprovementType(), (YieldTypes)iJ, getOwnerINLINE());
+		}
+		// MOD - END - RI - Improvement Adjacency Yields
 
 		// K-Mod
 		/* If this improvement results in a change in food, then building it will result in a change in the food multiplier.
@@ -9833,7 +9841,7 @@ int CvCityAI::AI_getImprovementValue(CvPlot* pPlot, ImprovementTypes eImprovemen
 				}
 			}
 
-			if (kOwner.isOption(PLAYEROPTION_SAFE_AUTOMATION))
+			if (kOwner.isHumanOption(PLAYEROPTION_SAFE_AUTOMATION)) // MOD - RI - Autoplay Ignores Player Options
 			{
 				iValue /= 4;	//Greatly prefer builds which are legal.
 			}
@@ -13200,7 +13208,7 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 	//Chop - maybe integrate this better with the other feature-clear code tho the logic
 	//is kinda different
 	if (bChop && (eBonus == NO_BONUS) && (pPlot->getFeatureType() != NO_FEATURE) &&
-		(pPlot->getImprovementType() == NO_IMPROVEMENT) && !(kOwner.isOption(PLAYEROPTION_LEAVE_FORESTS)))
+		(pPlot->getImprovementType() == NO_IMPROVEMENT) && !(kOwner.isHumanOption(PLAYEROPTION_LEAVE_FORESTS))) // MOD - RI - Autoplay Ignores Player Options
 	{
 		for (int iI = 0; iI < GC.getNumBuildInfos(); iI++)
 		{

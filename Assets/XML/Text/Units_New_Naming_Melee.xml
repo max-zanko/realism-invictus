@@ -363,6 +363,15 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_MILITIA_SOUTH_CHINA</Tag>
+		<English>Militia (Yue)</English>
+		<German>
+			<Text>Yue-Bauer</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_MILITIA_AUSTRONESIA</Tag>
 		<English>Militia (Sunda)</English>
 		<German>
@@ -2032,6 +2041,15 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_AXEMAN_SOUTH_CHINA</Tag>
+		<English>Axeman (Nanyue)</English>
+		<German>
+			<Text>Nanyue-Krieger</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_AXEMAN_DRAVIDIAN</Tag>
 		<English>Axeman (Tamil)</English>
 		<German>
@@ -3001,6 +3019,15 @@
 		<English>Swordsman (Han)</English>
 		<German>
 			<Text>Han-Schwertk&#228;mpfer</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SWORDSMAN_SOUTH_CHINA</Tag>
+		<English>Swordsman (Nanyue)</English>
+		<German>
+			<Text>Nanyue-Schwertk&#228;mpfer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
