@@ -760,6 +760,15 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_SPEARMAN_SOUTH_CHINA</Tag>
+		<English>Spearman (Nanyue)</English>
+		<German>
+			<Text>Nanyue-Speerk&#228;mpfer</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_SPEARMAN_DRAVIDIAN</Tag>
 		<English>Spearman (Tamil)</English>
 		<German>

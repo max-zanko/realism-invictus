@@ -686,7 +686,7 @@
 	<!-- Damage dealt each epidemic turn to non-mechanized combat units in the city, and the cap it cannot exceed (both in hit points) -->
 	<Define>
 		<DefineName>EPIDEMIC_CITY_DAMAGE_PER_TURN</DefineName>
-		<iDefineIntVal>20</iDefineIntVal>
+		<iDefineIntVal>15</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>EPIDEMIC_MAX_UNIT_DAMAGE</DefineName>
@@ -1056,6 +1056,16 @@
 		<DefineName>WAR_TENSION_SPOILS_PERCENT</DefineName>
 		<!-- Extra war-spoils valuation (percent) at full tension, tapering to 0 at zero tension. 0 disables this half. -->
 		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WAR_TENSION_POWER_RATIO_START_PERCENT</DefineName>
+		<!-- Tension (percent of WAR_TENSION_MAX) above which the AI starts accepting stronger war targets. -->
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WAR_TENSION_POWER_RATIO_PERCENT</DefineName>
+		<!-- Extra war power ratios (percent) at full tension, ramping from 0 at the start point. 0 disables this. -->
+		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>WAR_ECONOMY_KNEE</DefineName>
@@ -1477,4 +1487,11 @@
 		<iDefineIntVal>70</iDefineIntVal>
 	</Define>
 	<!-- MOD - END - RI - Spare Unique Improvements -->
+	<!-- MOD - START - RI - Distant discovery wording -->
+	<!-- A newly revealed resource further than this many tiles from the nearest known city is reported as distant, without naming a city. -->
+	<Define>
+		<DefineName>DISCOVERED_BONUS_NEAR_DISTANCE</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - Distant discovery wording -->
 </Civ4Defines>

@@ -88,6 +88,7 @@
 	<ElementType name="bRequiredGameOptionOn" content="textOnly" dt:type="boolean"/>	
 	<ElementType name="PrereqCorporation" content="textOnly"/>
 	<ElementType name="bPrereqPower" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bPrereqBonusInRadius" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bPrereqNoReligion" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bPrereqCurrentStateReligion" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bInactiveWithoutPower" content="textOnly" dt:type="boolean"/>
@@ -105,6 +106,7 @@
 	<ElementType name="iGlobalReligionDevotion" content="textOnly" dt:type="int"/>
 	<ElementType name="ReligionStatTarget" content="textOnly"/>
 	<ElementType name="iPrereqLocalReligionZeal" content="textOnly" dt:type="int"/>
+	<ElementType name="iEmptyCityResistanceModifier" content="textOnly" dt:type="int"/>
 	<!-- MOD - END - RI - Religion Rework -->
 	<ElementType name="FoundsCorporation" content="textOnly"/>
 	<ElementType name="GlobalReligionCommerce" content="textOnly"/>
@@ -619,6 +621,7 @@
 		<element type="PrereqAndCivics"/>
 		<element type="PrereqAndBonuses"/>
 		<element type="PrereqOrBonuses"/>
+		<element type="bPrereqBonusInRadius" minOccurs="0"/>
 		<element type="PrereqGlobalBuildings"/>
 		<element type="PrereqAndBuildings"/>
 		<element type="PrereqVictory"/>
@@ -645,6 +648,7 @@
 		<element type="iGlobalReligionDevotion" minOccurs="0"/>
 		<element type="ReligionStatTarget" minOccurs="0"/>
 		<element type="iPrereqLocalReligionZeal" minOccurs="0"/>
+		<element type="iEmptyCityResistanceModifier" minOccurs="0"/>
 		<!-- MOD - END - RI - Religion Rework -->
 		<element type="FoundsCorporation"/>
 		<element type="GlobalReligionCommerce"/>

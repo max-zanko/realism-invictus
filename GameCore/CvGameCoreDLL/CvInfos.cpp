@@ -10945,6 +10945,7 @@ m_iGlobalReligionZeal(0),
 m_iGlobalReligionDevotion(0),
 m_iReligionStatTarget(RELIGION_STAT_TARGET_OWN),
 m_iPrereqLocalReligionZeal(0),
+m_iEmptyCityResistanceModifier(0),
 // MOD - END - RI - Religion Rework
 m_iRequiredGameOption(NO_GAMEOPTION),
 m_iPrereqCorporation(NO_CORPORATION),
@@ -11076,6 +11077,9 @@ m_bBonusConverter(false),
 m_bPrereqPower(false),
 m_bInactiveWithoutPower(false),
 // MOD - END - Advanced Building Prerequisites (Power)
+// MOD - START - RI - Bonus In Radius
+m_bPrereqBonusInRadius(false),
+// MOD - END - RI - Bonus In Radius
 // MOD - START - RI - Exclusive power plants
 m_bPowerPlant(false),
 // MOD - END - RI - Exclusive power plants
@@ -11808,6 +11812,11 @@ int CvBuildingInfo::getPrereqLocalReligionZeal() const
 	return m_iPrereqLocalReligionZeal;
 }
 
+int CvBuildingInfo::getEmptyCityResistanceModifier() const
+{
+	return m_iEmptyCityResistanceModifier;
+}
+
 ReligionStatTargetTypes CvBuildingInfo::getReligionStatTarget() const
 {
 	return (ReligionStatTargetTypes)m_iReligionStatTarget;
@@ -12495,6 +12504,13 @@ bool CvBuildingInfo::isBonusConverter() const
 	return m_bBonusConverter;
 }
 // MOD - END - Bonus Converters
+
+// MOD - START - RI - Bonus In Radius
+bool CvBuildingInfo::isPrereqBonusInRadius() const
+{
+	return m_bPrereqBonusInRadius;
+}
+// MOD - END - RI - Bonus In Radius
 
 // MOD - START - Advanced Building Prerequisites (Power)
 bool CvBuildingInfo::isPrereqPower() const
@@ -15052,6 +15068,9 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	m_iPrereqCorporation = pXML->FindInInfoClass(szTextVal);
 
 	pXML->GetChildXmlValByName(&m_bPrereqPower, "bPrereqPower", false);
+	// MOD - START - RI - Bonus In Radius
+	pXML->GetChildXmlValByName(&m_bPrereqBonusInRadius, "bPrereqBonusInRadius", false);
+	// MOD - END - RI - Bonus In Radius
 	pXML->GetChildXmlValByName(&m_bPrereqNoReligion, "bPrereqNoReligion");
 	pXML->GetChildXmlValByName(&m_bStateReligion, "bPrereqCurrentStateReligion");
 	pXML->GetChildXmlValByName(&m_bInactiveWithoutPower, "bInactiveWithoutPower", false);
@@ -15076,6 +15095,7 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iPlayerReligionDevotion, "iPlayerReligionDevotion");
 	pXML->GetChildXmlValByName(&m_iGlobalReligionZeal, "iGlobalReligionZeal");
 	pXML->GetChildXmlValByName(&m_iGlobalReligionDevotion, "iGlobalReligionDevotion");
+	pXML->GetChildXmlValByName(&m_iEmptyCityResistanceModifier, "iEmptyCityResistanceModifier");
 	pXML->GetChildXmlValByName(szTextVal, "ReligionStatTarget");
 	if (szTextVal == "STATE")
 	{

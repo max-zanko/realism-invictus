@@ -941,16 +941,17 @@ class CvEventManager:
 		'Improvement Built'
 		iImprovement, iX, iY = argsList
 		pPlot = gc.getMap().plot(iX, iY)
+		iCanal = gc.getInfoTypeForString("IMPROVEMENT_CHINESE_CANAL")
 		if pPlot.getFeatureType() == gc.getInfoTypeForString("FEATURE_CANAL"):
-			if not iImprovement == con.iImpCanalChina:
+			if not iImprovement == iCanal:
 				pPlot.setFeatureType(FeatureTypes.NO_FEATURE, -1)
 		if pPlot.getFeatureType() == gc.getInfoTypeForString("FEATURE_CANAL_FLOOD"):
-			if not iImprovement == con.iImpCanalChina:
+			if not iImprovement == iCanal:
 				pPlot.setFeatureType(gc.getInfoTypeForString("FEATURE_FLOOD_PLAINS"), -1)
 		if pPlot.getFeatureType() == gc.getInfoTypeForString("FEATURE_CANAL_OASIS"):
-			if not iImprovement == con.iImpCanalChina:
+			if not iImprovement == iCanal:
 				pPlot.setFeatureType(gc.getInfoTypeForString("FEATURE_OASIS"), -1)				
-		if iImprovement == con.iImpCanalChina:
+		if iImprovement == iCanal:
 			if pPlot.getFeatureType() == gc.getInfoTypeForString("FEATURE_FLOOD_PLAINS"):
 				pPlot.setFeatureType(gc.getInfoTypeForString("FEATURE_CANAL_FLOOD"), -1)
 			elif pPlot.getFeatureType() == gc.getInfoTypeForString("FEATURE_OASIS"):
@@ -968,9 +969,15 @@ class CvEventManager:
 	## Platy Builder ##
 		'Improvement Destroyed'
 		iImprovement, iOwner, iX, iY = argsList
-		if iImprovement == con.iImpCanalChina:
+		if iImprovement == gc.getInfoTypeForString("IMPROVEMENT_CHINESE_CANAL"):
 			pPlot = gc.getMap().plot(iX, iY)
-			pPlot.setFeatureType(FeatureTypes.NO_FEATURE, -1)
+			iFeature = pPlot.getFeatureType()
+			if iFeature == gc.getInfoTypeForString("FEATURE_CANAL_FLOOD"):
+				pPlot.setFeatureType(gc.getInfoTypeForString("FEATURE_FLOOD_PLAINS"), -1)
+			elif iFeature == gc.getInfoTypeForString("FEATURE_CANAL_OASIS"):
+				pPlot.setFeatureType(gc.getInfoTypeForString("FEATURE_OASIS"), -1)
+			else:
+				pPlot.setFeatureType(FeatureTypes.NO_FEATURE, -1)
 		if (not self.__LOG_IMPROVEMENT):
 			return
 		CvUtil.pyPrint('Improvement %s was Destroyed at %d, %d'

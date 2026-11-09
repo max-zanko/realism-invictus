@@ -73131,9 +73131,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<PrereqCivic>NONE</PrereqCivic>
-			<PrereqAndBuildings>
-				<BuildingClassType>BUILDINGCLASS_ELEPHANT_STABLE</BuildingClassType>
-			</PrereqAndBuildings>
+			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ELEPHANT_TAMING</TechType>

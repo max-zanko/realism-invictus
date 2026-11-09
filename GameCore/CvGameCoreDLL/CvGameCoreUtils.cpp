@@ -3156,6 +3156,41 @@ int pathValid_join(FAStarNode* parent, FAStarNode* node, CvSelectionGroup* pSele
 	return TRUE;
 }
 
+// MOD - START - RI - Coastal Path Knowledge
+// Human paths skip the legality test on unrevealed plots, so ocean-barred ships drew routes
+// straight across the unknown. Such a plot only counts as coast when it touches known land.
+static bool isUnknownPlotBarredToShips(CvSelectionGroup* pGroup, CvPlot* pPlot)
+{
+	if (pGroup->getDomainType() != DOMAIN_SEA)
+		return false;
+
+	const TeamTypes eTeam = pGroup->getHeadTeam();
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; ++iI)
+	{
+		CvPlot* pAdjacent = plotDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), (DirectionTypes)iI);
+		if (pAdjacent != NULL && pAdjacent->isRevealed(eTeam, false) && !pAdjacent->isWater())
+			return false;
+	}
+
+	const int iDeepWater = GC.getDefineINT("DEEP_WATER_TERRAIN");
+	CLLNode<IDInfo>* pUnitNode = pGroup->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pGroup->nextUnitNode(pUnitNode);
+
+		const CvUnitInfo& kUnit = GC.getUnitInfo(pLoopUnit->getUnitType());
+		if (kUnit.getTerrainImpassable(iDeepWater))
+		{
+			TechTypes eTech = (TechTypes)kUnit.getTerrainPassableTech(iDeepWater);
+			if (eTech == NO_TECH || !GET_TEAM(eTeam).isHasTech(eTech))
+				return true;
+		}
+	}
+	return false;
+}
+// MOD - END - RI - Coastal Path Knowledge
+
 int pathValid_source(FAStarNode* parent, CvSelectionGroup* pSelectionGroup, int iFlags)
 {
 	PROFILE_FUNC();
@@ -3239,6 +3274,12 @@ int pathValid_source(FAStarNode* parent, CvSelectionGroup* pSelectionGroup, int 
 			}
 		}
 	}
+	// MOD - START - RI - Coastal Path Knowledge
+	else if (isUnknownPlotBarredToShips(pSelectionGroup, pFromPlot))
+	{
+		return FALSE;
+	}
+	// MOD - END - RI - Coastal Path Knowledge
 	// K-Mod. Note: it's currently difficult to extract the vision-cheating part of this AI,
 	// because the AI needs to cheat inside canMoveOrAttackInto for its other cheating parts to work...
 	//  .. anyway, here is the beginnings of what the code might look like without the cheats. (it's unfinished)

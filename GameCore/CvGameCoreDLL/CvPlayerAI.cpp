@@ -6481,6 +6481,7 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bFreeTech, b
 		aiDevotion[eState] = kTechInfo.getReligionBaseDevotion() * 100 / std::max(1, getReligionPlayerDevotion(eState));
 		iValue += 3 * AI_religionStatChangeValue(&aiZeal[0], &aiDevotion[0]);
 	}
+	iValue += 3 * AI_emptyCityModifierValue(kTechInfo.getEmptyCityResistanceModifier(), kTechInfo.getEmptyCityPressureModifier());
 	// MOD - END - RI - Religion Rework
 
 	for (int iJ = 0; iJ < GC.getNumRouteInfos(); iJ++)
@@ -16424,6 +16425,54 @@ int CvPlayerAI::AI_religionStatChangeValue(const int* aiZeal, const int* aiDevot
 	int iValue = iZealPart + iDevotionPart;
 
 	return iValue;
+}
+
+// What empty-city resistance / pressure modifiers are worth, on AI_religionStatChangeValue's scale
+// (its Devotion defence and Zeal spread estimates).
+int CvPlayerAI::AI_emptyCityModifierValue(int iResistance, int iPressure) const
+{
+	if (iResistance == 0 && iPressure == 0)
+	{
+		return 0;
+	}
+
+	PROFILE_FUNC();
+
+	ReligionTypes eState = getStateReligion();
+	bool bExtraFaithsUnwanted = (getNonStateReligionHappiness() <= 0);
+	int iThreatened = 0; // empty cities an unwanted faith could spread into
+	int iReachable = 0; // empty cities our state religion could reach
+
+	int iLoop;
+	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	{
+		if (pLoopCity->getReligionCount() > 0)
+		{
+			continue;
+		}
+		if (eState != NO_RELIGION)
+		{
+			iReachable++;
+		}
+		if (iResistance != 0 && bExtraFaithsUnwanted)
+		{
+			for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
+			{
+				if (iI != eState && pLoopCity->getReligionSpreadChance((ReligionTypes)iI) > 0)
+				{
+					iThreatened++;
+					break;
+				}
+			}
+		}
+	}
+
+	// A second bonus adds less, relative to what we already have
+	int iDefencePart = iResistance * 100 / std::max(1, 100 + getEmptyCityResistanceModifier()) * iThreatened * 3 / 100;
+	int iSpreadPart = iPressure * 100 / std::max(1, 100 + getEmptyCityPressureModifier()) * iReachable * 4 / 100;
+
+	return iSpreadPart * (100 + GC.getDefineINT("RELIGION_AI_FLAVOR_PERCENT") * AI_getFlavorValue(FLAVOR_MILITARY)) / 100
+		+ iDefencePart * (100 + GC.getDefineINT("RELIGION_AI_FLAVOR_PERCENT") * AI_getFlavorValue(FLAVOR_CULTURE)) / 100;
 }
 
 // Average chance (percent) of our best missionary for eReligion converting eTarget's cities in pArea

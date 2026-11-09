@@ -13045,6 +13045,14 @@
 					<iFeatureAttack>25</iFeatureAttack>
 				</FeatureAttack>
 				<FeatureAttack>
+					<FeatureType>FEATURE_CANAL_FLOOD</FeatureType>
+					<iFeatureAttack>25</iFeatureAttack>
+				</FeatureAttack>
+				<FeatureAttack>
+					<FeatureType>FEATURE_CANAL_OASIS</FeatureType>
+					<iFeatureAttack>25</iFeatureAttack>
+				</FeatureAttack>
+				<FeatureAttack>
 					<FeatureType>FEATURE_SCRUB</FeatureType>
 					<iFeatureAttack>25</iFeatureAttack>
 				</FeatureAttack>
@@ -13056,6 +13064,14 @@
 				</FeatureDefense>
 				<FeatureDefense>
 					<FeatureType>FEATURE_OASIS</FeatureType>
+					<iFeatureDefense>25</iFeatureDefense>
+				</FeatureDefense>
+				<FeatureDefense>
+					<FeatureType>FEATURE_CANAL_FLOOD</FeatureType>
+					<iFeatureDefense>25</iFeatureDefense>
+				</FeatureDefense>
+				<FeatureDefense>
+					<FeatureType>FEATURE_CANAL_OASIS</FeatureType>
 					<iFeatureDefense>25</iFeatureDefense>
 				</FeatureDefense>
 				<FeatureDefense>
@@ -13177,6 +13193,14 @@
 					<iFeatureAttack>25</iFeatureAttack>
 				</FeatureAttack>
 				<FeatureAttack>
+					<FeatureType>FEATURE_CANAL_FLOOD</FeatureType>
+					<iFeatureAttack>25</iFeatureAttack>
+				</FeatureAttack>
+				<FeatureAttack>
+					<FeatureType>FEATURE_CANAL_OASIS</FeatureType>
+					<iFeatureAttack>25</iFeatureAttack>
+				</FeatureAttack>
+				<FeatureAttack>
 					<FeatureType>FEATURE_SCRUB</FeatureType>
 					<iFeatureAttack>25</iFeatureAttack>
 				</FeatureAttack>
@@ -13188,6 +13212,14 @@
 				</FeatureDefense>
 				<FeatureDefense>
 					<FeatureType>FEATURE_OASIS</FeatureType>
+					<iFeatureDefense>25</iFeatureDefense>
+				</FeatureDefense>
+				<FeatureDefense>
+					<FeatureType>FEATURE_CANAL_FLOOD</FeatureType>
+					<iFeatureDefense>25</iFeatureDefense>
+				</FeatureDefense>
+				<FeatureDefense>
+					<FeatureType>FEATURE_CANAL_OASIS</FeatureType>
 					<iFeatureDefense>25</iFeatureDefense>
 				</FeatureDefense>
 				<FeatureDefense>
@@ -13206,6 +13238,10 @@
 			<FeatureDoubleMoves>
 				<FeatureDoubleMove>
 					<FeatureType>FEATURE_OASIS</FeatureType>
+					<bFeatureDoubleMove>1</bFeatureDoubleMove>
+				</FeatureDoubleMove>
+				<FeatureDoubleMove>
+					<FeatureType>FEATURE_CANAL_OASIS</FeatureType>
 					<bFeatureDoubleMove>1</bFeatureDoubleMove>
 				</FeatureDoubleMove>
 				<FeatureDoubleMove>

@@ -612,6 +612,11 @@
 		<German>[COLOR_WARNING_TEXT]Ben&#246;tigt Energie[COLOR_REVERT]</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_REQUIRES_BONUS_IN_RADIUS</Tag>
+		<English>[COLOR_WARNING_TEXT]Requires %s1 on an owned tile in the city radius[COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT]Ben&#246;tigt %s1 auf einem eigenen Feld im Stadtradius[COLOR_REVERT]</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_REQUIRES_SPECIFIC_STATE_RELIGION</Tag>
 		<English>[COLOR_WARNING_TEXT]Requires [LINK=literal]%s1_Name[\LINK] as State [ICON_RELIGION][COLOR_REVERT]</English>
 		<German>[COLOR_WARNING_TEXT]Ben&#246;tigt [LINK=literal]%s1_Name[\LINK] als Staatsreligion [ICON_RELIGION][COLOR_REVERT]</German>
@@ -1624,6 +1629,14 @@
 		<German>Keine%s1_Adjective Vorkommen des Bonusguts [COLOR_HIGHLIGHT_TEXT]%s2_BonusName[COLOR_REVERT] wurden entdeckt.</German>
 		<Italian>Nessuna risorsa%s1_Adjective di [COLOR_HIGHLIGHT_TEXT]%s2_BonusName[COLOR_REVERT] &#232; stato scoperto.</Italian>
 		<Spanish>No se ha descubierto ninguna fuente%s1_Adjective de [COLOR_HIGHLIGHT_TEXT]%s2_BonusName[COLOR_REVERT].</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_DISCOVERED_BONUS_DISTANT</Tag>
+		<English>You have discovered a distant source of [COLOR_HIGHLIGHT_TEXT]%s1_BonusName[COLOR_REVERT]!</English>
+		<French>Vous avez d&#233;couvert une source lointaine de [COLOR_HIGHLIGHT_TEXT]%s1_BonusName[COLOR_REVERT] !</French>
+		<German>Ihr habt ein abgelegenes Vorkommen des Bonusguts [COLOR_HIGHLIGHT_TEXT]%s1_BonusName[COLOR_REVERT] entdeckt!</German>
+		<Italian>Hai scoperto una risorsa lontana di [COLOR_HIGHLIGHT_TEXT]%s1_BonusName[COLOR_REVERT]!</Italian>
+		<Spanish>Hab&#233;is descubierto una fuente lejana de [COLOR_HIGHLIGHT_TEXT]%s1_BonusName[COLOR_REVERT].</Spanish>
 	</TEXT>
 	<!-- MOD - END - RI - advc.004r - Report neutral resources -->
 	<!-- MOD - START - RI - UI scaling: short month names for the XL clock -->

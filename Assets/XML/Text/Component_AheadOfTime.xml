@@ -13,243 +13,203 @@
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_CLAS_AT_100</Tag>
-    <English>[TAB]Classical tech:[TAB][TAB]+100%
-	Medieval tech:[TAB][TAB]+200%
-	Renaissance tech: [TAB][TAB]+300%
-	Industrial tech:[TAB][TAB]+400%
-	Modern tech:[TAB][TAB][TAB]+500%
-	=======================
-	
-	Next change: [TAB][TAB][TAB]2500 BC
-	Classical tech: [TAB][TAB]+50%
-	
-	</English>
-    <German>[TAB] Klassische Technologie: +100%
-	Mittelalterliche Technologie: +200%
-	Renaissance-Technologie: +300%
-	Industrietechnologie: +400%
-	Moderne Technologie: +500%
-	=======================
+    <English>[ICON_BULLET]+100%% Classical tech
+[ICON_BULLET]+200%% Medieval tech
+[ICON_BULLET]+300%% Renaissance tech
+[ICON_BULLET]+400%% Industrial tech
+[ICON_BULLET]+500%% Modern tech
 
-	N&#228;chste &#196;nderung: 2500 v. Chr
-	Klassische Technologie: +50%</German>
+Next change: 2500 BC
+[ICON_BULLET]+50%% Classical tech</English>
+    <German>[ICON_BULLET]+100%% Klassische Technologie
+[ICON_BULLET]+200%% Mittelalterliche Technologie
+[ICON_BULLET]+300%% Renaissance-Technologie
+[ICON_BULLET]+400%% Industrietechnologie
+[ICON_BULLET]+500%% Moderne Technologie
+
+N&#228;chste &#196;nderung: 2500 v. Chr
+[ICON_BULLET]+50%% Klassische Technologie</German>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_CLAS_AT_50</Tag>
-    <English>[TAB]Classical tech:[TAB][TAB]+50%
-	Medieval tech:[TAB][TAB]+100%
-	Renaissance tech: [TAB][TAB]+200%
-	Industrial tech:[TAB][TAB]+300%
-	Modern tech:[TAB][TAB][TAB]+400%
-	=======================
-	
-	Next change: [TAB][TAB][TAB]1200 BC
-	Classical tech: [TAB][TAB]+0%
-	
-	</English>
-    <German>[TAB] Klassische Technologie: +50%
-	Mittelalterliche Technologie: +100%
-	Renaissance-Technologie: +200%
-	Industrietechnologie: +300%
-	Moderne Technologie: +400%
-	=======================
+    <English>[ICON_BULLET]+50%% Classical tech
+[ICON_BULLET]+100%% Medieval tech
+[ICON_BULLET]+200%% Renaissance tech
+[ICON_BULLET]+300%% Industrial tech
+[ICON_BULLET]+400%% Modern tech
 
-	N&#228;chste &#196;nderung: 1200 v. Chr
-	Klassische Technologie: +0%</German>
+Next change: 1200 BC
+[ICON_BULLET]+0%% Classical tech</English>
+    <German>[ICON_BULLET]+50%% Klassische Technologie
+[ICON_BULLET]+100%% Mittelalterliche Technologie
+[ICON_BULLET]+200%% Renaissance-Technologie
+[ICON_BULLET]+300%% Industrietechnologie
+[ICON_BULLET]+400%% Moderne Technologie
+
+N&#228;chste &#196;nderung: 1200 v. Chr
+[ICON_BULLET]+0%% Klassische Technologie</German>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_MED_AT_100</Tag>
-    <English>[TAB]Classical tech:[TAB][TAB]+0%
-	Medieval tech:[TAB][TAB]+100%
-	Renaissance tech: [TAB][TAB]+200%
-	Industrial tech:[TAB][TAB]+300%
-	Modern tech:[TAB][TAB][TAB]+400%
-	=======================
-	
-	Next change: [TAB][TAB][TAB]0 AD
-	Medieval tech: [TAB][TAB]+50%
-	
-	</English>
-    <German>[TAB] Klassische Technologie: +0%
-	Mittelalterliche Technologie: +100%
-	Renaissance-Technologie: +200%
-	Industrietechnologie: +300%
-	Moderne Technologie: +400%
-	=======================
+    <English>[ICON_BULLET]+0%% Classical tech
+[ICON_BULLET]+100%% Medieval tech
+[ICON_BULLET]+200%% Renaissance tech
+[ICON_BULLET]+300%% Industrial tech
+[ICON_BULLET]+400%% Modern tech
 
-	N&#228;chste &#196;nderung: 0 n. Chr
-	Mittelalterliche Technologie: +50%</German>
+Next change: 0 AD
+[ICON_BULLET]+50%% Medieval tech</English>
+    <German>[ICON_BULLET]+0%% Klassische Technologie
+[ICON_BULLET]+100%% Mittelalterliche Technologie
+[ICON_BULLET]+200%% Renaissance-Technologie
+[ICON_BULLET]+300%% Industrietechnologie
+[ICON_BULLET]+400%% Moderne Technologie
+
+N&#228;chste &#196;nderung: 0 n. Chr
+[ICON_BULLET]+50%% Mittelalterliche Technologie</German>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_MED_AT_50</Tag>
-    <English>[TAB]Classical tech:[TAB][TAB]+0%
-	Medieval tech:[TAB][TAB]+50%
-	Renaissance tech: [TAB][TAB]+100%
-	Industrial tech:[TAB][TAB]+200%
-	Modern tech:[TAB][TAB][TAB]+300%
-	=======================
-	
-	Next change: [TAB][TAB][TAB]400 AD
-	Medieval tech: [TAB][TAB]+0%
-	
-	</English>
-    <German>[TAB] Klassische Technologie: +0%
-	Mittelalterliche Technologie: +50%
-	Renaissance-Technologie: +100%
-	Industrietechnologie: +200%
-	Moderne Technologie: +300%
-	=======================
+    <English>[ICON_BULLET]+0%% Classical tech
+[ICON_BULLET]+50%% Medieval tech
+[ICON_BULLET]+100%% Renaissance tech
+[ICON_BULLET]+200%% Industrial tech
+[ICON_BULLET]+300%% Modern tech
 
-	N&#228;chste &#196;nderung: 400 n. Chr
-	Mittelalterliche Technologie: +0%</German>
+Next change: 400 AD
+[ICON_BULLET]+0%% Medieval tech</English>
+    <German>[ICON_BULLET]+0%% Klassische Technologie
+[ICON_BULLET]+50%% Mittelalterliche Technologie
+[ICON_BULLET]+100%% Renaissance-Technologie
+[ICON_BULLET]+200%% Industrietechnologie
+[ICON_BULLET]+300%% Moderne Technologie
+
+N&#228;chste &#196;nderung: 400 n. Chr
+[ICON_BULLET]+0%% Mittelalterliche Technologie</German>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_REN_AT_100</Tag>
-    <English>[TAB]Classical tech:[TAB][TAB]+0%
-	Medieval tech:[TAB][TAB]+0%
-	Renaissance tech: [TAB][TAB]+100%
-	Industrial tech:[TAB][TAB]+200%
-	Modern tech:[TAB][TAB][TAB]+300%
-	=======================
-	
-	Next change: [TAB][TAB][TAB]1100 AD
-	Renaissance tech: [TAB][TAB]+50%
-	
-	</English>
-    <German>[TAB] Klassische Technologie: +0%
-	Mittelalterliche Technologie: +0%
-	Renaissance-Technologie: +100%
-	Industrietechnologie: +200%
-	Moderne Technologie: +300%
-	=======================
+    <English>[ICON_BULLET]+0%% Classical tech
+[ICON_BULLET]+0%% Medieval tech
+[ICON_BULLET]+100%% Renaissance tech
+[ICON_BULLET]+200%% Industrial tech
+[ICON_BULLET]+300%% Modern tech
 
-	N&#228;chste &#196;nderung: 1100 n. Chr
-	Renaissance-Technologie: +50%</German>
+Next change: 1100 AD
+[ICON_BULLET]+50%% Renaissance tech</English>
+    <German>[ICON_BULLET]+0%% Klassische Technologie
+[ICON_BULLET]+0%% Mittelalterliche Technologie
+[ICON_BULLET]+100%% Renaissance-Technologie
+[ICON_BULLET]+200%% Industrietechnologie
+[ICON_BULLET]+300%% Moderne Technologie
+
+N&#228;chste &#196;nderung: 1100 n. Chr
+[ICON_BULLET]+50%% Renaissance-Technologie</German>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_REN_AT_50</Tag>
-    <English>[TAB]Classical tech:[TAB][TAB]+0%
-	Medieval tech:[TAB][TAB]+0%
-	Renaissance tech: [TAB][TAB]+50%
-	Industrial tech:[TAB][TAB]+100%
-	Modern tech:[TAB][TAB][TAB]+200%
-	=======================
-	
-	Next change: [TAB][TAB][TAB]1400 AD
-	Renaissance tech: [TAB][TAB]+0%
-	
-	</English>
-    <German>[TAB] Klassische Technologie: +0%
-	Mittelalterliche Technologie: +0%
-	Renaissance-Technologie: +50%
-	Industrietechnologie: +100%
-	Moderne Technologie: +200%
-	=======================
+    <English>[ICON_BULLET]+0%% Classical tech
+[ICON_BULLET]+0%% Medieval tech
+[ICON_BULLET]+50%% Renaissance tech
+[ICON_BULLET]+100%% Industrial tech
+[ICON_BULLET]+200%% Modern tech
 
-	N&#228;chste &#196;nderung: 1400 n. Chr
-	Renaissance-Technologie: +0%</German>
+Next change: 1400 AD
+[ICON_BULLET]+0%% Renaissance tech</English>
+    <German>[ICON_BULLET]+0%% Klassische Technologie
+[ICON_BULLET]+0%% Mittelalterliche Technologie
+[ICON_BULLET]+50%% Renaissance-Technologie
+[ICON_BULLET]+100%% Industrietechnologie
+[ICON_BULLET]+200%% Moderne Technologie
+
+N&#228;chste &#196;nderung: 1400 n. Chr
+[ICON_BULLET]+0%% Renaissance-Technologie</German>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_IND_AT_100</Tag>
-    <English>[TAB]Classical tech:[TAB][TAB]+0%
-	Medieval tech:[TAB][TAB]+0%
-	Renaissance tech: [TAB][TAB]+0%
-	Industrial tech:[TAB][TAB]+100%
-	Modern tech:[TAB][TAB][TAB]+200%
-	=======================
-	
-	Next change: [TAB][TAB][TAB]1600 AD
-	Industrial tech: [TAB][TAB]+50%
-	
-	</English>
-    <German>[TAB] Klassische Technologie: +0%
-	Mittelalterliche Technologie: +0%
-	Renaissance-Technologie: +0%
-	Industrietechnologie: +100%
-	Moderne Technologie: +200%
-	=======================
+    <English>[ICON_BULLET]+0%% Classical tech
+[ICON_BULLET]+0%% Medieval tech
+[ICON_BULLET]+0%% Renaissance tech
+[ICON_BULLET]+100%% Industrial tech
+[ICON_BULLET]+200%% Modern tech
 
-	N&#228;chste &#196;nderung: 1600 n. Chr
-	Industrietechnologie Technologie: +50%</German>
+Next change: 1600 AD
+[ICON_BULLET]+50%% Industrial tech</English>
+    <German>[ICON_BULLET]+0%% Klassische Technologie
+[ICON_BULLET]+0%% Mittelalterliche Technologie
+[ICON_BULLET]+0%% Renaissance-Technologie
+[ICON_BULLET]+100%% Industrietechnologie
+[ICON_BULLET]+200%% Moderne Technologie
+
+N&#228;chste &#196;nderung: 1600 n. Chr
+[ICON_BULLET]+50%% Industrietechnologie</German>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_IND_AT_50</Tag>
-    <English>[TAB]Classical tech:[TAB][TAB]+0%
-	Medieval tech:[TAB][TAB]+0%
-	Renaissance tech: [TAB][TAB]+0%
-	Industrial tech:[TAB][TAB]+50%
-	Modern tech:[TAB][TAB][TAB]+100%
-	=======================
-	
-	Next change: [TAB][TAB][TAB]1750 AD
-	Industrial tech: [TAB][TAB]+0%
-	
-	</English>
-    <German>[TAB] Klassische Technologie: +0%
-	Mittelalterliche Technologie: +0%
-	Renaissance-Technologie: +0%
-	Industrietechnologie: +50%
-	Moderne Technologie: +100%
-	=======================
+    <English>[ICON_BULLET]+0%% Classical tech
+[ICON_BULLET]+0%% Medieval tech
+[ICON_BULLET]+0%% Renaissance tech
+[ICON_BULLET]+50%% Industrial tech
+[ICON_BULLET]+100%% Modern tech
 
-	N&#228;chste &#196;nderung: 1750 n. Chr
-	Industrietechnologie Technologie: +0%</German>
+Next change: 1750 AD
+[ICON_BULLET]+0%% Industrial tech</English>
+    <German>[ICON_BULLET]+0%% Klassische Technologie
+[ICON_BULLET]+0%% Mittelalterliche Technologie
+[ICON_BULLET]+0%% Renaissance-Technologie
+[ICON_BULLET]+50%% Industrietechnologie
+[ICON_BULLET]+100%% Moderne Technologie
+
+N&#228;chste &#196;nderung: 1750 n. Chr
+[ICON_BULLET]+0%% Industrietechnologie</German>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_MOD_AT_100</Tag>
-    <English>[TAB]Classical tech:[TAB][TAB]+0%
-	Medieval tech:[TAB][TAB]+0%
-	Renaissance tech: [TAB][TAB]+0%
-	Industrial tech:[TAB][TAB]+0%
-	Modern tech:[TAB][TAB][TAB]+100%
-	=======================
-	
-	Next change: [TAB][TAB][TAB]1910 AD
-	Modern tech: [TAB][TAB][TAB]+50%
-	
-	</English>
-    <German>[TAB] Klassische Technologie: +0%
-	Mittelalterliche Technologie: +0%
-	Renaissance-Technologie: +0%
-	Industrietechnologie: +0%
-	Moderne Technologie: +100%
-	=======================
+    <English>[ICON_BULLET]+0%% Classical tech
+[ICON_BULLET]+0%% Medieval tech
+[ICON_BULLET]+0%% Renaissance tech
+[ICON_BULLET]+0%% Industrial tech
+[ICON_BULLET]+100%% Modern tech
 
-	N&#228;chste &#196;nderung: 1910 n. Chr
-	Moderne Technologie: +50%</German>
+Next change: 1910 AD
+[ICON_BULLET]+50%% Modern tech</English>
+    <German>[ICON_BULLET]+0%% Klassische Technologie
+[ICON_BULLET]+0%% Mittelalterliche Technologie
+[ICON_BULLET]+0%% Renaissance-Technologie
+[ICON_BULLET]+0%% Industrietechnologie
+[ICON_BULLET]+100%% Moderne Technologie
+
+N&#228;chste &#196;nderung: 1910 n. Chr
+[ICON_BULLET]+50%% Moderne Technologie</German>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_MOD_AT_50</Tag>
-    <English>[TAB]Classical tech:[TAB][TAB]+0%
-	Medieval tech:[TAB][TAB]+0%
-	Renaissance tech: [TAB][TAB]+0%
-	Industrial tech:[TAB][TAB]+0%
-	Modern tech:[TAB][TAB][TAB]+50%
-	=======================
-	
-	Next change: [TAB][TAB][TAB]1945 AD
-	Modern tech: [TAB][TAB][TAB]+0%
-	
-	</English>
-    <German>[TAB] Klassische Technologie: +0%
-	Mittelalterliche Technologie: +0%
-	Renaissance-Technologie: +0%
-	Industrietechnologie: +0%
-	Moderne Technologie: +50%
-	=======================
+    <English>[ICON_BULLET]+0%% Classical tech
+[ICON_BULLET]+0%% Medieval tech
+[ICON_BULLET]+0%% Renaissance tech
+[ICON_BULLET]+0%% Industrial tech
+[ICON_BULLET]+50%% Modern tech
 
-	N&#228;chste &#196;nderung: 1945 n. Chr
-	Moderne Technologie: +0%</German>
+Next change: 1945 AD
+[ICON_BULLET]+0%% Modern tech</English>
+    <German>[ICON_BULLET]+0%% Klassische Technologie
+[ICON_BULLET]+0%% Mittelalterliche Technologie
+[ICON_BULLET]+0%% Renaissance-Technologie
+[ICON_BULLET]+0%% Industrietechnologie
+[ICON_BULLET]+50%% Moderne Technologie
+
+N&#228;chste &#196;nderung: 1945 n. Chr
+[ICON_BULLET]+0%% Moderne Technologie</German>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_CLAS_50</Tag>
-    <English>[TAB]Turns until change: [TAB]%d1</English>
-    <German>[TAB]Wenden bis zur &#196;nderung: %d1</German>
+    <English>Turns until change: %d1</English>
+    <German>Wenden bis zur &#196;nderung: %d1</German>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_NONE</Tag>
-    <English>[TAB]No ahead-of-time tech cost increases apply</English>
-    <German>[TAB]Es gelten keine vorzeitigen technischen Kostensteigerungen </German>
+    <English>No ahead-of-time tech cost increases apply</English>
+    <German>Es gelten keine vorzeitigen technischen Kostensteigerungen</German>
   </TEXT>
   <TEXT>
     <Tag>TXT_BRON_ERA_AHEAD</Tag>

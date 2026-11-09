@@ -1437,7 +1437,7 @@ class CvMainInterface:
 		screen.setImageButton( "InterfaceHelpButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_GENERAL_CIVILOPEDIA_ICON").getPath(), xResolution - 4 - getattr(self, "iCornerBtnSize", 24), 2 + getattr(self, "iTopGrow", 0)/3 - 3*getattr(self, "iXL", 0), getattr(self, "iCornerBtnSize", 24), getattr(self, "iCornerBtnSize", 24), WidgetTypes.WIDGET_ACTION, gc.getControlInfo(ControlTypes.CONTROL_CIVILOPEDIA).getActionInfoIndex(), -1 )   # MOD - RI - UI scaling: drop ~1/3 like the FoV label
 		screen.hide( "InterfaceHelpButton" )
 
-		screen.setImageButton( "MainMenuButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_GENERAL_MENU_ICON").getPath(), xResolution - 6 - 2*getattr(self, "iCornerBtnSize", 24), 2 + getattr(self, "iTopGrow", 0)/3 - 3*getattr(self, "iXL", 0) - getattr(self, "iMenuBtnLift", 0), getattr(self, "iCornerBtnSize", 24), getattr(self, "iCornerBtnSize", 24), WidgetTypes.WIDGET_MENU_ICON, -1, -1 )   # MOD - RI - UI scaling: drop ~1/3 like the FoV label
+		screen.setImageButton( "MainMenuButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_GENERAL_MENU_ICON").getPath(), xResolution - 6 - 2*getattr(self, "iCornerBtnSize", 24), 5 + getattr(self, "iTopGrow", 0)/3 - 3*getattr(self, "iXL", 0) - getattr(self, "iMenuBtnLift", 0), getattr(self, "iCornerBtnSize", 24), getattr(self, "iCornerBtnSize", 24), WidgetTypes.WIDGET_MENU_ICON, -1, -1 )   # MOD - RI - UI scaling: drop ~1/3 like the FoV label
 		screen.hide( "MainMenuButton" )
 
 		# Globeview buttons

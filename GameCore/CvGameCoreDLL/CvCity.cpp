@@ -1196,6 +1196,14 @@ void CvCity::doTurn()
 	doEpidemic();
 	// MOD - END - Epidemics
 
+	// MOD - START - RI - City Route Prereqs
+	// Upgrade the city tile once a resource the better route needs has connected
+	if (plot()->getRouteType() != NO_ROUTE)
+	{
+		plot()->updateCityRoute(true);
+	}
+	// MOD - END - RI - City Route Prereqs
+
 	AI_doTurn();
 
 	bool bAllowNoProduction = !doCheckProduction();
@@ -2550,6 +2558,14 @@ bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVis
 		}
 	}
 
+	// MOD - START - RI - Bonus In Radius
+	// Hidden when the resource is nowhere in the radius; greyed out below when it is there but not owned
+	if (kBuilding.isPrereqBonusInRadius() && !hasPrereqBonusInRadius(eBuilding, false))
+	{
+		return false;
+	}
+	// MOD - END - RI - Bonus In Radius
+
 	if (!bTestVisible)
 	{
 		if (!bContinue)
@@ -2693,6 +2709,13 @@ bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVis
 			}
 		}
 		// MOD - END - Advanced Building Prerequisites (Bonus)
+
+		// MOD - START - RI - Bonus In Radius
+		if (kBuilding.isPrereqBonusInRadius() && !hasPrereqBonusInRadius(eBuilding))
+		{
+			return false;
+		}
+		// MOD - END - RI - Bonus In Radius
 
 		// MOD - START - Bonus Converters
 		if (kBuilding.isBonusConverter())
@@ -15716,6 +15739,39 @@ bool CvCity::bonusConverterCanOperate(BuildingTypes eBuilding) const
 	}
 }
 */
+
+
+// MOD - START - RI - Bonus In Radius
+bool CvCity::hasPrereqBonusInRadius(BuildingTypes eBuilding, bool bOwnedOnly) const
+{
+	const CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
+
+	for (int iI = 0; iI < NUM_CITY_PLOTS; iI++)
+	{
+		CvPlot* pLoopPlot = getCityIndexPlot(iI);
+		if (pLoopPlot == NULL || (bOwnedOnly && pLoopPlot->getOwnerINLINE() != getOwnerINLINE()))
+		{
+			continue;
+		}
+
+		BonusTypes eBonus = pLoopPlot->getBonusType(getTeam());
+		if (eBonus == NO_BONUS)
+		{
+			continue;
+		}
+
+		for (int iPre = 0; iPre < kBuilding.getNumPrereqOrBonuses(); iPre++)
+		{
+			if (kBuilding.getPrereqOrBonuses(iPre) == eBonus)
+			{
+				return true;
+			}
+		}
+	}
+
+	return false;
+}
+// MOD - END - RI - Bonus In Radius
 
 
 bool CvCity::canConstructBonusConverter(BuildingTypes eBuilding) const

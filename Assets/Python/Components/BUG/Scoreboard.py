@@ -259,7 +259,7 @@ class Scoreboard:
 			self._set(RESEARCH, tech)
 		else:
 			self._set(RESEARCH, smallText(gc.getTechInfo(tech).getDescription()))
-		self._set(RESEARCH_TURNS, smallText(u"(%d)" % turns))
+		self._set(RESEARCH_TURNS, smallText(u" %d " % turns))
 		
 	def setEspionage(self):
 		self._set(ESPIONAGE)
@@ -401,13 +401,13 @@ class Scoreboard:
                         if RIUIScale.isSmall():
                                 iTechIconDrop = RIUIScale.scale(27) - 27 + 2    # tuned at Small (unchanged)
                         else:
-                                iTechIconDrop = RIUIScale.scale(22) - 22        # XL 10, Large 5, Normal 0
+                                iTechIconDrop = RIUIScale.scale(22) - 19        # XL 10, Large 5, Normal 0
                         # GameFont-symbol columns: a smaller nudge than before (the per-size GameFont files and the
                         # DLL's scaled gamefont metrics did most of the work; the cell placement still sits a little high).
                         if RIUIScale.isSmall():
                                 iSymbolDrop = RIUIScale.scale(27) - 27 + 2      # tuned at Small (unchanged)
                         else:
-                                iSymbolDrop = RIUIScale.scale(11) - 11          # XL 5, Large 2, Normal 0
+                                iSymbolDrop = RIUIScale.scale(11) - 9           # XL 5, Large 2, Normal 0
                         
                         defaultSpacing = ScoreOpt.getDefaultSpacing()
                         spacing = defaultSpacing

@@ -1155,6 +1155,9 @@ public:
 	void updateBonusConverters();
 	void updateBonusConvertersConsumingBonus(BonusTypes eBonus);
 	bool canConstructBonusConverter(BuildingTypes eBuilding) const;
+	// MOD - START - RI - Bonus In Radius
+	bool hasPrereqBonusInRadius(BuildingTypes eBuilding, bool bOwnedOnly = true) const;
+	// MOD - END - RI - Bonus In Radius
 
 	void setBonusConverterIsPresent(BuildingTypes eBuilding, bool bNewValue);
 	void insertAtEndBonusConverters(BuildingTypes eBuilding);

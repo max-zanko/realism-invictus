@@ -14622,6 +14622,12 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 	}
 	*/
 
+	if (kBuilding.getEmptyCityResistanceModifier() != 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_TECH_EMPTY_CITY_RESISTANCE", kBuilding.getEmptyCityResistanceModifier()));
+	}
+
 	if (kBuilding.isAnyReligionStat() && kBuilding.getReligionStatTarget() != RELIGION_STAT_TARGET_OWN)
 	{
 		// State / non-state / all-religion buildings: wording names the target, not a religion.
@@ -15834,6 +15840,21 @@ void CvGameTextMgr::buildBuildingRequiresString(CvWStringBuffer& szBuffer, Build
 			}		
 			
 		}	
+
+		// MOD - START - RI - Bonus In Radius
+		if (kBuilding.isPrereqBonusInRadius() && (pCity == NULL || !pCity->hasPrereqBonusInRadius(eBuilding)))
+		{
+			CvWString szBonuses;
+			bool bFirstBonus = true;
+			for (int iPre = 0; iPre < kBuilding.getNumPrereqOrBonuses(); iPre++)
+			{
+				setListHelp(szBonuses, L"", GC.getBonusInfo((BonusTypes)kBuilding.getPrereqOrBonuses(iPre)).getDescription(), gDLL->getText("TXT_KEY_OR").c_str(), bFirstBonus);
+				bFirstBonus = false;
+			}
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_REQUIRES_BONUS_IN_RADIUS", szBonuses.GetCString()));
+		}
+		// MOD - END - RI - Bonus In Radius
 
 		if (bCivilopediaText)
 		{

@@ -1310,6 +1310,7 @@
 					<iTime>1</iTime>
 					<iProduction>0</iProduction>
 					<bRemove>0</bRemove>
+					<bNoBuild>1</bNoBuild>
 				</FeatureStruct>
 				<FeatureStruct>
 					<FeatureType>FERTILE_SOIL_PLAINS</FeatureType>
@@ -1317,6 +1318,7 @@
 					<iTime>1</iTime>
 					<iProduction>0</iProduction>
 					<bRemove>0</bRemove>
+					<bNoBuild>1</bNoBuild>
 				</FeatureStruct>
 			</FeatureStructs>
 			<HotKeyClasses>

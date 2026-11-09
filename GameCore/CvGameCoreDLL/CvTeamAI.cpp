@@ -6019,6 +6019,24 @@ int CvTeamAI::AI_maxWarRand() const
 }
 
 
+// MOD - START - RI - War Tension
+// Past the start point, tension makes the AI accept stronger targets. A higher ratio is the bolder one: the gates
+// test targetPower < ourPower * ratio / 100. Multiplicative, so personalities keep their spread.
+static int applyTensionToPowerRatio(int iRatio)
+{
+	const int iTension = GC.getGameINLINE().getWarTension();
+	if (iTension <= 0)
+		return iRatio;
+
+	const int iMax = GC.getDefineINT("WAR_TENSION_MAX");
+	const int iStart = iMax * GC.getDefineINT("WAR_TENSION_POWER_RATIO_START_PERCENT") / 100;
+	if (iTension <= iStart || iMax <= iStart)
+		return iRatio;
+
+	return iRatio * (100 + GC.getDefineINT("WAR_TENSION_POWER_RATIO_PERCENT") * (iTension - iStart) / (iMax - iStart)) / 100;
+}
+// MOD - END - RI - War Tension
+
 int CvTeamAI::AI_maxWarNearbyPowerRatio() const
 {
 	int iRand;
@@ -6040,7 +6058,7 @@ int CvTeamAI::AI_maxWarNearbyPowerRatio() const
 		iRand /= iCount;
 	}
 
-	return iRand;
+	return applyTensionToPowerRatio(iRand); // MOD - RI - War Tension
 }
 
 
@@ -6065,7 +6083,7 @@ int CvTeamAI::AI_maxWarDistantPowerRatio() const
 		iRand /= iCount;
 	}
 
-	return iRand;
+	return applyTensionToPowerRatio(iRand); // MOD - RI - War Tension
 }
 
 
@@ -6142,7 +6160,7 @@ int CvTeamAI::AI_limitedWarPowerRatio() const
 		iRand /= iCount;
 	}
 
-	return iRand;
+	return applyTensionToPowerRatio(iRand); // MOD - RI - War Tension
 }
 
 

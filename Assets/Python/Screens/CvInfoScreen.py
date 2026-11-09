@@ -746,7 +746,7 @@ class CvInfoScreen:
 		if AdvisorOpt.isGraphs():
 			screen.hide(self.szGraphDropdownWidget)
 
-			iX_ZOOM_DROPDOWN = self.W_SCREEN - RIUIScale.scaleUp(154)
+			iX_ZOOM_DROPDOWN = self.W_SCREEN - RIUIScale.scaleUp(180)
 			iY_ZOOM_DROPDOWN = 10 - RIUIScale.scaleUp(14) + 14
 			if CyGame().isDebugMode():
 				iY_SMOOTH_DROPDOWN = iY_ZOOM_DROPDOWN + 50 - RIUIScale.scaleUp(14) + 14

@@ -45360,35 +45360,8 @@
 			<GlobalImprovementYieldChanges/>
 			<SpecialistYieldChanges/>
 			<SpecialistCommerceChanges/>
-			<BuildingYieldChanges>
-				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_TOLL_HOUSE</BuildingClassType>
-					<YieldChanges>
-						<iYield>0</iYield>
-						<iYield>0</iYield>
-						<iYield>1</iYield>
-					</YieldChanges>
-				</BuildingYieldChange>
-				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_GRANARY</BuildingClassType>
-					<YieldChanges>
-						<iYield>1</iYield>
-						<iYield>0</iYield>
-						<iYield>0</iYield>
-					</YieldChanges>
-				</BuildingYieldChange>
-			</BuildingYieldChanges>
-			<BuildingCommerceChanges>
-				<BuildingCommerceChange>
-					<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
-					<CommerceChanges>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>1</iCommerce>
-					</CommerceChanges>
-				</BuildingCommerceChange>
-			</BuildingCommerceChanges>
+			<BuildingYieldChanges/>
+			<BuildingCommerceChanges/>
 			<ImprovementYieldChanges/>
 			<ImprovementFreeSpecialists/>
 			<BonusYieldModifiers/>
@@ -45591,7 +45564,17 @@
 			<SpecialistYieldChanges/>
 			<SpecialistCommerceChanges/>
 			<BuildingYieldChanges/>
-			<BuildingCommerceChanges/>
+			<BuildingCommerceChanges>
+				<BuildingCommerceChange>
+					<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType>
+					<CommerceChanges>
+						<iCommerce>1</iCommerce>
+						<iCommerce>1</iCommerce>
+						<iCommerce>1</iCommerce>
+						<iCommerce>1</iCommerce>
+					</CommerceChanges>
+				</BuildingCommerceChange>
+			</BuildingCommerceChanges>
 			<ImprovementYieldChanges>
 				<ImprovementYieldChange>
 					<ImprovementType>IMPROVEMENT_CHINESE_CANAL</ImprovementType>

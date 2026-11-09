@@ -352,6 +352,7 @@ public:
 	int AI_missionaryValue(CvArea* pArea, ReligionTypes eReligion, PlayerTypes* peBestPlayer = NULL) const;
 	int AI_missionaryTargetChance(const CvArea* pArea, ReligionTypes eReligion, PlayerTypes eTarget) const; // MOD - RI - Religion Rework
 	int AI_religionStatChangeValue(const int* aiZeal, const int* aiDevotion) const; // MOD - RI - Religion Rework
+	int AI_emptyCityModifierValue(int iResistance, int iPressure) const; // MOD - RI - Religion Rework
 	int AI_executiveValue(CvArea* pArea, CorporationTypes eCorporation, PlayerTypes* peBestPlayer = NULL, bool bSpreadOnly = false) const;
 
 	int AI_corporationValue(CorporationTypes eCorporation, const CvCity* pCity = NULL) const;

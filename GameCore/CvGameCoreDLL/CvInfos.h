@@ -2627,6 +2627,7 @@ public:
 	bool isAnyReligionStat() const;
 	ReligionStatTargetTypes getReligionStatTarget() const;
 	int getPrereqLocalReligionZeal() const; // local Zeal of its religion needed to build it
+	int getEmptyCityResistanceModifier() const; // same effect as the tech tag of that name
 	// MOD - END - RI - Religion Rework
 	int getPrereqCorporation() const;				// Exposed to Python
 	int getFoundsCorporation() const;				// Exposed to Python
@@ -2777,6 +2778,9 @@ public:
 	bool isPrereqPower() const;
 	bool isInactiveWithoutPower() const;
 	// MOD - END - Advanced Building Prerequisites (Power)
+	// MOD - START - RI - Bonus In Radius
+	bool isPrereqBonusInRadius() const;
+	// MOD - END - RI - Bonus In Radius
 	// MOD - START - RI - Exclusive power plants
 	bool isPowerPlant() const; // Exposed to Python
 	// MOD - END - RI - Exclusive power plants
@@ -3117,6 +3121,7 @@ protected:
 	int m_iGlobalReligionDevotion;
 	int m_iReligionStatTarget;
 	int m_iPrereqLocalReligionZeal;
+	int m_iEmptyCityResistanceModifier;
 	// MOD - END - RI - Religion Rework
 	int m_iRequiredGameOption;
 	int m_iPrereqCorporation;
@@ -3253,6 +3258,9 @@ protected:
 	bool m_bPrereqPower;
 	bool m_bInactiveWithoutPower;
 	// MOD - END - Advanced Building Prerequisites (Power)
+	// MOD - START - RI - Bonus In Radius
+	bool m_bPrereqBonusInRadius;
+	// MOD - END - RI - Bonus In Radius
 	// MOD - START - RI - Exclusive power plants
 	bool m_bPowerPlant;
 	// MOD - END - RI - Exclusive power plants

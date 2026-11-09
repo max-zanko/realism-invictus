@@ -5032,6 +5032,10 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 				}
 			}
 		}
+		if (iPass > 0)
+		{
+			iValue += kOwner.AI_emptyCityModifierValue(kBuilding.getEmptyCityResistanceModifier(), 0);
+		}
 		// MOD - END - RI - Religion Rework
 
 		//if (((iFocusFlags & BUILDINGFOCUS_HEALTHY) || (iPass > 0)) && !isNoUnhealthyPopulation())

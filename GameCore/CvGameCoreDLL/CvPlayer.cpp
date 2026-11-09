@@ -9010,6 +9010,10 @@ void CvPlayer::processBuilding(BuildingTypes eBuilding, int iChange, CvArea* pAr
 	changeNumActiveBuilding(eBuilding, iChange);
 	// MOD - END - RI - Player active building count
 
+	// MOD - START - RI - Religion Rework
+	changeEmptyCityResistanceModifier(kBuilding.getEmptyCityResistanceModifier() * iChange);
+	// MOD - END - RI - Religion Rework
+
 	if (GC.getBuildingInfo(eBuilding).getFreeBuildingClass() != NO_BUILDINGCLASS)
 	{
 		BuildingTypes eFreeBuilding = (BuildingTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(GC.getBuildingInfo(eBuilding).getFreeBuildingClass());

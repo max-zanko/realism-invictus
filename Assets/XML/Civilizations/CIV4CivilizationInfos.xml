@@ -19639,7 +19639,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_SPEARMAN</UnitClassType>
-					<UnitType>UNIT_SPEARMAN_CHINA</UnitType>
+					<UnitType>UNIT_SPEARMAN_SOUTH_CHINA</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_PIKEMAN</UnitClassType>

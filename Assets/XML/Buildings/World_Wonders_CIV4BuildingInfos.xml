@@ -23108,6 +23108,7 @@
 			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
+			<iEmptyCityResistanceModifier>100</iEmptyCityResistanceModifier>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -23343,6 +23344,7 @@
 			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
+			<iEmptyCityResistanceModifier>100</iEmptyCityResistanceModifier>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -23574,6 +23576,7 @@
 			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
+			<iEmptyCityResistanceModifier>100</iEmptyCityResistanceModifier>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
@@ -23805,6 +23808,7 @@
 			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
+			<iEmptyCityResistanceModifier>100</iEmptyCityResistanceModifier>
 			<FoundsCorporation>NONE</FoundsCorporation>
 			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>

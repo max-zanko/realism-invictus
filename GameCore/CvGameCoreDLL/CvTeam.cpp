@@ -6643,7 +6643,16 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 						{
 							continue;
 						}
-						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DISCOVERED_BONUS", GC.getBonusInfo(eBonus).getTextKeyWide(), pCity->getNameKey());
+						// MOD - START - RI - Distant discovery wording
+						if (stepDistance(pLoopPlot, pCity->plot()) > GC.getDefineINT("DISCOVERED_BONUS_NEAR_DISTANCE"))
+						{
+							szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DISCOVERED_BONUS_DISTANT", GC.getBonusInfo(eBonus).getTextKeyWide());
+						}
+						else
+						{
+							szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DISCOVERED_BONUS", GC.getBonusInfo(eBonus).getTextKeyWide(), pCity->getNameKey());
+						}
+						// MOD - END - RI - Distant discovery wording
 						// Tell every team member; an unclaimed plot has no owner to notify
 						for (int iMemberLoop = 0; iMemberLoop < MAX_PLAYERS; iMemberLoop++)
 						{

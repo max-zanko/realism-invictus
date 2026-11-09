@@ -6871,7 +6871,10 @@ void CvPlot::updateCityRoute(bool bUpdatePlotGroup)
 	{
 		FAssertMsg(isOwned(), "isOwned is expected to be true");
 
-		eCityRoute = GET_PLAYER(getOwnerINLINE()).getBestRoute();
+		// MOD - START - RI - City Route Prereqs
+		// Passing the plot applies the same checks as a worker build, including route resource prereqs
+		eCityRoute = GET_PLAYER(getOwnerINLINE()).getBestRoute(this);
+		// MOD - END - RI - City Route Prereqs
 
 		if (eCityRoute == NO_ROUTE)
 		{
@@ -9143,6 +9146,19 @@ bool CvPlot::changeBuildProgress(BuildTypes eBuild, int iChange, TeamTypes eTeam
 		{
 			m_paiBuildProgress[eBuild] = 0;
 
+			// MOD - START - RI - Feature Swap On Build
+			// The improvementBuilt handler can replace the feature (Chinese canal), so resolve the clearing first
+			FeatureTypes eClearedFeature = NO_FEATURE;
+			iProduction = 0;
+			pCity = NULL;
+			if (getFeatureType() != NO_FEATURE && GC.getBuildInfo(eBuild).isFeatureRemove(getFeatureType()))
+			{
+				FAssertMsg(eTeam != NO_TEAM, "eTeam should be valid");
+				eClearedFeature = getFeatureType();
+				iProduction = getFeatureProduction(eBuild, eTeam, &pCity);
+			}
+			// MOD - END - RI - Feature Swap On Build
+
 			if (GC.getBuildInfo(eBuild).getImprovement() != NO_IMPROVEMENT)
 			{
 				setImprovementType((ImprovementTypes)GC.getBuildInfo(eBuild).getImprovement());
@@ -9153,28 +9169,26 @@ bool CvPlot::changeBuildProgress(BuildTypes eBuild, int iChange, TeamTypes eTeam
 				setRouteType((RouteTypes)GC.getBuildInfo(eBuild).getRoute(), true);
 			}
 
-			if (getFeatureType() != NO_FEATURE)
+			// MOD - START - RI - Feature Swap On Build
+			if (eClearedFeature != NO_FEATURE)
 			{
-				if (GC.getBuildInfo(eBuild).isFeatureRemove(getFeatureType()))
+				if (iProduction > 0)
 				{
-					FAssertMsg(eTeam != NO_TEAM, "eTeam should be valid");
+					pCity->changeFeatureProduction(iProduction);
 
-					iProduction = getFeatureProduction(eBuild, eTeam, &pCity);
+					szBuffer = gDLL->getText("TXT_KEY_MISC_CLEARING_FEATURE_BONUS", GC.getFeatureInfo(eClearedFeature).getTextKeyWide(), iProduction, pCity->getNameKey());
+					gDLL->getInterfaceIFace()->addHumanMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer,  ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), MESSAGE_TYPE_INFO, GC.getFeatureInfo(eClearedFeature).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
+				}
 
-					if (iProduction > 0)
-					{
-						pCity->changeFeatureProduction(iProduction);
+				// Python Event
+				CvEventReporter::getInstance().plotFeatureRemoved(this, eClearedFeature, pCity);
 
-						szBuffer = gDLL->getText("TXT_KEY_MISC_CLEARING_FEATURE_BONUS", GC.getFeatureInfo(getFeatureType()).getTextKeyWide(), iProduction, pCity->getNameKey());
-						gDLL->getInterfaceIFace()->addHumanMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer,  ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), MESSAGE_TYPE_INFO, GC.getFeatureInfo(getFeatureType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
-					}
-
-					// Python Event
-					CvEventReporter::getInstance().plotFeatureRemoved(this, getFeatureType(), pCity);
-
+				if (getFeatureType() == eClearedFeature)
+				{
 					setFeatureType(NO_FEATURE);
 				}
 			}
+			// MOD - END - RI - Feature Swap On Build
 
 			bFinished = true;
 		}
