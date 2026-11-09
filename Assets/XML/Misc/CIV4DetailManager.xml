@@ -202,12 +202,12 @@
 	<Fader>
 		<Name>WALL_TWEAK_Y</Name>
 		<!-- small translation factor for walls to keep them aligned with the city-->
-		<Value>0.0</Value>
+		<Value>-0.0</Value>
 	</Fader>
 	<Fader>
 		<Name>WALL_OFFSET_AMOUNT</Name>
 		<!-- how far are the walls away from the core city outline? -->
-		<Value>9</Value>
+		<Value>10</Value>
 	</Fader>
 	<Fader>
 		<Name>WALL_MIN_POST_DISTANCE</Name>

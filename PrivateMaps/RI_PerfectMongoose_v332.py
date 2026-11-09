@@ -3304,6 +3304,10 @@ def getRIOptionText(szKey):
 	# RI - Map option text keys
 	return CyTranslator().getText(szKey, ())
 
+# RI - Expanded coast: spread passes for each menu level, and the matching menu labels
+COAST_EXPAND_PASSES = [0, 2, 4, 6]
+COAST_EXPAND_LABELS = ["TXT_KEY_MAP_RI_COAST_ADJACENT", "TXT_KEY_MAP_RI_COAST_SLIGHT", "TXT_KEY_MAP_RI_COAST_MODERATE", "TXT_KEY_MAP_RI_COAST_WIDE"]
+
 def shuffledExpandCoastIndices(length):
 	# RI - Expanded coast: Fisher-Yates shuffle driven by the map generator's own random numbers
 	order = range(length)
@@ -3338,7 +3342,7 @@ def isExpandCoastOcean(i):
 def isExpandCoastPeak(i):
 	return tm.pData[i] == mc.PEAK
 
-def expandCoast():
+def expandCoast(passes):
 	# RI - Expanded coast: port of MapScriptTools expandifyCoast (as used by Planet Generator).
 	# Spreads coast a few tiles out to sea, then lets some coast next to peaks drop back to ocean.
 	length = mc.width * mc.height
@@ -3346,7 +3350,6 @@ def expandCoast():
 	for i in range(length):
 		if isExpandCoastWater(i):
 			water += 1
-	passes = 4
 	if water * 100 / length > 75:
 		passes += 1
 	for iPass in range(passes):
@@ -6189,7 +6192,7 @@ def getNumCustomMapOptionValues(argsList):
 		elif optionID == 7:
 			return 2
 		elif optionID == 8: # RI - Expanded coast
-			return 2
+			return len(COAST_EXPAND_PASSES)
 		return 0
 
 
@@ -6247,10 +6250,7 @@ def getCustomMapOptionDescAt(argsList):
 		else:
 			return getRIOptionText("TXT_KEY_MAP_PM_START_OLD_WORLD")
 	elif optionID == 8: # RI - Expanded coast
-		if selectionID == 0:
-			return getRIOptionText("TXT_KEY_MAP_RI_COAST_ADJACENT")
-		else:
-			return getRIOptionText("TXT_KEY_MAP_RI_COAST_EXPANDED")
+		return getRIOptionText(COAST_EXPAND_LABELS[selectionID])
 	return u""
 
 
@@ -6457,8 +6457,8 @@ def generateTerrainTypes():
 	print "Generating Terrain Types"
 	print "========================"
 	# RI - Expanded coast
-	if mc.ExpandCoast == 1:
-		expandCoast()
+	if COAST_EXPAND_PASSES[mc.ExpandCoast] > 0:
+		expandCoast(COAST_EXPAND_PASSES[mc.ExpandCoast])
 	# RI - New World separation: continents here are land only, so Old and New World can share coast even
 	# without the expanded coast - separate them whenever starts are Old World only
 	if mc.AllowNewWorld and km.newWorldID != -1:

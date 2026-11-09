@@ -1430,7 +1430,9 @@
 	     WALL_SMOOTH_MAX_INDENT_DEPTH: ...up to this deep, so genuine bays and river mouths stay unbridged.
 	     WALL_SMOOTH_MAX_DIP: an outward bridge is refused where the terrain under it drops more than this (world units) below its ends, or is under water.
 	     WALL_SMOOTH_MIN_CORNER_ANGLE: smoothing never leaves a corner sharper than this (degrees); the EXE offsets
-	     corners outward by WALL_OFFSET_AMOUNT / sin(angle / 2), so sharp ones become long spikes. -->
+	     corners outward by WALL_OFFSET_AMOUNT / sin(angle / 2), so sharp ones become long spikes.
+	     WALL_LARGE_LEAF_MIN_SIZE: layout nodes at least this many cells on both sides count as large for the wall outline...
+	     WALL_LARGE_LEAF_MARGIN: ...and their footprint grows by this many sub-cells (3 = one cell) on every side; 0 = off. -->
 	<Define>
 		<DefineName>WALL_SMOOTH_TOLERANCE</DefineName>
 		<fDefineFloatVal>1.0</fDefineFloatVal>
@@ -1458,6 +1460,14 @@
 	<Define>
 		<DefineName>WALL_SMOOTH_MIN_CORNER_ANGLE</DefineName>
 		<fDefineFloatVal>60.0</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>WALL_LARGE_LEAF_MIN_SIZE</DefineName>
+		<iDefineIntVal>4</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WALL_LARGE_LEAF_MARGIN</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
 	<!-- MOD - END - RI - Wall Outline Smoothing -->
 	<!-- MOD - START - RI - Spare Unique Improvements -->

@@ -4721,6 +4721,12 @@ static int g_iWallRefusedWater = 0;
 static int g_iWallRefusedDip = 0;
 static float g_fWallDeepestDip = 0.0f;
 static int g_iWallRefusedSharp = 0;
+static int g_iWallLargeLeafMinSize = 0;	// layout cells
+static int g_iWallLargeLeafMargin = 0;	// sub-cells
+// Per-build stamp stats, logged by wallTraceHook.
+static int g_iWallLeavesWidened = 0;
+static int g_iWallLargestStampRows = 0;
+static int g_iWallLargestStampCols = 0;
 static int g_iWallSmoothLogs = 0;
 
 // Twice the signed area of a->b->c; > 0 = counter-clockwise turn at b.
@@ -4995,6 +5001,9 @@ static void wallSimplify(std::vector<WallPt>& ring, float fCell)
 
 static void __fastcall wallTraceHook(void* pBuilder, void* edxDummy, WallPolyline* pOut)
 {
+	g_iWallLeavesWidened = 0;
+	g_iWallLargestStampRows = 0;
+	g_iWallLargestStampCols = 0;
 	g_pfnWallTrace(pBuilder, edxDummy, pOut);
 	if (pOut == NULL || pOut->pBegin == NULL)
 		return;
@@ -5030,12 +5039,116 @@ static void __fastcall wallTraceHook(void* pBuilder, void* edxDummy, WallPolylin
 				wallCornerDeg(ring[(i + nOut - 1) % nOut], ring[i], ring[(i + 1) % nOut]));
 		char szMsg[256];
 		sprintf(szMsg, "WallOutlineSmoothing: %d -> %d corners (trace step %.3f);"
-			" refused %d water / %d dip / %d sharp, deepest dip %.2f, sharpest corner %.1f",
+			" refused %d water / %d dip / %d sharp, deepest dip %.2f, sharpest corner %.1f,"
+			" %d large leaves, largest stamp %dx%d",
 			iCount - 1, nOut, fStep, g_iWallRefusedWater, g_iWallRefusedDip,
-			g_iWallRefusedSharp, g_fWallDeepestDip, fSharpest);
+			g_iWallRefusedSharp, g_fWallDeepestDip, fSharpest, g_iWallLeavesWidened,
+			g_iWallLargestStampCols, g_iWallLargestStampRows);
 		gDLL->logMsg("SelfMod.log", szMsg);
 	}
 }
+
+/*	Large leaves: the tracer stamps each layout node's footprint with FUN_004cc4d0, so it
+	cannot know a model is drawn larger than its leaf (Pyramids: Leaf_4x4 at scale 2.75).
+	Footprints at least WALL_LARGE_LEAF_MIN_SIZE cells on both sides are widened by
+	WALL_LARGE_LEAF_MARGIN sub-cells (3 = one cell) on every side, moving the wall out
+	around those buildings only. Same per-cell clamp to the grid as the stock function.
+	Grid: +0 WORD width, +2 WORD height, +4 byte* cells. */
+static void __stdcall wallStampRect(void* pGrid, int iRow, int iRows, int iValue,
+	int iCol, int iCols)
+{
+	g_iWallLargestStampRows = std::max(g_iWallLargestStampRows, iRows);
+	g_iWallLargestStampCols = std::max(g_iWallLargestStampCols, iCols);
+	int const iMinSubCells = 3 * g_iWallLargeLeafMinSize;
+	if (iRows >= iMinSubCells && iCols >= iMinSubCells)
+	{
+		g_iWallLeavesWidened++;
+		iRow -= g_iWallLargeLeafMargin;
+		iCol -= g_iWallLargeLeafMargin;
+		iRows += 2 * g_iWallLargeLeafMargin;
+		iCols += 2 * g_iWallLargeLeafMargin;
+	}
+	int const iWidth = *static_cast<WORD*>(pGrid);
+	int const iHeight = static_cast<WORD*>(pGrid)[1];
+	byte* const pCells = *reinterpret_cast<byte**>(static_cast<byte*>(pGrid) + 4);
+	for (int r = iRow; r < iRow + iRows; r++)
+	{
+		int const iY = std::max(0, std::min(iHeight - 1, r));
+		for (int c = iCol; c < iCol + iCols; c++)
+			pCells[iWidth * iY + std::max(0, std::min(iWidth - 1, c))] = (byte)iValue;
+	}
+}
+
+/*	Site (V1 0x004CB09C, FUN_004cc4d0's only caller): ECX grid, EDX row count, EAX row
+	start, stack: value, column start, column count; the callee pops them (RET 0x0C). */
+class WallLargeLeafPatch : RuntimePatch
+{
+public:
+	void apply() // override
+	{
+		// Per EXE variant: { CALL site, FUN_004cc4d0 }. V2 is V1 + 0x3C0 like the tracer
+		// site; not checked against a V2 binary, so a mismatch just skips the patch.
+		static const struct { DWORD site, stamp; } aVariants[] = {
+			{ 0x004CB09C, 0x004CC4D0 },   // V1 (GoG / non-Steam BtS 3.19)
+			{ 0x004CB45C, 0x004CC890 },   // V2 (Steam / beta Steam)
+		};
+		static const byte aPattern[] = {
+			0x51, 0x8D, 0x04, 0x40,       // PUSH ECX; LEA EAX,[EAX+EAX*2]
+			0x6A, 0x01,                   // PUSH 1
+			0x8D, 0x4C, 0x24, 0x30,       // LEA ECX,[ESP+0x30]
+			0xE8                          // CALL FUN_004cc4d0
+		};
+		int const iCallOffset = 10;
+		int const n = ARRAYSIZE(aPattern);
+		for (int i = 0; i < (int)(sizeof(aVariants) / sizeof(aVariants[0])); i++)
+		{
+			byte* const pStart = reinterpret_cast<byte*>(aVariants[i].site) - iCallOffset;
+			if (!isReadableMem(pStart, n + 4) || !matchBytes(pStart, aPattern, NULL, n))
+				continue;
+			byte* const pCall = pStart + iCallOffset;
+			if (pCall + 5 + *reinterpret_cast<INT32*>(pCall + 1) !=
+				reinterpret_cast<byte*>(aVariants[i].stamp))
+			{
+				gDLL->logMsg("SelfMod.log", "WallLargeLeafPatch: unexpected CALL target; skipped");
+				return;
+			}
+			byte* const pCave = reinterpret_cast<byte*>(
+				VirtualAlloc(NULL, 32, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
+			if (pCave == NULL)
+			{
+				gDLL->logMsg("SelfMod.log", "WallLargeLeafPatch: VirtualAlloc FAILED");
+				return;
+			}
+			int ic = 0;
+			for (int k = 0; k < 3; k++)	// PUSH [ESP+0xC] x3: col count, col start, value
+			{
+				pCave[ic++] = 0xFF; pCave[ic++] = 0x74; pCave[ic++] = 0x24; pCave[ic++] = 0x0C;
+			}
+			pCave[ic++] = 0x52;	// PUSH EDX (row count)
+			pCave[ic++] = 0x50;	// PUSH EAX (row start)
+			pCave[ic++] = 0x51;	// PUSH ECX (grid)
+			pCave[ic++] = 0xE8;	// CALL wallStampRect (__stdcall)
+			*reinterpret_cast<INT32*>(pCave + ic) = static_cast<INT32>(
+				reinterpret_cast<byte*>(&wallStampRect) - (pCave + ic + 4));
+			ic += 4;
+			pCave[ic++] = 0xC2; pCave[ic++] = 0x0C; pCave[ic++] = 0x00;	// RET 0x0C
+			FlushInstructionCache(GetCurrentProcess(), pCave, ic);
+			if (!unprotectPage(pCall + 1, sizeof(INT32)))
+			{
+				gDLL->logMsg("SelfMod.log", "WallLargeLeafPatch: unprotectPage FAILED");
+				return;
+			}
+			*reinterpret_cast<INT32*>(pCall + 1) = static_cast<INT32>(pCave - (pCall + 5));
+			FlushInstructionCache(GetCurrentProcess(), pCall, 5);
+			char szMsg[128];
+			sprintf(szMsg, "WallLargeLeafPatch: CALL at 0x%p -> cave 0x%p; min size %d, margin %d",
+				pCall, pCave, g_iWallLargeLeafMinSize, g_iWallLargeLeafMargin);
+			gDLL->logMsg("SelfMod.log", szMsg);
+			return;
+		}
+		gDLL->logMsg("SelfMod.log", "WallLargeLeafPatch: no matching variant; skipped");
+	}
+};
 
 class WallOutlinePatch : RuntimePatch
 {
@@ -5109,6 +5222,13 @@ void Civ4BeyondSwordMods::patchWallOutline()
 	if (m_bWallOutlinePatched)
 		return;
 	m_bWallOutlinePatched = true;
+	g_iWallLargeLeafMinSize = GC.getDefineINT("WALL_LARGE_LEAF_MIN_SIZE", 4);
+	g_iWallLargeLeafMargin = GC.getDefineINT("WALL_LARGE_LEAF_MARGIN", 0);
+	if (g_iWallLargeLeafMargin > 0)
+	{
+		WallLargeLeafPatch leafPatch;
+		leafPatch.apply();
+	}
 	g_fWallSmoothTolerance = GC.getDefineFLOAT("WALL_SMOOTH_TOLERANCE");
 	g_fWallSmoothMinAngle = GC.getDefineFLOAT("WALL_SMOOTH_MIN_ANGLE");
 	g_fWallSmoothMinEdge = GC.getDefineFLOAT("WALL_SMOOTH_MIN_EDGE");

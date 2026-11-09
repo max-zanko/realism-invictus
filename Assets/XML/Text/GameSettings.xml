@@ -354,9 +354,19 @@
 		<German>Nur neben Land</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_MAP_RI_COAST_EXPANDED</Tag>
-		<English>Expanded (like Planet Generator)</English>
-		<German>Erweitert (wie Planet Generator)</German>
+		<Tag>TXT_KEY_MAP_RI_COAST_SLIGHT</Tag>
+		<English>Slight</English>
+		<German>Gering</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_RI_COAST_MODERATE</Tag>
+		<English>Moderate</English>
+		<German>M&#228;&#223;ig</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_RI_COAST_WIDE</Tag>
+		<English>Wide</English>
+		<German>Breit</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_TOTESTRA_CIV_PLACEMENT</Tag>

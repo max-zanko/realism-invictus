@@ -168,6 +168,7 @@ selection_titles = [
 					["TXT_KEY_MAP_PG_FLOOD_PLAINS","flood_plains",True],
 					["TXT_KEY_MAP_PG_RESOURCES","bonus_generation",True],
 					["TXT_KEY_MAP_PG_CIV_PLACEMENT","new_world",False], # RI - New World
+					["TXT_KEY_MAP_TOTESTRA_COAST","coast_depth",False], # RI - Coast depth
 					]
 # default choices, or first-time choices (later only last-time values should be remembered)
 selection_defaults = [
@@ -191,6 +192,7 @@ selection_defaults = [
 					1, #Flood plains
 					0, #Resources
 					1, #Civ placement (RI - New World): start anywhere reasonable
+					2, #Coast depth (RI): 4 passes, the previous fixed behaviour
 					]
 # (selection_description), (value or random value list), (is included in "random" selection)
 selection_names_and_values = [
@@ -421,6 +423,12 @@ selection_names_and_values = [
 					["TXT_KEY_MAP_TOTESTRA_NEW_WORLD_EMPTY","keep_empty",False],
 					["TXT_KEY_MAP_TOTESTRA_START_ANYWHERE","anywhere",False],
 					["TXT_KEY_MAP_TOTESTRA_SAME_LANDMASS","same_landmass",False],
+					],
+					[ #Coast depth (RI): number of expandifyCoast passes
+					["TXT_KEY_MAP_RI_COAST_ADJACENT",0,False],
+					["TXT_KEY_MAP_RI_COAST_SLIGHT",2,False],
+					["TXT_KEY_MAP_RI_COAST_MODERATE",4,False],
+					["TXT_KEY_MAP_RI_COAST_WIDE",6,False],
 					],
 					]
 
@@ -2721,7 +2729,9 @@ def addRivers():
 	mst.marshMaker.convertTerrain()
 
 	# Expand coastal waters - you may not want this
-	mst.mapPrettifier.expandifyCoast()
+	coastPasses = getSelValue("coast_depth") # RI - Coast depth
+	if coastPasses > 0:
+		mst.mapPrettifier.expandifyCoast(15, coastPasses)
 	# RI - New World separation: expanded coast must not link Old and New World
 	separateWorlds()
 	# Some scripts produce more chaotic terrain than others. You can create more connected
