@@ -338,8 +338,8 @@
 	<!-- ============ Advanced Scoreboard Options ============ -->
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_SCORES__SHOWMINOR_TEXT</Tag>
-		<English>Show Minor &amp; Hunter-Gatherer Civilizations</English>
-		<French>Show Minor &amp; Hunter-Gatherer Civilizations</French>
+		<English>Show Minor and Hunter-Gatherer Civilizations</English>
+		<French>Show Minor and Hunter-Gatherer Civilizations</French>
 		<German>Unbedeutende Zivilisationen und J&#228;ger und Sammler</German>
 		<Italian>Mostra Civilt&#224; Minori</Italian>
 		<Spanish>Mostrar Civilizaciones Menores</Spanish>

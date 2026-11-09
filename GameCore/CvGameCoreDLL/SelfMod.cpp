@@ -4893,9 +4893,15 @@ static float wallRemovalCost(std::vector<WallPt> const& ring, int i, float fOrie
 	WallPt const& b = ring[i];
 	WallPt const& c = ring[(i + 1) % n];
 	float const d = wallSegDist(b, a, c);
+	// MOD - START - RI - Wall Outline Smoothing
+	// wallTryRemove can refuse any vertex (sharp neighbour), not just a reflex one. A refused
+	// vertex that stayed eligible was picked again forever, growing aRefused until the crash.
+	if (wallChordRefused(aRefused, a, c))
+		return -1.0f;
+	// MOD - END - RI - Wall Outline Smoothing
 	if (fOrient * wallCross(a, b, c) < 0.0f) // reflex: removal adds area
 	{
-		if (d > fTol || !wallChordClear(ring, i) || wallChordRefused(aRefused, a, c))
+		if (d > fTol || !wallChordClear(ring, i))
 			return -1.0f;
 	}
 	else if (d > fConvexTol) // convex or straight: removal cuts area
