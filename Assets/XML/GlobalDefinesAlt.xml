@@ -1001,6 +1001,14 @@
 		<DefineName>AI_BONUS_MILITARY_WAR_PERCENT</DefineName>
 		<iDefineIntVal>100</iDefineIntVal> <!-- extra percent on the combat-unit share of AI bonus value (and so on bonus-producing buildings) while the team has any war plan -->
 	</Define>
+	<Define>
+		<DefineName>AI_BONUS_TRADE_EARLY_ERA_DIVISOR</DefineName>
+		<iDefineIntVal>3</iDefineIntVal> <!-- AI resource trade prices are divided by this minus the era of the player valuing the resource, minimum 1: 3 gives Ancient /3, Classical /2, then no reduction -->
+	</Define>
+	<Define>
+		<DefineName>AI_BONUS_TRADE_UNIT_DIMINISH_PERCENT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal> <!-- in AI resource trade prices, each trainable unit after the most valuable counts this percent of the one before -->
+	</Define>
 	<!-- MOD - START - RI - Healthy GPT Cap -->
 	<Define>
 		<DefineName>AI_HEALTHY_GOLD_MARGIN</DefineName>
@@ -1067,6 +1075,23 @@
 		<!-- Extra war power ratios (percent) at full tension, ramping from 0 at the start point. 0 disables this. -->
 		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
+	<!-- MOD - START - RI - War Muster -->
+	<Define>
+		<DefineName>WAR_MUSTER_ATTACKERS</DefineName>
+		<!-- While a land war plan is pending, cities ask by name for capture-capable attackers until the player has this many attack-city units in the area, not counting siege. -->
+		<iDefineIntVal>8</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WAR_MUSTER_ODDS</DefineName>
+		<!-- Percent chance that a production choice goes to the muster while it is short. 0 disables the muster. -->
+		<iDefineIntVal>60</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WAR_MUSTER_MAX_TURNS</DefineName>
+		<!-- A city joins the muster only if it can finish the attacker within this many turns. -->
+		<iDefineIntVal>15</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - War Muster -->
 	<Define>
 		<DefineName>WAR_ECONOMY_KNEE</DefineName>
 		<!-- Break-even gold slider (percent) above which the AI's eagerness to declare new wars falls off sharply: spoils are scaled 100 pct up to KNEE-30, down to 80 pct at KNEE, and to 0 at 100 pct break-even. -->

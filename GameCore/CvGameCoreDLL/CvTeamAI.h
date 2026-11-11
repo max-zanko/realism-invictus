@@ -55,7 +55,8 @@ public:
 	bool AI_hasSharedPrimaryArea(TeamTypes eTeam) const; // K-Mod
 	AreaAITypes AI_calculateAreaAIType(CvArea* pArea, bool bPreparingTotal = false) const;
 	// MOD - START - RI - Barbarian Prey First
-	void AI_getBarbNeighbourPrey(int& iNearby, int& iBestRatio, bool& bBestFort, bool& bEasy) const;
+	void AI_getBarbNeighbourPrey(int& iNearby, int& iBestRatio, bool& bBestFort, bool& bEasy, const CvArea* pOnlyArea = NULL) const; // MOD - RI - War Muster: pOnlyArea
+	bool AI_hasLandRouteToPrey(const CvCity* pBarbCity) const; // MOD - RI - Barbarian Prey First
 	// MOD - END - RI - Barbarian Prey First
 	// MOD - START - RI - Island Foothold AI
 	bool AI_isBarbNeighbourArea(CvArea* pArea) const;
@@ -92,6 +93,7 @@ public:
 	bool AI_haveSeenCities(TeamTypes eTeam, bool bPrimaryAreaOnly = false, int iMinimum = 1) const; // K-Mod
 	bool AI_isWarPossible() const;
 	bool AI_isLandTarget(TeamTypes eTeam) const;
+	bool AI_hasLandRouteTo(TeamTypes eTeam) const; // MOD - RI - War Plan Land Route
 	bool AI_isAllyLandTarget(TeamTypes eTeam) const;
 	bool AI_shareWar(TeamTypes eTeam) const;
 
@@ -175,6 +177,7 @@ public:
 	float AI_openBordersPositive(TeamTypes eTeam) const;
 	float AI_openBordersNegative(TeamTypes eTeam) const;
 	// AllTheLand AI END
+	bool AI_isAccessParityOwed(TeamTypes eTeam) const; // MOD - RI - Access Parity
 	DenialTypes AI_openBordersTrade(TeamTypes eTeam) const;
 
 	int AI_defensivePactTradeVal(TeamTypes eTeam) const;

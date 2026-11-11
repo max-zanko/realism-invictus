@@ -1538,6 +1538,7 @@ bool CvTeam::canEventuallyDeclareWar(TeamTypes eTeam) const
 // bbai end
 
 // K-Mod note: I've shuffled things around a bit in this function.
+
 void CvTeam::declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan, bool bPrimaryDoW)
 {
 	PROFILE_FUNC();

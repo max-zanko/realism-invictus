@@ -3734,7 +3734,7 @@
 			<LSystem>LSYSTEM_ROCKET_ASSEMBLY_PLANT</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.9</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Rocket_Assembly_Plant/RocketBase.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/rocket.dds</Button>

@@ -2588,7 +2588,16 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 
 				if (pMissionCity != NULL)
 				{
-					if (!pHeadSelectedUnit->getUnitInfo().getForceBuildings(eBuilding)  && !pMissionCity->canConstruct(eBuilding, false, false, true))
+					// MOD - START - RI - Visible exclusive science works
+					// A science work greyed out by the one-per-era rule still shows what it does
+					const int iSpecial = GC.getBuildingInfo(eBuilding).getSpecialBuildingType();
+					const bool bGreyedScienceWork = iSpecial != NO_SPECIALBUILDING
+						&& GC.getSpecialBuildingInfo((SpecialBuildingTypes)iSpecial).isScientific()
+						&& pMissionCity->canConstruct(eBuilding, false, true, true);
+
+					//if (!pHeadSelectedUnit->getUnitInfo().getForceBuildings(eBuilding)  && !pMissionCity->canConstruct(eBuilding, false, false, true))
+					if (!bGreyedScienceWork && !pHeadSelectedUnit->getUnitInfo().getForceBuildings(eBuilding) && !pMissionCity->canConstruct(eBuilding, false, false, true))
+					// MOD - END - RI - Visible exclusive science works
 					{
 						if (!(GC.getGameINLINE().isBuildingClassMaxedOut((BuildingClassTypes)(GC.getBuildingInfo(eBuilding).getBuildingClassType()))))
 						{

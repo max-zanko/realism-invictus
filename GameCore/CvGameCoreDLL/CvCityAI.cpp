@@ -580,6 +580,36 @@ int CvCityAI::AI_getPotentialSpecialistEstimate(SpecialistTypes eSpecialist) con
 
 
 // Heavily edited by K-Mod. (note, I've deleted a lot of the old code from BtS and from BBAI, and some of my changes are unmarked.)
+
+// MOD - START - RI - War Muster
+// True while the team is preparing, or poised to launch, a war it can reach by land.
+static bool warMusterHasPendingLandPlan(const CvTeamAI& kTeam)
+{
+	for (int iTeam = 0; iTeam < MAX_CIV_TEAMS; iTeam++)
+	{
+		const TeamTypes eTeam = (TeamTypes)iTeam;
+		if ((kTeam.AI_isSneakAttackPreparing(eTeam) || kTeam.AI_isSneakAttackReady(eTeam)) && kTeam.AI_isLandTarget(eTeam))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// True while easy barbarian prey on this landmass is holding back a team with no war plan to compete for the army.
+static bool warMusterHasPreyHold(const CvTeamAI& kTeam, const CvArea* pArea)
+{
+	if (kTeam.getAnyWarPlanCount(true) > 0)
+	{
+		return false;
+	}
+	int iNearby, iRatio;
+	bool bFort, bEasy;
+	kTeam.AI_getBarbNeighbourPrey(iNearby, iRatio, bFort, bEasy, pArea);
+	return bEasy;
+}
+// MOD - END - RI - War Muster
+
 void CvCityAI::AI_chooseProduction()
 {
 	PROFILE_FUNC();
@@ -1095,6 +1125,30 @@ void CvCityAI::AI_chooseProduction()
 			return;
 		}
 	}
+
+	// MOD - START - RI - War Muster
+	// A war plan used to change almost nothing about what cities build, so plans expired with no army. Ask for
+	// capture-capable attackers by name: left to itself the AI's pick for this role is usually a ram. Bounded to
+	// one launchable stack, so it sits outside the unit budget without being able to raise an open-ended army.
+	const bool bMusterEligible = !isBarbarian() && !kPlayer.isHuman() && !bDanger && !bFinancialTrouble && !bAssault && !bDefenseWar;
+	const bool bPlanMuster = bMusterEligible && warMusterHasPendingLandPlan(GET_TEAM(getTeam()));
+	if (bMusterEligible && (bPlanMuster || warMusterHasPreyHold(GET_TEAM(getTeam()), pArea)))
+	{
+		const int iSiege = kPlayer.AI_countBombardUnits(UNITAI_ATTACK_CITY) + kPlayer.AI_countBombardUnitsMaking();
+		if (kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_ATTACK_CITY) - iSiege < GC.getDefineINT("WAR_MUSTER_ATTACKERS"))
+		{
+			UnitTypes eAttacker = NO_UNIT;
+			kPlayer.AI_bestCityUnitAIValue(UNITAI_ATTACK_CITY, this, &eAttacker, /*bAttackerOnly*/ true);
+			if (eAttacker != NO_UNIT
+				&& getProductionTurnsLeft(eAttacker, 0) <= GC.getDefineINT("WAR_MUSTER_MAX_TURNS")
+				&& GC.getGameINLINE().getSorenRandNum(100, "AI war muster") < GC.getDefineINT("WAR_MUSTER_ODDS")
+				&& AI_chooseUnit(eAttacker, UNITAI_ATTACK_CITY))
+			{
+				return;
+			}
+		}
+	}
+	// MOD - END - RI - War Muster
 
 	// K-Mod. Make room for a 'best project'. -1 indicates that we haven't yet calculated the best project.
 	// Well evaluate it soon if we are aiming for a space victory; otherwise we'll just leave it until the end.

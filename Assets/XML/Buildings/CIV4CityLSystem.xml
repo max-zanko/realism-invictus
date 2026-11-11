@@ -5940,9 +5940,6 @@
 		<ArtRef Name="building:LSYSTEM_CONSUMER_INDUSTRY">
 			<Scale>1.0</Scale>
 		</ArtRef>
-		<ArtRef Name="building:LSYSTEM_ROCKET_ASSEMBLY_PLANT">
-			<Scale>1.0</Scale>
-		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_JEWEL">
 			<Attribute Class="ArtStyle">ARTSTYLE_ALL,!ARTSTYLE_AFRICAN,!ARTSTYLE_MESOAMERICA,!ARTSTYLE_SOUTH_AMERICA,!ARTSTYLE_MIDDLE_EAST,!ARTSTYLE_INDIA,!ARTSTYLE_EGYPT,!ARTSTYLE_SOUTH_EUROPEAN,!ARTSTYLE_GRECO_ROMAN</Attribute>
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
@@ -6223,6 +6220,9 @@
 			<Attribute Class="ArtStyle">ARTSTYLE_BARBARIAN</Attribute>
 			<Scale>1.0</Scale>
 		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_ROCKET_ASSEMBLY_PLANT">
+			<Scale>1.0</Scale>
+		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_KREMLIN">
 			<Scale>1.1</Scale>
 		</ArtRef>

@@ -273,12 +273,13 @@ public:
 	int AI_goldPerTurnTradeVal(int iGoldPerTurn) const;
 
 	//int AI_bonusVal(BonusTypes eBonus, int iChange = 1) const;
-	// MOD - RI - Military Bonus Value: bForceWarUrgency prices the military share at war weight regardless of our
-	// current war plans (used by trade, so a declaration does not re-price existing deals)
-	int AI_bonusVal(BonusTypes eBonus, int iChange, bool bAssumeEnabled = false, bool bForceWarUrgency = false) const; // K-Mod added bAssumeEnabled
+	// MOD - RI - Present Use Bonus Trade: bPresentUseOnly gives the trade value - only what we can use now, with the military
+	// share at war weight regardless of our current war plans (so a declaration does not re-price existing deals)
+	int AI_bonusVal(BonusTypes eBonus, int iChange, bool bAssumeEnabled = false, bool bPresentUseOnly = false) const; // K-Mod added bAssumeEnabled
 	int AI_baseBonusVal(BonusTypes eBonus) const;
 	// MOD - START - RI - Military Bonus Value
 	int AI_baseBonusMilitaryVal(BonusTypes eBonus) const;
+	int AI_baseBonusPresentVal(BonusTypes eBonus) const; // MOD - RI - Present Use Bonus Trade
 	int AI_bonusMilitaryUrgencyPercent() const;
 	int AI_bestUnitAIValueWithoutBonus(UnitAITypes eUnitAI, BonusTypes eBonus) const;
 	// MOD - END - RI - Military Bonus Value
@@ -761,6 +762,9 @@ protected:
 	// MOD - START - RI - Military Bonus Value
 	int* m_aiBonusMilitaryValue; // combat-unit share of m_aiBonusValue, same cache lifetime
 	// MOD - END - RI - Military Bonus Value
+	// MOD - START - RI - Present Use Bonus Trade
+	int* m_aiBonusPresentValue; // trade value: present uses only, same cache lifetime
+	// MOD - END - RI - Present Use Bonus Trade
 	int* m_aiUnitClassWeights;
 	int* m_aiUnitCombatWeights;
 	// <advc.130c>

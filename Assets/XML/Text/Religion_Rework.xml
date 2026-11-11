@@ -512,8 +512,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RELIGION_PAGAN_CITY_RESISTANCE_MOD</Tag>
-		<English>[ICON_BULLET]Resistance to a first religion: %d1 (base %d2, %D3%% from pagan traditions; your State [ICON_RELIGION] faces only %d2)</English>
-		<German>[ICON_BULLET]Widerstand gegen eine erste Religion: %d1 (Grundwert %d2, %D3%% durch heidnische Traditionen; Ihre Staatsreligion [ICON_RELIGION] trifft nur auf %d2)</German>
+		<English>[ICON_BULLET]Resistance to a first religion: %d1 (base %d2, %D3%% from pagan traditions; your State [ICON_RELIGION] faces only %d4)</English>
+		<German>[ICON_BULLET]Widerstand gegen eine erste Religion: %d1 (Grundwert %d2, %D3%% durch heidnische Traditionen; Ihre Staatsreligion [ICON_RELIGION] trifft nur auf %d4)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RELIGION_PAGAN_CITY_PRESSURE</Tag>

@@ -2528,7 +2528,11 @@ bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVis
 	if (kBuilding.getSpecialBuildingType() != NO_SPECIALBUILDING)
 	{	
 		const CvSpecialBuildingInfo& kSpecialBuilding = GC.getSpecialBuildingInfo((SpecialBuildingTypes) kBuilding.getSpecialBuildingType());
-		if (kSpecialBuilding.isExclusive())
+		// MOD - START - RI - Visible exclusive science works
+		// Science works have no production cost, so only a great person's button sees this: it stays listed and greys out
+		//if (kSpecialBuilding.isExclusive())
+		if (kSpecialBuilding.isExclusive() && !(bTestVisible && kSpecialBuilding.isScientific()))
+		// MOD - END - RI - Visible exclusive science works
 		{
 			if (!(kSpecialBuilding.isScientific() && GET_PLAYER(getOwnerINLINE()).isUnlimitedScienceWorks()))
 			{

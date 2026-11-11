@@ -208,7 +208,7 @@ def changeHumanPopup( bDied = False ) :
 
     popup.addButton('Cancel')
 
-    popup.scaleForFont(400, 300)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
+    popup.scaleForFont(640, 420)   # MOD - RI - UI scaling: wider base; the pulldown lays out wider than the generic 400
     popup.launch()
 
 def changeHumanHandler( playerID, netUserData, popupReturn ) :

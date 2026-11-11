@@ -109,6 +109,9 @@ CvPlayerAI::CvPlayerAI()
 	// MOD - START - RI - Military Bonus Value
 	m_aiBonusMilitaryValue = NULL;
 	// MOD - END - RI - Military Bonus Value
+	// MOD - START - RI - Present Use Bonus Trade
+	m_aiBonusPresentValue = NULL;
+	// MOD - END - RI - Present Use Bonus Trade
 	m_aiUnitClassWeights = NULL;
 	m_aiUnitCombatWeights = NULL;
 	// MOD - START - Border Statistics Cache
@@ -191,6 +194,9 @@ void CvPlayerAI::AI_uninit()
 	// MOD - START - RI - Military Bonus Value
 	SAFE_DELETE_ARRAY(m_aiBonusMilitaryValue);
 	// MOD - END - RI - Military Bonus Value
+	// MOD - START - RI - Present Use Bonus Trade
+	SAFE_DELETE_ARRAY(m_aiBonusPresentValue);
+	// MOD - END - RI - Present Use Bonus Trade
 	SAFE_DELETE_ARRAY(m_aiUnitClassWeights);
 	SAFE_DELETE_ARRAY(m_aiUnitCombatWeights);
 }
@@ -381,6 +387,15 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 		m_aiBonusMilitaryValue[iI] = 0;
 	}
 	// MOD - END - RI - Military Bonus Value
+
+	// MOD - START - RI - Present Use Bonus Trade
+	FAssert(m_aiBonusPresentValue == NULL);
+	m_aiBonusPresentValue = new int[GC.getNumBonusInfos()];
+	for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
+	{
+		m_aiBonusPresentValue[iI] = 0;
+	}
+	// MOD - END - RI - Present Use Bonus Trade
 	
 	FAssert(m_aiUnitClassWeights == NULL);
 	m_aiUnitClassWeights = new int[GC.getNumUnitClassInfos()];
@@ -11927,20 +11942,22 @@ int CvPlayerAI::AI_goldPerTurnTradeVal(int iGoldPerTurn) const
 }
 
 // (very roughly 4x gold / turn / city)
-int CvPlayerAI::AI_bonusVal(BonusTypes eBonus, int iChange, bool bAssumeEnabled, bool bForceWarUrgency) const
+int CvPlayerAI::AI_bonusVal(BonusTypes eBonus, int iChange, bool bAssumeEnabled, bool bPresentUseOnly) const // MOD - RI - Present Use Bonus Trade
 {
 	int iValue = 0;
 	int iBonusCount = getNumAvailableBonuses(eBonus);
-	// MOD - START - RI - Military Bonus Value
-	const int iUrgency = bForceWarUrgency ? GC.getDefineINT("AI_BONUS_MILITARY_WAR_PERCENT") : AI_bonusMilitaryUrgencyPercent();
-	// MOD - END - RI - Military Bonus Value
+	// MOD - START - RI - Present Use Bonus Trade
+	// Trade prices only what the buyer can use now, and that value already carries the military share at war weight.
+	const int iBaseValue = bPresentUseOnly ? AI_baseBonusPresentVal(eBonus) : AI_baseBonusVal(eBonus);
+	const int iMilitaryValue = bPresentUseOnly ? 0 : AI_baseBonusMilitaryVal(eBonus) * AI_bonusMilitaryUrgencyPercent() / 100;
+	// MOD - END - RI - Present Use Bonus Trade
 	if ((iChange == 0) || ((iChange == 1) && (iBonusCount == 0)) || ((iChange == -1) && (iBonusCount == 1)))
 	{
 		//This is assuming the none-to-one or one-to-none case.
-		iValue += AI_baseBonusVal(eBonus);
+		iValue += iBaseValue; // MOD - RI - Present Use Bonus Trade
 		iValue += AI_corporationBonusVal(eBonus);
 		// MOD - START - RI - Military Bonus Value
-		iValue += AI_baseBonusMilitaryVal(eBonus) * iUrgency / 100;
+		iValue += iMilitaryValue; // MOD - RI - Present Use Bonus Trade
 		// MOD - END - RI - Military Bonus Value
 
 		// K-Mod.
@@ -11960,9 +11977,9 @@ int CvPlayerAI::AI_bonusVal(BonusTypes eBonus, int iChange, bool bAssumeEnabled,
 	else
 	{
 		//This is basically the marginal value of an additional instance of a bonus.
-		iValue += AI_baseBonusVal(eBonus) / 5;
+		iValue += iBaseValue / 5; // MOD - RI - Present Use Bonus Trade
 		// MOD - START - RI - Military Bonus Value
-		iValue += AI_baseBonusMilitaryVal(eBonus) * iUrgency / 500;
+		iValue += iMilitaryValue / 5; // MOD - RI - Present Use Bonus Trade
 		// MOD - END - RI - Military Bonus Value
 		iValue += AI_corporationBonusVal(eBonus);
 	}
@@ -11990,6 +12007,14 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus) const
 
 			iValue += (kBonus.getHappiness() * 100);
 			iValue += (kBonus.getHealth() * 100);
+
+			// MOD - START - RI - Present Use Bonus Trade
+			// What we could use right now, for AI_bonusTradeVal. Anything merely potential (future techs, a religion we are not
+			// running) still counts towards iValue, which also drives city sites and other long-term choices, but stays out of this.
+			int iPresentValue = iValue;
+			int iPresentMilitary = 0;
+			std::vector<std::pair<int, bool> > aPresentUnits; // unit value, is combat unit
+			// MOD - END - RI - Present Use Bonus Trade
 
 			CvCity* pCapital = getCapitalCity();
 			int iCityCount = getNumCities();
@@ -12233,10 +12258,42 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus) const
 							iMilitaryValue += iUnitValue;
 						}
 						// MOD - END - RI - Military Bonus Value
+						// MOD - START - RI - Present Use Bonus Trade
+						// For trade, a unit counts only if we can train it now and this bonus would actually enable it:
+						// an either/or unit adds nothing when we already hold another of its resources.
+						bool bHaveAlternative = false;
+						for (int iPre = 0; !bHaveAlternative && bIsOrBonus && iPre < kLoopUnit.getNumPrereqOrBonuses(); iPre++)
+						{
+							const BonusTypes eOther = (BonusTypes)kLoopUnit.getPrereqOrBonuses(iPre);
+							bHaveAlternative = (eOther != eBonus && getNumAvailableBonuses(eOther) > 0);
+						}
+						if (bCanTrain && !bHaveAlternative)
+						{
+							aPresentUnits.push_back(std::make_pair(iUnitValue, kLoopUnit.getCombat() > 0 || kLoopUnit.getAirCombat() > 0));
+						}
+						// MOD - END - RI - Present Use Bonus Trade
 					}
 					// K-Mod end
 				}
 			}
+
+			// MOD - START - RI - Present Use Bonus Trade
+			// Diminishing returns: the best unit a bonus enables counts in full, each further one a fixed percent of the one before.
+			// You cannot build them all at once, and the first unit matters far more than extra variety.
+			std::sort(aPresentUnits.begin(), aPresentUnits.end(), std::greater<std::pair<int, bool> >());
+			const int iUnitDiminishPercent = GC.getDefineINT("AI_BONUS_TRADE_UNIT_DIMINISH_PERCENT");
+			int iUnitWeight = 100;
+			for (size_t iUnit = 0; iUnit < aPresentUnits.size() && iUnitWeight > 0; iUnit++)
+			{
+				const int iDiminished = aPresentUnits[iUnit].first * iUnitWeight / 100;
+				iPresentValue += iDiminished;
+				if (aPresentUnits[iUnit].second)
+				{
+					iPresentMilitary += iDiminished;
+				}
+				iUnitWeight = iUnitWeight * iUnitDiminishPercent / 100;
+			}
+			// MOD - END - RI - Present Use Bonus Trade
 
 			bool bReligious = false;
 			for (int iRel = 0; iRel < kBonus.getNumRelatedBuildingClasses(); iRel++)
@@ -12414,6 +12471,13 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus) const
 						// MOD - END - Building AI
 
 						iValue += iTempValue;
+						// MOD - START - RI - Present Use Bonus Trade
+						// bCanConstruct already requires the matching state religion; bPrereqNoReligion buildings are only for civs without one.
+						if (bCanConstruct && (!kLoopBuilding.isPrereqNoReligion() || getStateReligion() == NO_RELIGION))
+						{
+							iPresentValue += iTempValue;
+						}
+						// MOD - END - RI - Present Use Bonus Trade
 					}
 				}
 			}
@@ -12457,6 +12521,12 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus) const
 					}
 
 					iValue += iTempValue;
+					// MOD - START - RI - Present Use Bonus Trade
+					if (!bMaxedOut && canCreate(eProject, true))
+					{
+						iPresentValue += iTempValue;
+					}
+					// MOD - END - RI - Present Use Bonus Trade
 				}
 			}
 
@@ -12486,13 +12556,16 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus) const
 								iTempValue += 40;
 							}
 						}
+						const bool bCanBuildRoute = kTeam.isHasTech((TechTypes)GC.getBuildInfo(eLoopBuild).getTechPrereq()); // MOD - RI - Present Use Bonus Trade
 						if ((eBestRoute != NO_ROUTE) && (GC.getRouteInfo(eBestRoute).getValue() <= kRoute.getValue()))
 						{
 							iValue += iTempValue;
+							iPresentValue += bCanBuildRoute ? iTempValue : 0; // MOD - RI - Present Use Bonus Trade
 						}
 						else
 						{
 							iValue += iTempValue / 2;
+							iPresentValue += bCanBuildRoute ? iTempValue / 2 : 0; // MOD - RI - Present Use Bonus Trade
 						}
 					}
 				}
@@ -12513,11 +12586,15 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus) const
 			iMilitaryValue /= 10;
 			m_aiBonusMilitaryValue[eBonus] = std::max(0, iMilitaryValue);
 			// MOD - END - RI - Military Bonus Value
+			// MOD - START - RI - Present Use Bonus Trade
+			m_aiBonusPresentValue[eBonus] = std::max(0, (iPresentValue + iPresentMilitary * GC.getDefineINT("AI_BONUS_MILITARY_WAR_PERCENT") / 100) / 10);
+			// MOD - END - RI - Present Use Bonus Trade
 		}
 		// MOD - START - RI - Military Bonus Value
 		else
 		{
 			m_aiBonusMilitaryValue[eBonus] = 0;
+			m_aiBonusPresentValue[eBonus] = 0; // MOD - RI - Present Use Bonus Trade
 		}
 		// MOD - END - RI - Military Bonus Value
 
@@ -12536,6 +12613,15 @@ int CvPlayerAI::AI_baseBonusMilitaryVal(BonusTypes eBonus) const
 	AI_baseBonusVal(eBonus); // ensure both caches are filled
 	return m_aiBonusMilitaryValue[eBonus];
 }
+
+// MOD - START - RI - Present Use Bonus Trade
+// What eBonus is worth to us right now, used to price it in trade. Same cache lifetime as AI_baseBonusVal.
+int CvPlayerAI::AI_baseBonusPresentVal(BonusTypes eBonus) const
+{
+	AI_baseBonusVal(eBonus); // ensure all caches are filled
+	return m_aiBonusPresentValue[eBonus];
+}
+// MOD - END - RI - Present Use Bonus Trade
 
 // Extra weight on the military part of bonus values. Read live (not cached), so a DoW takes effect at once.
 int CvPlayerAI::AI_bonusMilitaryUrgencyPercent() const
@@ -12649,8 +12735,12 @@ int CvPlayerAI::AI_bonusTradeVal(BonusTypes eBonus, PlayerTypes ePlayer, int iCh
 	iValue = AI_bonusVal(eBonus, iChange, false, true);
 	// MOD - END - RI - Military Bonus Value
 
+	// MOD - START - RI - Present Use Bonus Trade
+	// Resources are worth little to a civ that cannot yet do much with them: divide by the define minus our era, minimum 1
+	const int iEraDivisor = std::max(1, GC.getDefineINT("AI_BONUS_TRADE_EARLY_ERA_DIVISOR") - (int)getCurrentEra());
+	// MOD - END - RI - Present Use Bonus Trade
 	iValue *= ((std::min(getNumCities(), GET_PLAYER(ePlayer).getNumCities()) + 3) * 25); // was * 30
-	iValue /= 100;
+	iValue /= 100 * iEraDivisor; // MOD - RI - Present Use Bonus Trade
 
 	iValue *= std::max(0, (GC.getBonusInfo(eBonus).getAITradeModifier() + 100));
 	iValue /= 100;
@@ -12659,6 +12749,14 @@ int CvPlayerAI::AI_bonusTradeVal(BonusTypes eBonus, PlayerTypes ePlayer, int iCh
 	{
 		iValue /= 2;
 	}
+
+	// MOD - START - RI - Present Use Bonus Trade
+	// A zero price would let anyone take a resource they cannot use yet for free
+	if (!GET_TEAM(getTeam()).isBonusObsolete(eBonus))
+	{
+		iValue = std::max(1, iValue);
+	}
+	// MOD - END - RI - Present Use Bonus Trade
 
 	return (iValue * GC.getGameINLINE().getPeaceTreatyLength()); // MOD - RI - Speed-Scaled Truce
 }
@@ -23852,6 +23950,9 @@ void CvPlayerAI::read(FDataStreamBase* pStream)
 	// MOD - START - RI - Military Bonus Value
 	pStream->Read(GC.getNumBonusInfos(), m_aiBonusMilitaryValue);
 	// MOD - END - RI - Military Bonus Value
+	// MOD - START - RI - Present Use Bonus Trade
+	pStream->Read(GC.getNumBonusInfos(), m_aiBonusPresentValue);
+	// MOD - END - RI - Present Use Bonus Trade
 	pStream->Read(GC.getNumUnitClassInfos(), m_aiUnitClassWeights);
 	pStream->Read(GC.getNumUnitCombatInfos(), m_aiUnitCombatWeights);
 	// K-Mod
@@ -23977,6 +24078,9 @@ void CvPlayerAI::write(FDataStreamBase* pStream)
 	// MOD - START - RI - Military Bonus Value
 	pStream->Write(GC.getNumBonusInfos(), m_aiBonusMilitaryValue);
 	// MOD - END - RI - Military Bonus Value
+	// MOD - START - RI - Present Use Bonus Trade
+	pStream->Write(GC.getNumBonusInfos(), m_aiBonusPresentValue);
+	// MOD - END - RI - Present Use Bonus Trade
 	pStream->Write(GC.getNumUnitClassInfos(), m_aiUnitClassWeights);
 	pStream->Write(GC.getNumUnitCombatInfos(), m_aiUnitCombatWeights);
 	// K-Mod. save great person weights.
@@ -30597,6 +30701,15 @@ void CvPlayerAI::AI_updateBonusValue()
 	{
 		AI_updateBonusValue((BonusTypes)iI);		
 	}
+
+	// MOD - START - RI - Present Use Bonus Trade
+	// Refill now, at a moment every machine shares: the trade value depends on the resources we hold,
+	// so it must not be computed on first use, which a local UI event can trigger (would risk OOS).
+	for (int iBonus = 0; iBonus < GC.getNumBonusInfos(); iBonus++)
+	{
+		AI_baseBonusVal((BonusTypes)iBonus);
+	}
+	// MOD - END - RI - Present Use Bonus Trade
 }
 
 // MOD - START - Bonus Converters - AI

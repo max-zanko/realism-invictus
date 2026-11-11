@@ -19386,7 +19386,9 @@ void CvGameTextMgr::setPaganismCityHelp(CvWStringBuffer& szBuffer, const CvCity&
 	szBuffer.append(NEWLINE);
 	if (iModifier != 0)
 	{
-		szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_PAGAN_CITY_RESISTANCE_MOD", kCity.getReligionResistance(), iBase, iModifier));
+		// MOD - START - RI - Religion Rework
+		szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_PAGAN_CITY_RESISTANCE_MOD", kCity.getReligionResistance(), iBase, iModifier, iBase));
+		// MOD - END - RI - Religion Rework
 	}
 	else
 	{

@@ -2898,38 +2898,37 @@ def canTriggerMasterBlacksmithDone(argsList):
 
 	kActualTriggeredDataObject = player.getEventTriggered(kTriggeredData.iId)
 	kActualTriggeredDataObject.iCityId = kOrigTriggeredData.iCityId
+	kActualTriggeredDataObject.iPlotX = city.getX()
+	kActualTriggeredDataObject.iPlotY = city.getY()
 		
 	return true
 
-def canApplyMasterBlacksmithDone1(argsList):
-	iEvent = argsList[0]
-	kTriggeredData = argsList[1]
-	player = gc.getPlayer(kTriggeredData.ePlayer)
-	
+def getMasterBlacksmithCopperPlot(iPlayer, city):
 	iBonus = gc.getInfoTypeForString("BONUS_COPPER")
-	city = player.getCity(kTriggeredData.iCityId)
-	
-	if city == None:
-		return false
-	
 	map = gc.getMap()
 	iBestValue = map.getGridWidth() + map.getGridHeight()
 	bestPlot = None
 	for i in range(map.numPlots()):
 		plot = map.plotByIndex(i)
-		if (plot.getOwner() == kTriggeredData.ePlayer and plot.canHaveBonus(iBonus, false)):
+		if (plot.getOwner() == iPlayer and plot.canHaveBonus(iBonus, false)):
 			iValue = plotDistance(city.getX(), city.getY(), plot.getX(), plot.getY())
 			if iValue < iBestValue:
 				iBestValue = iValue
 				bestPlot = plot
-				
-	if bestPlot == None:
-		return false
+	return bestPlot
 
-	kActualTriggeredDataObject = player.getEventTriggered(kTriggeredData.iId)
-	kActualTriggeredDataObject.iPlotX = bestPlot.getX()
-	kActualTriggeredDataObject.iPlotY = bestPlot.getY()
-		
+def canApplyMasterBlacksmithDone1(argsList):
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+	city = player.getCity(kTriggeredData.iCityId)
+	
+	if city == None:
+		return false
+	
+	if getMasterBlacksmithCopperPlot(kTriggeredData.ePlayer, city) == None:
+		return false
+	
 	return true
 
 def applyMasterBlacksmithDone1(argsList):
@@ -2937,8 +2936,8 @@ def applyMasterBlacksmithDone1(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	plot = gc.getMap().plot(kTriggeredData.iPlotX, kTriggeredData.iPlotY)
 	city = player.getCity(kTriggeredData.iCityId)
+	plot = getMasterBlacksmithCopperPlot(kTriggeredData.ePlayer, city)
 	
 	iBonus = gc.getInfoTypeForString("BONUS_COPPER")
 	plot.setBonusType(iBonus)

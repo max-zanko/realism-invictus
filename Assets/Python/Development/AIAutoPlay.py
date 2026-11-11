@@ -189,7 +189,7 @@ class AIAutoPlay :
 
             popup.addButton( localText.getText("TXT_KEY_AIAUTOPLAY_NONE", ()) )
             CvUtil.pyPrint('Launching pick human popup')
-            popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
+            popup.scaleForFont(640, 175)   # MOD - RI - UI scaling: wider base; the pulldown lays out wider than the generic 400
             popup.launch()
 
             #gc.getActivePlayer().setNewPlayerAlive( True )

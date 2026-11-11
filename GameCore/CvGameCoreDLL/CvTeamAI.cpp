@@ -1115,7 +1115,7 @@ bool CvTeamAI::AI_isBarbNeighbourArea(CvArea* pArea) const
 // prey: assaultable under the fort rule and garrisoned by at most BARB_PREY_WAR_HOLD_PERCENT of our power
 // there. Garrison and army are both summed from CvUnit::getPower, the figure CvArea keeps its power in, so
 // the two compare directly. Defence modifiers (walls, hills) are not weighed.
-void CvTeamAI::AI_getBarbNeighbourPrey(int& iNearby, int& iBestRatio, bool& bBestFort, bool& bEasy) const
+void CvTeamAI::AI_getBarbNeighbourPrey(int& iNearby, int& iBestRatio, bool& bBestFort, bool& bEasy, const CvArea* pOnlyArea) const
 {
 	iNearby = 0;
 	iBestRatio = -1;
@@ -1130,6 +1130,12 @@ void CvTeamAI::AI_getBarbNeighbourPrey(int& iNearby, int& iBestRatio, bool& bBes
 	for (CvCity* pBarbCity = GET_PLAYER(BARBARIAN_PLAYER).firstCity(&iBarbLoop); pBarbCity != NULL; pBarbCity = GET_PLAYER(BARBARIAN_PLAYER).nextCity(&iBarbLoop))
 	{
 		CvArea* pArea = pBarbCity->area();
+		// MOD - START - RI - War Muster
+		if (pOnlyArea != NULL && pArea != pOnlyArea)
+		{
+			continue;
+		}
+		// MOD - END - RI - War Muster
 		if (pArea->isWater() || countNumCitiesByArea(pArea) == 0)
 		{
 			continue;
@@ -1179,11 +1185,47 @@ void CvTeamAI::AI_getBarbNeighbourPrey(int& iNearby, int& iBestRatio, bool& bBes
 			bBestFort = bFort;
 		}
 
-		if (iHoldPercent > 0 && iGarrison * 100 <= iOurPower * iHoldPercent && kLeader.AI_mayAssaultFortPlot(pPlot, true))
+		if (iHoldPercent > 0 && iGarrison * 100 <= iOurPower * iHoldPercent && kLeader.AI_mayAssaultFortPlot(pPlot, true)
+			&& kLeader.AI_deduceCitySite(pBarbCity) // a city we cannot target must not hold us back
+			&& AI_hasLandRouteToPrey(pBarbCity)) // nor one we cannot walk to
 		{
 			bEasy = true;
 		}
 	}
+}
+
+// Can our land units walk to this barbarian city from a city near it, given whose borders are open to us?
+bool CvTeamAI::AI_hasLandRouteToPrey(const CvCity* pBarbCity) const
+{
+	std::vector<TeamTypes> teamVec;
+	teamVec.push_back(getID());
+	teamVec.push_back(BARBARIAN_TEAM);
+
+	for (PlayerIterator it = m_aeLivingTeamMembers.begin(); it != m_aeLivingTeamMembers.end(); ++it)
+	{
+		CvPlayerAI& kMember = GET_PLAYER(*it);
+		int iCityLoop;
+		for (CvCity* pOurCity = kMember.firstCity(&iCityLoop); pOurCity != NULL; pOurCity = kMember.nextCity(&iCityLoop))
+		{
+			if (pOurCity->area() != pBarbCity->area()
+				|| plotDistance(pBarbCity->getX_INLINE(), pBarbCity->getY_INLINE(), pOurCity->getX_INLINE(), pOurCity->getY_INLINE()) > AI_BARB_CITY_BORDER_RANGE)
+			{
+				continue;
+			}
+
+			FAStar* pTeamStepFinder = gDLL->getFAStarIFace()->create();
+			gDLL->getFAStarIFace()->Initialize(pTeamStepFinder, GC.getMapINLINE().getGridWidthINLINE(), GC.getMapINLINE().getGridHeightINLINE(), GC.getMapINLINE().isWrapXINLINE(), GC.getMapINLINE().isWrapYINLINE(), stepDestValid, stepHeuristic, stepCost, teamStepValid, stepAdd, NULL, NULL);
+			gDLL->getFAStarIFace()->SetData(pTeamStepFinder, &teamVec);
+			const bool bRoute = gDLL->getFAStarIFace()->GeneratePath(pTeamStepFinder, pOurCity->getX_INLINE(), pOurCity->getY_INLINE(), pBarbCity->getX_INLINE(), pBarbCity->getY_INLINE(), false, 0, true) != 0;
+			gDLL->getFAStarIFace()->destroy(pTeamStepFinder);
+
+			if (bRoute)
+			{
+				return true;
+			}
+		}
+	}
+	return false;
 }
 
 // MOD - END - RI - Barbarian Prey First
@@ -1552,6 +1594,56 @@ bool CvTeamAI::AI_isLandTarget(TeamTypes eTeam) const
 
 	return false;
 }
+
+// MOD - START - RI - War Plan Land Route
+// Can our land units actually walk to eTeam, given whose borders are open to us? AI_isLandTarget accepts a shared primary
+// area without looking at the territory in between.
+bool CvTeamAI::AI_hasLandRouteTo(TeamTypes eTeam) const
+{
+	PROFILE_FUNC();
+	const CvTeamAI& kOtherTeam = GET_TEAM(eTeam);
+
+	std::vector<TeamTypes> teamVec;
+	teamVec.push_back(getID());
+	teamVec.push_back(eTeam);
+
+	for (int iOurMember = 0; iOurMember < getNumLivingTeamMembers(); iOurMember++)
+	{
+		const CvPlayerAI& kOurPlayer = GET_PLAYER(getLivingTeamMember(iOurMember));
+
+		int iL1;
+		for (CvCity* pOurCity = kOurPlayer.firstCity(&iL1); pOurCity != NULL; pOurCity = kOurPlayer.nextCity(&iL1))
+		{
+			if (kOtherTeam.countNumCitiesByArea(pOurCity->area()) == 0)
+			{
+				continue;
+			}
+
+			FAStar* pTeamStepFinder = gDLL->getFAStarIFace()->create();
+			gDLL->getFAStarIFace()->Initialize(pTeamStepFinder, GC.getMapINLINE().getGridWidthINLINE(), GC.getMapINLINE().getGridHeightINLINE(), GC.getMapINLINE().isWrapXINLINE(), GC.getMapINLINE().isWrapYINLINE(), stepDestValid, stepHeuristic, stepCost, teamStepValid, stepAdd, NULL, NULL);
+			gDLL->getFAStarIFace()->SetData(pTeamStepFinder, &teamVec);
+
+			for (int iTheirMember = 0; iTheirMember < kOtherTeam.getNumLivingTeamMembers(); iTheirMember++)
+			{
+				const CvPlayerAI& kTheirPlayer = GET_PLAYER(kOtherTeam.getLivingTeamMember(iTheirMember));
+
+				int iL2;
+				for (CvCity* pTheirCity = kTheirPlayer.firstCity(&iL2); pTheirCity != NULL; pTheirCity = kTheirPlayer.nextCity(&iL2))
+				{
+					if (pTheirCity->area() == pOurCity->area()
+						&& gDLL->getFAStarIFace()->GeneratePath(pTeamStepFinder, pOurCity->getX_INLINE(), pOurCity->getY_INLINE(), pTheirCity->getX_INLINE(), pTheirCity->getY_INLINE(), false, 0, true))
+					{
+						gDLL->getFAStarIFace()->destroy(pTeamStepFinder);
+						return true;
+					}
+				}
+			}
+			gDLL->getFAStarIFace()->destroy(pTeamStepFinder);
+		}
+	}
+	return false;
+}
+// MOD - END - RI - War Plan Land Route
 
 // this determines if eTeam or any of its allies are land targets of us
 bool CvTeamAI::AI_isAllyLandTarget(TeamTypes eTeam) const
@@ -5156,6 +5248,43 @@ float CvTeamAI::AI_openBordersNegative(TeamTypes eTeam) const
 	return iValue;
 } // AI_openBordersNegative
 
+// MOD - START - RI - Access Parity
+// A neutral that lets one side of a war through should let the other through as well. True when eTeam and we border
+// both ends of such an arrangement, so ordinary open-borders cost-benefit should not decide it.
+bool CvTeamAI::AI_isAccessParityOwed(TeamTypes eTeam) const
+{
+	if (AI_getWorstEnemy() == eTeam || AI_getWarPlan(eTeam) != NO_WARPLAN || AI_getAttitude(eTeam) == ATTITUDE_FURIOUS)
+	{
+		return false;
+	}
+
+	const CvTeamAI& kOtherTeam = GET_TEAM(eTeam);
+	for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
+	{
+		const TeamTypes eThird = (TeamTypes)iI;
+		if (eThird == getID() || eThird == eTeam || !GET_TEAM(eThird).isAlive())
+		{
+			continue;
+		}
+
+		// We are the neutral: we let eTeam's enemy through us.
+		if (isOpenBorders(eThird) && kOtherTeam.isAtWar(eThird) && !isDefensivePact(eThird)
+			&& AI_getAdjacentLandPlots(eTeam) > 0 && AI_getAdjacentLandPlots(eThird) > 0)
+		{
+			return true;
+		}
+
+		// eTeam is the neutral: it lets our enemy through it, and an AI-to-AI deal needs our consent as well.
+		if (kOtherTeam.isOpenBorders(eThird) && isAtWar(eThird)
+			&& kOtherTeam.AI_getAdjacentLandPlots(getID()) > 0 && kOtherTeam.AI_getAdjacentLandPlots(eThird) > 0)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+// MOD - END - RI - Access Parity
+
 DenialTypes CvTeamAI::AI_openBordersTrade(TeamTypes eTeam) const
 {
 	PROFILE_FUNC();
@@ -5195,6 +5324,13 @@ DenialTypes CvTeamAI::AI_openBordersTrade(TeamTypes eTeam) const
 		return NO_DENIAL;
 	}
 	
+	// MOD - START - RI - Access Parity
+	if (AI_isAccessParityOwed(eTeam))
+	{
+		return NO_DENIAL;
+	}
+	// MOD - END - RI - Access Parity
+
 	if (AI_getMemoryCount(eTeam, MEMORY_CANCELLED_OPEN_BORDERS) > 0)
 	{
 		return DENIAL_RECENT_CANCEL;
@@ -7190,6 +7326,13 @@ void CvTeamAI::AI_doWar()
 									FAssertMsg(!(GET_TEAM((TeamTypes)iI).isBarbarian()), "Expected to not be declaring war on the barb civ");
 									FAssertMsg(iI != getID(), "Expected not to be declaring war on self (DOH!)");
 
+									// MOD - START - RI - War Plan Land Route
+									// Sharing a landmass does not make a neighbour reachable: closed third-party borders can stand between us.
+									if (AI_isLandTarget((TeamTypes)iI) && !AI_hasLandRouteTo((TeamTypes)iI) && !GET_TEAM((TeamTypes)iI).AI_isAnyMemberDoVictoryStrategyLevel4())
+									{
+										continue;
+									}
+									// MOD - END - RI - War Plan Land Route
 									if ((iPass > 1 && !bLocalWarPlan) || AI_isLandTarget((TeamTypes)iI) || AI_isAnyCapitalAreaAlone() || GET_TEAM((TeamTypes)iI).AI_isAnyMemberDoVictoryStrategyLevel4())
 									{
 										if ((iPass > 0) || (AI_getAdjacentLandPlots((TeamTypes)iI) >= ((getTotalLand() * AI_maxWarMinAdjacentLandPercent()) / 100)) || GET_TEAM((TeamTypes)iI).AI_isAnyMemberDoVictoryStrategyLevel4())
@@ -7258,6 +7401,13 @@ void CvTeamAI::AI_doWar()
 							{
 								if (GET_TEAM((TeamTypes)iI).getDefensivePower(getID()) < ((iOurPower * AI_limitedWarPowerRatio()) / 100))
 								{
+									// MOD - START - RI - War Plan Land Route
+									// Sharing a landmass does not make a neighbour reachable: closed third-party borders can stand between us.
+									if (AI_isLandTarget((TeamTypes)iI) && !AI_hasLandRouteTo((TeamTypes)iI) && !GET_TEAM((TeamTypes)iI).AI_isAnyMemberDoVictoryStrategyLevel4())
+									{
+										continue;
+									}
+									// MOD - END - RI - War Plan Land Route
 									int iValue = AI_startWarVal((TeamTypes)iI, WARPLAN_LIMITED);
 
 									if( iValue > 0 && gTeamLogLevel >= 2 )
@@ -7347,6 +7497,13 @@ void CvTeamAI::AI_doWar()
 
 									if (((GET_TEAM((TeamTypes)iI).getDefensivePower(getID()) * 3) / 2) < iDogpilePower)
 									{
+										// MOD - START - RI - War Plan Land Route
+										// Sharing a landmass does not make a neighbour reachable: closed third-party borders can stand between us.
+										if (AI_isLandTarget((TeamTypes)iI) && !AI_hasLandRouteTo((TeamTypes)iI) && !GET_TEAM((TeamTypes)iI).AI_isAnyMemberDoVictoryStrategyLevel4())
+										{
+											continue;
+										}
+										// MOD - END - RI - War Plan Land Route
 										int iValue = AI_startWarVal((TeamTypes)iI, WARPLAN_DOGPILE);
 
 										if( iValue > 0 && gTeamLogLevel >= 2 )

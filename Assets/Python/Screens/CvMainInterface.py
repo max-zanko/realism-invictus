@@ -682,7 +682,7 @@ class CvMainInterface:
 		self.iTimeTextGap = 2
 		if self.iIsLargeOrXL:
 			self.iCornerBtnSize = 32
-			self.iMenuBtnLift = 2
+			self.iMenuBtnLift = 3
 			self.iTimeTextGap = 8
 		# Folding iXLDrop + iCommVSpace here shifts every "iTopGrow + iRateExtra" left-panel content
 		# anchor (building list, trade-route tables + the compensating table height) down: iXLDrop
