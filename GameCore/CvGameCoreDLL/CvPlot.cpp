@@ -6990,6 +6990,11 @@ void CvPlot::setPlotCity(CvCity* pNewValue)
 		updateYield();
 
 		updateMinimapColor();
+
+		// MOD - START - RI - City Road Pieces
+		if (bOldIsCity != bNewIsCity)
+			updateRouteSymbol(true, false);	// city plots draw the straight pieces (checkLateEra)
+		// MOD - END - RI - City Road Pieces
 	}
 }
 
@@ -12568,27 +12573,16 @@ bool CvPlot::shouldDisplayBridge(CvPlot* pToPlot, PlayerTypes ePlayer) const
 	return (GET_TEAM(eOurTeam).isBridgeBuilding() && GET_TEAM(eOtherTeam).isBridgeBuilding());
 }
 
+// MOD - START - RI - City Road Pieces
+/*	The EXE asks this only to choose route art (FUN_006077b0 picks the LateModelFile piece set when
+	true; the refresh at 0x004DABA0 re-picks a plot that turned "late"). RI's LateModelFile pieces
+	are straight city streets, so "late" means a city plot; the era test is no longer used (RI's
+	ModelFile and LateModelFile were identical for every route). */
 bool CvPlot::checkLateEra() const
 {
-	PlayerTypes ePlayer = getOwnerINLINE();
-	if (ePlayer == NO_PLAYER)
-	{
-		//find largest culture in this plot
-		ePlayer = GC.getGameINLINE().getActivePlayer();
-		int maxCulture = getCulture(ePlayer);
-		for (int i = 0; i < MAX_PLAYERS; i++)
-		{
-			int newCulture = getCulture((PlayerTypes) i);
-			if (newCulture > maxCulture)
-			{
-				maxCulture = newCulture;
-				ePlayer = (PlayerTypes) i;
-			}
-		}
-	}
-
-	return (GET_PLAYER(ePlayer).getCurrentEra() > GC.getNumEraInfos() / 2);
+	return isCity();
 }
+// MOD - END - RI - City Road Pieces
 
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                      02/21/10                                jdog5000      */

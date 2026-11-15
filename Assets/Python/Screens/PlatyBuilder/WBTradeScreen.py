@@ -3,6 +3,7 @@ import CvUtil
 import ScreenInput
 import CvScreenEnums
 import WBDiplomacyScreen
+import RIUIScale
 gc = CyGlobalContext()
 
 iSelected = 0
@@ -10,7 +11,7 @@ iSelected = 0
 class WBTradeScreen:
 
 	def __init__(self):
-		self.iTable_Y = 80
+		self.iTable_Y = RIUIScale.wbRowY(2)
 
 	def interfaceScreen(self):
 		screen = CyGInterfaceScreen("WBTradeScreen", CvScreenEnums.WB_TRADE)
@@ -20,10 +21,10 @@ class WBTradeScreen:
 		screen.showScreen(PopupStates.POPUPSTATE_IMMEDIATE, False)
 	
 		screen.setLabel("TradeHeader", "Background", "<font=4b>" + CyTranslator().getText("TXT_KEY_CONCEPT_TRADE", ()) + "</font>", CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/2, 20, -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-		screen.setText("WBTradeExit", "Background", "<font=4>" + CyTranslator().getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper() + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, screen.getXResolution() - 30, screen.getYResolution() - 42, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1 )
-		screen.setText("TradeCancel", "Background", "<font=4>" + CyTranslator().getText("TXT_KEY_SCREEN_CANCEL", ()).upper() + "</font>", CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/2, screen.getYResolution() - 42, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.setText("WBTradeExit", "Background", "<font=4>" + CyTranslator().getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper() + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, screen.getXResolution() - 30, screen.getYResolution() - RIUIScale.wbBottomBar(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1 )
+		screen.setText("TradeCancel", "Background", "<font=4>" + CyTranslator().getText("TXT_KEY_SCREEN_CANCEL", ()).upper() + "</font>", CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/2, screen.getYResolution() - RIUIScale.wbBottomBar(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 
-		screen.addDropDownBoxGFC("CurrentPage", 20, screen.getYResolution() - 42, screen.getXResolution()/5, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
+		screen.addDropDownBoxGFC("CurrentPage", 20, screen.getYResolution() - RIUIScale.wbBottomBar(), screen.getXResolution()/5, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
 		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_GLOBELAYER_RESOURCES_GENERAL", ()), 0, 0, False)
 		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_ESPIONAGE_CULTURE", ()), 1, 1, False)
 		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_CONCEPT_TRADE", ()), 2, 2, True)
@@ -34,9 +35,9 @@ class WBTradeScreen:
 		screen = CyGInterfaceScreen("WBTradeScreen", CvScreenEnums.WB_TRADE)
 
 		iX = 20
-		iY = self.iTable_Y - 20
+		iY = RIUIScale.wbRowY(1) + 10
 		iWidth = screen.getXResolution() - 40
-		iHeight = (screen.getYResolution() - iY - 40) / 24 * 24 + 2
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution() - iY - RIUIScale.wbTableBottom())
 
 		screen.addListBoxGFC("TradeTable", "", iX, iY, iWidth, iHeight, TableStyles.TABLE_STYLE_STANDARD)
 		screen.enableSelect("TradeTable", True)

@@ -6372,7 +6372,11 @@ bool CvPlayer::canTradeItem(PlayerTypes eWhoTo, TradeData item, bool bTestDenial
 		{
 			if (!GET_TEAM(GET_PLAYER(eWhoTo).getTeam()).isBonusObsolete((BonusTypes) item.m_iData) && !GET_TEAM(getTeam()).isBonusObsolete((BonusTypes) item.m_iData))
 			{
-				bool bCanTradeAll = (isHuman() || getTeam() == GET_PLAYER(eWhoTo).getTeam() || GET_TEAM(getTeam()).isVassal(GET_PLAYER(eWhoTo).getTeam()));
+				// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+				// Anyone may put their last copy on the table; CvPlayerAI::AI_bonusTrade decides whether an AI really parts with it
+				//bool bCanTradeAll = (isHuman() || getTeam() == GET_PLAYER(eWhoTo).getTeam() || GET_TEAM(getTeam()).isVassal(GET_PLAYER(eWhoTo).getTeam()));
+				bool bCanTradeAll = true;
+				// MOD - END - RI - AdvCiv Resource Trade (advc.036)
 				if (getNumTradeableBonuses((BonusTypes) item.m_iData) > (bCanTradeAll ? 0 : 1))
 				{
 					// if (GET_PLAYER(eWhoTo).getNumAvailableBonuses(eBonus) == 0)
@@ -6848,7 +6852,11 @@ bool CvPlayer::hasBonusKnowledge(BonusTypes eBonus) const
 		if (canContactAndTalk(eLoopPlayer))
 		{
 			CvPlayer& kLoopPlayer = GET_PLAYER(eLoopPlayer);
-			bool bCanTradeAll = (kLoopPlayer.isHuman() || getTeam() == kLoopPlayer.getTeam() || GET_TEAM(kLoopPlayer.getTeam()).isVassal(getTeam()));
+			// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+			// Mirrors canTradeItem: last copies are tradeable now
+			//bool bCanTradeAll = (kLoopPlayer.isHuman() || getTeam() == kLoopPlayer.getTeam() || GET_TEAM(kLoopPlayer.getTeam()).isVassal(getTeam()));
+			bool bCanTradeAll = true;
+			// MOD - END - RI - AdvCiv Resource Trade (advc.036)
 			if (kLoopPlayer.getNumTradeableBonuses(eBonus) > (bCanTradeAll ? 0 : 1) && canTradeNetworkWith(eLoopPlayer))
 			{
 				return true;

@@ -2813,24 +2813,28 @@ class CvInfoScreen:
 			iChartWidth = self.W_STATS_BOTTOM_CHART_UNITS + self.W_STATS_BOTTOM_CHART_BUILDINGS + self.W_STATS_BOTTOM_CHART_IMPROVEMENTS - 24
 
 			# Add Columns
+			# MOD - RI - UI scaling: the "Current" header is cut off at the 1/14 width. Both "Current"
+			# columns take iCurrentGrow px from a neighbour ("Lost" / the improvement name), so each
+			# table keeps its total width and its room for the vertical scrollbar.
+			iCurrentGrow = RIUIScale.scale(5)
 			iColWidth = int((iChartWidth / 16 * 3))
 			screen.setTableColumnHeader(szUnitsTable, 0, self.TEXT_UNITS, iColWidth)
 			iColWidth = int((iChartWidth / 14 * 1))
-			screen.setTableColumnHeader(szUnitsTable, 1, self.TEXT_CURRENT, iColWidth)
+			screen.setTableColumnHeader(szUnitsTable, 1, self.TEXT_CURRENT, iColWidth + iCurrentGrow)
 			iColWidth = int((iChartWidth / 14 * 1))
 			screen.setTableColumnHeader(szUnitsTable, 2, self.TEXT_BUILT, iColWidth)
 			iColWidth = int((iChartWidth / 14 * 1))
 			screen.setTableColumnHeader(szUnitsTable, 3, self.TEXT_KILLED, iColWidth)
 			iColWidth = int((iChartWidth / 14 * 1))
-			screen.setTableColumnHeader(szUnitsTable, 4, self.TEXT_LOST, iColWidth)
+			screen.setTableColumnHeader(szUnitsTable, 4, self.TEXT_LOST, iColWidth - iCurrentGrow)
 			iColWidth = int((iChartWidth / 16 * 3))
 			screen.setTableColumnHeader(szBuildingsTable, 0, self.TEXT_BUILDINGS, iColWidth)
 			iColWidth = int((iChartWidth / 14 * 1))
 			screen.setTableColumnHeader(szBuildingsTable, 1, self.TEXT_BUILT, iColWidth)
 			iColWidth = int((iChartWidth / 14 * 2))
-			screen.setTableColumnHeader(szImprovementsTable, 0, self.TEXT_IMPROVEMENTS, iColWidth)
+			screen.setTableColumnHeader(szImprovementsTable, 0, self.TEXT_IMPROVEMENTS, iColWidth - iCurrentGrow)
 			iColWidth = int((iChartWidth / 14 * 1))
-			screen.setTableColumnHeader(szImprovementsTable, 1, self.TEXT_CURRENT, iColWidth)
+			screen.setTableColumnHeader(szImprovementsTable, 1, self.TEXT_CURRENT, iColWidth + iCurrentGrow)
 		else:
 			iChartWidth = self.W_STATS_BOTTOM_CHART_UNITS + self.W_STATS_BOTTOM_CHART_BUILDINGS - 24
 

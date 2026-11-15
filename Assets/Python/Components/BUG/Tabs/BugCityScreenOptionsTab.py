@@ -80,8 +80,11 @@ class BugCityScreenOptionsTab(BugOptionsTab.BugOptionsTab):
 		
 	def createProductionQueuePanel(self, screen, panel):
 		self.addLabel(screen, panel, "ProductionQueue", "Production Queue:")
-		self.addCheckbox(screen, panel, "CityScreen__ProductionStarted")
-		self.addCheckbox(screen, panel, "CityScreen__GroupQueueItems")
+		# Side by side (like Hurry Detail): stacked, they made the left page column a row
+		# taller than the page, which forced the vertical scrollbar (and then the horizontal one).
+		left, right = self.addTwoColumnLayout(screen, panel, "ProductionQueue", False)
+		self.addCheckbox(screen, left, "CityScreen__ProductionStarted")
+		self.addCheckbox(screen, right, "CityScreen__GroupQueueItems")
 		#left, center, right = self.addThreeColumnLayout(screen, panel, "ProductionDecay")
 		#self.addLabel(screen, left, "ProductionDecay", "Decay:")
 		#self.addCheckbox(screen, center, "CityScreen__ProductionDecayQueue")

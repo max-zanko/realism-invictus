@@ -196,6 +196,13 @@ namespace smc
 	// control instance, then stores the current rect if it changed (Realism Window
 	// Placement.ini). Call before every DLL-side toggleTurnLog/showTurnLog and on game save.
 	void updateTurnLogPlacement();
+	// MOD - START - RI - Gate Wonder
+	// Called by CvCity::getBuildingArtInfo: the EXE asks for a building's art right before it
+	// places the building's model, so this names the building the next placement is for.
+	void wallNoteBuildingArt(CvCity const* pCity, int iBuilding);
+	// Called by CvGame::update: lays out again the cities whose gate wonder's gate changed.
+	void wallUpdateGateWonders();
+	// MOD - END - RI - Gate Wonder
 };
 
 #endif

@@ -174,10 +174,10 @@ class WBPlayerScreen:
 		iX = screen.getXResolution()/4
 		iY = 110 + self.iIconSize
 		iWidth = screen.getXResolution()/2
-		iRelHeight = (screen.getYResolution()/2 - 80) / 24 * 24 + 2
-		iHeight = (50 + iRelHeight + 54 - iY) / 24 * 24 + 2
+		iRelHeight = RIUIScale.wbTableHeight(screen.getYResolution()/2 - 80)
+		iHeight = RIUIScale.wbTableHeight(50 + iRelHeight + 54 - iY)
 		nColumns = iWidth/240
-		screen.addTableControlGFC("WBPlayerResearch", nColumns, iX, iY, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
+		screen.addTableControlGFC("WBPlayerResearch", nColumns, iX, iY, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
 		for i in xrange(nColumns):
 			screen.setTableColumnHeader("WBPlayerResearch", i, "", iWidth/nColumns)
 
@@ -219,8 +219,8 @@ class WBPlayerScreen:
 		iWidth = screen.getXResolution()/4 - 40
 		screen.setLabel("ReligionsHeader", "Background", "<font=3b>" + CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_RELIGION",()) + "</font>", CvUtil.FONT_CENTER_JUSTIFY, iX + iWidth/2, iY, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		iY += 30
-		iHeight = (screen.getYResolution()/2 - iY - 30)/24 * 24 + 2
-		screen.addTableControlGFC("WBPlayerReligions", 1, iX, iY, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution()/2 - iY - 30)
+		screen.addTableControlGFC("WBPlayerReligions", 1, iX, iY, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
 		screen.setTableColumnHeader("WBPlayerReligions", 0, "", iWidth)
 		sColor = CyTranslator().getText("[COLOR_POSITIVE_TEXT]", ())
 		if pPlayer.getStateReligion() > -1:
@@ -262,9 +262,9 @@ class WBPlayerScreen:
 		screen.setLabel("CivicsHeader", "Background", "<font=3b>" + CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_CIVIC",()) + "</font>", CvUtil.FONT_CENTER_JUSTIFY, iX + iWidth/2, iY, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 		iY += 30
-		iHeight = (screen.getYResolution() - iY - 40) /24 * 24 + 2
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution() - iY - 40)
 		iColumns = min(iWidth/160, gc.getNumCivicOptionInfos())
-		screen.addTableControlGFC("WBPlayerCivics", iColumns, iX, iY, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
+		screen.addTableControlGFC("WBPlayerCivics", iColumns, iX, iY, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
 		for i in xrange(iColumns):
 			screen.setTableColumnHeader("WBPlayerCivics", i, "", iWidth / iColumns)
 

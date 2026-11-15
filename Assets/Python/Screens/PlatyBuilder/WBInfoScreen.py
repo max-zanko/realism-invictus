@@ -10,6 +10,7 @@ import WBPlayerScreen
 import WBTechScreen
 import WBProjectScreen
 import CvPlatyBuilderScreen
+import RIUIScale
 gc = CyGlobalContext()
 
 iMode = 0
@@ -21,8 +22,8 @@ lSelectedItem = [-1, -1]
 class WBInfoScreen:
 
 	def __init__(self):
-		self.iTable_Y = 80
-		self.iMinColWidth = 120
+		self.iTable_Y = RIUIScale.wbRowY(2)
+		self.iMinColWidth = RIUIScale.scaleUp(120)
 		self.iColorA = "COLOR_YELLOW"
 		self.iColorB = "COLOR_BLACK"
 		self.Mode = [	gc.getUnitInfo,
@@ -51,7 +52,7 @@ class WBInfoScreen:
 		screen.addPanel("MainBG", u"", u"", True, False, -10, -10, screen.getXResolution() + 20, screen.getYResolution() + 20, PanelStyles.PANEL_STYLE_MAIN )
 		screen.showScreen(PopupStates.POPUPSTATE_IMMEDIATE, False)
 	
-		screen.setText("WBInfoExit", "Background", "<font=4>" + CyTranslator().getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper() + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, screen.getXResolution() - 30, screen.getYResolution() - 42, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1 )
+		screen.setText("WBInfoExit", "Background", "<font=4>" + CyTranslator().getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper() + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, screen.getXResolution() - 30, screen.getYResolution() - RIUIScale.wbBottomBar(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1 )
 
 		iX = 20
 		iY = 20
@@ -158,12 +159,12 @@ class WBInfoScreen:
 		iColorA = gc.getInfoTypeForString(self.iColorA)
 		iColorB = gc.getInfoTypeForString(self.iColorB)
 		iX = screen.getXResolution()/3 + 20
-		iY = screen.getYResolution() *2/3 + 30
+		iY = screen.getYResolution() *2/3 + RIUIScale.wbRowStep()
 		iWidth = screen.getXResolution() * 2/3 - 40
-		iHeight = (screen.getYResolution() - iY - 40) / 24 * 24 + 2
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution() - iY - RIUIScale.wbTableBottom())
 
 		nColumns = iWidth / self.iMinColWidth
-		screen.addTableControlGFC("PlotTable", nColumns, iX, iY, iWidth, iHeight, False, True, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
+		screen.addTableControlGFC("PlotTable", nColumns, iX, iY, iWidth, iHeight, False, True, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
 		for i in xrange(nColumns):
 			screen.setTableColumnHeader("PlotTable", i, "", iWidth/nColumns)
 
@@ -278,11 +279,11 @@ class WBInfoScreen:
 		global lItems
 
 		iX = 20
-		iY = self.iTable_Y - 20
+		iY = RIUIScale.wbRowY(1) + 10
 		iWidth = screen.getXResolution()/3 - 20
-		iHeight = (screen.getYResolution() - iY - 40) / 24 * 24 + 2
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution() - iY - RIUIScale.wbTableBottom())
 
-		screen.addTableControlGFC("InfoTable", 3, iX, iY, iWidth, iHeight, True, True, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
+		screen.addTableControlGFC("InfoTable", 3, iX, iY, iWidth, iHeight, True, True, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
 		screen.setTableColumnHeader("InfoTable", 0, "<font=3>" + CyTranslator().getText("TXT_KEY_DOMESTIC_ADVISOR_NAME", ()) + "</font>", iWidth/2)
 		screen.setTableColumnHeader("InfoTable", 1, "<font=3>" + gc.getPlayer(iSelectedPlayer).getName() + "</font>", iWidth/4)
 		screen.setTableColumnHeader("InfoTable", 2, "<font=3>" + CyTranslator().getText("TXT_KEY_WB_CITY_ALL", ()) + "</font>", iWidth/4)

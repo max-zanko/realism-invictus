@@ -576,6 +576,13 @@ void CvDLLWidgetData::parseHelp(CvWStringBuffer &szBuffer, CvWidgetDataStruct &w
 		parseBonusHelp(widgetDataStruct, szBuffer);
 		break;
 
+	// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+	case WIDGET_PEDIA_JUMP_TO_BONUS_TRADE:
+	case WIDGET_PEDIA_JUMP_TO_BONUS_TRADE_IMPORT:
+		parseBonusTradeHelp(widgetDataStruct, szBuffer);
+		break;
+	// MOD - END - RI - AdvCiv Resource Trade (advc.036)
+
 	case WIDGET_PEDIA_JUMP_TO_PROMOTION:
 	case WIDGET_HELP_PROMOTION:
 		parsePromotionHelp(widgetDataStruct, szBuffer);
@@ -1090,6 +1097,10 @@ bool CvDLLWidgetData::executeAction( CvWidgetDataStruct &widgetData )
 		doPediaPage(CIVILOPEDIA_PAGE_FEATURE, widgetData);
 		break;
 
+	// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+	case WIDGET_PEDIA_JUMP_TO_BONUS_TRADE:
+	case WIDGET_PEDIA_JUMP_TO_BONUS_TRADE_IMPORT:
+	// MOD - END - RI - AdvCiv Resource Trade (advc.036)
 	case WIDGET_PEDIA_JUMP_TO_BONUS:
 		doPediaPage(CIVILOPEDIA_PAGE_BONUS, widgetData);
 		break;
@@ -1340,6 +1351,10 @@ bool CvDLLWidgetData::isLink(const CvWidgetDataStruct &widgetDataStruct) const
 	case WIDGET_PEDIA_JUMP_TO_DETRIMENT:
 	// MOD - END - Detriments
 	case WIDGET_PEDIA_JUMP_TO_BONUS:
+	// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+	case WIDGET_PEDIA_JUMP_TO_BONUS_TRADE:
+	case WIDGET_PEDIA_JUMP_TO_BONUS_TRADE_IMPORT:
+	// MOD - END - RI - AdvCiv Resource Trade (advc.036)
 	case WIDGET_PEDIA_JUMP_TO_IMPROVEMENT:
 	case WIDGET_PEDIA_JUMP_TO_CIVIC:
 	case WIDGET_PEDIA_JUMP_TO_CIV:
@@ -5110,6 +5125,8 @@ void CvDLLWidgetData::parseTradeItem(CvWidgetDataStruct &widgetDataStruct, CvWSt
 			break;
 		case TRADE_RESOURCES:
 			GAMETEXT.setBonusHelp(szBuffer, ((BonusTypes)widgetDataStruct.m_iData2));
+			// MOD - RI - AdvCiv Resource Trade (advc.036): what the AI side would pay or ask per turn
+			GAMETEXT.setBonusTradeGoldHelp(szBuffer, (BonusTypes)widgetDataStruct.m_iData2, eWhoFrom, eWhoTo);
 			eWhoDenies = (widgetDataStruct.m_bOption ? eWhoFrom : eWhoTo);
 			break;
 		case TRADE_CITIES:
@@ -6043,6 +6060,15 @@ void CvDLLWidgetData::parseBonusHelp(CvWidgetDataStruct &widgetDataStruct, CvWSt
 		GAMETEXT.setBonusHelp(szBuffer, (BonusTypes)widgetDataStruct.m_iData1);
 	}
 }
+
+// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+// Foreign Advisor resource icons: iData1 is the bonus, iData2 the player on the other side of the trade
+void CvDLLWidgetData::parseBonusTradeHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer)
+{
+	GAMETEXT.setBonusTradeHelp(szBuffer, (BonusTypes)widgetDataStruct.m_iData1, (PlayerTypes)widgetDataStruct.m_iData2,
+		widgetDataStruct.m_eWidgetType == WIDGET_PEDIA_JUMP_TO_BONUS_TRADE_IMPORT);
+}
+// MOD - END - RI - AdvCiv Resource Trade (advc.036)
 
 void CvDLLWidgetData::parseReligionHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer)
 {

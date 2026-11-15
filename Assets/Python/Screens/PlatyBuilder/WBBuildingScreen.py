@@ -115,11 +115,11 @@ class WBBuildingScreen:
 	def placeCityTable(self):
 		screen = CyGInterfaceScreen( "WBBuildingScreen", CvScreenEnums.WB_BUILDING)
 		iWidth = screen.getXResolution()/4 - 40
-		iHeight = (screen.getYResolution() - 40 - self.iTable_Y) / 24 * 24 + 2
-		screen.addTableControlGFC( "CurrentCity", 3, 20, self.iTable_Y, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
-		screen.setTableColumnHeader("CurrentCity", 0, "", 24)
-		screen.setTableColumnHeader("CurrentCity", 1, "", 24)
-		screen.setTableColumnHeader("CurrentCity", 2, "", iWidth - 48)
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution() - 40 - self.iTable_Y)
+		screen.addTableControlGFC( "CurrentCity", 3, 20, self.iTable_Y, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD )
+		screen.setTableColumnHeader("CurrentCity", 0, "", RIUIScale.tableRowHeight())
+		screen.setTableColumnHeader("CurrentCity", 1, "", RIUIScale.tableRowHeight())
+		screen.setTableColumnHeader("CurrentCity", 2, "", iWidth - 2 * RIUIScale.tableRowHeight())
 
 		for (loopCity, iPlayerX, sColor) in self.lCities:
 			iRow = screen.appendTableRow("CurrentCity")
@@ -161,10 +161,10 @@ class WBBuildingScreen:
 	def placeBuildings(self):
 		screen = CyGInterfaceScreen( "WBBuildingScreen", CvScreenEnums.WB_BUILDING)
 		iWidth = screen.getXResolution() *3/4 - 20
-		iMaxRows = (screen.getYResolution()/2 - 102) / 24
+		iMaxRows = (screen.getYResolution()/2 - 102) / RIUIScale.tableRowHeight()
 		nColumns = max(1, min(iWidth/180, (len(lBuilding) + iMaxRows - 1)/iMaxRows))
-		iHeight = iMaxRows * 24 + 2
-		screen.addTableControlGFC("WBBuilding", nColumns, screen.getXResolution()/4, screen.getYResolution()/2 + 60, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
+		iHeight = RIUIScale.wbRowsHeight(iMaxRows)
+		screen.addTableControlGFC("WBBuilding", nColumns, screen.getXResolution()/4, screen.getYResolution()/2 + 60, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD )
 		for i in xrange(nColumns):
 			screen.setTableColumnHeader( "WBBuilding", i, "", iWidth/nColumns)
 
@@ -198,10 +198,10 @@ class WBBuildingScreen:
 			lWonders = lWorld
 
 		iWidth = screen.getXResolution() *3/4 - 20
-		iMaxRows = (screen.getYResolution()/2 - self.iTable_Y) / 24
+		iMaxRows = (screen.getYResolution()/2 - self.iTable_Y) / RIUIScale.tableRowHeight()
 		nColumns = max(1, min(iWidth/180, (len(lBuilding) + iMaxRows - 1)/iMaxRows))
-		iHeight = iMaxRows * 24 + 2
-		screen.addTableControlGFC("WBWonders", nColumns, screen.getXResolution()/4, self.iTable_Y, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
+		iHeight = RIUIScale.wbRowsHeight(iMaxRows)
+		screen.addTableControlGFC("WBWonders", nColumns, screen.getXResolution()/4, self.iTable_Y, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD )
 		for i in xrange(nColumns):
 			screen.setTableColumnHeader( "WBWonders", i, "", iWidth/nColumns)		
 

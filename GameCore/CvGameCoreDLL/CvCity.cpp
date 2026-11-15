@@ -5366,6 +5366,7 @@ CitySizeTypes CvCity::getCitySizeType() const
 
 const CvArtInfoBuilding* CvCity::getBuildingArtInfo(BuildingTypes eBuilding) const
 {
+	smc::wallNoteBuildingArt(this, (int)eBuilding);	// MOD - RI - Gate Wonder (see SelfMod.cpp)
 	return GC.getBuildingInfo(eBuilding).getArtInfo();
 }
 

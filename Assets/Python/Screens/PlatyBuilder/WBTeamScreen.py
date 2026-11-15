@@ -7,6 +7,7 @@ import WBTechScreen
 import WBPlayerScreen
 import WBPlayerUnits
 import WBInfoScreen
+import RIUIScale
 gc = CyGlobalContext()
 
 iChange = 1
@@ -16,7 +17,7 @@ iSelectedYield = 0
 class WBTeamScreen:
 
 	def __init__(self):
-		self.iTable_Y = 110
+		self.iTable_Y = RIUIScale.wbRowY(3)
 
 	def interfaceScreen(self, iTeamX):
 		screen = CyGInterfaceScreen("WBTeamScreen", CvScreenEnums.WB_TEAM)
@@ -33,9 +34,9 @@ class WBTeamScreen:
 
 		sText = "<font=4b>" + CyTranslator().getText("TXT_KEY_WB_TEAM_DATA",()).upper() + " (ID: " + str(iTeam) + ")</font>"
 		screen.setLabel("TeamHeader", "Background", sText, CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/2, 20, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-		screen.setText("TeamExit", "Background", "<font=4>" + CyTranslator().getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper() + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, screen.getXResolution() - 30, screen.getYResolution() - 42, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1 )
+		screen.setText("TeamExit", "Background", "<font=4>" + CyTranslator().getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper() + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, screen.getXResolution() - 30, screen.getYResolution() - RIUIScale.wbBottomBar(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1 )
 		
-		screen.addDropDownBoxGFC("CurrentPage", 20, screen.getYResolution() - 42, iWidth - 20, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
+		screen.addDropDownBoxGFC("CurrentPage", 20, screen.getYResolution() - RIUIScale.wbBottomBar(), iWidth - 20, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
 		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_WB_PLAYER_DATA", ()), 0, 0, False)
 		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_WB_TEAM_DATA", ()), 1, 1, True)
 		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_PROJECT", ()), 2, 2, False)
@@ -43,11 +44,11 @@ class WBTeamScreen:
 		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_UNIT", ()) + " + " + CyTranslator().getText("TXT_KEY_CONCEPT_CITIES", ()), 4, 4, False)
 		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_INFO_SCREEN", ()), 11, 11, False)
 
-		screen.addDropDownBoxGFC("ChangeType", screen.getXResolution() - 170, 20, 150, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
+		screen.addDropDownBoxGFC("ChangeType", screen.getXResolution() - 20 - RIUIScale.scaleUp(150), 20, RIUIScale.scaleUp(150), WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
 		screen.addPullDownString("ChangeType", CyTranslator().getText("TXT_KEY_WB_CITY_ADD", ()), 1, 1, not bRemove)
 		screen.addPullDownString("ChangeType", CyTranslator().getText("TXT_KEY_WB_CITY_REMOVE", ()), 0, 0, bRemove)
 
-		screen.addDropDownBoxGFC("ChangeBy", screen.getXResolution() - 170, 50, 150, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
+		screen.addDropDownBoxGFC("ChangeBy", screen.getXResolution() - 20 - RIUIScale.scaleUp(150), RIUIScale.wbRowY(1), RIUIScale.scaleUp(150), WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
 		i = 1
 		while i < 1000001:
 			screen.addPullDownString("ChangeBy", "(+/-) " + str(i), i, i, iChange == i)
@@ -65,7 +66,7 @@ class WBTeamScreen:
 					sName += " (" + str(gc.getTeam(i).getNumMembers()) + " " + CyTranslator().getText("TXT_KEY_MEMBERS_TITLE", ()) + ")"
 				screen.addPullDownString("CurrentTeam", sName, i, i, i == iTeam)
 
-		screen.addDropDownBoxGFC("MergeTeam", 20, 50, iWidth - 20, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
+		screen.addDropDownBoxGFC("MergeTeam", 20, RIUIScale.wbRowY(1), iWidth - 20, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
 		screen.addPullDownString("MergeTeam", CyTranslator().getText("TXT_KEY_WB_MERGE_TEAM",()), -1, -1, True)
 		for i in xrange(gc.getMAX_TEAMS()):
 			if gc.getTeam(i).isAlive():
@@ -166,41 +167,41 @@ class WBTeamScreen:
 		screen.setButtonGFC("NukeInterceptionPlus", u"", "", 20, iY, 24, 24, WidgetTypes.WIDGET_PYTHON, 1030, -1, ButtonStyles.BUTTON_STYLE_CITY_PLUS)
 		screen.setButtonGFC("NukeInterceptionMinus", u"", "", 45, iY, 24, 24, WidgetTypes.WIDGET_PYTHON, 1031, -1, ButtonStyles.BUTTON_STYLE_CITY_MINUS)
 		sText = "<font=3>" + CyTranslator().getText("TXT_KEY_WB_NUKE_INTERCEPTION",(pTeam.getNukeInterception(),)) + "</font>"
-		screen.setLabel("NukeInterceptionText", "Background", sText, CvUtil.FONT_LEFT_JUSTIFY, 75, iY + 1, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setLabel("NukeInterceptionText", "Background", sText, CvUtil.FONT_LEFT_JUSTIFY, 75, iY + RIUIScale.wbLabelDY(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
-		iY += 30
+		iY += RIUIScale.wbButtonRowStep()
 		screen.setButtonGFC("EnemyWWPlus", u"", "", 20, iY, 24, 24, WidgetTypes.WIDGET_PYTHON, 1030, -1, ButtonStyles.BUTTON_STYLE_CITY_PLUS)
 		screen.setButtonGFC("EnemyWWMinus", u"", "", 45, iY, 24, 24, WidgetTypes.WIDGET_PYTHON, 1031, -1, ButtonStyles.BUTTON_STYLE_CITY_MINUS)
 		sText = "<font=3>" + CyTranslator().getText("TXT_KEY_WB_ENEMY_WAR_WEARINESS",(pTeam.getEnemyWarWearinessModifier(),)) + "</font>"
-		screen.setLabel("EnemyWWText", "Background", sText, CvUtil.FONT_LEFT_JUSTIFY, 75, iY + 1, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setLabel("EnemyWWText", "Background", sText, CvUtil.FONT_LEFT_JUSTIFY, 75, iY + RIUIScale.wbLabelDY(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
-		iY += 30
+		iY += RIUIScale.wbButtonRowStep()
 		screen.setButtonGFC("MasterPowerPlus", u"", "", 20, iY, 24, 24, WidgetTypes.WIDGET_PYTHON, 1030, -1, ButtonStyles.BUTTON_STYLE_CITY_PLUS)
 		screen.setButtonGFC("MasterPowerMinus", u"", "", 45, iY, 24, 24, WidgetTypes.WIDGET_PYTHON, 1031, -1, ButtonStyles.BUTTON_STYLE_CITY_MINUS)
 		sText = "<font=3>" + CyTranslator().getText("[ICON_STRENGTH]",()) + CyTranslator().getText("TXT_KEY_MISC_MASTER",()) + ": " + str(pTeam.getMasterPower()) + "</font>"
-		screen.setLabel("MasterPowerText", "Background", sText, CvUtil.FONT_LEFT_JUSTIFY, 75, iY + 1, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setLabel("MasterPowerText", "Background", sText, CvUtil.FONT_LEFT_JUSTIFY, 75, iY + RIUIScale.wbLabelDY(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
-		iY += 30
+		iY += RIUIScale.wbButtonRowStep()
 		screen.setButtonGFC("VassalPowerPlus", u"", "", 20, iY, 24, 24, WidgetTypes.WIDGET_PYTHON, 1030, -1, ButtonStyles.BUTTON_STYLE_CITY_PLUS)
 		screen.setButtonGFC("VassalPowerMinus", u"", "", 45, iY, 24, 24, WidgetTypes.WIDGET_PYTHON, 1031, -1, ButtonStyles.BUTTON_STYLE_CITY_MINUS)
 		sText = "<font=3>" + CyTranslator().getText("[ICON_STRENGTH]",()) + CyTranslator().getText("TXT_KEY_MISC_VASSAL_SHORT",()) + ": " + str(pTeam.getVassalPower()) + "</font>"
-		screen.setLabel("VassalPowerText", "Background", sText, CvUtil.FONT_LEFT_JUSTIFY, 75, iY + 1, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setLabel("VassalPowerText", "Background", sText, CvUtil.FONT_LEFT_JUSTIFY, 75, iY + RIUIScale.wbLabelDY(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
-		iY += 30
+		iY += RIUIScale.wbButtonRowStep()
 		screen.setButtonGFC("EspionageEverPlus", u"", "", 20, iY, 24, 24, WidgetTypes.WIDGET_PYTHON, 1030, -1, ButtonStyles.BUTTON_STYLE_CITY_PLUS)
 		screen.setButtonGFC("EspionageEverMinus", u"", "", 45, iY, 24, 24, WidgetTypes.WIDGET_PYTHON, 1031, -1, ButtonStyles.BUTTON_STYLE_CITY_MINUS)
 		sText = "<font=3>" + CyTranslator().getText("[ICON_ESPIONAGE]",()) + CyTranslator().getText("TXT_KEY_WB_EVER",()) + ": " + str(pTeam.getEspionagePointsEver()) + "</font>"
-		screen.setLabel("EspionageEverText", "Background", sText, CvUtil.FONT_LEFT_JUSTIFY, 75, iY + 1, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setLabel("EspionageEverText", "Background", sText, CvUtil.FONT_LEFT_JUSTIFY, 75, iY + RIUIScale.wbLabelDY(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 	def placeVotes(self):
 		screen = CyGInterfaceScreen("WBTeamScreen", CvScreenEnums.WB_TEAM)
 		iWidth = screen.getXResolution() /4 - 40
 		iX = 20
-		iY = self.iTable_Y + 180 + 13 * 24 + 2
+		iY = self.iTable_Y + 5 * RIUIScale.wbButtonRowStep() + RIUIScale.wbRowStep() + RIUIScale.wbRowsHeight(13)
 		screen.setLabel("VoteHeader", "Background", "<font=3b>" + CyTranslator().getText("TXT_KEY_WB_GUARANTEED_ELIGIBILITY",()) + "</font>", CvUtil.FONT_CENTER_JUSTIFY, iX + iWidth/2, iY, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-		iY += 30
-		iHeight = (screen.getYResolution() - iY - 40) /24 * 24 + 2
-		screen.addTableControlGFC("WBTeamVotes", 1, iX, iY, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
+		iY += RIUIScale.wbRowStep()
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution() - iY - RIUIScale.wbTableBottom())
+		screen.addTableControlGFC("WBTeamVotes", 1, iX, iY, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD )
 		screen.setTableColumnHeader( "WBTeamVotes", 0, "", iWidth)
 		for item in lVoteBuildings:
 			iVoteSource = gc.getBuildingInfo(item[1]).getVoteSourceType()
@@ -214,12 +215,12 @@ class WBTeamScreen:
 		screen = CyGInterfaceScreen("WBTeamScreen", CvScreenEnums.WB_TEAM)
 		iWidth = screen.getXResolution() *3/8 - 20
 		iX = screen.getXResolution()/4
-		iY = screen.getYResolution()/2 + 30 + DomainTypes.NUM_DOMAIN_TYPES * 24 + 2
+		iY = screen.getYResolution()/2 + RIUIScale.wbRowStep() + RIUIScale.wbRowsHeight(DomainTypes.NUM_DOMAIN_TYPES)
 		sText = CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_ROUTE",())
 		screen.setLabel("RouteHeader", "Background", "<font=3b>" + CyTranslator().getText("TXT_KEY_WB_MODIFY", (sText,)) + "</font>", CvUtil.FONT_CENTER_JUSTIFY, iX + iWidth/2, iY, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-		iY += 30
-		iHeight = (screen.getYResolution() - 40 - iY) /24 * 24 + 2
-		screen.addTableControlGFC("WBTeamRoutes", 2, iX, iY, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
+		iY += RIUIScale.wbRowStep()
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution() - RIUIScale.wbTableBottom() - iY)
+		screen.addTableControlGFC("WBTeamRoutes", 2, iX, iY, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
 		screen.setTableColumnHeader("WBTeamRoutes", 0, "", iWidth *2/3)
 		screen.setTableColumnHeader("WBTeamRoutes", 1, "", iWidth /3)
 
@@ -239,8 +240,8 @@ class WBTeamScreen:
 		iY = screen.getYResolution()/2
 		sText = CyTranslator().getText("TXT_KEY_PEDIA_DOMAIN",())
 		screen.setLabel("DomainHeader", "Background", "<font=3b>" + CyTranslator().getText("TXT_KEY_WB_MODIFY", (sText,)) + "</font>", CvUtil.FONT_CENTER_JUSTIFY, iX + iWidth/2, iY, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-		iY += 30
-		screen.addTableControlGFC("WBTeamDomainMoves", 2, iX, iY, iWidth, DomainTypes.NUM_DOMAIN_TYPES * 24 + 2, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
+		iY += RIUIScale.wbRowStep()
+		screen.addTableControlGFC("WBTeamDomainMoves", 2, iX, iY, iWidth, RIUIScale.wbRowsHeight(DomainTypes.NUM_DOMAIN_TYPES), False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD )
 		screen.setTableColumnHeader("WBTeamDomainMoves", 0, "", iWidth/2)
 		screen.setTableColumnHeader("WBTeamDomainMoves", 1, "", iWidth/2)
 		for i in xrange(DomainTypes.NUM_DOMAIN_TYPES):
@@ -256,17 +257,17 @@ class WBTeamScreen:
 		screen = CyGInterfaceScreen("WBTeamScreen", CvScreenEnums.WB_TEAM)
 		iWidth = screen.getXResolution() *3/8 - 20
 		iX = screen.getXResolution() *5/8
-		iY = self.iTable_Y - 30
+		iY = self.iTable_Y - RIUIScale.wbRowStep()
 		sText = CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_IMPROVEMENT",())
 		screen.setLabel("ImprovementHeader", "Background", "<font=3b>" + CyTranslator().getText("TXT_KEY_WB_MODIFY", (sText,)) + "</font>", CvUtil.FONT_LEFT_JUSTIFY, iX, iY, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
-		screen.addDropDownBoxGFC("YieldType", iX + iWidth - 150, iY, 150, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
+		screen.addDropDownBoxGFC("YieldType", iX + iWidth - RIUIScale.scaleUp(150), iY, RIUIScale.scaleUp(150), WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
 		for i in xrange(YieldTypes.NUM_YIELD_TYPES):
 			screen.addPullDownString("YieldType", gc.getYieldInfo(i).getDescription(), i, i, iSelectedYield == i)
 
-		iY += 30
-		iHeight = (screen.getYResolution() - 40 - iY) /24 * 24 + 2
-		screen.addTableControlGFC("WBTeamYield", 2, iX, iY, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
+		iY += RIUIScale.wbRowStep()
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution() - RIUIScale.wbTableBottom() - iY)
+		screen.addTableControlGFC("WBTeamYield", 2, iX, iY, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD )
 		screen.setTableColumnHeader("WBTeamYield", 0, "", iWidth/2)
 		screen.setTableColumnHeader("WBTeamYield", 1, "", iWidth/2)
 
@@ -284,10 +285,10 @@ class WBTeamScreen:
 	def placeMembers(self):
 		screen = CyGInterfaceScreen("WBTeamScreen", CvScreenEnums.WB_TEAM)
 		iWidth = screen.getXResolution() *3/8 - 20
-		iHeight = (screen.getYResolution()/2 - self.iTable_Y) /24 * 24 + 2
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution()/2 - self.iTable_Y)
 		iX = screen.getXResolution()/4
-		screen.setLabel("MemberHeader", "Background", "<font=3b>" + CyTranslator().getText("TXT_KEY_MEMBERS_TITLE",()) + "</font>", CvUtil.FONT_CENTER_JUSTIFY, iX + iWidth/2, self.iTable_Y - 30, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-		screen.addTableControlGFC("WBTeamMembers", 2, iX, self.iTable_Y, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
+		screen.setLabel("MemberHeader", "Background", "<font=3b>" + CyTranslator().getText("TXT_KEY_MEMBERS_TITLE",()) + "</font>", CvUtil.FONT_CENTER_JUSTIFY, iX + iWidth/2, self.iTable_Y - RIUIScale.wbRowStep(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.addTableControlGFC("WBTeamMembers", 2, iX, self.iTable_Y, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD )
 		screen.setTableColumnHeader("WBTeamMembers", 0, "", iWidth/2)
 		screen.setTableColumnHeader("WBTeamMembers", 1, "", iWidth/2)
 		lMembers = []
@@ -326,12 +327,12 @@ class WBTeamScreen:
 		screen = CyGInterfaceScreen("WBTeamScreen", CvScreenEnums.WB_TEAM)
 		iWidth = screen.getXResolution() /4 - 40
 		iX = 20
-		iY = self.iTable_Y + 150
+		iY = self.iTable_Y + 5 * RIUIScale.wbButtonRowStep()
 		sText = CyTranslator().getText("[COLOR_SELECTED_TEXT]", ()) + "<font=4b>" + CyTranslator().getText("TXT_KEY_WB_CITY_ALL", ()) + " (+/-)</color></font>"
 		screen.setText("AbilitiesAll", "Background", sText, CvUtil.FONT_RIGHT_JUSTIFY, iX + iWidth, iY, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		
-		iY += 30
-		screen.addTableControlGFC("WBAbilities", 1, iX, iY, iWidth, 13 * 24 + 2, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
+		iY += RIUIScale.wbRowStep()
+		screen.addTableControlGFC("WBAbilities", 1, iX, iY, iWidth, RIUIScale.wbRowsHeight(13), False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
 		screen.setTableColumnHeader( "WBAbilities", 0, "", iWidth)
 	
 		iRow = screen.appendTableRow("WBAbilities")

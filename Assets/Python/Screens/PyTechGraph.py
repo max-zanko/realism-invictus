@@ -127,11 +127,7 @@ class PyTechGraph:
 		self.ICON_SPACING = 3
 		
 		self.PIXELS_RESERVED_PER_CHARACTER = RIUIScale.scaleUp(8)   # MOD - RI - UI scaling: tech card length grows with the font so the (wider) tech name fits; column X-advance + viewport follow it
-		self.TECH_NAME_UP = 0   # MOD - RI - UI scaling: raise the tech name on the card at Large/XL
-		if RIUIScale.getFontIndex() == 2:      # Large
-			self.TECH_NAME_UP = 2
-		elif RIUIScale.isXL():    # Extra Large
-			self.TECH_NAME_UP = 5
+		self.TECH_NAME_UP = RIUIScale.tuned(0, 0, 2, 5)   # MOD - RI - UI scaling: raise the tech name on the card at Large/XL
 		
 		self.TECH_PANEL_HEIGHT = self.TECH_PANEL_BORDER_TOP + self.TECH_PANEL_PADDING_TOP + self.ICON_TEXTURE_SIZE + self.ICON_SPACING + self.ICON_TEXTURE_SIZE + self.TECH_PANEL_PADDING_BOTTOM + self.TECH_PANEL_BORDER_BOTTOM
 		

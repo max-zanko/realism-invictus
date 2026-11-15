@@ -7,8 +7,8 @@
 ## Layout mirrors the Graphics tab: font size + hover help in the left column,
 ## icon sizes in the right, each Apply button directly under its dropdowns.
 ##
-## Font size (RIUISCALE__FontSize) is a Python-only int list (index 0..2 =
-## Small / Normal / Large). It does nothing on its own: the player picks a size
+## Font size (RIUISCALE__FontSize) is a Python-only int list (index = row of the
+## size registry in RIUIScale.py: Small / Normal / Large / Extra Large). It does nothing on its own: the player picks a size
 ## and clicks "Apply font size", which is routed to handleBugApplyFontSize() in
 ## BugOptionsScreen.py. That routing goes THROUGH the shipped
 ## handleBugExitButtonInput callback (which branches on this button's name),

@@ -789,8 +789,7 @@ class CvCustomizableDomesticAdvisor:
 		# Location of Text Buttons
 		self.X_EXIT = self.nTableX + self.nTableWidth
 		self.Y_EXIT = self.nPanelLength + self.nPanelY - 32
-		if RIUIScale.getFontIndex() >= 2:   # MOD - RI - UI scaling: Large + Extra Large - exit button 20px higher
-			self.Y_EXIT -= 20
+		self.Y_EXIT -= RIUIScale.tuned(0, 0, 20, 20)   # MOD - RI - UI scaling: exit button 20px higher from Large up
 		self.Y_TEXT = self.nPanelLength + self.nPanelY - 27
 		self.Z_TEXT = -0.1
 		self.DX_TEXT = -200
@@ -817,25 +816,14 @@ class CvCustomizableDomesticAdvisor:
 		self.PAGES_DD_W = 300
 
 		# Location of Culture Threshold Info
-		# MOD - RI - UI scaling: at Large/Extra Large the cultural-level lines are cramped - space
-		# them out by iCultExtra px/line (3 Large / 5 XL) and anchor the bottom so they grow UPWARD
-		# (subtract iCultExtra * line-count from the base Y). Identity at Normal/Small.
-		iCultExtra = 0
-		iCultBlockUp = 0                   # shift the whole culture-level block up
-		self.nCultureLevelLabelShift = 0   # move the level-name labels ("Legendary" etc) left, away from the numbers
-		self.nCultureIconXLeft = 0         # move the culture symbol left/down
-		self.nCultureIconYDrop = 0
-		if RIUIScale.getFontIndex() == 2:      # Large
-			iCultExtra = 4
-			self.nCultureLevelLabelShift = 30
-			self.nCultureIconXLeft = 70
-			self.nCultureIconYDrop = 28        # 40 down, then 12 up
-			iCultBlockUp = 19
-		elif RIUIScale.isXL():    # Extra Large
-			iCultExtra = 7
-			self.nCultureLevelLabelShift = 50
-			self.nCultureIconXLeft = 77        # 70 + 7 left
-			self.nCultureIconYDrop = 47        # 40 + 7 down
+		# MOD - RI - UI scaling: from Large up the cultural-level lines are cramped - space them out by
+		# iCultExtra px/line and anchor the bottom so they grow UPWARD (subtract iCultExtra * line-count
+		# from the base Y). Hand-tuned per size (Small / Normal / Large / Extra Large); identity at Normal/Small.
+		iCultExtra = RIUIScale.tuned(0, 0, 4, 7)
+		iCultBlockUp = RIUIScale.tuned(0, 0, 19, 0)                         # shift the whole culture-level block up
+		self.nCultureLevelLabelShift = RIUIScale.tuned(0, 0, 30, 50)        # move the level-name labels ("Legendary" etc) left, away from the numbers
+		self.nCultureIconXLeft = RIUIScale.tuned(0, 0, 70, 77)              # move the culture symbol left/down
+		self.nCultureIconYDrop = RIUIScale.tuned(0, 0, 28, 47)
 		self.nCultureLevelX = self.nPanelX + self.nPanelWidth - 354 # was 670 when nPanelWidth was 1024
 		self.nCultureLevelY = self.nPanelY + self.nPanelLength - 120 - iCultExtra * gc.getNumCultureLevelInfos() - iCultBlockUp # was 450 when nPanelLength was 562
 		self.nCultureLevelDistance = 15 + iCultExtra
@@ -2513,8 +2501,23 @@ class CvCustomizableDomesticAdvisor:
 				self.columnWidth = { }
 				for i, col in enumerate(p["columns"]):
 					self.columnDict[col[0]] = i
-					self.columnWidth[col[0]] = col[1]
+					self.columnWidth[col[0]] = self.getDisplayColumnWidth(col)
 				break
+
+	def getDisplayColumnWidth(self, col):
+		"""MOD - RI - UI scaling: on-screen width of a page column. The width stored in a page (built-in
+		default or the player's CustomDomAdv.txt, and the WIDTH shown when customizing) is the width at
+		the Normal font size; text, number, date and resource columns grow with the font from there
+		(never shrink, so Small keeps the stored width). Building columns hold a fixed-size button and
+		keep the stored width."""
+		szType = col[2]
+		try:
+			szType = self.COLUMNS_LIST[self.COLUMNS_INDEX[col[0]]][2]
+		except:
+			pass
+		if szType == "bldg" or szType == "bldgclass":
+			return col[1]
+		return RIUIScale.scaleUp(col[1])
 
 	def isPageActive(self, page):
 		return self.currentPage == self.getPageID(page)

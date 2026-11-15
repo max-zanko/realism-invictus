@@ -128,6 +128,10 @@ public:
 	void setBonusHelp(CvWStringBuffer &szBuffer, BonusTypes eBonus, bool bCivilopediaText = false);
 	// MOD - START - RI - Pedia Resource Civilization Context
 	void setBonusHelpCiv(CvWStringBuffer &szBuffer, BonusTypes eBonus, bool bCivilopediaText, CivilizationTypes eCivilization);
+	// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+	void setBonusTradeHelp(CvWStringBuffer &szBuffer, BonusTypes eBonus, PlayerTypes eTradePlayer, bool bImport);
+	void setBonusTradeGoldHelp(CvWStringBuffer &szBuffer, BonusTypes eBonus, PlayerTypes eFromPlayer, PlayerTypes eToPlayer);
+	// MOD - END - RI - AdvCiv Resource Trade (advc.036)
 	// MOD - END - RI - Pedia Resource Civilization Context
 	void setReligionHelp(CvWStringBuffer &szBuffer, ReligionTypes eReligion, bool bCivilopedia = false);
 	void setReligionHelpCity(CvWStringBuffer &szBuffer, ReligionTypes eReligion, CvCity *pCity, bool bCityScreen = false, bool bForceReligion = false, bool bForceState = false, bool bNoStateReligion = false);

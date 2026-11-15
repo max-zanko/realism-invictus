@@ -1805,9 +1805,7 @@ class CvEventManager:
 				
 	def __eventEditCityNameBegin(self, city, bRename):
 		popup = PyPopup.PyPopup(CvUtil.EventEditCityName, EventContextTypes.EVENTCONTEXT_ALL)
-		iCityH = 276   # MOD - RI - UI scaling: per-font city-name height (XL keeps the stretched body; L has no gap so it packs shorter)
-		if RIUIScale.getFontIndex() == 2:
-			iCityH = 200
+		iCityH = RIUIScale.tuned(276, 276, 200, 276)   # MOD - RI - UI scaling: per-font city-name height (XL keeps the stretched body; L has no gap so it packs shorter). Only read from Large up (scaleForFont is a no-op below).
 		popup.scaleForFont(400, 191, iFixedH=iCityH)
 		popup.setUserData((city.getID(), bRename, CyGame().getActivePlayer()))
 		popup.setHeaderString(localText.getText("TXT_KEY_NAME_CITY", ()))

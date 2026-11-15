@@ -11,6 +11,7 @@ import WBTeamScreen
 import WBInfoScreen
 import CvPlatyBuilderScreen
 import Popup
+import RIUIScale
 gc = CyGlobalContext()
 
 bAdd = True
@@ -24,7 +25,7 @@ iSelectedClass = -1
 class WBPlotScreen:
 
 	def __init__(self):
-		self.iTable_Y = 110
+		self.iTable_Y = RIUIScale.wbRowY(3)
 
 	def interfaceScreen(self, pPlotX):
 		screen = CyGInterfaceScreen( "WBPlotScreen", CvScreenEnums.WB_PLOT)
@@ -37,10 +38,10 @@ class WBPlotScreen:
 		screen.addPanel( "MainBG", u"", u"", True, False, -10, -10, screen.getXResolution() + 20, screen.getYResolution() + 20, PanelStyles.PANEL_STYLE_MAIN )
 		screen.showScreen(PopupStates.POPUPSTATE_IMMEDIATE, False)
 
-		screen.setText("PlotExit", "Background", "<font=4>" + CyTranslator().getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper() + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, screen.getXResolution() - 30, screen.getYResolution() - 42, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1 )
+		screen.setText("PlotExit", "Background", "<font=4>" + CyTranslator().getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper() + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, screen.getXResolution() - 30, screen.getYResolution() - RIUIScale.wbBottomBar(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1 )
 
 		iX = 10
-		iY = 50
+		iY = RIUIScale.wbRowY(1)
 		screen.addDropDownBoxGFC("CurrentPlayer", iX, iY, iWidth, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
 		screen.addPullDownString("CurrentPlayer", CyTranslator().getText("TXT_KEY_CULTURELEVEL_NONE", ()), -1, -1, pPlot.getOwner() == -1)
 		for i in xrange(gc.getMAX_PLAYERS()):
@@ -48,12 +49,12 @@ class WBPlotScreen:
 			if pPlayerX.isAlive():
 				screen.addPullDownString("CurrentPlayer", pPlayerX.getName(), i, i, i == pPlot.getOwner())
 
-		iY += 30
+		iY += RIUIScale.wbRowStep()
 		screen.addDropDownBoxGFC("ChangeType", iX, iY, iWidth, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
 		screen.addPullDownString("ChangeType", CyTranslator().getText("TXT_KEY_WB_CITY_ADD", ()), 1, 1, bAdd)
 		screen.addPullDownString("ChangeType", CyTranslator().getText("TXT_KEY_WB_CITY_REMOVE", ()), 0, 0, not bAdd)
 
-		iY += 30
+		iY += RIUIScale.wbRowStep()
 		iButtonWidth = 28
 		screen.addCheckBoxGFC("SensibilityCheck", ",Art/Interface/Buttons/WorldBuilder/Gems.dds,Art/Interface/Buttons/FinalFrontier1_Atlas.dds,1,16", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
 					 iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_PYTHON, 1029, 24, ButtonStyles.BUTTON_STYLE_LABEL)
@@ -63,7 +64,7 @@ class WBPlotScreen:
 		screen.addPullDownString("EditType", CyTranslator().getText("TXT_KEY_WB_AREA_PLOTS", ()), 1, 1, iEditType == 1)
 		screen.addPullDownString("EditType", CyTranslator().getText("TXT_KEY_WB_ALL_PLOTS", ()), 2, 2, iEditType == 2)
 
-		iY += 30
+		iY += RIUIScale.wbRowStep()
 		screen.addDropDownBoxGFC("ChangeBy", iX, iY, iWidth, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
 		i = 1
 		while i < 1000001:
@@ -73,7 +74,7 @@ class WBPlotScreen:
 			else:
 				i *= 2
 
-		screen.addDropDownBoxGFC("CurrentPage", iX, screen.getYResolution() - 42, iWidth, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
+		screen.addDropDownBoxGFC("CurrentPage", iX, screen.getYResolution() - RIUIScale.wbBottomBar(), iWidth, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
 		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_WB_PLOT_DATA", ()), 0, 0, True)
 		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_CONCEPT_EVENTS", ()), 1, 1, False)
 		if pPlot.isOwned():
@@ -98,11 +99,11 @@ class WBPlotScreen:
 			sText += " (" + pCity.getName() + ")"
 		screen.setLabel("PlotScreenHeader", "Background", "<font=4b>" + sText + "</font>", CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/2, 20, -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		sText = u"<font=3b>%s ID: %d, %s: %d</font>" %(CyTranslator().getText("TXT_KEY_WB_PLOT", ()), iIndex, CyTranslator().getText("TXT_KEY_WB_AREA_ID", ()), pPlot.getArea())
-		screen.setLabel("PlotScreenHeaderB", "Background", "<font=4b>" + sText + "</font>", CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/2, 50, -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setLabel("PlotScreenHeaderB", "Background", "<font=4b>" + sText + "</font>", CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/2, RIUIScale.wbRowY(1), -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		sText = "<font=3b>%s, X: %d, Y: %d</font>" %(CyTranslator().getText("TXT_KEY_WB_LATITUDE",(pPlot.getLatitude(),)), pPlot.getX(), pPlot.getY())
-		screen.setLabel("PlotLocation", "Background", sText, CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/2, 70, -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setLabel("PlotLocation", "Background", sText, CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/2, RIUIScale.wbRowY(1) + RIUIScale.scaleUp(20), -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
-		screen.addDropDownBoxGFC("BonusClass", screen.getXResolution() *4/5 + 10, self.iTable_Y - 60, iWidth, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
+		screen.addDropDownBoxGFC("BonusClass", screen.getXResolution() *4/5 + 10, self.iTable_Y - 2 * RIUIScale.wbRowStep(), iWidth, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
 		screen.addPullDownString("BonusClass", CyTranslator().getText("TXT_KEY_WB_CITY_ALL",()), -1, -1, True)
 		screen.addPullDownString("BonusClass", CyTranslator().getText("TXT_KEY_GLOBELAYER_RESOURCES_GENERAL",()), 0, 0, 0 == iSelectedClass)
 		iBonusClass = 1
@@ -165,14 +166,14 @@ class WBPlotScreen:
 		iX = 10
 		iY = screen.getYResolution()/2
 		iSignWidth = screen.getXResolution() * 2/5 - 20
-		iHeight = (screen.getYResolution() - 42 - iY) /24 * 24 + 2
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution() - RIUIScale.wbBottomBar() - iY)
 
-		screen.setButtonGFC("EditCulturePlus", "", "", 10, iY - 30, 24, 24, WidgetTypes.WIDGET_PYTHON, 1030, -1, ButtonStyles.BUTTON_STYLE_CITY_PLUS)
-		screen.setButtonGFC("EditCultureMinus", "", "", 35, iY - 30, 24, 24, WidgetTypes.WIDGET_PYTHON, 1031, -1, ButtonStyles.BUTTON_STYLE_CITY_MINUS)
+		screen.setButtonGFC("EditCulturePlus", "", "", 10, iY - RIUIScale.wbRowStep(), 24, 24, WidgetTypes.WIDGET_PYTHON, 1030, -1, ButtonStyles.BUTTON_STYLE_CITY_PLUS)
+		screen.setButtonGFC("EditCultureMinus", "", "", 35, iY - RIUIScale.wbRowStep(), 24, 24, WidgetTypes.WIDGET_PYTHON, 1031, -1, ButtonStyles.BUTTON_STYLE_CITY_MINUS)
 		sText = CyTranslator().getText("[ICON_CULTURE]", ()) + gc.getPlayer(iCulturePlayer).getName()
-		screen.setLabel("PlotCultureText", "Background", "<font=3>" + sText + "</font>", CvUtil.FONT_LEFT_JUSTIFY, 65, iY - 30, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setLabel("PlotCultureText", "Background", "<font=3>" + sText + "</font>", CvUtil.FONT_LEFT_JUSTIFY, 65, iY - RIUIScale.wbRowStep(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		sText = CyTranslator().getText("[COLOR_SELECTED_TEXT]", ()) + "<font=3b>" + CyTranslator().getText("TXT_KEY_WB_LANDMARKS", ()) + "</color></font>"
-		screen.setText("EditLandMark", "Background", sText, CvUtil.FONT_RIGHT_JUSTIFY, iX + iSignWidth, iY - 30, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setText("EditLandMark", "Background", sText, CvUtil.FONT_RIGHT_JUSTIFY, iX + iSignWidth, iY - RIUIScale.wbRowStep(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 		lSigns = []
 		for iPlayerX in xrange(gc.getMAX_PLAYERS()):
@@ -183,11 +184,11 @@ class WBPlotScreen:
 			if pSign.getPlot().getY() != pPlot.getY(): continue
 			lSigns[pSign.getPlayerType()] = i
 
-		screen.addTableControlGFC("WBSigns", 4, iX, iY, iSignWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
-		screen.setTableColumnHeader("WBSigns", 0, "", 24)
-		screen.setTableColumnHeader("WBSigns", 1, "", 24)
-		screen.setTableColumnHeader("WBSigns", 2, "", (iSignWidth - 48) /3)
-		screen.setTableColumnHeader("WBSigns", 3, "", (iSignWidth - 48) *2/3)
+		screen.addTableControlGFC("WBSigns", 4, iX, iY, iSignWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
+		screen.setTableColumnHeader("WBSigns", 0, "", RIUIScale.tableRowHeight())
+		screen.setTableColumnHeader("WBSigns", 1, "", RIUIScale.tableRowHeight())
+		screen.setTableColumnHeader("WBSigns", 2, "", (iSignWidth - 2 * RIUIScale.tableRowHeight()) /3)
+		screen.setTableColumnHeader("WBSigns", 3, "", (iSignWidth - 2 * RIUIScale.tableRowHeight()) *2/3)
 
 		for iPlayerX in xrange(gc.getMAX_PLAYERS()):
 			pPlayerX = gc.getPlayer(iPlayerX)
@@ -207,15 +208,15 @@ class WBPlotScreen:
 
 	def placeMap(self):
 		screen = CyGInterfaceScreen("WBPlotScreen", CvScreenEnums.WB_PLOT)
-		iMapHeight = min((screen.getYResolution()/2 - 30 - (self.iTable_Y + 48 + 24)), iWidth * 2/3)
+		iMapHeight = min((screen.getYResolution()/2 - RIUIScale.wbRowStep() - (self.iTable_Y + 48 + 24)), iWidth * 2/3)
 		iMapWidth = iMapHeight * 3/2
-		screen.addPlotGraphicGFC("PlotView", screen.getXResolution()/2 - iMapWidth/2, screen.getYResolution()/2 - 30 - iMapHeight, iMapWidth, iMapHeight, pPlot, 350, False, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.addPlotGraphicGFC("PlotView", screen.getXResolution()/2 - iMapWidth/2, screen.getYResolution()/2 - RIUIScale.wbRowStep() - iMapHeight, iMapWidth, iMapHeight, pPlot, 350, False, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 	def placeStats(self):
 		screen = CyGInterfaceScreen("WBPlotScreen", CvScreenEnums.WB_PLOT)
-		iY = 180
+		iY = RIUIScale.wbRowY(5) + 10
 		screen.setLabel("YieldHeader", "Background", "<font=3b>" + CyTranslator().getText("TXT_KEY_PEDIA_YIELDS", ()) + "</font>", CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/10, iY, -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-		iY += 30
+		iY += RIUIScale.wbRowStep()
 		for i in xrange(YieldTypes.NUM_YIELD_TYPES):
 			iX = 10
 			iYield = pPlot.getYield(YieldTypes(i))
@@ -226,8 +227,8 @@ class WBPlotScreen:
 			screen.setButtonGFC("BaseYieldMinus" + str(i), "", "", iX + 25, iY, 24, 24, WidgetTypes.WIDGET_PYTHON, 1031, i, ButtonStyles.BUTTON_STYLE_CITY_MINUS)
 			sText = CyTranslator().getText("TXT_KEY_WB_BASE_YIELD", (gc.getYieldInfo(i).getDescription(), iYield,))
 			sText = u"%s%c" %(sText, gc.getYieldInfo(i).getChar())
-			screen.setLabel("BaseYieldText" + str(i), "Background", "<font=3>" + sText + "</font>", CvUtil.FONT_LEFT_JUSTIFY, iX + 50, iY + 1, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-			iY += 30
+			screen.setLabel("BaseYieldText" + str(i), "Background", "<font=3>" + sText + "</font>", CvUtil.FONT_LEFT_JUSTIFY, iX + 50, iY + RIUIScale.wbLabelDY(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			iY += RIUIScale.wbButtonRowStep()
 		self.placeSigns()
 		self.placeRivers()
 
@@ -235,7 +236,7 @@ class WBPlotScreen:
 		screen = CyGInterfaceScreen( "WBPlotScreen", CvScreenEnums.WB_PLOT)
 		iX = screen.getXResolution()/2
 		iY = screen.getYResolution()/2
-		screen.setLabel("PlotRiverHeader", "Background", "<font=3b>" + CyTranslator().getText("TXT_KEY_MISC_RIVERS", ()) + "</font>", CvUtil.FONT_CENTER_JUSTIFY, iX, iY - 30, -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setLabel("PlotRiverHeader", "Background", "<font=3b>" + CyTranslator().getText("TXT_KEY_MISC_RIVERS", ()) + "</font>", CvUtil.FONT_CENTER_JUSTIFY, iX, iY - RIUIScale.wbRowStep(), -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		pWestPlot = CyMap().plot(pPlot.getX() - 1, pPlot.getY())
 		pNorthPlot = CyMap().plot(pPlot.getX(), pPlot.getY() + 1)
 		if not pNorthPlot.isNone():
@@ -293,15 +294,15 @@ class WBPlotScreen:
 		screen = CyGInterfaceScreen( "WBPlotScreen", CvScreenEnums.WB_PLOT)
 		iX = screen.getXResolution() *4/5 + 10
 		iY = screen.getYResolution()/2
-		iHeight = (screen.getYResolution() - 42 - iY) /24 * 24 + 2
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution() - RIUIScale.wbBottomBar() - iY)
 		iRoute = pPlot.getRouteType()
 		sText = CyTranslator().getText("TXT_KEY_CULTURELEVEL_NONE", ())
 		sColor = CyTranslator().getText("[COLOR_POSITIVE_TEXT]", ())
 		if iRoute > -1:
 			sText = gc.getRouteInfo(iRoute).getDescription()
 			sColor = CyTranslator().getText("[COLOR_WARNING_TEXT]", ())
-		screen.setLabel("RouteHeader", "Background", "<font=3b>" + sText + "</font>", CvUtil.FONT_CENTER_JUSTIFY, iX + screen.getXResolution()/10 - 10, iY - 30, -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-		screen.addTableControlGFC("WBPlotRoutes", 1, iX, iY, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
+		screen.setLabel("RouteHeader", "Background", "<font=3b>" + sText + "</font>", CvUtil.FONT_CENTER_JUSTIFY, iX + screen.getXResolution()/10 - 10, iY - RIUIScale.wbRowStep(), -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.addTableControlGFC("WBPlotRoutes", 1, iX, iY, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
 		screen.setTableColumnHeader("WBPlotRoutes", 0, "", iWidth)
 
 		screen.appendTableRow("WBPlotRoutes")
@@ -317,7 +318,7 @@ class WBPlotScreen:
 		screen = CyGInterfaceScreen( "WBPlotScreen", CvScreenEnums.WB_PLOT)
 		iX = screen.getXResolution() *3/5 + 10
 		iY = self.iTable_Y
-		iHeight = (screen.getYResolution()/2 - 32 - iY) /24 * 24 + 2
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution()/2 - RIUIScale.wbRowStep() - 2 - iY)
 		iFeature = pPlot.getFeatureType()
 		iVariety = pPlot.getFeatureVariety()
 		sText = CyTranslator().getText("TXT_KEY_CULTURELEVEL_NONE", ())
@@ -326,8 +327,8 @@ class WBPlotScreen:
 			sText = gc.getFeatureInfo(iFeature).getDescription()
 			sColor = CyTranslator().getText("[COLOR_WARNING_TEXT]", ())
 
-		screen.setLabel("FeatureHeader", "Background", "<font=3b>" + sText + "</font>", CvUtil.FONT_CENTER_JUSTIFY, iX + screen.getXResolution()/10 - 10, iY - 30, -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-		screen.addTableControlGFC("WBPlotFeature", 1, iX, iY, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
+		screen.setLabel("FeatureHeader", "Background", "<font=3b>" + sText + "</font>", CvUtil.FONT_CENTER_JUSTIFY, iX + screen.getXResolution()/10 - 10, iY - RIUIScale.wbRowStep(), -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.addTableControlGFC("WBPlotFeature", 1, iX, iY, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
 		screen.setTableColumnHeader("WBPlotFeature", 0, "", iWidth)
 
 		screen.appendTableRow("WBPlotFeature")
@@ -347,8 +348,8 @@ class WBPlotScreen:
 		screen.hide("UpgradeTimeText")
 		iX = screen.getXResolution() *3/5 + 10
 		iY = screen.getYResolution()/2
-		iUpgrade_Y = screen.getYResolution() - 70
-		iHeight = (iUpgrade_Y - iY) /24 * 24 + 2
+		iUpgrade_Y = screen.getYResolution() - RIUIScale.wbBottomBar() - RIUIScale.wbButtonRowStep() + 2
+		iHeight = RIUIScale.wbTableHeight(iUpgrade_Y - iY)
 		iImprovement = pPlot.getImprovementType()
 		sText = CyTranslator().getText("TXT_KEY_CULTURELEVEL_NONE", ())
 		sColor = CyTranslator().getText("[COLOR_POSITIVE_TEXT]", ())
@@ -357,11 +358,11 @@ class WBPlotScreen:
 				screen.setButtonGFC("UpgradeTimePlus", "", "", iX, iUpgrade_Y, 24, 24, WidgetTypes.WIDGET_PYTHON, 1030, -1, ButtonStyles.BUTTON_STYLE_CITY_PLUS)
 				screen.setButtonGFC("UpgradeTimeMinus", "", "", iX + 25, iUpgrade_Y, 24, 24, WidgetTypes.WIDGET_PYTHON, 1031, -1, ButtonStyles.BUTTON_STYLE_CITY_MINUS)
 				sText = CyTranslator().getText("TXT_KEY_WB_UPGRADE_PROGRESS", (pPlot.getUpgradeTimeLeft(iImprovement, pPlot.getOwner()),))
-				screen.setLabel("UpgradeTimeText", "Background", "<font=3>" + sText + "</font>", CvUtil.FONT_LEFT_JUSTIFY, iX + 55, iUpgrade_Y + 1, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+				screen.setLabel("UpgradeTimeText", "Background", "<font=3>" + sText + "</font>", CvUtil.FONT_LEFT_JUSTIFY, iX + 55, iUpgrade_Y + RIUIScale.wbLabelDY(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 			sText = gc.getImprovementInfo(iImprovement).getDescription()
 			sColor = CyTranslator().getText("[COLOR_WARNING_TEXT]", ())
-		screen.setLabel("ImprovementHeader", "Background", "<font=3b>" + sText + "</font>", CvUtil.FONT_CENTER_JUSTIFY, iX + screen.getXResolution()/10 - 10, iY - 30, -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-		screen.addTableControlGFC("WBPlotImprovement", 1, iX, iY, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
+		screen.setLabel("ImprovementHeader", "Background", "<font=3b>" + sText + "</font>", CvUtil.FONT_CENTER_JUSTIFY, iX + screen.getXResolution()/10 - 10, iY - RIUIScale.wbRowStep(), -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.addTableControlGFC("WBPlotImprovement", 1, iX, iY, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
 		screen.setTableColumnHeader("WBPlotImprovement", 0, "", iWidth)
 
 		screen.appendTableRow("WBPlotImprovement")
@@ -387,15 +388,15 @@ class WBPlotScreen:
 		screen = CyGInterfaceScreen( "WBPlotScreen", CvScreenEnums.WB_PLOT)
 		iX = screen.getXResolution() *4/5 + 10
 		iY = self.iTable_Y
-		iHeight = (screen.getYResolution()/2 - 32 - iY) /24 * 24 + 2
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution()/2 - RIUIScale.wbRowStep() - 2 - iY)
 		iBonus = pPlot.getBonusType(-1)
 		sText = CyTranslator().getText("TXT_KEY_CULTURELEVEL_NONE", ())
 		sColor = CyTranslator().getText("[COLOR_POSITIVE_TEXT]", ())
 		if iBonus > -1:
 			sText = gc.getBonusInfo(iBonus).getDescription()
 			sColor = CyTranslator().getText("[COLOR_WARNING_TEXT]", ())
-		screen.setLabel("BonusHeader", "Background", "<font=3b>" + sText + "</font>", CvUtil.FONT_CENTER_JUSTIFY, iX + screen.getXResolution()/10 - 10, iY - 30, -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-		screen.addTableControlGFC("WBPlotBonus", 1, iX, iY, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
+		screen.setLabel("BonusHeader", "Background", "<font=3b>" + sText + "</font>", CvUtil.FONT_CENTER_JUSTIFY, iX + screen.getXResolution()/10 - 10, iY - RIUIScale.wbRowStep(), -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.addTableControlGFC("WBPlotBonus", 1, iX, iY, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
 		screen.setTableColumnHeader("WBPlotBonus", 0, "", iWidth)
 
 		screen.appendTableRow("WBPlotBonus")
@@ -413,12 +414,12 @@ class WBPlotScreen:
 		screen = CyGInterfaceScreen( "WBPlotScreen", CvScreenEnums.WB_PLOT)
 		iX = screen.getXResolution() /5 + 10
 		iY = self.iTable_Y
-		iHeight = (screen.getYResolution()/2 - 32 - iY) /24 * 24 + 2
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution()/2 - RIUIScale.wbRowStep() - 2 - iY)
 
 		iTerrain = pPlot.getTerrainType()
 		sText = gc.getTerrainInfo(iTerrain).getDescription()
-		screen.setLabel("TerrainHeader", "Background", "<font=3b>" + sText + "</font>", CvUtil.FONT_CENTER_JUSTIFY, iX + screen.getXResolution()/10 - 10, iY - 30, -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-		screen.addTableControlGFC("WBPlotTerrain", 1, iX, iY, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
+		screen.setLabel("TerrainHeader", "Background", "<font=3b>" + sText + "</font>", CvUtil.FONT_CENTER_JUSTIFY, iX + screen.getXResolution()/10 - 10, iY - RIUIScale.wbRowStep(), -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.addTableControlGFC("WBPlotTerrain", 1, iX, iY, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
 		screen.setTableColumnHeader("WBPlotTerrain", 0, "", iWidth)
 
 		for i in xrange(gc.getNumTerrainInfos()):
@@ -435,19 +436,19 @@ class WBPlotScreen:
 	def placeScript(self):
 		screen = CyGInterfaceScreen("WBPlotScreen", CvScreenEnums.WB_PLOT)
 		global iScript_Y
-		iScript_Y = screen.getYResolution() - 120
+		iScript_Y = screen.getYResolution() - RIUIScale.wbBottomBar() - 3 - RIUIScale.scaleUp(50) - RIUIScale.scaleUp(25)
 		sText = CyTranslator().getText("[COLOR_SELECTED_TEXT]", ()) + "<font=3b>" + CyTranslator().getText("TXT_KEY_WB_SCRIPT_DATA", ()) + "</color></font>"
 		screen.setText("PlotEditScriptData", "Background", sText, CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/2, iScript_Y, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-		screen.addPanel( "ScriptPanel", "", "", False, False, screen.getXResolution()/2 - iWidth/2, iScript_Y + 25, iWidth, screen.getYResolution() - iScript_Y - 70, PanelStyles.PANEL_STYLE_IN)
-		screen.addMultilineText("GameScriptDataText", pPlot.getScriptData(), screen.getXResolution()/2 - iWidth/2, iScript_Y + 25, iWidth, screen.getYResolution() - iScript_Y - 70, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+		screen.addPanel( "ScriptPanel", "", "", False, False, screen.getXResolution()/2 - iWidth/2, iScript_Y + RIUIScale.scaleUp(25), iWidth, RIUIScale.scaleUp(50), PanelStyles.PANEL_STYLE_IN)
+		screen.addMultilineText("GameScriptDataText", pPlot.getScriptData(), screen.getXResolution()/2 - iWidth/2, iScript_Y + RIUIScale.scaleUp(25), iWidth, RIUIScale.scaleUp(50), WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
 	def placePlotType(self):
 		screen = CyGInterfaceScreen( "WBPlotScreen", CvScreenEnums.WB_PLOT)
 		iX = screen.getXResolution() *2/5 + 10
 		iY = iPlotType_Y
-		iHeight = min(PlotTypes.NUM_PLOT_TYPES, (iScript_Y - iPlotType_Y)/24) * 24 + 2
+		iHeight = RIUIScale.wbRowsHeight(min(PlotTypes.NUM_PLOT_TYPES, (iScript_Y - iPlotType_Y) / RIUIScale.tableRowHeight()))
 
-		screen.addTableControlGFC("WBPlotType", 1, iX, iY, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
+		screen.addTableControlGFC("WBPlotType", 1, iX, iY, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
 		screen.setTableColumnHeader("WBPlotType", 0, "", iWidth)
 		for iTerrain in xrange(PlotTypes.NUM_PLOT_TYPES):
 			screen.appendTableRow("WBPlotType")

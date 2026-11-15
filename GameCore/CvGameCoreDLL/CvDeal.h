@@ -21,6 +21,7 @@ public:
 	void reset(int iID = 0, PlayerTypes eFirstPlayer = NO_PLAYER, PlayerTypes eSecondPlayer = NO_PLAYER);
 
 	DllExport void kill(bool bKillTeam = true);
+	void killSilent(bool bKillTeam = true); // MOD - RI - AdvCiv Resource Trade (advc.036): ends the deal without the cancellation message
 
 	void addTrades(CLinkList<TradeData>* pFirstList, CLinkList<TradeData>* pSecondList, bool bCheckAllowed);
 

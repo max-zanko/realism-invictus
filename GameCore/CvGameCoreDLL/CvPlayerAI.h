@@ -286,6 +286,13 @@ public:
 	int AI_bonusTradeVal(BonusTypes eBonus, PlayerTypes ePlayer, int iChange) const;
 	DenialTypes AI_bonusTrade(BonusTypes eBonus, PlayerTypes ePlayer) const;
 	int AI_corporationBonusVal(BonusTypes eBonus) const;
+	// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+	int AI_goldForBonus(BonusTypes eBonus, PlayerTypes eBonusOwner) const;
+	bool AI_isBonusExportRegretted(BonusTypes eBonus, PlayerTypes ePlayer) const;
+	bool AI_checkResourceLimits(const CLinkList<TradeData>* pOurList, const CLinkList<TradeData>* pTheirList, PlayerTypes ePlayer) const;
+	bool AI_proposeBonusForPayment(PlayerTypes ePlayer, BonusTypes eBonus, bool bWeGive);
+	void AI_foldDeals();
+	// MOD - END - RI - AdvCiv Resource Trade (advc.036)
 
 	// MOD - START - Improvement Classes
 	int AI_improvementVal(ImprovementTypes eImprovement, const CvCity* pCity = NULL, TechTypes eTech = NO_TECH, CivicTypes eCivic = NO_CIVIC) const;

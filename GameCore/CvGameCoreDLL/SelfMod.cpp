@@ -5,9 +5,12 @@
 #include "CvInfos.h"
 #include "CvDLLInterfaceIFaceBase.h"
 #include "CvDLLEngineIFaceBase.h" // MOD - RI - Wall Outline Smoothing (GetHeightmapZ)
+#include "WallRouteFootprints.h" // MOD - RI - Wall Outline Smoothing (gate road footprints)
 #include "CvBugOptions.h"	// getBugOptionINT — render tuning read from BUG options
 // This should arguably go in CvGameCoreDLL.h instead ...
 #include <algorithm>
+#include <cfloat> // MOD - RI - Wall Outline Smoothing (FLT_MAX)
+#include <cstdarg> // MOD - RI - SelfMod shared primitives (smcLog)
 #include <map>
 #include <vector>
 // ... and this in FAssert.h, but let's try to keep our changes local. */
@@ -231,6 +234,163 @@ static bool isWritableMem(void const* pAddr, SIZE_T uiSize)
 			PAGE_EXECUTE_READWRITE | PAGE_EXECUTE_WRITECOPY);
 }
 
+// MOD - START - RI - SelfMod shared primitives
+/*	printf-style line into SelfMod.log. A message with a literal '%' must go
+	through "%s" or escape it. */
+static void smcLog(char const* szFormat, ...)
+{
+	char szMsg[512];
+	va_list args;
+	va_start(args, szFormat);
+	_vsnprintf(szMsg, sizeof(szMsg) - 1, szFormat, args);
+	va_end(args);
+	szMsg[sizeof(szMsg) - 1] = '\0';
+	gDLL->logMsg("SelfMod.log", szMsg);
+}
+
+/*	Copies n bytes over EXE memory: unprotects, writes, restores the previous
+	protection at once, flushes. False (nothing written) if the unprotect fails. */
+static bool smcWrite(void* pDest, void const* pSrc, SIZE_T n)
+{
+	DWORD uiOldProtect;
+	if (VirtualProtect(pDest, n, PAGE_EXECUTE_READWRITE, &uiOldProtect) == 0)
+		return false;
+	memcpy(pDest, pSrc, n);
+	DWORD uiDummy;
+	VirtualProtect(pDest, n, uiOldProtect, &uiDummy);
+	FlushInstructionCache(GetCurrentProcess(), pDest, n);
+	return true;
+}
+
+template<typename T>
+static bool smcWriteValue(void* pDest, T const& kVal)
+{
+	return smcWrite(pDest, &kVal, sizeof(T));
+}
+
+/*	Byte-pattern utilities for locating patch sites. aMask: 0xFF = byte must
+	match, 0x00 = wildcard (version-dependent immediates/displacements);
+	NULL = every byte must match. */
+static bool matchBytes(byte const* p, byte const* aPattern, byte const* aMask, int n)
+{
+	for (int i = 0; i < n; i++)
+	{
+		if ((aMask == NULL || aMask[i] != 0) && p[i] != aPattern[i])
+			return false;
+	}
+	return true;
+}
+// First masked match in [pStart, pEnd - n], or NULL.
+static byte* findBytes(byte* pStart, byte* pEnd,
+	byte const* aPattern, byte const* aMask, int n)
+{
+	for (byte* p = pStart; p + n <= pEnd; p++)
+	{
+		if (matchBytes(p, aPattern, aMask, n))
+			return p;
+	}
+	return NULL;
+}
+
+/*	Finds a code/data site. Tries each known address in order (index 0 = V1,
+	1 = V2), then, if iScanRange > 0, scans that far either side of aKnown[0].
+	Every read is guarded, so an unrecognised EXE yields NULL instead of a crash.
+	*pszHow receives the wording the patches log. */
+static byte* smcLocate(byte const* aPattern, byte const* aMask, int n,
+	DWORD const* aKnown, int iKnown, int iScanRange, char const** pszHow = NULL)
+{
+	for (int i = 0; i < iKnown; i++)
+	{
+		byte* const p = reinterpret_cast<byte*>(aKnown[i]);
+		if (isReadableMem(p, n) && matchBytes(p, aPattern, aMask, n))
+		{
+			if (pszHow != NULL)
+				*pszHow = (i == 0 ? "V1 site validated" : "V2 site validated");
+			return p;
+		}
+	}
+	if (iKnown <= 0 || iScanRange <= 0)
+		return NULL;
+	byte* const pCentre = reinterpret_cast<byte*>(aKnown[0]);
+	byte* const pImage = reinterpret_cast<byte*>(GetModuleHandle(NULL));
+	byte* const pStart = std::max(pImage + 0x1000, pCentre - iScanRange);
+	byte* const pEnd = pCentre + iScanRange;
+	if (pEnd <= pStart || !isReadableMem(pStart, static_cast<SIZE_T>(pEnd - pStart)))
+		return NULL;
+	if (pszHow != NULL)
+		*pszHow = "pattern search";
+	return findBytes(pStart, pEnd, aPattern, aMask, n);
+}
+
+/*	Builds a code cave and hooks it in. rel() takes the absolute target and
+	works out the rel32 itself, for JMP/CALL and for 0F 8x conditional jumps.
+	The cave is never freed once installed. */
+class SmcCave
+{
+public:
+	explicit SmcCave(int iCapacity = 64) : m_iSize(0), m_iCapacity(iCapacity), m_bOverflow(false)
+	{
+		m_pBase = reinterpret_cast<byte*>(VirtualAlloc(NULL, iCapacity,
+				MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
+	}
+	bool ok() const { return m_pBase != NULL && !m_bOverflow; }
+	byte* base() const { return m_pBase; }
+	int size() const { return m_iSize; }
+
+	SmcCave& op(byte a) { put(&a, 1); return *this; }
+	SmcCave& op(byte a, byte b) { return op(a).op(b); }
+	SmcCave& op(byte a, byte b, byte c) { return op(a).op(b).op(c); }
+	SmcCave& op(byte a, byte b, byte c, byte d) { return op(a).op(b).op(c).op(d); }
+	SmcCave& imm32(DWORD ui) { put(&ui, 4); return *this; }
+	SmcCave& rel(void const* pTarget)
+	{
+		INT32 const iRel = (m_pBase == NULL ? 0 : static_cast<INT32>(
+				static_cast<byte const*>(pTarget) - (m_pBase + m_iSize + 4)));
+		put(&iRel, 4);
+		return *this;
+	}
+	SmcCave& jmp(void const* pTarget) { return op(0xE9).rel(pTarget); }
+	SmcCave& call(void const* pTarget) { return op(0xE8).rel(pTarget); }
+
+	/*	Overwrites iSiteBytes (5..16, whole instructions) at pSite with a JMP to
+		the cave plus NOP padding. On failure the cave is released. */
+	bool install(byte* pSite, int iSiteBytes)
+	{
+		byte aJmp[16];
+		if (ok() && iSiteBytes >= 5 && iSiteBytes <= (int)sizeof(aJmp))
+		{
+			INT32 const iRel = static_cast<INT32>(m_pBase - (pSite + 5));
+			aJmp[0] = 0xE9;
+			memcpy(aJmp + 1, &iRel, 4);
+			memset(aJmp + 5, 0x90, iSiteBytes - 5);
+			FlushInstructionCache(GetCurrentProcess(), m_pBase, m_iSize);
+			if (smcWrite(pSite, aJmp, iSiteBytes))
+				return true;
+		}
+		if (m_pBase != NULL)
+			VirtualFree(m_pBase, 0, MEM_RELEASE);
+		m_pBase = NULL;
+		return false;
+	}
+
+private:
+	void put(void const* pSrc, int n)
+	{
+		if (m_pBase == NULL || m_iSize + n > m_iCapacity)
+		{
+			m_bOverflow = true;
+			return;
+		}
+		memcpy(m_pBase + m_iSize, pSrc, n);
+		m_iSize += n;
+	}
+	byte* m_pBase;
+	int m_iSize;
+	int m_iCapacity;
+	bool m_bOverflow;
+};
+// MOD - END - RI - SelfMod shared primitives
+
 /*	Detects the BtS 3.19 EXE variant (latched after the first call). The
 	discriminator is the era-selector function's MEDIEVAL flag-art xref (see
 	FlagArtKeyPatch): a PUSH imm32 whose operand is the .rdata address of the
@@ -260,13 +420,11 @@ static int detectExeVersion()
 	}
 	else
 	{
-		gDLL->logMsg("SelfMod.log",
+		smcLog(
 			"detectExeVersion: EXE not recognised (neither V1 nor V2)");
 		return 0;
 	}
-	char szMsg[64];
-	sprintf(szMsg, "detectExeVersion: V%d", g_iExeVersion);
-	gDLL->logMsg("SelfMod.log", szMsg);
+	smcLog("detectExeVersion: V%d", g_iExeVersion);
 	return g_iExeVersion;
 }
 
@@ -413,30 +571,6 @@ private:
 		}
 	}
 };
-
-/*	Byte-pattern utilities for locating patch sites. aMask: 0xFF = byte must
-	match, 0x00 = wildcard (version-dependent immediates/displacements);
-	NULL = every byte must match. */
-static bool matchBytes(byte const* p, byte const* aPattern, byte const* aMask, int n)
-{
-	for (int i = 0; i < n; i++)
-	{
-		if ((aMask == NULL || aMask[i] != 0) && p[i] != aPattern[i])
-			return false;
-	}
-	return true;
-}
-// First masked match in [pStart, pEnd - n], or NULL.
-static byte* findBytes(byte* pStart, byte* pEnd,
-	byte const* aPattern, byte const* aMask, int n)
-{
-	for (byte* p = pStart; p + n <= pEnd; p++)
-	{
-		if (matchBytes(p, aPattern, aMask, n))
-			return p;
-	}
-	return NULL;
-}
 
 class PlotIndicatorSizePatch : RuntimePatch
 {
@@ -787,13 +921,11 @@ public:
 			}
 			szHow = "located via masked pattern search";
 		}
-		char szMsg[128];
-		sprintf(szMsg, "AirMissionFigureHidePatch: %s; FLD at 0x%p", szHow, pFld);
-		gDLL->logMsg("SelfMod.log", szMsg);
+		smcLog("AirMissionFigureHidePatch: %s; FLD at 0x%p", szHow, pFld);
 		//	Unprotect from the FLD through the end of the FSUB (16 bytes):
 		if (!unprotectPage(pFld, 16))
 		{
-			gDLL->logMsg("SelfMod.log",
+			smcLog(
 				"AirMissionFigureHidePatch: unprotectPage FAILED");
 			return;
 		}
@@ -849,39 +981,23 @@ public:
 			0xC7, 0x44, 0x24, 0x3C,        // MOV [ESP+3Ch],
 			0xEC, 0x51, 0x38, 0x3E         // 0x3E3851EC (~0.18)
 		};
-		static const uint aSites[] = { 0x00404011u, 0x00403FF1u }; // V1, V2
-		byte* pCode = NULL;
-		for (int i = 0; i < ARRAYSIZE(aSites); i++)
-		{
-			byte* p = reinterpret_cast<byte*>(aSites[i]);
-			if (matchBytes(p, aExpected, NULL, ARRAYSIZE(aExpected)))
-			{
-				pCode = p;
-				break;
-			}
-		}
+		// MOD - RI - SelfMod shared primitives
+		// All bytes are position-independent, so aExpected doubles as the scan needle.
+		static DWORD const aSites[] = { 0x00404011, 0x00403FF1 }; // V1, V2
+		byte* const pCode = smcLocate(aExpected, NULL, ARRAYSIZE(aExpected),
+				aSites, ARRAYSIZE(aSites), 64 * 1024);
 		if (pCode == NULL)
 		{
-			/*	All bytes are position-independent; aExpected doubles as the needle. */
-			int const iRange = 64 * 1024;
-			byte* const pBase = reinterpret_cast<byte*>(aSites[0]);
-			int const iSubtrahend = std::min(iRange,
-					static_cast<int>((int)pBase - 0x00400000));
-			pCode = findBytes(pBase - iSubtrahend, pBase + iRange,
-					aExpected, NULL, ARRAYSIZE(aExpected));
-			if (pCode == NULL)
-			{
-				FErrorMsg("AirMissionFigureOpacityPatch: could not locate code");
-				return;
-			}
-		}
-		// Both floats live on the same 4 KB page; one unprotect call covers both.
-		if (!unprotectPage(pCode + 9, 12))
+			FErrorMsg("AirMissionFigureOpacityPatch: could not locate code");
 			return;
-		*reinterpret_cast<float*>(pCode + 9)  = 1.0f;  // was ~0.12
-		*reinterpret_cast<float*>(pCode + 17) = 1.0f;  // was ~0.18
-		gDLL->logMsg("SelfMod.log",
-			"AirMissionFigureOpacityPatch: patched opacity floats to 1.0");
+		}
+		float const fOpaque = 1.0f;
+		if (!smcWriteValue(pCode + 9, fOpaque)	// was ~0.12
+			|| !smcWriteValue(pCode + 17, fOpaque))	// was ~0.18
+		{
+			return;
+		}
+		smcLog("AirMissionFigureOpacityPatch: patched opacity floats to 1.0");
 	}
 };
 /*	In the PARADROP handler of FUN_00402EA0, each SAM figure is
@@ -921,46 +1037,24 @@ public:
 			0xFF, 0xFF
 		};
 		int const iLockOffset = 16; // MOV BYTE PTR [EAX+8],1 within the block
-		static const uint aSites[] = { 0x004032E4u, 0x004032C4u }; // V1, V2
-		byte* pBlock = NULL;
-		for (int i = 0; i < ARRAYSIZE(aSites); i++)
-		{
-			byte* p = reinterpret_cast<byte*>(aSites[i]);
-			if (matchBytes(p, aPattern, aMask, ARRAYSIZE(aPattern)))
-			{
-				pBlock = p;
-				break;
-			}
-		}
+		// MOD - RI - SelfMod shared primitives
+		static DWORD const aSites[] = { 0x004032E4, 0x004032C4 }; // V1, V2
+		byte* const pBlock = smcLocate(aPattern, aMask, ARRAYSIZE(aPattern),
+				aSites, ARRAYSIZE(aSites), 8 * 1024);
 		if (pBlock == NULL)
 		{
-			int const iRange = 8 * 1024;
-			byte* const pBase = reinterpret_cast<byte*>(aSites[0]);
-			int const iSubtrahend = std::min(iRange,
-					static_cast<int>((int)pBase - 0x00400000));
-			pBlock = findBytes(pBase - iSubtrahend, pBase + iRange,
-					aPattern, aMask, ARRAYSIZE(aPattern));
-			if (pBlock == NULL)
-			{
-				gDLL->logMsg("SelfMod.log",
-					"AirMissionSingleFigurePatch: could not locate the"
-					" lock-command block near 0x004032E4");
-				return;
-			}
-		}
-		byte* pImmediate = pBlock + iLockOffset + 3;
-		if (!unprotectPage(pImmediate, 1))
-		{
-			gDLL->logMsg("SelfMod.log",
-				"AirMissionSingleFigurePatch: unprotectPage FAILED");
+			smcLog("AirMissionSingleFigurePatch: could not locate the"
+				" lock-command block near 0x004032E4");
 			return;
 		}
-		*pImmediate = 0x00;  // lock byte 1->0: figures never hidden
-		char szMsg[128];
-		sprintf(szMsg,
-			"AirMissionSingleFigurePatch: patched lock byte at 0x%p"
+		byte* pImmediate = pBlock + iLockOffset + 3;
+		if (!smcWriteValue<byte>(pImmediate, 0x00)) // lock byte 1->0: figures never hidden
+		{
+			smcLog("AirMissionSingleFigurePatch: unprotectPage FAILED");
+			return;
+		}
+		smcLog("AirMissionSingleFigurePatch: patched lock byte at 0x%p"
 			" from 0x01 to 0x00", pImmediate);
-		gDLL->logMsg("SelfMod.log", szMsg);
 	}
 };
 
@@ -1003,56 +1097,34 @@ public:
 		};
 		int const iImmOffset = 12; // the 0x14 immediate within the block
 
-		byte* pBlock = NULL;
-		const char* szHow = NULL;
-		if (matchBytes(reinterpret_cast<byte*>(0x004040B4),
-			aPattern, aMask, ARRAYSIZE(aPattern)))
+		// MOD - RI - SelfMod shared primitives
+		static DWORD const aSites[] = { 0x004040B4, 0x00404094 }; // V1, V2
+		char const* szHow = NULL;
+		byte* const pBlock = smcLocate(aPattern, aMask, ARRAYSIZE(aPattern),
+				aSites, ARRAYSIZE(aSites), 8 * 1024, &szHow);
+		if (pBlock == NULL)
 		{
-			pBlock = reinterpret_cast<byte*>(0x004040B4);
-			szHow = "V1 site validated";
-		}
-		else if (matchBytes(reinterpret_cast<byte*>(0x00404094),
-			aPattern, aMask, ARRAYSIZE(aPattern)))
-		{
-			pBlock = reinterpret_cast<byte*>(0x00404094);
-			szHow = "V2 site validated";
-		}
-		else
-		{
-			int const iRange = 8 * 1024;
-			byte* const pBase = reinterpret_cast<byte*>(0x004040B4);
-			int const iSubtrahend = std::min(iRange,
-					static_cast<int>((int)pBase - 0x00400000));
-			pBlock = findBytes(pBase - iSubtrahend, pBase + iRange,
-					aPattern, aMask, ARRAYSIZE(aPattern));
-			if (pBlock == NULL)
-			{
-				gDLL->logMsg("SelfMod.log",
-					"AirInterceptClipPatch: could not locate the win-branch"
-					" AnimationPath store near 0x004040B4");
-				return;
-			}
-			szHow = "pattern search";
+			smcLog("AirInterceptClipPatch: could not locate the win-branch"
+				" AnimationPath store near 0x004040B4");
+			return;
 		}
 
 		byte* pImm = pBlock + iImmOffset;
 		if (*pImm != 0x14)
 		{
-			gDLL->logMsg("SelfMod.log",
+			smcLog(
 				"AirInterceptClipPatch: immediate not 0x14, aborting");
 			return;
 		}
-		if (!unprotectPage(pImm, 1))
+		// ANIMATIONPATH_AIRSTRIKE(20) -> ANIMATIONPATH_AIR_INTERCEPT(41)
+		if (!smcWriteValue<byte>(pImm, 0x29))
 		{
-			gDLL->logMsg("SelfMod.log", "AirInterceptClipPatch: unprotectPage FAILED");
+			smcLog("AirInterceptClipPatch: unprotectPage FAILED");
 			return;
 		}
-		*pImm = 0x29; // ANIMATIONPATH_AIRSTRIKE(20) -> ANIMATIONPATH_AIR_INTERCEPT(41)
 
-		char szMsg[128];
-		sprintf(szMsg, "AirInterceptClipPatch: %s; patched 0x14->0x29 at 0x%p",
+		smcLog("AirInterceptClipPatch: %s; patched 0x14->0x29 at 0x%p",
 			szHow, pImm);
-		gDLL->logMsg("SelfMod.log", szMsg);
 	}
 };
 
@@ -1098,7 +1170,7 @@ public:
 		byte* const pSite = reinterpret_cast<byte*>(0x00403106);
 		if (!matchBytes(pSite, aExpected, NULL, ARRAYSIZE(aExpected)))
 		{
-			gDLL->logMsg("SelfMod.log",
+			smcLog(
 				"BystanderReactionPatch: site not matched at 0x00403106"
 				" (V2/unknown EXE?); skipped");
 			return;
@@ -1106,48 +1178,22 @@ public:
 		byte* const pContinue = reinterpret_cast<byte*>(0x0040310E); // run the reaction
 		byte* const pSkip     = reinterpret_cast<byte*>(0x0040381F); // skip it
 
-		byte* pCave = reinterpret_cast<byte*>(
-			VirtualAlloc(NULL, 32, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
-		if (pCave == NULL)
+		// MOD - RI - SelfMod shared primitives
+		SmcCave cave(32);
+		cave.op(0x85, 0xC0)	// TEST EAX,EAX
+			.op(0x74, 0x0F)	// JZ  do_skip
+			.op(0x8B, 0x4C, 0x24, 0x10)	// MOV ECX,[ESP+0x10]
+			.op(0x83, 0x79, 0x08, 0x00)	// CMP [ECX+8],0
+			.op(0x75, 0x05)	// JNZ do_skip
+			.jmp(pContinue)	// JMP continue
+			.jmp(pSkip);	// do_skip: JMP skip
+		if (!cave.install(pSite, 8))	// TEST+JZ -> JMP cave + 3 NOPs
 		{
-			gDLL->logMsg("SelfMod.log", "BystanderReactionPatch: VirtualAlloc FAILED");
-			FErrorMsg("BystanderReactionPatch: VirtualAlloc failed");
+			smcLog("BystanderReactionPatch: cave install FAILED");
 			return;
 		}
-
-		//	Write cave (24 bytes)
-		int ic = 0;
-		pCave[ic++] = 0x85; pCave[ic++] = 0xC0;                                          // TEST EAX,EAX
-		pCave[ic++] = 0x74; pCave[ic++] = 0x0F;                                          // JZ  do_skip
-		pCave[ic++] = 0x8B; pCave[ic++] = 0x4C; pCave[ic++] = 0x24; pCave[ic++] = 0x10;  // MOV ECX,[ESP+0x10]
-		pCave[ic++] = 0x83; pCave[ic++] = 0x79; pCave[ic++] = 0x08; pCave[ic++] = 0x00;  // CMP [ECX+8],0
-		pCave[ic++] = 0x75; pCave[ic++] = 0x05;                                          // JNZ do_skip
-		pCave[ic++] = 0xE9;                                                              // JMP continue
-		*reinterpret_cast<INT32*>(pCave + ic) =
-			static_cast<INT32>(pContinue - (pCave + ic + 4));
-		ic += 4;
-		pCave[ic++] = 0xE9;                                                              // do_skip: JMP skip
-		*reinterpret_cast<INT32*>(pCave + ic) =
-			static_cast<INT32>(pSkip - (pCave + ic + 4));
-		ic += 4;
-		//	ic == 24
-
-		//	Patch site: JMP to cave + 3 NOPs
-		if (!unprotectPage(pSite, 8))
-		{
-			gDLL->logMsg("SelfMod.log", "BystanderReactionPatch: unprotectPage FAILED");
-			VirtualFree(pCave, 0, MEM_RELEASE);
-			return;
-		}
-		INT32 iRel = static_cast<INT32>(pCave - (pSite + 5));
-		pSite[0] = 0xE9;
-		*reinterpret_cast<INT32*>(pSite + 1) = iRel;
-		pSite[5] = 0x90; pSite[6] = 0x90; pSite[7] = 0x90; // NOP x3
-
-		char szMsg[128];
-		sprintf(szMsg, "BystanderReactionPatch: applied at 0x%p; cave at 0x%p",
-			pSite, pCave);
-		gDLL->logMsg("SelfMod.log", szMsg);
+		smcLog("BystanderReactionPatch: applied at 0x%p; cave at 0x%p",
+			pSite, cave.base());
 	}
 };
 
@@ -1207,37 +1253,17 @@ public:
 		int const iCallOffset = 20;
 		int const n = ARRAYSIZE(aPattern);
 
-		byte* const pV1 = reinterpret_cast<byte*>(0x0042A550);
-		byte* const pV2 = reinterpret_cast<byte*>(0x0042A910);
-		byte* pSite = NULL;
-		const char* szHow = NULL;
-		if (isReadableMem(pV1, n) && matchBytes(pV1, aPattern, aMask, n))
+		// MOD - RI - SelfMod shared primitives
+		/*	Unrecognised variant: code shifts by region-specific amounts between
+			builds, so a generous window around the V1 site is scanned. */
+		static DWORD const aSites[] = { 0x0042A550, 0x0042A910 }; // V1, V2
+		char const* szHow = NULL;
+		byte* const pSite = smcLocate(aPattern, aMask, n, aSites, ARRAYSIZE(aSites), 64 * 1024, &szHow);
+		if (pSite == NULL)
 		{
-			pSite = pV1;
-			szHow = "V1 site validated";
-		}
-		else if (isReadableMem(pV2, n) && matchBytes(pV2, aPattern, aMask, n))
-		{
-			pSite = pV2;
-			szHow = "V2 site validated";
-		}
-		else
-		{
-			/*	Unrecognised variant: code shifts by region-specific amounts between
-				builds, so scan a generous window around the V1 site. */
-			int const iRange = 64 * 1024;
-			byte* const pStart = std::max(reinterpret_cast<byte*>(0x00401000), pV1 - iRange);
-			byte* const pEnd = pV1 + iRange;
-			if (isReadableMem(pStart, static_cast<SIZE_T>(pEnd - pStart)))
-				pSite = findBytes(pStart, pEnd, aPattern, aMask, n);
-			if (pSite == NULL)
-			{
-				gDLL->logMsg("SelfMod.log",
-					"CameraMaxDistanceFlipPatch: could not locate the flip recalc call"
-					" near 0x0042A550");
-				return;
-			}
-			szHow = "pattern search";
+			smcLog("CameraMaxDistanceFlipPatch: could not locate the flip recalc call"
+				" near 0x0042A550");
+			return;
 		}
 
 		byte* const pPush = pSite + iPushOffset;
@@ -1250,27 +1276,28 @@ public:
 		}
 		if (bNopped)
 		{
-			gDLL->logMsg("SelfMod.log", "CameraMaxDistanceFlipPatch: already applied");
+			smcLog("CameraMaxDistanceFlipPatch: already applied");
 			return;
 		}
 		if (pPush[0] != 0x55 || pCall[0] != 0xE8) // also rejects a half-patched site
 		{
-			gDLL->logMsg("SelfMod.log",
+			smcLog(
 				"CameraMaxDistanceFlipPatch: unexpected bytes at PUSH/CALL, aborting");
 			return;
 		}
-		if (!unprotectPage(pPush, iCallOffset + 5 - iPushOffset))
+		// MOD - RI - SelfMod shared primitives: PUSH through CALL in one write, so the pair
+		// can't be left half-patched (the MOV between them is copied back unchanged)
+		byte aPatched[12];
+		memcpy(aPatched, pPush, sizeof(aPatched));
+		aPatched[0] = 0x90; // PUSH EBP -> NOP
+		memset(aPatched + (iCallOffset - iPushOffset), 0x90, 5); // CALL FUN_00429e60 -> NOP x5
+		if (!smcWrite(pPush, aPatched, sizeof(aPatched)))
 		{
-			gDLL->logMsg("SelfMod.log", "CameraMaxDistanceFlipPatch: unprotectPage FAILED");
+			smcLog("CameraMaxDistanceFlipPatch: unprotectPage FAILED");
 			return;
 		}
-		pPush[0] = 0x90; // PUSH EBP -> NOP
-		for (int i = 0; i < 5; i++)
-			pCall[i] = 0x90; // CALL FUN_00429e60 -> NOP x5
 
-		char szMsg[128];
-		sprintf(szMsg, "CameraMaxDistanceFlipPatch: %s; PUSH+CALL NOPped at 0x%p", szHow, pPush);
-		gDLL->logMsg("SelfMod.log", szMsg);
+		smcLog("CameraMaxDistanceFlipPatch: %s; PUSH+CALL NOPped at 0x%p", szHow, pPush);
 	}
 };
 // MOD - END - RI - Map-centering camera distance
@@ -1317,7 +1344,7 @@ public:
 		float const fHalfWidth = GC.getDefineFLOAT("CITY_BILLBOARD_HALF_WIDTH");
 		if (iBaseWidth <= 0 || fHalfWidth <= 0.0f || m_iScalePercent <= 0 || m_iModelPercent <= 0)
 		{
-			gDLL->logMsg("SelfMod.log", "CityBillboardWidthPatch: defines missing or invalid, skipped");
+			smcLog("CityBillboardWidthPatch: defines missing or invalid, skipped");
 			return;
 		}
 		int const iWantWidth = (iBaseWidth * m_iScalePercent + 50) / 100;
@@ -1380,13 +1407,13 @@ public:
 				aFontPattern, aFontMask, ARRAYSIZE(aFontPattern));
 		if (pTex == NULL || pQuad == NULL || pTarget == NULL || pModel == NULL)
 		{
-			gDLL->logMsg("SelfMod.log", "CityBillboardWidthPatch: could not locate texture-size, quad, render-target or model-scale block near 0x00435000");
+			smcLog("CityBillboardWidthPatch: could not locate texture-size, quad, render-target or model-scale block near 0x00435000");
 			return;
 		}
 		if (!unprotectPage(pTex + 10, 12) || !unprotectPage(pQuad + 4, 28) || !unprotectPage(pTarget + 4, 12)
 				|| !unprotectPage(pModel + 2, 4))
 		{
-			gDLL->logMsg("SelfMod.log", "CityBillboardWidthPatch: unprotectPage FAILED");
+			smcLog("CityBillboardWidthPatch: unprotectPage FAILED");
 			return;
 		}
 		g_dCityBillboardModelScale = 2.0 * m_iModelPercent / 100.0;
@@ -1406,19 +1433,15 @@ public:
 				strncpy(g_szCityBillboardFontKey, m_szFontKey, sizeof(g_szCityBillboardFontKey) - 1);
 				g_szCityBillboardFontKey[sizeof(g_szCityBillboardFontKey) - 1] = '\0';
 				*reinterpret_cast<char**>(pFont + 2) = g_szCityBillboardFontKey;
-				char szFontMsg[160];
-				sprintf(szFontMsg, "CityBillboardWidthPatch: billboard font %s via PUSH at 0x%p", g_szCityBillboardFontKey, pFont);
-				gDLL->logMsg("SelfMod.log", szFontMsg);
+				smcLog("CityBillboardWidthPatch: billboard font %s via PUSH at 0x%p", g_szCityBillboardFontKey, pFont);
 			}
 			else
-				gDLL->logMsg("SelfMod.log", "CityBillboardWidthPatch: billboard font PUSH not found, font unchanged");
+				smcLog("CityBillboardWidthPatch: billboard font PUSH not found, font unchanged");
 		}
-		char szMsg[256];
-		sprintf(szMsg, "CityBillboardWidthPatch: texture scale %d percent, model %d percent, texture %dx%d for %dx%d (wrapper 0x%p, render target 0x%p),"
+		smcLog("CityBillboardWidthPatch: texture scale %d percent, model %d percent, texture %dx%d for %dx%d (wrapper 0x%p, render target 0x%p),"
 				" quad half %.1f x %.1f at 0x%p, model scale %.3f via FLD at 0x%p",
 				m_iScalePercent, m_iModelPercent, iTexWidth, iTexHeight, iWantWidth, iWantHeight, pTex + 10, pTarget + 4,
 				fQuadHalfWidth, fQuadHalfHeight, pQuad + 4, g_dCityBillboardModelScale, pModel);
-		gDLL->logMsg("SelfMod.log", szMsg);
 	}
 
 private:
@@ -1464,7 +1487,7 @@ public:
 			p = findBytes(p, pBase + 0x200, aPattern, aMask, ARRAYSIZE(aPattern));
 			if (p == NULL || !unprotectPage(p, ARRAYSIZE(aPattern)))
 			{
-				gDLL->logMsg("SelfMod.log", "GameFontMetricsPatch: metric block not found or unprotect failed");
+				smcLog("GameFontMetricsPatch: metric block not found or unprotect failed");
 				return;
 			}
 			*reinterpret_cast<float*>(p + 4) = afPt[iFont] * m_iScalePercent / 100.0f;
@@ -1472,12 +1495,10 @@ public:
 			{
 				*reinterpret_cast<int*>(p + 12 + 8 * k) = (aaiMetric[iFont][k] * m_iScalePercent + 50) / 100;
 			}
-			char szMsg[200];
-			sprintf(szMsg, "GameFontMetricsPatch: %s block at 0x%p scaled %d percent: %.1f pt, %d/%d/%d/%d",
+			smcLog("GameFontMetricsPatch: %s block at 0x%p scaled %d percent: %.1f pt, %d/%d/%d/%d",
 					iFont == 0 ? "big" : "small", p, m_iScalePercent, *reinterpret_cast<float*>(p + 4),
 					*reinterpret_cast<int*>(p + 12), *reinterpret_cast<int*>(p + 20),
 					*reinterpret_cast<int*>(p + 28), *reinterpret_cast<int*>(p + 36));
-			gDLL->logMsg("SelfMod.log", szMsg);
 			p += ARRAYSIZE(aPattern);
 		}
 	}
@@ -1515,14 +1536,12 @@ public:
 		byte* p = findBytes(pBase - 0x1000, pBase + 0x1000, aPattern, aMask, ARRAYSIZE(aPattern));
 		if (p == NULL || !unprotectPage(p + 2, 4))
 		{
-			gDLL->logMsg("SelfMod.log", "BillboardIconScalePatch: icon-scale FLD not found or unprotect failed");
+			smcLog("BillboardIconScalePatch: icon-scale FLD not found or unprotect failed");
 			return;
 		}
 		g_dBillboardIconScale = 0.9 * 100.0 / m_iScalePercent;
 		*reinterpret_cast<double**>(p + 2) = &g_dBillboardIconScale;
-		char szMsg[128];
-		sprintf(szMsg, "BillboardIconScalePatch: icon node scale %.3f via FLD at 0x%p", g_dBillboardIconScale, p);
-		gDLL->logMsg("SelfMod.log", szMsg);
+		smcLog("BillboardIconScalePatch: icon node scale %.3f via FLD at 0x%p", g_dBillboardIconScale, p);
 	}
 
 private:
@@ -1558,14 +1577,12 @@ public:
 		byte* p = findBytes(pBase - 0x1000, pBase + 0x1000, aPattern, aMask, ARRAYSIZE(aPattern));
 		if (p == NULL || !unprotectPage(p + 2, 4))
 		{
-			gDLL->logMsg("SelfMod.log", "BillboardSizeScalePatch: city-size FLD not found or unprotect failed");
+			smcLog("BillboardSizeScalePatch: city-size FLD not found or unprotect failed");
 			return;
 		}
 		g_dBillboardSizeScale = 1.4 * 100.0 / m_iScalePercent;
 		*reinterpret_cast<double**>(p + 2) = &g_dBillboardSizeScale;
-		char szMsg[128];
-		sprintf(szMsg, "BillboardSizeScalePatch: city-size node scale %.3f via FLD at 0x%p", g_dBillboardSizeScale, p);
-		gDLL->logMsg("SelfMod.log", szMsg);
+		smcLog("BillboardSizeScalePatch: city-size node scale %.3f via FLD at 0x%p", g_dBillboardSizeScale, p);
 	}
 
 private:
@@ -1603,14 +1620,12 @@ public:
 		byte* p = findBytes(pBase - 0x1000, pBase + 0x1000, aPattern, aMask, ARRAYSIZE(aPattern));
 		if (p == NULL || !unprotectPage(p + 2, 4))
 		{
-			gDLL->logMsg("SelfMod.log", "BillboardTextScalePatch: name/production text FLD not found or unprotect failed");
+			smcLog("BillboardTextScalePatch: name/production text FLD not found or unprotect failed");
 			return;
 		}
 		g_dBillboardTextScale = 0.8 * 100.0 / m_iBarPercent;
 		*reinterpret_cast<double**>(p + 2) = &g_dBillboardTextScale;
-		char szMsg[128];
-		sprintf(szMsg, "BillboardTextScalePatch: name/production node scale %.3f via FLD at 0x%p", g_dBillboardTextScale, p);
-		gDLL->logMsg("SelfMod.log", szMsg);
+		smcLog("BillboardTextScalePatch: name/production node scale %.3f via FLD at 0x%p", g_dBillboardTextScale, p);
 	}
 
 private:
@@ -1652,7 +1667,7 @@ public:
 		if (pFit == NULL || pText == NULL || pPlate == NULL
 				|| !unprotectPage(pFit + 6, 4) || !unprotectPage(pText + 2, 4) || !unprotectPage(pPlate + 2, 4))
 		{
-			gDLL->logMsg("SelfMod.log", "SignScalePatch: a sign site was not found or unprotect failed");
+			smcLog("SignScalePatch: a sign site was not found or unprotect failed");
 			return;
 		}
 		double const b = m_iBillboardPercent / 100.0;
@@ -1663,10 +1678,8 @@ public:
 		*reinterpret_cast<float**>(pFit + 6)    = &g_fSignFitWidth;
 		*reinterpret_cast<double**>(pText + 2)  = &g_dSignTextScale;
 		*reinterpret_cast<double**>(pPlate + 2) = &g_dSignPlateScale;
-		char szMsg[200];
-		sprintf(szMsg, "SignScalePatch: plate %.3f, text %.3f, fit width %.1f (billboard %d, gamefont %d percent)",
+		smcLog("SignScalePatch: plate %.3f, text %.3f, fit width %.1f (billboard %d, gamefont %d percent)",
 				g_dSignPlateScale, g_dSignTextScale, g_fSignFitWidth, m_iBillboardPercent, m_iGameFontPercent);
-		gDLL->logMsg("SelfMod.log", szMsg);
 	}
 
 private:
@@ -1710,19 +1723,17 @@ public:
 			// g_pTableCtrlVtbl is self-calibrated in the detour from the first table.
 			if (!unprotectPage(pSite, 5))
 			{
-				gDLL->logMsg("SelfMod.log", "TableRowHeightPatch: unprotectPage FAILED");
+				smcLog("TableRowHeightPatch: unprotectPage FAILED");
 				return;
 			}
 			INT32 iRel = static_cast<INT32>(
 				reinterpret_cast<byte*>(&smcSetTableRowHeights) - (pSite + 5));
 			pSite[0] = 0xE9;                                  // JMP rel32
 			*reinterpret_cast<INT32*>(pSite + 1) = iRel;
-			char szMsg[128];
-			sprintf(szMsg, "TableRowHeightPatch: applied at 0x%p", pSite);
-			gDLL->logMsg("SelfMod.log", szMsg);
+			smcLog("TableRowHeightPatch: applied at 0x%p", pSite);
 			return;
 		}
-		gDLL->logMsg("SelfMod.log", "TableRowHeightPatch: no matching variant; skipped");
+		smcLog("TableRowHeightPatch: no matching variant; skipped");
 	}
 };
 // MOD - END - RI
@@ -1762,12 +1773,10 @@ public:
 		{
 			if (pPatch[i] != aExpected[i])
 			{
-				char szMsg[256];
-				sprintf(szMsg,
+				smcLog(
 					"BuildingRenderLayerPatch: validation FAILED at byte %d"
 					" (expected 0x%02X, got 0x%02X)",
 					i, aExpected[i], pPatch[i]);
-				gDLL->logMsg("SelfMod.log", szMsg);
 				FErrorMsg("BuildingRenderLayerPatch: unexpected code layout");
 				return;
 			}
@@ -1778,7 +1787,7 @@ public:
 			VirtualAlloc(NULL, 32, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
 		if (pCave == NULL)
 		{
-			gDLL->logMsg("SelfMod.log", "BuildingRenderLayerPatch: VirtualAlloc FAILED");
+			smcLog("BuildingRenderLayerPatch: VirtualAlloc FAILED");
 			FErrorMsg("BuildingRenderLayerPatch: VirtualAlloc failed");
 			return;
 		}
@@ -1801,7 +1810,7 @@ public:
 		//	Patch original site: JMP to cave + 2 NOPs
 		if (!unprotectPage(reinterpret_cast<LPVOID>(pPatch), 7))
 		{
-			gDLL->logMsg("SelfMod.log", "BuildingRenderLayerPatch: unprotectPage FAILED");
+			smcLog("BuildingRenderLayerPatch: unprotectPage FAILED");
 			VirtualFree(pCave, 0, MEM_RELEASE);
 			return;
 		}
@@ -1811,9 +1820,7 @@ public:
 		pPatch[5] = 0x90;  // NOP
 		pPatch[6] = 0x90;  // NOP
 
-		char szMsg[128];
-		sprintf(szMsg, "BuildingRenderLayerPatch: applied; cave at 0x%p", pCave);
-		gDLL->logMsg("SelfMod.log", szMsg);
+		smcLog("BuildingRenderLayerPatch: applied; cave at 0x%p", pCave);
 	}
 };
 
@@ -1826,46 +1833,6 @@ public:
 	The civfanatics.com/threads/693581 thread reports only one occurrence of this
 	instruction in the EXE, so the two-byte validation below is sufficient, but you
 	can harden it with surrounding context bytes found via Ghidra. */
-/*	Writes a single operand byte into the EXE, unprotecting the page for the
-	write and restoring its protection on destruction (RuntimePatch dtor). The
-	plot-help width operand is located once and cached by setPlotHelpWidth();
-	this just (re)writes it, so it can be re-applied live when the BUG option
-	changes. */
-class PlotHelpWidthWrite : RuntimePatch
-{
-public:
-	PlotHelpWidthWrite(byte* pOperand, byte iVal) : m_pOperand(pOperand), m_iVal(iVal) {}
-	void apply() // override
-	{
-		if (!unprotectPage(reinterpret_cast<LPVOID>(m_pOperand), 1))
-			return;
-		*m_pOperand = m_iVal;
-	}
-private:
-	byte* m_pOperand;
-	byte m_iVal;
-};
-
-// MOD - START - RI - tooltip max width (4-byte sibling of PlotHelpWidthWrite)
-/*	Writes a 4-byte imm32 operand into the EXE (the tooltip max-width PUSH), unprotecting
-	the page for the write and restoring its protection on the RuntimePatch dtor. The
-	operand is located once and cached by setToolTipWidth(); this just (re)writes it so
-	the width can be re-applied live when the BUG option changes. */
-class ToolTipWidthWrite : RuntimePatch
-{
-public:
-	ToolTipWidthWrite(byte* pOperand, INT32 iVal) : m_pOperand(pOperand), m_iVal(iVal) {}
-	void apply() // override
-	{
-		if (!unprotectPage(reinterpret_cast<LPVOID>(m_pOperand), sizeof(INT32)))
-			return;
-		*reinterpret_cast<INT32*>(m_pOperand) = m_iVal;
-	}
-private:
-	byte* m_pOperand;
-	INT32 m_iVal;
-};
-// MOD - END - RI
 
 /*	DAT_00c8a5d0 holds the render bucket index used for city geometry.
 	Default value 0x10 (standard opaque pass). Writing 0x04 places city
@@ -1895,18 +1862,14 @@ public:
 		}
 		if (pBucket == NULL)
 		{
-			char szMsg[256];
-			sprintf(szMsg,
+			smcLog(
 				"CityBucketPatch: could not locate city bucket global"
 				" (checked 0x%08X, 0x%08X); skipping",
 				aCandidates[0], aCandidates[1]);
-			gDLL->logMsg("SelfMod.log", szMsg);
 			return;
 		}
 		*pBucket = 0x04;
-		char szMsg[128];
-		sprintf(szMsg, "CityBucketPatch: city bucket 0x10 -> 0x04 at 0x%p", pBucket);
-		gDLL->logMsg("SelfMod.log", szMsg);
+		smcLog("CityBucketPatch: city bucket 0x10 -> 0x04 at 0x%p", pBucket);
 	}
 };
 
@@ -1947,14 +1910,13 @@ public:
 		int const iVersion = detectExeVersion();
 		if (iVersion == 0)
 		{
-			gDLL->logMsg("SelfMod.log",
+			smcLog(
 				"FlagArtKeyPatch: EXE version not recognised; aborting");
 			return;
 		}
 		const DWORD* const kXrefs = (iVersion == 2 ? kXrefsV2 : kXrefsV1);
 		const DWORD* const kStrs  = (iVersion == 2 ? kStrsV2  : kStrsV1);
 
-		char szMsg[256];
 
 		for (int e = 0; e < 3; ++e)
 		{
@@ -1962,28 +1924,25 @@ public:
 
 			if (*pSite != kStrs[e])
 			{
-				sprintf(szMsg,
+				smcLog(
 					"FlagArtKeyPatch: %s validation FAILED"
 					" (expected 0x%08X at 0x%p, got 0x%08X)",
 					kNames[e], kStrs[e], pSite, *pSite);
-				gDLL->logMsg("SelfMod.log", szMsg);
 				continue;
 			}
 
 			if (!unprotectPage(reinterpret_cast<LPVOID>(pSite), sizeof(DWORD)))
 			{
-				sprintf(szMsg, "FlagArtKeyPatch: unprotectPage FAILED for %s", kNames[e]);
-				gDLL->logMsg("SelfMod.log", szMsg);
+				smcLog("FlagArtKeyPatch: unprotectPage FAILED for %s", kNames[e]);
 				continue;
 			}
 
 			*pSite = reinterpret_cast<DWORD>(kBufs[e]);
 			FlushInstructionCache(GetCurrentProcess(), pSite, sizeof(DWORD));
 
-			sprintf(szMsg,
+			smcLog(
 				"FlagArtKeyPatch: %s xref+1 at 0x%p (was 0x%08X) -> buffer 0x%p",
 				kNames[e], pSite, kStrs[e], kBufs[e]);
-			gDLL->logMsg("SelfMod.log", szMsg);
 		}
 	}
 };
@@ -2041,7 +2000,6 @@ class BridgeRouteTypePatch : public RuntimePatch
 public:
 	void apply() // override
 	{
-		char szMsg[256];
 
 		// ---- Address tables — V1 (GoG / non-Steam BtS 3.19) ----
 
@@ -2080,7 +2038,7 @@ public:
 		int const iVersion = detectExeVersion();
 		if (iVersion == 0)
 		{
-			gDLL->logMsg("SelfMod.log",
+			smcLog(
 				"BridgeRouteTypePatch: EXE version not recognised; aborting");
 			return;
 		}
@@ -2105,7 +2063,7 @@ public:
 			MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
 		if (!pCaveBlock)
 		{
-			gDLL->logMsg("SelfMod.log",
+			smcLog(
 				"BridgeRouteTypePatch: VirtualAlloc FAILED; aborting");
 			return;
 		}
@@ -2123,10 +2081,9 @@ public:
 			if (pSite[0] != 0x68 ||
 				*reinterpret_cast<DWORD*>(pSite + 1) != kPushImms[i])
 			{
-				sprintf(szMsg,
+				smcLog(
 					"BridgeRouteTypePatch: PUSH site %d at 0x%08X:"
 					" unexpected bytes; skipping", i, kPushSites[i]);
-				gDLL->logMsg("SelfMod.log", szMsg);
 				continue;
 			}
 
@@ -2147,10 +2104,9 @@ public:
 
 			if (!unprotectPage(reinterpret_cast<LPVOID>(pSite), 5))
 			{
-				sprintf(szMsg,
+				smcLog(
 					"BridgeRouteTypePatch: unprotectPage FAILED for PUSH site %d"
 					" at 0x%08X", i, kPushSites[i]);
-				gDLL->logMsg("SelfMod.log", szMsg);
 				continue;
 			}
 			pSite[0] = 0xE9;
@@ -2158,15 +2114,13 @@ public:
 				reinterpret_cast<DWORD>(pCave) - (kPushSites[i] + 5));
 			FlushInstructionCache(GetCurrentProcess(), pSite, 5);
 
-			sprintf(szMsg,
+			smcLog(
 				"BridgeRouteTypePatch: PUSH cave %d at 0x%p, patch 0x%08X,"
 				" return 0x%08X", i, pCave, kPushSites[i], uiRetPush);
-			gDLL->logMsg("SelfMod.log", szMsg);
 			iPushPatched++;
 		}
-		sprintf(szMsg, "BridgeRouteTypePatch: installed %d/4 PUSH caves in FUN_005f89a0",
+		smcLog("BridgeRouteTypePatch: installed %d/4 PUSH caves in FUN_005f89a0",
 				iPushPatched);
-		gDLL->logMsg("SelfMod.log", szMsg);
 
 		// ================================================================
 		// Part 2 — g_pBridgeArtKey update caves in FUN_005f8ef0
@@ -2203,10 +2157,9 @@ public:
 
 			if (!matchBytes(pPatch, pExpected, NULL, iDisplace))
 			{
-				sprintf(szMsg,
+				smcLog(
 					"BridgeRouteTypePatch: EF cave %d at 0x%08X:"
 					" validation FAILED; skipping", i, kEfPatch[i]);
-				gDLL->logMsg("SelfMod.log", szMsg);
 				continue;
 			}
 
@@ -2235,10 +2188,9 @@ public:
 
 			if (!unprotectPage(reinterpret_cast<LPVOID>(pPatch), iDisplace))
 			{
-				sprintf(szMsg,
+				smcLog(
 					"BridgeRouteTypePatch: unprotectPage FAILED for EF cave %d"
 					" at 0x%08X", i, kEfPatch[i]);
-				gDLL->logMsg("SelfMod.log", szMsg);
 				continue;
 			}
 			INT32 iRel = static_cast<INT32>(
@@ -2249,16 +2201,14 @@ public:
 				pPatch[j] = 0x90;
 			FlushInstructionCache(GetCurrentProcess(), pPatch, iDisplace);
 
-			sprintf(szMsg,
+			smcLog(
 				"BridgeRouteTypePatch: EF cave %d at 0x%p, patch 0x%08X"
 				" (%d bytes), return 0x%08X",
 				i, pCave, kEfPatch[i], iDisplace, kEfReturn[i]);
-			gDLL->logMsg("SelfMod.log", szMsg);
 			iEfPatched++;
 		}
-		sprintf(szMsg, "BridgeRouteTypePatch: installed %d/4 caves in FUN_005f8ef0",
+		smcLog("BridgeRouteTypePatch: installed %d/4 caves in FUN_005f8ef0",
 				iEfPatched);
-		gDLL->logMsg("SelfMod.log", szMsg);
 
 		// MOD - START - RI - Bridge art rebuild
 		// ================================================================
@@ -2300,16 +2250,15 @@ public:
 		if (!matchBytes(pMatch, kMatchBytes, NULL, 8) ||
 			!matchBytes(pTag, kTagBytes, NULL, 5))
 		{
-			sprintf(szMsg,
+			smcLog(
 				"BridgeRouteTypePatch: art-key sites 0x%08X/0x%08X validation FAILED;"
 				" skipping part 3", kMatchSite[iV], kTagSite[iV]);
-			gDLL->logMsg("SelfMod.log", szMsg);
 			return;
 		}
 		if (!unprotectPage(reinterpret_cast<LPVOID>(pMatch), 8) ||
 			!unprotectPage(reinterpret_cast<LPVOID>(pTag), 5))
 		{
-			gDLL->logMsg("SelfMod.log",
+			smcLog(
 				"BridgeRouteTypePatch: unprotectPage FAILED for art-key sites;"
 				" skipping part 3");
 			return;
@@ -2390,11 +2339,10 @@ public:
 			pMatch[j] = 0x90;
 		FlushInstructionCache(GetCurrentProcess(), pMatch, 8);
 
-		sprintf(szMsg,
+		smcLog(
 			"BridgeRouteTypePatch: art-key match cave at 0x%p (patch 0x%08X),"
 			" tag cave at 0x%p (patch 0x%08X)",
 			pMatchCave, kMatchSite[iV], pTagCave, kTagSite[iV]);
-		gDLL->logMsg("SelfMod.log", szMsg);
 		// MOD - END - RI - Bridge art rebuild
 	}
 };
@@ -2463,12 +2411,10 @@ void Civ4BeyondSwordMods::setPlotHelpWidth(int iCharUnits)
 	}
 	if (*m_pPlotHelpWidthOperand == iNewVal)
 		return;
-	PlotHelpWidthWrite patch(m_pPlotHelpWidthOperand, iNewVal);
-	patch.apply();
-	char szMsg[128];
-	sprintf(szMsg, "setPlotHelpWidth: operand -> 0x%02X at 0x%p",
+	if (!smcWriteValue<byte>(m_pPlotHelpWidthOperand, iNewVal))
+		return;
+	smcLog("setPlotHelpWidth: operand -> 0x%02X at 0x%p",
 			iNewVal, m_pPlotHelpWidthOperand);
-	gDLL->logMsg("SelfMod.log", szMsg);
 }
 
 
@@ -2513,7 +2459,7 @@ void Civ4BeyondSwordMods::setPopupXMargin(int iMarginPx)
 		}
 		if (m_pPopupXMarginOperand == NULL)
 		{
-			gDLL->logMsg("SelfMod.log",
+			smcLog(
 				"setPopupXMargin: could not locate SUB EAX,0x14 site (unknown EXE?); skipped");
 			return;
 		}
@@ -2528,48 +2474,28 @@ void Civ4BeyondSwordMods::setPopupXMargin(int iMarginPx)
 		if (pSub[0] == 0x83 && pSub[1] == 0xE8 && pSub[2] == 0x14 &&
 			pSub[3] == 0x50 && pSub[4] == 0x8B && pSub[5] == 0xF5)
 		{
-			byte* pCave = reinterpret_cast<byte*>(
-				VirtualAlloc(NULL, 32, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
-			// unprotectPage is a RuntimePatch member; setPopupXMargin isn't one, so VirtualProtect directly.
-			DWORD dwOldProtect = 0;
-			if (pCave != NULL &&
-				VirtualProtect(reinterpret_cast<LPVOID>(pSub), 6, PAGE_EXECUTE_READWRITE, &dwOldProtect) != 0)
+			// MOD - RI - SelfMod shared primitives
+			SmcCave cave(32);
+			cave.op(0x2B, 0x05).imm32(reinterpret_cast<DWORD>(&g_iPopupXMargin))	// SUB EAX,[g_iPopupXMargin]
+				.op(0x50)	// PUSH EAX (displaced)
+				.op(0x8B, 0xF5)	// MOV ESI,EBP (displaced)
+				.jmp(pSub + 6);	// JMP rel32 (return to the CALL)
+			if (cave.install(pSub, 6))	// JMP rel32 to the cave, 6th byte padded with a NOP
 			{
-				int ic = 0;
-				pCave[ic++] = 0x2B; pCave[ic++] = 0x05;                 // SUB EAX, [imm32]
-				*reinterpret_cast<DWORD*>(pCave + ic) =
-					reinterpret_cast<DWORD>(&g_iPopupXMargin); ic += 4;
-				pCave[ic++] = 0x50;                                     // PUSH EAX (displaced)
-				pCave[ic++] = 0x8B; pCave[ic++] = 0xF5;                 // MOV ESI,EBP (displaced)
-				pCave[ic++] = 0xE9;                                     // JMP rel32 (return)
-				*reinterpret_cast<INT32*>(pCave + ic) =
-					static_cast<INT32>((pSub + 6) - (pCave + ic + 4)); ic += 4;
-				// Install JMP rel32 to the cave at the SUB site, pad the 6th byte with a NOP.
-				INT32 const iRel = static_cast<INT32>(pCave - (pSub + 5));
-				pSub[0] = 0xE9;
-				*reinterpret_cast<INT32*>(pSub + 1) = iRel;
-				pSub[5] = 0x90; // NOP
-				DWORD dwTmp = 0;
-				VirtualProtect(reinterpret_cast<LPVOID>(pSub), 6, dwOldProtect, &dwTmp); // restore
 				m_bPopupMarginCavePatched = true;
-				char szMsg[160];
-				sprintf(szMsg, "setPopupXMargin: imm32 cave installed (site 0x%p, cave 0x%p, &margin 0x%p)",
-						pSub, pCave, &g_iPopupXMargin);
-				gDLL->logMsg("SelfMod.log", szMsg);
+				smcLog("setPopupXMargin: imm32 cave installed (site 0x%p, cave 0x%p, &margin 0x%p)",
+						pSub, cave.base(), &g_iPopupXMargin);
 			}
 			else
 			{
 				m_bPopupMarginCaveFailed = true;
-				if (pCave != NULL)
-					VirtualFree(pCave, 0, MEM_RELEASE);
-				gDLL->logMsg("SelfMod.log",
-					"setPopupXMargin: cave alloc/VirtualProtect FAILED; using imm8 fallback (cap 127)");
+				smcLog("setPopupXMargin: cave alloc/VirtualProtect FAILED; using imm8 fallback (cap 127)");
 			}
 		}
 		else
 		{
 			m_bPopupMarginCaveFailed = true;
-			gDLL->logMsg("SelfMod.log",
+			smcLog(
 				"setPopupXMargin: displaced-bytes validation FAILED; using imm8 fallback (cap 127)");
 		}
 	}
@@ -2580,9 +2506,7 @@ void Civ4BeyondSwordMods::setPopupXMargin(int iMarginPx)
 		if (g_iPopupXMargin != iVal)
 		{
 			g_iPopupXMargin = iVal;
-			char szMsg[128];
-			sprintf(szMsg, "setPopupXMargin: g_iPopupXMargin -> %dpx (imm32 cave)", static_cast<int>(iVal));
-			gDLL->logMsg("SelfMod.log", szMsg);
+			smcLog("setPopupXMargin: g_iPopupXMargin -> %dpx (imm32 cave)", static_cast<int>(iVal));
 		}
 		return;
 	}
@@ -2590,12 +2514,10 @@ void Civ4BeyondSwordMods::setPopupXMargin(int iMarginPx)
 	byte const iNewVal = static_cast<byte>(std::max(20, std::min(iMarginPx, 127)));
 	if (*m_pPopupXMarginOperand == iNewVal)
 		return;
-	PlotHelpWidthWrite patch(m_pPopupXMarginOperand, iNewVal);
-	patch.apply();
-	char szMsg[128];
-	sprintf(szMsg, "setPopupXMargin: operand -> 0x%02X (%dpx) [imm8 fallback] at 0x%p",
+	if (!smcWriteValue<byte>(m_pPopupXMarginOperand, iNewVal))
+		return;
+	smcLog("setPopupXMargin: operand -> 0x%02X (%dpx) [imm8 fallback] at 0x%p",
 			iNewVal, iNewVal, m_pPopupXMarginOperand);
-	gDLL->logMsg("SelfMod.log", szMsg);
 }
 // MOD - END - RI
 
@@ -2609,7 +2531,7 @@ void Civ4BeyondSwordMods::setPopupXMargin(int iMarginPx)
 	the header-to-body gap. We rewrite the single '4' digit in that template per UI font:
 	XL -> '3' (Size3, 26px), else '4' (identity). This is isolated to popup headers - other
 	<font=4> markup elsewhere (e.g. Foreign Advisor headings) is untouched. Same-length
-	1-byte write (reuses PlotHelpWidthWrite); located once + cached; re-applied live via
+	1-byte write (smcWriteValue); located once + cached; re-applied live via
 	refreshPlotHelp() like the plot-help/tooltip/popup-margin patches. */
 void Civ4BeyondSwordMods::setPopupHeaderFont(int iAsciiDigit)
 {
@@ -2625,38 +2547,25 @@ void Civ4BeyondSwordMods::setPopupHeaderFont(int iAsciiDigit)
 			0x3C,0x00, 0x66,0x00, 0x6F,0x00, 0x6E,0x00, 0x74,0x00, 0x3D,0x00, 0x34,0x00, 0x3E,0x00,
 			0x25,0x00, 0x73,0x00, 0x3C,0x00, 0x2F,0x00, 0x66,0x00, 0x6F,0x00, 0x6E,0x00, 0x74,0x00,
 			0x3E,0x00 };
-		int const n = ARRAYSIZE(aPattern);
 		int const iDigitOffset = 12;
-		byte* const pV1 = reinterpret_cast<byte*>(0x00CA3054);
-		byte* pStr = NULL;
-		if (isReadableMem(pV1, n) && matchBytes(pV1, aPattern, NULL, n))
-			pStr = pV1;
-		else
-		{
-			/*	Unknown/V2 variant: .rdata UI strings shift by build-specific amounts, so
-				scan a window around the V1 address for the exact template. */
-			int const iRange = 256 * 1024;
-			byte* const pStart = std::max(reinterpret_cast<byte*>(0x00800000), pV1 - iRange);
-			byte* const pEnd = pV1 + iRange;
-			if (isReadableMem(pStart, static_cast<SIZE_T>(pEnd - pStart)))
-				pStr = findBytes(pStart, pEnd, aPattern, NULL, n);
-		}
+		/*	Only the V1 address is known. .rdata UI strings shift by build-specific amounts,
+			so another variant is found by scanning a window around it for the exact template. */
+		static DWORD const aSites[] = { 0x00CA3054 };
+		byte* const pStr = smcLocate(aPattern, NULL, ARRAYSIZE(aPattern),
+				aSites, ARRAYSIZE(aSites), 256 * 1024); // MOD - RI - SelfMod shared primitives
 		if (pStr == NULL)
 		{
-			gDLL->logMsg("SelfMod.log",
-				"setPopupHeaderFont: could not locate the <font=4>%s</font> popup-header template; skipped");
+			smcLog("%s", "setPopupHeaderFont: could not locate the <font=4>%s</font> popup-header template; skipped");
 			return;
 		}
 		m_pPopupHeaderFontOperand = pStr + iDigitOffset;
 	}
 	if (*m_pPopupHeaderFontOperand == iNewVal)
 		return;
-	PlotHelpWidthWrite patch(m_pPopupHeaderFontOperand, iNewVal);
-	patch.apply();
-	char szMsg[128];
-	sprintf(szMsg, "setPopupHeaderFont: template digit -> '%c' at 0x%p",
+	if (!smcWriteValue<byte>(m_pPopupHeaderFontOperand, iNewVal))
+		return;
+	smcLog("setPopupHeaderFont: template digit -> '%c' at 0x%p",
 			static_cast<char>(iNewVal), m_pPopupHeaderFontOperand);
-	gDLL->logMsg("SelfMod.log", szMsg);
 }
 // MOD - END - RI
 
@@ -2685,39 +2594,23 @@ void Civ4BeyondSwordMods::setPopupContentReserve(int iPx)
 		// MOV EAX,0xC8 ; ADD [EBP-8],EAX ; ADD [EBP-4],EAX  -- the +200 content reserve.
 		static byte const aPattern[] = {
 			0xB8, 0xC8, 0x00, 0x00, 0x00, 0x01, 0x45, 0xF8, 0x01, 0x45, 0xFC };
-		int const n = ARRAYSIZE(aPattern);
-		byte* const pV1 = reinterpret_cast<byte*>(0x007C4AAE); // GoG/non-Steam
-		byte* const pV2 = reinterpret_cast<byte*>(0x007C40A9); // Steam
-		byte* pSite = NULL;
-		if (isReadableMem(pV1, n) && matchBytes(pV1, aPattern, NULL, n))
-			pSite = pV1;
-		else if (isReadableMem(pV2, n) && matchBytes(pV2, aPattern, NULL, n))
-			pSite = pV2;
-		else
-		{
-			// Unknown variant: scan a window around the V1 site for the exact run.
-			int const iRange = 64 * 1024;
-			byte* const pStart = std::max(reinterpret_cast<byte*>(0x00401000), pV1 - iRange);
-			byte* const pEnd = pV1 + iRange;
-			if (isReadableMem(pStart, static_cast<SIZE_T>(pEnd - pStart)))
-				pSite = findBytes(pStart, pEnd, aPattern, NULL, n);
-		}
+		// V1 GoG/non-Steam, V2 Steam; an unknown variant is scanned for around the V1 site.
+		static DWORD const aSites[] = { 0x007C4AAE, 0x007C40A9 };
+		byte* const pSite = smcLocate(aPattern, NULL, ARRAYSIZE(aPattern),
+				aSites, ARRAYSIZE(aSites), 64 * 1024); // MOD - RI - SelfMod shared primitives
 		if (pSite == NULL)
 		{
-			gDLL->logMsg("SelfMod.log",
-				"setPopupContentReserve: could not locate the +200 popup content-reserve site; skipped");
+			smcLog("setPopupContentReserve: could not locate the +200 popup content-reserve site; skipped");
 			return;
 		}
 		m_pPopupContentReserveOperand = pSite + 1; // the 0xC8 immediate byte of MOV EAX,0xC8
 	}
 	if (*m_pPopupContentReserveOperand == iNewVal)
 		return;
-	PlotHelpWidthWrite patch(m_pPopupContentReserveOperand, iNewVal);
-	patch.apply();
-	char szMsg[128];
-	sprintf(szMsg, "setPopupContentReserve: reserve -> %dpx at 0x%p",
+	if (!smcWriteValue<byte>(m_pPopupContentReserveOperand, iNewVal))
+		return;
+	smcLog("setPopupContentReserve: reserve -> %dpx at 0x%p",
 			iNewVal, m_pPopupContentReserveOperand);
-	gDLL->logMsg("SelfMod.log", szMsg);
 }
 // MOD - END - RI
 
@@ -2765,7 +2658,7 @@ void Civ4BeyondSwordMods::setPopupHeaderWrap(int iWidthPx)
 	if (pSite == NULL)
 	{
 		m_bPopupHeaderWrapCaveFailed = true;
-		gDLL->logMsg("SelfMod.log", "setPopupHeaderWrap: site mismatch (unknown EXE?); skipped");
+		smcLog("setPopupHeaderWrap: site mismatch (unknown EXE?); skipped");
 		return;
 	}
 	byte* pCave = reinterpret_cast<byte*>(
@@ -2776,7 +2669,7 @@ void Civ4BeyondSwordMods::setPopupHeaderWrap(int iWidthPx)
 		if (pCave != NULL)
 			VirtualFree(pCave, 0, MEM_RELEASE);
 		m_bPopupHeaderWrapCaveFailed = true;
-		gDLL->logMsg("SelfMod.log", "setPopupHeaderWrap: alloc/protect FAILED");
+		smcLog("setPopupHeaderWrap: alloc/protect FAILED");
 		return;
 	}
 	int ic = 0;
@@ -2814,10 +2707,8 @@ void Civ4BeyondSwordMods::setPopupHeaderWrap(int iWidthPx)
 	VirtualProtect(reinterpret_cast<LPVOID>(pSite), 7, dwOld, &dwTmp);
 	FlushInstructionCache(GetCurrentProcess(), pSite, 7);
 	m_bPopupHeaderWrapCavePatched = true;
-	char szMsg[160];
-	sprintf(szMsg, "setPopupHeaderWrap: cave at 0x%p, site 0x%p, labelVtable 0x%08X, g_iPopupHeaderWrapW=%d",
+	smcLog("setPopupHeaderWrap: cave at 0x%p, site 0x%p, labelVtable 0x%08X, g_iPopupHeaderWrapW=%d",
 			pCave, pSite, dwLabelVtable, (int)g_iPopupHeaderWrapW);
-	gDLL->logMsg("SelfMod.log", szMsg);
 }
 // MOD - END - RI
 
@@ -2867,7 +2758,7 @@ void Civ4BeyondSwordMods::setSetupScreenSize(int iWidth, int iHeight)
 		}
 		if (m_pSetupSizeWidthOperand == NULL)
 		{
-			gDLL->logMsg("SelfMod.log",
+			smcLog(
 				"setSetupScreenSize: could not locate getSize (unknown EXE?); skipped");
 			return;
 		}
@@ -2876,17 +2767,13 @@ void Civ4BeyondSwordMods::setSetupScreenSize(int iWidth, int iHeight)
 	byte* const pH = m_pSetupSizeWidthOperand + 7;
 	if (*reinterpret_cast<INT32*>(pW) != iW)
 	{
-		ToolTipWidthWrite patchW(pW, iW);
-		patchW.apply();
+		smcWriteValue<INT32>(pW, iW);
 	}
 	if (*reinterpret_cast<INT32*>(pH) != iH)
 	{
-		ToolTipWidthWrite patchH(pH, iH);
-		patchH.apply();
+		smcWriteValue<INT32>(pH, iH);
 	}
-	char szMsg[160];
-	sprintf(szMsg, "setSetupScreenSize: %dx%d at 0x%p", (int)iW, (int)iH, pW);
-	gDLL->logMsg("SelfMod.log", szMsg);
+	smcLog("setSetupScreenSize: %dx%d at 0x%p", (int)iW, (int)iH, pW);
 }
 
 /*	Reads the baked body-font point size from Civ4Theme_Common_Active.thm and maps it
@@ -3296,10 +3183,9 @@ static bool locateDiploSites()
 	byte* pTextEnd;
 	if (!getTextSection(pTextStart, pTextEnd))
 	{
-		gDLL->logMsg("SelfMod.log", "locateDiploSites: no .text section; skipped");
+		smcLog("locateDiploSites: no .text section; skipped");
 		return false;
 	}
-	char szMsg[200];
 	/*	The portrait's own width and height. Located up front because it decides how the
 		frame around it is treated: with it, frame and portrait grow together; without
 		it, the frame holds its stock width. Optional -- a variant whose register
@@ -3321,9 +3207,8 @@ static bool locateDiploSites()
 		}
 		if (iSizeHits != 1)
 		{
-			sprintf(szMsg, "locateDiploSites: portrait size matched %d times, expected 1; "
+			smcLog("locateDiploSites: portrait size matched %d times, expected 1; "
 					"frame will hold its stock width", iSizeHits);
-			gDLL->logMsg("SelfMod.log", szMsg);
 			pPortraitSize = NULL;
 		}
 	}
@@ -3370,9 +3255,8 @@ static bool locateDiploSites()
 				!addDiploSite(pLo, pHi, DIPLO_XOFF, aSites) ||
 				!addDiploSite(pLo, pHi, DIPLO_YOFF, aSites))
 			{
-				sprintf(szMsg, "locateDiploSites: panel %dx%d at 0x%p incomplete; aborted",
+				smcLog("locateDiploSites: panel %dx%d at 0x%p incomplete; aborted",
 						(int)aPanels[i].iW, (int)aPanels[i].iH, p);
-				gDLL->logMsg("SelfMod.log", szMsg);
 				return false;
 			}
 			/*	Is this the SP MidCentre, i.e. the portrait's frame? Then it does not
@@ -3409,9 +3293,8 @@ static bool locateDiploSites()
 		}
 		if (iHits != iHitsPerPanel)
 		{
-			sprintf(szMsg, "locateDiploSites: panel %dx%d matched %d times, expected %d; aborted",
+			smcLog("locateDiploSites: panel %dx%d matched %d times, expected %d; aborted",
 					(int)aPanels[i].iW, (int)aPanels[i].iH, iHits, iHitsPerPanel);
-			gDLL->logMsg("SelfMod.log", szMsg);
 			return false;
 		}
 	}
@@ -3441,10 +3324,9 @@ static bool locateDiploSites()
 		}
 		else
 		{
-			sprintf(szMsg, "locateDiploSites: header icons matched %d times, expected %d; "
+			smcLog("locateDiploSites: header icons matched %d times, expected %d; "
 					"icons left at %d", (int)aIcons.size(), kDiploIconSites,
 					(int)kDiploIconStock);
-			gDLL->logMsg("SelfMod.log", szMsg);
 		}
 	}
 	g_aDiploSites = aSites;
@@ -3521,7 +3403,6 @@ void Civ4BeyondSwordMods::patchDiploScreenSize()
 	/*	Compute every new value before writing any of them: an imm8 offset that no longer
 		fits would otherwise leave the layout half-scaled. */
 	std::vector<INT32> aNew(g_aDiploSites.size());
-	char szMsg[200];
 	for (size_t i = 0; i < g_aDiploSites.size(); i++)
 	{
 		DiploSite const& kSite = g_aDiploSites[i];
@@ -3551,9 +3432,8 @@ void Civ4BeyondSwordMods::patchDiploScreenSize()
 		}
 		if (kSite.iSize == 1 && (aNew[i] < -128 || aNew[i] > 127))
 		{
-			sprintf(szMsg, "patchDiploScreenSize: %d overflows imm8 at 0x%p; skipped",
+			smcLog("patchDiploScreenSize: %d overflows imm8 at 0x%p; skipped",
 					(int)aNew[i], kSite.pOperand);
-			gDLL->logMsg("SelfMod.log", szMsg);
 			return;
 		}
 	}
@@ -3564,15 +3444,13 @@ void Civ4BeyondSwordMods::patchDiploScreenSize()
 		{
 			if (*reinterpret_cast<signed char*>(kSite.pOperand) == (signed char)aNew[i])
 				continue;
-			PlotHelpWidthWrite patch(kSite.pOperand, static_cast<byte>(aNew[i]));
-			patch.apply();
+			smcWriteValue<byte>(kSite.pOperand, static_cast<byte>(aNew[i]));
 		}
 		else
 		{
 			if (*reinterpret_cast<INT32*>(kSite.pOperand) == aNew[i])
 				continue;
-			ToolTipWidthWrite patch(kSite.pOperand, aNew[i]);
-			patch.apply();
+			smcWriteValue<INT32>(kSite.pOperand, aNew[i]);
 		}
 	}
 }
@@ -3606,7 +3484,7 @@ public:
 		int const iVersion = detectExeVersion();
 		if (iVersion == 0)
 		{
-			gDLL->logMsg("SelfMod.log", "WorldPickerSizePatch: EXE version not recognised; skipped");
+			smcLog("WorldPickerSizePatch: EXE version not recognised; skipped");
 			return;
 		}
 		DWORD const uiEntry = (iVersion == 2) ? 0x004D2FE0u : 0x004D2B90u;
@@ -3617,14 +3495,14 @@ public:
 			pEntry[0] != 0x6A || pEntry[1] != 0xFF ||
 			pEntry[2] != 0x68 || *reinterpret_cast<DWORD*>(pEntry + 3) != uiImm)
 		{
-			gDLL->logMsg("SelfMod.log", "WorldPickerSizePatch: entry bytes unexpected; skipped");
+			smcLog("WorldPickerSizePatch: entry bytes unexpected; skipped");
 			return;
 		}
 		byte* const pCave = reinterpret_cast<byte*>(VirtualAlloc(
 			NULL, 64, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
 		if (pCave == NULL)
 		{
-			gDLL->logMsg("SelfMod.log", "WorldPickerSizePatch: VirtualAlloc FAILED; skipped");
+			smcLog("WorldPickerSizePatch: VirtualAlloc FAILED; skipped");
 			return;
 		}
 		int ic = 0;
@@ -3646,7 +3524,7 @@ public:
 		FAssert(ic <= 64);
 		if (!unprotectPage(reinterpret_cast<LPVOID>(pEntry), 7))
 		{
-			gDLL->logMsg("SelfMod.log", "WorldPickerSizePatch: unprotectPage FAILED; skipped");
+			smcLog("WorldPickerSizePatch: unprotectPage FAILED; skipped");
 			return;
 		}
 		pEntry[0] = 0xE9;                                                                 // JMP rel32 -> cave
@@ -3654,10 +3532,8 @@ public:
 			reinterpret_cast<DWORD>(pCave) - (uiEntry + 5));
 		pEntry[5] = 0x90; pEntry[6] = 0x90;                                              // NOP pad (7 - 5)
 		FlushInstructionCache(GetCurrentProcess(), pEntry, 7);
-		char szMsg[160];
-		sprintf(szMsg, "WorldPickerSizePatch: hooked 0x%08X -> cave 0x%p (num=%d/256)",
+		smcLog("WorldPickerSizePatch: hooked 0x%08X -> cave 0x%p (num=%d/256)",
 				uiEntry, pCave, (int)g_iWorldPickerSizeNum);
-		gDLL->logMsg("SelfMod.log", szMsg);
 	}
 };
 
@@ -3719,7 +3595,7 @@ public:
 		int const iProbe = pIFace->getSymbolID(HAPPY_CHAR);
 		if (iProbe <= 0xFF)
 		{
-			gDLL->logMsg("SelfMod.log", "MessageBulletPatch: getSymbolID probe out of range; skipped");
+			smcLog("MessageBulletPatch: getSymbolID probe out of range; skipped");
 			return;
 		}
 		int const iBullet = pIFace->getSymbolID(BULLET_CHAR);
@@ -3731,14 +3607,14 @@ public:
 		void** const vt = *reinterpret_cast<void***>(pIFace);
 		if (!isReadableMem(vt + kIFaceGetSymbolIDSlot, sizeof(void*)))
 		{
-			gDLL->logMsg("SelfMod.log", "MessageBulletPatch: vtable slot unreadable; skipped");
+			smcLog("MessageBulletPatch: vtable slot unreadable; skipped");
 			return;
 		}
 		byte* const pFn = reinterpret_cast<byte*>(vt[kIFaceGetSymbolIDSlot]);
 		// getSymbolID entry: PUSH ESI (0x56) ; CALL rel32 (0xE8 ..) to the table-owner getter.
 		if (!isReadableMem(pFn, 6) || pFn[0] != 0x56 || pFn[1] != 0xE8)
 		{
-			gDLL->logMsg("SelfMod.log", "MessageBulletPatch: getSymbolID prologue unexpected; skipped");
+			smcLog("MessageBulletPatch: getSymbolID prologue unexpected; skipped");
 			return;
 		}
 		// Absolute target of that CALL (E8 at pFn+1; its next instr is at pFn+6) = FUN_00411d50.
@@ -3746,49 +3622,45 @@ public:
 			+ *reinterpret_cast<INT32*>(pFn + 2);
 		if (!isReadableMem(reinterpret_cast<void*>(uiOwnerGetter), 1))
 		{
-			gDLL->logMsg("SelfMod.log", "MessageBulletPatch: table-owner getter unreadable; skipped");
+			smcLog("MessageBulletPatch: table-owner getter unreadable; skipped");
 			return;
 		}
 		// Walk P -> S=*(P+0x138) -> table=*(S+4) -> &table[BULLET_CHAR].
 		DWORD const uiP = reinterpret_cast<GetSymbolTableOwnerFn>(uiOwnerGetter)();
 		if (!isReadableMem(reinterpret_cast<void*>(uiP + 0x138), 4))
 		{
-			gDLL->logMsg("SelfMod.log", "MessageBulletPatch: P+0x138 unreadable; skipped");
+			smcLog("MessageBulletPatch: P+0x138 unreadable; skipped");
 			return;
 		}
 		DWORD const uiS = *reinterpret_cast<DWORD*>(uiP + 0x138);
 		if (!isReadableMem(reinterpret_cast<void*>(uiS + 4), 4))
 		{
-			gDLL->logMsg("SelfMod.log", "MessageBulletPatch: S+4 unreadable; skipped");
+			smcLog("MessageBulletPatch: S+4 unreadable; skipped");
 			return;
 		}
 		DWORD const uiTable = *reinterpret_cast<DWORD*>(uiS + 4);
 		DWORD* const pEntry = reinterpret_cast<DWORD*>(uiTable + BULLET_CHAR * 4);
 		if (!isReadableMem(pEntry, 4))
 		{
-			gDLL->logMsg("SelfMod.log", "MessageBulletPatch: table[BULLET] unreadable; skipped");
+			smcLog("MessageBulletPatch: table[BULLET] unreadable; skipped");
 			return;
 		}
 		if (static_cast<int>(*pEntry) != iBullet)
 		{
-			char szBad[160];
-			sprintf(szBad, "MessageBulletPatch: table[BULLET]=%d != getSymbolID=%d (bad chain); skipped",
+			smcLog("MessageBulletPatch: table[BULLET]=%d != getSymbolID=%d (bad chain); skipped",
 					(int)*pEntry, iBullet);
-			gDLL->logMsg("SelfMod.log", szBad);
 			return;
 		}
 		if (!unprotectPage(pEntry, 4))
 		{
-			gDLL->logMsg("SelfMod.log", "MessageBulletPatch: unprotectPage FAILED; skipped");
+			smcLog("MessageBulletPatch: unprotectPage FAILED; skipped");
 			return;
 		}
 		*pEntry = 0x95; // CP1252 bullet, normal text path / normal line height
 		FlushInstructionCache(GetCurrentProcess(), pEntry, 4);
 		m_bInstalled = true;
-		char szMsg[192];
-		sprintf(szMsg, "MessageBulletPatch: symbol-table[BULLET_CHAR] 0x%p: %d -> 0x95 (probe=%d)",
+		smcLog("MessageBulletPatch: symbol-table[BULLET_CHAR] 0x%p: %d -> 0x95 (probe=%d)",
 				(void*)pEntry, iBullet, iProbe);
-		gDLL->logMsg("SelfMod.log", szMsg);
 	}
 };
 
@@ -3976,9 +3848,7 @@ static int cityBillboardModelPercent(int iFont)
 		iPercent = GC.getDefineINT(aszScale[iFont]);
 	if (iPercent <= 0)
 		iPercent = 100;
-	char szMsg[128];
-	sprintf(szMsg, "cityBillboardModelPercent: City Billboard Size option %d -> model %d percent", iOption, iPercent);
-	gDLL->logMsg("SelfMod.log", szMsg);
+	smcLog("cityBillboardModelPercent: City Billboard Size option %d -> model %d percent", iOption, iPercent);
 	return iPercent;
 }
 // MOD - END - RI - City Billboard Size option
@@ -4074,9 +3944,7 @@ void Civ4BeyondSwordMods::patchCityBillboardWidth()
 		iModelPercent = (iModelPercent * iBarPercent + 50) / 100;
 		BillboardTextScalePatch textPatch(iBarPercent);
 		textPatch.apply();
-		char szBarMsg[160];
-		sprintf(szBarMsg, "patchCityBillboardWidth: gamefont billboards, bar %d percent -> model %d percent", iBarPercent, iModelPercent);
-		gDLL->logMsg("SelfMod.log", szBarMsg);
+		smcLog("patchCityBillboardWidth: gamefont billboards, bar %d percent -> model %d percent", iBarPercent, iModelPercent);
 	}
 	// MOD - END - RI - Gamefont billboard bar scale
 	// MOD - START - RI - City Billboard font: draw the name/production text in the theme bold size closest to
@@ -4106,10 +3974,8 @@ void Civ4BeyondSwordMods::patchCityBillboardWidth()
 		szUseKey = szFontKey;
 		iTexPercent = (iBestPx * 100 + 12) / 24;
 	}
-	char szMsg[160];
-	sprintf(szMsg, "patchCityBillboardWidth: target %d px, chose Size%d_Bold (%d px), texture %d percent",
+	smcLog("patchCityBillboardWidth: target %d px, chose Size%d_Bold (%d px), texture %d percent",
 			iTargetPx, iBestSize, iBestPx, iTexPercent);
-	gDLL->logMsg("SelfMod.log", szMsg);
 	// MOD - END - RI - City Billboard font
 	CityBillboardWidthPatch patch(iTexPercent, iModelPercent, szUseKey); // texture: chosen font size; model: size option
 	patch.apply();
@@ -4124,9 +3990,7 @@ void Civ4BeyondSwordMods::applyGameFontSizePaths()
 {
 	static char const* const aszSuffix[4] = { "_Small", "", "_Large", "_XL" }; // readActiveThemeFontIndex order
 	int const iFont = readActiveThemeFontIndex();
-	char szMsg[256];
-	sprintf(szMsg, "applyGameFontSizePaths: called, font index %d", iFont);
-	gDLL->logMsg("SelfMod.log", szMsg);
+	smcLog("applyGameFontSizePaths: called, font index %d", iFont);
 	if (aszSuffix[iFont][0] != '\0')
 	{
 		static char const* const aszKeys[2] = { "FONTS_GAMEFONT", "FONTS_SMALLFONT" };
@@ -4141,8 +4005,7 @@ void Civ4BeyondSwordMods::applyGameFontSizePaths()
 				continue;
 			szPath.insert(iDot, aszSuffix[iFont]); // -> res/Fonts/GameFont_XL.tga
 			pInfo->setPath(szPath.c_str());
-			sprintf(szMsg, "applyGameFontSizePaths: %s -> %s", aszKeys[i], szPath.c_str());
-			gDLL->logMsg("SelfMod.log", szMsg);
+			smcLog("applyGameFontSizePaths: %s -> %s", aszKeys[i], szPath.c_str());
 		}
 	}
 	// MOD - START - RI - Per-font-size GameFont metrics: scale the EXE's fixed gamefont metrics with the files.
@@ -4152,8 +4015,7 @@ void Civ4BeyondSwordMods::applyGameFontSizePaths()
 	static char const* const aszScale[4] = { "GAMEFONT_SCALE_PERCENT_SMALL", "", "GAMEFONT_SCALE_PERCENT_LARGE", "GAMEFONT_SCALE_PERCENT_XL" };
 	static int const aiFallback[4] = { 78, 100, 122, 144 };
 	int iPercent = (aszScale[iFont][0] != '\0') ? GC.getDefineINT(aszScale[iFont]) : 100;
-	sprintf(szMsg, "applyGameFontSizePaths: %s = %d%s", aszScale[iFont], iPercent, iPercent > 0 ? "" : " (not loaded, using fallback)");
-	gDLL->logMsg("SelfMod.log", szMsg);
+	smcLog("applyGameFontSizePaths: %s = %d%s", aszScale[iFont], iPercent, iPercent > 0 ? "" : " (not loaded, using fallback)");
 	if (iPercent <= 0)
 		iPercent = aiFallback[iFont];
 	if (aszSuffix[iFont][0] != '\0')
@@ -4210,19 +4072,17 @@ void Civ4BeyondSwordMods::setToolTipWidth(int iPixels)
 		}
 		if (m_pToolTipWidthOperand == NULL)
 		{
-			gDLL->logMsg("SelfMod.log",
+			smcLog(
 				"setToolTipWidth: could not locate PUSH 0x104 (V2/unknown EXE?); skipped");
 			return;
 		}
 	}
 	if (*reinterpret_cast<INT32*>(m_pToolTipWidthOperand) == iNewVal)
 		return;
-	ToolTipWidthWrite patch(m_pToolTipWidthOperand, iNewVal);
-	patch.apply();
-	char szMsg[128];
-	sprintf(szMsg, "setToolTipWidth: operand -> %d at 0x%p",
+	if (!smcWriteValue<INT32>(m_pToolTipWidthOperand, iNewVal))
+		return;
+	smcLog("setToolTipWidth: operand -> %d at 0x%p",
 			iNewVal, m_pToolTipWidthOperand);
-	gDLL->logMsg("SelfMod.log", szMsg);
 }
 // MOD - END - RI
 
@@ -4383,9 +4243,7 @@ static void __stdcall pediaCullShadows(void* pScene)
 	if (g_iPediaCullLogs < 5)
 	{
 		g_iPediaCullLogs++;
-		char szMsg[96];
-		sprintf(szMsg, "PediaAmphibModelOrderPatch: culled %d shadow object(s)", iCulled);
-		gDLL->logMsg("SelfMod.log", szMsg);
+		smcLog("PediaAmphibModelOrderPatch: culled %d shadow object(s)", iCulled);
 	}
 }
 
@@ -4452,10 +4310,8 @@ static void __stdcall pediaInsertModel(void* pModel, void* pScene)
 	if (g_iPediaInsertLogs < 5)
 	{
 		g_iPediaInsertLogs++;
-		char szMsg[128];
-		sprintf(szMsg, "PediaAmphibModelOrderPatch: model inserted at child %d (%s)",
+		smcLog("PediaAmphibModelOrderPatch: model inserted at child %d (%s)",
 			iSlot < 0 ? 0 : iSlot, iSlot < 0 ? "no PediaModelSlot marker; insert-first" : "before PediaModelSlot");
-		gDLL->logMsg("SelfMod.log", szMsg);
 	}
 	if (iSlot < 0)
 	{
@@ -4517,7 +4373,7 @@ public:
 		byte* pTextEnd = NULL;
 		if (!getTextSection(pTextStart, pTextEnd))
 		{
-			gDLL->logMsg("SelfMod.log", "PediaAmphibModelOrderPatch: no .text section; skipped");
+			smcLog("PediaAmphibModelOrderPatch: no .text section; skipped");
 			return;
 		}
 		byte* pAmphib = NULL;
@@ -4543,12 +4399,10 @@ public:
 				}
 			}
 		}
-		char szMsg[200];
 		if (iAmphibHits != 1 || iWaterHits != 1)
 		{
-			sprintf(szMsg, "PediaAmphibModelOrderPatch: coastal tail matched %d times, water"
+			smcLog("PediaAmphibModelOrderPatch: coastal tail matched %d times, water"
 				" entry %d times (expected 1 each); skipped", iAmphibHits, iWaterHits);
-			gDLL->logMsg("SelfMod.log", szMsg);
 			return;
 		}
 		/*	Same function, water branch just before the coastal one (0x189 bytes apart
@@ -4556,18 +4410,16 @@ public:
 		byte* const pJmp = pAmphib + iJmpOffset;
 		if (pWater >= pJmp || pJmp - pWater > 0x400)
 		{
-			sprintf(szMsg, "PediaAmphibModelOrderPatch: implausible site pair (water 0x%p,"
+			smcLog("PediaAmphibModelOrderPatch: implausible site pair (water 0x%p,"
 				" coastal jmp 0x%p); skipped", pWater, pJmp);
-			gDLL->logMsg("SelfMod.log", szMsg);
 			return;
 		}
 		// Stock target is LAB_0045eee2, which lies before the water branch in .text.
 		byte* const pOldTarget = pJmp + 5 + *reinterpret_cast<INT32*>(pJmp + 1);
 		if (pOldTarget < pTextStart || pOldTarget >= pWater)
 		{
-			sprintf(szMsg, "PediaAmphibModelOrderPatch: unexpected jump target 0x%p"
+			smcLog("PediaAmphibModelOrderPatch: unexpected jump target 0x%p"
 				" (already patched?); skipped", pOldTarget);
-			gDLL->logMsg("SelfMod.log", szMsg);
 			return;
 		}
 		// The water tail's own CALL FUN_00460650 and JMP LAB_0045eef1 targets.
@@ -4586,7 +4438,7 @@ public:
 			VirtualAlloc(NULL, 64, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
 		if (pCave == NULL)
 		{
-			gDLL->logMsg("SelfMod.log", "PediaAmphibModelOrderPatch: VirtualAlloc FAILED");
+			smcLog("PediaAmphibModelOrderPatch: VirtualAlloc FAILED");
 			return;
 		}
 		int ic = 0;
@@ -4618,16 +4470,15 @@ public:
 
 		if (!unprotectPage(pJmp + 1, sizeof(INT32)))
 		{
-			gDLL->logMsg("SelfMod.log", "PediaAmphibModelOrderPatch: unprotectPage FAILED");
+			smcLog("PediaAmphibModelOrderPatch: unprotectPage FAILED");
 			return;
 		}
 		*reinterpret_cast<INT32*>(pJmp + 1) = static_cast<INT32>(pCave - (pJmp + 5));
 		FlushInstructionCache(GetCurrentProcess(), pJmp, 5);
-		sprintf(szMsg, "PediaAmphibModelOrderPatch: coastal JMP at 0x%p -> cave 0x%p"
+		smcLog("PediaAmphibModelOrderPatch: coastal JMP at 0x%p -> cave 0x%p"
 			" (was 0x%p); insert-first 0x%p, continue 0x%p, clear colour %.3f %.3f %.3f",
 			pJmp, pCave, pOldTarget, pInsertFirst, pContinue,
 			afColor[0], afColor[1], afColor[2]);
-		gDLL->logMsg("SelfMod.log", szMsg);
 	}
 };
 } // (end of unnamed namespace)
@@ -4727,6 +4578,66 @@ static int g_iWallLargeLeafMargin = 0;	// sub-cells
 static int g_iWallLeavesWidened = 0;
 static int g_iWallLargestStampRows = 0;
 static int g_iWallLargestStampCols = 0;
+// Gates (see wallPlaceGates and wallBuildRecordsHook).
+typedef void (__fastcall *FN_WallBuildRecords)(void* pPolyline, void* edxDummy, void* pHelper);
+typedef int (__fastcall *FN_WallAddModel)(void* pHelper, void* edxDummy, std::string const* pPath,
+	int iSize, bool bRandom);
+static FN_WallBuildRecords g_pfnWallBuildRecords = NULL;	// FUN_00432150, NULL = gates off
+static FN_WallAddModel g_pfnWallAddModel = NULL;	// FUN_00417b90
+static std::string g_szWallGateArt;	// WALL_GATE_ART if it exists in the mod, else empty
+static std::string g_szWallGateArtBuild;	// this build's gate model (per wall style, else WALL_GATE_ART)
+static std::map<std::string, bool> g_aWallGateArtExists;	// mod file checks, cached
+static float g_fWallGateWidth = 0.0f;	// layout cells
+static float g_fWallCellWorld = 0.0f;	// = g_fWallCellSize (kept for the records hook)
+/*	The unit every wall tolerance and gate size is expressed in: WALL_CELL_SIZE world units. The
+	tracer's footprint grid has 3.75-unit sub-cells (a 1x1 leaf is 3 of them, 11.25), so the
+	default 22.5 is six sub-cells. It used to be 3 x the outline's shortest edge, which is two or
+	three sub-cells depending on whether the city has a one-leaf bump, i.e. 22.5 in some cities
+	and 33.75 in others. */
+static float g_fWallCellSize = 22.5f;
+static std::vector<WallPt> g_aWallGates;	// this build's gate centres, consumed by the records hook
+static std::vector<bool> g_abWallGateInline;	// parallel to g_aWallGates: an in-line gate (no gatehouse)
+static CvCity const* g_pWallBuildCity = NULL;	// the city whose wall is being built (trace hook)
+/*	MOD - RI - Gate Wonder: WALL_GATE_WONDER's model is drawn over one of its city's gates
+	(wallGateWonderPlace). Per city, the gate as drawn: world position and outward facing. */
+struct WallWonderGate
+{
+	float fX;
+	float fY;
+	float fFacing;	// radians, outward normal of the gate's wall edge
+};
+static std::map<std::pair<int, int>, WallWonderGate> g_mapWallWonderGates;	// (owner, city ID)
+static std::vector<std::pair<int, int> > g_aWallWonderPending;	// cities to lay out again
+static std::string g_szWallGateWonder;	// WALL_GATE_WONDER, resolved lazily
+static std::string g_szWallGateWonderEmptyArt;	// WALL_GATE_WONDER_EMPTY_ART; empty = keep the gate
+static int g_iWallGateWonder = -2;	// BuildingTypes; -2 = not resolved yet, -1 = off
+static float g_fWallGateWonderRotation = 0.0f;	// WALL_GATE_WONDER_ROTATION, degrees
+static CvCity const* g_pWallArtCity = NULL;	// the last CvCity::getBuildingArtInfo call
+static int g_iWallArtBuilding = -1;
+static int g_iWallWonderLogs = 0;	// TEMP - RI - gate wonder diagnostic
+static WallPt g_kWallGateOrigin;	// this build's city plot point (the records hook's outline is relative to it)
+static int g_iWallGateRoadSpans = 0;
+static int g_iWallGateSkipped = 0;
+static int g_iWallGateNoSymbol = 0;
+static int g_iWallGateHouses = 0;
+static int g_iWallGateInline = 0;
+static int g_iWallGateGrazes = 0;
+static float g_fWallGateOutset = 0.0f;	// layout cells, nearer gate tower to the old wall line
+static float g_fWallGateMaxOutset = 0.0f;	// layout cells
+static float g_fWallGateRiverClearance = 0.0f;	// world units
+static float g_fWallGateMaxSkew = 0.0f;	// degrees
+static float g_fWallGateOffsetComp = 0.0f;	// world units, = WALL_OFFSET_AMOUNT
+static int g_iWallGateUnmatchedLogs = 0;
+static int g_iWallGateDiagLogs = 0;	// TEMP - RI - gate orientation diagnostic
+static int g_iWallGateRecordLogs = 0;	// TEMP - RI - gate orientation diagnostic
+static int g_iWallFrameDiagLogs = 0;	// TEMP - RI - outline frame diagnostic
+/*	The wall layout node's rotation. The dispatcher draws the outline rotated by the wall's
+	LSystem node (FUN_004377e0), and the layout may rotate that node per city, so the traced
+	outline is in that node's frame, not world: outline -> world is R about the city plot
+	point. g_pWallNode is captured by the WallNodePatch cave for the build in progress. */
+static void* g_pWallNode = NULL;
+static float g_afWallRot[4] = { 1.0f, 0.0f, 0.0f, 1.0f };	// m00 m01 m10 m11
+static WallPt g_kWallRotCentre;
 static int g_iWallSmoothLogs = 0;
 
 // Twice the signed area of a->b->c; > 0 = counter-clockwise turn at b.
@@ -4794,9 +4705,59 @@ static bool wallChordClear(std::vector<WallPt> const& ring, int i)
 	return true;
 }
 
+// Outline frame -> world (R about the city plot point).
+static WallPt wallToWorld(WallPt const& p)
+{
+	float const dx = p.x - g_kWallRotCentre.x;
+	float const dy = p.y - g_kWallRotCentre.y;
+	WallPt q;
+	q.x = g_kWallRotCentre.x + g_afWallRot[0] * dx + g_afWallRot[1] * dy;
+	q.y = g_kWallRotCentre.y + g_afWallRot[2] * dx + g_afWallRot[3] * dy;
+	return q;
+}
+
+// World -> outline frame (the transpose of R).
+static WallPt wallToOutline(WallPt const& p)
+{
+	float const dx = p.x - g_kWallRotCentre.x;
+	float const dy = p.y - g_kWallRotCentre.y;
+	WallPt q;
+	q.x = g_kWallRotCentre.x + g_afWallRot[0] * dx + g_afWallRot[2] * dy;
+	q.y = g_kWallRotCentre.y + g_afWallRot[1] * dx + g_afWallRot[3] * dy;
+	return q;
+}
+
+/*	Reads this build's wall node rotation (the 2D part of the LSystem node's matrix at
+	+0x2C/+0x30/+0x38/+0x3C, as FUN_00436190 reads it) about kCentre; identity if the cave
+	did not capture a node or it is unreadable. Consumes g_pWallNode. */
+static void wallReadNodeRotation(WallPt const& kCentre)
+{
+	g_kWallRotCentre = kCentre;
+	g_afWallRot[0] = 1.0f;
+	g_afWallRot[1] = 0.0f;
+	g_afWallRot[2] = 0.0f;
+	g_afWallRot[3] = 1.0f;
+	byte const* const pNode = static_cast<byte const*>(g_pWallNode);
+	g_pWallNode = NULL;
+	if (pNode == NULL || !isReadableMem(pNode + 0x2C, 0x14))
+		return;
+	float const m00 = *reinterpret_cast<float const*>(pNode + 0x2C);
+	float const m01 = *reinterpret_cast<float const*>(pNode + 0x30);
+	float const m10 = *reinterpret_cast<float const*>(pNode + 0x38);
+	float const m11 = *reinterpret_cast<float const*>(pNode + 0x3C);
+	float const fLen = (float)sqrt((double)(m00 * m00 + m10 * m10));
+	if (!(fLen > 0.001f) || fLen > 1000.0f)
+		return;
+	g_afWallRot[0] = m00 / fLen;
+	g_afWallRot[1] = m01 / fLen;
+	g_afWallRot[2] = m10 / fLen;
+	g_afWallRot[3] = m11 / fLen;
+}
+
 static float wallTerrainZ(WallPt const& p, bool bClampAboveWater)
 {
-	NiPoint3 pt(p.x, p.y, 0.0f);
+	WallPt const w = wallToWorld(p);	// outline points are in the wall node's frame
+	NiPoint3 pt(w.x, w.y, 0.0f);
 	return gDLL->getEngineIFace()->GetHeightmapZ(pt, bClampAboveWater);
 }
 
@@ -5005,12 +4966,1786 @@ static void wallSimplify(std::vector<WallPt>& ring, float fCell)
 	}
 }
 
+/*	Gates. A gate goes wherever the wall crosses a road as drawn. The DLL reads the piece the
+	engine actually drew from each plot's route object (the selector FUN_006077b0, V1: plot
+	x/y at +0x78/+0x7C, chosen candidate at +0x90; candidate: +4 std::string file name,
+	+0x20 rotation 0..3 = 0/90/180/270 degrees clockwise, per FUN_00607410) and that piece's
+	2D footprint from WallRouteFootprints.h (generated by Docs/tools/
+	build_wall_route_footprints.py). Two vertices WALL_GATE_WIDTH apart go around each
+	crossing; the posts on them flank the gate, and wallBuildRecordsHook forces the gate
+	model onto the edge between them. */
+// True if Assets/<szRel> exists in the mod (gate models must: the piece builder assumes every
+// model loads). Cached per path.
+static bool wallModArtExists(std::string const& szRel)
+{
+	std::map<std::string, bool>::const_iterator const it = g_aWallGateArtExists.find(szRel);
+	if (it != g_aWallGateArtExists.end())
+		return it->second;
+	char const* const pszMod = gDLL->getModName(true);
+	std::string sPath = (pszMod != NULL) ? pszMod : "";
+	if (!sPath.empty() && sPath[sPath.size() - 1] != '\\' && sPath[sPath.size() - 1] != '/')
+		sPath += '\\';
+	sPath += "Assets\\";
+	sPath += szRel;
+	FILE* const f = fopen(sPath.c_str(), "rb");
+	if (f != NULL)
+		fclose(f);
+	g_aWallGateArtExists[szRel] = (f != NULL);
+	return f != NULL;
+}
+
+/*	The gate model for this wall: the wall builder keeps the style's szWallArtFile (from
+	CIV4CityLSystem.xml, e.g. ".../wall%1_eu_med.nif") as a std::string at +0x28 (FUN_004cac30);
+	the gate is the same name with "wall%1_" replaced by "gate01_" (".../gate01_eu_med.nif") if
+	that file exists in the mod, else WALL_GATE_ART (empty = no gates). */
+static std::string wallGateArtFor(void* pBuilder)
+{
+	byte const* const pStr = static_cast<byte const*>(pBuilder) + 0x28;
+	if (isReadableMem(pStr, 0x1C))
+	{
+		std::string const& szWall = *reinterpret_cast<std::string const*>(pStr);
+		std::string::size_type const iSlash = szWall.find_last_of("/\\");
+		std::string::size_type const iName = (iSlash == std::string::npos) ? 0 : iSlash + 1;
+		if (szWall.size() > iName + 7 && _strnicmp(szWall.c_str() + iName, "wall%1_", 7) == 0)
+		{
+			std::string const szGate = szWall.substr(0, iName) + "gate01_" + szWall.substr(iName + 7);
+			if (wallModArtExists(szGate))
+				return szGate;
+		}
+	}
+	return g_szWallGateArt;
+}
+
+static WallRouteShape const* wallFindRouteShape(char const* szFile)
+{
+	char szKey[260];
+	int i = 0;
+	for (; szFile[i] != '\0' && i < 259; i++)
+	{
+		char ch = szFile[i];
+		if (ch == '\\')
+			ch = '/';
+		else if (ch >= 'A' && ch <= 'Z')
+			ch = (char)(ch - 'A' + 'a');
+		szKey[i] = ch;
+	}
+	szKey[i] = '\0';
+	for (int k = 0; k < (int)ARRAYSIZE(g_aWallRouteShapes); k++)
+	{
+		if (strcmp(g_aWallRouteShapes[k].szPath, szKey) == 0)
+			return &g_aWallRouteShapes[k];
+	}
+	return NULL;
+}
+
+// The road piece the engine drew on pPlot and its rotation, or NULL if the plot has no
+// usable route object; szWhy then says which check failed (TEMP - RI - gate diagnostic), and
+// szFile holds the drawn file when that is known.
+static WallRouteShape const* wallDrawnRoute(CvPlot const* pPlot, int& iRotation,
+	char const*& szWhy, char const*& szFile)
+{
+	szFile = NULL;
+	byte const* const pRoute = reinterpret_cast<byte const*>(pPlot->getRouteSymbol());
+	if (pRoute == NULL)
+	{
+		szWhy = "no route symbol";
+		return NULL;
+	}
+	if (!isReadableMem(pRoute, 0x94))
+	{
+		szWhy = "route symbol unreadable";
+		return NULL;
+	}
+	if (*reinterpret_cast<int const*>(pRoute + 0x78) != pPlot->getX_INLINE() ||
+		*reinterpret_cast<int const*>(pRoute + 0x7C) != pPlot->getY_INLINE())
+	{
+		szWhy = "route symbol's plot coordinates differ";
+		return NULL;
+	}
+	byte const* const pCand = *reinterpret_cast<byte const* const*>(pRoute + 0x90);
+	if (pCand == NULL || !isReadableMem(pCand, 0x24))
+	{
+		szWhy = "no piece chosen yet";
+		return NULL;
+	}
+	iRotation = *reinterpret_cast<int const*>(pCand + 0x20);
+	if (iRotation < 0 || iRotation > 3)
+	{
+		szWhy = "piece rotation out of range";
+		return NULL;
+	}
+	char const* const szDrawn = (*reinterpret_cast<DWORD const*>(pCand + 0x1C) < 0x10)
+		? reinterpret_cast<char const*>(pCand + 8)
+		: *reinterpret_cast<char const* const*>(pCand + 8);
+	if (szDrawn == NULL || !isReadableMem(szDrawn, 1))
+	{
+		szWhy = "piece file name unreadable";
+		return NULL;
+	}
+	szFile = szDrawn;
+	szWhy = "piece not in WallRouteFootprints.h";
+	return wallFindRouteShape(szDrawn);
+}
+
+/*	Finds where the wall crosses the drawn roads of the city plot and its 8 neighbours and
+	builds a gate at each crossing:
+	  - A crossing is where a road's centre line (WallRouteFootprints.h, from the mesh
+	    topology) crosses a wall edge, and the road's direction there is that segment's. A road
+	    that only touches the wall has a centre line that never crosses it, so it gets no gate.
+	  - In-line first: if the road meets the wall within WALL_GATE_MAX_SKEW degrees of square
+	    and the gate fits on the edge centred on the crossing (shifted at most a quarter gate
+	    width), its two towers go on the existing edge.
+	  - Otherwise a gatehouse (barbican): the gate is set square to the road and pushed out
+	    along it until its nearer tower stands WALL_GATE_OUTSET cells out from the old wall
+	    line, and side walls run from the towers back to the wall: A -> G0 -> G1 -> B. One whose
+	    corners would be sharper than WALL_SMOOTH_MIN_CORNER_ANGLE (see the miter note at
+	    wallTryRemove), or that needs more than WALL_GATE_MAX_OUTSET cells, falls back to an
+	    in-line gate shifted at most half a gate width, else is skipped.
+	  - A road crossing near a wall corner can register on both edges there; of candidates
+	    within 0.6 cell of each other only the squarer one is kept.
+	Overlapping gates are joined into one structure where that is safe, else dropped; the EXE
+	buffer is grown by the trace hook if the result needs more room. */
+struct WallGateCand
+{
+	float fCutStart;	// arc range of the old wall the gate structure replaces
+	float fCutEnd;
+	std::vector<WallPt> aSeq;	// vertices inserted there
+	std::vector<WallPt> aTowers;	// the gates' towers in order (two per gate)
+	std::vector<WallPt> aCentres;	// gate edge midpoints, for the records hook
+	WallPt kA;	// where the structure leaves the old wall, if it has side walls
+	WallPt kB;	// where it rejoins it
+	bool bHasA;
+	bool bHasB;
+	int iHouses;
+	int iInline;
+	WallPt kCross;	// the road crossing it serves (first one, if merged)
+	float fSquare;	// cos of that crossing's skew
+};
+
+static WallPt wallRingPoint(std::vector<WallPt> const& ring, std::vector<float> const& aArc,
+	float fPerim, float s);
+
+// The structure's vertices: [A], the towers, [B].
+static void wallGateBuildSeq(WallGateCand& kCand)
+{
+	kCand.aSeq.clear();
+	if (kCand.bHasA)
+		kCand.aSeq.push_back(kCand.kA);
+	kCand.aSeq.insert(kCand.aSeq.end(), kCand.aTowers.begin(), kCand.aTowers.end());
+	if (kCand.bHasB)
+		kCand.aSeq.push_back(kCand.kB);
+}
+
+// True if p is inside the closed ring (even-odd rule).
+static bool wallInsideRing(std::vector<WallPt> const& ring, WallPt const& p)
+{
+	bool bIn = false;
+	int const n = (int)ring.size();
+	for (int i = 0, j = n - 1; i < n; j = i++)
+	{
+		WallPt const& a = ring[i];
+		WallPt const& b = ring[j];
+		if ((a.y > p.y) != (b.y > p.y) && p.x < a.x + (p.y - a.y) * (b.x - a.x) / (b.y - a.y))
+			bIn = !bIn;
+	}
+	return bIn;
+}
+
+/*	First point where the ray p + t * dir (dir a unit vector, 0 < t <= fMaxT) meets the ring, its
+	arc position and the edge it lies on; aArc has n + 1 entries. */
+static bool wallRayToRing(std::vector<WallPt> const& ring, std::vector<float> const& aArc,
+	WallPt const& p, WallPt const& dir, float fMaxT, float& fArc, WallPt& kHit, int& iEdge)
+{
+	int const n = (int)ring.size();
+	float fBest = fMaxT;
+	bool bHit = false;
+	for (int i = 0; i < n; i++)
+	{
+		WallPt const& a = ring[i];
+		WallPt const& b = ring[(i + 1) % n];
+		float const ex = b.x - a.x;
+		float const ey = b.y - a.y;
+		float const fDen = dir.x * ey - dir.y * ex;
+		if (fabs(fDen) < 1e-6f)
+			continue;
+		float const gx = a.x - p.x;
+		float const gy = a.y - p.y;
+		float const t = (gx * ey - gy * ex) / fDen;	// along the ray
+		float const u = (gx * dir.y - gy * dir.x) / fDen;	// along the edge
+		if (t <= 1e-3f || t >= fBest || u < 0.0f || u > 1.0f)
+			continue;
+		fBest = t;
+		bHit = true;
+		iEdge = i;
+		fArc = aArc[i] + u * (aArc[i + 1] - aArc[i]);
+		kHit.x = a.x + u * ex;
+		kHit.y = a.y + u * ey;
+	}
+	return bHit;
+}
+
+/*	Nearest point of the ring to p, its arc position and edge; returns the distance. */
+static float wallNearestOnRing(std::vector<WallPt> const& ring, std::vector<float> const& aArc,
+	WallPt const& p, float& fArc, WallPt& kHit, int& iEdge)
+{
+	int const n = (int)ring.size();
+	float fBest = FLT_MAX;
+	for (int i = 0; i < n; i++)
+	{
+		WallPt const& a = ring[i];
+		WallPt const& b = ring[(i + 1) % n];
+		float const ex = b.x - a.x;
+		float const ey = b.y - a.y;
+		float const fLen2 = ex * ex + ey * ey;
+		float u = (fLen2 > 1e-8f) ? ((p.x - a.x) * ex + (p.y - a.y) * ey) / fLen2 : 0.0f;
+		u = std::max(0.0f, std::min(1.0f, u));
+		WallPt q;
+		q.x = a.x + u * ex;
+		q.y = a.y + u * ey;
+		float const d = wallDist(p, q);
+		if (d < fBest)
+		{
+			fBest = d;
+			kHit = q;
+			iEdge = i;
+			fArc = aArc[i] + u * (aArc[i + 1] - aArc[i]);
+		}
+	}
+	return fBest;
+}
+
+/*	True if p (outline frame) is within WALL_GATE_RIVER_CLEARANCE of a plot edge carrying a river.
+	River water sits above sea level, so the heightmap water test does not see it. A plot's
+	isNOfRiver() is a river on its south edge, isWOfRiver() one on its east edge (CvPlot::
+	isRiverCrossing). */
+static bool wallNearRiver(WallPt const& p)
+{
+	WallPt const w = wallToWorld(p);
+	CvMap& kMap = GC.getMapINLINE();
+	int const iX = kMap.pointXToPlotX(w.x);
+	int const iY = kMap.pointYToPlotY(w.y);
+	CvPlot const* const pPlot = kMap.plotINLINE(iX, iY);
+	if (pPlot == NULL)
+		return false;
+	float const fHalf = 0.5f * GC.getPLOT_SIZE();
+	float const fClear = g_fWallGateRiverClearance;
+	float const dx = w.x - pPlot->getPointX();
+	float const dy = w.y - pPlot->getPointY();
+	if (pPlot->isNOfRiver() && dy < -fHalf + fClear)
+		return true;
+	if (pPlot->isWOfRiver() && dx > fHalf - fClear)
+		return true;
+	CvPlot const* const pNorth = plotDirection(iX, iY, DIRECTION_NORTH);
+	if (pNorth != NULL && pNorth->isNOfRiver() && dy > fHalf - fClear)
+		return true;
+	CvPlot const* const pWest = plotDirection(iX, iY, DIRECTION_WEST);
+	if (pWest != NULL && pWest->isWOfRiver() && dx < -fHalf + fClear)
+		return true;
+	return false;
+}
+
+/*	True if a gate structure stays on dry land: every tower and the walls between them pass
+	wallChordOnLand (no water, no dip deeper than WALL_SMOOTH_MAX_DIP) and keep
+	WALL_GATE_RIVER_CLEARANCE from rivers (sampled every quarter cell). */
+static bool wallGateOnLand(std::vector<WallPt> const& aSeq, float fCell)
+{
+	for (size_t j = 0; j < aSeq.size(); j++)
+	{
+		WallPt const& p = aSeq[j];
+		if (wallTerrainZ(p, true) > wallTerrainZ(p, false) + 0.01f || wallNearRiver(p))
+			return false;
+		if (j == 0)
+			continue;
+		WallPt const& q = aSeq[j - 1];
+		if (!wallChordOnLand(q, p, 0.25f * fCell))
+			return false;
+		int const nSamples = std::max(1, (int)(wallDist(q, p) / (0.25f * fCell)));
+		for (int k = 1; k < nSamples; k++)
+		{
+			float const t = (float)k / nSamples;
+			WallPt r;
+			r.x = q.x + t * (p.x - q.x);
+			r.y = q.y + t * (p.y - q.y);
+			if (wallNearRiver(r))
+				return false;
+		}
+	}
+	return true;
+}
+
+/*	Corners of a gate structure (with the old wall just before and after it) all at least
+	WALL_SMOOTH_MIN_CORNER_ANGLE (the miter note at wallTryRemove); returns the sharpest. */
+static float wallGateSharpest(std::vector<WallPt> const& ring, std::vector<float> const& aArc,
+	float fPerim, float fCell, WallGateCand const& kCand)
+{
+	std::vector<WallPt> aCheck;
+	aCheck.push_back(wallRingPoint(ring, aArc, fPerim, kCand.fCutStart - 0.5f * fCell));
+	aCheck.insert(aCheck.end(), kCand.aSeq.begin(), kCand.aSeq.end());
+	aCheck.push_back(wallRingPoint(ring, aArc, fPerim, kCand.fCutEnd + 0.5f * fCell));
+	float fSharpest = 180.0f;
+	for (size_t j = 1; j + 1 < aCheck.size(); j++)
+		fSharpest = std::min(fSharpest, wallCornerDeg(aCheck[j - 1], aCheck[j], aCheck[j + 1]));
+	return fSharpest;
+}
+
+static bool wallGateCandLess(WallGateCand const& a, WallGateCand const& b)
+{
+	return a.fCutStart < b.fCutStart;
+}
+
+struct WallRoadCross
+{
+	float fAlong;	// crossing projected onto the (pre-offset) wall edge, distance along it
+	size_t iSeg;	// the centre-line segment that crosses (index into aLines / 2)
+	WallPt kAt;	// where the centre line crosses the wall as drawn (offset outline)
+	WallPt kDir;	// the road's direction there, pointing out of the city
+};
+
+/*	True if a road passes through the crossing at kAt: some road centre-line point within 1.5
+	cells of it lies at least 0.6 cell outside the wall as drawn (aOff), or with bInward that far
+	inside it. A road that only touches the wall, crosses it and turns back along it, or clips a
+	corner of the walled area from outside stays within about half a cell of it on one side.
+	(Not a walk along the road: the centre lines stop up to 10 units short of plot edges and some
+	pieces have loose ends, so following them would lose real roads.) */
+static bool wallRoadPasses(std::vector<WallPt> const& aLines, std::vector<WallPt> const& aOff,
+	WallPt const& kAt, float fCell, bool bInward)
+{
+	int const n = (int)aOff.size();
+	for (size_t L = 0; L + 1 < aLines.size(); L += 2)
+	{
+		WallPt const& c0 = aLines[L];
+		WallPt const& c1 = aLines[L + 1];
+		int const nSamples = std::max(1, (int)(wallDist(c0, c1) / (0.25f * fCell)));
+		for (int k = 0; k <= nSamples; k++)
+		{
+			float const t = (float)k / nSamples;
+			WallPt p;
+			p.x = c0.x + t * (c1.x - c0.x);
+			p.y = c0.y + t * (c1.y - c0.y);
+			if (wallDist(p, kAt) > 1.5f * fCell || wallInsideRing(aOff, p) != bInward)
+				continue;
+			float fNear = FLT_MAX;
+			for (int i = 0; i < n && fNear >= 0.6f * fCell; i++)
+				fNear = std::min(fNear, wallSegDist(p, aOff[i], aOff[(i + 1) % n]));
+			if (fNear >= 0.6f * fCell)
+				return true;
+		}
+	}
+	return false;
+}
+
+// True if some centre-line segment passes within fMax of p.
+static bool wallNearLine(std::vector<WallPt> const& aLines, WallPt const& p, float fMax)
+{
+	for (size_t L = 0; L + 1 < aLines.size(); L += 2)
+	{
+		if (wallSegDist(p, aLines[L], aLines[L + 1]) <= fMax)
+			return true;
+	}
+	return false;
+}
+
+static bool wallRoadCrossLess(WallRoadCross const& a, WallRoadCross const& b)
+{
+	return a.fAlong < b.fAlong;
+}
+
+// Point on the closed ring at arc length s (wrapped); aArc has n + 1 entries, the last = fPerim.
+static WallPt wallRingPoint(std::vector<WallPt> const& ring, std::vector<float> const& aArc,
+	float fPerim, float s)
+{
+	int const n = (int)ring.size();
+	while (s < 0.0f)
+		s += fPerim;
+	while (s >= fPerim)
+		s -= fPerim;
+	int i = (int)(std::upper_bound(aArc.begin(), aArc.begin() + n, s) - aArc.begin()) - 1;
+	i = std::max(0, std::min(n - 1, i));
+	WallPt const& a = ring[i];
+	WallPt const& b = ring[(i + 1) % n];
+	float const fLen = aArc[i + 1] - aArc[i];
+	float const t = (fLen > 0.0f) ? (s - aArc[i]) / fLen : 0.0f;
+	WallPt p;
+	p.x = a.x + t * (b.x - a.x);
+	p.y = a.y + t * (b.y - a.y);
+	return p;
+}
+
+// True if segment p -> q properly crosses a ring edge; touching one at an end does not count.
+static bool wallSegCrossesRing(std::vector<WallPt> const& ring, WallPt const& p, WallPt const& q)
+{
+	float const fEps = 0.05f;	// twice an area: an end lying on the edge's line is not a crossing
+	int const n = (int)ring.size();
+	for (int i = 0; i < n; i++)
+	{
+		WallPt const& a = ring[i];
+		WallPt const& b = ring[(i + 1) % n];
+		float const d1 = wallCross(p, q, a);
+		float const d2 = wallCross(p, q, b);
+		float const d3 = wallCross(a, b, p);
+		float const d4 = wallCross(a, b, q);
+		if (fabs(d1) < fEps || fabs(d2) < fEps || fabs(d3) < fEps || fabs(d4) < fEps)
+			continue;
+		if (d1 * d2 < 0.0f && d3 * d4 < 0.0f)
+			return true;
+	}
+	return false;
+}
+
+/*	A gatehouse foot that lands just past a corner of the old wall leaves a short stub of wall
+	between the corner and the foot. The EXE's outward offset (WALL_OFFSET_AMOUNT, mitred) then
+	turns that stub round, and the corner's tower ends up inside the gatehouse (measured at
+	Hanseong: a 2.7-unit stub). So a foot within half a cell of a corner moves onto it: the foot
+	before the gate (bBackward) only back along the wall, the one after it only forward, so the
+	two can never land on the same corner. */
+static void wallSnapFoot(std::vector<WallPt> const& ring, std::vector<float> const& aArc,
+	float fPerim, float fCell, bool bBackward, float& fArc, WallPt& kFoot)
+{
+	int const n = (int)ring.size();
+	float fBest = 0.5f * fCell;
+	float fMove = 0.0f;
+	int iBest = -1;
+	for (int j = 0; j < n; j++)
+	{
+		float d = aArc[j] - fArc;	// the corner's arc position relative to the foot
+		while (d > 0.5f * fPerim)
+			d -= fPerim;
+		while (d < -0.5f * fPerim)
+			d += fPerim;
+		float const fDist = bBackward ? -d : d;
+		if (fDist >= 0.0f && fDist <= fBest)
+		{
+			fBest = fDist;
+			fMove = d;
+			iBest = j;
+		}
+	}
+	if (iBest >= 0)
+	{
+		kFoot = ring[iBest];
+		fArc += fMove;
+	}
+}
+
+/*	True if the EXE's outward offset would fold a gate structure: the structure and the old
+	wall's two corners on either side of it are offset as the EXE does it (the mitre formula of
+	wallPlaceGates' aOff), and every wall from the corner before the structure to the corner
+	after it must keep its direction. A wall that only comes out short is sound (Hanseong's
+	north corner gatehouse has one of about 5 units); the fold that puts a tower inside a
+	gatehouse is a wall that comes out reversed. */
+static bool wallGateFolds(std::vector<WallPt> const& ring, std::vector<float> const& aArc,
+	float fPerim, float fOrient, float fCell, WallGateCand const& kCand)
+{
+	int const n = (int)ring.size();
+	if (kCand.aSeq.empty() || n < 4)
+		return true;
+	float s0 = kCand.fCutStart;
+	while (s0 < 0.0f)
+		s0 += fPerim;
+	while (s0 >= fPerim)
+		s0 -= fPerim;
+	float s1 = kCand.fCutEnd;
+	while (s1 < 0.0f)
+		s1 += fPerim;
+	while (s1 >= fPerim)
+		s1 -= fPerim;
+	int iPrev = (int)(std::upper_bound(aArc.begin(), aArc.begin() + n, s0) - aArc.begin()) - 1;
+	iPrev = std::max(0, std::min(n - 1, iPrev));
+	if (wallDist(ring[iPrev], kCand.aSeq.front()) < 0.05f)
+		iPrev = (iPrev + n - 1) % n;	// the foot sits on that corner
+	int iNext = (int)(std::upper_bound(aArc.begin(), aArc.begin() + n, s1) - aArc.begin()) % n;
+	if (wallDist(ring[iNext], kCand.aSeq.back()) < 0.05f)
+		iNext = (iNext + 1) % n;
+	std::vector<WallPt> aPts;
+	aPts.push_back(ring[(iPrev + n - 1) % n]);
+	aPts.push_back(ring[iPrev]);
+	aPts.insert(aPts.end(), kCand.aSeq.begin(), kCand.aSeq.end());
+	aPts.push_back(ring[iNext]);
+	aPts.push_back(ring[(iNext + 1) % n]);
+	int const m = (int)aPts.size();
+	std::vector<WallPt> aMoved(m);
+	for (int j = 1; j + 1 < m; j++)
+	{
+		WallPt const& kPrev = aPts[j - 1];
+		WallPt const& kCur = aPts[j];
+		WallPt const& kNext = aPts[j + 1];
+		float const fL1 = wallDist(kPrev, kCur);
+		float const fL2 = wallDist(kCur, kNext);
+		if (fL1 < 1e-3f || fL2 < 1e-3f)
+			return true;
+		float const n1x = fOrient * (kCur.y - kPrev.y) / fL1;
+		float const n1y = -fOrient * (kCur.x - kPrev.x) / fL1;
+		float const n2x = fOrient * (kNext.y - kCur.y) / fL2;
+		float const n2y = -fOrient * (kNext.x - kCur.x) / fL2;
+		float const fDen = std::max(0.1f, 1.0f + n1x * n2x + n1y * n2y);
+		aMoved[j].x = kCur.x + g_fWallGateOffsetComp * (n1x + n2x) / fDen;
+		aMoved[j].y = kCur.y + g_fWallGateOffsetComp * (n1y + n2y) / fDen;
+	}
+	for (int j = 1; j + 2 < m; j++)
+	{
+		float const fLen = wallDist(aPts[j], aPts[j + 1]);
+		float const fAlong = ((aMoved[j + 1].x - aMoved[j].x) * (aPts[j + 1].x - aPts[j].x) +
+			(aMoved[j + 1].y - aMoved[j].y) * (aPts[j + 1].y - aPts[j].y)) / fLen;
+		if (fAlong <= 0.0f)
+			return true;
+	}
+	return false;
+}
+
+/*	True if the road through a wall crossing joins the city's streets: starting from the
+	crossing's own centre-line segments (aStart) and following the road only through points
+	inside the wall as drawn, some point at least 0.6 cell inside is reached. A road that clips a
+	corner of the walled area and leaves again never gets that deep, however close the city's
+	own streets pass. Segments join where their ends meet (within 3 units), and loose ends
+	(pieces stop up to 10 units short of plot edges) join other loose ends within 25.
+	afDepth: each centre-line point's distance inside the drawn wall (negative outside). */
+static bool wallRoadJoinsCity(std::vector<WallPt> const& aLines, std::vector<float> const& afDepth,
+	std::vector<bool> const& abLoose, std::vector<size_t> const& aStart, float fCell)
+{
+	size_t const nSegs = aLines.size() / 2;
+	std::vector<bool> abSeen(nSegs, false);
+	std::vector<size_t> aStack;
+	for (size_t k = 0; k < aStart.size(); k++)
+	{
+		if (!abSeen[aStart[k]])
+		{
+			abSeen[aStart[k]] = true;
+			aStack.push_back(aStart[k]);
+		}
+	}
+	while (!aStack.empty())
+	{
+		size_t const iSeg = aStack.back();
+		aStack.pop_back();
+		for (size_t e = 2 * iSeg; e < 2 * iSeg + 2; e++)
+		{
+			if (afDepth[e] >= 0.6f * fCell)
+				return true;
+			if (afDepth[e] < 0.0f)
+				continue;	// the road is followed inside the wall only
+			for (size_t t = 0; t < nSegs; t++)
+			{
+				if (abSeen[t])
+					continue;
+				for (size_t f = 2 * t; f < 2 * t + 2; f++)
+				{
+					if (afDepth[f] < 0.0f)
+						continue;
+					float const d = wallDist(aLines[e], aLines[f]);
+					if (d <= 3.0f || (abLoose[e] && abLoose[f] && d <= 25.0f))
+					{
+						abSeen[t] = true;
+						aStack.push_back(t);
+						break;
+					}
+				}
+			}
+		}
+	}
+	return false;
+}
+
+/*	Corner gatehouse. City blocks are diamonds (the layout grid lies at 45 degrees to the map),
+	so a road leaving N/E/S/W meets the wall at a corner, where neither an in-line gate nor a
+	barbican works: the first has no straight wall to sit on, the second measures its skew
+	against one of the two walls only. Here the corner is flattened outward instead: the gate
+	stands square to the road, as close in as keeps both towers and the gate itself outside the
+	old wall, and each tower is joined straight to the wall one cell (else 1.5) back from the
+	crossing: A -> G0 -> G1 -> B. Nothing moves inward, so no building is cut. Applies when a
+	convex corner lies within half a gate plus a quarter cell of the crossing (fArcCross);
+	kBase is the road's point on the old wall, kD its outward direction. Fills kCand and returns
+	true if every corner is at least WALL_SMOOTH_MIN_CORNER_ANGLE and the structure is on dry
+	land clear of rivers; fSharpest gets the sharpest corner, or why not: -2 water or river,
+	-3 the wall offset would fold it, -4 no room outside the wall within WALL_GATE_MAX_OUTSET,
+	-5 the towers cannot be joined to the wall, -10 no corner near the crossing. */
+static bool wallCornerGate(std::vector<WallPt> const& ring, std::vector<float> const& aArc,
+	float fPerim, float fOrient, float fCell, float fHalf, float fArcCross, WallPt const& kBase,
+	WallPt const& kD, WallGateCand& kCand, float& fSharpest)
+{
+	int const n = (int)ring.size();
+	bool bCorner = false;
+	for (int j = 0; j < n && !bCorner; j++)
+	{
+		float d = aArc[j] - fArcCross;
+		while (d > 0.5f * fPerim)
+			d -= fPerim;
+		while (d < -0.5f * fPerim)
+			d += fPerim;
+		if (fabs(d) > fHalf + 0.25f * fCell)
+			continue;
+		WallPt const& kPrev = ring[(j + n - 1) % n];
+		WallPt const& kNext = ring[(j + 1) % n];
+		if (fOrient * wallCross(kPrev, ring[j], kNext) > 0.0f && wallTurnDeg(kPrev, ring[j], kNext) >= 20.0f)
+			bCorner = true;
+	}
+	if (!bCorner)
+	{
+		fSharpest = -10.0f;
+		return false;
+	}
+	WallPt const kBefore = wallRingPoint(ring, aArc, fPerim, fArcCross - 0.5f * fCell);
+	WallPt const kAfter = wallRingPoint(ring, aArc, fPerim, fArcCross + 0.5f * fCell);
+	WallPt kU;	// along the gate, in the ring's direction
+	kU.x = kD.y;
+	kU.y = -kD.x;
+	if (kU.x * (kAfter.x - kBefore.x) + kU.y * (kAfter.y - kBefore.y) < 0.0f)
+	{
+		kU.x = -kU.x;
+		kU.y = -kU.y;
+	}
+	// The smallest outset that keeps the gate outside the old wall.
+	WallPt kC;
+	WallPt kG0;
+	WallPt kG1;
+	bool bClear = false;
+	for (float fOut = 0.05f * fCell; fOut <= g_fWallGateMaxOutset * fCell && !bClear; fOut += 0.1f * fCell)
+	{
+		kC.x = kBase.x + kD.x * fOut;
+		kC.y = kBase.y + kD.y * fOut;
+		kG0.x = kC.x - kU.x * fHalf;
+		kG0.y = kC.y - kU.y * fHalf;
+		kG1.x = kC.x + kU.x * fHalf;
+		kG1.y = kC.y + kU.y * fHalf;
+		bClear = !wallInsideRing(ring, kG0) && !wallInsideRing(ring, kG1) && !wallInsideRing(ring, kC) &&
+			!wallSegCrossesRing(ring, kG0, kG1);
+	}
+	if (!bClear)
+	{
+		fSharpest = -4.0f;
+		return false;
+	}
+	// Feet on the old wall, one cell back from the crossing on either side (else 1.5).
+	WallPt kA;
+	WallPt kB;
+	float fArcA = 0.0f;
+	float fArcB = 0.0f;
+	float fFoot = 0.0f;
+	bool bFeet = false;
+	for (int iTry = 0; iTry < 2 && !bFeet; iTry++)
+	{
+		fFoot = (1.0f + 0.5f * iTry) * fCell;
+		if (4.0f * fFoot >= fPerim)
+			break;
+		fArcA = fArcCross - fFoot;
+		fArcB = fArcCross + fFoot;
+		kA = wallRingPoint(ring, aArc, fPerim, fArcA);
+		kB = wallRingPoint(ring, aArc, fPerim, fArcB);
+		wallSnapFoot(ring, aArc, fPerim, fCell, true, fArcA, kA);
+		wallSnapFoot(ring, aArc, fPerim, fCell, false, fArcB, kB);
+		WallPt kMidA;
+		kMidA.x = 0.5f * (kA.x + kG0.x);
+		kMidA.y = 0.5f * (kA.y + kG0.y);
+		WallPt kMidB;
+		kMidB.x = 0.5f * (kB.x + kG1.x);
+		kMidB.y = 0.5f * (kB.y + kG1.y);
+		bFeet = !wallSegCrossesRing(ring, kA, kG0) && !wallSegCrossesRing(ring, kG1, kB) &&
+			!wallInsideRing(ring, kMidA) && !wallInsideRing(ring, kMidB);
+	}
+	if (!bFeet)
+	{
+		fSharpest = -5.0f;
+		return false;
+	}
+	/*	Pre-shrink each half of the gate edge by what the EXE's outward offset will add to it
+		(offset * tan(turn / 2) at a convex end, less at a concave one; see the barbican). */
+	float afHalf[2] = { fHalf, fHalf };
+	for (int iEnd = 0; iEnd < 2; iEnd++)
+	{
+		WallPt const& kG = (iEnd == 0) ? kG0 : kG1;
+		WallPt const& kPrev = (iEnd == 0) ? kA : kG0;
+		WallPt const& kNext = (iEnd == 0) ? kG1 : kB;
+		float const fTurn = std::min(150.0f, wallTurnDeg(kPrev, kG, kNext));
+		float const fConvex = (fOrient * wallCross(kPrev, kG, kNext) > 0.0f) ? 1.0f : -1.0f;
+		float const fGrow = fConvex * g_fWallGateOffsetComp * (float)tan((double)fTurn * 0.5 * 0.01745329252);
+		afHalf[iEnd] = std::max(0.1f * fHalf, std::min(2.0f * fHalf, fHalf - fGrow));
+	}
+	kG0.x = kC.x - kU.x * afHalf[0];
+	kG0.y = kC.y - kU.y * afHalf[0];
+	kG1.x = kC.x + kU.x * afHalf[1];
+	kG1.y = kC.y + kU.y * afHalf[1];
+	kCand.fCutStart = fArcA;
+	kCand.fCutEnd = fArcB;
+	while (kCand.fCutStart < 0.0f)
+	{
+		kCand.fCutStart += fPerim;
+		kCand.fCutEnd += fPerim;
+	}
+	while (kCand.fCutStart >= fPerim)
+	{
+		kCand.fCutStart -= fPerim;
+		kCand.fCutEnd -= fPerim;
+	}
+	kCand.kA = kA;
+	kCand.kB = kB;
+	kCand.bHasA = true;
+	kCand.bHasB = true;
+	kCand.aTowers.clear();
+	kCand.aTowers.push_back(kG0);
+	kCand.aTowers.push_back(kG1);
+	kCand.aCentres.clear();
+	kCand.aCentres.push_back(kC);
+	kCand.iHouses = 1;
+	wallGateBuildSeq(kCand);
+	fSharpest = wallGateSharpest(ring, aArc, fPerim, fCell, kCand);
+	if (fSharpest >= g_fWallSmoothMinCornerAngle && !wallGateOnLand(kCand.aSeq, fCell))
+		fSharpest = -2.0f;
+	if (fSharpest >= g_fWallSmoothMinCornerAngle && wallGateFolds(ring, aArc, fPerim, fOrient, fCell, kCand))
+		fSharpest = -3.0f;
+	if (fSharpest >= g_fWallSmoothMinCornerAngle)
+		return true;
+	kCand.aTowers.clear();
+	kCand.aCentres.clear();
+	kCand.aSeq.clear();
+	kCand.bHasA = false;
+	kCand.bHasB = false;
+	kCand.iHouses = 0;
+	return false;
+}
+
+static void wallPlaceGates(std::vector<WallPt>& ring, CvCity const* pCity, float fCell)
+{
+	int const n = (int)ring.size();
+	std::vector<WallPt> aLines;	// every road centre-line segment, outline frame, 2 points each
+	float const fPlot = GC.getPLOT_SIZE();
+	CvPlot const* const pCityPlot = pCity->plot();
+	g_kWallGateOrigin.x = pCityPlot->getPointX();
+	g_kWallGateOrigin.y = pCityPlot->getPointY();
+	// TEMP - RI - gate orientation diagnostic: remove once gates line up with their roads.
+	static char const* const aszDir[] = { "N", "NE", "E", "SE", "S", "SW", "W", "NW" };
+	bool const bDiag = (g_iWallGateDiagLogs < 250);
+	if (bDiag)
+	{
+		g_iWallGateDiagLogs++;
+		smcLog("WallGateDiag: %S plot (%d,%d) point (%.1f,%.1f) node rotation [%.2f %.2f; %.2f %.2f], gate %s",
+			pCity->getName().GetCString(), pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(),
+			g_kWallGateOrigin.x, g_kWallGateOrigin.y, g_afWallRot[0], g_afWallRot[1], g_afWallRot[2],
+			g_afWallRot[3], g_szWallGateArtBuild.c_str());
+	}
+	for (int iDir = -1; iDir < NUM_DIRECTION_TYPES; iDir++)
+	{
+		CvPlot const* const pPlot = (iDir < 0) ? pCityPlot : plotDirection(
+			pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), (DirectionTypes)iDir);
+		if (pPlot == NULL || !pPlot->isRoute())
+			continue;
+		float const fPx = pPlot->getPointX();
+		float const fPy = pPlot->getPointY();
+		if (fabs(fPx - pCityPlot->getPointX()) > 2.0f * fPlot ||
+			fabs(fPy - pCityPlot->getPointY()) > 2.0f * fPlot)
+		{
+			continue;	// across the map seam
+		}
+		int iRot = 0;
+		char const* szWhy = "";
+		char const* szDrawn = NULL;
+		WallRouteShape const* const pShape = wallDrawnRoute(pPlot, iRot, szWhy, szDrawn);
+		if (pShape == NULL)
+		{
+			if (bDiag)	// TEMP - RI - gate diagnostic
+			{
+				smcLog("  route %s: unreadable (%s)%s%s", (iDir < 0) ? "city" : aszDir[iDir], szWhy,
+					szDrawn != NULL ? ", drawn " : "", szDrawn != NULL ? szDrawn : "");
+			}
+			g_iWallGateNoSymbol++;
+			if (iDir >= 0)
+			{
+				/*	The road is there but its drawn piece can't be read (e.g. its art is built after
+					the wall): stand in a straight centre line from where it meets the city plot (the
+					shared edge's midpoint, or the shared corner) to its plot point. Every route piece
+					meets its neighbours at those points. */
+				WallPt kEdge;
+				kEdge.x = 0.5f * (fPx + pCityPlot->getPointX());
+				kEdge.y = 0.5f * (fPy + pCityPlot->getPointY());
+				WallPt kFar;
+				kFar.x = fPx;
+				kFar.y = fPy;
+				aLines.push_back(wallToOutline(kEdge));
+				aLines.push_back(wallToOutline(kFar));
+			}
+			continue;
+		}
+		if (bDiag)
+			smcLog("  route %s: %s rot %d", (iDir < 0) ? "city" : aszDir[iDir],
+				pShape->szPath, iRot);
+		for (int k = 0; k < pShape->iNumLines; k++)
+		{
+			float const* const f = &g_afWallRouteLines[pShape->iFirst + 4 * k];
+			for (int v = 0; v < 2; v++)
+			{
+				float const x = f[2 * v];
+				float const y = f[2 * v + 1];
+				float fRx = x;
+				float fRy = y;
+				switch (iRot)	// clockwise quarter turns, +Y = north
+				{
+				case 1: fRx = y; fRy = -x; break;
+				case 2: fRx = -x; fRy = -y; break;
+				case 3: fRx = -y; fRy = x; break;
+				}
+				WallPt kWorld;
+				kWorld.x = fPx + fRx;
+				kWorld.y = fPy + fRy;
+				aLines.push_back(wallToOutline(kWorld));	// the outline is in the wall node's frame
+			}
+		}
+	}
+
+	std::vector<float> aArc(n + 1, 0.0f);
+	float fArea = 0.0f;
+	for (int i = 0; i < n; i++)
+	{
+		aArc[i + 1] = aArc[i] + wallDist(ring[i], ring[(i + 1) % n]);
+		fArea += ring[i].x * ring[(i + 1) % n].y - ring[(i + 1) % n].x * ring[i].y;
+	}
+	float const fPerim = aArc[n];
+	float const fOrient = (fArea >= 0.0f) ? 1.0f : -1.0f;	// +1 = counter-clockwise
+	/*	The wall as drawn: after this hook the EXE offsets the outline outward by
+		WALL_OFFSET_AMOUNT (mirrored as WALL_GATE_OFFSET_COMP) with miters (FUN_004aa030), so
+		roads are tested against that, not against the outline edited here. A road that pokes past
+		this outline but not past the drawn wall must not get a gate. Vertex i moves by
+		offset * (n1 + n2) / (1 + n1.n2), n1/n2 being its edges' outward normals. */
+	std::vector<WallPt> aOff(n);
+	for (int i = 0; i < n; i++)
+	{
+		WallPt const& kPrev = ring[(i + n - 1) % n];
+		WallPt const& kCur = ring[i];
+		WallPt const& kNext = ring[(i + 1) % n];
+		float const fL1 = wallDist(kPrev, kCur);
+		float const fL2 = wallDist(kCur, kNext);
+		aOff[i] = kCur;
+		if (fL1 < 1e-4f || fL2 < 1e-4f)
+			continue;
+		float const n1x = fOrient * (kCur.y - kPrev.y) / fL1;
+		float const n1y = -fOrient * (kCur.x - kPrev.x) / fL1;
+		float const n2x = fOrient * (kNext.y - kCur.y) / fL2;
+		float const n2y = -fOrient * (kNext.x - kCur.x) / fL2;
+		float const fDen = std::max(0.1f, 1.0f + n1x * n2x + n1y * n2y);
+		aOff[i].x += g_fWallGateOffsetComp * (n1x + n2x) / fDen;
+		aOff[i].y += g_fWallGateOffsetComp * (n1y + n2y) / fDen;
+	}
+	// For wallRoadJoinsCity: how far inside the drawn wall each centre-line point is, and which
+	// points are loose ends (no other segment's end within 3 units).
+	std::vector<float> afDepth(aLines.size(), 0.0f);
+	std::vector<bool> abLoose(aLines.size(), true);
+	for (size_t e = 0; e < aLines.size(); e++)
+	{
+		float fNear = FLT_MAX;
+		for (int i = 0; i < n; i++)
+			fNear = std::min(fNear, wallSegDist(aLines[e], aOff[i], aOff[(i + 1) % n]));
+		afDepth[e] = wallInsideRing(aOff, aLines[e]) ? fNear : -fNear;
+		for (size_t f = 0; f < aLines.size() && abLoose[e]; f++)
+		{
+			if (f / 2 != e / 2 && wallDist(aLines[e], aLines[f]) <= 3.0f)
+				abLoose[e] = false;
+		}
+	}
+	float const fHalf = 0.5f * g_fWallGateWidth * fCell;
+	float const fMargin = 0.25f * fCell;
+	float const fCosSkew = (float)cos((double)g_fWallGateMaxSkew * 0.01745329252);
+	std::vector<WallGateCand> aCands;
+	for (int i = 0; i < n && fPerim > 0.0f; i++)
+	{
+		WallPt const& a = ring[i];
+		WallPt const& b = ring[(i + 1) % n];
+		float const fLen = aArc[i + 1] - aArc[i];
+		if (fLen <= 0.0f)
+			continue;
+		WallPt kT;	// edge direction and outward normal
+		kT.x = (b.x - a.x) / fLen;
+		kT.y = (b.y - a.y) / fLen;
+		WallPt kN;
+		kN.x = fOrient * kT.y;
+		kN.y = -fOrient * kT.x;
+		// Where road centre lines cross this edge as drawn, with the road's outward direction.
+		std::vector<WallRoadCross> aCross;
+		WallPt const& oa = aOff[i];
+		WallPt const& ob = aOff[(i + 1) % n];
+		float const ex = ob.x - oa.x;
+		float const ey = ob.y - oa.y;
+		for (size_t L = 0; L + 1 < aLines.size(); L += 2)
+		{
+			WallPt const& c0 = aLines[L];
+			WallPt const& c1 = aLines[L + 1];
+			float const fx = c1.x - c0.x;
+			float const fy = c1.y - c0.y;
+			float const fDen = ex * fy - ey * fx;
+			if (fabs(fDen) < 1e-6f)
+				continue;	// parallel
+			float const gx = c0.x - oa.x;
+			float const gy = c0.y - oa.y;
+			float const u = (gx * fy - gy * fx) / fDen;	// along the (drawn) wall edge
+			float const v = (gx * ey - gy * ex) / fDen;	// along the centre-line segment
+			if (u < 0.0f || u > 1.0f || v < 0.0f || v > 1.0f)
+				continue;
+			float const fSegLen = (float)sqrt((double)(fx * fx + fy * fy));
+			if (fSegLen < 1e-4f)
+				continue;
+			WallRoadCross kX;
+			kX.kAt.x = oa.x + u * ex;
+			kX.kAt.y = oa.y + u * ey;
+			kX.fAlong = (kX.kAt.x - a.x) * kT.x + (kX.kAt.y - a.y) * kT.y;
+			kX.iSeg = L / 2;
+			kX.kDir.x = fx / fSegLen;
+			kX.kDir.y = fy / fSegLen;
+			if (kX.kDir.x * kN.x + kX.kDir.y * kN.y < 0.0f)
+			{
+				kX.kDir.x = -kX.kDir.x;	// point it outward
+				kX.kDir.y = -kX.kDir.y;
+			}
+			aCross.push_back(kX);
+		}
+		/*	One road can give several crossings close together (railroads draw two rails, junction
+			pieces fan out where arms meet, and a road may cross at a plot edge from two pieces):
+			crossings within 0.6 cell of each other along the edge count as one, at their mean
+			position and direction. */
+		std::sort(aCross.begin(), aCross.end(), wallRoadCrossLess);
+		size_t k = 0;
+		while (k < aCross.size())
+		{
+			size_t k1 = k + 1;
+			while (k1 < aCross.size() && aCross[k1].fAlong - aCross[k1 - 1].fAlong <= 0.6f * fCell)
+				k1++;
+			float fWant = 0.0f;	// crossing projected onto the edited edge: in-line gates go there
+			WallPt kD;
+			kD.x = 0.0f;
+			kD.y = 0.0f;
+			WallPt kAt;
+			kAt.x = 0.0f;
+			kAt.y = 0.0f;
+			std::vector<size_t> aCrossSegs;
+			for (size_t q = k; q < k1; q++)
+			{
+				aCrossSegs.push_back(aCross[q].iSeg);
+				fWant += aCross[q].fAlong;
+				kD.x += aCross[q].kDir.x;
+				kD.y += aCross[q].kDir.y;
+				kAt.x += aCross[q].kAt.x;
+				kAt.y += aCross[q].kAt.y;
+			}
+			int const iIn = (int)(k1 - k);	// centre-line segments in this crossing
+			int const iOut = iIn;
+			fWant /= (float)iIn;
+			kAt.x /= (float)iIn;
+			kAt.y /= (float)iIn;
+			k = k1;
+			g_iWallGateRoadSpans++;
+			WallPt kP;
+			kP.x = a.x + kT.x * fWant;
+			kP.y = a.y + kT.y * fWant;
+			float const fDLen = (float)sqrt((double)(kD.x * kD.x + kD.y * kD.y));
+			if (fDLen < 1e-4f)
+			{
+				g_iWallGateGrazes++;
+				continue;
+			}
+			kD.x /= fDLen;
+			kD.y /= fDLen;
+			float const fSquare = kD.x * kN.x + kD.y * kN.y;	// cos of the skew
+			if (fSquare < 0.2f)
+			{
+				// TEMP - RI - gate crossing diagnostic
+				if (bDiag)
+					smcLog("  crossing at (%+.1f, %+.1f): edge %d len %.1f, %d segments, skew %.0f deg -> ALONG WALL",
+						kP.x - g_kWallGateOrigin.x, kP.y - g_kWallGateOrigin.y, i, fLen, iIn,
+						acos((double)fSquare) * 57.29577951);
+				g_iWallGateGrazes++;	// running along the wall rather than through it
+				continue;
+			}
+			if (!wallRoadJoinsCity(aLines, afDepth, abLoose, aCrossSegs, fCell))
+			{
+				// TEMP - RI - gate crossing diagnostic
+				if (bDiag)
+					smcLog("  crossing at (%+.1f, %+.1f): edge %d len %.1f, %d segments -> GRAZE (road does not"
+						" join the city's streets inside the wall)",
+						kP.x - g_kWallGateOrigin.x, kP.y - g_kWallGateOrigin.y, i, fLen, iIn);
+				g_iWallGateGrazes++;
+				continue;
+			}
+			if (!wallRoadPasses(aLines, aOff, kAt, fCell, false))
+			{
+				// TEMP - RI - gate crossing diagnostic
+				if (bDiag)
+					smcLog("  crossing at (%+.1f, %+.1f): edge %d len %.1f, %d segments -> GRAZE (road never"
+						" gets 0.6 cell outside the drawn wall within 1.5 cells)",
+						kP.x - g_kWallGateOrigin.x, kP.y - g_kWallGateOrigin.y, i, fLen, iIn);
+				g_iWallGateGrazes++;
+				continue;
+			}
+			/*	A gatehouse's gate edge moves outward along the road when the EXE offsets the wall,
+				so its base point is where the road meets the edited wall line: back from the drawn
+				crossing along the road by offset / cos(skew). */
+			float const fWantHouse = (kAt.x - kD.x * g_fWallGateOffsetComp / fSquare - a.x) * kT.x +
+				(kAt.y - kD.y * g_fWallGateOffsetComp / fSquare - a.y) * kT.y;
+			WallPt kPHouse;
+			kPHouse.x = a.x + kT.x * fWantHouse;
+			kPHouse.y = a.y + kT.y * fWantHouse;
+			float const fLo = fHalf + fMargin;
+			float const fHi = fLen - fHalf - fMargin;
+			float const fMid = std::max(fLo, std::min(fHi, fWant));
+			bool const bInlineFits = (fHi >= fLo);
+			float const fShift = fabs(fMid - fWant);
+			float fDiagNeed = -1.0f;	// TEMP - RI - gate crossing diagnostic
+			float fDiagSharp = 180.0f;
+			WallGateCand kCand;
+			kCand.bHasA = false;
+			kCand.bHasB = false;
+			kCand.iHouses = 0;
+			kCand.iInline = 0;
+			/*	In-line across a nearly straight corner: an in-line gate is fitted to one wall edge
+				and kept a quarter cell clear of its ends, so a road crossing right next to a corner
+				pushes it sideways off the road, even where the wall barely turns there (measured:
+				8 and 18 degrees at Hanseong and Anju). If every corner under the gate and its
+				margins turns less than WALL_SMOOTH_MIN_ANGLE, the gate goes straight across them,
+				centred on the crossing: its towers are the points of the wall half a gate either
+				side, the corners between them go, and the skew is measured against the tower-to-
+				tower line. */
+			bool bStraddle = false;
+			float const fArcWant = aArc[i] + fWant;
+			WallPt kS0;
+			WallPt kS1;
+			{
+				bool bAnyCorner = false;
+				bool bShallow = true;
+				for (int j = 0; j < n && bShallow; j++)
+				{
+					float d = aArc[j] - fArcWant;
+					while (d > 0.5f * fPerim)
+						d -= fPerim;
+					while (d < -0.5f * fPerim)
+						d += fPerim;
+					if (fabs(d) > fHalf + fMargin)
+						continue;
+					bAnyCorner = true;
+					if (wallTurnDeg(ring[(j + n - 1) % n], ring[j], ring[(j + 1) % n]) > g_fWallSmoothMinAngle)
+						bShallow = false;
+				}
+				if (bAnyCorner && bShallow && 4.0f * (fHalf + fMargin) < fPerim)
+				{
+					kS0 = wallRingPoint(ring, aArc, fPerim, fArcWant - fHalf);
+					kS1 = wallRingPoint(ring, aArc, fPerim, fArcWant + fHalf);
+					float const fChord = wallDist(kS0, kS1);
+					if (fChord > fHalf)
+					{
+						float const fNx = fOrient * (kS1.y - kS0.y) / fChord;	// outward
+						float const fNy = -fOrient * (kS1.x - kS0.x) / fChord;
+						bStraddle = (kD.x * fNx + kD.y * fNy >= fCosSkew);
+					}
+				}
+			}
+			bool bPlaced = false;
+			bool bCornerGate = false;
+			if (bStraddle || (bInlineFits && fSquare >= fCosSkew && fShift <= 0.5f * fHalf))
+				bPlaced = true;	// in-line, near perfect
+			else
+			{
+				// A road meeting the wall at a corner gets a corner gatehouse (wallCornerGate).
+				float fCornerSharp = 180.0f;
+				if (wallCornerGate(ring, aArc, fPerim, fOrient, fCell, fHalf, aArc[i] + fWantHouse, kPHouse,
+					kD, kCand, fCornerSharp))
+				{
+					bPlaced = true;
+					bCornerGate = true;
+					fDiagSharp = fCornerSharp;
+				}
+				else if (bDiag && fCornerSharp > -9.0f)
+				{
+					// TEMP - RI - gate crossing diagnostic: why the corner gatehouse was not built
+					char szWhy[64];
+					if (fCornerSharp < -4.5f)
+						strcpy(szWhy, "its towers cannot be joined to the wall");
+					else if (fCornerSharp < -3.5f)
+						strcpy(szWhy, "no room outside the wall");
+					else if (fCornerSharp < -2.5f)
+						strcpy(szWhy, "it folds under the wall offset");
+					else if (fCornerSharp < -1.5f)
+						strcpy(szWhy, "over water or a river");
+					else
+						sprintf(szWhy, "sharpest corner %.0f", fCornerSharp);
+					smcLog("    corner gatehouse rejected at (%+.1f, %+.1f): %s",
+						kP.x - g_kWallGateOrigin.x, kP.y - g_kWallGateOrigin.y, szWhy);
+				}
+				if (!bPlaced)
+				{
+					/*	Gatehouse ("barbican"): the gate square to the road, set out along it, and two
+						side walls from its ends straight back to the wall, tilted toward the road but
+						at most 30 degrees off square to the wall, so their corners stay at 60 degrees
+						or more for roads up to about 60 degrees of skew. The cut is wherever the sides
+						meet the wall. */
+					WallPt kU;
+					kU.x = kD.y;
+					kU.y = -kD.x;
+					if (kU.x * kT.x + kU.y * kT.y < 0.0f)
+					{
+						kU.x = -kU.x;
+						kU.y = -kU.y;
+					}
+					float const fNeed = fHalf * fabs(kU.x * kN.x + kU.y * kN.y) / fSquare;
+					/*	fNeed puts the trailing tower exactly on the old wall line; WALL_GATE_OUTSET
+						more (measured square to the wall, hence / cos(skew)) gives every side wall
+						about that length, so the towers stand clear of each other and of the wall. */
+					float const fOut = fNeed + g_fWallGateOutset * fCell / fSquare;
+					float const fRayMax = 2.0f * fOut + 2.0f * fCell;	// side walls lean up to 30 deg
+					fDiagNeed = fNeed;
+					WallPt kS = kD;	// side walls, outward
+					if (fSquare < 0.8660254f)
+					{
+						float const fSide = (kD.x * kT.x + kD.y * kT.y >= 0.0f) ? 0.5f : -0.5f;
+						kS.x = 0.8660254f * kN.x + fSide * kT.x;
+						kS.y = 0.8660254f * kN.y + fSide * kT.y;
+					}
+					WallPt kBack;
+					kBack.x = -kS.x;
+					kBack.y = -kS.y;
+					if (fOut <= g_fWallGateMaxOutset * fCell)
+					{
+						WallPt kC;
+						kC.x = kPHouse.x + kD.x * fOut;
+						kC.y = kPHouse.y + kD.y * fOut;
+						float afHalf[2] = { fHalf, fHalf };
+						WallPt kG0;
+						WallPt kG1;
+						WallPt kA;
+						WallPt kB;
+						float fArcA = 0.0f;
+						float fArcB = 0.0f;
+						int iEdgeA = 0;
+						int iEdgeB = 0;
+						bool bHit0 = false;
+						bool bHit1 = false;
+						bool bNear0 = false;
+						bool bNear1 = false;
+						bool bOk = true;
+						for (int iPass = 0; iPass < 2 && bOk; iPass++)
+						{
+							kG0.x = kC.x - kU.x * afHalf[0];
+							kG0.y = kC.y - kU.y * afHalf[0];
+							kG1.x = kC.x + kU.x * afHalf[1];
+							kG1.y = kC.y + kU.y * afHalf[1];
+							bHit0 = wallRayToRing(ring, aArc, kG0, kBack, fRayMax, fArcA, kA, iEdgeA);
+							bHit1 = wallRayToRing(ring, aArc, kG1, kBack, fRayMax, fArcB, kB, iEdgeB);
+							/*	A tower past the end of a short edge can stand beside the city rather than
+								in front of it, so its side wall runs alongside the old wall and never
+								meets it; that side goes to the nearest point of the old wall instead (the
+								corner check still applies). */
+							bNear0 = !bHit0 && wallNearestOnRing(ring, aArc, kG0, fArcA, kA, iEdgeA) <= fRayMax;
+							bNear1 = !bHit1 && wallNearestOnRing(ring, aArc, kG1, fArcB, kB, iEdgeB) <= fRayMax;
+							bOk = (bHit0 || bNear0) && (bHit1 || bNear1);
+							if (bOk)
+							{
+								// no stub of old wall between a corner and a foot (wallSnapFoot)
+								wallSnapFoot(ring, aArc, fPerim, fCell, true, fArcA, kA);
+								wallSnapFoot(ring, aArc, fPerim, fCell, false, fArcB, kB);
+							}
+							if (!bOk || iPass > 0)
+								break;
+							/*	The EXE then offsets the outline outward by WALL_OFFSET_AMOUNT (mirrored as
+								WALL_GATE_OFFSET_COMP) with miters, which lengthens an edge by
+								offset * tan(turn / 2) at a convex end and shortens it at a concave one.
+								Pre-shrink each half of the gate edge by that, so the gate ends up a gate
+								width long; the sides are then traced again from the new ends. */
+							for (int iEnd = 0; iEnd < 2; iEnd++)
+							{
+								WallPt const& kG = (iEnd == 0) ? kG0 : kG1;
+								WallPt const& kPrev = (iEnd == 0) ? kA : kG0;
+								WallPt const& kNext = (iEnd == 0) ? kG1 : kB;
+								float const fTurn = std::min(150.0f, wallTurnDeg(kPrev, kG, kNext));
+								float const fConvex = (fOrient * wallCross(kPrev, kG, kNext) > 0.0f) ? 1.0f : -1.0f;
+								float const fGrow = fConvex * g_fWallGateOffsetComp *
+									(float)tan((double)fTurn * 0.5 * 0.01745329252);
+								afHalf[iEnd] = std::max(0.1f * fHalf, std::min(2.0f * fHalf, fHalf - fGrow));
+							}
+						}
+						if (!bOk)
+						{
+							fDiagSharp = -1.0f;	// TEMP - RI - gate crossing diagnostic: sides missed the wall
+							if (bDiag)
+							{
+								smcLog("    sides missed: G0 (%+.1f, %+.1f) %s the old wall, its ray %s;"
+									" G1 (%+.1f, %+.1f) %s, its ray %s (reach %.1f, back (%+.2f, %+.2f))",
+									kG0.x - g_kWallGateOrigin.x, kG0.y - g_kWallGateOrigin.y,
+									wallInsideRing(ring, kG0) ? "INSIDE" : "outside", bHit0 ? "hit" : "MISSED",
+									kG1.x - g_kWallGateOrigin.x, kG1.y - g_kWallGateOrigin.y,
+									wallInsideRing(ring, kG1) ? "INSIDE" : "outside", bHit1 ? "hit" : "MISSED",
+									fRayMax, kBack.x, kBack.y);
+							}
+						}
+						float fSpan = fArcB - fArcA;
+						while (fSpan < 0.0f)
+							fSpan += fPerim;
+						while (fSpan >= fPerim)
+							fSpan -= fPerim;
+						if (bOk && fSpan > 0.0f && fSpan < 0.5f * fPerim)
+						{
+							if (bDiag && (bNear0 || bNear1))	// TEMP - RI - gate crossing diagnostic
+								smcLog("    side wall missed the old wall, taken to its nearest point: %s%s",
+									bNear0 ? "A " : "", bNear1 ? "B" : "");
+							kCand.fCutStart = fArcA;
+							kCand.fCutEnd = fArcA + fSpan;
+							kCand.kA = kA;
+							kCand.kB = kB;
+							kCand.bHasA = (wallDist(kA, kG0) >= 0.1f * fCell);
+							kCand.bHasB = (wallDist(kG1, kB) >= 0.1f * fCell);
+							kCand.aTowers.push_back(kG0);
+							kCand.aTowers.push_back(kG1);
+							kCand.aCentres.push_back(kC);
+							kCand.iHouses = 1;
+							wallGateBuildSeq(kCand);
+							fDiagSharp = wallGateSharpest(ring, aArc, fPerim, fCell, kCand);
+							if (fDiagSharp >= g_fWallSmoothMinCornerAngle && !wallGateOnLand(kCand.aSeq, fCell))
+								fDiagSharp = -2.0f;	// TEMP - RI - gate crossing diagnostic: over water
+							if (fDiagSharp >= g_fWallSmoothMinCornerAngle &&
+								wallGateFolds(ring, aArc, fPerim, fOrient, fCell, kCand))
+							{
+								fDiagSharp = -3.0f;	// the wall offset would fold it
+							}
+							if (fDiagSharp >= g_fWallSmoothMinCornerAngle)
+								bPlaced = true;
+							else
+							{
+								kCand.aTowers.clear();
+								kCand.aCentres.clear();
+								kCand.bHasA = false;
+								kCand.bHasB = false;
+								kCand.iHouses = 0;
+							}
+						}
+					}
+				}
+				if (!bPlaced && bInlineFits && fShift <= fHalf)
+					bPlaced = true;	// fallback: in-line, shifted at most half a gate width
+			}
+			if (bDiag)
+			{
+				// TEMP - RI - gate crossing diagnostic
+				char szSharp[48];
+				if (fDiagSharp < -2.5f)
+					strcpy(szSharp, "folds under the wall offset");
+				else if (fDiagSharp < -1.5f)
+					strcpy(szSharp, "over water or a river");
+				else if (fDiagSharp < 0.0f)
+					strcpy(szSharp, "sides missed the wall");
+				else
+					sprintf(szSharp, "sharpest corner %.0f", fDiagSharp);
+				smcLog("  crossing at (%+.1f, %+.1f): edge %d len %.1f, in/out %d/%d, skew %.0f deg; gatehouse"
+					" outset %.1f (max %.1f), %s; in-line %s, shift %.1f (max %.1f)"
+					" -> %s", kP.x - g_kWallGateOrigin.x, kP.y - g_kWallGateOrigin.y, i, fLen, iIn, iOut,
+					acos((double)std::min(1.0f, fSquare)) * 57.29577951,
+					fDiagNeed < 0.0f ? -1.0f : fDiagNeed + g_fWallGateOutset * fCell / fSquare,
+					g_fWallGateMaxOutset * fCell, szSharp,
+					bInlineFits ? "fits" : "does not fit", fShift, fHalf,
+					!bPlaced ? "SKIP" : (kCand.iHouses > 0 ? (bCornerGate ? "corner gatehouse" : "gatehouse") :
+					(bStraddle ? "in-line across a shallow corner" : "in-line")));
+			}
+			if (bDiag && bPlaced && kCand.iHouses > 0)
+			{
+				/*	TEMP - RI - gate alignment diagnostic: the EXE's offset moves the gate edge along
+					its normal (the road direction kD) by WALL_GATE_OFFSET_COMP; how far is that drawn
+					gate centre from the road's centre line? */
+				WallPt kDrawn;
+				kDrawn.x = kCand.aCentres[0].x + kD.x * g_fWallGateOffsetComp;
+				kDrawn.y = kCand.aCentres[0].y + kD.y * g_fWallGateOffsetComp;
+				float fOff = FLT_MAX;
+				for (size_t L = 0; L + 1 < aLines.size(); L += 2)
+					fOff = std::min(fOff, wallSegDist(kDrawn, aLines[L], aLines[L + 1]));
+				smcLog("    gatehouse centre as drawn (%+.1f, %+.1f) is %.1f off the road (gate half-width %.1f)",
+					kDrawn.x - g_kWallGateOrigin.x, kDrawn.y - g_kWallGateOrigin.y, fOff, fHalf);
+			}
+			if (!bPlaced)
+			{
+				g_iWallGateSkipped++;
+				continue;
+			}
+			if (kCand.iHouses == 0 && bStraddle)
+			{
+				kCand.fCutStart = fArcWant - fHalf;
+				kCand.fCutEnd = fArcWant + fHalf;
+				while (kCand.fCutStart < 0.0f)
+				{
+					kCand.fCutStart += fPerim;
+					kCand.fCutEnd += fPerim;
+				}
+				kCand.aTowers.push_back(kS0);
+				kCand.aTowers.push_back(kS1);
+				WallPt kMidPt;
+				kMidPt.x = 0.5f * (kS0.x + kS1.x);
+				kMidPt.y = 0.5f * (kS0.y + kS1.y);
+				kCand.aCentres.push_back(kMidPt);
+				kCand.iInline = 1;
+				wallGateBuildSeq(kCand);
+			}
+			else if (kCand.iHouses == 0)
+			{
+				WallPt kG0;
+				kG0.x = a.x + kT.x * (fMid - fHalf);
+				kG0.y = a.y + kT.y * (fMid - fHalf);
+				WallPt kG1;
+				kG1.x = a.x + kT.x * (fMid + fHalf);
+				kG1.y = a.y + kT.y * (fMid + fHalf);
+				kCand.fCutStart = aArc[i] + fMid - fHalf;
+				kCand.fCutEnd = aArc[i] + fMid + fHalf;
+				kCand.aTowers.push_back(kG0);
+				kCand.aTowers.push_back(kG1);
+				WallPt kMidPt;
+				kMidPt.x = a.x + kT.x * fMid;
+				kMidPt.y = a.y + kT.y * fMid;
+				kCand.aCentres.push_back(kMidPt);
+				kCand.iInline = 1;
+				wallGateBuildSeq(kCand);
+			}
+			kCand.kCross = kP;
+			kCand.fSquare = fSquare;
+			aCands.push_back(kCand);
+		}
+	}
+
+	// One road crossing near a wall corner can show up on both edges there: keep the squarer.
+	for (size_t c = 0; c < aCands.size(); c++)
+	{
+		for (size_t c2 = c + 1; c2 < aCands.size(); c2++)
+		{
+			if (wallDist(aCands[c].kCross, aCands[c2].kCross) > 0.6f * fCell)
+				continue;
+			size_t const iDrop = (aCands[c2].fSquare > aCands[c].fSquare) ? c : c2;
+			if (bDiag)	// TEMP - RI - gate crossing diagnostic
+			{
+				smcLog("  crossing at (%+.1f, %+.1f) duplicates the one at (%+.1f, %+.1f): DROPPED",
+					aCands[iDrop].kCross.x - g_kWallGateOrigin.x, aCands[iDrop].kCross.y - g_kWallGateOrigin.y,
+					aCands[c + c2 - iDrop].kCross.x - g_kWallGateOrigin.x,
+					aCands[c + c2 - iDrop].kCross.y - g_kWallGateOrigin.y);
+			}
+			aCands.erase(aCands.begin() + iDrop);
+			g_iWallGateSkipped++;
+			c = (size_t)-1;	// restart: indices moved
+			break;
+		}
+	}
+	if (aCands.empty())
+		return;
+
+	/*	Gates whose cuts overlap are joined into one structure (the first gate's start, its towers,
+		a short wall, the second gate's towers, its end) if that keeps every corner at least
+		WALL_SMOOTH_MIN_CORNER_ANGLE and the joining wall stays outside the old outline (so it
+		never cuts over buildings); otherwise the later gate is dropped. */
+	std::sort(aCands.begin(), aCands.end(), wallGateCandLess);
+	std::vector<WallGateCand> aKept;
+	for (size_t c = 0; c < aCands.size(); c++)
+	{
+		if (!aKept.empty() && aCands[c].fCutStart < aKept.back().fCutEnd + fMargin)
+		{
+			WallGateCand kMerged = aKept.back();
+			kMerged.fCutEnd = std::max(kMerged.fCutEnd, aCands[c].fCutEnd);
+			kMerged.aTowers.insert(kMerged.aTowers.end(), aCands[c].aTowers.begin(), aCands[c].aTowers.end());
+			kMerged.aCentres.insert(kMerged.aCentres.end(), aCands[c].aCentres.begin(), aCands[c].aCentres.end());
+			kMerged.bHasB = aCands[c].bHasB;
+			kMerged.kB = aCands[c].kB;
+			kMerged.iHouses += aCands[c].iHouses;
+			kMerged.iInline += aCands[c].iInline;
+			wallGateBuildSeq(kMerged);
+			WallPt const& kJ0 = aKept.back().aTowers.back();
+			WallPt const& kJ1 = aCands[c].aTowers.front();
+			WallPt kJoin;
+			kJoin.x = 0.5f * (kJ0.x + kJ1.x);
+			kJoin.y = 0.5f * (kJ0.y + kJ1.y);
+			float const fSharp = wallGateSharpest(ring, aArc, fPerim, fCell, kMerged);
+			bool const bOk = (fSharp >= g_fWallSmoothMinCornerAngle && !wallInsideRing(ring, kJoin));
+			if (bDiag)	// TEMP - RI - gate crossing diagnostic
+			{
+				smcLog("  gate at (%+.1f, %+.1f) overlaps the previous gate: %s (sharpest corner %.0f)",
+					aCands[c].aCentres[0].x - g_kWallGateOrigin.x, aCands[c].aCentres[0].y - g_kWallGateOrigin.y,
+					bOk ? "MERGED" : "DROPPED", fSharp);
+			}
+			if (bOk)
+				aKept.back() = kMerged;
+			else
+				g_iWallGateSkipped++;
+			continue;
+		}
+		aKept.push_back(aCands[c]);
+	}
+	if (aKept.size() > 1 &&
+		aKept.front().fCutStart + fPerim < aKept.back().fCutEnd + fMargin)
+	{
+		aKept.pop_back();
+		g_iWallGateSkipped++;
+	}
+
+	// Start the splice at a vertex outside every cut, so no cut wraps past the start.
+	int iStart = -1;
+	for (int i = 0; i < n && iStart < 0; i++)
+	{
+		bool bInside = false;
+		for (size_t c = 0; c < aKept.size() && !bInside; c++)
+		{
+			for (int w = -1; w <= 1; w++)
+			{
+				float const s = aArc[i] + w * fPerim;
+				if (s > aKept[c].fCutStart && s < aKept[c].fCutEnd)
+					bInside = true;
+			}
+		}
+		if (!bInside)
+			iStart = i;
+	}
+	if (iStart < 0)
+	{
+		g_iWallGateSkipped += (int)aKept.size();
+		return;
+	}
+	for (size_t c = 0; c < aKept.size(); c++)
+	{
+		float const fLenCut = aKept[c].fCutEnd - aKept[c].fCutStart;
+		float s = aKept[c].fCutStart - aArc[iStart];
+		while (s < 0.0f)
+			s += fPerim;
+		while (s >= fPerim)
+			s -= fPerim;
+		aKept[c].fCutStart = s;
+		aKept[c].fCutEnd = s + fLenCut;
+	}
+	std::sort(aKept.begin(), aKept.end(), wallGateCandLess);
+	std::vector<WallPt> out;
+	size_t iNext = 0;
+	for (int j = 0; j < n; j++)
+	{
+		int const idx = (iStart + j) % n;
+		float fA = aArc[idx] - aArc[iStart];
+		if (fA < 0.0f)
+			fA += fPerim;
+		float fB = (j + 1 < n) ? aArc[(iStart + j + 1) % n] - aArc[iStart] : fPerim;
+		if (fB < 0.0f)
+			fB += fPerim;
+		bool bInside = false;
+		for (size_t c = 0; c < aKept.size(); c++)
+		{
+			if (fA > aKept[c].fCutStart && fA < aKept[c].fCutEnd)
+				bInside = true;
+		}
+		if (!bInside && (out.empty() || wallDist(out.back(), ring[idx]) > 0.01f))
+			out.push_back(ring[idx]);
+		while (iNext < aKept.size() && aKept[iNext].fCutStart >= fA &&
+			(aKept[iNext].fCutStart < fB || j + 1 == n))
+		{
+			for (size_t q = 0; q < aKept[iNext].aSeq.size(); q++)
+			{
+				if (out.empty() || wallDist(out.back(), aKept[iNext].aSeq[q]) > 0.01f)
+					out.push_back(aKept[iNext].aSeq[q]);
+			}
+			iNext++;
+		}
+	}
+	if (out.size() > 1 && wallDist(out.front(), out.back()) <= 0.01f)
+		out.pop_back();
+	if (out.size() < 4)
+	{
+		g_iWallGateSkipped += (int)aKept.size();
+		return;
+	}
+	for (size_t c = 0; c < aKept.size(); c++)
+	{
+		g_aWallGates.insert(g_aWallGates.end(), aKept[c].aCentres.begin(), aKept[c].aCentres.end());
+		g_abWallGateInline.insert(g_abWallGateInline.end(), aKept[c].aCentres.size(), aKept[c].iHouses == 0);
+		g_iWallGateHouses += aKept[c].iHouses;
+		g_iWallGateInline += aKept[c].iInline;
+		if (bDiag)
+		{
+			for (size_t g = 0; g < aKept[c].aCentres.size(); g++)
+			{
+				smcLog("  %s at (%+.1f, %+.1f) from centre (outline frame)%s",
+					aKept[c].iHouses > 0 ? "gatehouse" : "in-line gate",
+					aKept[c].aCentres[g].x - g_kWallGateOrigin.x, aKept[c].aCentres[g].y - g_kWallGateOrigin.y,
+					aKept[c].aCentres.size() > 1 ? ", merged structure" : "");
+			}
+		}
+	}
+	if (bDiag)
+	{
+		// TEMP - RI - outline dump: each gatehouse's own points, then the whole outline with gates.
+		for (size_t c = 0; c < aKept.size(); c++)
+		{
+			if (aKept[c].iHouses == 0)
+				continue;
+			char szPts[400];
+			int iLen = 0;
+			szPts[0] = '\0';
+			for (size_t q = 0; q < aKept[c].aSeq.size() && iLen < 360; q++)
+			{
+				iLen += sprintf(szPts + iLen, " (%+.1f, %+.1f)", aKept[c].aSeq[q].x - g_kWallGateOrigin.x,
+					aKept[c].aSeq[q].y - g_kWallGateOrigin.y);
+			}
+			smcLog("  gatehouse points (%s%d towers%s):%s", aKept[c].bHasA ? "foot A, " : "",
+				(int)aKept[c].aTowers.size(), aKept[c].bHasB ? ", foot B" : "", szPts);
+		}
+		for (size_t q0 = 0; q0 < out.size(); q0 += 10)
+		{
+			char szPts[400];
+			int iLen = 0;
+			szPts[0] = '\0';
+			for (size_t q = q0; q < out.size() && q < q0 + 10; q++)
+			{
+				iLen += sprintf(szPts + iLen, " (%+.1f, %+.1f)", out[q].x - g_kWallGateOrigin.x,
+					out[q].y - g_kWallGateOrigin.y);
+			}
+			smcLog("  outline %d..:%s", (int)q0, szPts);
+		}
+	}
+	ring.swap(out);
+}
+
+/*	Replaces the generate step's CALL FUN_00432150 (V1 0x004CC0CC), which builds the per-edge
+	and per-post records from the final outline (12-byte points). Afterwards: register the
+	gate model with FUN_00417b90 as a non-random piece (bRandom false: the piece builder
+	FUN_00430ac0 only draws it where forced) and force it onto each gate's edge by setting the
+	edge record's +4 (0xFFFFFFFF = nothing forced, as the aqueduct end pieces use it). Edges
+	are matched to gate centres by position: the outward offset has moved them by about
+	WALL_OFFSET_AMOUNT, and position does not depend on the vertex order. The outline here is
+	relative to the city plot point (FUN_004cb820 subtracts it), the gate centres are world. */
+/*	TEMP - RI - outline frame diagnostic: the 8 axis-aligned frames about a point.
+	Frame bits: 1 = negate x, 2 = negate y, 4 = swap x and y (applied first). */
+static WallPt wallGateFrame(WallPt p, int iFrame)
+{
+	if (iFrame & 4)
+		std::swap(p.x, p.y);
+	if (iFrame & 1)
+		p.x = -p.x;
+	if (iFrame & 2)
+		p.y = -p.y;
+	return p;
+}
+
+/*	Index of the edge fMinLen..fMaxLen long whose midpoint is nearest kGate and closer than
+	fMaxDist, or -1. fNearest/fNearestLen report the nearest midpoint of any length, for
+	diagnostics. Points are 12 bytes (x, y, z). */
+static int wallNearestGateEdge(float const* pPts, int nPts, int nEdges, WallPt const& kGate,
+	float fMinLen, float fMaxLen, float fMaxDist, float& fBestDist, float& fNearest,
+	float& fNearestLen)
+{
+	int iBest = -1;
+	fBestDist = fMaxDist;
+	fNearest = -1.0f;
+	fNearestLen = -1.0f;
+	for (int j = 0; j < nEdges && j + 1 < nPts; j++)
+	{
+		WallPt a;
+		a.x = pPts[3 * j];
+		a.y = pPts[3 * j + 1];
+		WallPt b;
+		b.x = pPts[3 * j + 3];
+		b.y = pPts[3 * j + 4];
+		WallPt m;
+		m.x = 0.5f * (a.x + b.x);
+		m.y = 0.5f * (a.y + b.y);
+		float const d = wallDist(m, kGate);
+		float const fLen = wallDist(a, b);
+		if (fNearest < 0.0f || d < fNearest)
+		{
+			fNearest = d;
+			fNearestLen = fLen;
+		}
+		if (fLen >= fMinLen && fLen <= fMaxLen && d < fBestDist)
+		{
+			iBest = j;
+			fBestDist = d;
+		}
+	}
+	return iBest;
+}
+
+// MOD - START - RI - Gate Wonder
+static int wallGateWonderType()
+{
+	if (g_iWallGateWonder == -2)
+		g_iWallGateWonder = g_szWallGateWonder.empty() ? -1 : GC.getInfoTypeForString(g_szWallGateWonder.c_str());
+	return g_iWallGateWonder;
+}
+
+/*	Stores the gate the wonder stands over for pCity (bHas false: none), and queues the city to
+	be laid out again if that changed while the city has the wonder, so a wonder placed before
+	its wall was built catches up. */
+static void wallSetWonderGate(CvCity const* pCity, bool bHas, WallWonderGate const& kGate)
+{
+	if (pCity == NULL || wallGateWonderType() < 0)
+		return;
+	std::pair<int, int> const kKey((int)pCity->getOwnerINLINE(), pCity->getID());
+	std::map<std::pair<int, int>, WallWonderGate>::iterator it = g_mapWallWonderGates.find(kKey);
+	bool bChanged;
+	if (!bHas)
+	{
+		bChanged = (it != g_mapWallWonderGates.end());
+		if (bChanged)
+			g_mapWallWonderGates.erase(it);
+	}
+	else
+	{
+		bChanged = (it == g_mapWallWonderGates.end() || fabs(it->second.fX - kGate.fX) > 0.5f ||
+			fabs(it->second.fY - kGate.fY) > 0.5f || fabs(it->second.fFacing - kGate.fFacing) > 0.01f);
+		g_mapWallWonderGates[kKey] = kGate;
+	}
+	if (bChanged && pCity->getNumBuilding((BuildingTypes)wallGateWonderType()) > 0)
+		g_aWallWonderPending.push_back(kKey);
+}
+// MOD - END - RI - Gate Wonder
+
+static void __fastcall wallBuildRecordsHook(void* pPolyline, void* edxDummy, void* pHelper)
+{
+	g_pfnWallBuildRecords(pPolyline, edxDummy, pHelper);
+	CvCity const* const pWonderCity = g_pWallBuildCity;	// MOD - RI - Gate Wonder
+	g_pWallBuildCity = NULL;
+	if (g_aWallGates.empty())
+	{
+		WallWonderGate kNone;
+		kNone.fX = kNone.fY = kNone.fFacing = 0.0f;
+		wallSetWonderGate(pWonderCity, false, kNone);	// MOD - RI - Gate Wonder
+		return;
+	}
+	byte* const pHelp = static_cast<byte*>(pHelper);
+	// The helper's own point copy (+0x34/+0x38, 12-byte points): the piece builder draws edge
+	// record i between its points i and i+1, whatever order FUN_00432150 copied them in.
+	float const* const pPts = *reinterpret_cast<float const* const*>(pHelp + 0x34);
+	float const* const pPtsEnd = *reinterpret_cast<float const* const*>(pHelp + 0x38);
+	byte* const pEdges = *reinterpret_cast<byte* const*>(pHelp + 0x48);
+	byte* const pEdgesEnd = *reinterpret_cast<byte* const*>(pHelp + 0x4C);
+	int const nPts = (pPts != NULL) ? (int)(pPtsEnd - pPts) / 3 : 0;
+	int const nEdges = (pEdges != NULL) ? (int)((pEdgesEnd - pEdges) / 0x2C) : 0;
+	int iMatched = 0;
+	float fFirstBestDist = -1.0f;	// diagnostics for the first gate, logged if it fails
+	float fFirstBestLen = -1.0f;
+	if (nPts >= 2 && nEdges >= 1)
+	{
+		/*	The outline here is city-relative and otherwise in the frame of the one the trace hook
+			edited (all in-game logs: frame 0). The outward offset has moved each gate edge by
+			about WALL_OFFSET_AMOUNT, so match the nearest edge midpoint within a cell, among edges
+			0.6 to 1.6 gate widths long (which leaves out a gatehouse's short connectors and the
+			long wall edges a gate must never be stretched along). */
+		float const fMinLen = 0.6f * g_fWallGateWidth * g_fWallCellWorld;
+		float const fMaxLen = 1.6f * g_fWallGateWidth * g_fWallCellWorld;	// never stretch a gate along a wall
+		float const fMaxDist = g_fWallCellWorld;
+		std::string const szArt(g_szWallGateArtBuild);
+		int const iModel = g_pfnWallAddModel(pHelper, NULL, &szArt, 1, false);
+		/*	MOD - RI - Gate Wonder: the gate the wonder goes over is the in-line gate (else any)
+			whose direction from the city point is closest to due north, so it stays the same
+			gate from one rebuild to the next. The outline is closed and its winding gives the
+			outward side of each edge. */
+		float fArea = 0.0f;
+		for (int j = 0; j + 1 < nPts; j++)
+			fArea += pPts[3 * j] * pPts[3 * j + 4] - pPts[3 * j + 3] * pPts[3 * j + 1];
+		float const fWind = (fArea >= 0.0f) ? 1.0f : -1.0f;	// +1 counter-clockwise
+		int iWonderRank = -1;	// 1 in-line, 0 gatehouse
+		float fWonderNorth = -2.0f;
+		int iWonderEdge = -1;
+		WallWonderGate kWonder;
+		kWonder.fX = kWonder.fY = kWonder.fFacing = 0.0f;
+		for (int g = 0; g < (int)g_aWallGates.size(); g++)
+		{
+			WallPt kGate = g_aWallGates[g];
+			kGate.x -= g_kWallGateOrigin.x;
+			kGate.y -= g_kWallGateOrigin.y;
+			float fDist, fNear, fNearLen;
+			int const iEdge = wallNearestGateEdge(pPts, nPts, nEdges, kGate, fMinLen, fMaxLen,
+				fMaxDist, fDist, fNear, fNearLen);
+			if (g == 0)
+			{
+				fFirstBestDist = fNear;
+				fFirstBestLen = fNearLen;
+			}
+			if (iEdge >= 0)
+			{
+				*reinterpret_cast<int*>(pEdges + 0x2C * iEdge + 4) = iModel;
+				iMatched++;
+				{
+					// MOD - RI - Gate Wonder: this gate's edge as drawn (the records are after the
+					// EXE's offset), city-relative.
+					float const ax = pPts[3 * iEdge];
+					float const ay = pPts[3 * iEdge + 1];
+					float const bx = pPts[3 * iEdge + 3];
+					float const by = pPts[3 * iEdge + 4];
+					float const mx = 0.5f * (ax + bx);
+					float const my = 0.5f * (ay + by);
+					float const fLen = (float)sqrt((double)(mx * mx + my * my));
+					float const fNorth = (fLen > 0.01f) ? my / fLen : -1.0f;
+					int const iRank = (g < (int)g_abWallGateInline.size() && g_abWallGateInline[g]) ? 1 : 0;
+					if (iRank > iWonderRank || (iRank == iWonderRank && fNorth > fWonderNorth))
+					{
+						iWonderRank = iRank;
+						fWonderNorth = fNorth;
+						iWonderEdge = iEdge;
+						kWonder.fX = g_kWallGateOrigin.x + mx;
+						kWonder.fY = g_kWallGateOrigin.y + my;
+						// outward normal of a -> b: (dy, -dx) for a counter-clockwise outline
+						kWonder.fFacing = (float)atan2((double)(-fWind * (bx - ax)), (double)(fWind * (by - ay)));
+					}
+				}
+				if (g_iWallGateDiagLogs <= 250 && g_iWallGateRecordLogs < 1500)
+				{
+					g_iWallGateRecordLogs++;
+					smcLog("  gate %d: record %d of %d edges, midpoint %.1f away (%d points)",
+						g, iEdge, nEdges, fDist, nPts);
+				}
+			}
+		}
+		wallSetWonderGate(pWonderCity, iWonderRank >= 0, kWonder);	// MOD - RI - Gate Wonder
+		/*	MOD - RI - Gate Wonder: in a city that has the wonder, its gate's edge gets the empty
+			model instead (so the wall does not run through the wonder either), and the posts
+			at that edge's two ends are dropped. Post records: helper +0x58/+0x5C, 0x10 bytes
+			each, first byte set = a post at that point (as the piece builder reads them). */
+		if (iWonderEdge >= 0 && pWonderCity != NULL && !g_szWallGateWonderEmptyArt.empty() &&
+			wallGateWonderType() >= 0 && pWonderCity->getNumBuilding((BuildingTypes)wallGateWonderType()) > 0)
+		{
+			std::string const szEmpty(g_szWallGateWonderEmptyArt);
+			int const iEmpty = g_pfnWallAddModel(pHelper, NULL, &szEmpty, 1, false);
+			*reinterpret_cast<int*>(pEdges + 0x2C * iWonderEdge + 4) = iEmpty;
+			byte* const pPosts = *reinterpret_cast<byte* const*>(pHelp + 0x58);
+			byte* const pPostsEnd = *reinterpret_cast<byte* const*>(pHelp + 0x5C);
+			int const nPosts = (pPosts != NULL && pPostsEnd > pPosts) ? (int)((pPostsEnd - pPosts) / 0x10) : 0;
+			if (nPosts > 0 && isReadableMem(pPosts, nPosts * 0x10))
+			{
+				int aiPost[3] = { iWonderEdge, iWonderEdge + 1, -1 };
+				// a closed outline repeats its first point last: that post is post 0 as well
+				if (iWonderEdge + 1 == nPts - 1 && nPts >= 2 &&
+					fabs(pPts[0] - pPts[3 * (nPts - 1)]) < 0.01f && fabs(pPts[1] - pPts[3 * (nPts - 1) + 1]) < 0.01f)
+				{
+					aiPost[2] = 0;
+				}
+				for (int k = 0; k < 3; k++)
+				{
+					if (aiPost[k] >= 0 && aiPost[k] < nPosts)
+						pPosts[0x10 * aiPost[k]] = 0;
+				}
+			}
+		}
+	}
+	if (iMatched < (int)g_aWallGates.size() && g_iWallGateUnmatchedLogs < 50)
+	{
+		g_iWallGateUnmatchedLogs++;
+		smcLog("WallGates: %d of %d gates matched no edge (%d points, %d edges); first gate:"
+			" nearest edge midpoint %.1f away, that edge %.1f long, gate width %.1f",
+			(int)g_aWallGates.size() - iMatched, (int)g_aWallGates.size(), nPts, nEdges,
+			fFirstBestDist, fFirstBestLen, g_fWallGateWidth * g_fWallCellWorld);
+	}
+	g_aWallGates.clear();
+	g_abWallGateInline.clear();
+}
+
 static void __fastcall wallTraceHook(void* pBuilder, void* edxDummy, WallPolyline* pOut)
 {
 	g_iWallLeavesWidened = 0;
 	g_iWallLargestStampRows = 0;
 	g_iWallLargestStampCols = 0;
 	g_pfnWallTrace(pBuilder, edxDummy, pOut);
+	g_aWallGates.clear();
+	g_abWallGateInline.clear();
+	{
+		CvCity const* const pRotCity = *reinterpret_cast<CvCity const* const*>(
+			static_cast<byte*>(pBuilder) + 4);
+		WallPt kCentre;
+		kCentre.x = (pRotCity != NULL) ? pRotCity->plot()->getPointX() : 0.0f;
+		kCentre.y = (pRotCity != NULL) ? pRotCity->plot()->getPointY() : 0.0f;
+		wallReadNodeRotation(kCentre);
+	}
+	g_iWallGateRoadSpans = 0;
+	g_iWallGateSkipped = 0;
+	g_iWallGateNoSymbol = 0;
+	g_iWallGateHouses = 0;
+	g_iWallGateInline = 0;
+	g_iWallGateGrazes = 0;
 	if (pOut == NULL || pOut->pBegin == NULL)
 		return;
 	int const iCount = (int)(pOut->pEnd - pOut->pBegin);
@@ -5026,11 +6761,72 @@ static void __fastcall wallTraceHook(void* pBuilder, void* edxDummy, WallPolylin
 	}
 	if (fStep >= 1e30f)
 		return;
+	// TEMP - RI - outline frame diagnostic: walls hug buildings, which stand on land, so in a
+	// coastal city only the outline's true frame keeps its vertices out of the water.
+	if (g_iWallFrameDiagLogs < 10)
+	{
+		CvCity const* const pDiagCity = *reinterpret_cast<CvCity const* const*>(
+			static_cast<byte*>(pBuilder) + 4);
+		if (pDiagCity != NULL)
+		{
+			g_iWallFrameDiagLogs++;
+			WallPt kC;
+			kC.x = pDiagCity->plot()->getPointX();
+			kC.y = pDiagCity->plot()->getPointY();
+			int aiWet[8];
+			for (int f = 0; f < 8; f++)
+			{
+				aiWet[f] = 0;
+				for (size_t i = 0; i < ring.size(); i++)
+				{
+					WallPt kRel;
+					kRel.x = ring[i].x - kC.x;
+					kRel.y = ring[i].y - kC.y;
+					WallPt kP = wallGateFrame(kRel, f);
+					kP.x += kC.x;
+					kP.y += kC.y;
+					if (wallTerrainZ(kP, true) > wallTerrainZ(kP, false) + 0.01f)
+						aiWet[f]++;
+				}
+			}
+			smcLog("WallFrameDiag: %S: %d vertices; underwater per frame 0..7 = %d %d %d %d %d %d %d %d"
+				" (bit 1 negate x, 2 negate y, 4 swap first)", pDiagCity->getName().GetCString(),
+				(int)ring.size(), aiWet[0], aiWet[1], aiWet[2], aiWet[3], aiWet[4], aiWet[5],
+				aiWet[6], aiWet[7]);
+		}
+	}
 	g_iWallRefusedWater = 0;
 	g_iWallRefusedDip = 0;
 	g_fWallDeepestDip = 0.0f;
 	g_iWallRefusedSharp = 0;
-	wallSimplify(ring, 3.0f * fStep);
+	wallSimplify(ring, g_fWallCellSize);
+	if (g_pfnWallBuildRecords != NULL)
+	{
+		CvCity const* const pCity = *reinterpret_cast<CvCity const* const*>(
+			static_cast<byte*>(pBuilder) + 4);
+		g_szWallGateArtBuild = wallGateArtFor(pBuilder);
+		if (pCity != NULL && !g_szWallGateArtBuild.empty())
+		{
+			g_fWallCellWorld = g_fWallCellSize;
+			g_pWallBuildCity = pCity;	// MOD - RI - Gate Wonder
+			wallPlaceGates(ring, pCity, g_fWallCellWorld);
+		}
+	}
+	int const iNeed = (int)ring.size() + 1;	// closing point included
+	if (iNeed > (int)(pOut->pCapacity - pOut->pBegin))
+	{
+		/*	Gates can add more vertices than the traced outline had. The EXE allocates this
+			vector through its own operator new, which is MSVCR71's malloc, and frees it with
+			MSVCR71's operator delete (= free); the DLL imports the same MSVCR71 malloc/free, so
+			a malloc'd replacement is freed correctly later. (Not the DLL's operator new: under
+			USE_MEMMANAGER it goes to gDLL->newMem.) */
+		WallPt* const pNew = static_cast<WallPt*>(malloc(iNeed * sizeof(WallPt)));
+		if (pNew == NULL)
+			return;	// keep the EXE's outline untouched
+		free(pOut->pBegin);
+		pOut->pBegin = pNew;
+		pOut->pCapacity = pNew + iNeed;
+	}
 	for (size_t i = 0; i < ring.size(); i++)
 		pOut->pBegin[i] = ring[i];
 	pOut->pBegin[ring.size()] = ring[0];
@@ -5043,14 +6839,15 @@ static void __fastcall wallTraceHook(void* pBuilder, void* edxDummy, WallPolylin
 		for (int i = 0; i < nOut; i++)
 			fSharpest = std::min(fSharpest,
 				wallCornerDeg(ring[(i + nOut - 1) % nOut], ring[i], ring[(i + 1) % nOut]));
-		char szMsg[256];
-		sprintf(szMsg, "WallOutlineSmoothing: %d -> %d corners (trace step %.3f);"
+		smcLog("WallOutlineSmoothing: %d -> %d corners (trace step %.3f);"
 			" refused %d water / %d dip / %d sharp, deepest dip %.2f, sharpest corner %.1f,"
-			" %d large leaves, largest stamp %dx%d",
+			" %d large leaves, largest stamp %dx%d; %d gates (%d gatehouses, %d in-line) / %d road"
+			" crossings, %d grazes, %d skipped, %d plots without a route object",
 			iCount - 1, nOut, fStep, g_iWallRefusedWater, g_iWallRefusedDip,
 			g_iWallRefusedSharp, g_fWallDeepestDip, fSharpest, g_iWallLeavesWidened,
-			g_iWallLargestStampCols, g_iWallLargestStampRows);
-		gDLL->logMsg("SelfMod.log", szMsg);
+			g_iWallLargestStampCols, g_iWallLargestStampRows, (int)g_aWallGates.size(),
+			g_iWallGateHouses, g_iWallGateInline, g_iWallGateRoadSpans, g_iWallGateGrazes,
+			g_iWallGateSkipped, g_iWallGateNoSymbol);
 	}
 }
 
@@ -5085,6 +6882,195 @@ static void __stdcall wallStampRect(void* pGrid, int iRow, int iRows, int iValue
 	}
 }
 
+/*	MOD - START - RI - Gate Wonder
+	Building models are placed by FUN_004377e0 (V1; V2 0x00437C10), called from the layout
+	dispatcher FUN_00437e90 at two sites (the main model, and each part of a model with
+	several). Its stack arguments: parent node, x, y, z, scale, then the 3x3 rotation (9 floats,
+	row-major); it returns with RET 0x38. x and y are world positions (it subtracts the city
+	point), z is unused. Right before each of the two calls the EXE asks the DLL for the
+	building's art (CvCity::getBuildingArtInfo, recorded by wallNoteBuildingArt), so the DLL
+	knows which building is being placed. For WALL_GATE_WONDER in a city with a stored gate,
+	the position and rotation are replaced by the gate's: the model keeps its own NIF, textures
+	and scale, and its footprint stays at its layout slot (so the wall does not change). Models
+	face +Y (north) unrotated; WALL_GATE_WONDER_ROTATION turns the model further if its front
+	is another way. */
+/*	Height: FUN_004377e0 ignores its z argument, and the model node's own height stays 0
+	(measured), so the model is drawn at the height of its layout spot, which comes from above
+	it in the scene. On uneven ground that floats or sinks it at the gate (measured: 18 units
+	at Barygaza). The post-hook gives the node the terrain difference, gate minus layout spot,
+	as its own height. */
+static byte* g_pWallWonderNode = NULL;	// set by the pre-hook for the post-hook
+static float g_afWallWonderBefore[4];	// node translation x, y, z and scale before placement
+static float g_fWallWonderLeafZ = 0.0f;	// terrain at the layout spot
+static float g_fWallWonderGateZ = 0.0f;	// terrain at the gate
+static DWORD g_dwWallWonderReturn = 0;	// the dispatcher's return address, held by the cave
+
+static float wallWonderTerrainZ(float x, float y)
+{
+	NiPoint3 pt(x, y, 0.0f);
+	return gDLL->getEngineIFace()->GetHeightmapZ(pt, false);
+}
+
+static void __stdcall wallGateWonderAfter()
+{
+	byte* const pNode = g_pWallWonderNode;
+	g_pWallWonderNode = NULL;
+	if (pNode == NULL || !isReadableMem(pNode, 0x64))
+		return;
+	float* const pT = reinterpret_cast<float*>(pNode + 0x54);
+	float const fZBefore = pT[2];
+	pT[2] += g_fWallWonderGateZ - g_fWallWonderLeafZ;
+	if (g_iWallWonderLogs < 50)	// TEMP - RI - gate wonder height diagnostic
+	{
+		smcLog("GateWonder height: node translation before (%.1f, %.1f, %.2f) scale %.3f, after (%.1f, %.1f, %.2f ->"
+			" %.2f) scale %.3f; terrain at layout spot %.2f, at gate %.2f",
+			g_afWallWonderBefore[0], g_afWallWonderBefore[1], g_afWallWonderBefore[2], g_afWallWonderBefore[3],
+			pT[0], pT[1], fZBefore, pT[2], *reinterpret_cast<float const*>(pNode + 0x60),
+			g_fWallWonderLeafZ, g_fWallWonderGateZ);
+	}
+}
+
+static void __stdcall wallGateWonderPlace(DWORD* pArgs)
+{
+	g_pWallWonderNode = NULL;
+	if (g_pWallArtCity == NULL || g_iWallArtBuilding < 0 || g_iWallArtBuilding != wallGateWonderType())
+		return;
+	std::map<std::pair<int, int>, WallWonderGate>::const_iterator it = g_mapWallWonderGates.find(
+		std::make_pair((int)g_pWallArtCity->getOwnerINLINE(), g_pWallArtCity->getID()));
+	if (it == g_mapWallWonderGates.end())
+		return;
+	float* const pF = reinterpret_cast<float*>(pArgs);
+	/*	The model's front (+Y) turned onto the gate's outward facing: facing - 90 degrees, less
+		45 more because the EXE applies this rotation in the city layout's frame, which lies at
+		45 degrees to the map (confirmed in game across several cities). */
+	double const fAngle = (double)it->second.fFacing - 1.5707963268 - 0.7853981634 +
+		(double)g_fWallGateWonderRotation * 0.01745329252;
+	float const c = (float)cos(fAngle);
+	float const sn = (float)sin(fAngle);
+	{
+		// EBX (the model node) as PUSHAD saved it: 0x14 bytes below the arguments.
+		byte* const pNode = *reinterpret_cast<byte* const*>(reinterpret_cast<byte const*>(pArgs) - 0x14);
+		if (pNode != NULL && isReadableMem(pNode, 0x64))
+		{
+			g_pWallWonderNode = pNode;
+			float const* const pT = reinterpret_cast<float const*>(pNode + 0x54);
+			g_afWallWonderBefore[0] = pT[0];
+			g_afWallWonderBefore[1] = pT[1];
+			g_afWallWonderBefore[2] = pT[2];
+			g_afWallWonderBefore[3] = *reinterpret_cast<float const*>(pNode + 0x60);
+			g_fWallWonderLeafZ = wallWonderTerrainZ(pF[1], pF[2]);
+			g_fWallWonderGateZ = wallWonderTerrainZ(it->second.fX, it->second.fY);
+		}
+	}
+	pF[1] = it->second.fX;
+	pF[2] = it->second.fY;
+	float* const m = pF + 5;
+	m[0] = c;    m[1] = -sn;  m[2] = 0.0f;
+	m[3] = sn;   m[4] = c;    m[5] = 0.0f;
+	m[6] = 0.0f; m[7] = 0.0f; m[8] = 1.0f;
+	if (g_iWallWonderLogs < 50)	// TEMP - RI - gate wonder diagnostic
+	{
+		g_iWallWonderLogs++;
+		smcLog("GateWonder: %S: placed at (%.1f, %.1f), facing %.0f deg (model turned %.0f deg)",
+			g_pWallArtCity->getName().GetCString(), it->second.fX, it->second.fY,
+			it->second.fFacing * 57.29577951, fAngle * 57.29577951);
+	}
+}
+
+class WallWonderPatch : RuntimePatch
+{
+public:
+	void apply() // override
+	{
+		static const byte aPattern1[] = {	// part loop: MOV EDX,[ESP+0x94] .. PUSH EAX; MOV EAX,EBP
+			0x8B, 0x94, 0x24, 0x94, 0x00, 0x00, 0x00, 0x89, 0x41, 0x04, 0x8B, 0x44, 0x24, 0x5C,
+			0x89, 0x51, 0x08, 0x50, 0x8B, 0xC5, 0xE8 };
+		static const byte aPattern2[] = {	// main model: MOV ECX,[ESP+0x88] .. PUSH EBX; MOV EBX,[ESP+0x4C]
+			0x8B, 0x8C, 0x24, 0x88, 0x00, 0x00, 0x00, 0x89, 0x50, 0x04, 0x89, 0x48, 0x08, 0x53,
+			0x8B, 0x5C, 0x24, 0x4C, 0x8B, 0xC5, 0xE8 };
+		// Per EXE variant: the two pattern starts and FUN_004377e0.
+		static const struct { DWORD site1, site2, place; } aVariants[] = {
+			{ 0x0043894C, 0x00438AAD, 0x004377E0 },   // V1 (GoG / non-Steam BtS 3.19)
+			{ 0x00438D7C, 0x00438EDD, 0x00437C10 },   // V2 (Steam / beta Steam)
+		};
+		int const n1 = ARRAYSIZE(aPattern1);
+		int const n2 = ARRAYSIZE(aPattern2);
+		for (int i = 0; i < (int)(sizeof(aVariants) / sizeof(aVariants[0])); i++)
+		{
+			byte* const pS1 = reinterpret_cast<byte*>(aVariants[i].site1);
+			byte* const pS2 = reinterpret_cast<byte*>(aVariants[i].site2);
+			if (!isReadableMem(pS1, n1 + 4) || !matchBytes(pS1, aPattern1, NULL, n1) ||
+				!isReadableMem(pS2, n2 + 4) || !matchBytes(pS2, aPattern2, NULL, n2))
+			{
+				continue;
+			}
+			byte* const pCall1 = pS1 + n1 - 1;
+			byte* const pCall2 = pS2 + n2 - 1;
+			byte* const pPlace = reinterpret_cast<byte*>(aVariants[i].place);
+			if (pCall1 + 5 + *reinterpret_cast<INT32*>(pCall1 + 1) != pPlace ||
+				pCall2 + 5 + *reinterpret_cast<INT32*>(pCall2 + 1) != pPlace)
+			{
+				smcLog("WallWonderPatch: unexpected CALL target; skipped");
+				return;
+			}
+			byte* const pCave = reinterpret_cast<byte*>(
+				VirtualAlloc(NULL, 64, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
+			if (pCave == NULL)
+			{
+				smcLog("WallWonderPatch: VirtualAlloc FAILED");
+				return;
+			}
+			/*	Pre-hook, then FUN_004377e0 returns into the post stub, which corrects the
+				wonder's height and returns to the dispatcher. FUN_004377e0 does not nest, so one
+				saved return address is enough. */
+			int ic = 0;
+			pCave[ic++] = 0x60;	// PUSHAD (EAX layout, EBX model node stay intact)
+			pCave[ic++] = 0x8D; pCave[ic++] = 0x44; pCave[ic++] = 0x24; pCave[ic++] = 0x24;	// LEA EAX,[ESP+0x24]: args
+			pCave[ic++] = 0x50;	// PUSH EAX
+			pCave[ic++] = 0xE8;	// CALL wallGateWonderPlace (__stdcall)
+			*reinterpret_cast<INT32*>(pCave + ic) = static_cast<INT32>(
+				reinterpret_cast<byte*>(&wallGateWonderPlace) - (pCave + ic + 4));
+			ic += 4;
+			pCave[ic++] = 0x61;	// POPAD
+			pCave[ic++] = 0x8F; pCave[ic++] = 0x05;	// POP [g_dwWallWonderReturn]
+			*reinterpret_cast<DWORD**>(pCave + ic) = &g_dwWallWonderReturn;
+			ic += 4;
+			int const iPushPost = ic;
+			pCave[ic++] = 0x68;	// PUSH post stub (patched below)
+			ic += 4;
+			pCave[ic++] = 0xE9;	// JMP FUN_004377e0
+			*reinterpret_cast<INT32*>(pCave + ic) = static_cast<INT32>(pPlace - (pCave + ic + 4));
+			ic += 4;
+			*reinterpret_cast<byte**>(pCave + iPushPost + 1) = pCave + ic;
+			pCave[ic++] = 0x60;	// post stub: PUSHAD (keeps EAX, FUN_004377e0's result)
+			pCave[ic++] = 0xE8;	// CALL wallGateWonderAfter (__stdcall, no arguments)
+			*reinterpret_cast<INT32*>(pCave + ic) = static_cast<INT32>(
+				reinterpret_cast<byte*>(&wallGateWonderAfter) - (pCave + ic + 4));
+			ic += 4;
+			pCave[ic++] = 0x61;	// POPAD
+			pCave[ic++] = 0xFF; pCave[ic++] = 0x35;	// PUSH [g_dwWallWonderReturn]
+			*reinterpret_cast<DWORD**>(pCave + ic) = &g_dwWallWonderReturn;
+			ic += 4;
+			pCave[ic++] = 0xC3;	// RET
+			FlushInstructionCache(GetCurrentProcess(), pCave, ic);
+			if (!unprotectPage(pCall1 + 1, sizeof(INT32)) || !unprotectPage(pCall2 + 1, sizeof(INT32)))
+			{
+				smcLog("WallWonderPatch: unprotectPage FAILED");
+				return;
+			}
+			*reinterpret_cast<INT32*>(pCall1 + 1) = static_cast<INT32>(pCave - (pCall1 + 5));
+			*reinterpret_cast<INT32*>(pCall2 + 1) = static_cast<INT32>(pCave - (pCall2 + 5));
+			FlushInstructionCache(GetCurrentProcess(), pCall1, 5);
+			FlushInstructionCache(GetCurrentProcess(), pCall2, 5);
+			smcLog("WallWonderPatch: CALLs at 0x%p and 0x%p -> cave 0x%p; wonder %s, rotation %.0f",
+				pCall1, pCall2, pCave, g_szWallGateWonder.c_str(), g_fWallGateWonderRotation);
+			return;
+		}
+		smcLog("WallWonderPatch: no matching variant; gate wonder off");
+	}
+};
+// MOD - END - RI - Gate Wonder
+
 /*	Site (V1 0x004CB09C, FUN_004cc4d0's only caller): ECX grid, EDX row count, EAX row
 	start, stack: value, column start, column count; the callee pops them (RET 0x0C). */
 class WallLargeLeafPatch : RuntimePatch
@@ -5092,11 +7078,11 @@ class WallLargeLeafPatch : RuntimePatch
 public:
 	void apply() // override
 	{
-		// Per EXE variant: { CALL site, FUN_004cc4d0 }. V2 is V1 + 0x3C0 like the tracer
-		// site; not checked against a V2 binary, so a mismatch just skips the patch.
+		// Per EXE variant: { CALL site, FUN_004cc4d0 }. V2 read from a V2 binary in Ghidra
+		// 2026-11-15 (the target had been guessed as 0x004CC890, so V2 always skipped).
 		static const struct { DWORD site, stamp; } aVariants[] = {
 			{ 0x004CB09C, 0x004CC4D0 },   // V1 (GoG / non-Steam BtS 3.19)
-			{ 0x004CB45C, 0x004CC890 },   // V2 (Steam / beta Steam)
+			{ 0x004CB45C, 0x004CC8D0 },   // V2 (Steam / beta Steam)
 		};
 		static const byte aPattern[] = {
 			0x51, 0x8D, 0x04, 0x40,       // PUSH ECX; LEA EAX,[EAX+EAX*2]
@@ -5115,14 +7101,14 @@ public:
 			if (pCall + 5 + *reinterpret_cast<INT32*>(pCall + 1) !=
 				reinterpret_cast<byte*>(aVariants[i].stamp))
 			{
-				gDLL->logMsg("SelfMod.log", "WallLargeLeafPatch: unexpected CALL target; skipped");
+				smcLog("WallLargeLeafPatch: unexpected CALL target; skipped");
 				return;
 			}
 			byte* const pCave = reinterpret_cast<byte*>(
 				VirtualAlloc(NULL, 32, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
 			if (pCave == NULL)
 			{
-				gDLL->logMsg("SelfMod.log", "WallLargeLeafPatch: VirtualAlloc FAILED");
+				smcLog("WallLargeLeafPatch: VirtualAlloc FAILED");
 				return;
 			}
 			int ic = 0;
@@ -5141,18 +7127,174 @@ public:
 			FlushInstructionCache(GetCurrentProcess(), pCave, ic);
 			if (!unprotectPage(pCall + 1, sizeof(INT32)))
 			{
-				gDLL->logMsg("SelfMod.log", "WallLargeLeafPatch: unprotectPage FAILED");
+				smcLog("WallLargeLeafPatch: unprotectPage FAILED");
 				return;
 			}
 			*reinterpret_cast<INT32*>(pCall + 1) = static_cast<INT32>(pCave - (pCall + 5));
 			FlushInstructionCache(GetCurrentProcess(), pCall, 5);
-			char szMsg[128];
-			sprintf(szMsg, "WallLargeLeafPatch: CALL at 0x%p -> cave 0x%p; min size %d, margin %d",
+			smcLog("WallLargeLeafPatch: CALL at 0x%p -> cave 0x%p; min size %d, margin %d",
 				pCall, pCave, g_iWallLargeLeafMinSize, g_iWallLargeLeafMargin);
-			gDLL->logMsg("SelfMod.log", szMsg);
 			return;
 		}
-		gDLL->logMsg("SelfMod.log", "WallLargeLeafPatch: no matching variant; skipped");
+		smcLog("WallLargeLeafPatch: no matching variant; skipped");
+	}
+};
+
+/*	Gate hook site:
+	  8D 4C 24 70      LEA  ECX,[ESP+0x70]   ; builder helper (local_70)
+	  51               PUSH ECX
+	  8D 4C 24 60      LEA  ECX,[ESP+0x60]   ; final outline (local_84)
+	  E8 <rel32>       CALL FUN_00432150     ; __thiscall, callee pops its argument
+	FUN_00417b90 is checked by its prologue (PUSH -1; PUSH its SEH handler). V2 addresses read
+	from a V2 binary in Ghidra 2026-11-15; the call site, both prologues and the route object
+	layout (+0x78/+0x7C plot, +0x90 piece, piece +0x28 late flag) match V1. The builder's
+	internal records the hook edits (points, 0x2C-byte edge records, forced model at +4) are
+	assumed the same on V2, not verified in a V2 run. */
+class WallGatePatch : RuntimePatch
+{
+public:
+	void apply() // override
+	{
+		static const byte aPattern[] = {
+			0x8D, 0x4C, 0x24, 0x70, 0x51,       // LEA ECX,[ESP+0x70]; PUSH ECX
+			0x8D, 0x4C, 0x24, 0x60,             // LEA ECX,[ESP+0x60]
+			0xE8                                // CALL FUN_00432150
+		};
+		// Per EXE variant: pattern start, FUN_00432150, FUN_00417b90, its SEH handler.
+		static const struct { DWORD start, records, addModel, seh; } aVariants[] = {
+			{ 0x004CC0C3, 0x00432150, 0x00417B90, 0x00A25778 },   // V1 (GoG / non-Steam BtS 3.19)
+			{ 0x004CC483, 0x00432580, 0x00418210, 0x009E34D8 },   // V2 (Steam / beta Steam)
+		};
+		int const iCallOffset = 9;
+		int const n = ARRAYSIZE(aPattern);
+		byte* pStart = NULL;
+		byte* pAddModel = NULL;
+		byte* pRecords = NULL;
+		for (int i = 0; i < (int)(sizeof(aVariants) / sizeof(aVariants[0])) && pStart == NULL; i++)
+		{
+			byte* const pS = reinterpret_cast<byte*>(aVariants[i].start);
+			byte* const pA = reinterpret_cast<byte*>(aVariants[i].addModel);
+			byte aAddModel[7] = { 0x6A, 0xFF, 0x68, 0, 0, 0, 0 };	// PUSH -1; PUSH seh
+			*reinterpret_cast<DWORD*>(aAddModel + 3) = aVariants[i].seh;
+			if (isReadableMem(pS, n + 4) && matchBytes(pS, aPattern, NULL, n) &&
+				isReadableMem(pA, ARRAYSIZE(aAddModel)) && matchBytes(pA, aAddModel, NULL, ARRAYSIZE(aAddModel)))
+			{
+				pStart = pS;
+				pAddModel = pA;
+				pRecords = reinterpret_cast<byte*>(aVariants[i].records);
+			}
+		}
+		if (pStart == NULL)
+		{
+			smcLog("WallGatePatch: no matching variant; gates off");
+			return;
+		}
+		byte* const pCall = pStart + iCallOffset;
+		byte* const pTarget = pCall + 5 + *reinterpret_cast<INT32*>(pCall + 1);
+		if (pTarget == reinterpret_cast<byte*>(&wallBuildRecordsHook))
+		{
+			smcLog("WallGatePatch: already applied");
+			return;
+		}
+		if (pTarget != pRecords)
+		{
+			smcLog("WallGatePatch: CALL at 0x%p targets 0x%p, expected 0x%p; skipped",
+				pCall, pTarget, pRecords);
+			return;
+		}
+		if (!unprotectPage(pCall + 1, sizeof(INT32)))
+		{
+			smcLog("WallGatePatch: unprotectPage FAILED");
+			return;
+		}
+		g_pfnWallAddModel = reinterpret_cast<FN_WallAddModel>(pAddModel);
+		g_pfnWallBuildRecords = reinterpret_cast<FN_WallBuildRecords>(pTarget);
+		*reinterpret_cast<INT32*>(pCall + 1) = static_cast<INT32>(
+			reinterpret_cast<byte*>(&wallBuildRecordsHook) - (pCall + 5));
+		FlushInstructionCache(GetCurrentProcess(), pCall, 5);
+		smcLog("WallGatePatch: CALL at 0x%p -> wallBuildRecordsHook; gate %s, width %.2f",
+			pCall, g_szWallGateArt.c_str(), g_fWallGateWidth);
+	}
+};
+
+/*	Captures the wall's LSystem node for the build in progress. Site:
+	  8A 85 B8 00 00 00   MOV  AL,[EBP+0xB8]
+	  8B CE               MOV  ECX,ESI          ; wall builder
+	  50                  PUSH EAX
+	  E8 <rel32>          CALL FUN_004cbf00     ; generate (0x0043826A)
+	in FUN_00437e90 (__thiscall, param_2 = the LSystem node). There local_4 is [ESP+0x12C] on
+	the base stack, so param_2 is [ESP+0x134], and at the callee's entry (one push plus the
+	return address) [ESP+0x13C]. The cave stores it and jumps on to FUN_004cbf00.
+	V2 (read in Ghidra 2026-11-15): site 0x0043869A -> 0x004CC2C0; the dispatcher (0x004382C0)
+	has the same frame (SUB ESP,0x114; param_2 at [ESP+0x138]; local_4 at [ESP+0x12C]), so the
+	node is at [ESP+0x13C] there too. */
+class WallNodePatch : RuntimePatch
+{
+public:
+	void apply() // override
+	{
+		static const byte aPattern[] = {
+			0x8A, 0x85, 0xB8, 0x00, 0x00, 0x00,     // MOV AL,[EBP+0xB8]
+			0x8B, 0xCE, 0x50,                       // MOV ECX,ESI; PUSH EAX
+			0xE8                                    // CALL FUN_004cbf00
+		};
+		// Per EXE variant: pattern start, FUN_004cbf00.
+		static const struct { DWORD start, generate; } aVariants[] = {
+			{ 0x00438261, 0x004CBF00 },   // V1 (GoG / non-Steam BtS 3.19)
+			{ 0x00438691, 0x004CC2C0 },   // V2 (Steam / beta Steam)
+		};
+		int const iCallOffset = 9;
+		int const n = ARRAYSIZE(aPattern);
+		byte* pStart = NULL;
+		byte* pGenerate = NULL;
+		for (int i = 0; i < (int)(sizeof(aVariants) / sizeof(aVariants[0])) && pStart == NULL; i++)
+		{
+			byte* const pS = reinterpret_cast<byte*>(aVariants[i].start);
+			if (isReadableMem(pS, n + 4) && matchBytes(pS, aPattern, NULL, n))
+			{
+				pStart = pS;
+				pGenerate = reinterpret_cast<byte*>(aVariants[i].generate);
+			}
+		}
+		if (pStart == NULL)
+		{
+			smcLog("WallNodePatch: no matching variant; wall node rotation not captured");
+			return;
+		}
+		byte* const pCall = pStart + iCallOffset;
+		byte* const pTarget = pCall + 5 + *reinterpret_cast<INT32*>(pCall + 1);
+		if (pTarget != pGenerate)
+		{
+			smcLog("WallNodePatch: CALL at 0x%p targets 0x%p, expected 0x%p; skipped",
+				pCall, pTarget, pGenerate);
+			return;
+		}
+		byte* const pCave = reinterpret_cast<byte*>(
+			VirtualAlloc(NULL, 32, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
+		if (pCave == NULL)
+		{
+			smcLog("WallNodePatch: VirtualAlloc FAILED");
+			return;
+		}
+		int ic = 0;
+		pCave[ic++] = 0x8B; pCave[ic++] = 0x94; pCave[ic++] = 0x24;	// MOV EDX,[ESP+0x13C]
+		*reinterpret_cast<DWORD*>(pCave + ic) = 0x13C;
+		ic += 4;
+		pCave[ic++] = 0x89; pCave[ic++] = 0x15;						// MOV [g_pWallNode],EDX
+		*reinterpret_cast<void***>(pCave + ic) = &g_pWallNode;
+		ic += 4;
+		pCave[ic++] = 0xE9;											// JMP FUN_004cbf00
+		*reinterpret_cast<INT32*>(pCave + ic) = static_cast<INT32>(pTarget - (pCave + ic + 4));
+		ic += 4;
+		FlushInstructionCache(GetCurrentProcess(), pCave, ic);
+		if (!unprotectPage(pCall + 1, sizeof(INT32)))
+		{
+			smcLog("WallNodePatch: unprotectPage FAILED");
+			return;
+		}
+		*reinterpret_cast<INT32*>(pCall + 1) = static_cast<INT32>(pCave - (pCall + 5));
+		FlushInstructionCache(GetCurrentProcess(), pCall, 5);
+		smcLog("WallNodePatch: CALL at 0x%p -> cave 0x%p", pCall, pCave);
 	}
 };
 
@@ -5178,7 +7320,6 @@ public:
 		};
 		int const iCallOffset = 3;
 		int const n = ARRAYSIZE(aPattern);
-		char szMsg[256];
 		for (int i = 0; i < (int)(sizeof(aVariants) / sizeof(aVariants[0])); i++)
 		{
 			byte* const pStart = reinterpret_cast<byte*>(aVariants[i].site) - iCallOffset;
@@ -5188,37 +7329,59 @@ public:
 			byte* const pTarget = pCall + 5 + *reinterpret_cast<INT32*>(pCall + 1);
 			if (pTarget == reinterpret_cast<byte*>(&wallTraceHook))
 			{
-				gDLL->logMsg("SelfMod.log", "WallOutlinePatch: already applied");
+				smcLog("WallOutlinePatch: already applied");
 				return;
 			}
 			if (pTarget != reinterpret_cast<byte*>(aVariants[i].trace))
 			{
-				sprintf(szMsg, "WallOutlinePatch: CALL at 0x%p targets 0x%p, expected 0x%08X;"
+				smcLog("WallOutlinePatch: CALL at 0x%p targets 0x%p, expected 0x%08X;"
 					" skipped", pCall, pTarget, aVariants[i].trace);
-				gDLL->logMsg("SelfMod.log", szMsg);
 				return;
 			}
 			if (!unprotectPage(pCall + 1, sizeof(INT32)))
 			{
-				gDLL->logMsg("SelfMod.log", "WallOutlinePatch: unprotectPage FAILED");
+				smcLog("WallOutlinePatch: unprotectPage FAILED");
 				return;
 			}
 			g_pfnWallTrace = reinterpret_cast<FN_WallTrace>(pTarget);
 			*reinterpret_cast<INT32*>(pCall + 1) = static_cast<INT32>(
 				reinterpret_cast<byte*>(&wallTraceHook) - (pCall + 5));
 			FlushInstructionCache(GetCurrentProcess(), pCall, 5);
-			sprintf(szMsg, "WallOutlinePatch: CALL at 0x%p -> wallTraceHook (tracer 0x%p);"
+			smcLog("WallOutlinePatch: CALL at 0x%p -> wallTraceHook (tracer 0x%p);"
 				" tolerance %.2f, min angle %.1f, min edge %.2f, indent angle %.1f / depth %.2f,"
 				" max dip %.2f, min corner %.1f", pCall, pTarget, g_fWallSmoothTolerance,
 				g_fWallSmoothMinAngle, g_fWallSmoothMinEdge, g_fWallSmoothMinIndentAngle,
 				g_fWallSmoothMaxIndentDepth, g_fWallSmoothMaxDip, g_fWallSmoothMinCornerAngle);
-			gDLL->logMsg("SelfMod.log", szMsg);
 			return;
 		}
-		gDLL->logMsg("SelfMod.log", "WallOutlinePatch: no matching variant; skipped");
+		smcLog("WallOutlinePatch: no matching variant; skipped");
 	}
 };
 } // (end of unnamed namespace)
+
+// MOD - START - RI - Gate Wonder
+void smc::wallNoteBuildingArt(CvCity const* pCity, int iBuilding)
+{
+	g_pWallArtCity = pCity;
+	g_iWallArtBuilding = iBuilding;
+}
+
+void smc::wallUpdateGateWonders()
+{
+	if (g_aWallWonderPending.empty())
+		return;
+	std::vector<std::pair<int, int> > aPending;
+	aPending.swap(g_aWallWonderPending);
+	for (size_t k = 0; k < aPending.size(); k++)
+	{
+		if (aPending[k].first < 0 || aPending[k].first >= MAX_PLAYERS)
+			continue;
+		CvCity* const pCity = GET_PLAYER((PlayerTypes)aPending[k].first).getCity(aPending[k].second);
+		if (pCity != NULL)
+			pCity->setLayoutDirty(true);
+	}
+}
+// MOD - END - RI - Gate Wonder
 
 void Civ4BeyondSwordMods::patchWallOutline()
 {
@@ -5228,6 +7391,9 @@ void Civ4BeyondSwordMods::patchWallOutline()
 	if (m_bWallOutlinePatched)
 		return;
 	m_bWallOutlinePatched = true;
+	g_fWallCellSize = GC.getDefineFLOAT("WALL_CELL_SIZE");
+	if (g_fWallCellSize <= 0.0f)
+		g_fWallCellSize = 22.5f;
 	g_iWallLargeLeafMinSize = GC.getDefineINT("WALL_LARGE_LEAF_MIN_SIZE", 4);
 	g_iWallLargeLeafMargin = GC.getDefineINT("WALL_LARGE_LEAF_MARGIN", 0);
 	if (g_iWallLargeLeafMargin > 0)
@@ -5244,11 +7410,60 @@ void Civ4BeyondSwordMods::patchWallOutline()
 	g_fWallSmoothMinCornerAngle = GC.getDefineFLOAT("WALL_SMOOTH_MIN_CORNER_ANGLE");
 	if (g_fWallSmoothTolerance <= 0.0f)
 	{
-		gDLL->logMsg("SelfMod.log", "WallOutlinePatch: WALL_SMOOTH_TOLERANCE <= 0; not installed");
+		smcLog("WallOutlinePatch: WALL_SMOOTH_TOLERANCE <= 0; not installed");
 		return;
 	}
 	WallOutlinePatch patch;
 	patch.apply();
+	if (g_pfnWallTrace != NULL)
+	{
+		WallNodePatch nodePatch;	// the outline's frame, for the land checks and the gates
+		nodePatch.apply();
+	}
+	// Gates need the trace hook (they are placed by it). The model is per wall style
+	// (wallGateArtFor), with WALL_GATE_ART as the fallback for styles without their own.
+	char const* const szGate = GC.getDefineSTRING("WALL_GATE_ART");
+	g_fWallGateWidth = GC.getDefineFLOAT("WALL_GATE_WIDTH");
+	g_fWallGateOutset = GC.getDefineFLOAT("WALL_GATE_OUTSET");
+	g_fWallGateMaxOutset = GC.getDefineFLOAT("WALL_GATE_MAX_OUTSET");
+	g_fWallGateRiverClearance = GC.getDefineFLOAT("WALL_GATE_RIVER_CLEARANCE");
+	g_fWallGateMaxSkew = GC.getDefineFLOAT("WALL_GATE_MAX_SKEW");
+	g_fWallGateOffsetComp = GC.getDefineFLOAT("WALL_GATE_OFFSET_COMP");
+	{
+		// MOD - RI - Gate Wonder (resolved to a building type on first use)
+		char const* const szWonder = GC.getDefineSTRING("WALL_GATE_WONDER");
+		g_szWallGateWonder = (szWonder != NULL) ? szWonder : "";
+		g_fWallGateWonderRotation = GC.getDefineFLOAT("WALL_GATE_WONDER_ROTATION");
+		char const* const szEmpty = GC.getDefineSTRING("WALL_GATE_WONDER_EMPTY_ART");
+		g_szWallGateWonderEmptyArt.clear();
+		if (szEmpty != NULL && szEmpty[0] != 0)
+		{
+			if (wallModArtExists(szEmpty))
+				g_szWallGateWonderEmptyArt = szEmpty;
+			else
+				smcLog("WallWonderPatch: WALL_GATE_WONDER_EMPTY_ART %s not found in the mod; the gate stays under the wonder", szEmpty);
+		}
+	}
+	if (g_pfnWallTrace == NULL || g_fWallGateWidth <= 0.0f)
+	{
+		smcLog("WallGatePatch: off (no trace hook or WALL_GATE_WIDTH <= 0)");
+		return;
+	}
+	g_szWallGateArt.clear();
+	if (szGate != NULL && szGate[0] != '\0')
+	{
+		if (wallModArtExists(szGate))
+			g_szWallGateArt = szGate;
+		else
+			smcLog("WallGatePatch: fallback %s not found in the mod; only styles with their own gate get gates", szGate);
+	}
+	WallGatePatch gatePatch;
+	gatePatch.apply();
+	if (g_pfnWallBuildRecords != NULL && !g_szWallGateWonder.empty())
+	{
+		WallWonderPatch wonderPatch;	// MOD - RI - Gate Wonder: needs the gates
+		wonderPatch.apply();
+	}
 }
 // MOD - END - RI - Wall Outline Smoothing
 
@@ -5327,7 +7542,6 @@ public:
 		};
 		int const iCallOffset = 2;
 		int const n = ARRAYSIZE(aPattern);
-		char szMsg[256];
 		for (int i = 0; i < (int)(sizeof(aVariants) / sizeof(aVariants[0])); i++)
 		{
 			byte* const pSite = reinterpret_cast<byte*>(aVariants[i].site);
@@ -5337,40 +7551,22 @@ public:
 			{
 				continue;
 			}
-			byte* const pCave = reinterpret_cast<byte*>(
-				VirtualAlloc(NULL, 32, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
-			if (pCave == NULL)
+			// MOD - RI - SelfMod shared primitives
+			SmcCave cave(32);
+			cave.op(0xFF, 0x75, 0x00)	// PUSH [EBP] (pCity)
+				.op(0x51)	// PUSH ECX (pPlot)
+				.op(0xB8).imm32(reinterpret_cast<DWORD>(&aqueductSourceWeightHook))	// MOV EAX, hook
+				.op(0xFF, 0xD0)	// CALL EAX
+				.jmp(pSite + 6);	// JMP site+6
+			if (!cave.install(pSite, 6))	// CALL [slot] -> JMP cave + NOP
 			{
-				gDLL->logMsg("SelfMod.log", "AqueductSourcePatch: VirtualAlloc FAILED");
+				smcLog("AqueductSourcePatch: cave install FAILED");
 				return;
 			}
-			int ic = 0;
-			pCave[ic++] = 0xFF; pCave[ic++] = 0x75; pCave[ic++] = 0x00;	// PUSH [EBP]
-			pCave[ic++] = 0x51;											// PUSH ECX
-			pCave[ic++] = 0xB8;											// MOV EAX,
-			*reinterpret_cast<DWORD*>(pCave + ic) =
-				reinterpret_cast<DWORD>(&aqueductSourceWeightHook);		//   hook
-			ic += 4;
-			pCave[ic++] = 0xFF; pCave[ic++] = 0xD0;						// CALL EAX
-			pCave[ic++] = 0xE9;											// JMP site+6
-			*reinterpret_cast<INT32*>(pCave + ic) = static_cast<INT32>((pSite + 6) - (pCave + ic + 4));
-			ic += 4;
-			// ic == 16
-			if (!unprotectPage(pSite, 6))
-			{
-				gDLL->logMsg("SelfMod.log", "AqueductSourcePatch: unprotectPage FAILED");
-				VirtualFree(pCave, 0, MEM_RELEASE);
-				return;
-			}
-			pSite[0] = 0xE9;
-			*reinterpret_cast<INT32*>(pSite + 1) = static_cast<INT32>(pCave - (pSite + 5));
-			pSite[5] = 0x90;
-			FlushInstructionCache(GetCurrentProcess(), pSite, 6);
-			sprintf(szMsg, "AqueductSourcePatch: V%d CALL at 0x%p -> cave 0x%p", i + 1, pSite, pCave);
-			gDLL->logMsg("SelfMod.log", szMsg);
+			smcLog("AqueductSourcePatch: V%d CALL at 0x%p -> cave 0x%p", i + 1, pSite, cave.base());
 			return;
 		}
-		gDLL->logMsg("SelfMod.log", "AqueductSourcePatch: no matching variant; skipped");
+		smcLog("AqueductSourcePatch: no matching variant; skipped");
 	}
 };
 } // (end of unnamed namespace)
@@ -5418,7 +7614,6 @@ public:
 			{ 0x00492506, 0x00AD0FF8 } }; // V2 (Steam)
 		static const byte aPrefix[] = { 0xC7, 0x44, 0x24, 0x0C, 0x6F, 0x12, 0x83, 0x3A, 0xD8, 0x0D };
 		static const byte aSuffix[] = { 0xD9, 0x5C, 0x24, 0x14 };
-		char szMsg[160];
 		for (int i = 0; i < (int)(sizeof(aVariants) / sizeof(aVariants[0])); i++)
 		{
 			byte* const pSite = reinterpret_cast<byte*>(aVariants[i].site);
@@ -5432,17 +7627,16 @@ public:
 				continue;
 			if (!unprotectPage(pSite + 10, 4))
 			{
-				gDLL->logMsg("SelfMod.log", "LSystemPlotJitterPatch: unprotectPage FAILED");
+				smcLog("LSystemPlotJitterPatch: unprotectPage FAILED");
 				return;
 			}
 			g_fLSystemPlotJitter = m_fJitter;
 			*reinterpret_cast<float**>(pSite + 10) = &g_fLSystemPlotJitter;
 			FlushInstructionCache(GetCurrentProcess(), pSite + 10, 4);
-			sprintf(szMsg, "LSystemPlotJitterPatch: V%d FMUL at 0x%p -> jitter %.4f", i + 1, pSite + 8, m_fJitter);
-			gDLL->logMsg("SelfMod.log", szMsg);
+			smcLog("LSystemPlotJitterPatch: V%d FMUL at 0x%p -> jitter %.4f", i + 1, pSite + 8, m_fJitter);
 			return;
 		}
-		gDLL->logMsg("SelfMod.log", "LSystemPlotJitterPatch: no matching variant; skipped");
+		smcLog("LSystemPlotJitterPatch: no matching variant; skipped");
 	}
 
 private:
@@ -5568,10 +7762,9 @@ public:
 		// V1 site is 0x00491CAA; V2's jitter site sits 0x220 higher, so search both sides.
 		DWORD const dwWindowStart = 0x00491000;
 		DWORD const dwWindowEnd = 0x00493000;
-		char szMsg[256];
 		if (!isReadableMem(reinterpret_cast<void const*>(dwWindowStart), dwWindowEnd - dwWindowStart))
 		{
-			gDLL->logMsg("SelfMod.log", "LSystemCropAreaOffsetPatch: search window unreadable; skipped");
+			smcLog("LSystemCropAreaOffsetPatch: search window unreadable; skipped");
 			return;
 		}
 		byte* pFound = NULL;
@@ -5592,51 +7785,29 @@ public:
 		}
 		if (iHits != 1)
 		{
-			sprintf(szMsg, "LSystemCropAreaOffsetPatch: %d pattern matches (need 1); skipped", iHits);
-			gDLL->logMsg("SelfMod.log", szMsg);
+			smcLog("LSystemCropAreaOffsetPatch: %d pattern matches (need 1); skipped", iHits);
 			return;
 		}
 		byte* const pSite = pFound + iSite;
 		byte* const pLoopHead = pFound + iLoopHead;
 		byte* const pReturn = pFound + iReturn;
 		DWORD const dwSlot = *reinterpret_cast<DWORD*>(pSite + 2);
-		byte* const pCave = reinterpret_cast<byte*>(
-			VirtualAlloc(NULL, 64, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
-		if (pCave == NULL)
+		// MOD - RI - SelfMod shared primitives
+		SmcCave cave(64);
+		cave.op(0xFF, 0x15).imm32(dwSlot)	// CALL [slot]
+			.op(0x3B, 0xF0)	// CMP ESI,EAX
+			.op(0x0F, 0x8C).rel(pLoopHead)	// JL loop head
+			.op(0x0F, 0xAF, 0xFB)	// IMUL EDI,EBX
+			.op(0x81, 0xEF).imm32(static_cast<DWORD>(m_iOffset))	// SUB EDI,offset
+			.op(0x7D, 0x02)	// JGE +2
+			.op(0x33, 0xFF)	// XOR EDI,EDI
+			.jmp(pReturn);	// JMP return
+		if (!cave.install(pSite, 6))	// CALL [slot] -> JMP cave + NOP
 		{
-			gDLL->logMsg("SelfMod.log", "LSystemCropAreaOffsetPatch: VirtualAlloc FAILED");
+			smcLog("LSystemCropAreaOffsetPatch: cave install FAILED");
 			return;
 		}
-		int ic = 0;
-		pCave[ic++] = 0xFF; pCave[ic++] = 0x15;								// CALL [slot]
-		*reinterpret_cast<DWORD*>(pCave + ic) = dwSlot;
-		ic += 4;
-		pCave[ic++] = 0x3B; pCave[ic++] = 0xF0;								// CMP ESI,EAX
-		pCave[ic++] = 0x0F; pCave[ic++] = 0x8C;								// JL loop head
-		*reinterpret_cast<INT32*>(pCave + ic) = static_cast<INT32>(pLoopHead - (pCave + ic + 4));
-		ic += 4;
-		pCave[ic++] = 0x0F; pCave[ic++] = 0xAF; pCave[ic++] = 0xFB;			// IMUL EDI,EBX
-		pCave[ic++] = 0x81; pCave[ic++] = 0xEF;								// SUB EDI,offset
-		*reinterpret_cast<INT32*>(pCave + ic) = static_cast<INT32>(m_iOffset);
-		ic += 4;
-		pCave[ic++] = 0x7D; pCave[ic++] = 0x02;								// JGE +2
-		pCave[ic++] = 0x33; pCave[ic++] = 0xFF;								// XOR EDI,EDI
-		pCave[ic++] = 0xE9;													// JMP return
-		*reinterpret_cast<INT32*>(pCave + ic) = static_cast<INT32>(pReturn - (pCave + ic + 4));
-		ic += 4;
-		// ic == 32
-		if (!unprotectPage(pSite, 6))
-		{
-			gDLL->logMsg("SelfMod.log", "LSystemCropAreaOffsetPatch: unprotectPage FAILED");
-			VirtualFree(pCave, 0, MEM_RELEASE);
-			return;
-		}
-		pSite[0] = 0xE9;
-		*reinterpret_cast<INT32*>(pSite + 1) = static_cast<INT32>(pCave - (pSite + 5));
-		pSite[5] = 0x90;
-		FlushInstructionCache(GetCurrentProcess(), pSite, 6);
-		sprintf(szMsg, "LSystemCropAreaOffsetPatch: CALL at 0x%p -> cave 0x%p, offset %d", pSite, pCave, m_iOffset);
-		gDLL->logMsg("SelfMod.log", szMsg);
+		smcLog("LSystemCropAreaOffsetPatch: CALL at 0x%p -> cave 0x%p, offset %d", pSite, cave.base(), m_iOffset);
 	}
 
 private:
@@ -5804,12 +7975,10 @@ void Civ4BeyondSwordMods::patchWASDScroll()
 	if ((WNDPROC)GetWindowLongPtr(hWnd, GWLP_WNDPROC) == WASDWndProc)
 		return;	// already subclassed this window
 
-	char szMsg[256];
 	WNDPROC pOrig = (WNDPROC)SetWindowLongPtr(hWnd, GWLP_WNDPROC, (LONG_PTR)WASDWndProc);
 	if (pOrig == NULL)
 	{
-		sprintf(szMsg, "WASDScroll: SetWindowLongPtr FAILED (err %lu)", GetLastError());
-		gDLL->logMsg("SelfMod.log", szMsg);
+		smcLog("WASDScroll: SetWindowLongPtr FAILED (err %lu)", GetLastError());
 		return;
 	}
 	g_pOrigWndProc = pOrig;
@@ -6123,7 +8292,7 @@ namespace
 			GetProcAddress(hD3DX, "D3DXCreateTextureFromFileA")) : NULL;
 		char const* pszMod = gDLL->getModName(true);
 		if (!pCreate || pszMod == NULL || pszMod[0] == '\0')
-		{ gDLL->logMsg("SelfMod.log", "Border: dots unavailable (no D3DXCreateTextureFromFileA or mod path)"); return; }
+		{ smcLog("Border: dots unavailable (no D3DXCreateTextureFromFileA or mod path)"); return; }
 		std::string sDir = pszMod;
 		char const cLast = sDir[sDir.size() - 1];
 		if (cLast != '\\' && cLast != '/')
@@ -6132,7 +8301,7 @@ namespace
 		WIN32_FIND_DATAA fd;
 		HANDLE hFind = FindFirstFileA((sDir + "*_dots.dds").c_str(), &fd);
 		if (hFind == INVALID_HANDLE_VALUE)
-		{ gDLL->logMsg("SelfMod.log", "Border: no *_dots.dds found"); return; }
+		{ smcLog("Border: no *_dots.dds found"); return; }
 		do
 		{
 			std::string sPath = sDir + fd.cFileName;
@@ -6204,15 +8373,13 @@ namespace
 					if (!bLogged)
 					{
 						bLogged = true;
-						gDLL->logMsg("SelfMod.log", "TerrainDetail: LockRect on last mip failed; texture treated as unmarked");
+						smcLog("TerrainDetail: LockRect on last mip failed; texture treated as unmarked");
 					}
 				}
 			}
 			if (bMarked)
 			{
-				char sz[128];
-				sprintf(sz, "TerrainDetail: marked texture 0x%p (%ux%u, %u levels)", pTex, d.Width, d.Height, nLevels);
-				gDLL->logMsg("SelfMod.log", sz);
+				smcLog("TerrainDetail: marked texture 0x%p (%ux%u, %u levels)", pTex, d.Width, d.Height, nLevels);
 			}
 		}
 		g_terrainDetailCache[pTex] = bMarked;
@@ -6230,16 +8397,15 @@ namespace
 	{
 		if (g_bBorderTestTried) return;
 		g_bBorderTestTried = true;
-		char sz[160];
 		if (!g_pfnCreatePixelShader)
-		{ gDLL->logMsg("SelfMod.log", "Border: no CreatePixelShader ptr"); return; }
+		{ smcLog("Border: no CreatePixelShader ptr"); return; }
 		HMODULE hD3DX = GetModuleHandleA("d3dx9_33.dll");
 		if (!hD3DX)
-		{ gDLL->logMsg("SelfMod.log", "Border: d3dx9_33.dll not loaded"); return; }
+		{ smcLog("Border: d3dx9_33.dll not loaded"); return; }
 		FN_D3DXAssembleShader pAsm = reinterpret_cast<FN_D3DXAssembleShader>(
 			GetProcAddress(hD3DX, "D3DXAssembleShader"));
 		if (!pAsm)
-		{ gDLL->logMsg("SelfMod.log", "Border: no D3DXAssembleShader export"); return; }
+		{ smcLog("Border: no D3DXAssembleShader export"); return; }
 
 		static const char kAsm[] =
 			"ps_2_0\n"
@@ -6347,8 +8513,7 @@ namespace
 		HRESULT hr = pAsm(kAsm, (UINT)(sizeof(kAsm) - 1), NULL, NULL, 0, &pCode, &pErr);
 		if (hr < 0 || !pCode)
 		{
-			sprintf(sz, "Border: D3DXAssembleShader FAILED hr=0x%08lX", (DWORD)hr);
-			gDLL->logMsg("SelfMod.log", sz);
+			smcLog("Border: D3DXAssembleShader FAILED hr=0x%08lX", (DWORD)hr);
 			if (pErr)
 			{
 				// Log the assembler's error text (ID3DXBuffer::GetBufferPointer = slot 3).
@@ -6359,12 +8524,12 @@ namespace
 				{
 					char c = etxt[i];
 					if (c == '\n' || c == '\r')
-					{ if (ei > 0) { eline[ei] = 0; char m[300];
-						sprintf(m, "BorderAsmErr: %s", eline); gDLL->logMsg("SelfMod.log", m); ei = 0; } }
+					{ if (ei > 0) { eline[ei] = 0;
+						smcLog("BorderAsmErr: %s", eline); ei = 0; } }
 					else if (ei < 255) eline[ei++] = c;
 				}
-				if (ei > 0) { eline[ei] = 0; char m[300];
-					sprintf(m, "BorderAsmErr: %s", eline); gDLL->logMsg("SelfMod.log", m); }
+				if (ei > 0) { eline[ei] = 0;
+					smcLog("BorderAsmErr: %s", eline); }
 				reinterpret_cast<ULONG (__stdcall*)(void*)>((*(DWORD**)pErr)[2])(pErr);
 			}
 			return;
@@ -6379,8 +8544,7 @@ namespace
 		if (hr2 < 0)
 		{
 			g_hBorderTestPS = NULL;
-			sprintf(sz, "Border: CreatePixelShader FAILED hr=0x%08lX", (DWORD)hr2);
-			gDLL->logMsg("SelfMod.log", sz);
+			smcLog("Border: CreatePixelShader FAILED hr=0x%08lX", (DWORD)hr2);
 		}
 	}
 
@@ -6784,9 +8948,7 @@ namespace
 				g_pMainBackBuffer = pBB;
 				reinterpret_cast<ULONG (__stdcall*)(void*)>(
 					(*(DWORD**)pBB)[2])(pBB); // Release our ref
-				char sz[96];
-				sprintf(sz, "Re-cached main back buffer after Reset: 0x%p", pBB);
-				gDLL->logMsg("SelfMod.log", sz);
+				smcLog("Re-cached main back buffer after Reset: 0x%p", pBB);
 			}
 		}
 		return hr;
@@ -7018,9 +9180,7 @@ namespace
 				g_pMainBackBuffer = pBB;
 				reinterpret_cast<ULONG (__stdcall*)(void*)>(
 					(*(DWORD**)pBB)[2])(pBB); // Release our ref
-				char sz[96];
-				sprintf(sz, "Cached main back buffer pointer: 0x%p", pBB);
-				gDLL->logMsg("SelfMod.log", sz);
+				smcLog("Cached main back buffer pointer: 0x%p", pBB);
 			}
 		}
 
@@ -7070,11 +9230,9 @@ void Civ4BeyondSwordMods::setUIFlagKey(bool bUI)
 	if (!g_bHooksInstalled && pDev != NULL)
 	{
 		g_bHooksInstalled = installHooks(pDev);	// also queries cap + loads tuning
-		char szMsg[128];
-		sprintf(szMsg,
+		smcLog(
 			"setUIFlagKey: hooks %s (Reset/Present/SSS/DIP/DP slots 16/17/69/82/81), dev=0x%p",
 			g_bHooksInstalled ? "installed" : "FAILED", pDev);
-		gDLL->logMsg("SelfMod.log", szMsg);
 	}
 	else if (g_bHooksInstalled)
 	{
@@ -7185,10 +9343,8 @@ namespace
 				reinterpret_cast<byte*>(0x00480000), reinterpret_cast<byte*>(0x00580000),
 				aToggle, aToggleMask, ARRAYSIZE(aToggle));
 
-		char szMsg[160];
-		sprintf(szMsg, "TurnLogPlacement: setter %p, toggle %p -> %s", pSetRect, pToggle,
+		smcLog("TurnLogPlacement: setter %p, toggle %p -> %s", pSetRect, pToggle,
 				(pSetRect != NULL && pToggle != NULL) ? "enabled" : "DISABLED");
-		gDLL->logMsg("SelfMod.log", szMsg);
 		if (pSetRect != NULL && pToggle != NULL)
 			s_pfn = reinterpret_cast<SmcCtrlSetRectFn>(pSetRect);
 		return s_pfn;
@@ -7270,7 +9426,7 @@ namespace
 		}
 		__except (EXCEPTION_EXECUTE_HANDLER)
 		{
-			gDLL->logMsg("SelfMod.log", "applyTurnLogRect: setter raised an exception");
+			smcLog("applyTurnLogRect: setter raised an exception");
 		}
 	}
 }

@@ -70,19 +70,23 @@
 			<option id="Cities" key="Number of Cities" 
 					type="boolean" default="True" 
 					get="isShowCountCities" set="setShowCountCities" dirtyBit="Score"/>
+			<!-- MOD - RI - Gold Trade Scoreboard -->
+			<option id="GoldTrade" key="Gold Per Turn Trade" 
+					type="boolean" default="True" 
+					get="isShowGoldTrade" set="setShowGoldTrade" dirtyBit="Score"/>
 			
 			<!-- Advanced Layout -->
 			<option id="AlignIcons" key="Align Icons" 
 					type="boolean" default="True" 
 					get="isAlignIcons" set="setAlignIcons" dirtyBit="Score"/>
 			<option id="DisplayOrder" key="Display Order" 
-					type="string" default="FWSZVC?EPTUNBGDRAHMQ*LO" 
+					type="string" default="FWSZVC?EPTUN$BGDRAHMQ*LO" 
 					get="getDisplayOrder" set="setDisplayOrder" dirtyBit="Score"/>
 			<list   id="DefaultSpacing" key="Default Column Spacing" 
 					type="int" default="0" values="0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10" 
 					get="getDefaultSpacing" set="setDefaultSpacing" dirtyBit="Score"/>
 			<list   id="LineHeight" key="Line Height" 
-					type="int" default="15" values="10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30" 
+					type="int" default="15" values="10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40"
 					get="getLineHeight" set="setLineHeight" dirtyBit="Score"/>
 			<list   id="MaxPlayers" key="Max Players" 
 					type="int" default="0" values="0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50" 

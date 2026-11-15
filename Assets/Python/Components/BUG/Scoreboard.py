@@ -29,7 +29,7 @@ gc = CyGlobalContext()
 Z_DEPTH = -0.3
 
 # Columns IDs
-NUM_PARTS = 26
+NUM_PARTS = 27 # MOD - RI - Gold Trade Scoreboard: was 26
 (
 	ALIVE,
 	WAR,
@@ -56,7 +56,8 @@ NUM_PARTS = 26
 	CITIES,
 	WAITING,
 	NET_STATS,
-	OOS
+	OOS,
+	GOLD_TRADE # MOD - RI - Gold Trade Scoreboard
 ) = range(NUM_PARTS)
 
 # MOD - RI - UI scaling: columns whose value is a GameFont symbol glyph (war/attitude/trade icons,
@@ -127,6 +128,7 @@ def init():
 	columns.append(Column('*', WAITING, FIXED, smallText("*")))
 	columns.append(Column('L', NET_STATS, DYNAMIC))
 	columns.append(Column('O', OOS, DYNAMIC))
+	columns.append(Column('$', GOLD_TRADE, DYNAMIC)) # MOD - RI - Gold Trade Scoreboard
 	
 	global WAR_ICON, PEACE_ICON
 	WAR_ICON = smallSymbol(FontSymbols.WAR_CHAR)
@@ -145,6 +147,27 @@ def smallText(text):
 
 def smallSymbol(symbol):
 	return smallText(FontUtil.getChar(symbol))
+
+# MOD - START - RI - Gold Trade Scoreboard
+def getGoldTradeText(ePlayer):
+	"""Gold per turn the AI ePlayer can pay the active player in a trade (the Foreign Advisor's 'can pay'),
+	as text with the gold icon; None where no such trade is possible."""
+	eActive = gc.getGame().getActivePlayer()
+	if ePlayer == eActive or eActive < 0:
+		return None
+	pPlayer = gc.getPlayer(ePlayer)
+	if not pPlayer.isAlive() or pPlayer.isHuman():
+		return None
+	eActiveTeam = gc.getPlayer(eActive).getTeam()
+	pTeam = gc.getTeam(pPlayer.getTeam())
+	if not pTeam.isHasMet(eActiveTeam) or pTeam.isAtWar(eActiveTeam):
+		return None
+	if not (pTeam.isGoldTrading() or gc.getTeam(eActiveTeam).isGoldTrading()):
+		return None
+	if not pPlayer.AI_isWillingToTalk(eActive):
+		return None
+	return BugUtil.colorText(u"%d%c" % (pPlayer.AI_maxGoldPerTurnTrade(eActive), gc.getCommerceInfo(CommerceTypes.COMMERCE_GOLD).getChar()), "COLOR_X_GOLD")
+# MOD - END - RI - Gold Trade Scoreboard
 
 def onDealCanceled(argsList):
 	"""Sets the scoreboard dirty bit so it will redraw."""
@@ -259,7 +282,9 @@ class Scoreboard:
 			self._set(RESEARCH, tech)
 		else:
 			self._set(RESEARCH, smallText(gc.getTechInfo(tech).getDescription()))
-		self._set(RESEARCH_TURNS, smallText(u" %d " % turns))
+		# MOD - RI - Gold Trade Scoreboard: turns in faded tech colour, to tell them apart from the other figures
+		#self._set(RESEARCH_TURNS, smallText(u" %d " % turns))
+		self._set(RESEARCH_TURNS, smallText(u" %s " % BugUtil.colorText(u"%d" % turns, "COLOR_TECH_TEXT_FADED")))
 		
 	def setEspionage(self):
 		self._set(ESPIONAGE)
@@ -299,6 +324,9 @@ class Scoreboard:
 		
 	def setOOS(self, value):
 		self._set(OOS, smallText(value))
+		
+	def setGoldTrade(self, value): # MOD - RI - Gold Trade Scoreboard
+		self._set(GOLD_TRADE, smallText(value))
 		
 		
 	def _getContactWidget(self):
@@ -395,19 +423,19 @@ class Scoreboard:
                                 y = yResolution - 88
                         totalWidth = 0
                         height = ScoreOpt.getLineHeight()
-                        techIconSize = ScoreOpt.getResearchIconSize()
-                        # MOD - RI - UI scaling: the research tech icon (a DDS button, not a GameFont glyph) gets a
-                        # font-scaled downward nudge to sit level with the plain text (measured at XL: 10 px).
-                        if RIUIScale.isSmall():
-                                iTechIconDrop = RIUIScale.scale(27) - 27 + 2    # tuned at Small (unchanged)
-                        else:
-                                iTechIconDrop = RIUIScale.scale(22) - 19        # XL 10, Large 5, Normal 0
-                        # GameFont-symbol columns: a smaller nudge than before (the per-size GameFont files and the
-                        # DLL's scaled gamefont metrics did most of the work; the cell placement still sits a little high).
-                        if RIUIScale.isSmall():
-                                iSymbolDrop = RIUIScale.scale(27) - 27 + 2      # tuned at Small (unchanged)
-                        else:
-                                iSymbolDrop = RIUIScale.scale(11) - 9           # XL 5, Large 2, Normal 0
+                        # GameFont-symbol columns: a smaller nudge (the per-size GameFont files and the DLL's scaled
+                        # gamefont metrics do most of the work; the cell placement still sits a little high).
+                        iSymbolDrop = RIUIScale.tuned(-4, 2, 4, 7)
+                        # MOD - RI - UI scaling: the Research Icon Size option is the size at the Normal font; the icon
+                        # grows and shrinks with the font like the text beside it. Percent of the option per size, hand-tuned
+                        # (Small / Normal / Large / Extra Large): the default 20 gives 16 / 20 / 24 / 28.
+                        #techIconSize = ScoreOpt.getResearchIconSize()
+                        techIconSize = int(round(ScoreOpt.getResearchIconSize() * RIUIScale.tuned(78, 100, 122, 140) / 100.0))
+                        # MOD - RI - UI scaling: the research tech icon (a DDS button, not a GameFont glyph) is centred on
+                        # the text line: the line's top is where the symbol glyphs sit (iSymbolDrop; the +1 undoes the -1 in
+                        # the draw call), its height the default Line Height (15) at the Normal font, scaled.
+                        #iTechIconDrop = RIUIScale.tuned(-4, 3, 8, 13)
+                        iTechIconDrop = iSymbolDrop + 1 + (RIUIScale.scale(15) - techIconSize) / 2
                         
                         defaultSpacing = ScoreOpt.getDefaultSpacing()
                         spacing = defaultSpacing

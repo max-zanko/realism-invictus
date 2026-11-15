@@ -610,6 +610,8 @@ void CvPlayerAI::AI_doTurnPost()
 
 	if (isBarbarian())
 	{
+		// MOD - RI - AdvCiv Resource Trade (advc.036): the barbarians move last, so this runs once per round
+		AI_foldDeals();
 		return;
 	}
 
@@ -10960,6 +10962,118 @@ bool CvPlayerAI::AI_goldDeal(const CLinkList<TradeData>* pList) const
 ///
 /// In this function the AI considers whether or not to accept another player's proposal.  This is used when
 /// considering proposals from the human player made in the diplomacy window as well as a couple other places.
+// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+namespace
+{
+	// The happiness and health resources one side hands over in a deal, and how many of them are its last copy
+	struct BonusTradeTally
+	{
+		int iHappy;
+		int iHealth;
+		int iLastHappy;
+		int iLastHealth;
+
+		BonusTradeTally() : iHappy(0), iHealth(0), iLastHappy(0), iLastHealth(0) {}
+
+		void add(const CvPlayer& kGiver, BonusTypes eBonus)
+		{
+			const CvBonusInfo& kBonus = GC.getBonusInfo(eBonus);
+			const bool bLast = (kGiver.getNumAvailableBonuses(eBonus) <= 1);
+			if (kBonus.getHappiness() > 0)
+			{
+				iHappy++;
+				if (bLast)
+				{
+					iLastHappy++;
+				}
+			}
+			if (kBonus.getHealth() > 0)
+			{
+				iHealth++;
+				if (bLast)
+				{
+					iLastHealth++;
+				}
+			}
+		}
+
+		void addList(const CvPlayer& kGiver, const CLinkList<TradeData>* pList)
+		{
+			for (CLLNode<TradeData>* pNode = pList->head(); pNode; pNode = pList->next(pNode))
+			{
+				if (pNode->m_data.m_eItemType == TRADE_RESOURCES)
+				{
+					add(kGiver, (BonusTypes)pNode->m_data.m_iData);
+				}
+			}
+		}
+
+		// Resource values are judged one at a time, so cap what a single deal can move: an AI gives up at most two
+		// last copies of a kind (happiness, health), and takes at most two resources of a kind.
+		bool isAllowed(const CvPlayer& kGiver, const CvPlayer& kRecipient) const
+		{
+			if (kGiver.getTeam() == kRecipient.getTeam() || GET_TEAM(kGiver.getTeam()).isVassal(kRecipient.getTeam()))
+			{
+				return true;
+			}
+			if (!kGiver.isHuman() && (iLastHappy > 2 || iLastHealth > 2))
+			{
+				return false;
+			}
+			if (!kRecipient.isHuman() && (iHappy > 2 || iHealth > 2))
+			{
+				return false;
+			}
+			return true;
+		}
+
+		bool canAdd(const CvPlayer& kGiver, const CvPlayer& kRecipient, BonusTypes eBonus) const
+		{
+			BonusTradeTally kNew = *this;
+			kNew.add(kGiver, eBonus);
+			return kNew.isAllowed(kGiver, kRecipient);
+		}
+	};
+}
+
+// False if the deal moves too many happiness or health resources at once (see BonusTradeTally), or the same resource both ways
+bool CvPlayerAI::AI_checkResourceLimits(const CLinkList<TradeData>* pOurList, const CLinkList<TradeData>* pTheirList, PlayerTypes ePlayer) const
+{
+	const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+
+	BonusTradeTally kOurTally;
+	kOurTally.addList(*this, pOurList);
+	if (!kOurTally.isAllowed(*this, kPlayer))
+	{
+		return false;
+	}
+
+	BonusTradeTally kTheirTally;
+	kTheirTally.addList(kPlayer, pTheirList);
+	if (!kTheirTally.isAllowed(kPlayer, *this))
+	{
+		return false;
+	}
+
+	for (CLLNode<TradeData>* pOurNode = pOurList->head(); pOurNode; pOurNode = pOurList->next(pOurNode))
+	{
+		if (pOurNode->m_data.m_eItemType != TRADE_RESOURCES)
+		{
+			continue;
+		}
+		for (CLLNode<TradeData>* pTheirNode = pTheirList->head(); pTheirNode; pTheirNode = pTheirList->next(pTheirNode))
+		{
+			if (pTheirNode->m_data.m_eItemType == TRADE_RESOURCES && pTheirNode->m_data.m_iData == pOurNode->m_data.m_iData)
+			{
+				return false;
+			}
+		}
+	}
+
+	return true;
+}
+// MOD - END - RI - AdvCiv Resource Trade (advc.036)
+
 bool CvPlayerAI::AI_considerOffer(PlayerTypes ePlayer, const CLinkList<TradeData>* pTheirList, const CLinkList<TradeData>* pOurList, int iChange) const
 {
 	const CvTeamAI& kOurTeam = GET_TEAM(getTeam()); // K-Mod
@@ -10986,6 +11100,28 @@ bool CvPlayerAI::AI_considerOffer(PlayerTypes ePlayer, const CLinkList<TradeData
 	{
 		return true;
 	}
+
+	// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+	if (iChange > -1)
+	{
+		// A human cannot hand us a resource we have no use for; their trade denial towards us carries that verdict
+		if (GET_PLAYER(ePlayer).isHuman())
+		{
+			for (CLLNode<TradeData>* pNode = pTheirList->head(); pNode; pNode = pTheirList->next(pNode))
+			{
+				if (pNode->m_data.m_eItemType == TRADE_RESOURCES && GET_PLAYER(ePlayer).getTradeDenial(getID(), pNode->m_data) != NO_DENIAL)
+				{
+					return false;
+				}
+			}
+		}
+
+		if (!AI_checkResourceLimits(pOurList, pTheirList, ePlayer))
+		{
+			return false;
+		}
+	}
+	// MOD - END - RI - AdvCiv Resource Trade (advc.036)
 
 	// K-Mod. Refuse all war-time offers unless it's part of a peace deal
 	if (atWar(getTeam(), GET_PLAYER(ePlayer).getTeam()))
@@ -11081,6 +11217,20 @@ bool CvPlayerAI::AI_considerOffer(PlayerTypes ePlayer, const CLinkList<TradeData
 	// K-Mod
 	if (iChange < 0)
 	{
+		// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+		// An AI can export its last copy now, so it also has to take it back once it has a real use for it
+		if (!isHuman())
+		{
+			for (CLLNode<TradeData>* pNode = pOurList->head(); pNode; pNode = pOurList->next(pNode))
+			{
+				if (pNode->m_data.m_eItemType == TRADE_RESOURCES && AI_isBonusExportRegretted((BonusTypes)pNode->m_data.m_iData, ePlayer))
+				{
+					return false;
+				}
+			}
+		}
+		// MOD - END - RI - AdvCiv Resource Trade (advc.036)
+
 		// There are only a few cases where the AI will allow ongoing trade with its worst enemy...
 		if (kOurTeam.AI_getWorstEnemy() == GET_PLAYER(ePlayer).getTeam() && !kOurTeam.isVassal(GET_PLAYER(ePlayer).getTeam()))
 		{
@@ -11330,6 +11480,10 @@ bool CvPlayerAI::AI_counterPropose(PlayerTypes ePlayer, const CLinkList<TradeDat
 
 			// Exclude bonuses that we've already put on the table
 			std::vector<bool> vbBonusDeal(GC.getNumBonusInfos(), false);
+			// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+			BonusTradeTally kTheirTally;
+			kTheirTally.addList(GET_PLAYER(ePlayer), pTheirList);
+			// MOD - END - RI - AdvCiv Resource Trade (advc.036)
 			for (CLLNode<TradeData>* pNode = pOurList->head(); pNode; pNode = pOurList->next(pNode))
 			{
 				FAssert(!(pNode->m_data.m_bHidden));
@@ -11376,12 +11530,18 @@ bool CvPlayerAI::AI_counterPropose(PlayerTypes ePlayer, const CLinkList<TradeDat
 					if (!vbBonusDeal[pNode->m_data.m_iData])
 					{
 						// Don't ask for the last of a resource, or corporation resources; because we're not going to evaluate losses.
-						if (GET_PLAYER(ePlayer).getNumTradeableBonuses((BonusTypes)(pNode->m_data.m_iData)) > 1)
+						// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+						// An AI's last copy may be asked for, because its trade denial (checked above) has weighed the loss. Never a human's.
+						//if (GET_PLAYER(ePlayer).getNumTradeableBonuses((BonusTypes)(pNode->m_data.m_iData)) > 1)
+						if (GET_PLAYER(ePlayer).getNumTradeableBonuses((BonusTypes)(pNode->m_data.m_iData)) > (GET_PLAYER(ePlayer).isHuman() ? 1 : 0)
+							&& kTheirTally.canAdd(GET_PLAYER(ePlayer), *this, (BonusTypes)pNode->m_data.m_iData))
+						// MOD - END - RI - AdvCiv Resource Trade (advc.036)
 						{
 							if (GET_PLAYER(ePlayer).AI_corporationBonusVal((BonusTypes)pNode->m_data.m_iData) == 0)
 							{
 								iItemValue = AI_bonusTradeVal((BonusTypes)pNode->m_data.m_iData, ePlayer, 1);
 								vbBonusDeal[pNode->m_data.m_iData] = true;
+								kTheirTally.add(GET_PLAYER(ePlayer), (BonusTypes)pNode->m_data.m_iData); // MOD - RI - AdvCiv Resource Trade (advc.036)
 							}
 						}
 					}
@@ -11579,6 +11739,10 @@ bool CvPlayerAI::AI_counterPropose(PlayerTypes ePlayer, const CLinkList<TradeDat
 
 			// Exclude bonuses that they've already put on the table
 			std::vector<bool> vbBonusDeal(GC.getNumBonusInfos(), false);
+			// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+			BonusTradeTally kOurTally;
+			kOurTally.addList(*this, pOurList);
+			// MOD - END - RI - AdvCiv Resource Trade (advc.036)
 			for (CLLNode<TradeData>* pNode = pTheirList->head(); pNode; pNode = pTheirList->next(pNode))
 			{
 				FAssert(!(pNode->m_data.m_bHidden));
@@ -11621,12 +11785,18 @@ bool CvPlayerAI::AI_counterPropose(PlayerTypes ePlayer, const CLinkList<TradeDat
 					if (!vbBonusDeal[pNode->m_data.m_iData])
 					{
 						// Don't offer the last of a resource, or corporation resources; because we're not going to evaluate losses.
-						if (getNumTradeableBonuses((BonusTypes)(pNode->m_data.m_iData)) > 1)
+						// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+						// An AI may offer its last copy, because its trade denial (checked above) has weighed the loss. A human is never volunteered theirs.
+						//if (getNumTradeableBonuses((BonusTypes)(pNode->m_data.m_iData)) > 1)
+						if (getNumTradeableBonuses((BonusTypes)(pNode->m_data.m_iData)) > (isHuman() ? 1 : 0)
+							&& kOurTally.canAdd(*this, GET_PLAYER(ePlayer), (BonusTypes)pNode->m_data.m_iData))
+						// MOD - END - RI - AdvCiv Resource Trade (advc.036)
 						{
 							if (AI_corporationBonusVal((BonusTypes)pNode->m_data.m_iData) == 0)
 							{
 								iItemValue = GET_PLAYER(ePlayer).AI_bonusTradeVal((BonusTypes)pNode->m_data.m_iData, getID(), 1);
 								vbBonusDeal[pNode->m_data.m_iData] = true;
+								kOurTally.add(*this, (BonusTypes)pNode->m_data.m_iData); // MOD - RI - AdvCiv Resource Trade (advc.036)
 							}
 						}
 					}
@@ -12778,6 +12948,15 @@ DenialTypes CvPlayerAI::AI_bonusTrade(BonusTypes eBonus, PlayerTypes ePlayer) co
 		return NO_DENIAL;
 	}
 
+	// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+	// No wheeling and dealing, not even between master and vassal: nobody takes a resource they export,
+	// and nobody passes on one they import.
+	if (GET_PLAYER(ePlayer).getBonusExport(eBonus) + getBonusImport(eBonus) > 0)
+	{
+		return DENIAL_JOKING;
+	}
+	// MOD - END - RI - AdvCiv Resource Trade (advc.036)
+
 	if (GET_TEAM(getTeam()).isVassal(GET_PLAYER(ePlayer).getTeam()))
 	{
 		return NO_DENIAL;
@@ -12823,10 +13002,19 @@ DenialTypes CvPlayerAI::AI_bonusTrade(BonusTypes eBonus, PlayerTypes ePlayer) co
 		return NO_DENIAL;
 	// K-Mod end
 
+	// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+	// An AI does not take a resource it has no present use for (AI_bonusVal units, per city). Converter inputs are
+	// exempt: further copies allow further converters, which the value of an extra copy does not capture.
+	const int iMinValue = GC.getDefineINT("AI_BONUS_TRADE_MIN_VALUE");
+	const int iValueForThem = GET_PLAYER(ePlayer).AI_bonusVal(eBonus, 1, false, true);
+	const bool bNoGainForThem = (!GET_PLAYER(ePlayer).isHuman() && !bTheirIndustrial && iValueForThem < iMinValue);
+
 	if (isHuman())
 	{
-		return NO_DENIAL;
+		//return NO_DENIAL;
+		return (bNoGainForThem ? DENIAL_NO_GAIN : NO_DENIAL);
 	}
+	// MOD - END - RI - AdvCiv Resource Trade (advc.036)
 
 	if (GET_TEAM(getTeam()).AI_getWorstEnemy() == GET_PLAYER(ePlayer).getTeam())
 	{
@@ -12909,7 +13097,16 @@ DenialTypes CvPlayerAI::AI_bonusTrade(BonusTypes eBonus, PlayerTypes ePlayer) co
 
 	if (bStrategic)
 	{
-		if (eAttitude <= GC.getLeaderHeadInfo(getPersonalityType()).getStrategicBonusRefuseAttitudeThreshold())
+		// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+		// One step more lenient when they already have a copy of their own: we are not handing them a new capability
+		//if (eAttitude <= GC.getLeaderHeadInfo(getPersonalityType()).getStrategicBonusRefuseAttitudeThreshold())
+		int iRefuseThreshold = GC.getLeaderHeadInfo(getPersonalityType()).getStrategicBonusRefuseAttitudeThreshold();
+		if (GET_PLAYER(ePlayer).getNumAvailableBonuses(eBonus) - GET_PLAYER(ePlayer).getBonusImport(eBonus) > 0)
+		{
+			iRefuseThreshold--;
+		}
+		if (eAttitude <= iRefuseThreshold)
+		// MOD - END - RI - AdvCiv Resource Trade (advc.036)
 		{
 			return DENIAL_ATTITUDE;
 		}
@@ -12931,8 +13128,265 @@ DenialTypes CvPlayerAI::AI_bonusTrade(BonusTypes eBonus, PlayerTypes ePlayer) co
 		}
 	}
 
+	// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+	if (bNoGainForThem)
+	{
+		return DENIAL_NO_GAIN;
+	}
+
+	// Our last copy: we part with it only if it is worth clearly less to us right now than to them
+	if (getNumAvailableBonuses(eBonus) <= 1)
+	{
+		int iValueForUs = AI_bonusVal(eBonus, 0, false, true);
+		// Large civs are meant to export to small ones, but selling to a tiny civ rarely beats waiting for a larger buyer
+		iValueForUs += std::min(2 * iValueForUs, getNumCities() / std::max(1, GET_PLAYER(ePlayer).getNumCities()));
+
+		if (GET_PLAYER(ePlayer).isHuman())
+		{
+			// Don't presume how much a human wants it. AI_bonusVal weights all our cities equally, but early on it is
+			// mostly about the capital, hence the allowance for small civs.
+			if (iValueForUs >= iMinValue + std::min(2, (getNumCities() - 1) / 2))
+			{
+				return DENIAL_NO_GAIN;
+			}
+		}
+		else
+		{
+			// Without gold trading, this resource may be the only thing we can give for one we really want
+			const bool bGoldTrading = (GET_TEAM(getTeam()).isGoldTrading() || GET_TEAM(GET_PLAYER(ePlayer).getTeam()).isGoldTrading());
+			if (4 * iValueForUs >= 5 * iValueForThem
+				|| (bGoldTrading && iValueForUs >= iValueForThem)
+				|| (bStrategic && 3 * iValueForUs > 2 * iValueForThem))
+			{
+				return DENIAL_NO_GAIN;
+			}
+		}
+	}
+	// MOD - END - RI - AdvCiv Resource Trade (advc.036)
+
 	return NO_DENIAL;
 }
+
+
+// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+// Gold per turn that changes hands when we receive eBonus from eBonusOwner. One side is human: an AI recipient
+// pays this much at most, an AI owner asks this much at least. The gold goes to the owner, so the owner's
+// valuation of gold per turn decides, exactly as in AI_considerOffer.
+int CvPlayerAI::AI_goldForBonus(BonusTypes eBonus, PlayerTypes eBonusOwner) const
+{
+	const CvPlayerAI& kOwner = GET_PLAYER(eBonusOwner);
+	if (kOwner.AI_goldPerTurnTradeVal(1) <= 0)
+	{
+		return 0;
+	}
+
+	const int iTradeVal = AI_bonusTradeVal(eBonus, eBonusOwner, 1);
+	int iGold = 0;
+	if (isHuman())
+	{
+		while (kOwner.AI_goldPerTurnTradeVal(iGold) < iTradeVal)
+		{
+			iGold++;
+		}
+	}
+	else
+	{
+		const int iMaxGold = AI_maxGoldPerTurnTrade(eBonusOwner);
+		while (iGold < iMaxGold && kOwner.AI_goldPerTurnTradeVal(iGold + 1) <= iTradeVal)
+		{
+			iGold++;
+		}
+	}
+	return iGold;
+}
+
+// True if we export eBonus to ePlayer, have no copy left, and now have a real use for it ourselves.
+// The bar sits above the one for granting the trade (AI_bonusTrade), so a deal is not made and broken on the same numbers.
+bool CvPlayerAI::AI_isBonusExportRegretted(BonusTypes eBonus, PlayerTypes ePlayer) const
+{
+	const CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
+	if (kPlayer.getTeam() == getTeam() || GET_TEAM(getTeam()).isVassal(kPlayer.getTeam()))
+	{
+		return false;
+	}
+	if (getNumAvailableBonuses(eBonus) > 0)
+	{
+		return false;
+	}
+
+	const int iValueForUs = AI_bonusVal(eBonus, 1, false, true);
+	if (iValueForUs < 2 * GC.getDefineINT("AI_BONUS_TRADE_MIN_VALUE"))
+	{
+		return false;
+	}
+	if (kPlayer.isHuman())
+	{
+		return true;
+	}
+	return (2 * iValueForUs >= 3 * kPlayer.AI_bonusVal(eBonus, -1, false, true));
+}
+
+// AI-AI trade with a single resource on the table: ours if bWeGive, else theirs. The other side pays with whatever
+// AI_counterPropose picks - gold per turn, a resource of its own, or both. The seller sets the terms, because
+// AI_counterPropose favours its caller. Returns true if a deal was made.
+bool CvPlayerAI::AI_proposeBonusForPayment(PlayerTypes ePlayer, BonusTypes eBonus, bool bWeGive)
+{
+	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
+	FAssert(!isHuman() && !kPlayer.isHuman());
+
+	CLinkList<TradeData> ourList, theirList, ourInventory, theirInventory, ourCounter, theirCounter;
+	TradeData item;
+	setTradeItem(&item, TRADE_RESOURCES, eBonus);
+	if (bWeGive)
+	{
+		ourList.insertAtEnd(item);
+	}
+	else
+	{
+		theirList.insertAtEnd(item);
+	}
+
+	buildTradeTable(ePlayer, ourInventory);
+	markTradeOffers(ourInventory, ourList);
+	updateTradeList(ePlayer, ourInventory, ourList, theirList);
+	kPlayer.buildTradeTable(getID(), theirInventory);
+	kPlayer.markTradeOffers(theirInventory, theirList);
+	kPlayer.updateTradeList(getID(), theirInventory, theirList, ourList);
+
+	bool bDeal;
+	if (bWeGive)
+	{
+		bDeal = AI_counterPropose(ePlayer, &theirList, &ourList, &theirInventory, &ourInventory, &theirCounter, &ourCounter);
+	}
+	else
+	{
+		bDeal = kPlayer.AI_counterPropose(getID(), &ourList, &theirList, &ourInventory, &theirInventory, &ourCounter, &theirCounter);
+	}
+	if (!bDeal)
+	{
+		return false;
+	}
+
+	ourList.concatenate(ourCounter);
+	theirList.concatenate(theirCounter);
+	GC.getGameINLINE().implementDeal(getID(), ePlayer, &ourList, &theirList);
+	return true;
+}
+
+namespace
+{
+	// A cancelable AI-AI deal of exactly one resource for gold per turn
+	struct BonusForGoldDeal
+	{
+		int iDealID;
+		PlayerTypes eBuyer;
+		PlayerTypes eSeller;
+		BonusTypes eBonus;
+		int iGoldPerTurn;
+	};
+}
+
+// Once per round: where two AIs each buy one resource from the other for gold per turn, and both deals can be
+// canceled, replace the pair with a single resource-for-resource deal in which one side pays the difference.
+void CvPlayerAI::AI_foldDeals()
+{
+	CvGame& kGame = GC.getGameINLINE();
+	std::vector<BonusForGoldDeal> aDeals;
+
+	int iLoop;
+	for (CvDeal* pLoopDeal = kGame.firstDeal(&iLoop); pLoopDeal != NULL; pLoopDeal = kGame.nextDeal(&iLoop))
+	{
+		if (pLoopDeal->getLengthFirstTrades() != 1 || pLoopDeal->getLengthSecondTrades() != 1)
+		{
+			continue;
+		}
+		if (GET_PLAYER(pLoopDeal->getFirstPlayer()).isHuman() || GET_PLAYER(pLoopDeal->getSecondPlayer()).isHuman())
+		{
+			continue;
+		}
+		if (!pLoopDeal->isCancelable(NO_PLAYER))
+		{
+			continue;
+		}
+
+		const TradeData& kFirst = pLoopDeal->headFirstTradesNode()->m_data;
+		const TradeData& kSecond = pLoopDeal->headSecondTradesNode()->m_data;
+		BonusForGoldDeal kDeal;
+		kDeal.iDealID = pLoopDeal->getID();
+		if (kFirst.m_eItemType == TRADE_GOLD_PER_TURN && kSecond.m_eItemType == TRADE_RESOURCES)
+		{
+			kDeal.eBuyer = pLoopDeal->getFirstPlayer();
+			kDeal.eSeller = pLoopDeal->getSecondPlayer();
+			kDeal.eBonus = (BonusTypes)kSecond.m_iData;
+			kDeal.iGoldPerTurn = kFirst.m_iData;
+		}
+		else if (kFirst.m_eItemType == TRADE_RESOURCES && kSecond.m_eItemType == TRADE_GOLD_PER_TURN)
+		{
+			kDeal.eBuyer = pLoopDeal->getSecondPlayer();
+			kDeal.eSeller = pLoopDeal->getFirstPlayer();
+			kDeal.eBonus = (BonusTypes)kFirst.m_iData;
+			kDeal.iGoldPerTurn = kSecond.m_iData;
+		}
+		else
+		{
+			continue;
+		}
+		aDeals.push_back(kDeal);
+	}
+
+	std::vector<bool> abFolded(aDeals.size(), false);
+	for (size_t i = 0; i < aDeals.size(); i++)
+	{
+		if (abFolded[i])
+		{
+			continue;
+		}
+		for (size_t j = i + 1; j < aDeals.size(); j++)
+		{
+			if (abFolded[j] || aDeals[j].eBuyer != aDeals[i].eSeller || aDeals[j].eSeller != aDeals[i].eBuyer || aDeals[j].eBonus == aDeals[i].eBonus)
+			{
+				continue;
+			}
+
+			CvDeal* pDeal1 = kGame.getDeal(aDeals[i].iDealID);
+			CvDeal* pDeal2 = kGame.getDeal(aDeals[j].iDealID);
+			if (pDeal1 == NULL || pDeal2 == NULL)
+			{
+				continue;
+			}
+			pDeal1->killSilent(false);
+			pDeal2->killSilent(false);
+
+			// Deal i: A bought a resource from B. Deal j: B bought one from A.
+			const PlayerTypes eA = aDeals[i].eBuyer;
+			const PlayerTypes eB = aDeals[i].eSeller;
+			CLinkList<TradeData> listA, listB;
+			TradeData item;
+			setTradeItem(&item, TRADE_RESOURCES, aDeals[j].eBonus);
+			listA.insertAtEnd(item);
+			setTradeItem(&item, TRADE_RESOURCES, aDeals[i].eBonus);
+			listB.insertAtEnd(item);
+
+			const int iDelta = aDeals[i].iGoldPerTurn - aDeals[j].iGoldPerTurn; // what A still owes B each turn
+			if (iDelta > 0)
+			{
+				setTradeItem(&item, TRADE_GOLD_PER_TURN, iDelta);
+				listA.insertAtEnd(item);
+			}
+			else if (iDelta < 0)
+			{
+				setTradeItem(&item, TRADE_GOLD_PER_TURN, -iDelta);
+				listB.insertAtEnd(item);
+			}
+
+			kGame.implementDeal(eA, eB, &listA, &listB, true);
+			abFolded[i] = true;
+			abFolded[j] = true;
+			break;
+		}
+	}
+}
+// MOD - END - RI - AdvCiv Resource Trade (advc.036)
 
 
 // MOD - START - Improvement Classes
@@ -23615,7 +24069,11 @@ void CvPlayerAI::AI_doDiplo()
 
 											for (iJ = 0; iJ < GC.getNumBonusInfos(); iJ++)
 											{
-												if (GET_PLAYER((PlayerTypes)iI).getNumTradeableBonuses((BonusTypes)iJ) > 1)
+												// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+												// From another AI we may ask for the last copy; its trade denial (canTradeItem below) decides
+												//if (GET_PLAYER((PlayerTypes)iI).getNumTradeableBonuses((BonusTypes)iJ) > 1)
+												if (GET_PLAYER((PlayerTypes)iI).getNumTradeableBonuses((BonusTypes)iJ) > (GET_PLAYER((PlayerTypes)iI).isHuman() ? 1 : 0))
+												// MOD - END - RI - AdvCiv Resource Trade (advc.036)
 												{
 													if (GET_PLAYER((PlayerTypes)iI).AI_corporationBonusVal((BonusTypes)iJ) == 0)
 													{
@@ -23631,6 +24089,14 @@ void CvPlayerAI::AI_doDiplo()
 															if (GET_PLAYER((PlayerTypes)iI).canTradeItem(getID(), item, true))
 															{
 																iValue = (1 + GC.getGameINLINE().getSorenRandNum(10000, "AI Bonus Trading #1"));
+																// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+																// Between AIs, lean towards the resource that is worth the most to us (the pick was purely random)
+																if (!GET_PLAYER((PlayerTypes)iI).isHuman())
+																{
+																	const int iTradeVal = std::min(30000, AI_bonusTradeVal((BonusTypes)iJ, (PlayerTypes)iI, 1));
+																	iValue = iTradeVal + GC.getGameINLINE().getSorenRandNum(iTradeVal + 1, "AI Bonus Trading #1 (AI)");
+																}
+																// MOD - END - RI - AdvCiv Resource Trade (advc.036)
 
 																if (iValue > iBestValue)
 																{
@@ -23643,7 +24109,12 @@ void CvPlayerAI::AI_doDiplo()
 												}
 											}
 
-											if (eBestReceiveBonus != NO_BONUS)
+											// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+											// Between AIs either half is enough: one side can pay for a single resource (see below).
+											// Our last copy may go to another AI if our own trade denial (canTradeItem below) allows it.
+											//if (eBestReceiveBonus != NO_BONUS)
+											if (eBestReceiveBonus != NO_BONUS || !GET_PLAYER((PlayerTypes)iI).isHuman())
+											// MOD - END - RI - AdvCiv Resource Trade (advc.036)
 											{
 												iBestValue = 0;
 												eBestGiveBonus = NO_BONUS;
@@ -23652,7 +24123,7 @@ void CvPlayerAI::AI_doDiplo()
 												{
 													if (iJ != eBestReceiveBonus)
 													{
-														if (getNumTradeableBonuses((BonusTypes)iJ) > 1)
+														if (getNumTradeableBonuses((BonusTypes)iJ) > (GET_PLAYER((PlayerTypes)iI).isHuman() ? 1 : 0)) // MOD - RI - AdvCiv Resource Trade (advc.036): was > 1
 														{
 															if (GET_PLAYER((PlayerTypes)iI).AI_bonusTradeVal(((BonusTypes)iJ), getID(), 1) > 0)
 															{
@@ -23661,6 +24132,14 @@ void CvPlayerAI::AI_doDiplo()
 																if (canTradeItem(((PlayerTypes)iI), item, true))
 																{
 																	iValue = (1 + GC.getGameINLINE().getSorenRandNum(10000, "AI Bonus Trading #2"));
+																	// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+																	// Between AIs, lean towards the resource that is worth the most to them
+																	if (!GET_PLAYER((PlayerTypes)iI).isHuman())
+																	{
+																		const int iTradeVal = std::min(30000, GET_PLAYER((PlayerTypes)iI).AI_bonusTradeVal((BonusTypes)iJ, getID(), 1));
+																		iValue = iTradeVal + GC.getGameINLINE().getSorenRandNum(iTradeVal + 1, "AI Bonus Trading #2 (AI)");
+																	}
+																	// MOD - END - RI - AdvCiv Resource Trade (advc.036)
 
 																	if (iValue > iBestValue)
 																	{
@@ -23673,6 +24152,21 @@ void CvPlayerAI::AI_doDiplo()
 													}
 												}
 
+												// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+												// Between AIs: put one resource on the table and let the other side pay for it with gold per turn, a resource
+												// of its own, or both. Selling comes first; failing that, buy. (AIs used to swap one for one, values unseen.)
+												if (!GET_PLAYER((PlayerTypes)iI).isHuman())
+												{
+													if (eBestGiveBonus == NO_BONUS || !AI_proposeBonusForPayment((PlayerTypes)iI, eBestGiveBonus, true))
+													{
+														if (eBestReceiveBonus != NO_BONUS)
+														{
+															AI_proposeBonusForPayment((PlayerTypes)iI, eBestReceiveBonus, false);
+														}
+													}
+												}
+												else
+												// MOD - END - RI - AdvCiv Resource Trade (advc.036)
 												if (eBestGiveBonus != NO_BONUS)
 												{
 													if (!(GET_PLAYER((PlayerTypes)iI).isHuman()) || (AI_bonusTradeVal(eBestReceiveBonus, ((PlayerTypes)iI), -1) >= GET_PLAYER((PlayerTypes)iI).AI_bonusTradeVal(eBestGiveBonus, getID(), 1)))

@@ -9,6 +9,7 @@ import WBPlayerScreen
 import WBTeamScreen
 import WBInfoScreen
 import CvPlatyBuilderScreen
+import RIUIScale
 gc = CyGlobalContext()
 
 iSelectedEvent = -1
@@ -23,7 +24,7 @@ iSelectedBuilding = -1
 class WBEventScreen:
 
 	def __init__(self):
-		self.iTable_Y = 80
+		self.iTable_Y = RIUIScale.wbRowY(2)
 
 	def interfaceScreen(self, pPlotX):
 		screen = CyGInterfaceScreen( "WBEventScreen", CvScreenEnums.WB_EVENT)
@@ -38,9 +39,9 @@ class WBEventScreen:
 		screen.addPanel( "MainBG", u"", u"", True, False, -10, -10, screen.getXResolution() + 20, screen.getYResolution() + 20, PanelStyles.PANEL_STYLE_MAIN )
 		screen.showScreen(PopupStates.POPUPSTATE_IMMEDIATE, False)
 
-		screen.setText("PlotExit", "Background", "<font=4>" + CyTranslator().getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper() + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, screen.getXResolution() - 30, screen.getYResolution() - 42, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1 )
+		screen.setText("PlotExit", "Background", "<font=4>" + CyTranslator().getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper() + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, screen.getXResolution() - 30, screen.getYResolution() - RIUIScale.wbBottomBar(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1 )
 
-		screen.addDropDownBoxGFC("CurrentPage", 10, screen.getYResolution() - 42, iWidth, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
+		screen.addDropDownBoxGFC("CurrentPage", 10, screen.getYResolution() - RIUIScale.wbBottomBar(), iWidth, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
 		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_WB_PLOT_DATA", ()), 0, 0, False)
 		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_CONCEPT_EVENTS", ()), 1, 1, True)
 		if pPlot.isOwned():
@@ -96,12 +97,12 @@ class WBEventScreen:
 	def placeEventPlayers(self):
 		screen = CyGInterfaceScreen("WBEventScreen", CvScreenEnums.WB_EVENT)
 		global iEventPlayer
-		iHeight = (screen.getYResolution()/2 - self.iTable_Y - 2) / 24 * 24 + 2
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution()/2 - self.iTable_Y - 2)
 
 		sHeader = ""
-		screen.addTableControlGFC("WBEventPlayer", 2, screen.getXResolution()/5 + 10, self.iTable_Y, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
-		screen.setTableColumnHeader("WBEventPlayer", 0, "", 24)
-		screen.setTableColumnHeader("WBEventPlayer", 1, "", iWidth - 24)
+		screen.addTableControlGFC("WBEventPlayer", 2, screen.getXResolution()/5 + 10, self.iTable_Y, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
+		screen.setTableColumnHeader("WBEventPlayer", 0, "", RIUIScale.tableRowHeight())
+		screen.setTableColumnHeader("WBEventPlayer", 1, "", iWidth - RIUIScale.tableRowHeight())
 
 		for iPlayerX in xrange(gc.getMAX_CIV_PLAYERS()):
 			pPlayerX = gc.getPlayer(iPlayerX)
@@ -118,19 +119,19 @@ class WBEventScreen:
 				screen.setTableText("WBEventPlayer", 0, iRow, "", gc.getCivilizationInfo(iCivilization).getButton(), WidgetTypes.WIDGET_PYTHON, 7872, iPlayerX * 10000 + iCivilization, CvUtil.FONT_LEFT_JUSTIFY )
 				screen.setTableText("WBEventPlayer", 1, iRow, "<font=3>" + sColor + pPlayerX.getName() + "</font></color>", gc.getLeaderHeadInfo(iLeader).getButton(), WidgetTypes.WIDGET_PYTHON, 7876, iPlayerX * 10000 + iLeader, CvUtil.FONT_LEFT_JUSTIFY )
 		
-		screen.setLabel("EventPlayerText", "Background", "<font=3b>" + sHeader + "</font>", CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution() * 3/10, self.iTable_Y - 30, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.setLabel("EventPlayerText", "Background", "<font=3b>" + sHeader + "</font>", CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution() * 3/10, self.iTable_Y - RIUIScale.wbRowStep(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 
 
 	def placeUnits(self):
 		screen = CyGInterfaceScreen("WBEventScreen", CvScreenEnums.WB_EVENT)
-		iHeight = (screen.getYResolution() - self.iTable_Y - 42) / 24 * 24 + 2
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution() - self.iTable_Y - RIUIScale.wbBottomBar())
 
 		sHeader = CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_UNIT", ())
 		nColumns = 3
-		screen.addTableControlGFC("WBEventUnit", nColumns, screen.getXResolution() * 4/5 + 10, self.iTable_Y, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
-		screen.setTableColumnHeader("WBEventUnit", 0, "", 24)
-		screen.setTableColumnHeader("WBEventUnit", 1, "", 24)
-		screen.setTableColumnHeader("WBEventUnit", 2, "", iWidth - 48)
+		screen.addTableControlGFC("WBEventUnit", nColumns, screen.getXResolution() * 4/5 + 10, self.iTable_Y, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
+		screen.setTableColumnHeader("WBEventUnit", 0, "", RIUIScale.tableRowHeight())
+		screen.setTableColumnHeader("WBEventUnit", 1, "", RIUIScale.tableRowHeight())
+		screen.setTableColumnHeader("WBEventUnit", 2, "", iWidth - 2 * RIUIScale.tableRowHeight())
 
 		for i in xrange(pPlot.getNumUnits()):
 			pUnitX = pPlot.getUnit(i)
@@ -150,14 +151,14 @@ class WBEventScreen:
 			iCiv = pUnitX.getCivilizationType()
 			screen.setTableText("WBEventUnit", 0, iRow, "", gc.getCivilizationInfo(iCiv).getButton(), WidgetTypes.WIDGET_PYTHON, 7872, iCiv, CvUtil.FONT_LEFT_JUSTIFY )
 			screen.setTableText("WBEventUnit", 1, iRow, "", gc.getLeaderHeadInfo(iLeader).getButton(), WidgetTypes.WIDGET_PYTHON, 7876, iLeader, CvUtil.FONT_LEFT_JUSTIFY )
-		screen.setLabel("EventUnitText", "Background", "<font=3b>" + sHeader + "</font>", CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution() *9/10, self.iTable_Y - 30, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.setLabel("EventUnitText", "Background", "<font=3b>" + sHeader + "</font>", CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution() *9/10, self.iTable_Y - RIUIScale.wbRowStep(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 
 	def placeCorporations(self):
 		screen = CyGInterfaceScreen("WBEventScreen", CvScreenEnums.WB_EVENT)
-		iHeight = (screen.getYResolution()/2 - 72) / 24 * 24 + 2
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution()/2 - RIUIScale.wbRowStep() - RIUIScale.wbBottomBar())
 
 		sHeader = CyTranslator().getText("TXT_KEY_CONCEPT_CORPORATIONS", ())
-		screen.addTableControlGFC("WBEventCorporation", 1, screen.getXResolution() * 3/5 + 10, screen.getYResolution()/2 + 30, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
+		screen.addTableControlGFC("WBEventCorporation", 1, screen.getXResolution() * 3/5 + 10, screen.getYResolution()/2 + RIUIScale.wbRowStep(), iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
 		screen.setTableColumnHeader("WBEventCorporation", 0, "", iWidth)
 
 		for item in lCorporations:
@@ -171,10 +172,10 @@ class WBEventScreen:
 
 	def placeReligions(self):
 		screen = CyGInterfaceScreen("WBEventScreen", CvScreenEnums.WB_EVENT)
-		iHeight = (screen.getYResolution()/2 - 72) / 24 * 24 + 2
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution()/2 - RIUIScale.wbRowStep() - RIUIScale.wbBottomBar())
 
 		sHeader = CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_RELIGION", ())
-		screen.addTableControlGFC("WBEventReligion", 1, screen.getXResolution() * 2/5 + 10, screen.getYResolution()/2 + 30, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
+		screen.addTableControlGFC("WBEventReligion", 1, screen.getXResolution() * 2/5 + 10, screen.getYResolution()/2 + RIUIScale.wbRowStep(), iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
 		screen.setTableColumnHeader("WBEventReligion", 0, "", iWidth)
 
 		for item in lReligions:
@@ -188,10 +189,10 @@ class WBEventScreen:
 
 	def placeBuildings(self):
 		screen = CyGInterfaceScreen("WBEventScreen", CvScreenEnums.WB_EVENT)
-		iHeight = (screen.getYResolution()/2 - 72) / 24 * 24 + 2
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution()/2 - RIUIScale.wbRowStep() - RIUIScale.wbBottomBar())
 
 		sHeader = CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_BUILDING", ())
-		screen.addTableControlGFC("WBEventBuilding", 1, screen.getXResolution()/5 + 10, screen.getYResolution()/2 + 30, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
+		screen.addTableControlGFC("WBEventBuilding", 1, screen.getXResolution()/5 + 10, screen.getYResolution()/2 + RIUIScale.wbRowStep(), iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
 		screen.setTableColumnHeader("WBEventBuilding", 0, "", iWidth)
 
 		for item in lBuildings:
@@ -208,10 +209,10 @@ class WBEventScreen:
 		if iOtherPlayer == -1:
 			screen.hide("WBOtherCity")
 			return
-		iHeight = (screen.getYResolution()/2 - self.iTable_Y - 2) / 24 * 24 + 2
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution()/2 - self.iTable_Y - 2)
 
 		sHeader = CyTranslator().getText("TXT_KEY_WB_CITY", ()) + " II"
-		screen.addTableControlGFC("WBOtherCity", 1, screen.getXResolution() * 3/5 + 10, self.iTable_Y, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
+		screen.addTableControlGFC("WBOtherCity", 1, screen.getXResolution() * 3/5 + 10, self.iTable_Y, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
 		screen.setTableColumnHeader("WBOtherCity", 0, "", iWidth)
 
 		(loopCity, iter) = gc.getPlayer(iOtherPlayer).firstCity(False)
@@ -223,16 +224,16 @@ class WBEventScreen:
 				sHeader = loopCity.getName()
 			screen.setTableText("WBOtherCity", 0, iRow, "<font=3>" + sColor + loopCity.getName() + "</font></color>", "", WidgetTypes.WIDGET_PYTHON, 7200 + iOtherPlayer, loopCity.getID(), CvUtil.FONT_LEFT_JUSTIFY)
 			(loopCity, iter) = gc.getPlayer(iOtherPlayer).nextCity(iter, False)
-		screen.setLabel("OtherCityText", "Background", "<font=3b>" + sHeader + "</font>", CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution() *7/10, self.iTable_Y - 30, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.setLabel("OtherCityText", "Background", "<font=3b>" + sHeader + "</font>", CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution() *7/10, self.iTable_Y - RIUIScale.wbRowStep(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		
 	def placeOtherPlayers(self):
 		screen = CyGInterfaceScreen("WBEventScreen", CvScreenEnums.WB_EVENT)
-		iHeight = (screen.getYResolution()/2 - self.iTable_Y - 2) / 24 * 24 + 2
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution()/2 - self.iTable_Y - 2)
 
 		sHeader = CyTranslator().getText("TXT_KEY_MAIN_MENU_PLAYER", ()) + " II"
-		screen.addTableControlGFC("WBOtherPlayer", 2, screen.getXResolution() * 2/5 + 10, self.iTable_Y, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
-		screen.setTableColumnHeader("WBOtherPlayer", 0, "", 24)
-		screen.setTableColumnHeader("WBOtherPlayer", 1, "", iWidth - 24)
+		screen.addTableControlGFC("WBOtherPlayer", 2, screen.getXResolution() * 2/5 + 10, self.iTable_Y, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
+		screen.setTableColumnHeader("WBOtherPlayer", 0, "", RIUIScale.tableRowHeight())
+		screen.setTableColumnHeader("WBOtherPlayer", 1, "", iWidth - RIUIScale.tableRowHeight())
 
 		for iPlayerX in xrange(gc.getMAX_CIV_PLAYERS()):
 			if iPlayerX == iEventPlayer: continue
@@ -248,15 +249,15 @@ class WBEventScreen:
 				screen.setTableText("WBOtherPlayer", 0, iRow, "", gc.getCivilizationInfo(iCivilization).getButton(), WidgetTypes.WIDGET_PYTHON, 7872, iPlayerX * 10000 + iCivilization, CvUtil.FONT_LEFT_JUSTIFY )
 				screen.setTableText("WBOtherPlayer", 1, iRow, "<font=3>" + sColor + pPlayerX.getName() + "</font></color>", gc.getLeaderHeadInfo(iLeader).getButton(), WidgetTypes.WIDGET_PYTHON, 7876, iPlayerX * 10000 + iLeader, CvUtil.FONT_LEFT_JUSTIFY )
 		
-		screen.setLabel("OtherPlayerText", "Background", "<font=3b>" + sHeader + "</font>", CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/2, self.iTable_Y - 30, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.setLabel("OtherPlayerText", "Background", "<font=3b>" + sHeader + "</font>", CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/2, self.iTable_Y - RIUIScale.wbRowStep(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 
 	def placeEvents(self):
 		screen = CyGInterfaceScreen("WBEventScreen", CvScreenEnums.WB_EVENT)
-		iHeight = (screen.getYResolution() - self.iTable_Y - 42) / 24 * 24 + 2
-		screen.addTableControlGFC( "WBEvent", 1, 10, self.iTable_Y, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution() - self.iTable_Y - RIUIScale.wbBottomBar())
+		screen.addTableControlGFC( "WBEvent", 1, 10, self.iTable_Y, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD )
 		screen.setTableColumnHeader( "WBEvent", 0, "", iWidth)
 		sHeader = CyTranslator().getText("TXT_KEY_CONCEPT_EVENTS", ())
-		screen.setLabel("EventText", "Background", "<font=3b>" + sHeader + "</font>", CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution() /10, self.iTable_Y - 30, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.setLabel("EventText", "Background", "<font=3b>" + sHeader + "</font>", CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution() /10, self.iTable_Y - RIUIScale.wbRowStep(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 
 		for item in lEvents:
 			iRow = screen.appendTableRow("WBEvent")

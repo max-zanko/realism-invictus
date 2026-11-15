@@ -79579,13 +79579,13 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_COASTAL_SUBMARINE</Type>
 			<Button>Art/Interface/Buttons/Units/coastal_submarine.dds</Button>
-			<fScale>0.17</fScale>
+			<fScale>0.5</fScale>
 			<fInterfaceScale>1.2</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Default/NM_SS_WW1/ww1_ss_us.nif</NIF>
-			<KFM>Art/Units/Unique/Default/NM_SS_WW1/ww1_ss_us.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Default/NM_SS_WW1/ww1_ss_us.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Default/NM_SS_WW1/submarine.nif</NIF>
+			<KFM>Art/Units/Submarine/Submarine.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Default/NM_SS_WW1/submarine.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/BattleshipShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -79608,13 +79608,13 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_COASTAL_SUBMARINE_ENGLAND</Type>
 			<Button>Art/Interface/Buttons/Units/coastal_submarine.dds</Button>
-			<fScale>0.22</fScale>
+			<fScale>0.5</fScale>
 			<fInterfaceScale>1.2</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/NM_SS_WW1_England/ww1_ss_gb.nif</NIF>
-			<KFM>Art/Units/Unique/England/NM_SS_WW1_England/ww1_ss_gb.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/NM_SS_WW1_England/ww1_ss_gb.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/England/NM_SS_WW1_England/Submarine.nif</NIF>
+			<KFM>Art/Units/Submarine/Submarine.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/England/NM_SS_WW1_England/Submarine.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/BattleshipShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -79695,7 +79695,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SUBMARINE</Type>
 			<Button>Art/Interface/Buttons/Units/Submarine.dds</Button>
-			<fScale>0.65</fScale>
+			<fScale>0.6</fScale>
 			<fInterfaceScale>1.2</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -79724,13 +79724,13 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SUBMARINE_AMERICA</Type>
 			<Button>Art/Interface/Buttons/Units/Submarine.dds</Button>
-			<fScale>0.65</fScale>
+			<fScale>0.5</fScale>
 			<fInterfaceScale>1.2</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/America/NM_SS_WW2_America/Gato.nif</NIF>
+			<NIF>Art/Units/Unique/America/NM_SS_WW2_America/submarine.nif</NIF>
 			<KFM>Art/Units/Submarine/Submarine.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/America/NM_SS_WW2_America/Gato.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/America/NM_SS_WW2_America/submarine.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/BattleshipShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -79753,7 +79753,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SUBMARINE_ENGLAND</Type>
 			<Button>Art/Interface/Buttons/Units/Submarine.dds</Button>
-			<fScale>0.65</fScale>
+			<fScale>0.55</fScale>
 			<fInterfaceScale>1.2</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -79782,7 +79782,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SUBMARINE_FRANCE</Type>
 			<Button>Art/Interface/Buttons/Units/Submarine.dds</Button>
-			<fScale>0.65</fScale>
+			<fScale>0.55</fScale>
 			<fInterfaceScale>1.2</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -79811,7 +79811,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SUBMARINE_GERMAN</Type>
 			<Button>Art/Interface/Buttons/Units/Submarine.dds</Button>
-			<fScale>0.65</fScale>
+			<fScale>0.55</fScale>
 			<fInterfaceScale>1.2</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -79840,7 +79840,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SUBMARINE_JAPAN</Type>
 			<Button>Art/Interface/Buttons/Units/Submarine.dds</Button>
-			<fScale>0.65</fScale>
+			<fScale>0.55</fScale>
 			<fInterfaceScale>1.2</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -79869,7 +79869,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SUBMARINE_POLAND</Type>
 			<Button>Art/Interface/Buttons/Units/Submarine.dds</Button>
-			<fScale>0.44</fScale>
+			<fScale>0.4</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -79893,7 +79893,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SUBMARINE_ROME</Type>
 			<Button>Art/Interface/Buttons/Units/Submarine.dds</Button>
-			<fScale>0.65</fScale>
+			<fScale>0.55</fScale>
 			<fInterfaceScale>1.2</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -79922,7 +79922,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SUBMARINE_RUSSIA</Type>
 			<Button>Art/Interface/Buttons/Units/Submarine.dds</Button>
-			<fScale>0.55</fScale>
+			<fScale>0.5</fScale>
 			<fInterfaceScale>1.2</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>

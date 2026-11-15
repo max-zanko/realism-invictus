@@ -74,6 +74,27 @@ void CvDeal::reset(int iID, PlayerTypes eFirstPlayer, PlayerTypes eSecondPlayer)
 }
 
 
+// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+// Ends the deal like kill, but tells nobody. For deals that are replaced on the spot (CvPlayerAI::AI_foldDeals).
+void CvDeal::killSilent(bool bKillTeam)
+{
+	CLLNode<TradeData>* pNode;
+
+	for (pNode = headFirstTradesNode(); (pNode != NULL); pNode = nextFirstTradesNode(pNode))
+	{
+		endTrade(pNode->m_data, getFirstPlayer(), getSecondPlayer(), bKillTeam);
+	}
+
+	for (pNode = headSecondTradesNode(); (pNode != NULL); pNode = nextSecondTradesNode(pNode))
+	{
+		endTrade(pNode->m_data, getSecondPlayer(), getFirstPlayer(), bKillTeam);
+	}
+
+	GC.getGameINLINE().deleteDeal(getID());
+}
+// MOD - END - RI - AdvCiv Resource Trade (advc.036)
+
+
 void CvDeal::kill(bool bKillTeam)
 {
 	if ((getLengthFirstTrades() > 0) || (getLengthSecondTrades() > 0))

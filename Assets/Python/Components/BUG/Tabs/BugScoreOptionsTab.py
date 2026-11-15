@@ -50,6 +50,7 @@ class BugScoreOptionsTab(BugOptionsTab.BugOptionsTab):
 		self.addCheckbox(screen, col3, "Scores__WorstEnemy")
 		self.addCheckbox(screen, col3, "Scores__WHEOOH") # disabled by K-Mod
 		self.addCheckbox(screen, col3, "Scores__Cities")
+		self.addCheckbox(screen, col3, "Scores__GoldTrade") # MOD - RI - Gold Trade Scoreboard
 		
 		screen.attachHSeparator(column, column + "Sep")
 		
@@ -69,6 +70,22 @@ class BugScoreOptionsTab(BugOptionsTab.BugOptionsTab):
 		self.addIntDropdown(screen, centerL, centerR, "Scores__DefaultSpacing", True, "LAYOUT_LEFT")
 		self.addIntDropdown(screen, centerL, centerR, "Scores__MaxPlayers", True, "LAYOUT_LEFT")
 		self.addIntDropdown(screen, centerL, centerR, "Scores__LineHeight", True, "LAYOUT_LEFT")
+		# MOD - START - RI - Scoreboard options layout
+		# A label is shorter than a dropdown, so the label column stacked tighter than the dropdowns and each label
+		# rode higher than its own dropdown, more so row by row. Stretch the label column to the dropdown column's
+		# height, share it out evenly between the labels, and centre each label in its share.
+		# NO_VEXPAND_PARENT: the label column fills its row but must not grow it; without it the row (and the label
+		# column with it) stretched to the full height of the panel and the labels spread twice as far as the dropdowns.
+		screen.setLayoutFlag(centerL, "LAYOUT_SIZE_VEXPANDING")
+		screen.setLayoutFlag(centerL, "LAYOUT_SIZE_NO_VEXPAND_PARENT")
+		screen.setLayoutFlag(centerL, "LAYOUT_VEVENSTRETCH")
+		# Both columns sat a few pixels above the left column's rows: give their row box the theme's form margin
+		# (Size_OuterMargin, 8px), which moves labels and dropdowns down together.
+		screen.setLayoutFlag("ScoresHBox", "LAYOUT_SPACING_FORM")
+		for szOption in ("Scores__DefaultSpacing", "Scores__MaxPlayers", "Scores__LineHeight"):
+			screen.setLayoutFlag(szOption + "Label", "LAYOUT_VCENTER")
+			screen.setControlFlag(szOption + "Label", "CF_LABEL_TEXT_VCENTER")
+		# MOD - END - RI - Scoreboard options layout
 		#Platy Scoreboard
 		#screen.attachHSeparator(column, column + "platy")
 		#left, space, center, right = self.addMultiColumnLayout(screen, column, 4, "platy")

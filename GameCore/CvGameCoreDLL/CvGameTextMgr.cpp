@@ -17755,6 +17755,146 @@ bool CvGameTextMgr::setResumableValueTimes10ChangeHelp(CvWStringBuffer &szBuffer
 // BUG - Resumable Value Change Help - end
 
 
+// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+// Appends what the AI side of a resource sale would pay or ask per turn. eFromPlayer hands eBonus to eToPlayer;
+// exactly one of the two must be human. Nothing is added if the sale or the gold payment is not possible.
+void CvGameTextMgr::setBonusTradeGoldHelp(CvWStringBuffer &szBuffer, BonusTypes eBonus, PlayerTypes eFromPlayer, PlayerTypes eToPlayer)
+{
+	if (eBonus == NO_BONUS || eFromPlayer == NO_PLAYER || eToPlayer == NO_PLAYER || eFromPlayer == eToPlayer)
+	{
+		return;
+	}
+
+	const CvPlayerAI& kFromPlayer = GET_PLAYER(eFromPlayer);
+	const CvPlayerAI& kToPlayer = GET_PLAYER(eToPlayer);
+	if (kFromPlayer.isHuman() == kToPlayer.isHuman())
+	{
+		return;
+	}
+
+	TradeData item;
+	setTradeItem(&item, TRADE_RESOURCES, eBonus);
+	if (!kFromPlayer.canTradeItem(eToPlayer, item, true))
+	{
+		return;
+	}
+
+	setTradeItem(&item, TRADE_GOLD_PER_TURN, 1);
+	if (!kToPlayer.canTradeItem(eFromPlayer, item, false))
+	{
+		return;
+	}
+
+	const int iGold = kToPlayer.AI_goldForBonus(eBonus, eFromPlayer);
+	if (iGold > 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText(kToPlayer.isHuman() ? "TXT_KEY_RI_BONUS_TRADE_WILL_ASK" : "TXT_KEY_RI_BONUS_TRADE_WILL_PAY", iGold));
+	}
+}
+
+// Resource help for the Foreign Advisor: the plain resource help, then what a trade with eTradePlayer would look
+// like for the active player. bImport: eTradePlayer would take the resource from the active player; otherwise it
+// would hand the resource over. With eTradePlayer the active player itself, every AI willing to take the resource
+// is listed with its offer.
+void CvGameTextMgr::setBonusTradeHelp(CvWStringBuffer &szBuffer, BonusTypes eBonus, PlayerTypes eTradePlayer, bool bImport)
+{
+	setBonusHelp(szBuffer, eBonus);
+
+	const PlayerTypes eActivePlayer = GC.getGameINLINE().getActivePlayer();
+	if (eBonus == NO_BONUS || eTradePlayer == NO_PLAYER || eActivePlayer == NO_PLAYER)
+	{
+		return;
+	}
+
+	const CvPlayerAI& kActivePlayer = GET_PLAYER(eActivePlayer);
+	TradeData item;
+	setTradeItem(&item, TRADE_RESOURCES, eBonus);
+
+	if (eTradePlayer == eActivePlayer)
+	{
+		TradeData goldItem;
+		setTradeItem(&goldItem, TRADE_GOLD_PER_TURN, 1);
+		bool bFirst = true;
+		for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+		{
+			const CvPlayerAI& kTaker = GET_PLAYER((PlayerTypes)iI);
+			if (iI == eActivePlayer || !kTaker.isAlive() || kTaker.isHuman() || kTaker.isMinorCiv())
+			{
+				continue;
+			}
+			if (!kActivePlayer.canTradeItem((PlayerTypes)iI, item, true) || !kTaker.AI_isWillingToTalk(eActivePlayer))
+			{
+				continue;
+			}
+
+			if (bFirst)
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_RI_BONUS_TRADE_WILL_IMPORT"));
+				szBuffer.append(NEWLINE);
+				bFirst = false;
+			}
+			else
+			{
+				szBuffer.append(L", ");
+			}
+
+			int iGold = 0;
+			if (kTaker.canTradeItem(eActivePlayer, goldItem, false))
+			{
+				iGold = kTaker.AI_goldForBonus(eBonus, eActivePlayer);
+			}
+			if (iGold > 0)
+			{
+				szBuffer.append(gDLL->getText("TXT_KEY_RI_BONUS_TRADE_TAKER_GOLD", kTaker.getNameKey(), iGold));
+			}
+			else
+			{
+				szBuffer.append(kTaker.getName());
+			}
+		}
+		return;
+	}
+
+	const CvPlayerAI& kTradePlayer = GET_PLAYER(eTradePlayer);
+	if (kTradePlayer.isHuman())
+	{
+		return;
+	}
+
+	const CvPlayerAI& kGiver = (bImport ? kActivePlayer : kTradePlayer);
+	const PlayerTypes eTaker = (bImport ? eTradePlayer : eActivePlayer);
+	if (!kGiver.canTradeItem(eTaker, item, false))
+	{
+		return;
+	}
+
+	const DenialTypes eDenial = kGiver.getTradeDenial(eTaker, item);
+	if (eDenial != NO_DENIAL)
+	{
+		// "You must be joking" only says that the taker already has the resource
+		if (eDenial != DENIAL_JOKING)
+		{
+			CvWString szTempBuffer;
+			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_NEGATIVE_TEXT"), GC.getDenialInfo(eDenial).getDescription());
+			szBuffer.append(NEWLINE);
+			szBuffer.append(szTempBuffer);
+		}
+		return;
+	}
+
+	if (!kTradePlayer.AI_isWillingToTalk(eActivePlayer))
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_RI_BONUS_TRADE_REFUSES_TO_TALK"));
+		return;
+	}
+
+	setBonusTradeGoldHelp(szBuffer, eBonus, kGiver.getID(), eTaker);
+}
+// MOD - END - RI - AdvCiv Resource Trade (advc.036)
+
 // This function has been effectly rewritten for K-Mod. (there were a lot of things to change.)
 void CvGameTextMgr::setBonusHelp(CvWStringBuffer &szBuffer, BonusTypes eBonus, bool bCivilopediaText)
 {

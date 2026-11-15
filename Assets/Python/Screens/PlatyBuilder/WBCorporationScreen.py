@@ -5,6 +5,7 @@ import CvScreenEnums
 import WBGameDataScreen
 import WBCityEditScreen
 import CvPlatyBuilderScreen
+import RIUIScale
 gc = CyGlobalContext()
 
 iScriptPlayer = 0
@@ -15,7 +16,7 @@ lCities = []
 class WBCorporationScreen:
 
 	def __init__(self):
-		self.iTable_Y = 80
+		self.iTable_Y = RIUIScale.wbRowY(2)
 
 	def interfaceScreen(self, iPlayerX):
 		screen = CyGInterfaceScreen("WBCorporationScreen", CvScreenEnums.WB_CORPORATION)
@@ -25,9 +26,9 @@ class WBCorporationScreen:
 		screen.setRenderInterfaceOnly(True)
 		screen.addPanel("MainBG", u"", u"", True, False, -10, -10, screen.getXResolution() + 20, screen.getYResolution() + 20, PanelStyles.PANEL_STYLE_MAIN)
 		screen.showScreen(PopupStates.POPUPSTATE_IMMEDIATE, False)
-		screen.setText("WBScriptExit", "Background", "<font=4>" + CyTranslator().getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper() + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, screen.getXResolution() - 30, screen.getYResolution() - 42, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1)
+		screen.setText("WBScriptExit", "Background", "<font=4>" + CyTranslator().getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper() + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, screen.getXResolution() - 30, screen.getYResolution() - RIUIScale.wbBottomBar(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1)
 
-		screen.addDropDownBoxGFC("CurrentPage", 20, screen.getYResolution() - 42, screen.getXResolution()/5, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
+		screen.addDropDownBoxGFC("CurrentPage", 20, screen.getYResolution() - RIUIScale.wbBottomBar(), screen.getXResolution()/5, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
 		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_WB_PLAYER_DATA", ()), 0, 0, False)
 		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_WB_TEAM_DATA", ()), 1, 1, False)
 		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_RELIGION", ()), 8, 8, False)
@@ -52,15 +53,15 @@ class WBCorporationScreen:
 		pPlayer = gc.getPlayer(iScriptPlayer)
 
 		iX = 20
-		iY = 60
+		iY = RIUIScale.wbRowY(1) + 10
 		iWidth = screen.getXResolution() - 40
 		iHeight = screen.getYResolution() - iY - 80
 
 		sLabel = CyTranslator().getText("[COLOR_SELECTED_TEXT]", ()) + "<font=3b>" + CyTranslator().getText("TXT_KEY_WB_SCRIPT_DATA", ()) + "</color></font>"
 		screen.setText("EditScriptLabel", "Background", sLabel, CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/2, iY, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
-		iY += 25
-		iHeight -= 25
+		iY += RIUIScale.scaleUp(25)
+		iHeight -= RIUIScale.scaleUp(25)
 		screen.addPanel("ScriptPanel", "", "", False, False, iX, iY, iWidth, iHeight, PanelStyles.PANEL_STYLE_IN)
 		screen.addMultilineText("ScriptText", pPlayer.getScriptData().decode("latin-1"), iX + 4, iY + 4, iWidth - 8, iHeight - 8, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 

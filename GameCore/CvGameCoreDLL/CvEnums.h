@@ -620,6 +620,10 @@ enum WidgetTypes					// Exposed to Python
 	WIDGET_HELP_SECULARIZATION, // MOD - RI - Religion Rework
 	WIDGET_HELP_PAGANISM_CITY, // MOD - RI - Religion Rework: the head selected city, while it has no religion
 	WIDGET_PEDIA_JUMP_TO_BONUS_CHAIN_CHART, // MOD - RI - Resource Chain Chart
+	// MOD - START - RI - AdvCiv Resource Trade (advc.036)
+	WIDGET_PEDIA_JUMP_TO_BONUS_TRADE, // iData1 bonus, iData2 the player who would export it to the active player
+	WIDGET_PEDIA_JUMP_TO_BONUS_TRADE_IMPORT, // iData1 bonus, iData2 the player who would import it from the active player (the active player itself: list every taker)
+	// MOD - END - RI - AdvCiv Resource Trade (advc.036)
 
 #ifdef _USRDLL
 	NUM_WIDGET_TYPES

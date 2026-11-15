@@ -189,11 +189,7 @@ class CvPediaView(CvPediaScreen):
 			iViewY = self.SEARCH_PANEL_Y + self.SEARCH_PANEL_H
 			
 			self.SEARCH_LABEL_X = self.SEARCH_PANEL_X + 10
-			iFilterUp = 0   # MOD - RI - UI scaling: raise the "Type to filter" text (2px L, 5px XL)
-			if RIUIScale.getFontIndex() == 2:
-				iFilterUp = 2
-			elif RIUIScale.isXL():
-				iFilterUp = 5
+			iFilterUp = RIUIScale.tuned(0, 0, 2, 5)   # MOD - RI - UI scaling: raise the "Type to filter" text (2px L, 5px XL)
 			self.SEARCH_LABEL_Y = self.SEARCH_PANEL_Y + 8 - iFilterUp
 			self.SEARCH_LABEL_DEFAULT = u"Type to filter..."
 			

@@ -170,18 +170,10 @@ class CvPediaUnit(CvPediaPage.CvPediaPage):
 		#  - iSpecialDrop grows the Special abilities panel downward; Promotions below it is computed
 		#    from SPECIAL_PANEL_H, so it moves down and shrinks to match, bottom staying pinned.
 		#  - iSynGrow grows the synopsis (and the 3D render beside it) taller; see below.
-		iColGrow = 0
-		iSpecialDrop = 0
-		iSynGrow = 0
-		iFont = RIUIScale.getFontIndex()
-		if iFont == 2:
-			iColGrow = 85
-			iSpecialDrop = 10
-			iSynGrow = 25
-		elif iFont >= 3:
-			iColGrow = 170
-			iSpecialDrop = 20
-			iSynGrow = 50
+		# Hand-tuned per size: Small / Normal / Large / Extra Large.
+		iColGrow = RIUIScale.tuned(0, 0, 85, 170)
+		iSpecialDrop = RIUIScale.tuned(0, 0, 10, 20)
+		iSynGrow = RIUIScale.tuned(0, 0, 25, 50)
 
 		self.calculateTitleLayout()
 		# Left column takes a share of the page rather than a fixed width, with today's 433 as the floor
@@ -632,7 +624,7 @@ class CvPediaUnit(CvPediaPage.CvPediaPage):
 		szSpecialText = CyGameTextMgr().getUnitHelp( self.eUnit, True, False, False, None )[1:]
 		# MOD - RI - UI scaling (Pedia #4): push the ability text below the taller panel title at Large (0 at Normal).
 		# scale(45)-45 lands on +10 at Large -> +40 total, matching the History/Promotions panels which read fine.
-		iTitlePad = RIUIScale.scale(45) - 45
+		iTitlePad = RIUIScale.grow(45)
 		screen.addMultilineText(listName, szSpecialText, self.SPECIAL_PANEL_X+5, self.SPECIAL_PANEL_Y+38+iTitlePad, self.SPECIAL_PANEL_W-10, self.SPECIAL_PANEL_H-43-iTitlePad, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)	
 
 	def drawCivilopedia(self, screen, info, szHeadingKey):
@@ -654,7 +646,7 @@ class CvPediaUnit(CvPediaPage.CvPediaPage):
 		# MOD - RI - UI scaling: drop the icon list further below the panel title at larger fonts so the
 		# icons clear the taller "Promotions" heading (same title-pad formula as the Special panel: 0 at
 		# Normal, +10/+20 at Large/XL). List height trims by the same amount to keep it inside the panel.
-		iTitlePad = RIUIScale.scale(45) - 45
+		iTitlePad = RIUIScale.grow(45)
 		screen.addMultiListControlGFC(self.record(self.PROMOTIONS_LIST_ID), "", self.PROMOTIONS_PANEL_X+15, self.PROMOTIONS_PANEL_Y+40+iTitlePad, self.PROMOTIONS_PANEL_W-20, self.PROMOTIONS_PANEL_H-40-iTitlePad, 1, self.PROMOTION_ICON_SIZE, self.PROMOTION_ICON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
 		
 		for eLoopPromotion in range(gc.getNumPromotionInfos()):

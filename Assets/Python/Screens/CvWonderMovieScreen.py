@@ -21,9 +21,6 @@ MOVIE_SCREEN_PROJECT = 2
 
 # MOD - START - RI - Clickable Static Wonder Images
 WONDER_CLICK_AREA_ART = "Art/Interface/Buttons/RI_Transparent.dds"
-# Effects overlay inset from the image edges, per font size: Small / Normal / Large / Extra Large
-WONDER_EFFECTS_MARGIN_X = (80, 80, 48, 15)
-WONDER_EFFECTS_MARGIN_Y = (90, 90, 52, 15)
 # MOD - END - RI - Clickable Static Wonder Images
 
 class CvWonderMovieScreen:
@@ -194,9 +191,9 @@ class CvWonderMovieScreen:
 				# Movies get their click area only once finished, so a click while playing still ends the movie
 				if not self.bStaticImage:
 					self.addClickArea(screen)
-				iFont = RIUIScale.getFontIndex()
-				iMarginX = WONDER_EFFECTS_MARGIN_X[iFont]
-				iMarginY = WONDER_EFFECTS_MARGIN_Y[iFont]
+				# Effects overlay inset from the image edges, hand-tuned per font size: Small / Normal / Large / Extra Large
+				iMarginX = RIUIScale.tuned(80, 80, 48, 15)
+				iMarginY = RIUIScale.tuned(90, 90, 52, 15)
 				screen.addPanel("MonkeyPanel", "", "", true, true, self.X_WINDOW + self.X_MOVIE + iMarginX, self.Y_WINDOW + self.Y_MOVIE + iMarginY, self.W_MOVIE - 2 * iMarginX, self.H_MOVIE - 2 * iMarginY, PanelStyles.PANEL_STYLE_MAIN_BLACK50)
 				screen.addMultilineText("MonkeyText", szHelp, self.X_WINDOW + self.X_MOVIE + iMarginX + 10, self.Y_WINDOW + self.Y_MOVIE + iMarginY + 10, self.W_MOVIE - 2 * iMarginX - 20, self.H_MOVIE - 2 * iMarginY - 20, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 				self.bEffectsShown = true

@@ -15,6 +15,7 @@ import WBPromotionScreen
 import WBPlotScreen
 import WBEventScreen
 import CvPlatyBuilderScreen
+import RIUIScale
 
 gc = CyGlobalContext()
 iCityID = -1
@@ -28,7 +29,7 @@ iActivityType = 0
 
 class WBPlayerUnits:
 	def __init__(self):
-		self.iTable_Y = 110
+		self.iTable_Y = RIUIScale.wbRowY(3)
 
 	def interfaceScreen(self, iPlayerX):
 		screen = CyGInterfaceScreen( "WBPlayerUnits", CvScreenEnums.WB_UNITLIST)
@@ -43,7 +44,7 @@ class WBPlayerUnits:
 		screen.addPanel( "MainBG", u"", u"", True, False, -10, -10, screen.getXResolution() + 20, screen.getYResolution() + 20, PanelStyles.PANEL_STYLE_MAIN )
 		screen.setDimensions(0,0, screen.getXResolution(), screen.getYResolution())
 		screen.showScreen(PopupStates.POPUPSTATE_IMMEDIATE, False)
-		screen.setText("WBExit", "Background", "<font=4>" + CyTranslator().getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper() + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, screen.getXResolution() - 30, screen.getYResolution() - 42, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1 )
+		screen.setText("WBExit", "Background", "<font=4>" + CyTranslator().getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper() + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, screen.getXResolution() - 30, screen.getYResolution() - RIUIScale.wbBottomBar(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1 )
 
 		iX = 20
 		iY = 20
@@ -87,7 +88,7 @@ class WBPlayerUnits:
 		if iCopyType != 5:
 			screen.hide("ActivityType")
 
-		iY = self.iTable_Y - 30
+		iY = self.iTable_Y - RIUIScale.wbRowStep()
 		sKillButton = "Art/Interface/Buttons/Actions/Delete.dds"
 		sSkipButton = gc.getMissionInfo(MissionTypes.MISSION_SKIP).getButton()
 
@@ -215,14 +216,14 @@ class WBPlayerUnits:
 		screen = CyGInterfaceScreen( "WBPlayerUnits", CvScreenEnums.WB_UNITLIST)
 		iY = self.iTable_Y + iMapHeight
 		iWidth = screen.getXResolution()/2 - 30
-		iHeight = (screen.getYResolution() - iY - 42) / 24 * 24 + 2
-		iColWidth = (iWidth - 24*2 - 10) /9
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution() - iY - RIUIScale.wbBottomBar())
+		iColWidth = (iWidth - 2 * RIUIScale.tableRowHeight() - 10) /9
 
 		lStatus = [CyArtFileMgr().getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL").getPath(), gc.getMissionInfo(MissionTypes.MISSION_FORTIFY).getButton(), gc.getMissionInfo(MissionTypes.MISSION_SKIP).getButton()]
 
-		screen.addTableControlGFC( "WBUnitList", 8, 10 + screen.getXResolution()/2, iY, iWidth, iHeight, True, True, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
-		screen.setTableColumnHeader( "WBUnitList", 0, "", 24)
-		screen.setTableColumnHeader( "WBUnitList", 1, "", 24)
+		screen.addTableControlGFC( "WBUnitList", 8, 10 + screen.getXResolution()/2, iY, iWidth, iHeight, True, True, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
+		screen.setTableColumnHeader( "WBUnitList", 0, "", RIUIScale.tableRowHeight())
+		screen.setTableColumnHeader( "WBUnitList", 1, "", RIUIScale.tableRowHeight())
 		screen.setTableColumnHeader( "WBUnitList", 2, CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_UNIT", ()), iColWidth * 4)
 		screen.setTableColumnHeader( "WBUnitList", 3, "ID", iColWidth * 2)
 		screen.setTableColumnHeader( "WBUnitList", 4, CyTranslator().getText("TXT_KEY_WB_XLEVEL", ()), iColWidth * 1)
@@ -259,11 +260,11 @@ class WBPlayerUnits:
 		screen = CyGInterfaceScreen( "WBPlayerUnits", CvScreenEnums.WB_UNITLIST)
 		iY = self.iTable_Y + iMapHeight
 		iWidth = screen.getXResolution()/2 - 30
-		iHeight = (screen.getYResolution() - iY - 42) / 24 * 24 + 2
-		iColWidth = (iWidth - 24) /10
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution() - iY - RIUIScale.wbBottomBar())
+		iColWidth = (iWidth - RIUIScale.tableRowHeight()) /10
 
-		screen.addTableControlGFC( "WBCityList", 7, 20, iY, iWidth, iHeight, True, True, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
-		screen.setTableColumnHeader( "WBCityList", 0, "", 24)
+		screen.addTableControlGFC( "WBCityList", 7, 20, iY, iWidth, iHeight, True, True, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
+		screen.setTableColumnHeader( "WBCityList", 0, "", RIUIScale.tableRowHeight())
 		screen.setTableColumnHeader( "WBCityList", 1, CyTranslator().getText("TXT_KEY_CONCEPT_CITIES", ()), iColWidth * 3)
 		screen.setTableColumnHeader( "WBCityList", 2,"ID", iColWidth * 2)
 		screen.setTableColumnHeader( "WBCityList", 3, CyTranslator().getText("[ICON_CULTURE]", ()), iColWidth * 2)
@@ -300,7 +301,7 @@ class WBPlayerUnits:
 		pCity = pCityOwner.getCity(iCityID)
 		if pCity.isNone(): return
 		sText = CyTranslator().getText("[COLOR_SELECTED_TEXT]", ()) + "<font=4b>" + pCity.getName() + "</color></font>"
-		screen.setText("GoToCity", "Background", sText, CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/4, self.iTable_Y - 60, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setText("GoToCity", "Background", sText, CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/4, self.iTable_Y - 2 * RIUIScale.wbRowStep(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		iXMap = screen.getXResolution()/4 - 10
 		screen.addPlotGraphicGFC("CityView", iXMap, self.iTable_Y, iMapWidth, iMapHeight, pCity.plot(), 350, False, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		iX = 20
@@ -317,7 +318,7 @@ class WBPlayerUnits:
 		pUnit = pUnitOwner.getUnit(iUnitID)
 		if pUnit.isNone(): return
 		sText = CyTranslator().getText("[COLOR_SELECTED_TEXT]", ()) + "<font=4b>" + pUnit.getName() + "</color></font>"
-		screen.setText("GoToUnit", "Background", sText, CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()*3/4, self.iTable_Y - 60, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setText("GoToUnit", "Background", sText, CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()*3/4, self.iTable_Y - 2 * RIUIScale.wbRowStep(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		iXMap = screen.getXResolution() * 3/4 - 20
 		screen.addPlotGraphicGFC("UnitView", iXMap, self.iTable_Y, iMapWidth, iMapHeight, pUnit.plot(), 350, True, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		iX = screen.getXResolution()/2 + 10
@@ -417,7 +418,7 @@ class WBPlayerUnits:
 
 	def addPageSwitch(self):
 		screen = CyGInterfaceScreen( "WBPlayerUnits", CvScreenEnums.WB_UNITLIST)
-		screen.addDropDownBoxGFC("CurrentPage", 20, screen.getYResolution() - 42, screen.getXResolution()/5, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
+		screen.addDropDownBoxGFC("CurrentPage", 20, screen.getYResolution() - RIUIScale.wbBottomBar(), screen.getXResolution()/5, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
 		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_WB_PLAYER_DATA", ()), 0, 0, False)
 		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_WB_TEAM_DATA", ()), 1, 1, False)
 		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_PROJECT", ()), 2, 2, False)

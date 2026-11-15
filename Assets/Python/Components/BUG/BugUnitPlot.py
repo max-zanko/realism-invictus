@@ -36,9 +36,7 @@ class BupPanel:
 #		BugUtil.debug("BupPanel %i %i %i", yRes, iVanCols, iVanRows)
 
 		self.screen = screen
-		iBupXL = 0
-		if RIUIScale.isXL():   # MOD - RI - UI scaling: XL - shift the BUG plot list + its filter arrows right 90px to clear the widened lower-left panel (50 + the later +40 iWiden2 pass; mirrors CvMainInterface)
-			iBupXL = 90
+		iBupXL = RIUIScale.hudLowerLeftGrow()   # MOD - RI - UI scaling: shift the BUG plot list + its filter arrows right to clear the widened lower-left panel (mirrors CvMainInterface)
 
 		# we scrapped the panel concept
 		# initially, the thought was to put everything on a single panel and then just show / hide

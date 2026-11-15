@@ -161,16 +161,11 @@ def handleBugResetBorderDefaults(argsList):
 ## sizes are baked into the Scaleform theme when it loads at startup, so this
 ## cannot change live: instead we copy the chosen preset .thm over the file the
 ## engine actually reads (Civ4Theme_Common_Active.thm) and ask the player to
-## restart. The preset source files themselves are never modified. Index order
-## must match the RIUISCALE__FontSize list in Assets/Config/UI Scaling.xml.
+## restart. The preset source files themselves are never modified. The preset
+## file of each size comes from the size registry in RIUIScale.py (_SIZES), whose
+## row order matches the RIUISCALE__FontSize list in Assets/Config/UI Scaling.xml.
 RIUISCALE_THEME_SUBDIR = ("Resource", "Themes", "Realism")
 RIUISCALE_ACTIVE_THEME = "Civ4Theme_Common_Active.thm"
-RIUISCALE_FONT_PRESETS = (
-	"Civ4Theme_Common_Small_Fonts.thm",       # 0 Small
-	"Civ4Theme_Common.thm",                   # 1 Normal (default)
-	"Civ4Theme_Common_Large_Fonts.thm",       # 2 Large
-	"Civ4Theme_Common_ExtraLarge_Fonts.thm",  # 3 Extra Large
-)
 
 def handleBugApplyFontSize(argsList):
 	# Reached from handleBugExitButtonInput when the "Apply font size" button is
@@ -185,14 +180,14 @@ def handleBugApplyFontSize(argsList):
 		iIndex = BugOptions.getOptions().getOption("RIUISCALE__FontSize").getIndex()
 	except Exception, e:
 		BugUtil.trace("UI scaling: cannot read RIUISCALE__FontSize (%s)", e)
-		iIndex = 1
-	if iIndex < 0 or iIndex >= len(RIUISCALE_FONT_PRESETS):
-		iIndex = 1
+		iIndex = RIUIScale.getNormalIndex()
+	if iIndex < 0 or iIndex >= RIUIScale.getSizeCount():
+		iIndex = RIUIScale.getNormalIndex()
 	modDir = BugPath.getModDir()
 	if modDir:
 		themeDir = os.path.join(modDir, RIUISCALE_THEME_SUBDIR[0],
 				RIUISCALE_THEME_SUBDIR[1], RIUISCALE_THEME_SUBDIR[2])
-		src = os.path.join(themeDir, RIUISCALE_FONT_PRESETS[iIndex])
+		src = os.path.join(themeDir, RIUIScale.themePreset(iIndex))
 		dst = os.path.join(themeDir, RIUISCALE_ACTIVE_THEME)
 		try:
 			shutil.copyfile(src, dst)
@@ -201,12 +196,12 @@ def handleBugApplyFontSize(argsList):
 			BugUtil.trace("UI scaling: failed to write '%s' (%s)", dst, e)
 		# MOD - RI - UI scaling: city automation button backgrounds. Civ4Theme_HUD.thm always reads
 		# city_btnNN.tga; swap that file's content per font (like the Common_Active theme swap) so
-		# Extra Large uses the wider city_btnNN_wide.tga backgrounds and every other size uses the
+		# the sizes flagged for it in the RIUIScale size registry (Extra Large) use the wider city_btnNN_wide.tga backgrounds and every other size uses the
 		# pristine regular kept aside as city_btnNN_normal.tga. CvMainInterface spaces the buttons
 		# out to match at XL. Guarded so it can never break the Options-screen close.
 		try:
 			hudDir = os.path.join(modDir, "Resource", "Civ4", "HUD")
-			if iIndex >= 3:
+			if RIUIScale.hasWideCityButtons(iIndex):
 				szBtnSuffix = "_wide"
 			else:
 				szBtnSuffix = "_normal"
@@ -237,7 +232,7 @@ def handleBugApplyFontSize(argsList):
 		# Large / Extra Large at a small resolution may not fit some screens; caution the player.
 		# getScreenWidth() is not exposed to Python, so read the render resolution
 		# from the main interface screen handle (as CvMainInterface does).
-		if iIndex >= 2:
+		if RIUIScale.bodyPt(iIndex) > RIUIScale.bodyPt(RIUIScale.getNormalIndex()):
 			iScreenW = 0
 			try:
 				import CvScreenEnums

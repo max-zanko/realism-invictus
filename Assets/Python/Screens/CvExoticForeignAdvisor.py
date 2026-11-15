@@ -72,9 +72,6 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 		
 		self.X_GLANCE_OFFSET = 10
 		self.Y_GLANCE_OFFSET = 3
-		# MOD - RI - Glance: half-width of an attitude glyph at <font=3>, per font index (Small/Normal/Large/XL);
-		# centres the smiley under the header icon. XL measured at 2560x1440; Large scaled by 22/26. Tune by eye.
-		self.GLANCE_GLYPH_HALF = (0, 0, 15, 18)
 		self.PLUS_MINUS_SIZE = 25
 		self.bGlancePlus = True
 
@@ -900,9 +897,7 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 
 		# MOD - RI - UI scaling (#7): pull the edge leaders in at Large so the leftmost/rightmost
 		# leader names clear the window edge. Identical at Normal/Small (edge = 10); tune 24 if needed.
-		iGlanceEdge = 10
-		if RIUIScale.isLarge():
-			iGlanceEdge = 24
+		iGlanceEdge = RIUIScale.tuned(10, 10, 24, 24)
 		self.X_GLANCE_OFFSET = iGlanceEdge
 		self.X_Spread = (self.W_SCREEN - 2 * iGlanceEdge) / self.nCount
 		if self.X_Spread < 26: self.X_Spread = 26
@@ -995,7 +990,9 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 							szText = u"<font=3>" + szText + u"</font>"
 							# Markup-led text is not centred by the engine: anchor the smiley explicitly,
 							# so it sits under the header icon and any war/peace icons trail to the right.
-							iTextX -= self.GLANCE_GLYPH_HALF[RIUIScale.getFontIndex()]
+							# The offset is the half-width of an attitude glyph at <font=3>, hand-tuned per size
+							# (XL measured at 2560x1440; Large scaled by 22/26). Only reached from Large up.
+							iTextX -= RIUIScale.tuned(0, 0, 15, 18)
 							iJustify = CvUtil.FONT_LEFT_JUSTIFY
 						screen.setTextAt (szName, playerPanelName, szText, iJustify, iTextX, self.Y_GLANCE_OFFSET + self.Y_Text_Offset, -0.1, FontTypes.SMALL_FONT,
 								*BugDll.widgetVersion(2, "WIDGET_LEADERHEAD_RELATIONS", j, iLoopPlayer, WidgetTypes.WIDGET_LEADERHEAD, j, iLoopPlayer))
@@ -1155,7 +1152,7 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 		# MOD - RI - Surplus amounts as labels: the old one-row amount tables showed bare scrollbar arrows
 		for iIndex in range(len(listSurplus)):
 			screen.appendMultiListButton( self.availableMultiList, gc.getBonusInfo(listSurplus[iIndex]).getButton(), 0
-										, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS, listSurplus[iIndex], -1, False )
+										, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS_TRADE_IMPORT, listSurplus[iIndex], self.iActiveLeader, False ) # MOD - RI - AdvCiv Resource Trade (advc.036): hover lists every AI gold offer
 
 			amount = activePlayer.getNumTradeableBonuses(listSurplus[iIndex])
 			if (self.RES_SHOW_EXTRA_AMOUNT):
@@ -1220,19 +1217,24 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 				for iLoopBonus in range(gc.getNumBonusInfos()):
 					tradeData.iData = iLoopBonus
 					if (activePlayer.canTradeItem(iLoopPlayer, tradeData, False)):
+						# MOD - START - RI - AdvCiv Resource Trade (advc.036): hover shows this civ's gold offer, or why it won't take the resource
 						if (activePlayer.canTradeItem(iLoopPlayer, tradeData, (not currentPlayer.isHuman()))): # surplus
 							self.resIconGrid.addIcon( currentRow, self.surplusCol, gc.getBonusInfo(iLoopBonus).getButton()
-													, 64, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS, iLoopBonus )
+													, 64, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS_TRADE_IMPORT, iLoopBonus, iLoopPlayer )
 						else: # used
 							self.resIconGrid.addIcon( currentRow, self.usedCol, gc.getBonusInfo(iLoopBonus).getButton()
-													, 64, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS, iLoopBonus )
+													, 64, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS_TRADE_IMPORT, iLoopBonus, iLoopPlayer )
+						# MOD - END - RI - AdvCiv Resource Trade (advc.036)
 					if (currentPlayer.canTradeItem(self.iActiveLeader, tradeData, False)):
+						# MOD - START - RI - AdvCiv Resource Trade (advc.036): hover shows the gold this civ will ask, or why it refuses.
+						# The widget is RI's own now, so it no longer goes through the BugDll.widget lookup.
 						if (currentPlayer.canTradeItem(self.iActiveLeader, tradeData, (not currentPlayer.isHuman()))): # will trade
 							self.resIconGrid.addIcon( currentRow, self.willTradeCol, gc.getBonusInfo(iLoopBonus).getButton()
-													, 64, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS, iLoopBonus )
+													, 64, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS_TRADE, iLoopBonus, iLoopPlayer )
 						else: # won't trade
 							self.resIconGrid.addIcon( currentRow, self.wontTradeCol, gc.getBonusInfo(iLoopBonus).getButton()
-													, 64, *BugDll.widget("WIDGET_PEDIA_JUMP_TO_BONUS_TRADE", iLoopBonus, iLoopPlayer, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS, iLoopBonus, -1) )
+													, 64, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS_TRADE, iLoopBonus, iLoopPlayer )
+						# MOD - END - RI - AdvCiv Resource Trade (advc.036)
 				if (self.RES_SHOW_ACTIVE_TRADE):
 					amount = 0
 					for iLoopDeal in range(gc.getGame().getIndexAfterLastDeal()):

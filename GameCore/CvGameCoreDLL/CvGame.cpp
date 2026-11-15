@@ -3231,6 +3231,7 @@ void CvGame::update()
 	// MOD - END - Graphical Paging (45deg)
 
 	updatePromotionGlow(); // MOD - RI - Promotion Glow
+	smc::wallUpdateGateWonders(); // MOD - RI - Gate Wonder: re-lay out cities whose wonder's gate moved
 
 	if (!gDLL->GetWorldBuilderMode() || isInAdvancedStart())
 	{

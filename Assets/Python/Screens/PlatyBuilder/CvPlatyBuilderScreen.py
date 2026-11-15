@@ -883,8 +883,6 @@ class CvWorldBuilderScreen:
 		iButtonWidth = 32
 		if RIUIScale.isLarge():
 			iButtonWidth = 48
-		if RIUIScale.isXL():
-			iButtonWidth = 48		
 		iAdjust = iButtonWidth + 3
 
 		iScreenWidth = 16 + iAdjust * 6
@@ -919,16 +917,16 @@ class CvWorldBuilderScreen:
 
 			screen.setImageButton("Version", CyArtFileMgr().getInterfaceArtInfo("INTERFACE_GENERAL_QUESTIONMARK").getPath(), iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_PYTHON, 1029, 9)
 			iX += iAdjust
-			screen.setImageButton("WorldBuilderRegenerateMap", CyArtFileMgr().getInterfaceArtInfo("WORLDBUILDER_REVEAL_ALL_TILES").getPath(), iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_WB_REGENERATE_MAP, -1, -1)
+			screen.setImageButton("WorldBuilderRegenerateMap", "Art/Interface/Buttons/General/regen.dds", iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_WB_REGENERATE_MAP, -1, -1)
 			iX += iAdjust
-			screen.addCheckBoxGFC("WorldBuilderEraseButton", CyArtFileMgr().getInterfaceArtInfo("WORLDBUILDER_ERASE").getPath(), CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
+			screen.addCheckBoxGFC("WorldBuilderEraseButton", "Art/Interface/Buttons/General/erase.dds", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
 				iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_WB_ERASE_BUTTON, -1, -1, ButtonStyles.BUTTON_STYLE_LABEL)
 			iX += iAdjust
-			screen.setImageButton("WorldBuilderSaveButton", CyArtFileMgr().getInterfaceArtInfo("WORLDBUILDER_SAVE").getPath(), iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_WB_SAVE_BUTTON, -1, -1)
+			screen.setImageButton("WorldBuilderSaveButton", CyArtFileMgr().getInterfaceArtInfo("INTERFACE_BUTTONS_SAVE").getPath(), iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_WB_SAVE_BUTTON, -1, -1)
 			iX += iAdjust
-			screen.setImageButton("WorldBuilderLoadButton", CyArtFileMgr().getInterfaceArtInfo("WORLDBUILDER_LOAD").getPath(), iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_WB_LOAD_BUTTON, -1, -1)
+			screen.setImageButton("WorldBuilderLoadButton", CyArtFileMgr().getInterfaceArtInfo("INTERFACE_BUTTONS_LOAD").getPath(), iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_WB_LOAD_BUTTON, -1, -1)
 			iX += iAdjust
-			screen.setImageButton("WorldBuilderExitButton", CyArtFileMgr().getInterfaceArtInfo("WORLDBUILDER_EXIT").getPath(), iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_WB_EXIT_BUTTON, -1, -1)
+			screen.setImageButton("WorldBuilderExitButton", "Art/Interface/Buttons/General/exit.dds", iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_WB_EXIT_BUTTON, -1, -1)
 			
 			iX = iXStart + 8
 			iY += iAdjust
@@ -953,45 +951,45 @@ class CvWorldBuilderScreen:
 			
 			iX = iXStart + 8
 			iY += iAdjust
-			screen.addCheckBoxGFC("WorldBuilderNormalPlayerModeButton", ",Art/Interface/Buttons/Buildings/SDI.dds,Art/Interface/Buttons/FinalFrontier1_Atlas.dds,2,15", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
+			screen.addCheckBoxGFC("WorldBuilderNormalPlayerModeButton", "Art/Interface/Buttons/WorldBuilder/button_player.dds", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
 				iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_WB_NORMAL_PLAYER_TAB_MODE_BUTTON, -1, -1, ButtonStyles.BUTTON_STYLE_LABEL)
 			iX += iAdjust
-			screen.addCheckBoxGFC("WorldBuilderNormalMapModeButton", ",Art/Interface/Buttons/Buildings/SDI.dds,Art/Interface/Buttons/FinalFrontier2_Atlas.dds,3,6", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
+			screen.addCheckBoxGFC("WorldBuilderNormalMapModeButton", "Art/Interface/Buttons/WorldBuilder/button_map.dds", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
 				iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_WB_NORMAL_MAP_TAB_MODE_BUTTON, -1, -1, ButtonStyles.BUTTON_STYLE_LABEL)
 			iX += iAdjust
-			screen.addCheckBoxGFC("WorldBuilderRevealTileModeButton", CyArtFileMgr().getInterfaceArtInfo("INTERFACE_TECH_LOS").getPath(), CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
+			screen.addCheckBoxGFC("WorldBuilderRevealTileModeButton", "Art/Interface/Buttons/WorldBuilder/button_reveal.dds", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
 				iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_WB_REVEAL_TAB_MODE_BUTTON, -1, -1, ButtonStyles.BUTTON_STYLE_LABEL)
 			iX += iAdjust
-			screen.addCheckBoxGFC("PythonEffectButton", ",Art/Interface/Buttons/Units/Warrior.dds,Art/Interface/Buttons/FinalFrontier2_Atlas.dds,3,4", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
+			screen.addCheckBoxGFC("PythonEffectButton", "Art/Interface/Buttons/WorldBuilder/button_effects.dds", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
 				iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_PYTHON, 1029, 0, ButtonStyles.BUTTON_STYLE_LABEL)	
 			iX += iAdjust
-			screen.addCheckBoxGFC("HideInactive", ",Art/Interface/Buttons/Units/Warrior.dds,Art/Interface/Buttons/GodsOfOld_Atlas.dds,8,3", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
+			screen.addCheckBoxGFC("HideInactive", "Art/Interface/Buttons/WorldBuilder/button_unit_all.dds", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
 				iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_PYTHON, 1029, 31, ButtonStyles.BUTTON_STYLE_LABEL)	
 			iX += iAdjust
-			screen.setImageButton("InfoScreen", "", iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_PYTHON, 1029, 33)
-			screen.setStyle("InfoScreen", "Button_HUDAdvisorRecord_Style")
+			screen.setImageButton("InfoScreen", "Art/Interface/Buttons/WorldBuilder/button_info.dds", iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_PYTHON, 1029, 33)
+			#screen.setStyle("InfoScreen", "Button_HUDAdvisorRecord_Style")
 			
 			iX = iXStart + 8
 			iY += iAdjust
 
-			screen.addCheckBoxGFC("EditUnitData", ",Art/Interface/Buttons/Units/Warrior.dds,Art/Interface/Buttons/Afterworld_Atlas.dds,4,9", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
+			screen.addCheckBoxGFC("EditUnitData", "Art/Interface/Buttons/WorldBuilder/button_unit_edit.dds", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
 				iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_WB_UNIT_EDIT_BUTTON, -1, -1, ButtonStyles.BUTTON_STYLE_LABEL)	
 			iX += iAdjust
-			screen.addCheckBoxGFC("EditPromotions", ",Art/Interface/Buttons/Promotions/Combat1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,8,2", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
+			screen.addCheckBoxGFC("EditPromotions", "Art/Interface/Buttons/WorldBuilder/button_promo.dds", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
 				iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_PYTHON, 1029, 6, ButtonStyles.BUTTON_STYLE_LABEL)	
 			iX += iAdjust
-			screen.addCheckBoxGFC("EditCityDataI", CyArtFileMgr().getInterfaceArtInfo("WORLDBUILDER_TOGGLE_CITY_EDIT_MODE").getPath(), CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
+			screen.addCheckBoxGFC("EditCityDataI", "Art/Interface/Buttons/WorldBuilder/button_city_edit.dds", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
 				 iX, iY, iButtonWidth, iButtonWidth,WidgetTypes.WIDGET_WB_CITY_EDIT_BUTTON, -1, -1, ButtonStyles.BUTTON_STYLE_LABEL)
 			iX += iAdjust
-			screen.addCheckBoxGFC("EditCityDataII", ",Art/Interface/Buttons/Buildings/SDI.dds,Art/Interface/Buttons/FinalFrontier2_Atlas.dds,1,8", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
+			screen.addCheckBoxGFC("EditCityDataII", "Art/Interface/Buttons/WorldBuilder/button_city_2.dds", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
 				 iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_PYTHON, 1029, 7, ButtonStyles.BUTTON_STYLE_LABEL)
 			iX += iAdjust
-			screen.addCheckBoxGFC("EditCityBuildings", ",Art/Interface/Buttons/Buildings/SDI.dds,Art/Interface/Buttons/FinalFrontier1_Atlas.dds,5,14", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
+			screen.addCheckBoxGFC("EditCityBuildings", "Art/Interface/Buttons/WorldBuilder/button_factories.dds", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
 				 iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_PYTHON, 1029, 8, ButtonStyles.BUTTON_STYLE_LABEL)
 			iX += iAdjust
-			screen.addCheckBoxGFC("EditEvents", "", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
+			screen.addCheckBoxGFC("EditEvents", "Art/Interface/Buttons/WorldBuilder/button_log.dds", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
 				 iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_PYTHON, 1029, 10, ButtonStyles.BUTTON_STYLE_LABEL)
-			screen.setStyle("EditEvents", "Button_HUDLog_Style")
+			#screen.setStyle("EditEvents", "Button_HUDLog_Style")
 			
 			self.setCurrentModeCheckbox()
 		return
@@ -1003,8 +1001,6 @@ class CvWorldBuilderScreen:
 		CyEngine().clearAreaBorderPlots(AreaBorderLayers.AREA_BORDER_LAYER_REVEALED_PLOTS)
 		iButtonWidth = 32
 		if RIUIScale.isLarge():
-			iButtonWidth = 48
-		if RIUIScale.isXL():
 			iButtonWidth = 48
 		iAdjust = iButtonWidth + 3
 		iScreenWidth = 16 + iAdjust * 6
@@ -1047,6 +1043,7 @@ class CvWorldBuilderScreen:
 			screen.deleteWidget("WBCurrentItem")
 			screen.deleteWidget("WBSelectClass")
 			screen.deleteWidget("WBSelectItem")
+			screen.deleteWidget("WBSelectBackground")
 			screen.deleteWidget("RevealMode")
 			screen.deleteWidget("WorldBuilderEraseAll")
 			screen.deleteWidget("BrushWidth")
@@ -1078,26 +1075,26 @@ class CvWorldBuilderScreen:
 				iY += iAdjust
 				screen.setImageButton("EditPlayerData", gc.getLeaderHeadInfo(gc.getPlayer(self.m_iCurrentPlayer).getLeaderType()).getButton(), iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_PYTHON, 1029, 1)
 				iX += iAdjust
-				screen.setImageButton("EditTeamData", ",Art/Interface/Buttons/Buildings/SDI.dds,Art/Interface/Buttons/FinalFrontier2_Atlas.dds,8,7", iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_PYTHON, 1029, 2)
+				screen.setImageButton("EditTeamData", "Art/Interface/Buttons/WorldBuilder/button_teams.dds", iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_PYTHON, 1029, 2)
 				iX += iAdjust
-				screen.setImageButton("EditTechnologies", ",Art/Interface/Buttons/TechTree/Physics.dds,Art/Interface/Buttons/TechTree_Atlas.dds,5,6", iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_PYTHON, 1029, 3)
+				screen.setImageButton("EditTechnologies", "Art/Interface/Buttons/WorldBuilder/button_tech.dds", iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_PYTHON, 1029, 3)
 				iX += iAdjust
-				screen.setImageButton("EditProjects", ",Art/Interface/Buttons/Buildings/SDI.dds,Art/Interface/Buttons/Buildings_Atlas.dds,1,6", iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_PYTHON, 1029, 4)
+				screen.setImageButton("EditProjects", "Art/Interface/Buttons/WorldBuilder/button_project.dds", iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_PYTHON, 1029, 4)
 				iX += iAdjust
-				screen.setImageButton("EditUnitsCities", ",Art/Interface/Buttons/Buildings/SDI.dds,Art/Interface/Buttons/Warlords_Atlas_1.dds,3,12", iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_PYTHON, 1029, 5)
+				screen.setImageButton("EditUnitsCities", "Art/Interface/Buttons/WorldBuilder/button_city_unit.dds", iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_PYTHON, 1029, 5)
 				iX += iAdjust
-				screen.addCheckBoxGFC("EditStartingPlot", ",Art/Interface/Buttons/Units/Warrior.dds,Art/Interface/Buttons/Warlords_Atlas_1.dds,4,13", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
+				screen.addCheckBoxGFC("EditStartingPlot", "Art/Interface/Buttons/WorldBuilder/button_start.dds", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
 					 iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_PYTHON, 1029, 32, ButtonStyles.BUTTON_STYLE_LABEL)
 				
 				iY += iAdjust
 				iX = iXStart + 8
-				screen.addCheckBoxGFC("AddUnitsButton", ",Art/Interface/Buttons/Units/Warrior.dds,Art/Interface/Buttons/Warlords_Atlas_1.dds,6,10", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
+				screen.addCheckBoxGFC("AddUnitsButton", "Art/Interface/Buttons/WorldBuilder/button_unit.dds", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
 					 iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_PYTHON, 1029, 27, ButtonStyles.BUTTON_STYLE_LABEL)
 				iX += iAdjust
-				screen.addCheckBoxGFC("AddBuildingsButton", CyArtFileMgr().getInterfaceArtInfo("INTERFACE_BUTTONS_CITYSELECTION").getPath(), CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
+				screen.addCheckBoxGFC("AddBuildingsButton", "Art/Interface/Buttons/WorldBuilder/button_buildings.dds", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
 					 iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_PYTHON, 1029, 19, ButtonStyles.BUTTON_STYLE_LABEL)
 				iX += iAdjust
-				screen.addCheckBoxGFC("AddCityButton", ",Art/Interface/Buttons/Actions/FoundCity.dds,Art/Interface/Buttons/Charlemagne_Atlas.dds,4,2", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
+				screen.addCheckBoxGFC("AddCityButton", "Art/Interface/Buttons/WorldBuilder/button_city.dds", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
 					 iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_PYTHON, 1029, 18, ButtonStyles.BUTTON_STYLE_LABEL)
 				iX += iAdjust
 				screen.addDropDownBoxGFC("ChangeBy", iX, iY, screen.getXResolution() - 8 - iX, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
@@ -1135,10 +1132,10 @@ class CvWorldBuilderScreen:
 
 				iX = iXStart + 8
 				iY += iAdjust
-				screen.addCheckBoxGFC("AddImprovementButton", CyArtFileMgr().getInterfaceArtInfo("INTERFACE_TECH_FEATURE_PRODUCTION").getPath(), CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
+				screen.addCheckBoxGFC("AddImprovementButton", "Art/Interface/Buttons/Builds/BuildMine.dds", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
 					 iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_PYTHON, 1029, 12, ButtonStyles.BUTTON_STYLE_LABEL)
 				iX += iAdjust
-				screen.addCheckBoxGFC("AddBonusButton", ",Art/Interface/Buttons/WorldBuilder/Gems.dds,Art/Interface/Buttons/Warlords_Atlas_1.dds,7,9", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
+				screen.addCheckBoxGFC("AddBonusButton", "Art/Interface/Buttons/Buildings/bouton_jewel.dds", CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
 					 iX, iY, iButtonWidth, iButtonWidth, WidgetTypes.WIDGET_PYTHON, 1029, 13, ButtonStyles.BUTTON_STYLE_LABEL)
 				iX += iAdjust
 				screen.addCheckBoxGFC("AddPlotTypeButton", CyArtFileMgr().getInterfaceArtInfo("WORLDBUILDER_CHANGE_ALL_PLOTS").getPath(), CyArtFileMgr().getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
@@ -1258,7 +1255,7 @@ class CvWorldBuilderScreen:
 		iWidth = RIUIScale.scaleUp(250)
 		iCivilization = gc.getPlayer(self.m_iCurrentPlayer).getCivilizationType()
 		if self.iPlayerAddMode == "Units":
-			iY = 25
+			iY = RIUIScale.tableRowHeight() + 1
 			screen.addDropDownBoxGFC("WBSelectClass", 0, iY, iWidth, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
 			screen.addPullDownString("WBSelectClass", CyTranslator().getText("TXT_KEY_WB_CITY_ALL",()), -2, -2, -2 == self.iSelectClass)
 			screen.addPullDownString("WBSelectClass", CyTranslator().getText("TXT_PEDIA_NON_COMBAT",()), -1, -1, -1 == self.iSelectClass)
@@ -1275,9 +1272,11 @@ class CvWorldBuilderScreen:
 				lItems.append([ItemInfo.getDescription(), i])
 			lItems.sort()
 
-			iY += 30
-			iHeight = min(len(lItems) * 24 + 2, screen.getYResolution() - iY)
-			screen.addTableControlGFC("WBSelectItem", 1, 0, iY, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_EMPTY)
+			iY += RIUIScale.wbRowStep()
+			iHeight = min(RIUIScale.wbRowsHeight(len(lItems)), screen.getYResolution() - iY)
+			screen.addPanel("WBSelectBackground", "", "", True, True, 0, 0, iWidth, iY + iHeight, PanelStyles.PANEL_STYLE_MAIN_BLACK50)
+			screen.moveToBack("WBSelectBackground")
+			screen.addTableControlGFC("WBSelectItem", 1, 0, iY, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_EMPTY)
 			screen.setTableColumnHeader("WBSelectItem", 0, "", iWidth)
 			bValid = False
 			for item in lItems:
@@ -1290,7 +1289,7 @@ class CvWorldBuilderScreen:
 					self.iSelection = lItems[0][1]
 
 		elif self.iPlayerAddMode == "Buildings":
-			iY = 25
+			iY = RIUIScale.tableRowHeight() + 1
 			sWonder = CyTranslator().getText("TXT_KEY_CONCEPT_WONDERS", ())
 			screen.addDropDownBoxGFC("WBSelectClass", 0, iY, iWidth, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
 			screen.addPullDownString("WBSelectClass", CyTranslator().getText("TXT_KEY_WB_CITY_ALL",()), 0, 0, 0 == self.iSelectClass)
@@ -1316,9 +1315,11 @@ class CvWorldBuilderScreen:
 				lItems.append([ItemInfo.getDescription(), i])
 			lItems.sort()
 
-			iY += 30
-			iHeight = min(len(lItems) * 24 + 2, screen.getYResolution() - iY)
-			screen.addTableControlGFC("WBSelectItem", 1, 0, iY, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_EMPTY)
+			iY += RIUIScale.wbRowStep()
+			iHeight = min(RIUIScale.wbRowsHeight(len(lItems)), screen.getYResolution() - iY)
+			screen.addPanel("WBSelectBackground", "", "", True, True, 0, 0, iWidth, iY + iHeight, PanelStyles.PANEL_STYLE_MAIN_BLACK50)
+			screen.moveToBack("WBSelectBackground")
+			screen.addTableControlGFC("WBSelectItem", 1, 0, iY, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_EMPTY)
 			screen.setTableColumnHeader("WBSelectItem", 0, "", iWidth)
 			bValid = False
 			for item in lItems:
@@ -1331,15 +1332,17 @@ class CvWorldBuilderScreen:
 					self.iSelection = lItems[0][1]
 
 		elif self.iPlayerAddMode == "Features":
-			iY = 55
+			iY = RIUIScale.tableRowHeight() + 1 + RIUIScale.wbRowStep()
 			lItems = []
 			for i in xrange(gc.getNumFeatureInfos()):
 				ItemInfo = gc.getFeatureInfo(i)
 				lItems.append([ItemInfo.getDescription(), i])
 			lItems.sort()
 
-			iHeight = min(len(lItems) * 24 + 2, screen.getYResolution() - iY)
-			screen.addTableControlGFC("WBSelectItem", 1, 0, iY, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_EMPTY)
+			iHeight = min(RIUIScale.wbRowsHeight(len(lItems)), screen.getYResolution() - iY)
+			screen.addPanel("WBSelectBackground", "", "", True, True, 0, 0, iWidth, iY + iHeight, PanelStyles.PANEL_STYLE_MAIN_BLACK50)
+			screen.moveToBack("WBSelectBackground")
+			screen.addTableControlGFC("WBSelectItem", 1, 0, iY, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_EMPTY)
 			screen.setTableColumnHeader("WBSelectItem", 0, "", iWidth)
 			for item in lItems:
 				iRow = screen.appendTableRow("WBSelectItem")
@@ -1348,7 +1351,7 @@ class CvWorldBuilderScreen:
 				screen.setTableText("WBSelectItem", 0, iRow, "<font=3>" + item[0] + "</font>", gc.getFeatureInfo(item[1]).getButton(), WidgetTypes.WIDGET_PYTHON, 7874, item[1], CvUtil.FONT_LEFT_JUSTIFY)
 
 		elif self.iPlayerAddMode == "Improvements":
-			iY = 25
+			iY = RIUIScale.tableRowHeight() + 1
 			lItems = []
 			for i in xrange(gc.getNumImprovementInfos()):
 				ItemInfo = gc.getImprovementInfo(i)
@@ -1356,8 +1359,10 @@ class CvWorldBuilderScreen:
 				lItems.append([ItemInfo.getDescription(), i])
 			lItems.sort()
 
-			iHeight = min(len(lItems) * 24 + 2, screen.getYResolution() - iY)
-			screen.addTableControlGFC("WBSelectItem", 1, 0, iY, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_EMPTY)
+			iHeight = min(RIUIScale.wbRowsHeight(len(lItems)), screen.getYResolution() - iY)
+			screen.addPanel("WBSelectBackground", "", "", True, True, 0, 0, iWidth, iY + iHeight, PanelStyles.PANEL_STYLE_MAIN_BLACK50)
+			screen.moveToBack("WBSelectBackground")
+			screen.addTableControlGFC("WBSelectItem", 1, 0, iY, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_EMPTY)
 			screen.setTableColumnHeader("WBSelectItem", 0, "", iWidth)
 			for item in lItems:
 				iRow = screen.appendTableRow("WBSelectItem")
@@ -1366,7 +1371,7 @@ class CvWorldBuilderScreen:
 				screen.setTableText("WBSelectItem", 0, iRow, "<font=3>" + item[0] + "</font>", gc.getImprovementInfo(item[1]).getButton(), WidgetTypes.WIDGET_PYTHON, 7877, item[1], CvUtil.FONT_LEFT_JUSTIFY)
 
 		elif self.iPlayerAddMode == "Bonus":
-			iY = 25
+			iY = RIUIScale.tableRowHeight() + 1
 			screen.addDropDownBoxGFC("WBSelectClass", 0, iY, iWidth, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
 			screen.addPullDownString("WBSelectClass", CyTranslator().getText("TXT_KEY_WB_CITY_ALL",()), -1, -1, -1 == self.iSelectClass)
 			screen.addPullDownString("WBSelectClass", CyTranslator().getText("TXT_KEY_GLOBELAYER_RESOURCES_GENERAL",()), 0, 0, 0 == self.iSelectClass)
@@ -1386,9 +1391,11 @@ class CvWorldBuilderScreen:
 				lItems.append([ItemInfo.getDescription(), i])
 			lItems.sort()
 
-			iY += 30
-			iHeight = min(len(lItems) * 24 + 2, screen.getYResolution() - iY)
-			screen.addTableControlGFC("WBSelectItem", 1, 0, iY, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_EMPTY)
+			iY += RIUIScale.wbRowStep()
+			iHeight = min(RIUIScale.wbRowsHeight(len(lItems)), screen.getYResolution() - iY)
+			screen.addPanel("WBSelectBackground", "", "", True, True, 0, 0, iWidth, iY + iHeight, PanelStyles.PANEL_STYLE_MAIN_BLACK50)
+			screen.moveToBack("WBSelectBackground")
+			screen.addTableControlGFC("WBSelectItem", 1, 0, iY, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_EMPTY)
 			screen.setTableColumnHeader("WBSelectItem", 0, "", iWidth)
 			for item in lItems:
 				iRow = screen.appendTableRow("WBSelectItem")
@@ -1397,7 +1404,7 @@ class CvWorldBuilderScreen:
 				screen.setTableText("WBSelectItem", 0, iRow, "<font=3>" + item[0] + "</font>", gc.getBonusInfo(item[1]).getButton(), WidgetTypes.WIDGET_PYTHON, 7878, item[1], CvUtil.FONT_LEFT_JUSTIFY)
 
 		elif self.iPlayerAddMode == "Routes":
-			iY = 25
+			iY = RIUIScale.tableRowHeight() + 1
 			lItems = []
 			for i in xrange(gc.getNumRouteInfos()):
 				ItemInfo = gc.getRouteInfo(i)
@@ -1405,8 +1412,10 @@ class CvWorldBuilderScreen:
 				lItems.append([ItemInfo.getDescription(), i])
 			lItems.sort()
 
-			iHeight = min(len(lItems) * 24 + 2, screen.getYResolution() - iY)
-			screen.addTableControlGFC("WBSelectItem", 1, 0, iY, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_EMPTY)
+			iHeight = min(RIUIScale.wbRowsHeight(len(lItems)), screen.getYResolution() - iY)
+			screen.addPanel("WBSelectBackground", "", "", True, True, 0, 0, iWidth, iY + iHeight, PanelStyles.PANEL_STYLE_MAIN_BLACK50)
+			screen.moveToBack("WBSelectBackground")
+			screen.addTableControlGFC("WBSelectItem", 1, 0, iY, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_EMPTY)
 			screen.setTableColumnHeader("WBSelectItem", 0, "", iWidth)
 			for item in lItems:
 				iRow = screen.appendTableRow("WBSelectItem")
@@ -1415,7 +1424,7 @@ class CvWorldBuilderScreen:
 				screen.setTableText("WBSelectItem", 0, iRow, "<font=3>" + item[0] + "</font>", gc.getRouteInfo(item[1]).getButton(), WidgetTypes.WIDGET_PYTHON, 6788, item[1], CvUtil.FONT_LEFT_JUSTIFY)
 
 		elif self.iPlayerAddMode == "Terrain":
-			iY = 25
+			iY = RIUIScale.tableRowHeight() + 1
 			lItems = []
 			for i in xrange(gc.getNumTerrainInfos()):
 				ItemInfo = gc.getTerrainInfo(i)
@@ -1423,8 +1432,10 @@ class CvWorldBuilderScreen:
 				lItems.append([ItemInfo.getDescription(), i])
 			lItems.sort()
 
-			iHeight = min(len(lItems) * 24 + 2, screen.getYResolution() - iY)
-			screen.addTableControlGFC("WBSelectItem", 1, 0, iY, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_EMPTY)
+			iHeight = min(RIUIScale.wbRowsHeight(len(lItems)), screen.getYResolution() - iY)
+			screen.addPanel("WBSelectBackground", "", "", True, True, 0, 0, iWidth, iY + iHeight, PanelStyles.PANEL_STYLE_MAIN_BLACK50)
+			screen.moveToBack("WBSelectBackground")
+			screen.addTableControlGFC("WBSelectItem", 1, 0, iY, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_EMPTY)
 			screen.setTableColumnHeader("WBSelectItem", 0, "", iWidth)
 			for item in lItems:
 				iRow = screen.appendTableRow("WBSelectItem")
@@ -1433,9 +1444,11 @@ class CvWorldBuilderScreen:
 				screen.setTableText("WBSelectItem", 0, iRow, "<font=3>" + item[0] + "</font>", gc.getTerrainInfo(item[1]).getButton(), WidgetTypes.WIDGET_PYTHON, 7875, item[1], CvUtil.FONT_LEFT_JUSTIFY)
 
 		elif self.iPlayerAddMode == "PlotType":
-			iY = 25
-			iHeight = 4 * 24 + 2
-			screen.addTableControlGFC("WBSelectItem", 1, 0, 25, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_EMPTY)
+			iY = RIUIScale.tableRowHeight() + 1
+			iHeight = RIUIScale.wbRowsHeight(4)
+			screen.addPanel("WBSelectBackground", "", "", True, True, 0, 0, iWidth, iY + iHeight, PanelStyles.PANEL_STYLE_MAIN_BLACK50)
+			screen.moveToBack("WBSelectBackground")
+			screen.addTableControlGFC("WBSelectItem", 1, 0, iY, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_EMPTY)
 			screen.setTableColumnHeader("WBSelectItem", 0, "", iWidth)
 			for i in xrange(PlotTypes.NUM_PLOT_TYPES):
 				screen.appendTableRow("WBSelectItem")
@@ -1454,8 +1467,8 @@ class CvWorldBuilderScreen:
 	def refreshSelection(self):
 		if self.iSelection == -1: return
 		screen = CyGInterfaceScreen( "WorldBuilderScreen", CvScreenEnums.WORLDBUILDER_SCREEN)
-		iWidth = 200
-		screen.addTableControlGFC("WBCurrentItem", 1, 0, 0, iWidth, 25, False, True, 24, 24, TableStyles.TABLE_STYLE_EMPTY)
+		iWidth = RIUIScale.scaleUp(250)
+		screen.addTableControlGFC("WBCurrentItem", 1, 0, 0, iWidth, RIUIScale.tableRowHeight() + 1, False, True, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_EMPTY)
 		screen.setTableColumnHeader("WBCurrentItem", 0, "", iWidth)
 		screen.appendTableRow("WBCurrentItem")
 		if self.iPlayerAddMode == "Units":
@@ -1471,7 +1484,7 @@ class CvWorldBuilderScreen:
 			sText = "<font=3>" + CyTranslator().getText("[COLOR_HIGHLIGHT_TEXT]", ()) + ItemInfo.getDescription() + "</color></font>"
 			screen.setTableText("WBCurrentItem", 0, 0 , sText, ItemInfo.getButton(), WidgetTypes.WIDGET_PYTHON, 7874, self.iSelection, CvUtil.FONT_LEFT_JUSTIFY)
 			if ItemInfo.getNumVarieties() > 1:
-				screen.addDropDownBoxGFC("WBSelectClass", 0, 25, iWidth, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
+				screen.addDropDownBoxGFC("WBSelectClass", 0, RIUIScale.tableRowHeight() + 1, iWidth, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
 				for i in xrange(ItemInfo.getNumVarieties()):
 					screen.addPullDownString("WBSelectClass", CyTranslator().getText("TXT_KEY_WB_FEATURE_VARIETY", (i,)), i, i, i == self.iSelectClass)
 			else:

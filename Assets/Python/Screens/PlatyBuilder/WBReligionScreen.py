@@ -9,6 +9,7 @@ import WBTeamScreen
 import WBCityEditScreen
 import WBInfoScreen
 import CvPlatyBuilderScreen
+import RIUIScale
 gc = CyGlobalContext()
 
 bHoly = False
@@ -18,7 +19,7 @@ lCities = []
 class WBReligionScreen:
 
 	def __init__(self):
-		self.iTable_Y = 80
+		self.iTable_Y = RIUIScale.wbRowY(2)
 
 	def interfaceScreen(self, iPlayerX):
 		screen = CyGInterfaceScreen("WBReligionScreen", CvScreenEnums.WB_RELIGION)
@@ -30,17 +31,17 @@ class WBReligionScreen:
 		screen.addPanel( "MainBG", u"", u"", True, False, -10, -10, screen.getXResolution() + 20, screen.getYResolution() + 20, PanelStyles.PANEL_STYLE_MAIN )
 		screen.showScreen(PopupStates.POPUPSTATE_IMMEDIATE, False)
 	
-		screen.setText("WBReligionExit", "Background", "<font=4>" + CyTranslator().getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper() + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, screen.getXResolution() - 30, screen.getYResolution() - 42, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1 )
+		screen.setText("WBReligionExit", "Background", "<font=4>" + CyTranslator().getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper() + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, screen.getXResolution() - 30, screen.getYResolution() - RIUIScale.wbBottomBar(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1 )
 		screen.setLabel("ReligionHeader", "Background", "<font=4b>" + CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_RELIGION", ()) + "</font>", CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/2, 20, -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-		screen.setLabel("HolyCityHeader", "Background", "<font=3b>" + CyTranslator().getText("TXT_KEY_RELIGION_SCREEN_HOLY_CITY", ())[:-1] + "</font>", CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/8, self.iTable_Y - 30, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setLabel("HolyCityHeader", "Background", "<font=3b>" + CyTranslator().getText("TXT_KEY_RELIGION_SCREEN_HOLY_CITY", ())[:-1] + "</font>", CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/8, self.iTable_Y - RIUIScale.wbRowStep(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		screen.setLabel("StateReligionHeader", "Background", "<font=3b>" + CyTranslator().getText("TXT_KEY_WB_STATE_RELIGION",()) + "</font>", CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/8,screen.getYResolution()/2, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
-		screen.addDropDownBoxGFC("OwnerType", screen.getXResolution()/4, self.iTable_Y - 60, 150, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
+		screen.addDropDownBoxGFC("OwnerType", screen.getXResolution()/4, self.iTable_Y - 2 * RIUIScale.wbRowStep(), RIUIScale.scaleUp(150), WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
 		screen.addPullDownString("OwnerType", CyTranslator().getText("TXT_KEY_WB_CITY_ALL", ()), 0, 0, 0 == iOwnerType)
 		screen.addPullDownString("OwnerType", CyTranslator().getText("TXT_KEY_PITBOSS_TEAM", ()), 2, 2, 2 == iOwnerType)
 		screen.addPullDownString("OwnerType", CyTranslator().getText("TXT_KEY_MAIN_MENU_PLAYER", ()), 1, 1, 1 == iOwnerType)
 
-		screen.addDropDownBoxGFC("CurrentPlayer", screen.getXResolution()/4, self.iTable_Y - 30, 150, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
+		screen.addDropDownBoxGFC("CurrentPlayer", screen.getXResolution()/4, self.iTable_Y - RIUIScale.wbRowStep(), RIUIScale.scaleUp(150), WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
 		for i in xrange(gc.getMAX_PLAYERS()):
 			pPlayerX = gc.getPlayer(i)
 			if pPlayerX.isEverAlive():
@@ -53,7 +54,7 @@ class WBReligionScreen:
 
 		iWidth = screen.getXResolution()/4 - 40
 
-		screen.addDropDownBoxGFC("CurrentPage", 20, screen.getYResolution() - 42, iWidth, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
+		screen.addDropDownBoxGFC("CurrentPage", 20, screen.getYResolution() - RIUIScale.wbBottomBar(), iWidth, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
 		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_WB_PLAYER_DATA", ()), 0, 0, False)
 		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_WB_TEAM_DATA", ()), 1, 1, False)
 		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_RELIGION", ()), 8, 8, True)
@@ -65,7 +66,7 @@ class WBReligionScreen:
 		sColor = CyTranslator().getText("[COLOR_WARNING_TEXT]", ())
 		if bHoly:
 			sColor = CyTranslator().getText("[COLOR_POSITIVE_TEXT]", ())
-		screen.setText("SetHoly", "Background", sColor + sText + "</color>", CvUtil.FONT_RIGHT_JUSTIFY, screen.getXResolution() - 20, self.iTable_Y - 30, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setText("SetHoly", "Background", sColor + sText + "</color>", CvUtil.FONT_RIGHT_JUSTIFY, screen.getXResolution() - 20, self.iTable_Y - RIUIScale.wbRowStep(), -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		
 		self.placeHolyCities()
 		self.placeStateReligion()
@@ -90,10 +91,10 @@ class WBReligionScreen:
 		iX = screen.getXResolution()/4
 		iY = self.iTable_Y
 		iWidth = screen.getXResolution() * 3/4 - 20
-		iHeight = (screen.getYResolution() - iY - 100) / 24 * 24 + 2
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution() - iY - RIUIScale.wbRowsHeight(2) - 10 - RIUIScale.wbTableBottom())
 
-		screen.addTableControlGFC("WBAllReligions", 1 + gc.getNumReligionInfos(), iX, iY, iWidth, 50, False, True, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
-		screen.setTableColumnHeader("WBAllReligions", 0, "", 150)
+		screen.addTableControlGFC("WBAllReligions", 1 + gc.getNumReligionInfos(), iX, iY, iWidth, RIUIScale.wbRowsHeight(2), False, True, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
+		screen.setTableColumnHeader("WBAllReligions", 0, "", 102 + 2 * RIUIScale.tableRowHeight())
 		for i in xrange(2):
 			screen.appendTableRow("WBAllReligions")
 		sText = CyTranslator().getText("TXT_KEY_WB_CITY_ALL", ())
@@ -102,16 +103,16 @@ class WBReligionScreen:
 
 		for i in xrange(gc.getNumReligionInfos()):
 			sText = u"%c" %(gc.getReligionInfo(i).getChar())
-			screen.setTableColumnHeader("WBAllReligions", i + 1, "", (iWidth - 150) / gc.getNumReligionInfos())
+			screen.setTableColumnHeader("WBAllReligions", i + 1, "", (iWidth - 102 - 2 * RIUIScale.tableRowHeight()) / gc.getNumReligionInfos())
 			screen.setTableText("WBAllReligions", i + 1, 0, "<font=4>" + sText + "</font>", "", WidgetTypes.WIDGET_HELP_RELIGION, i, 1, CvUtil.FONT_CENTER_JUSTIFY)
 			screen.setTableText("WBAllReligions", i + 1, 1, "<font=4>" + sText + "</font>", "", WidgetTypes.WIDGET_HELP_RELIGION, i, 2, CvUtil.FONT_CENTER_JUSTIFY)
 			
-		screen.addTableControlGFC("WBCityReligions", 3 + gc.getNumReligionInfos(), iX, iY + 60, iWidth, iHeight, False, True, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
-		screen.setTableColumnHeader("WBCityReligions", 0, "", 24)
-		screen.setTableColumnHeader("WBCityReligions", 1, "", 24)
+		screen.addTableControlGFC("WBCityReligions", 3 + gc.getNumReligionInfos(), iX, iY + RIUIScale.wbRowsHeight(2) + 10, iWidth, iHeight, False, True, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
+		screen.setTableColumnHeader("WBCityReligions", 0, "", RIUIScale.tableRowHeight())
+		screen.setTableColumnHeader("WBCityReligions", 1, "", RIUIScale.tableRowHeight())
 		screen.setTableColumnHeader("WBCityReligions", 2, "", 102)
 		for i in xrange(gc.getNumReligionInfos()):
-			screen.setTableColumnHeader("WBCityReligions", i + 3, "", (iWidth - 150) / gc.getNumReligionInfos())
+			screen.setTableColumnHeader("WBCityReligions", i + 3, "", (iWidth - 102 - 2 * RIUIScale.tableRowHeight()) / gc.getNumReligionInfos())
 
 		for (loopCity, iPlayerX) in lCities:
 			pPlayerX = gc.getPlayer(iPlayerX)
@@ -135,12 +136,12 @@ class WBReligionScreen:
 		iX = 20
 		iY = self.iTable_Y
 		iWidth = screen.getXResolution()/4 - 40
-		iHeight = (screen.getYResolution()/2 - iY) / 24 * 24 + 2
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution()/2 - iY)
 
-		screen.addTableControlGFC("WBHolyCity", 3, iX, iY, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
-		screen.setTableColumnHeader("WBHolyCity", 0, "", 24)
-		screen.setTableColumnHeader("WBHolyCity", 1, "", 24)
-		screen.setTableColumnHeader("WBHolyCity", 2, "", iWidth - 48)
+		screen.addTableControlGFC("WBHolyCity", 3, iX, iY, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
+		screen.setTableColumnHeader("WBHolyCity", 0, "", RIUIScale.tableRowHeight())
+		screen.setTableColumnHeader("WBHolyCity", 1, "", RIUIScale.tableRowHeight())
+		screen.setTableColumnHeader("WBHolyCity", 2, "", iWidth - 2 * RIUIScale.tableRowHeight())
 
 		for i in xrange(gc.getNumReligionInfos()):
 			iRow = screen.appendTableRow("WBHolyCity")
@@ -157,14 +158,14 @@ class WBReligionScreen:
 	def placeStateReligion(self):				
 		screen = CyGInterfaceScreen("WBReligionScreen", CvScreenEnums.WB_RELIGION)
 		iX = 20
-		iY = screen.getYResolution()/2 + 30
+		iY = screen.getYResolution()/2 + RIUIScale.wbRowStep()
 		iWidth = screen.getXResolution()/4 - 40
-		iHeight = (screen.getYResolution() - iY - 40) / 24 * 24 + 2
+		iHeight = RIUIScale.wbTableHeight(screen.getYResolution() - iY - RIUIScale.wbTableBottom())
 
-		screen.addTableControlGFC("WBStateReligion", 3, iX, iY, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
-		screen.setTableColumnHeader("WBStateReligion", 0, "", 24)
-		screen.setTableColumnHeader("WBStateReligion", 1, "", 24)
-		screen.setTableColumnHeader("WBStateReligion", 2, "", iWidth - 48)
+		screen.addTableControlGFC("WBStateReligion", 3, iX, iY, iWidth, iHeight, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD)
+		screen.setTableColumnHeader("WBStateReligion", 0, "", RIUIScale.tableRowHeight())
+		screen.setTableColumnHeader("WBStateReligion", 1, "", RIUIScale.tableRowHeight())
+		screen.setTableColumnHeader("WBStateReligion", 2, "", iWidth - 2 * RIUIScale.tableRowHeight())
 		
 		for iPlayerX in xrange(gc.getMAX_PLAYERS()):
 			pPlayerX = gc.getPlayer(iPlayerX)

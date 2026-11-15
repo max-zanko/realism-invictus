@@ -277,7 +277,7 @@ class CvEspionageAdvisor:
 			iEspIcoS = RIUIScale.scaleUp(32)         # small leader icon (was 32)
 			iEspL2   = RIUIScale.scaleUp(28) - 25    # row-2 Y offset from iY (was +3): widens the line gap
 			iEspShift   = iEspIcon - 48              # push all row content right by the leader icon's extra width
-			iEspEPextra = RIUIScale.scaleUp(80) - 80 # EP counts pushed further right to clear the widening text (>=20 at Large, ~40 at XL)
+			iEspEPextra = RIUIScale.growUp(80) # EP counts pushed further right to clear the widening text (>=20 at Large, ~40 at XL)
 			self.H_NAME_PANEL = iEspRow
 			# MOD - START - RI - Espionage row height
 			# The separator is the only child the box layout measures; icon/labels/buttons are placed
@@ -462,7 +462,7 @@ class CvEspionageAdvisor:
 				self.aszSpendingTexts.append(szName)
 				szText = u"<font=1>" + localText.getText("TXT_KEY_ESPIONAGE_SCREEN_SPENDING_WEIGHT", ()) + ": %d</font>" %(pActivePlayer.getEspionageSpendingWeightAgainstTeam(iTargetTeam))
 				screen.deleteWidget(szName)
-				screen.setLabelAt( szName, attach, szText, 0, 185 + (RIUIScale.scaleUp(48) - 48), iY + 13 + (RIUIScale.scaleUp(16) - 16), self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );   # MOD - RI - UI scaling: shift right with the icon growth; keep the line spacing scaled on refresh
+				screen.setLabelAt( szName, attach, szText, 0, 185 + RIUIScale.growUp(48), iY + 13 + RIUIScale.growUp(16), self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );   # MOD - RI - UI scaling: shift right with the icon growth; keep the line spacing scaled on refresh
 
 				szName = "AmountText%d" %(iPlayerID)
 

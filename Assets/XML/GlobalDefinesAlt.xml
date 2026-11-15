@@ -1009,6 +1009,12 @@
 		<DefineName>AI_BONUS_TRADE_UNIT_DIMINISH_PERCENT</DefineName>
 		<iDefineIntVal>50</iDefineIntVal> <!-- in AI resource trade prices, each trainable unit after the most valuable counts this percent of the one before -->
 	</Define>
+	<!-- MOD - START - RI - AdvCiv Resource Trade (advc.036) -->
+	<Define>
+		<DefineName>AI_BONUS_TRADE_MIN_VALUE</DefineName>
+		<iDefineIntVal>3</iDefineIntVal> <!-- an AI refuses a resource whose present use is worth less than this to it ("We would have nothing to gain"), and keeps its last copy from a human if it is worth at least this to itself. AI_bonusVal units: a resource giving +1 happiness or health scores 10 -->
+	</Define>
+	<!-- MOD - END - RI - AdvCiv Resource Trade (advc.036) -->
 	<!-- MOD - START - RI - Healthy GPT Cap -->
 	<Define>
 		<DefineName>AI_HEALTHY_GOLD_MARGIN</DefineName>
@@ -1467,7 +1473,20 @@
 	     WALL_SMOOTH_MIN_CORNER_ANGLE: smoothing never leaves a corner sharper than this (degrees); the EXE offsets
 	     corners outward by WALL_OFFSET_AMOUNT / sin(angle / 2), so sharp ones become long spikes.
 	     WALL_LARGE_LEAF_MIN_SIZE: layout nodes at least this many cells on both sides count as large for the wall outline...
-	     WALL_LARGE_LEAF_MARGIN: ...and their footprint grows by this many sub-cells (3 = one cell) on every side; 0 = off. -->
+	     WALL_LARGE_LEAF_MARGIN: ...and their footprint grows by this many sub-cells (3 = one cell) on every side; 0 = off.
+	     WALL_GATE_ART: fallback gate model, forced onto the wall wherever it crosses a drawn road (V1 EXE only). A wall style
+	     uses its own gate if the mod has one named like its szWallArtFile with wall%1_ replaced by gate01_ (wall%1_eu_med.nif
+	     -> gate01_eu_med.nif in the same folder); empty = only styles with their own gate get gates.
+	     WALL_GATE_WIDTH: gate opening in layout cells (the towers stand at its ends); keep it near 1 so the piece builder draws it.
+	     WALL_GATE_MAX_SKEW: a road meeting the wall within this many degrees of square gets its gate on the wall itself...
+	     WALL_GATE_OUTSET: ...otherwise a gatehouse square to the road, pushed out until its nearer tower stands this many layout cells off the wall (= shortest side wall)...
+	     WALL_GATE_MAX_OUTSET: ...unless that takes the gate more than this many layout cells out (very skewed roads).
+	     WALL_GATE_RIVER_CLEARANCE: gatehouses keep this many world units (a plot is 180) from plot edges carrying a river.
+	     WALL_GATE_WONDER: this building's model is drawn over one of its city's gates (the in-line gate nearest due north, else any), not at its layout spot; empty = off.
+	     WALL_GATE_WONDER_ROTATION: extra turn of that model in degrees (counter-clockwise), if its front does not face +Y (north) in the NIF.
+	     WALL_GATE_WONDER_EMPTY_ART: in a city with that wonder, this model (one that draws nothing) replaces the gate it stands over, and the towers at that gate's ends go; empty = keep the gate.
+	     WALL_CELL_SIZE: the "cell" the settings above are measured in, in world units (22.5 = two 1x1 building footprints; the layout grid's sub-cell is a sixth of it).
+	     WALL_GATE_OFFSET_COMP: keep equal to WALL_OFFSET_AMOUNT in CIV4DetailManager.xml (the DLL cannot read faders); sizes gatehouse gates. -->
 	<Define>
 		<DefineName>WALL_SMOOTH_TOLERANCE</DefineName>
 		<fDefineFloatVal>1.0</fDefineFloatVal>
@@ -1503,6 +1522,50 @@
 	<Define>
 		<DefineName>WALL_LARGE_LEAF_MARGIN</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WALL_GATE_ART</DefineName>
+		<DefineTextVal>Art/Structures/Buildings/Walls/gate01_eu_an.nif</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WALL_GATE_WIDTH</DefineName>
+		<fDefineFloatVal>1.0</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>WALL_GATE_MAX_SKEW</DefineName>
+		<fDefineFloatVal>20.0</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>WALL_GATE_OUTSET</DefineName>
+		<fDefineFloatVal>0.5</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>WALL_GATE_MAX_OUTSET</DefineName>
+		<fDefineFloatVal>2.5</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>WALL_GATE_RIVER_CLEARANCE</DefineName>
+		<fDefineFloatVal>25.0</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>WALL_GATE_WONDER</DefineName>
+		<DefineTextVal>BUILDING_ISHTAR</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WALL_GATE_WONDER_ROTATION</DefineName>
+		<fDefineFloatVal>0.0</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>WALL_GATE_WONDER_EMPTY_ART</DefineName>
+		<DefineTextVal>Art/Structures/Buildings/Walls/gate01_empty.nif</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WALL_CELL_SIZE</DefineName>
+		<fDefineFloatVal>22.5</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>WALL_GATE_OFFSET_COMP</DefineName>
+		<fDefineFloatVal>9.0</fDefineFloatVal>
 	</Define>
 	<!-- MOD - END - RI - Wall Outline Smoothing -->
 	<!-- MOD - START - RI - Spare Unique Improvements -->

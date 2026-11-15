@@ -22,7 +22,7 @@ class CvEraMovieScreen:
 		
 		# K-Mod note: I've taken out all reference to X_SCREEN and Y_SCREEN, and instead set it up to be automatically centered. (I haven't left the old code in. I've just deleted it.)
 		self.SCREEN_W = 775
-		self.SCREEN_H = 720 + RIUIScale.scaleUp(10) - 10  # old 660
+		self.SCREEN_H = 720 + RIUIScale.growUp(10)  # old 660
 		
 		self.TITLE_Y = 35 - RIUIScale.scaleUp(15)
 		
