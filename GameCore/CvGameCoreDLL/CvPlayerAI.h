@@ -277,6 +277,7 @@ public:
 	// share at war weight regardless of our current war plans (so a declaration does not re-price existing deals)
 	int AI_bonusVal(BonusTypes eBonus, int iChange, bool bAssumeEnabled = false, bool bPresentUseOnly = false) const; // K-Mod added bAssumeEnabled
 	int AI_baseBonusVal(BonusTypes eBonus) const;
+	int AI_bonusConsumerVal(BonusTypes eBonus, int iChange) const; // MOD - RI - Consumer Resource Trade
 	// MOD - START - RI - Military Bonus Value
 	int AI_baseBonusMilitaryVal(BonusTypes eBonus) const;
 	int AI_baseBonusPresentVal(BonusTypes eBonus) const; // MOD - RI - Present Use Bonus Trade

@@ -5215,7 +5215,9 @@ class StartingPlotFinder:
 						bonuses = min(5, int(percentLacking / 0.2))
 						self.boostCityPlotValue(self.plotList[i].x, self.plotList[i].y, bonuses, self.plotList[i].isCoast())
 			#add bonuses due to player difficulty settings
-			self.addHandicapBonus()
+			# RI - with Civ Start Bias the DLL calls normalizeAddHandicapBonuses() after moving starts instead
+			if not CyGame().isOption(GameOptionTypes.GAMEOPTION_CIV_START_BIAS):
+				self.addHandicapBonus()
 		except Exception, e:
 			errorPopUp("PerfectWorld's starting plot finder has failed due to a rarely occuring bug, and this map likely has unfair starting locations. You may wish to quit this game and generate a new map.")
 			raise Exception, e
@@ -7116,6 +7118,11 @@ def addBonuses():
 	
 def assignStartingPlots():
 	sf.SetStartingPlots()
+
+# RI - called by the DLL only with Civ Start Bias on, after starts are final
+def normalizeAddHandicapBonuses():
+	sf.addHandicapBonus()
+	return
 
 
 

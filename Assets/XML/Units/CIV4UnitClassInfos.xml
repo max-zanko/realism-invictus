@@ -6122,7 +6122,7 @@
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
 			<bRoleLimited>0</bRoleLimited>
-			<DefaultUnit>NONE</DefaultUnit>
+			<DefaultUnit>UNIT_GLADIATOR</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
 			<DetrimentTypes/>

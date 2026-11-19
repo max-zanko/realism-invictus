@@ -396,7 +396,7 @@ bool NeedToFreeMemory()
 {
 	static int iEvictPercent = -1;	// GlobalDefines cannot change within a session
 	if (iEvictPercent < 0)
-		iEvictPercent = GC.getDefineINT("GRAPHICAL_PAGING_EVICT_VA_PERCENT", 70);
+		iEvictPercent = GC.getCachedINT(GD_GRAPHICAL_PAGING_EVICT_VA_PERCENT);
 
 	MEMORYSTATUSEX memoryStatus;
 	memoryStatus.dwLength = sizeof(memoryStatus);
@@ -851,7 +851,7 @@ void CvPlot::updateFog()
 		}
 		else
 		{
-			int cityScreenFogEnabled = GC.getDefineINT("CITY_SCREEN_FOG_ENABLED");
+			int cityScreenFogEnabled = GC.getCachedINT(GD_CITY_SCREEN_FOG_ENABLED);
 			if (cityScreenFogEnabled && gDLL->getInterfaceIFace()->isCityScreenUp() && (gDLL->getInterfaceIFace()->getHeadSelectedCity() != getWorkingCity()))
 			{
 				gDLL->getEngineIFace()->DarkenVisibility(getFOWIndex());
@@ -999,7 +999,7 @@ void CvPlot::updateSymbols()
 		//			but actually it works reasonably well if we only use the first layer, so we simply add separate graphics for more yields
 		//			if the MAX_YIELD_STACK is n, it will show them up without any issues up to n-1 yields of each type
 		// MOD - END - Improved tile yield visualization
-		int maxYieldStack = GC.getDefineINT("MAX_YIELD_STACK");
+		int maxYieldStack = GC.getCachedINT(GD_MAX_YIELD_STACK);
 		int layers = maxYield / maxYieldStack + 1;
 
 		CvSymbol *pSymbol = NULL;
@@ -1035,7 +1035,7 @@ void CvPlot::updateMinimapColor()
 	if (!GC.IsGraphicsInitialized())
 		return;
 	// <advc.002a>
-	int const iMode = GC.getDefineINT("MINIMAP_WATER_MODE");
+	int const iMode = GC.getCachedINT(GD_MINIMAP_WATER_MODE);
 	if(iMode == 3 && isWater())
 		return; // </advc.002a>
 	gDLL->getInterfaceIFace()->setMinimapColor(MINIMAPMODE_TERRITORY, getX(), getY(), plotMinimapColor(), STANDARD_MINIMAP_ALPHA
@@ -1295,10 +1295,10 @@ void CvPlot::nukeExplosion(int iRange, CvUnit* pNukeUnit, bool bBomb)
 				{
 					if (NO_FEATURE == pLoopPlot->getFeatureType() || !GC.getFeatureInfo(pLoopPlot->getFeatureType()).isNukeImmune())
 					{
-						if (GC.getGameINLINE().getSorenRandNum(100, "Nuke Fallout") < GC.getDefineINT("NUKE_FALLOUT_PROB"))
+						if (GC.getGameINLINE().getSorenRandNum(100, "Nuke Fallout") < GC.getCachedINT(GD_NUKE_FALLOUT_PROB))
 						{
 							pLoopPlot->setImprovementType(NO_IMPROVEMENT);
-							pLoopPlot->setFeatureType((FeatureTypes)(GC.getDefineINT("NUKE_FEATURE")));
+							pLoopPlot->setFeatureType((FeatureTypes)(GC.getCachedINT(GD_NUKE_FEATURE)));
 						}
 					}
 				}
@@ -1329,7 +1329,7 @@ void CvPlot::nukeExplosion(int iRange, CvUnit* pNukeUnit, bool bBomb)
 
 				if (!pLoopUnit->isNukeImmune() && !pLoopUnit->isDelayedDeath())
 				{
-					int iNukeDamage = (GC.getDefineINT("NUKE_UNIT_DAMAGE_BASE") + GC.getGameINLINE().getSorenRandNum(GC.getDefineINT("NUKE_UNIT_DAMAGE_RAND_1"), "Nuke Damage 1") + GC.getGameINLINE().getSorenRandNum(GC.getDefineINT("NUKE_UNIT_DAMAGE_RAND_2"), "Nuke Damage 2"));
+					int iNukeDamage = (GC.getCachedINT(GD_NUKE_UNIT_DAMAGE_BASE) + GC.getGameINLINE().getSorenRandNum(GC.getCachedINT(GD_NUKE_UNIT_DAMAGE_RAND_1), "Nuke Damage 1") + GC.getGameINLINE().getSorenRandNum(GC.getCachedINT(GD_NUKE_UNIT_DAMAGE_RAND_2), "Nuke Damage 2"));
 
 					if (pLoopCity != NULL)
 					{
@@ -1341,7 +1341,7 @@ void CvPlot::nukeExplosion(int iRange, CvUnit* pNukeUnit, bool bBomb)
 					{
 						pLoopUnit->changeDamage(iNukeDamage, ((pNukeUnit != NULL) ? pNukeUnit->getOwnerINLINE() : NO_PLAYER));
 					}
-					else if (iNukeDamage >= GC.getDefineINT("NUKE_NON_COMBAT_DEATH_THRESHOLD"))
+					else if (iNukeDamage >= GC.getCachedINT(GD_NUKE_NON_COMBAT_DEATH_THRESHOLD))
 					{
 						pLoopUnit->kill(false, ((pNukeUnit != NULL) ? pNukeUnit->getOwnerINLINE() : NO_PLAYER));
 					}
@@ -1356,7 +1356,7 @@ void CvPlot::nukeExplosion(int iRange, CvUnit* pNukeUnit, bool bBomb)
 					{
 						if (!(GC.getBuildingInfo((BuildingTypes) iI).isNukeImmune()))
 						{
-							if (GC.getGameINLINE().getSorenRandNum(100, "Building Nuked") < GC.getDefineINT("NUKE_BUILDING_DESTRUCTION_PROB"))
+							if (GC.getGameINLINE().getSorenRandNum(100, "Building Nuked") < GC.getCachedINT(GD_NUKE_BUILDING_DESTRUCTION_PROB))
 							{
 								pLoopCity->setNumRealBuilding(((BuildingTypes)iI), pLoopCity->getNumRealBuilding((BuildingTypes)iI) - 1);
 							}
@@ -1364,7 +1364,7 @@ void CvPlot::nukeExplosion(int iRange, CvUnit* pNukeUnit, bool bBomb)
 					}
 				}
 
-				int iNukedPopulation = ((pLoopCity->getPopulation() * (GC.getDefineINT("NUKE_POPULATION_DEATH_BASE") + GC.getGameINLINE().getSorenRandNum(GC.getDefineINT("NUKE_POPULATION_DEATH_RAND_1"), "Population Nuked 1") + GC.getGameINLINE().getSorenRandNum(GC.getDefineINT("NUKE_POPULATION_DEATH_RAND_2"), "Population Nuked 2"))) / 100);
+				int iNukedPopulation = ((pLoopCity->getPopulation() * (GC.getCachedINT(GD_NUKE_POPULATION_DEATH_BASE) + GC.getGameINLINE().getSorenRandNum(GC.getCachedINT(GD_NUKE_POPULATION_DEATH_RAND_1), "Population Nuked 1") + GC.getGameINLINE().getSorenRandNum(GC.getCachedINT(GD_NUKE_POPULATION_DEATH_RAND_2), "Population Nuked 2"))) / 100);
 
 				iNukedPopulation *= std::max(0, (pLoopCity->getNukeModifier() + 100));
 				iNukedPopulation /= 100;
@@ -1384,7 +1384,7 @@ void CvPlot::nukeExplosion(int iRange, CvUnit* pNukeUnit, bool bBomb)
 			GET_PLAYER(eOwner).changeNukesUsed(1);
 		}
 
-		if (GC.getDefineINT("NUCLEAR_WINTER_ENABLED") == 1)
+		if (GC.getCachedINT(GD_NUCLEAR_WINTER_ENABLED) == 1)
 		{
 			// For standard map, we need 10 nuclear explosions to raise nuclear winter level by 1, other sizes are accordingly scaled
 			int iMapArea = GC.getMapINLINE().getGridWidthINLINE() * GC.getMapINLINE().getGridHeightINLINE();
@@ -1402,7 +1402,7 @@ void CvPlot::nukeExplosion(int iRange, CvUnit* pNukeUnit, bool bBomb)
 					if (kLoopPlayer.isAlive())
 					{
 						CvWString szBuffer = gDLL->getText("TXT_KEY_NUCLEAR_WINTER_INCREASE");
-						gDLL->getInterfaceIFace()->addHumanMessage(eLoopPlayer, false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer, "AS2D_GLOBALWARMING", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"));
+						gDLL->getInterfaceIFace()->addHumanMessage(eLoopPlayer, false, GC.getCachedINT(GD_EVENT_MESSAGE_TIME_LONG), szBuffer, "AS2D_GLOBALWARMING", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"));
 					}
 				}
 				for (int iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
@@ -2623,7 +2623,7 @@ void CvPlot::updateSight(bool bIncrement, bool bUpdatePlotGroups)
 
 	if (getReconCount() > 0)
 	{
-		int iRange = GC.getDefineINT("RECON_VISIBILITY_RANGE");
+		int iRange = GC.getCachedINT(GD_RECON_VISIBILITY_RANGE);
 		for (iI = 0; iI < MAX_PLAYERS; ++iI)
 		{
 			for(pLoopUnit = GET_PLAYER((PlayerTypes)iI).firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = GET_PLAYER((PlayerTypes)iI).nextUnit(&iLoop))
@@ -2643,13 +2643,13 @@ void CvPlot::updateSeeFromSight(bool bIncrement, bool bUpdatePlotGroups)
 	CvPlot* pLoopPlot;
 	int iDX, iDY;
 
-	int iRange = GC.getDefineINT("UNIT_VISIBILITY_RANGE") + 1;
+	int iRange = GC.getCachedINT(GD_UNIT_VISIBILITY_RANGE) + 1;
 	for (int iPromotion = 0; iPromotion < GC.getNumPromotionInfos(); ++iPromotion)
 	{
 		iRange += GC.getPromotionInfo((PromotionTypes)iPromotion).getVisibilityChange();
 	}
 
-	iRange = std::max(GC.getDefineINT("RECON_VISIBILITY_RANGE") + 1, iRange);
+	iRange = std::max(GC.getCachedINT(GD_RECON_VISIBILITY_RANGE) + 1, iRange);
 
 	for (iDX = -iRange; iDX <= iRange; iDX++)
 	{
@@ -3180,12 +3180,12 @@ int CvPlot::getFeatureProduction(BuildTypes eBuild, TeamTypes eTeam, CvCity** pp
 	iProduction *= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getFeatureProductionPercent();
 	iProduction /= 100;
 
-	iProduction *= std::min((GC.getDefineINT("BASE_FEATURE_PRODUCTION_PERCENT") + (GC.getDefineINT("FEATURE_PRODUCTION_PERCENT_MULTIPLIER") * (*ppCity)->getPopulation())), 100);
+	iProduction *= std::min((GC.getCachedINT(GD_BASE_FEATURE_PRODUCTION_PERCENT) + (GC.getCachedINT(GD_FEATURE_PRODUCTION_PERCENT_MULTIPLIER) * (*ppCity)->getPopulation())), 100);
 	iProduction /= 100;
 
 	if (getTeam() != eTeam)
 	{
-		iProduction *= GC.getDefineINT("DIFFERENT_TEAM_FEATURE_PRODUCTION_PERCENT");
+		iProduction *= GC.getCachedINT(GD_DIFFERENT_TEAM_FEATURE_PRODUCTION_PERCENT);
 		iProduction /= 100;
 	}
 
@@ -5088,7 +5088,7 @@ int CvPlot::getOwnershipDuration() const
 
 bool CvPlot::isOwnershipScore() const
 {
-	return (getOwnershipDuration() >= GC.getDefineINT("OWNERSHIP_SCORE_DURATION_THRESHOLD"));
+	return (getOwnershipDuration() >= GC.getCachedINT(GD_OWNERSHIP_SCORE_DURATION_THRESHOLD));
 }
 
 
@@ -5606,7 +5606,7 @@ bool CvPlot::isPotentialCityWorkForArea(CvArea* pArea) const
 
 		if (pLoopPlot != NULL)
 		{
-			if (!(pLoopPlot->isWater()) || GC.getDefineINT("WATER_POTENTIAL_CITY_WORK_FOR_AREA"))
+			if (!(pLoopPlot->isWater()) || GC.getCachedINT(GD_WATER_POTENTIAL_CITY_WORK_FOR_AREA))
 			{
 				if (pLoopPlot->area() == pArea)
 				{
@@ -5792,7 +5792,7 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 
 				if (eBestUnit != NO_UNIT)
 				{
-					iFreeUnits = (GC.getDefineINT("BASE_REVOLT_FREE_UNITS") + ((pNewCity->getHighestPopulation() * GC.getDefineINT("REVOLT_FREE_UNITS_PERCENT")) / 100));
+					iFreeUnits = (GC.getCachedINT(GD_BASE_REVOLT_FREE_UNITS) + ((pNewCity->getHighestPopulation() * GC.getCachedINT(GD_REVOLT_FREE_UNITS_PERCENT)) / 100));
 
 					for (iI = 0; iI < iFreeUnits; ++iI)
 					{
@@ -5839,14 +5839,14 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 						bool bShowLost = false;
 						bool bShowGain = false;
 						
-						if (GC.getDefineINT("SHOW_PLOT_CULTURE_FLIPS") == 2)
+						if (GC.getCachedINT(GD_SHOW_PLOT_CULTURE_FLIPS) == 2)
 						{
 							bShow = true;
 						}
 						
 						else
 						{
-							if (GC.getDefineINT("SHOW_PLOT_CULTURE_FLIPS") == 1)
+							if (GC.getCachedINT(GD_SHOW_PLOT_CULTURE_FLIPS) == 1)
 							{
 								if (getImprovementType() != NO_IMPROVEMENT) 
 								{
@@ -6109,16 +6109,16 @@ void CvPlot::setPlotType(PlotTypes eNewValue, bool bRecalculate, bool bRebuildGr
 			{
 				if (isAdjacentToLand())
 				{
-					setTerrainType(((TerrainTypes)(GC.getDefineINT("SHALLOW_WATER_TERRAIN"))), bRecalculate, bRebuildGraphics);
+					setTerrainType(((TerrainTypes)(GC.getCachedINT(GD_SHALLOW_WATER_TERRAIN))), bRecalculate, bRebuildGraphics);
 				}
 				else
 				{
-					setTerrainType(((TerrainTypes)(GC.getDefineINT("DEEP_WATER_TERRAIN"))), bRecalculate, bRebuildGraphics);
+					setTerrainType(((TerrainTypes)(GC.getCachedINT(GD_DEEP_WATER_TERRAIN))), bRecalculate, bRebuildGraphics);
 				}
 			}
 			else
 			{
-				setTerrainType(((TerrainTypes)(GC.getDefineINT("LAND_TERRAIN"))), bRecalculate, bRebuildGraphics);
+				setTerrainType(((TerrainTypes)(GC.getCachedINT(GD_LAND_TERRAIN))), bRecalculate, bRebuildGraphics);
 			}
 		}
 
@@ -6138,11 +6138,11 @@ void CvPlot::setPlotType(PlotTypes eNewValue, bool bRecalculate, bool bRebuildGr
 						{
 							if (pLoopPlot->isAdjacentToLand())
 							{
-								pLoopPlot->setTerrainType(((TerrainTypes)(GC.getDefineINT("SHALLOW_WATER_TERRAIN"))), bRecalculate, bRebuildGraphics);
+								pLoopPlot->setTerrainType(((TerrainTypes)(GC.getCachedINT(GD_SHALLOW_WATER_TERRAIN))), bRecalculate, bRebuildGraphics);
 							}
 							else
 							{
-								pLoopPlot->setTerrainType(((TerrainTypes)(GC.getDefineINT("DEEP_WATER_TERRAIN"))), bRecalculate, bRebuildGraphics);
+								pLoopPlot->setTerrainType(((TerrainTypes)(GC.getCachedINT(GD_DEEP_WATER_TERRAIN))), bRecalculate, bRebuildGraphics);
 							}
 						}
 					}
@@ -6665,7 +6665,7 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue)
 				GET_PLAYER(getOwnerINLINE()).changeImprovementCount(getImprovementType(), -1);
 			}
 			// MOD - START - RI - Volcano Count
-			if (getImprovementType() == (ImprovementTypes)GC.getDefineINT("VOLCANO_IMPROVEMENT"))
+			if (getImprovementType() == (ImprovementTypes)GC.getCachedINT(GD_VOLCANO_IMPROVEMENT))
 			{
 				GC.getGameINLINE().changeVolcanoCount(-1);
 			}
@@ -6711,7 +6711,7 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue)
 				GET_PLAYER(getOwnerINLINE()).changeImprovementCount(getImprovementType(), 1);
 			}
 			// MOD - START - RI - Volcano Count
-			if (getImprovementType() == (ImprovementTypes)GC.getDefineINT("VOLCANO_IMPROVEMENT"))
+			if (getImprovementType() == (ImprovementTypes)GC.getCachedINT(GD_VOLCANO_IMPROVEMENT))
 			{
 				GC.getGameINLINE().changeVolcanoCount(1);
 			}
@@ -6878,7 +6878,7 @@ void CvPlot::updateCityRoute(bool bUpdatePlotGroup)
 
 		if (eCityRoute == NO_ROUTE)
 		{
-			eCityRoute = ((RouteTypes)(GC.getDefineINT("INITIAL_CITY_ROUTE_TYPE")));
+			eCityRoute = ((RouteTypes)(GC.getCachedINT(GD_INITIAL_CITY_ROUTE_TYPE)));
 		}
 
 		setRouteType(eCityRoute, bUpdatePlotGroup);
@@ -10743,8 +10743,8 @@ void CvPlot::doCulture()
 ** Changed number of revolt turns to not depend on iCityStrength, because iCityStrength can be huge.
 */
 								/* original bts code
-								pCity->changeOccupationTimer(GC.getDefineINT("BASE_REVOLT_OCCUPATION_TURNS") + ((iCityStrength * GC.getDefineINT("REVOLT_OCCUPATION_TURNS_PERCENT")) / 100));*/
-								pCity->changeOccupationTimer(GC.getDefineINT("BASE_REVOLT_OCCUPATION_TURNS") + std::min(3, pCity->getNumRevolts(eCulturalOwner)-1));
+								pCity->changeOccupationTimer(GC.getCachedINT(GD_BASE_REVOLT_OCCUPATION_TURNS) + ((iCityStrength * GC.getCachedINT(GD_REVOLT_OCCUPATION_TURNS_PERCENT)) / 100));*/
+								pCity->changeOccupationTimer(GC.getCachedINT(GD_BASE_REVOLT_OCCUPATION_TURNS) + std::min(3, pCity->getNumRevolts(eCulturalOwner)-1));
 /*
 ** K-Mod end
 */
@@ -10893,7 +10893,7 @@ ColorTypes CvPlot::plotMinimapColor()
 		}
 
 		if (isActiveVisible(true)
-			&& GC.getDefineINT("MINIMAP_WATER_MODE") != 6) // advc.002a
+			&& GC.getCachedINT(GD_MINIMAP_WATER_MODE) != 6) // advc.002a
 		{
 			pCenterUnit = getDebugCenterUnit();
 
@@ -11663,11 +11663,11 @@ void CvPlot::getVisibleImprovementState(ImprovementTypes& eType, bool& bWorked)
 			{
 				if (isWater())
 				{
-					eType = ((ImprovementTypes)(GC.getDefineINT("WATER_IMPROVEMENT")));
+					eType = ((ImprovementTypes)(GC.getCachedINT(GD_WATER_IMPROVEMENT)));
 				}
 				else
 				{
-					eType = ((ImprovementTypes)(GC.getDefineINT("LAND_IMPROVEMENT")));
+					eType = ((ImprovementTypes)(GC.getCachedINT(GD_LAND_IMPROVEMENT)));
 				}
 			}
 		}
@@ -11781,7 +11781,7 @@ int CvPlot::calculateMaxYield(YieldTypes eYield) const
 	}
 	if (iExtraYieldThreshold > 0 && iMaxYield > iExtraYieldThreshold)
 	{
-		iMaxYield += GC.getDefineINT("EXTRA_YIELD");
+		iMaxYield += GC.getCachedINT(GD_EXTRA_YIELD);
 	}
 
 	return iMaxYield;
@@ -12463,7 +12463,7 @@ int CvPlot::airUnitSpaceAvailable(TeamTypes eTeam) const
 	}
 	else
 	{
-		iMaxUnits = GC.getDefineINT("CITY_AIR_UNIT_CAPACITY");
+		iMaxUnits = GC.getCachedINT(GD_CITY_AIR_UNIT_CAPACITY);
 	}
 
 	return (iMaxUnits - countNumAirUnits(eTeam));

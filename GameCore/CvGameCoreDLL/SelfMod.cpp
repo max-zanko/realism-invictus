@@ -4614,7 +4614,6 @@ static int g_iWallGateWonder = -2;	// BuildingTypes; -2 = not resolved yet, -1 =
 static float g_fWallGateWonderRotation = 0.0f;	// WALL_GATE_WONDER_ROTATION, degrees
 static CvCity const* g_pWallArtCity = NULL;	// the last CvCity::getBuildingArtInfo call
 static int g_iWallArtBuilding = -1;
-static int g_iWallWonderLogs = 0;	// TEMP - RI - gate wonder diagnostic
 static WallPt g_kWallGateOrigin;	// this build's city plot point (the records hook's outline is relative to it)
 static int g_iWallGateRoadSpans = 0;
 static int g_iWallGateSkipped = 0;
@@ -4628,9 +4627,6 @@ static float g_fWallGateRiverClearance = 0.0f;	// world units
 static float g_fWallGateMaxSkew = 0.0f;	// degrees
 static float g_fWallGateOffsetComp = 0.0f;	// world units, = WALL_OFFSET_AMOUNT
 static int g_iWallGateUnmatchedLogs = 0;
-static int g_iWallGateDiagLogs = 0;	// TEMP - RI - gate orientation diagnostic
-static int g_iWallGateRecordLogs = 0;	// TEMP - RI - gate orientation diagnostic
-static int g_iWallFrameDiagLogs = 0;	// TEMP - RI - outline frame diagnostic
 /*	The wall layout node's rotation. The dispatcher draws the outline rotated by the wall's
 	LSystem node (FUN_004377e0), and the layout may rotate that node per city, so the traced
 	outline is in that node's frame, not world: outline -> world is R about the city plot
@@ -5039,8 +5035,8 @@ static WallRouteShape const* wallFindRouteShape(char const* szFile)
 }
 
 // The road piece the engine drew on pPlot and its rotation, or NULL if the plot has no
-// usable route object; szWhy then says which check failed (TEMP - RI - gate diagnostic), and
-// szFile holds the drawn file when that is known.
+// usable route object; szWhy then says which check failed, and szFile holds the drawn file
+// when that is known.
 static WallRouteShape const* wallDrawnRoute(CvPlot const* pPlot, int& iRotation,
 	char const*& szWhy, char const*& szFile)
 {
@@ -5330,17 +5326,6 @@ static bool wallRoadPasses(std::vector<WallPt> const& aLines, std::vector<WallPt
 			if (fNear >= 0.6f * fCell)
 				return true;
 		}
-	}
-	return false;
-}
-
-// True if some centre-line segment passes within fMax of p.
-static bool wallNearLine(std::vector<WallPt> const& aLines, WallPt const& p, float fMax)
-{
-	for (size_t L = 0; L + 1 < aLines.size(); L += 2)
-	{
-		if (wallSegDist(p, aLines[L], aLines[L + 1]) <= fMax)
-			return true;
 	}
 	return false;
 }
@@ -5710,17 +5695,6 @@ static void wallPlaceGates(std::vector<WallPt>& ring, CvCity const* pCity, float
 	CvPlot const* const pCityPlot = pCity->plot();
 	g_kWallGateOrigin.x = pCityPlot->getPointX();
 	g_kWallGateOrigin.y = pCityPlot->getPointY();
-	// TEMP - RI - gate orientation diagnostic: remove once gates line up with their roads.
-	static char const* const aszDir[] = { "N", "NE", "E", "SE", "S", "SW", "W", "NW" };
-	bool const bDiag = (g_iWallGateDiagLogs < 250);
-	if (bDiag)
-	{
-		g_iWallGateDiagLogs++;
-		smcLog("WallGateDiag: %S plot (%d,%d) point (%.1f,%.1f) node rotation [%.2f %.2f; %.2f %.2f], gate %s",
-			pCity->getName().GetCString(), pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(),
-			g_kWallGateOrigin.x, g_kWallGateOrigin.y, g_afWallRot[0], g_afWallRot[1], g_afWallRot[2],
-			g_afWallRot[3], g_szWallGateArtBuild.c_str());
-	}
 	for (int iDir = -1; iDir < NUM_DIRECTION_TYPES; iDir++)
 	{
 		CvPlot const* const pPlot = (iDir < 0) ? pCityPlot : plotDirection(
@@ -5740,11 +5714,6 @@ static void wallPlaceGates(std::vector<WallPt>& ring, CvCity const* pCity, float
 		WallRouteShape const* const pShape = wallDrawnRoute(pPlot, iRot, szWhy, szDrawn);
 		if (pShape == NULL)
 		{
-			if (bDiag)	// TEMP - RI - gate diagnostic
-			{
-				smcLog("  route %s: unreadable (%s)%s%s", (iDir < 0) ? "city" : aszDir[iDir], szWhy,
-					szDrawn != NULL ? ", drawn " : "", szDrawn != NULL ? szDrawn : "");
-			}
 			g_iWallGateNoSymbol++;
 			if (iDir >= 0)
 			{
@@ -5763,9 +5732,6 @@ static void wallPlaceGates(std::vector<WallPt>& ring, CvCity const* pCity, float
 			}
 			continue;
 		}
-		if (bDiag)
-			smcLog("  route %s: %s rot %d", (iDir < 0) ? "city" : aszDir[iDir],
-				pShape->szPath, iRot);
 		for (int k = 0; k < pShape->iNumLines; k++)
 		{
 			float const* const f = &g_afWallRouteLines[pShape->iFirst + 4 * k];
@@ -5922,7 +5888,6 @@ static void wallPlaceGates(std::vector<WallPt>& ring, CvCity const* pCity, float
 				kAt.y += aCross[q].kAt.y;
 			}
 			int const iIn = (int)(k1 - k);	// centre-line segments in this crossing
-			int const iOut = iIn;
 			fWant /= (float)iIn;
 			kAt.x /= (float)iIn;
 			kAt.y /= (float)iIn;
@@ -5942,31 +5907,16 @@ static void wallPlaceGates(std::vector<WallPt>& ring, CvCity const* pCity, float
 			float const fSquare = kD.x * kN.x + kD.y * kN.y;	// cos of the skew
 			if (fSquare < 0.2f)
 			{
-				// TEMP - RI - gate crossing diagnostic
-				if (bDiag)
-					smcLog("  crossing at (%+.1f, %+.1f): edge %d len %.1f, %d segments, skew %.0f deg -> ALONG WALL",
-						kP.x - g_kWallGateOrigin.x, kP.y - g_kWallGateOrigin.y, i, fLen, iIn,
-						acos((double)fSquare) * 57.29577951);
 				g_iWallGateGrazes++;	// running along the wall rather than through it
 				continue;
 			}
 			if (!wallRoadJoinsCity(aLines, afDepth, abLoose, aCrossSegs, fCell))
 			{
-				// TEMP - RI - gate crossing diagnostic
-				if (bDiag)
-					smcLog("  crossing at (%+.1f, %+.1f): edge %d len %.1f, %d segments -> GRAZE (road does not"
-						" join the city's streets inside the wall)",
-						kP.x - g_kWallGateOrigin.x, kP.y - g_kWallGateOrigin.y, i, fLen, iIn);
 				g_iWallGateGrazes++;
 				continue;
 			}
 			if (!wallRoadPasses(aLines, aOff, kAt, fCell, false))
 			{
-				// TEMP - RI - gate crossing diagnostic
-				if (bDiag)
-					smcLog("  crossing at (%+.1f, %+.1f): edge %d len %.1f, %d segments -> GRAZE (road never"
-						" gets 0.6 cell outside the drawn wall within 1.5 cells)",
-						kP.x - g_kWallGateOrigin.x, kP.y - g_kWallGateOrigin.y, i, fLen, iIn);
 				g_iWallGateGrazes++;
 				continue;
 			}
@@ -5983,7 +5933,6 @@ static void wallPlaceGates(std::vector<WallPt>& ring, CvCity const* pCity, float
 			float const fMid = std::max(fLo, std::min(fHi, fWant));
 			bool const bInlineFits = (fHi >= fLo);
 			float const fShift = fabs(fMid - fWant);
-			float fDiagNeed = -1.0f;	// TEMP - RI - gate crossing diagnostic
 			float fDiagSharp = 180.0f;
 			WallGateCand kCand;
 			kCand.bHasA = false;
@@ -6046,23 +5995,6 @@ static void wallPlaceGates(std::vector<WallPt>& ring, CvCity const* pCity, float
 					bCornerGate = true;
 					fDiagSharp = fCornerSharp;
 				}
-				else if (bDiag && fCornerSharp > -9.0f)
-				{
-					// TEMP - RI - gate crossing diagnostic: why the corner gatehouse was not built
-					char szWhy[64];
-					if (fCornerSharp < -4.5f)
-						strcpy(szWhy, "its towers cannot be joined to the wall");
-					else if (fCornerSharp < -3.5f)
-						strcpy(szWhy, "no room outside the wall");
-					else if (fCornerSharp < -2.5f)
-						strcpy(szWhy, "it folds under the wall offset");
-					else if (fCornerSharp < -1.5f)
-						strcpy(szWhy, "over water or a river");
-					else
-						sprintf(szWhy, "sharpest corner %.0f", fCornerSharp);
-					smcLog("    corner gatehouse rejected at (%+.1f, %+.1f): %s",
-						kP.x - g_kWallGateOrigin.x, kP.y - g_kWallGateOrigin.y, szWhy);
-				}
 				if (!bPlaced)
 				{
 					/*	Gatehouse ("barbican"): the gate square to the road, set out along it, and two
@@ -6084,7 +6016,6 @@ static void wallPlaceGates(std::vector<WallPt>& ring, CvCity const* pCity, float
 						about that length, so the towers stand clear of each other and of the wall. */
 					float const fOut = fNeed + g_fWallGateOutset * fCell / fSquare;
 					float const fRayMax = 2.0f * fOut + 2.0f * fCell;	// side walls lean up to 30 deg
-					fDiagNeed = fNeed;
 					WallPt kS = kD;	// side walls, outward
 					if (fSquare < 0.8660254f)
 					{
@@ -6156,17 +6087,7 @@ static void wallPlaceGates(std::vector<WallPt>& ring, CvCity const* pCity, float
 						}
 						if (!bOk)
 						{
-							fDiagSharp = -1.0f;	// TEMP - RI - gate crossing diagnostic: sides missed the wall
-							if (bDiag)
-							{
-								smcLog("    sides missed: G0 (%+.1f, %+.1f) %s the old wall, its ray %s;"
-									" G1 (%+.1f, %+.1f) %s, its ray %s (reach %.1f, back (%+.2f, %+.2f))",
-									kG0.x - g_kWallGateOrigin.x, kG0.y - g_kWallGateOrigin.y,
-									wallInsideRing(ring, kG0) ? "INSIDE" : "outside", bHit0 ? "hit" : "MISSED",
-									kG1.x - g_kWallGateOrigin.x, kG1.y - g_kWallGateOrigin.y,
-									wallInsideRing(ring, kG1) ? "INSIDE" : "outside", bHit1 ? "hit" : "MISSED",
-									fRayMax, kBack.x, kBack.y);
-							}
+							fDiagSharp = -1.0f;	// the sides missed the wall
 						}
 						float fSpan = fArcB - fArcA;
 						while (fSpan < 0.0f)
@@ -6175,9 +6096,6 @@ static void wallPlaceGates(std::vector<WallPt>& ring, CvCity const* pCity, float
 							fSpan -= fPerim;
 						if (bOk && fSpan > 0.0f && fSpan < 0.5f * fPerim)
 						{
-							if (bDiag && (bNear0 || bNear1))	// TEMP - RI - gate crossing diagnostic
-								smcLog("    side wall missed the old wall, taken to its nearest point: %s%s",
-									bNear0 ? "A " : "", bNear1 ? "B" : "");
 							kCand.fCutStart = fArcA;
 							kCand.fCutEnd = fArcA + fSpan;
 							kCand.kA = kA;
@@ -6191,7 +6109,7 @@ static void wallPlaceGates(std::vector<WallPt>& ring, CvCity const* pCity, float
 							wallGateBuildSeq(kCand);
 							fDiagSharp = wallGateSharpest(ring, aArc, fPerim, fCell, kCand);
 							if (fDiagSharp >= g_fWallSmoothMinCornerAngle && !wallGateOnLand(kCand.aSeq, fCell))
-								fDiagSharp = -2.0f;	// TEMP - RI - gate crossing diagnostic: over water
+								fDiagSharp = -2.0f;	// over water or a river
 							if (fDiagSharp >= g_fWallSmoothMinCornerAngle &&
 								wallGateFolds(ring, aArc, fPerim, fOrient, fCell, kCand))
 							{
@@ -6212,42 +6130,6 @@ static void wallPlaceGates(std::vector<WallPt>& ring, CvCity const* pCity, float
 				}
 				if (!bPlaced && bInlineFits && fShift <= fHalf)
 					bPlaced = true;	// fallback: in-line, shifted at most half a gate width
-			}
-			if (bDiag)
-			{
-				// TEMP - RI - gate crossing diagnostic
-				char szSharp[48];
-				if (fDiagSharp < -2.5f)
-					strcpy(szSharp, "folds under the wall offset");
-				else if (fDiagSharp < -1.5f)
-					strcpy(szSharp, "over water or a river");
-				else if (fDiagSharp < 0.0f)
-					strcpy(szSharp, "sides missed the wall");
-				else
-					sprintf(szSharp, "sharpest corner %.0f", fDiagSharp);
-				smcLog("  crossing at (%+.1f, %+.1f): edge %d len %.1f, in/out %d/%d, skew %.0f deg; gatehouse"
-					" outset %.1f (max %.1f), %s; in-line %s, shift %.1f (max %.1f)"
-					" -> %s", kP.x - g_kWallGateOrigin.x, kP.y - g_kWallGateOrigin.y, i, fLen, iIn, iOut,
-					acos((double)std::min(1.0f, fSquare)) * 57.29577951,
-					fDiagNeed < 0.0f ? -1.0f : fDiagNeed + g_fWallGateOutset * fCell / fSquare,
-					g_fWallGateMaxOutset * fCell, szSharp,
-					bInlineFits ? "fits" : "does not fit", fShift, fHalf,
-					!bPlaced ? "SKIP" : (kCand.iHouses > 0 ? (bCornerGate ? "corner gatehouse" : "gatehouse") :
-					(bStraddle ? "in-line across a shallow corner" : "in-line")));
-			}
-			if (bDiag && bPlaced && kCand.iHouses > 0)
-			{
-				/*	TEMP - RI - gate alignment diagnostic: the EXE's offset moves the gate edge along
-					its normal (the road direction kD) by WALL_GATE_OFFSET_COMP; how far is that drawn
-					gate centre from the road's centre line? */
-				WallPt kDrawn;
-				kDrawn.x = kCand.aCentres[0].x + kD.x * g_fWallGateOffsetComp;
-				kDrawn.y = kCand.aCentres[0].y + kD.y * g_fWallGateOffsetComp;
-				float fOff = FLT_MAX;
-				for (size_t L = 0; L + 1 < aLines.size(); L += 2)
-					fOff = std::min(fOff, wallSegDist(kDrawn, aLines[L], aLines[L + 1]));
-				smcLog("    gatehouse centre as drawn (%+.1f, %+.1f) is %.1f off the road (gate half-width %.1f)",
-					kDrawn.x - g_kWallGateOrigin.x, kDrawn.y - g_kWallGateOrigin.y, fOff, fHalf);
 			}
 			if (!bPlaced)
 			{
@@ -6305,13 +6187,6 @@ static void wallPlaceGates(std::vector<WallPt>& ring, CvCity const* pCity, float
 			if (wallDist(aCands[c].kCross, aCands[c2].kCross) > 0.6f * fCell)
 				continue;
 			size_t const iDrop = (aCands[c2].fSquare > aCands[c].fSquare) ? c : c2;
-			if (bDiag)	// TEMP - RI - gate crossing diagnostic
-			{
-				smcLog("  crossing at (%+.1f, %+.1f) duplicates the one at (%+.1f, %+.1f): DROPPED",
-					aCands[iDrop].kCross.x - g_kWallGateOrigin.x, aCands[iDrop].kCross.y - g_kWallGateOrigin.y,
-					aCands[c + c2 - iDrop].kCross.x - g_kWallGateOrigin.x,
-					aCands[c + c2 - iDrop].kCross.y - g_kWallGateOrigin.y);
-			}
 			aCands.erase(aCands.begin() + iDrop);
 			g_iWallGateSkipped++;
 			c = (size_t)-1;	// restart: indices moved
@@ -6347,12 +6222,6 @@ static void wallPlaceGates(std::vector<WallPt>& ring, CvCity const* pCity, float
 			kJoin.y = 0.5f * (kJ0.y + kJ1.y);
 			float const fSharp = wallGateSharpest(ring, aArc, fPerim, fCell, kMerged);
 			bool const bOk = (fSharp >= g_fWallSmoothMinCornerAngle && !wallInsideRing(ring, kJoin));
-			if (bDiag)	// TEMP - RI - gate crossing diagnostic
-			{
-				smcLog("  gate at (%+.1f, %+.1f) overlaps the previous gate: %s (sharpest corner %.0f)",
-					aCands[c].aCentres[0].x - g_kWallGateOrigin.x, aCands[c].aCentres[0].y - g_kWallGateOrigin.y,
-					bOk ? "MERGED" : "DROPPED", fSharp);
-			}
 			if (bOk)
 				aKept.back() = kMerged;
 			else
@@ -6445,47 +6314,6 @@ static void wallPlaceGates(std::vector<WallPt>& ring, CvCity const* pCity, float
 		g_abWallGateInline.insert(g_abWallGateInline.end(), aKept[c].aCentres.size(), aKept[c].iHouses == 0);
 		g_iWallGateHouses += aKept[c].iHouses;
 		g_iWallGateInline += aKept[c].iInline;
-		if (bDiag)
-		{
-			for (size_t g = 0; g < aKept[c].aCentres.size(); g++)
-			{
-				smcLog("  %s at (%+.1f, %+.1f) from centre (outline frame)%s",
-					aKept[c].iHouses > 0 ? "gatehouse" : "in-line gate",
-					aKept[c].aCentres[g].x - g_kWallGateOrigin.x, aKept[c].aCentres[g].y - g_kWallGateOrigin.y,
-					aKept[c].aCentres.size() > 1 ? ", merged structure" : "");
-			}
-		}
-	}
-	if (bDiag)
-	{
-		// TEMP - RI - outline dump: each gatehouse's own points, then the whole outline with gates.
-		for (size_t c = 0; c < aKept.size(); c++)
-		{
-			if (aKept[c].iHouses == 0)
-				continue;
-			char szPts[400];
-			int iLen = 0;
-			szPts[0] = '\0';
-			for (size_t q = 0; q < aKept[c].aSeq.size() && iLen < 360; q++)
-			{
-				iLen += sprintf(szPts + iLen, " (%+.1f, %+.1f)", aKept[c].aSeq[q].x - g_kWallGateOrigin.x,
-					aKept[c].aSeq[q].y - g_kWallGateOrigin.y);
-			}
-			smcLog("  gatehouse points (%s%d towers%s):%s", aKept[c].bHasA ? "foot A, " : "",
-				(int)aKept[c].aTowers.size(), aKept[c].bHasB ? ", foot B" : "", szPts);
-		}
-		for (size_t q0 = 0; q0 < out.size(); q0 += 10)
-		{
-			char szPts[400];
-			int iLen = 0;
-			szPts[0] = '\0';
-			for (size_t q = q0; q < out.size() && q < q0 + 10; q++)
-			{
-				iLen += sprintf(szPts + iLen, " (%+.1f, %+.1f)", out[q].x - g_kWallGateOrigin.x,
-					out[q].y - g_kWallGateOrigin.y);
-			}
-			smcLog("  outline %d..:%s", (int)q0, szPts);
-		}
 	}
 	ring.swap(out);
 }
@@ -6498,19 +6326,6 @@ static void wallPlaceGates(std::vector<WallPt>& ring, CvCity const* pCity, float
 	are matched to gate centres by position: the outward offset has moved them by about
 	WALL_OFFSET_AMOUNT, and position does not depend on the vertex order. The outline here is
 	relative to the city plot point (FUN_004cb820 subtracts it), the gate centres are world. */
-/*	TEMP - RI - outline frame diagnostic: the 8 axis-aligned frames about a point.
-	Frame bits: 1 = negate x, 2 = negate y, 4 = swap x and y (applied first). */
-static WallPt wallGateFrame(WallPt p, int iFrame)
-{
-	if (iFrame & 4)
-		std::swap(p.x, p.y);
-	if (iFrame & 1)
-		p.x = -p.x;
-	if (iFrame & 2)
-		p.y = -p.y;
-	return p;
-}
-
 /*	Index of the edge fMinLen..fMaxLen long whose midpoint is nearest kGate and closer than
 	fMaxDist, or -1. fNearest/fNearestLen report the nearest midpoint of any length, for
 	diagnostics. Points are 12 bytes (x, y, z). */
@@ -6673,12 +6488,6 @@ static void __fastcall wallBuildRecordsHook(void* pPolyline, void* edxDummy, voi
 						kWonder.fFacing = (float)atan2((double)(-fWind * (bx - ax)), (double)(fWind * (by - ay)));
 					}
 				}
-				if (g_iWallGateDiagLogs <= 250 && g_iWallGateRecordLogs < 1500)
-				{
-					g_iWallGateRecordLogs++;
-					smcLog("  gate %d: record %d of %d edges, midpoint %.1f away (%d points)",
-						g, iEdge, nEdges, fDist, nPts);
-				}
 			}
 		}
 		wallSetWonderGate(pWonderCity, iWonderRank >= 0, kWonder);	// MOD - RI - Gate Wonder
@@ -6761,40 +6570,6 @@ static void __fastcall wallTraceHook(void* pBuilder, void* edxDummy, WallPolylin
 	}
 	if (fStep >= 1e30f)
 		return;
-	// TEMP - RI - outline frame diagnostic: walls hug buildings, which stand on land, so in a
-	// coastal city only the outline's true frame keeps its vertices out of the water.
-	if (g_iWallFrameDiagLogs < 10)
-	{
-		CvCity const* const pDiagCity = *reinterpret_cast<CvCity const* const*>(
-			static_cast<byte*>(pBuilder) + 4);
-		if (pDiagCity != NULL)
-		{
-			g_iWallFrameDiagLogs++;
-			WallPt kC;
-			kC.x = pDiagCity->plot()->getPointX();
-			kC.y = pDiagCity->plot()->getPointY();
-			int aiWet[8];
-			for (int f = 0; f < 8; f++)
-			{
-				aiWet[f] = 0;
-				for (size_t i = 0; i < ring.size(); i++)
-				{
-					WallPt kRel;
-					kRel.x = ring[i].x - kC.x;
-					kRel.y = ring[i].y - kC.y;
-					WallPt kP = wallGateFrame(kRel, f);
-					kP.x += kC.x;
-					kP.y += kC.y;
-					if (wallTerrainZ(kP, true) > wallTerrainZ(kP, false) + 0.01f)
-						aiWet[f]++;
-				}
-			}
-			smcLog("WallFrameDiag: %S: %d vertices; underwater per frame 0..7 = %d %d %d %d %d %d %d %d"
-				" (bit 1 negate x, 2 negate y, 4 swap first)", pDiagCity->getName().GetCString(),
-				(int)ring.size(), aiWet[0], aiWet[1], aiWet[2], aiWet[3], aiWet[4], aiWet[5],
-				aiWet[6], aiWet[7]);
-		}
-	}
 	g_iWallRefusedWater = 0;
 	g_iWallRefusedDip = 0;
 	g_fWallDeepestDip = 0.0f;
@@ -6900,7 +6675,6 @@ static void __stdcall wallStampRect(void* pGrid, int iRow, int iRows, int iValue
 	at Barygaza). The post-hook gives the node the terrain difference, gate minus layout spot,
 	as its own height. */
 static byte* g_pWallWonderNode = NULL;	// set by the pre-hook for the post-hook
-static float g_afWallWonderBefore[4];	// node translation x, y, z and scale before placement
 static float g_fWallWonderLeafZ = 0.0f;	// terrain at the layout spot
 static float g_fWallWonderGateZ = 0.0f;	// terrain at the gate
 static DWORD g_dwWallWonderReturn = 0;	// the dispatcher's return address, held by the cave
@@ -6918,16 +6692,7 @@ static void __stdcall wallGateWonderAfter()
 	if (pNode == NULL || !isReadableMem(pNode, 0x64))
 		return;
 	float* const pT = reinterpret_cast<float*>(pNode + 0x54);
-	float const fZBefore = pT[2];
 	pT[2] += g_fWallWonderGateZ - g_fWallWonderLeafZ;
-	if (g_iWallWonderLogs < 50)	// TEMP - RI - gate wonder height diagnostic
-	{
-		smcLog("GateWonder height: node translation before (%.1f, %.1f, %.2f) scale %.3f, after (%.1f, %.1f, %.2f ->"
-			" %.2f) scale %.3f; terrain at layout spot %.2f, at gate %.2f",
-			g_afWallWonderBefore[0], g_afWallWonderBefore[1], g_afWallWonderBefore[2], g_afWallWonderBefore[3],
-			pT[0], pT[1], fZBefore, pT[2], *reinterpret_cast<float const*>(pNode + 0x60),
-			g_fWallWonderLeafZ, g_fWallWonderGateZ);
-	}
 }
 
 static void __stdcall wallGateWonderPlace(DWORD* pArgs)
@@ -6953,11 +6718,6 @@ static void __stdcall wallGateWonderPlace(DWORD* pArgs)
 		if (pNode != NULL && isReadableMem(pNode, 0x64))
 		{
 			g_pWallWonderNode = pNode;
-			float const* const pT = reinterpret_cast<float const*>(pNode + 0x54);
-			g_afWallWonderBefore[0] = pT[0];
-			g_afWallWonderBefore[1] = pT[1];
-			g_afWallWonderBefore[2] = pT[2];
-			g_afWallWonderBefore[3] = *reinterpret_cast<float const*>(pNode + 0x60);
 			g_fWallWonderLeafZ = wallWonderTerrainZ(pF[1], pF[2]);
 			g_fWallWonderGateZ = wallWonderTerrainZ(it->second.fX, it->second.fY);
 		}
@@ -6968,13 +6728,6 @@ static void __stdcall wallGateWonderPlace(DWORD* pArgs)
 	m[0] = c;    m[1] = -sn;  m[2] = 0.0f;
 	m[3] = sn;   m[4] = c;    m[5] = 0.0f;
 	m[6] = 0.0f; m[7] = 0.0f; m[8] = 1.0f;
-	if (g_iWallWonderLogs < 50)	// TEMP - RI - gate wonder diagnostic
-	{
-		g_iWallWonderLogs++;
-		smcLog("GateWonder: %S: placed at (%.1f, %.1f), facing %.0f deg (model turned %.0f deg)",
-			g_pWallArtCity->getName().GetCString(), it->second.fX, it->second.fY,
-			it->second.fFacing * 57.29577951, fAngle * 57.29577951);
-	}
 }
 
 class WallWonderPatch : RuntimePatch
@@ -7511,7 +7264,7 @@ public:
 	{
 		// Per EXE variant: { CALL site, CvPlot::getAqueductSourceWeight import slot }.
 		static const struct { DWORD site, slot; } aVariants[] = {
-			{ 0x00419E0C, 0x00BC1B5C },   // V1 (GoG / non-Steam BtS 3.19)
+			{ 0x00419E0A, 0x00BC1B5C },   // V1 (GoG / non-Steam BtS 3.19)
 			{ 0x0041A48A, 0x00B7800C },   // V2 (Steam / beta Steam)
 		};
 		static const byte aPattern[] = {
@@ -8116,6 +7869,11 @@ namespace
 	static LONGLONG                 g_llQpcFreq              = 0;	// QueryPerformanceFrequency, cached at install
 	static LONGLONG                 g_llNextPresent          = 0;	// QPC deadline for the next Present
 	// MOD - END - RI - Frame Limiter
+	// MOD - START - RI - Load Pacing
+	static bool     g_bLoadPacing         = false;	// between CvGame::reset and the first CvGame::update
+	static LONGLONG g_llLoadPacingStart   = 0;		// QPC at beginLoadPacing (0 if hooks not yet installed)
+	static int      g_iLoadPacingSkipped  = 0;		// Presents dropped in the current window
+	// MOD - END - RI - Load Pacing
 
 	/*	Cache of shader-object pointer -> isFlagDecal, populated lazily. Fires at most once per unique PS handle per game session. */
 	static std::map<void*, bool> g_psHandleCache;
@@ -8905,26 +8663,43 @@ namespace
 			LONGLONG llNow = li.QuadPart;
 			if (g_iFrameCap > 0)
 			{
-				/*	Wait for this frame's slot: Sleep whole milliseconds until
-					about 1 ms before the deadline, then Sleep(0) the remainder.
-					timeBeginPeriod(1) (installHooks) keeps Sleep(1) near 1 ms. */
-				for (;;)
-				{
-					LONGLONG const llLeft = g_llNextPresent - llNow;
-					if (llLeft <= 0)
-						break;
-					DWORD const dwMs = (DWORD)(llLeft * 1000 / g_llQpcFreq);
-					Sleep(dwMs > 1 ? dwMs - 1 : 0);
-					QueryPerformanceCounter(&li);
-					llNow = li.QuadPart;
-				}
-				/*	Keep a steady cadence, but if we fell more than a whole period
-					behind (a slow frame), restart from now instead of rushing
-					frames to catch up. */
 				LONGLONG const llPeriod = g_llQpcFreq / g_iFrameCap;
-				g_llNextPresent += llPeriod;
-				if (g_llNextPresent < llNow)
+				// MOD - START - RI - Load Pacing
+				/*	During a load the engine Presents between many small steps; sleeping here
+					stretched a 5 s load to 60 s. Drop early frames instead: the work runs
+					unthrottled and the flip rate stays capped. */
+				if (g_bLoadPacing)
+				{
+					if (llNow < g_llNextPresent)
+					{
+						++g_iLoadPacingSkipped;
+						return 0;	// D3D_OK: frame not shown, the next one overwrites the back buffer
+					}
 					g_llNextPresent = llNow + llPeriod;
+				}
+				else
+				// MOD - END - RI - Load Pacing
+				{
+					/*	Wait for this frame's slot: Sleep whole milliseconds until
+						about 1 ms before the deadline, then Sleep(0) the remainder.
+						timeBeginPeriod(1) (installHooks) keeps Sleep(1) near 1 ms. */
+					for (;;)
+					{
+						LONGLONG const llLeft = g_llNextPresent - llNow;
+						if (llLeft <= 0)
+							break;
+						DWORD const dwMs = (DWORD)(llLeft * 1000 / g_llQpcFreq);
+						Sleep(dwMs > 1 ? dwMs - 1 : 0);
+						QueryPerformanceCounter(&li);
+						llNow = li.QuadPart;
+					}
+					/*	Keep a steady cadence, but if we fell more than a whole period
+						behind (a slow frame), restart from now instead of rushing
+						frames to catch up. */
+					g_llNextPresent += llPeriod;
+					if (g_llNextPresent < llNow)
+						g_llNextPresent = llNow + llPeriod;
+				}
 			}
 		}
 		// MOD - END - RI - Frame Limiter
@@ -9209,6 +8984,43 @@ namespace
 		return *reinterpret_cast<void**>(pRenderer + kD3DDeviceOffsetInRenderer);
 	}
 }
+
+// MOD - START - RI - Texture Cache Reset
+void smc::clearTextureCaches()
+{
+	g_terrainDetailCache.clear();
+	g_borderDotsByTex.clear();
+}
+// MOD - END - RI - Texture Cache Reset
+
+// MOD - START - RI - Load Pacing
+void smc::beginLoadPacing()
+{
+	g_bLoadPacing = true;
+	g_iLoadPacingSkipped = 0;
+	g_llLoadPacingStart = 0;
+	if (g_llQpcFreq > 0)
+	{
+		LARGE_INTEGER li;
+		QueryPerformanceCounter(&li);
+		g_llLoadPacingStart = li.QuadPart;
+	}
+}
+
+void smc::endLoadPacing()
+{
+	if (!g_bLoadPacing)
+		return;
+	g_bLoadPacing = false;
+	if (g_llLoadPacingStart > 0)
+	{
+		LARGE_INTEGER li;
+		QueryPerformanceCounter(&li);
+		smcLog("LoadPacing: window closed after %d ms, %d early Presents dropped",
+			(int)((li.QuadPart - g_llLoadPacingStart) * 1000 / g_llQpcFreq), g_iLoadPacingSkipped);
+	}
+}
+// MOD - END - RI - Load Pacing
 
 
 /*	Called from Python around the UI flag widget render to gate the D3D9 hook's UI-flag detection.  On the first call, also installs the D3D9 vtable hooks (done here rather than in patchFlagArtKey() so the device is guaranteed to be live).*/

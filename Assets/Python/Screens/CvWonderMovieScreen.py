@@ -181,8 +181,15 @@ class CvWonderMovieScreen:
 			screen = CyGInterfaceScreen( "WonderMovieScreen" + str(self.iWonderId), CvScreenEnums.WONDER_MOVIE_SCREEN )
 			if self.iMovieType == MOVIE_SCREEN_WONDER:
 				szHelp = CyGameTextMgr().getBuildingHelp(self.iWonderId, False, False, False, None)
+				# MOD - START - RI - Wonder Movie Built-Out Line
+				# The movie announces the build, so the tech-tree "already built" warning is redundant here
+				szHelp = szHelp.replace(u"\n" + localText.getText("TXT_KEY_BUILDING_WONDER_ALREADY_BUILT", ()), u"")
+				# MOD - END - RI - Wonder Movie Built-Out Line
 			elif self.iMovieType == MOVIE_SCREEN_PROJECT:
 				szHelp = CyGameTextMgr().getProjectHelp(self.iWonderId, False, None)
+				# MOD - START - RI - Wonder Movie Built-Out Line
+				szHelp = szHelp.replace(u"\n" + localText.getText("TXT_KEY_PROJECT_ALREADY_BUILT", ()), u"")
+				# MOD - END - RI - Wonder Movie Built-Out Line
 			else:
 				szHelp = ""
 

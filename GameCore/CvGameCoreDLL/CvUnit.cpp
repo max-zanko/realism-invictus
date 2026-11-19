@@ -147,7 +147,7 @@ void CvUnit::init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOw
 		//int iOffset = GC.getGameINLINE().getSorenRandNum(iNumNames, "Unit name selection");
 		int iOffset = 0;
 // MOD - START - RI - Great people in order option
-		if (!GC.getDefineINT("GP_IN_ORDER") && !GC.getGameINLINE().isOption(GAMEOPTION_GREAT_PEOPLE_IN_ORDER))
+		if (!GC.getCachedINT(GD_GP_IN_ORDER) && !GC.getGameINLINE().isOption(GAMEOPTION_GREAT_PEOPLE_IN_ORDER))
 // MOD - END - RI - Great people in order option
 		{
 			iOffset = GC.getGameINLINE().getSorenRandNum(iNumNames, "Unit name selection");
@@ -449,7 +449,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	// Slaves start at full welfare; every other unit stays at 0 (welfare is meaningless for them).
 	if (NO_UNIT != m_eUnitType && m_pUnitInfo->getBuildKillChance() > 0)
 	{
-		int iStart = GC.getDefineINT("SLAVE_WELFARE_START");
+		int iStart = GC.getCachedINT(GD_SLAVE_WELFARE_START);
 		if (iStart <= 0)
 		{
 			iStart = 100; // safety fallback if the define is missing
@@ -818,7 +818,7 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 
 	if ((eCapturingPlayer != NO_PLAYER) && (eCaptureUnitType != NO_UNIT) && !(GET_PLAYER(eCapturingPlayer).isBarbarian()))
 	{
-		if (GET_PLAYER(eCapturingPlayer).isHuman() || GET_PLAYER(eCapturingPlayer).AI_captureUnit(eCaptureUnitType, pPlot) || 0 == GC.getDefineINT("AI_CAN_DISBAND_UNITS"))
+		if (GET_PLAYER(eCapturingPlayer).isHuman() || GET_PLAYER(eCapturingPlayer).AI_captureUnit(eCaptureUnitType, pPlot) || 0 == GC.getCachedINT(GD_AI_CAN_DISBAND_UNITS))
 		{
 			// MOD - START - RI - Unit Art Style Override
 			//CvUnit* pkCapturedUnit = GET_PLAYER(eCapturingPlayer).initUnit(eCaptureUnitType, pPlot->getX_INLINE(), pPlot->getY_INLINE());
@@ -850,7 +850,7 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 					CvPlot* pPlot = pkCapturedUnit->plot();
 					if (pPlot && !pPlot->isCity(false))
 					{
-						if (GET_PLAYER(eCapturingPlayer).AI_getPlotDanger(pPlot) && GC.getDefineINT("AI_CAN_DISBAND_UNITS"))
+						if (GET_PLAYER(eCapturingPlayer).AI_getPlotDanger(pPlot) && GC.getCachedINT(GD_AI_CAN_DISBAND_UNITS))
 						{
 							//pkCapturedUnit->kill(false);
 							pkCapturedUnit->scrap(); // K-Mod. roughly the same thing, but this is more appropriate.
@@ -890,11 +890,11 @@ void CvUnit::doTurn()
 		{
 			if (GET_TEAM(getTeam()).isOpenBorders(eTeam))
 			{
-				testSpyIntercepted(plot()->getOwnerINLINE(), false, GC.getDefineINT("ESPIONAGE_SPY_NO_INTRUDE_INTERCEPT_MOD")); // K-Mod
+				testSpyIntercepted(plot()->getOwnerINLINE(), false, GC.getCachedINT(GD_ESPIONAGE_SPY_NO_INTRUDE_INTERCEPT_MOD)); // K-Mod
 			}
 			else
 			{
-				testSpyIntercepted(plot()->getOwnerINLINE(), false, GC.getDefineINT("ESPIONAGE_SPY_INTERCEPT_MOD")); // K-Mod
+				testSpyIntercepted(plot()->getOwnerINLINE(), false, GC.getCachedINT(GD_ESPIONAGE_SPY_INTERCEPT_MOD)); // K-Mod
 			}
 		}
 	}
@@ -952,7 +952,7 @@ void CvUnit::doTurn()
 /************************************************************************************************/
 	if (isSpy() && m_iSleepTimer > 0)
 	{
-		if (getFortifyTurns() == GC.getDefineINT("MAX_FORTIFY_TURNS"))
+		if (getFortifyTurns() == GC.getCachedINT(GD_MAX_FORTIFY_TURNS))
 		{
 			getGroup()->setActivityType(ACTIVITY_AWAKE);
 			m_iSleepTimer = 0;
@@ -1064,18 +1064,18 @@ void CvUnit::resolveAirCombat(CvUnit* pInterceptor, CvPlot* pPlot, CvAirMissionD
 	/*
 	int iOurOdds = (100 * iOurStrength) / std::max(1, iTotalStrength);
 
-	int iOurRoundDamage = (pInterceptor->currInterceptionProbability() * GC.getDefineINT("MAX_INTERCEPTION_DAMAGE")) / 100;
-	int iTheirRoundDamage = (currInterceptionProbability() * GC.getDefineINT("MAX_INTERCEPTION_DAMAGE")) / 100;
+	int iOurRoundDamage = (pInterceptor->currInterceptionProbability() * GC.getCachedINT(GD_MAX_INTERCEPTION_DAMAGE)) / 100;
+	int iTheirRoundDamage = (currInterceptionProbability() * GC.getCachedINT(GD_MAX_INTERCEPTION_DAMAGE)) / 100;
 	if (getDomainType() == DOMAIN_AIR)
 	{
-		iTheirRoundDamage = std::max(GC.getDefineINT("MIN_INTERCEPTION_DAMAGE"), iTheirRoundDamage);
+		iTheirRoundDamage = std::max(GC.getCachedINT(GD_MIN_INTERCEPTION_DAMAGE), iTheirRoundDamage);
 	}
 
 	//original BTS code
 	int iTheirDamage = 0;
 	int iOurDamage = 0;
 
-	for (int iRound = 0; iRound < GC.getDefineINT("INTERCEPTION_MAX_ROUNDS"); ++iRound)
+	for (int iRound = 0; iRound < GC.getCachedINT(GD_INTERCEPTION_MAX_ROUNDS); ++iRound)
 	*/
 	// For air v air, more rounds and factor in strength for per round damage
 	int iOurOdds = (100 * iOurStrength) / std::max(1, iTotalStrength);
@@ -1087,30 +1087,30 @@ void CvUnit::resolveAirCombat(CvUnit* pInterceptor, CvPlot* pPlot, CvAirMissionD
 	// Round damage in this case will now depend on strength and interception probability
 	if( GC.getBBAI_AIR_COMBAT() && (DOMAIN_AIR == pInterceptor->getDomainType() && DOMAIN_AIR == getDomainType()) )
 	{
-		int iBaseDamage = GC.getDefineINT("AIR_COMBAT_DAMAGE");
+		int iBaseDamage = GC.getCachedINT(GD_AIR_COMBAT_DAMAGE);
 		int iOurFirepower = ((airMaxCombatStr(pInterceptor) + iOurStrength + 1) / 2);
 		int iTheirFirepower = ((pInterceptor->airMaxCombatStr(this) + iTheirStrength + 1) / 2);
 
 		int iStrengthFactor = ((iOurFirepower + iTheirFirepower + 1) / 2);
 
-		int iTheirInterception = std::max(((pInterceptor->maxInterceptionProbability() - evasionProbability())/5),2*GC.getDefineINT("MIN_INTERCEPTION_DAMAGE"));
-		int iOurInterception = std::max(((maxInterceptionProbability() - pInterceptor->evasionProbability())/5),2*GC.getDefineINT("MIN_INTERCEPTION_DAMAGE"));
+		int iTheirInterception = std::max(((pInterceptor->maxInterceptionProbability() - evasionProbability())/5),2*GC.getCachedINT(GD_MIN_INTERCEPTION_DAMAGE));
+		int iOurInterception = std::max(((maxInterceptionProbability() - pInterceptor->evasionProbability())/5),2*GC.getCachedINT(GD_MIN_INTERCEPTION_DAMAGE));
 
 		iOurRoundDamage = std::max(1, ((iBaseDamage * (iTheirFirepower + iStrengthFactor) * iTheirInterception) / ((iOurFirepower + iStrengthFactor) * 100)));
 		iTheirRoundDamage = std::max(1, ((iBaseDamage * (iOurFirepower + iStrengthFactor) * iOurInterception) / ((iTheirFirepower + iStrengthFactor) * 100)));
 
-		iMaxRounds = 2*GC.getDefineINT("INTERCEPTION_MAX_ROUNDS") - 1;
+		iMaxRounds = 2*GC.getCachedINT(GD_INTERCEPTION_MAX_ROUNDS) - 1;
 	}
 	else
 	{
-		iOurRoundDamage = ((pInterceptor->currInterceptionProbability() - evasionProbability()) * GC.getDefineINT("MAX_INTERCEPTION_DAMAGE")) / 100;
-		iTheirRoundDamage = (currInterceptionProbability() * GC.getDefineINT("MAX_INTERCEPTION_DAMAGE")) / 500;
+		iOurRoundDamage = ((pInterceptor->currInterceptionProbability() - evasionProbability()) * GC.getCachedINT(GD_MAX_INTERCEPTION_DAMAGE)) / 100;
+		iTheirRoundDamage = (currInterceptionProbability() * GC.getCachedINT(GD_MAX_INTERCEPTION_DAMAGE)) / 500;
 		if (getDomainType() == DOMAIN_AIR)
 		{
-			iTheirRoundDamage = std::max(GC.getDefineINT("MIN_INTERCEPTION_DAMAGE"), iTheirRoundDamage);
+			iTheirRoundDamage = std::max(GC.getCachedINT(GD_MIN_INTERCEPTION_DAMAGE), iTheirRoundDamage);
 		}
 
-		iMaxRounds = GC.getDefineINT("INTERCEPTION_MAX_ROUNDS");
+		iMaxRounds = GC.getCachedINT(GD_INTERCEPTION_MAX_ROUNDS);
 	}
 
 	int iTheirDamage = 0;
@@ -1150,7 +1150,7 @@ void CvUnit::resolveAirCombat(CvUnit* pInterceptor, CvPlot* pPlot, CvAirMissionD
 		{
 			int iExperience = std::max(1, attackXPValue());
 			iExperience = (iExperience * iOurStrength) / std::max(1, iTheirStrength);
-			iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT"));
+			iExperience = range(iExperience, GC.getCachedINT(GD_MIN_EXPERIENCE_PER_COMBAT), GC.getCachedINT(GD_MAX_EXPERIENCE_PER_COMBAT));
 			// MOD - START - Advanced Experience Limits
 			//pInterceptor->changeExperience(iExperience, maxXPValue(), true, pPlot->getOwnerINLINE() == pInterceptor->getOwnerINLINE(), !isBarbarian());
 			pInterceptor->changeExperience(iExperience, maxXPValue(pInterceptor), true, pPlot->getOwnerINLINE() == pInterceptor->getOwnerINLINE(), !isBarbarian());
@@ -1161,7 +1161,7 @@ void CvUnit::resolveAirCombat(CvUnit* pInterceptor, CvPlot* pPlot, CvAirMissionD
 	{
 		int iExperience = pInterceptor->defenseXPValue();
 		iExperience = (iExperience * iTheirStrength) / std::max(1, iOurStrength);
-		iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT"));
+		iExperience = range(iExperience, GC.getCachedINT(GD_MIN_EXPERIENCE_PER_COMBAT), GC.getCachedINT(GD_MAX_EXPERIENCE_PER_COMBAT));
 		// MOD - START - Advanced Experience Limits
 		//changeExperience(iExperience, pInterceptor->maxXPValue(), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pInterceptor->isBarbarian());
 		changeExperience(iExperience, pInterceptor->maxXPValue(this), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pInterceptor->isBarbarian());
@@ -1173,7 +1173,7 @@ void CvUnit::resolveAirCombat(CvUnit* pInterceptor, CvPlot* pPlot, CvAirMissionD
 		{
 			// MOD - START - Advanced Experience Limits
 			//pInterceptor->changeExperience(GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"), maxXPValue(), true, pPlot->getOwnerINLINE() == pInterceptor->getOwnerINLINE(), !isBarbarian());
-			pInterceptor->changeExperience(GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"), maxXPValue(pInterceptor), true, pPlot->getOwnerINLINE() == pInterceptor->getOwnerINLINE(), !isBarbarian());
+			pInterceptor->changeExperience(GC.getCachedINT(GD_EXPERIENCE_FROM_WITHDRAWL), maxXPValue(pInterceptor), true, pPlot->getOwnerINLINE() == pInterceptor->getOwnerINLINE(), !isBarbarian());
 			// MOD - END - Advanced Experience Limits
 		}
 	}
@@ -1181,7 +1181,7 @@ void CvUnit::resolveAirCombat(CvUnit* pInterceptor, CvPlot* pPlot, CvAirMissionD
 	{
 		// MOD - START - Advanced Experience Limits
 		//changeExperience(GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"), pInterceptor->maxXPValue(), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pInterceptor->isBarbarian());
-		changeExperience(GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"), pInterceptor->maxXPValue(this), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pInterceptor->isBarbarian());
+		changeExperience(GC.getCachedINT(GD_EXPERIENCE_FROM_WITHDRAWL), pInterceptor->maxXPValue(this), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pInterceptor->isBarbarian());
 		// MOD - END - Advanced Experience Limits
 	}
 
@@ -1404,7 +1404,7 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, bool bVisible)
 	m_iAttackOdds = -1;
 	int iLoggedOdds = getCombatOdds(this, pDefender);
 	// iLoggedOdds += (1000 - iLoggedOdds)*withdrawalProbability()/100;
-	if ((GC.getDefineINT("SHOW_ODDS_IN_COMBAT_MESSAGES") == 1) && (isHuman() || pDefender->isHuman()))
+	if ((GC.getCachedINT(GD_SHOW_ODDS_IN_COMBAT_MESSAGES) == 1) && (isHuman() || pDefender->isHuman()))
 	{
 		m_iAttackOdds = iLoggedOdds;
 	}
@@ -1472,7 +1472,7 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, bool bVisible)
 					// MOD - START - Great Generals From Barbarian Combat
 					// MOD - START - Advanced Experience Limits
 					//changeExperience(GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"), pDefender->maxXPValue(), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pDefender->isBarbarian());
-					changeExperience(GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"), pDefender->maxXPValue(this), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pDefender->isAnimal());
+					changeExperience(GC.getCachedINT(GD_EXPERIENCE_FROM_WITHDRAWL), pDefender->maxXPValue(this), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pDefender->isAnimal());
 					// MOD - END - Advanced Experience Limits
 					// MOD - START - Great Generals From Barbarian Combat
 					combat_log.push_back(0); // K-Mod
@@ -1576,7 +1576,7 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, bool bVisible)
 					iDamage = combatLimit() - pDefender->getDamage();
 					// MOD - START - Advanced Experience Limits
 					//changeExperience(GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"), pDefender->maxXPValue(), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pDefender->isBarbarian());
-					changeExperience(GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"), pDefender->maxXPValue(this), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pDefender->isBarbarian());
+					changeExperience(GC.getCachedINT(GD_EXPERIENCE_FROM_WITHDRAWL), pDefender->maxXPValue(this), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pDefender->isBarbarian());
 					// MOD - END - Advanced Experience Limits
 				} // </advc.001l>
 
@@ -1629,7 +1629,7 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, bool bVisible)
 			{
 				int iExperience = defenseXPValue();
 				iExperience = ((iExperience * iAttackerStrength) / iDefenderStrength);
-				iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT"));
+				iExperience = range(iExperience, GC.getCachedINT(GD_MIN_EXPERIENCE_PER_COMBAT), GC.getCachedINT(GD_MAX_EXPERIENCE_PER_COMBAT));
 				// MOD - START - Great Generals From Barbarian Combat
 				// MOD - START - Advanced Experience Limits
 				//pDefender->changeExperience(iExperience, maxXPValue(), true, pPlot->getOwnerINLINE() == pDefender->getOwnerINLINE(), !isBarbarian());
@@ -1643,7 +1643,7 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, bool bVisible)
 
 				int iExperience = pDefender->attackXPValue();
 				iExperience = ((iExperience * iDefenderStrength) / iAttackerStrength);
-				iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT"));
+				iExperience = range(iExperience, GC.getCachedINT(GD_MIN_EXPERIENCE_PER_COMBAT), GC.getCachedINT(GD_MAX_EXPERIENCE_PER_COMBAT));
 				// MOD - START - Great Generals From Barbarian Combat
 				// MOD - START - Advanced Experience Limits
 				//changeExperience(iExperience, pDefender->maxXPValue(), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pDefender->isBarbarian());
@@ -1898,8 +1898,8 @@ void CvUnit::updateCombat(bool bQuick)
 		NotifyEntity(MISSION_DAMAGE);
 		pDefender->NotifyEntity(MISSION_DAMAGE);
 
-		bool const bOdds = ((GC.getDefineINT("SHOW_ODDS_IN_COMBAT_MESSAGES") == 1) && m_iAttackOdds >= 0 && pDefender->canDefend());
-		bool const bAllOdds = ((GC.getDefineINT("SHOW_ALL_ODDS_IN_COMBAT_MESSAGES") == 1) && m_iAttackOdds >= 0 && pDefender->canDefend());
+		bool const bOdds = ((GC.getCachedINT(GD_SHOW_ODDS_IN_COMBAT_MESSAGES) == 1) && m_iAttackOdds >= 0 && pDefender->canDefend());
+		bool const bAllOdds = ((GC.getCachedINT(GD_SHOW_ALL_ODDS_IN_COMBAT_MESSAGES) == 1) && m_iAttackOdds >= 0 && pDefender->canDefend());
 		CvWString szOdds;
 		if (bOdds || bAllOdds)
 		{
@@ -1928,10 +1928,10 @@ void CvUnit::updateCombat(bool bQuick)
 
 			if (!m_pUnitInfo->isHiddenNationality() && !pDefender->getUnitInfo().isHiddenNationality())
 			{
-				GET_TEAM(getTeam()).changeWarWeariness(pDefender->getTeam(), *pPlot, GC.getDefineINT("WW_UNIT_KILLED_ATTACKING"));
-				GET_TEAM(pDefender->getTeam()).changeWarWeariness(getTeam(), *pPlot, GC.getDefineINT("WW_KILLED_UNIT_DEFENDING"));
-				GET_TEAM(pDefender->getTeam()).AI_changeWarSuccess(getTeam(), GC.getDefineINT("WAR_SUCCESS_DEFENDING"));
-				GET_TEAM(pDefender->getTeam()).AI_changeWarSuccessFromBattles(getTeam(), GC.getDefineINT("WAR_SUCCESS_DEFENDING"));
+				GET_TEAM(getTeam()).changeWarWeariness(pDefender->getTeam(), *pPlot, GC.getCachedINT(GD_WW_UNIT_KILLED_ATTACKING));
+				GET_TEAM(pDefender->getTeam()).changeWarWeariness(getTeam(), *pPlot, GC.getCachedINT(GD_WW_KILLED_UNIT_DEFENDING));
+				GET_TEAM(pDefender->getTeam()).AI_changeWarSuccess(getTeam(), GC.getCachedINT(GD_WAR_SUCCESS_DEFENDING));
+				GET_TEAM(pDefender->getTeam()).AI_changeWarSuccessFromBattles(getTeam(), GC.getCachedINT(GD_WAR_SUCCESS_DEFENDING));
 			}
 
 			if (bAllOdds)
@@ -1973,10 +1973,10 @@ void CvUnit::updateCombat(bool bQuick)
 
 			if (!m_pUnitInfo->isHiddenNationality() && !pDefender->getUnitInfo().isHiddenNationality())
 			{
-				GET_TEAM(pDefender->getTeam()).changeWarWeariness(getTeam(), *pPlot, GC.getDefineINT("WW_UNIT_KILLED_DEFENDING"));
-				GET_TEAM(getTeam()).changeWarWeariness(pDefender->getTeam(), *pPlot, GC.getDefineINT("WW_KILLED_UNIT_ATTACKING"));
-				GET_TEAM(getTeam()).AI_changeWarSuccess(pDefender->getTeam(), GC.getDefineINT("WAR_SUCCESS_ATTACKING"));
-				GET_TEAM(getTeam()).AI_changeWarSuccessFromBattles(pDefender->getTeam(), GC.getDefineINT("WAR_SUCCESS_ATTACKING"));
+				GET_TEAM(pDefender->getTeam()).changeWarWeariness(getTeam(), *pPlot, GC.getCachedINT(GD_WW_UNIT_KILLED_DEFENDING));
+				GET_TEAM(getTeam()).changeWarWeariness(pDefender->getTeam(), *pPlot, GC.getCachedINT(GD_WW_KILLED_UNIT_ATTACKING));
+				GET_TEAM(getTeam()).AI_changeWarSuccess(pDefender->getTeam(), GC.getCachedINT(GD_WAR_SUCCESS_ATTACKING));
+				GET_TEAM(getTeam()).AI_changeWarSuccessFromBattles(pDefender->getTeam(), GC.getCachedINT(GD_WAR_SUCCESS_ATTACKING));
 			}
 
 			if (bAllOdds)
@@ -4364,7 +4364,7 @@ bool CvUnit::canUnload() const
 			}
 			else
 			{
-				if (iNumAirUnits >= GC.getDefineINT("CITY_AIR_UNIT_CAPACITY"))
+				if (iNumAirUnits >= GC.getCachedINT(GD_CITY_AIR_UNIT_CAPACITY))
 				{
 					return false;
 				}
@@ -4600,7 +4600,7 @@ int CvUnit::healRate(const CvPlot* pPlot, bool bLocation, bool bUnits) const
 	{
 		if (pPlot->isCity(true, getTeam()))
 		{
-			iTotalHeal += GC.getDefineINT("CITY_HEAL_RATE") + (GET_TEAM(getTeam()).isFriendlyTerritory(pPlot->getTeam()) ? getExtraFriendlyHeal() : getExtraNeutralHeal());
+			iTotalHeal += GC.getCachedINT(GD_CITY_HEAL_RATE) + (GET_TEAM(getTeam()).isFriendlyTerritory(pPlot->getTeam()) ? getExtraFriendlyHeal() : getExtraNeutralHeal());
 			if (pCity && !pCity->isOccupation())
 			{
 				iTotalHeal += pCity->getHealRate();
@@ -4622,16 +4622,16 @@ int CvUnit::healRate(const CvPlot* pPlot, bool bLocation, bool bUnits) const
 			{
 				if (isEnemy(pPlot->getTeam(), pPlot))
 				{
-					iTotalHeal += (GC.getDefineINT("ENEMY_HEAL_RATE") + getExtraEnemyHeal());
+					iTotalHeal += (GC.getCachedINT(GD_ENEMY_HEAL_RATE) + getExtraEnemyHeal());
 				}
 				else
 				{
-					iTotalHeal += (GC.getDefineINT("NEUTRAL_HEAL_RATE") + getExtraNeutralHeal());
+					iTotalHeal += (GC.getCachedINT(GD_NEUTRAL_HEAL_RATE) + getExtraNeutralHeal());
 				}
 			}
 			else
 			{
-				iTotalHeal += (GC.getDefineINT("FRIENDLY_HEAL_RATE") + getExtraFriendlyHeal());
+				iTotalHeal += (GC.getCachedINT(GD_FRIENDLY_HEAL_RATE) + getExtraFriendlyHeal());
 			}
 		}
 	}
@@ -5062,10 +5062,10 @@ bool CvUnit::nuke(int iX, int iY)
 	{
 		if (abTeamsAffected[iI])
 		{
-			GET_TEAM((TeamTypes)iI).changeWarWeariness(getTeam(), 100 * GC.getDefineINT("WW_HIT_BY_NUKE"));
-			GET_TEAM(getTeam()).changeWarWeariness(((TeamTypes)iI), 100 * GC.getDefineINT("WW_ATTACKED_WITH_NUKE"));
-			GET_TEAM(getTeam()).AI_changeWarSuccess(((TeamTypes)iI), GC.getDefineINT("WAR_SUCCESS_NUKE"));
-			GET_TEAM(getTeam()).AI_changeWarSuccessFromBattles(((TeamTypes)iI), GC.getDefineINT("WAR_SUCCESS_NUKE"));
+			GET_TEAM((TeamTypes)iI).changeWarWeariness(getTeam(), 100 * GC.getCachedINT(GD_WW_HIT_BY_NUKE));
+			GET_TEAM(getTeam()).changeWarWeariness(((TeamTypes)iI), 100 * GC.getCachedINT(GD_WW_ATTACKED_WITH_NUKE));
+			GET_TEAM(getTeam()).AI_changeWarSuccess(((TeamTypes)iI), GC.getCachedINT(GD_WAR_SUCCESS_NUKE));
+			GET_TEAM(getTeam()).AI_changeWarSuccessFromBattles(((TeamTypes)iI), GC.getCachedINT(GD_WAR_SUCCESS_NUKE));
 		}
 	}
 
@@ -5505,7 +5505,7 @@ bool CvUnit::airBomb(int iX, int iY)
 		if(GC.getGameINLINE().isExperienceGainByAttackingCities())
 		{
 			int iExperience = (int)((attackXPValue()*((float)pCity->getDefenseModifier(false)/100))/1.25);
-			iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT"));
+			iExperience = range(iExperience, GC.getCachedINT(GD_MIN_EXPERIENCE_PER_COMBAT), GC.getCachedINT(GD_MAX_EXPERIENCE_PER_COMBAT));
 			changeExperience(iExperience, maxXPValue(), false, pPlot->getOwnerINLINE() == getOwnerINLINE(), !isBarbarian());
 		}
 		// < Air Combat Experience End   >
@@ -5532,7 +5532,7 @@ bool CvUnit::airBomb(int iX, int iY)
 				{
 					int iExperience = std::max(1, attackXPValue());
 					iExperience = (GC.getImprovementInfo(pPlot->getImprovementType()).getAirBombDefense()/iExperience)/2;
-					iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT"));
+					iExperience = range(iExperience, GC.getCachedINT(GD_MIN_EXPERIENCE_PER_COMBAT), GC.getCachedINT(GD_MAX_EXPERIENCE_PER_COMBAT));
 					changeExperience(iExperience, maxXPValue(), false, pPlot->getOwnerINLINE() == getOwnerINLINE(), !isBarbarian());
 				}
 				// < Air Combat Experience End   >
@@ -5567,7 +5567,7 @@ bool CvUnit::airBomb(int iX, int iY)
 					{
 						int iExperience = std::max(1, attackXPValue());
 						iExperience = (GC.getRouteInfo(pPlot->getRouteType()).getAirBombDefense()/iExperience)/2;
-						iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT"));
+						iExperience = range(iExperience, GC.getCachedINT(GD_MIN_EXPERIENCE_PER_COMBAT), GC.getCachedINT(GD_MAX_EXPERIENCE_PER_COMBAT));
 						changeExperience(iExperience, maxXPValue(), false, pPlot->getOwnerINLINE() == getOwnerINLINE(), !isBarbarian());
 					}
 
@@ -6006,7 +6006,7 @@ bool CvUnit::plunder()
 
 void CvUnit::updatePlunder(int iChange, bool bUpdatePlotGroups)
 {
-	int iBlockadeRange = GC.getDefineINT("SHIP_BLOCKADE_RANGE");
+	int iBlockadeRange = GC.getCachedINT(GD_SHIP_BLOCKADE_RANGE);
 
 	bool bOldTradeNet;
 	bool bChanged = false;
@@ -6091,7 +6091,7 @@ void CvUnit::updatePlunder(int iChange, bool bUpdatePlotGroups)
 
 int CvUnit::sabotageCost(const CvPlot* pPlot) const
 {
-	return GC.getDefineINT("BASE_SPY_SABOTAGE_COST");
+	return GC.getCachedINT(GD_BASE_SPY_SABOTAGE_COST);
 }
 
 
@@ -6278,7 +6278,7 @@ int CvUnit::destroyCost(const CvPlot* pPlot) const
 		bLimited = isLimitedProject(pCity->getProductionProject());
 	}
 
-	return (GC.getDefineINT("BASE_SPY_DESTROY_COST") + (pCity->getProduction() * ((bLimited) ? GC.getDefineINT("SPY_DESTROY_COST_MULTIPLIER_LIMITED") : GC.getDefineINT("SPY_DESTROY_COST_MULTIPLIER"))));
+	return (GC.getCachedINT(GD_BASE_SPY_DESTROY_COST) + (pCity->getProduction() * ((bLimited) ? GC.getCachedINT(GD_SPY_DESTROY_COST_MULTIPLIER_LIMITED) : GC.getCachedINT(GD_SPY_DESTROY_COST_MULTIPLIER))));
 }
 
 
@@ -6441,7 +6441,7 @@ int CvUnit::stealPlansCost(const CvPlot* pPlot) const
 		return 0;
 	}
 
-	return (GC.getDefineINT("BASE_SPY_STEAL_PLANS_COST") + ((GET_TEAM(pCity->getTeam()).getTotalLand() + GET_TEAM(pCity->getTeam()).getTotalPopulation()) * GC.getDefineINT("SPY_STEAL_PLANS_COST_MULTIPLIER")));
+	return (GC.getCachedINT(GD_BASE_SPY_STEAL_PLANS_COST) + ((GET_TEAM(pCity->getTeam()).getTotalLand() + GET_TEAM(pCity->getTeam()).getTotalPopulation()) * GC.getCachedINT(GD_SPY_STEAL_PLANS_COST_MULTIPLIER)));
 }
 
 
@@ -6784,7 +6784,7 @@ bool CvUnit::spread(ReligionTypes eReligion)
 			/*
 			// K-Mod. Instead of simply failing, give some chance of removing one of the existing religions.
 			std::vector<std::pair<int, ReligionTypes> > rankedReligions;
-			int iRandomWeight = GC.getDefineINT("RELIGION_INFLUENCE_RANDOM_WEIGHT");
+			int iRandomWeight = GC.getCachedINT(GD_RELIGION_INFLUENCE_RANDOM_WEIGHT);
 			for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
 			{
 				if (pCity->isHasReligion((ReligionTypes)iI) || iI == eReligion)
@@ -6823,7 +6823,7 @@ bool CvUnit::spread(ReligionTypes eReligion)
 		{
 			if (iI != eReligion && pCity->isHasReligion((ReligionTypes)iI))
 			{
-				pCity->dentReligionDevotion((ReligionTypes)iI, iPressure * GC.getDefineINT("RELIGION_ATTEMPT_DENT_PERCENT") / 100);
+				pCity->dentReligionDevotion((ReligionTypes)iI, iPressure * GC.getCachedINT(GD_RELIGION_ATTEMPT_DENT_PERCENT) / 100);
 			}
 		}
 		// MOD - END - RI - Religion Rework
@@ -7049,7 +7049,7 @@ int CvUnit::getRemoveReligionZeal() const
 	ReligionTypes eOwn = (ReligionTypes)m_pUnitInfo->getPrereqReligion();
 	if (eOwn == NO_RELIGION)
 	{
-		return GC.getDefineINT("RELIGION_ZEAL_BASELINE");
+		return GC.getCachedINT(GD_RELIGION_ZEAL_BASELINE);
 	}
 	if (eOwn == GET_PLAYER(getOwnerINLINE()).getStateReligion())
 	{
@@ -7060,7 +7060,7 @@ int CvUnit::getRemoveReligionZeal() const
 
 int CvUnit::getRemoveReligionStrength() const
 {
-	return getRemoveReligionZeal() * GC.getDefineINT("RELIGION_INQUISITOR_ZEAL_PERCENT") / 100;
+	return getRemoveReligionZeal() * GC.getCachedINT(GD_RELIGION_INQUISITOR_ZEAL_PERCENT) / 100;
 }
 
 // strength / (strength + the target religion's Devotion in the city)
@@ -7215,7 +7215,7 @@ bool CvUnit::removeReligion(ReligionTypes eReligion)
 			}
 
 			szBuffer = gDLL->getText("TXT_KEY_MISC_REMOVED_RELIGION", getNameKey(), GC.getReligionInfo(eReligion).getChar(), pCity->getNameKey());
-			gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_NOSPREAD", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE());
+			gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getCachedINT(GD_EVENT_MESSAGE_TIME), szBuffer, "AS2D_NOSPREAD", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE());
 
 			for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
 			{
@@ -7231,9 +7231,9 @@ bool CvUnit::removeReligion(ReligionTypes eReligion)
 		else
 		{
 			szBuffer = gDLL->getText("TXT_KEY_MISC_FAILED_TO_REMOVE_RELIGION", getNameKey(), GC.getReligionInfo(eReligion).getChar(), pCity->getNameKey());
-			gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_NOSPREAD", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE());
+			gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getCachedINT(GD_EVENT_MESSAGE_TIME), szBuffer, "AS2D_NOSPREAD", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE());
 
-			pCity->dentReligionDevotion(eReligion, iStrength * GC.getDefineINT("RELIGION_ATTEMPT_DENT_PERCENT") / 100);
+			pCity->dentReligionDevotion(eReligion, iStrength * GC.getCachedINT(GD_RELIGION_ATTEMPT_DENT_PERCENT) / 100);
 		}
 	}
 
@@ -7274,7 +7274,7 @@ bool CvUnit::canCanonAction(const CvPlot* pPlot, bool bTheology, bool bTestVisib
 		const CvReligionInfo& kReligion = GC.getReligionInfo(eReligion);
 		int iLowered = bTheology ? kReligion.getBaseDevotion() + GC.getGameINLINE().getReligionCanonDevotionChange(eReligion)
 			: kReligion.getBaseZeal() + GC.getGameINLINE().getReligionCanonZealChange(eReligion);
-		if (iLowered - GC.getDefineINT("RELIGION_PROPHET_CANON_LOSS") < GC.getDefineINT("RELIGION_CANON_MIN"))
+		if (iLowered - GC.getCachedINT(GD_RELIGION_PROPHET_CANON_LOSS) < GC.getCachedINT(GD_RELIGION_CANON_MIN))
 		{
 			return false;
 		}
@@ -7291,8 +7291,8 @@ bool CvUnit::canonAction(bool bTheology)
 
 	CvGame& kGame = GC.getGameINLINE();
 	ReligionTypes eReligion = GET_PLAYER(getOwnerINLINE()).getStateReligion();
-	int iGain = GC.getDefineINT("RELIGION_PROPHET_CANON_GAIN");
-	int iLoss = GC.getDefineINT("RELIGION_PROPHET_CANON_LOSS");
+	int iGain = GC.getCachedINT(GD_RELIGION_PROPHET_CANON_GAIN);
+	int iLoss = GC.getCachedINT(GD_RELIGION_PROPHET_CANON_LOSS);
 	int iOldZeal = kGame.getReligionCanonZeal(eReligion);
 	int iOldDevotion = kGame.getReligionCanonDevotion(eReligion);
 	kGame.changeReligionCanonZealChange(eReligion, bTheology ? iGain : -iLoss);
@@ -7372,7 +7372,7 @@ bool CvUnit::canRallyFaithful(const CvPlot* pPlot, bool bTestVisible) const
 	}
 	if (!bTestVisible)
 	{
-		int iCap = GC.getDefineINT("RELIGION_RALLY_PERCENT");
+		int iCap = GC.getCachedINT(GD_RELIGION_RALLY_PERCENT);
 		if (pCity->getReligionZealChange(eReligion) >= iCap && pCity->getReligionDevotionChange(eReligion) >= iCap)
 		{
 			return false; // already rallied
@@ -7390,7 +7390,7 @@ bool CvUnit::rallyFaithful()
 
 	CvCity* pCity = plot()->getPlotCity();
 	ReligionTypes eReligion = getRallyReligion();
-	int iCap = GC.getDefineINT("RELIGION_RALLY_PERCENT");
+	int iCap = GC.getCachedINT(GD_RELIGION_RALLY_PERCENT);
 	pCity->changeReligionZealChange(eReligion, std::max(0, iCap - pCity->getReligionZealChange(eReligion)));
 	pCity->changeReligionDevotionChange(eReligion, std::max(0, iCap - pCity->getReligionDevotionChange(eReligion)));
 	pCity->updateReligionHappiness();
@@ -7504,7 +7504,7 @@ int CvUnit::spreadCorporationCost(CorporationTypes eCorporation, CvCity* pCity) 
 	{
 		if (getTeam() != pCity->getTeam() && !GET_TEAM(pCity->getTeam()).isVassal(getTeam()))
 		{
-			iCost *= GC.getDefineINT("CORPORATION_FOREIGN_SPREAD_COST_PERCENT");
+			iCost *= GC.getCachedINT(GD_CORPORATION_FOREIGN_SPREAD_COST_PERCENT);
 			iCost /= 100;
 		}
 
@@ -7739,8 +7739,8 @@ int CvUnit::getDiscoverResearch(TechTypes eTech) const
 	int iEstimateEndTurn = GC.getGameINLINE().getEstimateEndTurn();
 	if (iEstimateEndTurn > 0)
 	{
-		int iStartPercent = GC.getDefineINT("GP_BULB_SCALE_START_PERCENT");
-		int iMaxMultiplier = GC.getDefineINT("GP_BULB_SCALE_MAX_MULTIPLIER");
+		int iStartPercent = GC.getCachedINT(GD_GP_BULB_SCALE_START_PERCENT);
+		int iMaxMultiplier = GC.getCachedINT(GD_GP_BULB_SCALE_MAX_MULTIPLIER);
 		int iElapsedPercent = GC.getGameINLINE().getGameTurn() * 100 / iEstimateEndTurn;
 		iElapsedPercent = std::min(iElapsedPercent, 100);
 		if (iElapsedPercent > iStartPercent)
@@ -8076,7 +8076,7 @@ bool CvUnit::greatWork()
 *** apply culture in one hit. We don't need fake 'free city culture' anymore.
 **/
 		/* original bts code
-		int iNumTurnsApplied = (GC.getDefineINT("GREAT_WORKS_CULTURE_TURNS") * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getUnitGreatWorkPercent()) / 100;
+		int iNumTurnsApplied = (GC.getCachedINT(GD_GREAT_WORKS_CULTURE_TURNS) * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getUnitGreatWorkPercent()) / 100;
 
 		for (int i = 0; i < iNumTurnsApplied; ++i)
 		{
@@ -8278,7 +8278,7 @@ bool CvUnit::espionage(EspionageMissionTypes eMission, int iData)
 				NotifyEntity(MISSION_ESPIONAGE);
 			}
 
-			if (!testSpyIntercepted(eTargetPlayer, true, GC.getDefineINT("ESPIONAGE_SPY_MISSION_ESCAPE_MOD"))) // K-Mod
+			if (!testSpyIntercepted(eTargetPlayer, true, GC.getCachedINT(GD_ESPIONAGE_SPY_MISSION_ESCAPE_MOD))) // K-Mod
 			{
 				setFortifyTurns(0);
 				setMadeAttack(true);
@@ -8347,7 +8347,7 @@ bool CvUnit::testSpyIntercepted(PlayerTypes eTargetPlayer, bool bMission, int iM
 	CvWString szBuffer = gDLL->getText(szFormatReveal.GetCString(), GET_PLAYER(getOwnerINLINE()).getCivilizationAdjectiveKey(), getNameKey(), kTargetPlayer.getCivilizationAdjectiveKey(), szCityName.GetCString());
 	gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);
 
-	if (GC.getGameINLINE().getSorenRandNum(100, "Spy Reveal identity") < GC.getDefineINT("ESPIONAGE_SPY_REVEAL_IDENTITY_PERCENT"))
+	if (GC.getGameINLINE().getSorenRandNum(100, "Spy Reveal identity") < GC.getCachedINT(GD_ESPIONAGE_SPY_REVEAL_IDENTITY_PERCENT))
 	{
 		if (!isEnemy(kTargetPlayer.getTeam()))
 		{
@@ -8382,7 +8382,7 @@ int CvUnit::getSpyInterceptPercent(TeamTypes eTargetTeam, bool bMission) const /
 	/* original bts code
 	int iTargetPoints = GET_TEAM(eTargetTeam).getEspionagePointsEver();
 	int iOurPoints = GET_TEAM(getTeam()).getEspionagePointsEver();
-	iSuccess += (GC.getDefineINT("ESPIONAGE_INTERCEPT_SPENDING_MAX") * iTargetPoints) / std::max(1, iTargetPoints + iOurPoints); */
+	iSuccess += (GC.getCachedINT(GD_ESPIONAGE_INTERCEPT_SPENDING_MAX) * iTargetPoints) / std::max(1, iTargetPoints + iOurPoints); */
 	// K-Mod. Scale based on the teams' population.
 	{
 		const CvTeam& kTeam = GET_TEAM(getTeam());
@@ -8391,25 +8391,25 @@ int CvUnit::getSpyInterceptPercent(TeamTypes eTargetTeam, bool bMission) const /
 		int iPopScale = 5 * GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getTargetNumCities();
 		int iTargetPoints = 10 * kTargetTeam.getEspionagePointsEver() / std::max(1, iPopScale + kTargetTeam.getTotalPopulation(false));
 		int iOurPoints = 10 * kTeam.getEspionagePointsEver() / std::max(1, iPopScale + kTeam.getTotalPopulation(false));
-		iSuccess += GC.getDefineINT("ESPIONAGE_INTERCEPT_SPENDING_MAX") * iTargetPoints / std::max(1, iTargetPoints + iOurPoints);
+		iSuccess += GC.getCachedINT(GD_ESPIONAGE_INTERCEPT_SPENDING_MAX) * iTargetPoints / std::max(1, iTargetPoints + iOurPoints);
 	}
 	// K-Mod end
 
 	if (plot()->isEspionageCounterSpy(eTargetTeam))
 	{
-		iSuccess += GC.getDefineINT("ESPIONAGE_INTERCEPT_COUNTERSPY");
+		iSuccess += GC.getCachedINT(GD_ESPIONAGE_INTERCEPT_COUNTERSPY);
 	}
 
 	if (GET_TEAM(eTargetTeam).getCounterespionageModAgainstTeam(getTeam()) > 0)
 	{
-		iSuccess += GC.getDefineINT("ESPIONAGE_INTERCEPT_COUNTERESPIONAGE_MISSION");
+		iSuccess += GC.getCachedINT(GD_ESPIONAGE_INTERCEPT_COUNTERESPIONAGE_MISSION);
 	}
 
 	// K-Mod. I've added the following condition for the recent mission bonus, to make spies less likely to be caught while exploring during peace time.
 	if (bMission || atWar(getTeam(), eTargetTeam) || GET_TEAM(eTargetTeam).getCounterespionageModAgainstTeam(getTeam()) > 0 || plot()->isEspionageCounterSpy(eTargetTeam)) // K-Mod
 	{
 		if (0 == getFortifyTurns() || plot()->plotCount(PUF_isSpy, -1, -1, NO_PLAYER, getTeam()) > 1)
-			iSuccess += GC.getDefineINT("ESPIONAGE_INTERCEPT_RECENT_MISSION");
+			iSuccess += GC.getCachedINT(GD_ESPIONAGE_INTERCEPT_RECENT_MISSION);
 	}
 
 	return std::min(100, std::max(0, iSuccess));
@@ -8536,7 +8536,7 @@ bool CvUnit::build(BuildTypes eBuild)
 	// finishing the last turn of a build with a regular worker.
 	if (!isDelayedDeath() && isSlave())
 	{
-		int iDecay = GC.getDefineINT("SLAVE_WELFARE_WORK_DECAY");
+		int iDecay = GC.getCachedINT(GD_SLAVE_WELFARE_WORK_DECAY);
 		if (iDecay <= 0)
 		{
 			iDecay = 10; // safety fallback if the define is missing
@@ -8840,7 +8840,7 @@ int CvUnit::getStackExperienceToGive(int iNumUnits) const
 {
 	//return (m_pUnitInfo->getLeaderExperience() * (100 + std::min(50, (iNumUnits - 1) * GC.getDefineINT("WARLORD_EXTRA_EXPERIENCE_PER_UNIT_PERCENT")))) / 100;
 	// K-Mod, +50% is too low as a maximum.
-	return (m_pUnitInfo->getLeaderExperience() * (100 + std::min(GC.getDefineINT("WARLORD_MAXIMUM_EXTRA_EXPERIENCE_PERCENT"), (iNumUnits - 1) * GC.getDefineINT("WARLORD_EXTRA_EXPERIENCE_PER_UNIT_PERCENT")))) / 100;
+	return (m_pUnitInfo->getLeaderExperience() * (100 + std::min(GC.getCachedINT(GD_WARLORD_MAXIMUM_EXTRA_EXPERIENCE_PERCENT), (iNumUnits - 1) * GC.getCachedINT(GD_WARLORD_EXTRA_EXPERIENCE_PER_UNIT_PERCENT)))) / 100;
 }
 
 int CvUnit::upgradePrice(UnitTypes eUnit) const
@@ -8867,14 +8867,14 @@ int CvUnit::upgradePrice(UnitTypes eUnit) const
 		return 0;
 	}
 
-	iPrice = (std::max(0, (GET_PLAYER(getOwnerINLINE()).getProductionNeeded(eUnit) - GET_PLAYER(getOwnerINLINE()).getProductionNeeded(getUnitType()))) * GC.getDefineINT("UNIT_UPGRADE_COST_PER_PRODUCTION"));
+	iPrice = (std::max(0, (GET_PLAYER(getOwnerINLINE()).getProductionNeeded(eUnit) - GET_PLAYER(getOwnerINLINE()).getProductionNeeded(getUnitType()))) * GC.getCachedINT(GD_UNIT_UPGRADE_COST_PER_PRODUCTION));
 	
 	if (!(GC.getGameINLINE().isOption(GAMEOPTION_NO_UNIT_COST_SCALING)))
 	{
 		iPrice /= 2;
 	}
 
-	iPrice += GC.getDefineINT("BASE_UNIT_UPGRADE_COST");
+	iPrice += GC.getCachedINT(GD_BASE_UNIT_UPGRADE_COST);
 
 	if (!isHuman() && !isBarbarian())
 	{
@@ -9251,9 +9251,9 @@ CvUnit* CvUnit::upgrade(UnitTypes eUnit) // K-Mod: this now returns the new unit
 
 	if (pUpgradeUnit->getLeaderUnitType() == NO_UNIT)
 	{
-		if (pUpgradeUnit->getExperience() > GC.getDefineINT("MAX_EXPERIENCE_AFTER_UPGRADE"))
+		if (pUpgradeUnit->getExperience() > GC.getCachedINT(GD_MAX_EXPERIENCE_AFTER_UPGRADE))
 		{
-			pUpgradeUnit->setExperience(GC.getDefineINT("MAX_EXPERIENCE_AFTER_UPGRADE"));
+			pUpgradeUnit->setExperience(GC.getCachedINT(GD_MAX_EXPERIENCE_AFTER_UPGRADE));
 		}
 	}
 
@@ -10606,7 +10606,7 @@ int CvUnit::airCombatDamage(const CvUnit* pDefender) const
 
 	iStrengthFactor = ((iOurStrength + iTheirStrength + 1) / 2);
 
-	iDamage = std::max(1, ((GC.getDefineINT("AIR_COMBAT_DAMAGE") * (iOurStrength + iStrengthFactor)) / (iTheirStrength + iStrengthFactor)));
+	iDamage = std::max(1, ((GC.getCachedINT(GD_AIR_COMBAT_DAMAGE) * (iOurStrength + iStrengthFactor)) / (iTheirStrength + iStrengthFactor)));
 
 	pCity = pPlot->getPlotCity();
 
@@ -10636,7 +10636,7 @@ int CvUnit::rangeCombatDamage(const CvUnit* pDefender) const
 
 	iStrengthFactor = ((iOurStrength + iTheirStrength + 1) / 2);
 
-	iDamage = std::max(1, ((GC.getDefineINT("RANGE_COMBAT_DAMAGE") * (iOurStrength + iStrengthFactor)) / (iTheirStrength + iStrengthFactor)));
+	iDamage = std::max(1, ((GC.getCachedINT(GD_RANGE_COMBAT_DAMAGE) * (iOurStrength + iStrengthFactor)) / (iTheirStrength + iStrengthFactor)));
 
 	return iDamage;
 }
@@ -10856,14 +10856,14 @@ int CvUnit::maxXPValue(const CvUnit* pAttacker) const
 
 	if (isAnimal())
 	{
-		iMaxValue = std::min(iMaxValue, GC.getDefineINT("ANIMAL_MAX_XP_VALUE"));
+		iMaxValue = std::min(iMaxValue, GC.getCachedINT(GD_ANIMAL_MAX_XP_VALUE));
 	}
 
 	if (isBarbarian())
 	{
 		// MOD - START - Advanced Experience Limits
 		//iMaxValue = std::min(iMaxValue, GC.getDefineINT("BARBARIAN_MAX_XP_VALUE"));
-		int iBarbarianMaxXpValue = GC.getDefineINT("BARBARIAN_MAX_XP_VALUE");
+		int iBarbarianMaxXpValue = GC.getCachedINT(GD_BARBARIAN_MAX_XP_VALUE);
 		if (pAttacker != NULL)
 		{
 			iBarbarianMaxXpValue += pAttacker->getExtraBarbarianMaxXPValue();
@@ -11041,7 +11041,7 @@ int CvUnit::withdrawalProbability() const
 	// MOD - START - Capped Withdrawal Probability
 	//return std::max(0, (m_pUnitInfo->getWithdrawalProbability() + getExtraWithdrawal()));
 	// TODO: Store the real and capped versions so that we don't have to look up the define every time this gets called.
-	return std::min(std::max(0, (m_pUnitInfo->getWithdrawalProbability() + getExtraWithdrawal())), GC.getDefineINT("MAX_WITHDRAWAL_PROBABILITY"));
+	return std::min(std::max(0, (m_pUnitInfo->getWithdrawalProbability() + getExtraWithdrawal())), GC.getCachedINT(GD_MAX_WITHDRAWAL_PROBABILITY));
 	// MOD - END - Capped Withdrawal Probability
 }
 
@@ -11682,10 +11682,10 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 							{
 								if (!m_pUnitInfo->isHiddenNationality() && !pLoopUnit->getUnitInfo().isHiddenNationality())
 								{
-									GET_TEAM(pLoopUnit->getTeam()).changeWarWeariness(getTeam(), *pNewPlot, GC.getDefineINT("WW_UNIT_CAPTURED"));
-									GET_TEAM(getTeam()).changeWarWeariness(pLoopUnit->getTeam(), *pNewPlot, GC.getDefineINT("WW_CAPTURED_UNIT"));
-									GET_TEAM(getTeam()).AI_changeWarSuccess(pLoopUnit->getTeam(), GC.getDefineINT("WAR_SUCCESS_UNIT_CAPTURING"));
-									GET_TEAM(getTeam()).AI_changeWarSuccessFromBattles(pLoopUnit->getTeam(), GC.getDefineINT("WAR_SUCCESS_UNIT_CAPTURING"));
+									GET_TEAM(pLoopUnit->getTeam()).changeWarWeariness(getTeam(), *pNewPlot, GC.getCachedINT(GD_WW_UNIT_CAPTURED));
+									GET_TEAM(getTeam()).changeWarWeariness(pLoopUnit->getTeam(), *pNewPlot, GC.getCachedINT(GD_WW_CAPTURED_UNIT));
+									GET_TEAM(getTeam()).AI_changeWarSuccess(pLoopUnit->getTeam(), GC.getCachedINT(GD_WAR_SUCCESS_UNIT_CAPTURING));
+									GET_TEAM(getTeam()).AI_changeWarSuccessFromBattles(pLoopUnit->getTeam(), GC.getCachedINT(GD_WAR_SUCCESS_UNIT_CAPTURING));
 								}
 
 								if (!isNoCapture())
@@ -11827,14 +11827,14 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 		{
 			if (isEnemy(pNewCity->getTeam()) && !canCoexistWithEnemyUnit(pNewCity->getTeam()) && canFight())
 			{
-				GET_TEAM(getTeam()).changeWarWeariness(pNewCity->getTeam(), *pNewPlot, GC.getDefineINT("WW_CAPTURED_CITY"));
+				GET_TEAM(getTeam()).changeWarWeariness(pNewCity->getTeam(), *pNewPlot, GC.getCachedINT(GD_WW_CAPTURED_CITY));
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                      06/14/09                                jdog5000      */
 /*                                                                                              */
 /* General AI                                                                                   */
 /************************************************************************************************/
 /* original bts code
-				GET_TEAM(getTeam()).AI_changeWarSuccess(pNewCity->getTeam(), GC.getDefineINT("WAR_SUCCESS_CITY_CAPTURING"));
+				GET_TEAM(getTeam()).AI_changeWarSuccess(pNewCity->getTeam(), GC.getCachedINT(GD_WAR_SUCCESS_CITY_CAPTURING));
 */
 				// Double war success if capturing capital city, always a significant blow to enemy
 				// pNewCity still points to old city here, hasn't been acquired yet
@@ -12178,7 +12178,7 @@ void CvUnit::setReconPlot(CvPlot* pNewValue)
 	{
 		if (pOldPlot != NULL)
 		{
-			pOldPlot->changeAdjacentSight(getTeam(), GC.getDefineINT("RECON_VISIBILITY_RANGE"), false, this, true);
+			pOldPlot->changeAdjacentSight(getTeam(), GC.getCachedINT(GD_RECON_VISIBILITY_RANGE), false, this, true);
 			pOldPlot->changeReconCount(-1); // changeAdjacentSight() tests for getReconCount()
 		}
 
@@ -12193,7 +12193,7 @@ void CvUnit::setReconPlot(CvPlot* pNewValue)
 			m_iReconY = pNewValue->getY_INLINE();
 
 			pNewValue->changeReconCount(1); // changeAdjacentSight() tests for getReconCount()
-			pNewValue->changeAdjacentSight(getTeam(), GC.getDefineINT("RECON_VISIBILITY_RANGE"), true, this, true);
+			pNewValue->changeAdjacentSight(getTeam(), GC.getCachedINT(GD_RECON_VISIBILITY_RANGE), true, this, true);
 		}
 	}
 }
@@ -12503,7 +12503,7 @@ int CvUnit::getFortifyTurns() const
 
 void CvUnit::setFortifyTurns(int iNewValue)
 {
-	iNewValue = range(iNewValue, 0, GC.getDefineINT("MAX_FORTIFY_TURNS"));
+	iNewValue = range(iNewValue, 0, GC.getCachedINT(GD_MAX_FORTIFY_TURNS));
 
 	if (iNewValue != getFortifyTurns())
 	{
@@ -13301,7 +13301,7 @@ void CvUnit::collectBlockadeGold()
 		return;
 	}
 
-	int iBlockadeRange = GC.getDefineINT("SHIP_BLOCKADE_RANGE");
+	int iBlockadeRange = GC.getCachedINT(GD_SHIP_BLOCKADE_RANGE);
 
 	for (int i = -iBlockadeRange; i <= iBlockadeRange; ++i)
 	{
@@ -13491,7 +13491,7 @@ void CvUnit::setCombatUnit(CvUnit* pCombatUnit, bool bAttacking)
 				&& !m_pUnitInfo->isIgnoreBuildingDefense()
 				&& pCombatUnit->plot()->getPlotCity() 
 				&& pCombatUnit->plot()->getPlotCity()->getBuildingDefense() > 0 
-				&& cityAttackModifier() >= GC.getDefineINT("MIN_CITY_ATTACK_MODIFIER_FOR_SIEGE_TOWER")) */
+				&& cityAttackModifier() >= GC.getCachedINT(GD_MIN_CITY_ATTACK_MODIFIER_FOR_SIEGE_TOWER)) */
 			if (showSeigeTower(pCombatUnit)) // K-Mod
 			{
 				CvDLLEntity::SetSiegeTower(true);
@@ -13545,7 +13545,7 @@ bool CvUnit::showSeigeTower(CvUnit* pDefender) const
 		&& !m_pUnitInfo->isIgnoreBuildingDefense()
 		&& pDefender->plot()->getPlotCity()
 		&& pDefender->plot()->getPlotCity()->getBuildingDefense() > 0
-		&& cityAttackModifier() >= GC.getDefineINT("MIN_CITY_ATTACK_MODIFIER_FOR_SIEGE_TOWER");
+		&& cityAttackModifier() >= GC.getCachedINT(GD_MIN_CITY_ATTACK_MODIFIER_FOR_SIEGE_TOWER);
 }
 // K-Mod end
 
@@ -13989,14 +13989,14 @@ bool CvUnit::isPromotionValid(PromotionTypes ePromotion) const
 	// TODO: Return false if the promotion offers no other benefit,
 	// but exclude temporary benefits from the calculation
 	/*
-	if (promotionInfo.getWithdrawalChange() + m_pUnitInfo->getWithdrawalProbability() + getExtraWithdrawal() > GC.getDefineINT("MAX_WITHDRAWAL_PROBABILITY"))
+	if (promotionInfo.getWithdrawalChange() + m_pUnitInfo->getWithdrawalProbability() + getExtraWithdrawal() > GC.getCachedINT(GD_MAX_WITHDRAWAL_PROBABILITY))
 	{
 		return false;
 	}
 	*/
 	// MOD - END - Capped Withdrawal Probability
 
-	if (promotionInfo.getInterceptChange() + maxInterceptionProbability() > GC.getDefineINT("MAX_INTERCEPTION_PROBABILITY"))
+	if (promotionInfo.getInterceptChange() + maxInterceptionProbability() > GC.getCachedINT(GD_MAX_INTERCEPTION_PROBABILITY))
 	{
 		return false;
 	}
@@ -14006,7 +14006,7 @@ bool CvUnit::isPromotionValid(PromotionTypes ePromotion) const
 		return false;
 	}	
 
-	if (promotionInfo.getEvasionChange() + evasionProbability() > GC.getDefineINT("MAX_EVASION_PROBABILITY"))
+	if (promotionInfo.getEvasionChange() + evasionProbability() > GC.getCachedINT(GD_MAX_EVASION_PROBABILITY))
 	{
 		return false;
 	}
@@ -15419,7 +15419,7 @@ bool CvUnit::airStrike(CvPlot* pPlot)
 		int iOurStrength = (DOMAIN_AIR == getDomainType() ? airCurrCombatStr(pDefender) : currCombatStr(NULL, NULL));
 		iExperience = pDefender->defenseXPValue();
 		iExperience = (iExperience * iTheirStrength) / std::max(1, iOurStrength);
-		iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT"));
+		iExperience = range(iExperience, GC.getCachedINT(GD_MIN_EXPERIENCE_PER_COMBAT), GC.getCachedINT(GD_MAX_EXPERIENCE_PER_COMBAT));
 
 		if(!pDefender->isDead())
 		{
@@ -15590,7 +15590,7 @@ bool CvUnit::rangeStrike(int iX, int iY)
 	FAssert(pDefender->canDefend(NULL, true));
 	// MOD - END - RI - Strike Targets Must Defend
 
-	if (GC.getDefineINT("RANGED_ATTACKS_USE_MOVES") == 0)
+	if (GC.getCachedINT(GD_RANGED_ATTACKS_USE_MOVES) == 0)
 	{
 		setMadeAttack(true);
 	}
@@ -15636,7 +15636,7 @@ bool CvUnit::rangeStrike(int iX, int iY)
 	// MOD - START - Advanced Experience Limits
 	// Note: Ranged attacks provide the same amount of experience as a withdrawl
 	// Ranged XP does NOT grant Great General points (too easy to farm), so bUpdateGlobal = false
-	changeExperience(GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"), pDefender->maxXPValue(this), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), false);
+	changeExperience(GC.getCachedINT(GD_EXPERIENCE_FROM_WITHDRAWL), pDefender->maxXPValue(this), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), false);
 	// MOD - END - Advanced Experience Limits
 	// MOD - END - Ranged Combat Experience
 
@@ -15690,7 +15690,7 @@ int CvUnit::planBattle(CvBattleDefinition& kBattle, const std::vector<int>& comb
 	// int iFirstStrikeRounds = kBattle.getFirstStrikes(BATTLE_UNIT_ATTACKER) + kBattle.getFirstStrikes(BATTLE_UNIT_DEFENDER);
 	bool bRanged = true;
 
-	const static int iStandardNumRounds = GC.getDefineINT("STANDARD_BATTLE_ANIMATION_ROUNDS", 6);
+	const static int iStandardNumRounds = GC.getCachedINT(GD_STANDARD_BATTLE_ANIMATION_ROUNDS);
 
 	int iTotalBattleRounds = (iStandardNumRounds * (int)combat_log.size() * GC.getCOMBAT_DAMAGE() + GC.getMAX_HIT_POINTS()) / (2*GC.getMAX_HIT_POINTS());
 
@@ -16329,7 +16329,7 @@ void CvUnit::cheat(bool bCtrl, bool bAlt, bool bShift)
 
 float CvUnit::getHealthBarModifier() const
 {
-	return (GC.getDefineFLOAT("HEALTH_BAR_WIDTH") / (GC.getGameINLINE().getBestLandUnitCombat() * 2));
+	return (GC.getCachedFLOAT(GD_HEALTH_BAR_WIDTH) / (GC.getGameINLINE().getBestLandUnitCombat() * 2));
 }
 
 void CvUnit::getLayerAnimationPaths(std::vector<AnimationPathTypes>& aAnimationPaths) const
@@ -16751,7 +16751,7 @@ void CvUnit::changeWelfare(int iChange)
 {
 	if (iChange != 0)
 	{
-		int iMax = GC.getDefineINT("SLAVE_WELFARE_START");
+		int iMax = GC.getCachedINT(GD_SLAVE_WELFARE_START);
 		if (iMax <= 0)
 		{
 			iMax = 100; // safety fallback if the define is missing
@@ -16775,7 +16775,7 @@ bool CvUnit::sleepForEspionage()
 		return false;
 	}
 	
-	if (getFortifyTurns() == GC.getDefineINT("MAX_FORTIFY_TURNS"))
+	if (getFortifyTurns() == GC.getCachedINT(GD_MAX_FORTIFY_TURNS))
 	{
 		return false;
 	}

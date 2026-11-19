@@ -370,7 +370,7 @@ void CvGame::updateColoredPlots()
 
 		if (pHeadSelectedUnit->isBlockading())
 		{
-			int iBlockadeRange = GC.getDefineINT("SHIP_BLOCKADE_RANGE");
+			int iBlockadeRange = GC.getCachedINT(GD_SHIP_BLOCKADE_RANGE);
 
 			for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; ++iPlayer)
 			{
@@ -2840,7 +2840,7 @@ int CvGame::getSoundtrackSpace() const
 
 bool CvGame::isSoundtrackOverride(CvString& strSoundtrack) const
 {
-	if (GC.getDefineINT("VICTORY_SOUNDTRACK_AVAILABLE") != 0)
+	if (GC.getCachedINT(GD_VICTORY_SOUNDTRACK_AVAILABLE) != 0)
 	{
 		if (getGameState() == GAMESTATE_EXTENDED || getGameState() == GAMESTATE_OVER)
 		{
@@ -3069,7 +3069,7 @@ void CvGame::handleCityScreenPlotPicked(CvCity* pCity, CvPlot* pPlot, bool bAlt,
 		{
 			CvMessageControl::getInstance().sendDoTask(pCity->getID(), TASK_CHANGE_WORKING_PLOT, iIndex, -1, false, bAlt, bShift, bCtrl);
 		}
-		else if (GC.getDefineINT("CITY_SCREEN_CLICK_WILL_EXIT"))
+		else if (GC.getCachedINT(GD_CITY_SCREEN_CLICK_WILL_EXIT))
 		{
 			gDLL->getInterfaceIFace()->clearSelectedCities();
 		}

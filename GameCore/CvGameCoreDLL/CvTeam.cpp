@@ -726,8 +726,8 @@ void CvTeam::addTeam(TeamTypes eTeam)
 	{
 		// cf. CvTeam::getResearchCost
 		int iCostMultiplier = 100;
-		iCostMultiplier *= 100 + GC.getDefineINT("TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER") * (getNumMembers() - 1); // new
-		iCostMultiplier /= 100 + GC.getDefineINT("TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER") * (iOriginalTeamSize - 1); // old
+		iCostMultiplier *= 100 + GC.getCachedINT(GD_TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER) * (getNumMembers() - 1); // new
+		iCostMultiplier /= 100 + GC.getCachedINT(GD_TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER) * (iOriginalTeamSize - 1); // old
 
 		FAssert(iCostMultiplier >= 100);
 
@@ -1232,7 +1232,7 @@ void CvTeam::doTurn()
 						//changeResearchProgress(((TechTypes)iI), ((getResearchCost((TechTypes)iI) * ((GC.getDefineINT("BARBARIAN_FREE_TECH_PERCENT") * iCount) / iPossibleCount)) / 100), getLeaderID());
 						// K-Mod. Adjust research rate for game-speed & start-era - but _not_ world-size. And fix the rounding error.
 						int iBaseCost = getResearchCost(i, false) * GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getResearchPercent() / 100;
-						changeResearchProgress(i, std::max(1, iBaseCost * GC.getDefineINT("BARBARIAN_FREE_TECH_PERCENT") * iCount / (100 * iPossibleCount)), kBarbPlayer.getID());
+						changeResearchProgress(i, std::max(1, iBaseCost * GC.getCachedINT(GD_BARBARIAN_FREE_TECH_PERCENT) * iCount / (100 * iPossibleCount)), kBarbPlayer.getID());
 						// K-Mod end
 					}
 				}
@@ -1772,7 +1772,7 @@ void CvTeam::declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan, 
 	// trust with everyone who knows them, and is marked as aggressive on top.
 	if (bPrimaryDoW && isHuman() && !GET_TEAM(eTeam).isBarbarian() && !GET_TEAM(eTeam).isMinorCiv())
 	{
-		CvTeamAI::AI_witnessHumanAggression(getID(), eTeam, GC.getDefineINT("HUMAN_REPUTATION_DOW_PENALTY"), true, "declared war");
+		CvTeamAI::AI_witnessHumanAggression(getID(), eTeam, GC.getCachedINT(GD_HUMAN_REPUTATION_DOW_PENALTY), true, "declared war");
 	}
 	// MOD - END - RI - Human Reputation
 
@@ -2780,25 +2780,25 @@ bool CvTeam::canVassalRevolt(TeamTypes eMaster) const
 
 	if (isVassal(eMaster))
 	{
-		if (100 * getTotalLand(false) < GC.getDefineINT("VASSAL_REVOLT_OWN_LOSSES_FACTOR") * getVassalPower())
+		if (100 * getTotalLand(false) < GC.getCachedINT(GD_VASSAL_REVOLT_OWN_LOSSES_FACTOR) * getVassalPower())
 		{
 			return true;
 		}
 
-		if (100 * kMaster.getTotalLand() < GC.getDefineINT("VASSAL_REVOLT_MASTER_LOSSES_FACTOR") * getMasterPower())
+		if (100 * kMaster.getTotalLand() < GC.getCachedINT(GD_VASSAL_REVOLT_MASTER_LOSSES_FACTOR) * getMasterPower())
 		{
 			return true;
 		}
 	}
 
-	if (GC.getDefineINT("FREE_VASSAL_LAND_PERCENT") < 0 || 
-		100 * getTotalLand(false) < kMaster.getTotalLand(false) * GC.getDefineINT("FREE_VASSAL_LAND_PERCENT"))
+	if (GC.getCachedINT(GD_FREE_VASSAL_LAND_PERCENT) < 0 || 
+		100 * getTotalLand(false) < kMaster.getTotalLand(false) * GC.getCachedINT(GD_FREE_VASSAL_LAND_PERCENT))
 	{
 		return false;
 	}
 
-	if (GC.getDefineINT("FREE_VASSAL_POPULATION_PERCENT") < 0 || 
-		100 * getTotalPopulation(false) < kMaster.getTotalPopulation(false) * GC.getDefineINT("FREE_VASSAL_POPULATION_PERCENT"))
+	if (GC.getCachedINT(GD_FREE_VASSAL_POPULATION_PERCENT) < 0 || 
+		100 * getTotalPopulation(false) < kMaster.getTotalPopulation(false) * GC.getCachedINT(GD_FREE_VASSAL_POPULATION_PERCENT))
 	{
 		return false;
 	}
@@ -3248,7 +3248,7 @@ int CvTeam::getResearchCost(TechTypes eTech, bool bGlobalModifiers, bool bTeamSi
 	// MOD - START - RI - Barbarian per-city research weight
 	// Barbarian cities count only partially towards the per-city research cost, so a large
 	// barbarian "New World" is held back, but less severely.
-	const int iCityWeightPercent = isBarbarian() ? GC.getDefineINT("BARBARIAN_PER_CITY_RESEARCH_COST_PERCENT") : 100;
+	const int iCityWeightPercent = isBarbarian() ? GC.getCachedINT(GD_BARBARIAN_PER_CITY_RESEARCH_COST_PERCENT) : 100;
 	// MOD - END - RI - Barbarian per-city research weight
 
 	// MOD - START - Per City Research Cost
@@ -3289,7 +3289,7 @@ int CvTeam::getResearchCost(TechTypes eTech, bool bGlobalModifiers, bool bTeamSi
 
 	if (bTeamSizeModifiers) // K-Mod
 	{
-		iCost *= std::max(0, ((GC.getDefineINT("TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER") * (getNumMembers() - 1)) + 100));
+		iCost *= std::max(0, ((GC.getCachedINT(GD_TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER) * (getNumMembers() - 1)) + 100));
 		iCost /= 100;
 	}
 
@@ -3477,7 +3477,7 @@ HandicapTypes CvTeam::getHandicapType() const
 	}
 	else
 	{
-		return ((HandicapTypes)(GC.getDefineINT("STANDARD_HANDICAP")));
+		return ((HandicapTypes)(GC.getCachedINT(GD_STANDARD_HANDICAP)));
 	}
 }
 
@@ -4010,7 +4010,7 @@ void CvTeam::changeVassalCommitmentCounter(int iChange)
 // since game speed never changes mid-game.
 int CvTeam::getVassalCommitmentInitial() const
 {
-	int iTurns = GC.getDefineINT("VASSAL_COMMITMENT_TURNS");
+	int iTurns = GC.getCachedINT(GD_VASSAL_COMMITMENT_TURNS);
 	if (iTurns <= 0)
 	{
 		return 0;
@@ -6645,7 +6645,7 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 							continue;
 						}
 						// MOD - START - RI - Distant discovery wording
-						if (stepDistance(pLoopPlot, pCity->plot()) > GC.getDefineINT("DISCOVERED_BONUS_NEAR_DISTANCE"))
+						if (stepDistance(pLoopPlot, pCity->plot()) > GC.getCachedINT(GD_DISCOVERED_BONUS_NEAR_DISTANCE))
 						{
 							szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DISCOVERED_BONUS_DISTANT", GC.getBonusInfo(eBonus).getTextKeyWide());
 						}
@@ -7562,11 +7562,11 @@ void CvTeam::doWarWeariness()
 	{
 		if (getWarWeariness((TeamTypes)iI) > 0)
 		{
-			changeWarWeariness(((TeamTypes)iI), 100 * GC.getDefineINT("WW_DECAY_RATE"));
+			changeWarWeariness(((TeamTypes)iI), 100 * GC.getCachedINT(GD_WW_DECAY_RATE));
 
 			if (!(GET_TEAM((TeamTypes)iI).isAlive()) || !isAtWar((TeamTypes)iI) || GC.getGameINLINE().isOption(GAMEOPTION_ALWAYS_WAR) || GC.getGameINLINE().isOption(GAMEOPTION_NO_CHANGING_WAR_PEACE))
 			{
-				setWarWeariness(((TeamTypes)iI), ((getWarWeariness((TeamTypes)iI) * GC.getDefineINT("WW_DECAY_PEACE_PERCENT")) / 100));
+				setWarWeariness(((TeamTypes)iI), ((getWarWeariness((TeamTypes)iI) * GC.getCachedINT(GD_WW_DECAY_PEACE_PERCENT)) / 100));
 			}
 		}
 	}
@@ -7701,9 +7701,9 @@ void CvTeam::testCircumnavigated()
 	//if (GC.getGameINLINE().getElapsedGameTurns() > 0)
 	if (GC.getGameINLINE().getElapsedGameTurns() > 1) // K-Mod (due to changes in when CvTeam::doTurn is called)
 	{
-		if (GC.getDefineINT("CIRCUMNAVIGATE_FREE_MOVES") != 0)
+		if (GC.getCachedINT(GD_CIRCUMNAVIGATE_FREE_MOVES) != 0)
 		{
-			changeExtraMoves(DOMAIN_SEA, GC.getDefineINT("CIRCUMNAVIGATE_FREE_MOVES"));
+			changeExtraMoves(DOMAIN_SEA, GC.getCachedINT(GD_CIRCUMNAVIGATE_FREE_MOVES));
 
 			for (int iI = 0; iI < MAX_PLAYERS; iI++)
 			{
@@ -7711,7 +7711,7 @@ void CvTeam::testCircumnavigated()
 				{
 					if (getID() == GET_PLAYER((PlayerTypes)iI).getTeam())
 					{
-						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_CIRC_GLOBE", GC.getDefineINT("CIRCUMNAVIGATE_FREE_MOVES"));
+						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_CIRC_GLOBE", GC.getCachedINT(GD_CIRCUMNAVIGATE_FREE_MOVES));
 					}
 					else if (isHasMet(GET_PLAYER((PlayerTypes)iI).getTeam()))
 					{
@@ -7863,7 +7863,12 @@ void CvTeam::processTech(TechTypes eTech, int iChange)
 			}
 			// MOD - END - Building Discontinuation
 			
-			if (kLoopBuilding.isBonusConverter())
+			// MOD - START - RI - Consumer Resource Trade
+			// Only buildings that produce a resource make their inputs industrial (never traded away). A building that
+			// only consumes (Elephant Stable, Siege Workshop, power plants) raises the input's trade value instead.
+			//if (kLoopBuilding.isBonusConverter())
+			if (kLoopBuilding.isBonusConverter() && kLoopBuilding.getNumProducedBonuses() > 0)
+			// MOD - END - RI - Consumer Resource Trade
 			{
 				bool bEnablesIndustrial = false;
 				bool bObsoletesIndustrial = false;

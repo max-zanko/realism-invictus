@@ -327,8 +327,8 @@
 	<!-- MOD - START - Wonder production cost modifier -->
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WONDER_PRODUCTION_MODIFIER</Tag>
-		<English>[ICON_BULLET]%D1%% production cost for World Wonders</English>
-		<German>[ICON_BULLET]%D1%% Produktionskosten f&#252;r Weltwunder</German>
+		<English>[ICON_BULLET]%D1%% production of World Wonders</English>
+		<German>[ICON_BULLET]%D1%% Produktion von Weltwundern</German>
 	</TEXT>
 	<!-- MOD - END - Wonder production cost modifier -->
 	<TEXT>

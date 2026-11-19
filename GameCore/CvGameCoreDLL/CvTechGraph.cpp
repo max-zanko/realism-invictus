@@ -708,9 +708,9 @@ void CvTechGraphPanel::update(CivilizationTypes eCivilization, PlayerTypes ePlay
 	{
 		if (kTech.getAllSpecialistCommerce(iCommerce) != 0)
 		{
-			if (GC.getDefineINT("DEFAULT_SPECIALIST") != NO_SPECIALIST)
+			if (GC.getCachedINT(GD_DEFAULT_SPECIALIST) != NO_SPECIALIST)
 			{
-				const CvSpecialistInfo& kSpecialistInfo = GC.getSpecialistInfo((SpecialistTypes)GC.getDefineINT("DEFAULT_SPECIALIST"));
+				const CvSpecialistInfo& kSpecialistInfo = GC.getSpecialistInfo((SpecialistTypes)GC.getCachedINT(GD_DEFAULT_SPECIALIST));
 				m_aIcons.push_back(CvTechGraphIcon(kSpecialistInfo.getButton(), WIDGET_HELP_EXTRA_SPECIALIST_COMMERCE, m_eTech, iCommerce, false, false));
 			}
 		}
@@ -745,7 +745,7 @@ void CvTechGraphPanel::update(CivilizationTypes eCivilization, PlayerTypes ePlay
 		TerrainTypes eTerrain = (TerrainTypes) iTerrain;
 		if (kTech.isTerrainTrade(eTerrain) && (eTeam == NO_TEAM || !GET_TEAM(eTeam).isTerrainTrade(eTerrain)))
 		{	// advc.002d: distinct icon for ocean vs. coastal trade
-			const char* szWaterTradeArt = (iTerrain == GC.getDefineINT("DEEP_WATER_TERRAIN"))
+			const char* szWaterTradeArt = (iTerrain == GC.getCachedINT(GD_DEEP_WATER_TERRAIN))
 					? "INTERFACE_TECH_DEEPWATERTRADE" : "INTERFACE_TECH_WATERTRADE";
 			m_aIcons.push_back(CvTechGraphIcon(ARTFILEMGR.getInterfaceArtInfo(szWaterTradeArt)->getPath(), WIDGET_HELP_TERRAIN_TRADE, m_eTech, iTerrain, false, false));
 		}

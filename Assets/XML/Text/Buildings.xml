@@ -7501,6 +7501,10 @@
 		</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BONUS_ANY_SPECIALBUILDING</Tag>
+		<English>any %s1</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_SPECIALBUILDING_SCIENCE_ANCIENT_CLASSICAL</Tag>
 		<English>Great Work of Science (Ancient - Classical)</English>
 		<French>

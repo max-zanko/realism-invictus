@@ -22876,7 +22876,7 @@
 			<Strategy>TXT_KEY_BUILDING_ASKLEPIEION_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_ASKLEPIEION</ArtDefineTag>
-			<MovieDefineTag>NONE</MovieDefineTag>
+			<MovieDefineTag>ART_DEF_MOVIE_ASKLEPIEION</MovieDefineTag>
 			<PrereqAndTechs>
 				<TechType>TECH_SANITATION</TechType>
 			</PrereqAndTechs>

@@ -3387,8 +3387,8 @@ CvPlayerAI::CvFoundSettings::CvFoundSettings(const CvPlayerAI& kPlayer, bool bSt
 	// learns techs, so a civ that develops faster may reach for distant land sooner. Civic distance
 	// maintenance modifiers scale it. Humans (whose recommended sites stay as they were) and barbarians are exempt.
 	iKnownTechs = 0;
-	iGovDistanceRadius = GC.getDefineINT("AI_FOUND_GOV_DISTANCE_RADIUS");
-	iGovDistanceMaxPenalty = GC.getDefineINT("AI_FOUND_GOV_DISTANCE_MAX_PENALTY");
+	iGovDistanceRadius = GC.getCachedINT(GD_AI_FOUND_GOV_DISTANCE_RADIUS);
+	iGovDistanceMaxPenalty = GC.getCachedINT(GD_AI_FOUND_GOV_DISTANCE_MAX_PENALTY);
 	iGovDistancePenaltyPerTileTimes100 = 0;
 	if (!bStartingLoc && !kPlayer.isHuman() && !kPlayer.isBarbarian())
 	{
@@ -3399,8 +3399,8 @@ CvPlayerAI::CvFoundSettings::CvFoundSettings(const CvPlayerAI& kPlayer, bool bSt
 				iKnownTechs++;
 		}
 
-		const int iFadeStart = GC.getDefineINT("AI_FOUND_GOV_DISTANCE_FADE_START_TECHS");
-		const int iFadeEnd = GC.getDefineINT("AI_FOUND_GOV_DISTANCE_FADE_END_TECHS");
+		const int iFadeStart = GC.getCachedINT(GD_AI_FOUND_GOV_DISTANCE_FADE_START_TECHS);
+		const int iFadeEnd = GC.getCachedINT(GD_AI_FOUND_GOV_DISTANCE_FADE_END_TECHS);
 		int iFadePercent;
 		if (iKnownTechs <= iFadeStart)
 			iFadePercent = 100;
@@ -3409,7 +3409,7 @@ CvPlayerAI::CvFoundSettings::CvFoundSettings(const CvPlayerAI& kPlayer, bool bSt
 		else
 			iFadePercent = 100 * (iFadeEnd - iKnownTechs) / (iFadeEnd - iFadeStart);
 
-		iGovDistancePenaltyPerTileTimes100 = GC.getDefineINT("AI_FOUND_GOV_DISTANCE_PENALTY_PER_TILE") * iFadePercent
+		iGovDistancePenaltyPerTileTimes100 = GC.getCachedINT(GD_AI_FOUND_GOV_DISTANCE_PENALTY_PER_TILE) * iFadePercent
 			* std::max(0, 100 + kPlayer.getDistanceMaintenanceModifier()) / 100;
 
 		if (iGovDistancePenaltyPerTileTimes100 > 0)
@@ -4159,7 +4159,7 @@ short CvPlayerAI::AI_foundValue_bulk(int iX, int iY, const CvFoundSettings& kSet
 	if (pPlot->isFreshWater())
 	{
 		// iValue += 40; // K-Mod (commented this out, compensated by the river bonuses I added.)
-		iValue += (GC.getDefineINT("FRESH_WATER_HEALTH_CHANGE") * 50);
+		iValue += (GC.getCachedINT(GD_FRESH_WATER_HEALTH_CHANGE) * 50);
 	}
 
 	if (kSet.bStartingLoc)
@@ -5620,13 +5620,13 @@ int CvPlayerAI::AI_goldTarget(bool bUpgradeBudgetOnly, bool bStockVanilla) const
 			} */
 			if (!bStockVanilla)
 			{
-				iStockPile *= GC.getDefineINT("AI_GOLD_STOCKPILE_PERCENT");
+				iStockPile *= GC.getCachedINT(GD_AI_GOLD_STOCKPILE_PERCENT);
 				iStockPile /= 100;
 			}
 			if (AI_getFlavorValue(FLAVOR_GOLD) > 0)
 			{
 				// K-Mod's multiplier is (10 + flavour) / 8, i.e. a bonus of (2 + flavour) / 8; scale that bonus
-				const int iFlavorPercent = bStockVanilla ? 100 : GC.getDefineINT("AI_GOLD_FLAVOR_STOCKPILE_PERCENT");
+				const int iFlavorPercent = bStockVanilla ? 100 : GC.getCachedINT(GD_AI_GOLD_FLAVOR_STOCKPILE_PERCENT);
 				iStockPile += (iStockPile * (2 + AI_getFlavorValue(FLAVOR_GOLD)) * iFlavorPercent) / 800;
 			}
 			// MOD - END - RI - AI Gold Reserve
@@ -9528,7 +9528,7 @@ int CvPlayerAI::AI_getReligiousZealAttitude(PlayerTypes ePlayer) const
 		return 0;
 	}
 
-	int iGapForDouble = std::max(1, GC.getDefineINT("RELIGION_ZEAL_ATTITUDE_GAP_FOR_DOUBLE"));
+	int iGapForDouble = std::max(1, GC.getCachedINT(GD_RELIGION_ZEAL_ATTITUDE_GAP_FOR_DOUBLE));
 	int iGap = GET_PLAYER(ePlayer).getStateReligionProjectedZeal() - getStateReligionProjectedZeal();
 	iGap = std::max(0, std::min(iGapForDouble, iGap));
 	return iBase * iGap / iGapForDouble;
@@ -9617,7 +9617,7 @@ int CvPlayerAI::AI_getRivalDefensivePactAttitude(PlayerTypes ePlayer) const
 // the target is itself allied to one of MY non-allies (a rival bloc). 
 int CvPlayerAI::AI_getAllianceBlocAttitude(PlayerTypes ePlayer) const
 {
-	int iBase = GC.getDefineINT("ALLIANCE_BLOC_ATTITUDE_PENALTY");
+	int iBase = GC.getCachedINT(GD_ALLIANCE_BLOC_ATTITUDE_PENALTY);
 	if (iBase <= 0)
 	{
 		return 0;
@@ -9685,7 +9685,7 @@ int CvPlayerAI::AI_getAllianceBlocAttitude(PlayerTypes ePlayer) const
 		iPenalty *= 2;
 	}
 
-	int iMax = GC.getDefineINT("ALLIANCE_BLOC_ATTITUDE_MAX");
+	int iMax = GC.getCachedINT(GD_ALLIANCE_BLOC_ATTITUDE_MAX);
 	if (iMax > 0)
 	{
 		iPenalty = std::min(iPenalty, iMax);
@@ -10446,7 +10446,7 @@ PlayerVoteTypes CvPlayerAI::AI_diploVote(const VoteSelectionSubData& kVoteData, 
 				bool bWinningBig = false;
 				bool bThisPlayerWinning = false;
 
-				int iSuccessScale = GET_PLAYER(kVoteData.ePlayer).getNumMilitaryUnits() * GC.getDefineINT("WAR_SUCCESS_ATTACKING") / 5;
+				int iSuccessScale = GET_PLAYER(kVoteData.ePlayer).getNumMilitaryUnits() * GC.getCachedINT(GD_WAR_SUCCESS_ATTACKING) / 5;
 
 				bool bAggressiveAI = GC.getGameINLINE().isOption(GAMEOPTION_AGGRESSIVE_AI);
 				if (bAggressiveAI)
@@ -11322,7 +11322,7 @@ bool CvPlayerAI::AI_considerOffer(PlayerTypes ePlayer, const CLinkList<TradeData
 		// Asking for (or demanding) gifts is heavily nerfed now that AIs give gold of their own accord
 		if (bAskHelp)
 		{
-			iThreshold *= GC.getDefineINT("AI_ASK_HELP_THRESHOLD_PERCENT");
+			iThreshold *= GC.getCachedINT(GD_AI_ASK_HELP_THRESHOLD_PERCENT);
 			iThreshold /= 100;
 		}
 		// MOD - END - RI - AI Gold Gifts
@@ -12000,7 +12000,7 @@ int CvPlayerAI::AI_maxGoldTrade(PlayerTypes ePlayer) const
 
 		iMaxGold = std::min(iMaxGold, getGold());
 
-		iMaxGold -= (iMaxGold % GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER")); */
+		iMaxGold -= (iMaxGold % GC.getCachedINT(GD_DIPLOMACY_VALUE_REMAINDER)); */
 		// K-Mod. Similar, but with more personality, and with better handling of situations where the AI has lots of spare gold.
 		int iTradePercent = GC.getLeaderHeadInfo(getPersonalityType()).getMaxGoldTradePercent();
 		iMaxGold = getTotalPopulation();
@@ -12040,7 +12040,7 @@ int CvPlayerAI::AI_maxGoldTrade(PlayerTypes ePlayer) const
 
 		iMaxGold = range(iMaxGold, 0, getGold());
 
-		iMaxGold -= (iMaxGold % GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
+		iMaxGold -= (iMaxGold % GC.getCachedINT(GD_DIPLOMACY_VALUE_REMAINDER));
 		// K-Mod end
 	}
 
@@ -12082,8 +12082,8 @@ int CvPlayerAI::AI_maxGoldPerTurnTrade(PlayerTypes ePlayer) const
 // The margin rises with FLAVOR_GOLD, so gold-minded leaders commit more income to trade.
 int CvPlayerAI::AI_healthyGoldRate() const
 {
-	const int iBaseMargin = GC.getDefineINT("AI_HEALTHY_GOLD_MARGIN");
-	const int iMaxMargin = GC.getDefineINT("AI_HEALTHY_GOLD_MARGIN_MAX_FLAVOR");
+	const int iBaseMargin = GC.getCachedINT(GD_AI_HEALTHY_GOLD_MARGIN);
+	const int iMaxMargin = GC.getCachedINT(GD_AI_HEALTHY_GOLD_MARGIN_MAX_FLAVOR);
 	const int iFlavor = range(AI_getFlavorValue(FLAVOR_GOLD), 0, 10); // 0 for humans
 	const int iMargin = iBaseMargin + (iMaxMargin - iBaseMargin) * iFlavor / 10;
 	const int iGoldPercent = range(AI_estimateBreakEvenGoldPercent(false) + iMargin, 0, 100);
@@ -12152,9 +12152,72 @@ int CvPlayerAI::AI_bonusVal(BonusTypes eBonus, int iChange, bool bAssumeEnabled,
 		iValue += iMilitaryValue / 5; // MOD - RI - Present Use Bonus Trade
 		// MOD - END - RI - Military Bonus Value
 		iValue += AI_corporationBonusVal(eBonus);
+		// MOD - START - RI - Consumer Resource Trade
+		// Each copy of a consume-only input feeds one more building, so a needed extra copy is worth more than a fifth
+		if (bPresentUseOnly)
+		{
+			iValue += AI_bonusConsumerVal(eBonus, iChange);
+		}
+		// MOD - END - RI - Consumer Resource Trade
 	}
 	return iValue;
 }
+
+// MOD - START - RI - Consumer Resource Trade
+// Value of one copy more (iChange > 0) or less (iChange < 0) for buildings that consume eBonus and produce nothing.
+// A copy matters only when there is no spare: every available copy already feeds such a building. Losing one then
+// leaves a building short; gaining one allows another, if we could build it. Same units as AI_bonusVal.
+int CvPlayerAI::AI_bonusConsumerVal(BonusTypes eBonus, int iChange) const
+{
+	if (iChange == 0)
+	{
+		return 0;
+	}
+
+	const CvBonusInfo& kBonus = GC.getBonusInfo(eBonus);
+	const CvCivilizationInfo& kCivilization = GC.getCivilizationInfo(getCivilizationType());
+	const int iAvailable = getNumAvailableBonuses(eBonus);
+	const int iPerBuilding = GC.getCachedINT(GD_AI_BONUS_TRADE_CONSUMER_VALUE);
+	int iValue = 0;
+
+	for (int iRel = 0; iRel < kBonus.getNumRelatedBuildingClasses(); iRel++)
+	{
+		BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes)kBonus.getRelatedBuildingClasses(iRel);
+		BuildingTypes eLoopBuilding = (BuildingTypes)kCivilization.getCivilizationBuildings(eLoopBuildingClass);
+		if (eLoopBuilding == NO_BUILDING)
+		{
+			continue;
+		}
+
+		const CvBuildingInfo& kLoopBuilding = GC.getBuildingInfo(eLoopBuilding);
+		const int iConsumedIndex = kLoopBuilding.getConsumedBonusIndex(eBonus);
+		if (iConsumedIndex < 0 || kLoopBuilding.getNumProducedBonuses() > 0)
+		{
+			continue;
+		}
+
+		const int iInUse = getBuildingClassCount(eLoopBuildingClass) * kLoopBuilding.getConsumedBonusAmount(iConsumedIndex);
+		if (iAvailable > iInUse)
+		{
+			continue; // a spare copy already exists
+		}
+
+		if (iChange < 0)
+		{
+			if (iInUse > 0)
+			{
+				iValue += iPerBuilding;
+			}
+		}
+		else if (canConstruct(eLoopBuilding, false, /*bTestVisible=*/true))
+		{
+			iValue += iPerBuilding;
+		}
+	}
+
+	return iValue;
+}
+// MOD - END - RI - Consumer Resource Trade
 
 //Value sans corporation
 // (K-Mod note: very vague units. roughly 4x gold / turn / city.)
@@ -12220,8 +12283,8 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus) const
 			// MOD - START - RI - Military Bonus Value
 			int iMilitaryValue = 0;
 			std::vector<int> aiBestWithout(NUM_UNITAI_TYPES, -1); // per-UnitAI memo of AI_bestUnitAIValueWithoutBonus
-			const int iMaxLeapPercent = GC.getDefineINT("AI_BONUS_UNIT_LEAP_MAX_PERCENT");
-			const int iUnitValuePercent = GC.getDefineINT("AI_BONUS_UNIT_VALUE_PERCENT");
+			const int iMaxLeapPercent = GC.getCachedINT(GD_AI_BONUS_UNIT_LEAP_MAX_PERCENT);
+			const int iUnitValuePercent = GC.getCachedINT(GD_AI_BONUS_UNIT_VALUE_PERCENT);
 			// MOD - END - RI - Military Bonus Value
 
 			// MOD - START - Relation Caching
@@ -12451,7 +12514,7 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus) const
 			// Diminishing returns: the best unit a bonus enables counts in full, each further one a fixed percent of the one before.
 			// You cannot build them all at once, and the first unit matters far more than extra variety.
 			std::sort(aPresentUnits.begin(), aPresentUnits.end(), std::greater<std::pair<int, bool> >());
-			const int iUnitDiminishPercent = GC.getDefineINT("AI_BONUS_TRADE_UNIT_DIMINISH_PERCENT");
+			const int iUnitDiminishPercent = GC.getCachedINT(GD_AI_BONUS_TRADE_UNIT_DIMINISH_PERCENT);
 			int iUnitWeight = 100;
 			for (size_t iUnit = 0; iUnit < aPresentUnits.size() && iUnitWeight > 0; iUnit++)
 			{
@@ -12757,7 +12820,7 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus) const
 			m_aiBonusMilitaryValue[eBonus] = std::max(0, iMilitaryValue);
 			// MOD - END - RI - Military Bonus Value
 			// MOD - START - RI - Present Use Bonus Trade
-			m_aiBonusPresentValue[eBonus] = std::max(0, (iPresentValue + iPresentMilitary * GC.getDefineINT("AI_BONUS_MILITARY_WAR_PERCENT") / 100) / 10);
+			m_aiBonusPresentValue[eBonus] = std::max(0, (iPresentValue + iPresentMilitary * GC.getCachedINT(GD_AI_BONUS_MILITARY_WAR_PERCENT) / 100) / 10);
 			// MOD - END - RI - Present Use Bonus Trade
 		}
 		// MOD - START - RI - Military Bonus Value
@@ -12798,7 +12861,7 @@ int CvPlayerAI::AI_bonusMilitaryUrgencyPercent() const
 {
 	if (GET_TEAM(getTeam()).getAnyWarPlanCount(true) > 0)
 	{
-		return GC.getDefineINT("AI_BONUS_MILITARY_WAR_PERCENT");
+		return GC.getCachedINT(GD_AI_BONUS_MILITARY_WAR_PERCENT);
 	}
 	return 0;
 }
@@ -12907,7 +12970,7 @@ int CvPlayerAI::AI_bonusTradeVal(BonusTypes eBonus, PlayerTypes ePlayer, int iCh
 
 	// MOD - START - RI - Present Use Bonus Trade
 	// Resources are worth little to a civ that cannot yet do much with them: divide by the define minus our era, minimum 1
-	const int iEraDivisor = std::max(1, GC.getDefineINT("AI_BONUS_TRADE_EARLY_ERA_DIVISOR") - (int)getCurrentEra());
+	const int iEraDivisor = std::max(1, GC.getCachedINT(GD_AI_BONUS_TRADE_EARLY_ERA_DIVISOR) - (int)getCurrentEra());
 	// MOD - END - RI - Present Use Bonus Trade
 	iValue *= ((std::min(getNumCities(), GET_PLAYER(ePlayer).getNumCities()) + 3) * 25); // was * 30
 	iValue /= 100 * iEraDivisor; // MOD - RI - Present Use Bonus Trade
@@ -12989,8 +13052,12 @@ DenialTypes CvPlayerAI::AI_bonusTrade(BonusTypes eBonus, PlayerTypes ePlayer) co
 	
 	if (GET_PLAYER(ePlayer).getNumAvailableBonuses(eBonus) > 0 && GET_PLAYER(ePlayer).AI_corporationBonusVal(eBonus) <= 0)
 	{
-	// Fringe case where we can't use a bonus in a converter yet, but they can	
-		if (!bTheirIndustrial)
+	// Fringe case where we can't use a bonus in a converter yet, but they can
+		// MOD - START - RI - Consumer Resource Trade
+		// A further copy is also a gain when it feeds another consume-only building (no longer counted as industrial)
+		//if (!bTheirIndustrial)
+		if (!bTheirIndustrial && GET_PLAYER(ePlayer).AI_bonusConsumerVal(eBonus, 1) <= 0)
+		// MOD - END - RI - Consumer Resource Trade
 		{
 			return (GET_PLAYER(ePlayer).isHuman() ? DENIAL_JOKING : DENIAL_NO_GAIN);
 		}
@@ -13005,7 +13072,7 @@ DenialTypes CvPlayerAI::AI_bonusTrade(BonusTypes eBonus, PlayerTypes ePlayer) co
 	// MOD - START - RI - AdvCiv Resource Trade (advc.036)
 	// An AI does not take a resource it has no present use for (AI_bonusVal units, per city). Converter inputs are
 	// exempt: further copies allow further converters, which the value of an extra copy does not capture.
-	const int iMinValue = GC.getDefineINT("AI_BONUS_TRADE_MIN_VALUE");
+	const int iMinValue = GC.getCachedINT(GD_AI_BONUS_TRADE_MIN_VALUE);
 	const int iValueForThem = GET_PLAYER(ePlayer).AI_bonusVal(eBonus, 1, false, true);
 	const bool bNoGainForThem = (!GET_PLAYER(ePlayer).isHuman() && !bTheirIndustrial && iValueForThem < iMinValue);
 
@@ -13215,7 +13282,7 @@ bool CvPlayerAI::AI_isBonusExportRegretted(BonusTypes eBonus, PlayerTypes ePlaye
 	}
 
 	const int iValueForUs = AI_bonusVal(eBonus, 1, false, true);
-	if (iValueForUs < 2 * GC.getDefineINT("AI_BONUS_TRADE_MIN_VALUE"))
+	if (iValueForUs < 2 * GC.getCachedINT(GD_AI_BONUS_TRADE_MIN_VALUE))
 	{
 		return false;
 	}
@@ -13816,11 +13883,11 @@ int CvPlayerAI::AI_cityTradeVal(CvCity* pCity) const
 	}
 	// K-Mod end
 
-	iValue -= (iValue % GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
+	iValue -= (iValue % GC.getCachedINT(GD_DIPLOMACY_VALUE_REMAINDER));
 
 	if (isHuman())
 	{
-		return std::max(iValue, GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
+		return std::max(iValue, GC.getCachedINT(GD_DIPLOMACY_VALUE_REMAINDER));
 	}
 	else
 	{
@@ -13974,11 +14041,11 @@ int CvPlayerAI::AI_stopTradingTradeVal(TeamTypes eTradeTeam, PlayerTypes ePlayer
 		iValue /= 2;
 	}
 
-	iValue -= (iValue % GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
+	iValue -= (iValue % GC.getCachedINT(GD_DIPLOMACY_VALUE_REMAINDER));
 
 	if (isHuman())
 	{
-		return std::max(iValue, GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
+		return std::max(iValue, GC.getCachedINT(GD_DIPLOMACY_VALUE_REMAINDER));
 	}
 	else
 	{
@@ -14265,7 +14332,7 @@ int CvPlayerAI::AI_civicTradeVal(CivicTypes eCivic, PlayerTypes ePlayer) const
 				/*	f1rpo: AI_civicValue is at a scale of 1 commerce per turn.
 					ePlayer will have to run the new civic for longer than 2 turns ...
 					2*MIN_REVOLUTION_TURNS is consistent with code at the end of AI_doCivics. */
-				GC.getDefineINT("MIN_REVOLUTION_TURNS") *
+				GC.getCachedINT(GD_MIN_REVOLUTION_TURNS) *
 				(GET_PLAYER(ePlayer).AI_civicValue(eBestCivic)
 				- GET_PLAYER(ePlayer).AI_civicValue(eCivic)));
 	}
@@ -14275,11 +14342,11 @@ int CvPlayerAI::AI_civicTradeVal(CivicTypes eCivic, PlayerTypes ePlayer) const
 		iValue /= 2;
 	}
 
-	iValue -= (iValue % GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
+	iValue -= (iValue % GC.getCachedINT(GD_DIPLOMACY_VALUE_REMAINDER));
 
 	if (isHuman())
 	{
-		return std::max(iValue, GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
+		return std::max(iValue, GC.getCachedINT(GD_DIPLOMACY_VALUE_REMAINDER));
 	}
 	else
 	{
@@ -14365,11 +14432,11 @@ int CvPlayerAI::AI_religionTradeVal(ReligionTypes eReligion, PlayerTypes ePlayer
 		iValue /= 2;
 	}
 
-	iValue -= (iValue % GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
+	iValue -= (iValue % GC.getCachedINT(GD_DIPLOMACY_VALUE_REMAINDER));
 
 	if (isHuman())
 	{
-		return std::max(iValue, GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
+		return std::max(iValue, GC.getCachedINT(GD_DIPLOMACY_VALUE_REMAINDER));
 	}
 	else
 	{
@@ -16035,7 +16102,7 @@ int CvPlayerAI::AI_neededMissionaries(CvArea* pArea, ReligionTypes eReligion) co
     {
         iCount = std::max(iCount, (pArea->getCitiesPerPlayer(getID()) - pArea->countHasReligion(eReligion, getID())));
 		// MOD - START - RI - Religion Rework
-		if (iCount > 0 && AI_missionaryTargetChance(pArea, eReligion, getID()) < GC.getDefineINT("RELIGION_AI_MISSIONARY_MIN_CHANCE"))
+		if (iCount > 0 && AI_missionaryTargetChance(pArea, eReligion, getID()) < GC.getCachedINT(GD_RELIGION_AI_MISSIONARY_MIN_CHANCE))
 		{
 			iCount = 0; // our cities without it would resist a missionary
 		}
@@ -16082,7 +16149,7 @@ int CvPlayerAI::AI_neededMissionaries(CvArea* pArea, ReligionTypes eReligion) co
 					iBestChance = std::max(iBestChance, AI_missionaryTargetChance(pArea, eReligion, (PlayerTypes)iPlayer));
 				}
 			}
-			if (iBestChance < GC.getDefineINT("RELIGION_AI_MISSIONARY_MIN_CHANCE"))
+			if (iBestChance < GC.getCachedINT(GD_RELIGION_AI_MISSIONARY_MIN_CHANCE))
 			{
 				iCount = 0;
 			}
@@ -16127,7 +16194,7 @@ int CvPlayerAI::AI_inquisitionTargets(CvArea* pArea, int* piTotalValue) const
 	int iTotalValue = 0;
 	if (eState != NO_RELIGION)
 	{
-		int iStrength = getReligionProjectedZeal(eState) * GC.getDefineINT("RELIGION_INQUISITOR_ZEAL_PERCENT") / 100;
+		int iStrength = getReligionProjectedZeal(eState) * GC.getCachedINT(GD_RELIGION_INQUISITOR_ZEAL_PERCENT) / 100;
 		int iLoop;
 		for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
 		{
@@ -16205,7 +16272,7 @@ int CvPlayerAI::AI_inquisitionValue(const CvCity* pCity, ReligionTypes eTarget, 
 {
 	ReligionTypes eState = getStateReligion();
 	// (without a State religion only a secular agitator can act, and only in our own cities)
-	if (pCity == NULL || (eState == NO_RELIGION && pCity->getOwnerINLINE() != getID()) || eTarget == eState || !pCity->isHasReligion(eTarget) || iChance < GC.getDefineINT("RELIGION_AI_MISSIONARY_MIN_CHANCE"))
+	if (pCity == NULL || (eState == NO_RELIGION && pCity->getOwnerINLINE() != getID()) || eTarget == eState || !pCity->isHasReligion(eTarget) || iChance < GC.getCachedINT(GD_RELIGION_AI_MISSIONARY_MIN_CHANCE))
 	{
 		return 0;
 	}
@@ -16261,7 +16328,7 @@ int CvPlayerAI::AI_inquisitionValue(const CvCity* pCity, ReligionTypes eTarget, 
 			iGrudges++;
 		}
 	}
-	int iGrudgeCost = iGrudges * GC.getDefineINT("RELIGION_AI_INQUISITION_GRUDGE_COST");
+	int iGrudgeCost = iGrudges * GC.getCachedINT(GD_RELIGION_AI_INQUISITION_GRUDGE_COST);
 
 	if (bHostile)
 	{
@@ -16279,7 +16346,7 @@ int CvPlayerAI::AI_inquisitionValue(const CvCity* pCity, ReligionTypes eTarget, 
 			iGain += 200;
 		}
 		int iHostileValue = (iGain > 0) ? iGain * iChance / 100 + 50 - iGrudgeCost : 0;
-		return (iHostileValue >= GC.getDefineINT("RELIGION_AI_INQUISITION_MIN_VALUE")) ? iHostileValue : 0;
+		return (iHostileValue >= GC.getCachedINT(GD_RELIGION_AI_INQUISITION_MIN_VALUE)) ? iHostileValue : 0;
 	}
 
 	// removing the faith ends its Zeal unhappiness for good, and clears the way for ours
@@ -16292,11 +16359,11 @@ int CvPlayerAI::AI_inquisitionValue(const CvCity* pCity, ReligionTypes eTarget, 
 	}
 	if (eState != NO_RELIGION && !pCity->isHasReligion(eState))
 	{
-		iGain += GC.getDefineINT("RELIGION_AI_INQUISITION_SPREAD_GAIN");
+		iGain += GC.getCachedINT(GD_RELIGION_AI_INQUISITION_SPREAD_GAIN);
 	}
 	// MOD - RI - Religion Rework: the persecution anger is temporary; every gain above is permanent - not charged
 	int iNetValue = iGain * iChance / 100 - iGrudgeCost;
-	return (iNetValue >= GC.getDefineINT("RELIGION_AI_INQUISITION_MIN_VALUE")) ? iNetValue : 0;
+	return (iNetValue >= GC.getCachedINT(GD_RELIGION_AI_INQUISITION_MIN_VALUE)) ? iNetValue : 0;
 }
 
 // MOD - START - RI - Religion Rework
@@ -16337,7 +16404,7 @@ int CvPlayerAI::AI_neededAgitators(CvArea* pArea) const
 			break;
 		}
 	}
-	int iStrength = GC.getDefineINT("RELIGION_ZEAL_BASELINE") * GC.getDefineINT("RELIGION_INQUISITOR_ZEAL_PERCENT") / 100;
+	int iStrength = GC.getCachedINT(GD_RELIGION_ZEAL_BASELINE) * GC.getCachedINT(GD_RELIGION_INQUISITOR_ZEAL_PERCENT) / 100;
 	int iTargets = 0;
 	int iProductionTargets = 0;
 	int iLoop;
@@ -16352,7 +16419,7 @@ int CvPlayerAI::AI_neededAgitators(CvArea* pArea) const
 		{
 			int iFactor = 0;
 			AI_agitationProductionValue(pLoopCity, eProduction, NULL, &iFactor);
-			if (iFactor >= GC.getDefineINT("RELIGION_AI_AGITATOR_PRODUCTION_FACTOR"))
+			if (iFactor >= GC.getCachedINT(GD_RELIGION_AI_AGITATOR_PRODUCTION_FACTOR))
 			{
 				iProductionTargets++;
 			}
@@ -16453,7 +16520,7 @@ int CvPlayerAI::AI_agitationDefenceValue(const CvCity* pCity, BuildingTypes eBui
 	int iSavedTimes100 = (std::max(0, iWarPercent) + std::max(0, iDraftPercent)) * iPopulation * 100 / iDivisor;
 	if (kBuilding.getConscriptAngerModifier() < 0 && pCity->canConscript())
 	{
-		iSavedTimes100 += GC.getDefineINT("CONSCRIPT_POP_ANGER") * -kBuilding.getConscriptAngerModifier();
+		iSavedTimes100 += GC.getCachedINT(GD_CONSCRIPT_POP_ANGER) * -kBuilding.getConscriptAngerModifier();
 	}
 
 	int iValue = iSavedTimes100 * 150 / 100;
@@ -16479,8 +16546,8 @@ int CvPlayerAI::AI_canonActionValue(bool bTheology) const
 		return 0;
 	}
 	const CvGame& kGame = GC.getGameINLINE();
-	int iGain = GC.getDefineINT("RELIGION_PROPHET_CANON_GAIN");
-	int iLoss = GC.getDefineINT("RELIGION_PROPHET_CANON_LOSS");
+	int iGain = GC.getCachedINT(GD_RELIGION_PROPHET_CANON_GAIN);
+	int iLoss = GC.getCachedINT(GD_RELIGION_PROPHET_CANON_LOSS);
 	std::vector<int> aiZeal(GC.getNumReligionInfos(), 0);
 	std::vector<int> aiDevotion(GC.getNumReligionInfos(), 0);
 	aiZeal[eState] = (bTheology ? iGain : -iLoss) * 100 / std::max(1, kGame.getReligionCanonZeal(eState));
@@ -16972,8 +17039,8 @@ int CvPlayerAI::AI_religionStatChangeValue(const int* aiZeal, const int* aiDevot
 		iPriestPart += aiPriestCommerce[iCommerce] * 4 * AI_commerceWeight((CommerceTypes)iCommerce) / 100;
 	}
 	// Military-minded leaders value Zeal (the faith on the offensive), cultural ones Devotion (the faith held)
-	int iZealPart = (iHappyPart + iGoldPart + iSpreadPart) * (100 + GC.getDefineINT("RELIGION_AI_FLAVOR_PERCENT") * AI_getFlavorValue(FLAVOR_MILITARY)) / 100;
-	int iDevotionPart = (iCulturePart + iDefencePart + iPriestPart) * (100 + GC.getDefineINT("RELIGION_AI_FLAVOR_PERCENT") * AI_getFlavorValue(FLAVOR_CULTURE)) / 100;
+	int iZealPart = (iHappyPart + iGoldPart + iSpreadPart) * (100 + GC.getCachedINT(GD_RELIGION_AI_FLAVOR_PERCENT) * AI_getFlavorValue(FLAVOR_MILITARY)) / 100;
+	int iDevotionPart = (iCulturePart + iDefencePart + iPriestPart) * (100 + GC.getCachedINT(GD_RELIGION_AI_FLAVOR_PERCENT) * AI_getFlavorValue(FLAVOR_CULTURE)) / 100;
 	int iValue = iZealPart + iDevotionPart;
 
 	return iValue;
@@ -17023,8 +17090,8 @@ int CvPlayerAI::AI_emptyCityModifierValue(int iResistance, int iPressure) const
 	int iDefencePart = iResistance * 100 / std::max(1, 100 + getEmptyCityResistanceModifier()) * iThreatened * 3 / 100;
 	int iSpreadPart = iPressure * 100 / std::max(1, 100 + getEmptyCityPressureModifier()) * iReachable * 4 / 100;
 
-	return iSpreadPart * (100 + GC.getDefineINT("RELIGION_AI_FLAVOR_PERCENT") * AI_getFlavorValue(FLAVOR_MILITARY)) / 100
-		+ iDefencePart * (100 + GC.getDefineINT("RELIGION_AI_FLAVOR_PERCENT") * AI_getFlavorValue(FLAVOR_CULTURE)) / 100;
+	return iSpreadPart * (100 + GC.getCachedINT(GD_RELIGION_AI_FLAVOR_PERCENT) * AI_getFlavorValue(FLAVOR_MILITARY)) / 100
+		+ iDefencePart * (100 + GC.getCachedINT(GD_RELIGION_AI_FLAVOR_PERCENT) * AI_getFlavorValue(FLAVOR_CULTURE)) / 100;
 }
 
 // Average chance (percent) of our best missionary for eReligion converting eTarget's cities in pArea
@@ -17152,7 +17219,7 @@ int CvPlayerAI::AI_missionaryValue(CvArea* pArea, ReligionTypes eReligion, Playe
 		// MOD - START - RI - Religion Rework
 		// Worth only what a missionary can actually convert; nothing below the floor.
 		int iChance = AI_missionaryTargetChance(pArea, eReligion, getID());
-		iSpreadInternalValue = (iChance < GC.getDefineINT("RELIGION_AI_MISSIONARY_MIN_CHANCE")) ? 0 : iSpreadInternalValue * iChance / 100;
+		iSpreadInternalValue = (iChance < GC.getCachedINT(GD_RELIGION_AI_MISSIONARY_MIN_CHANCE)) ? 0 : iSpreadInternalValue * iChance / 100;
 		// MOD - END - RI - Religion Rework
 	}
 	else
@@ -17208,7 +17275,7 @@ int CvPlayerAI::AI_missionaryValue(CvArea* pArea, ReligionTypes eReligion, Playe
 
 						// MOD - START - RI - Religion Rework
 						int iChance = AI_missionaryTargetChance(pArea, eReligion, (PlayerTypes)iPlayer);
-						iValue = (iChance < GC.getDefineINT("RELIGION_AI_MISSIONARY_MIN_CHANCE")) ? 0 : iValue * iChance / 100;
+						iValue = (iChance < GC.getCachedINT(GD_RELIGION_AI_MISSIONARY_MIN_CHANCE)) ? 0 : iValue * iChance / 100;
 						// MOD - END - RI - Religion Rework
 
 						if (iValue > iBestValue)
@@ -18037,6 +18104,20 @@ static int maxBuildingClassInstances(BuildingClassTypes eBuildingClass)
 }
 // MOD - END - RI - Religion Rework
 
+// MOD - START - RI - TEMP Civic Value Log
+// Set while AI_doCivics runs, so only real civic decisions are logged (not tech, building or hover valuations)
+static bool g_bRICivicValueLog = false;
+struct RICivicValueLogScope
+{
+	RICivicValueLogScope() { g_bRICivicValueLog = true; }
+	~RICivicValueLogScope() { g_bRICivicValueLog = false; }
+};
+static bool isRICivicValueLogged(const CvCivicInfo& kCivic)
+{
+	return g_bRICivicValueLog && kCivic.getCivicOptionType() == GC.getInfoTypeForString("CIVICOPTION_RELIGION");
+}
+// MOD - END - RI - TEMP Civic Value Log
+
 int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bConstCache) const
 {
 	PROFILE_FUNC();
@@ -18064,6 +18145,7 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 
 	const CvCivicInfo& kCivic = GC.getCivicInfo(eCivic);
 	const CvTeamAI& kTeam = GET_TEAM(getTeam()); // K-Mod
+	const bool bCivLog = isRICivicValueLogged(kCivic); // MOD - RI - TEMP Civic Value Log
 
 	// MOD - START - RI - Chain-aware civic building happiness/health valuation
 	// Buildings in a replacement chain can't be active simultaneously, so a per-building civic
@@ -18277,6 +18359,7 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 			int iFaithCities = 0;
 			int iFaithlessCities = 0;
 			// MOD - END - RI - Religion Rework
+			int iCivLogNum = 0; // MOD - RI - TEMP Civic Value Log
 
 			// MOD - START - Advanced Yield and Commerce Effects
 			for (size_t i = 0; i < relevant_cities.size(); i++)
@@ -18296,6 +18379,7 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 				}
 				// MOD - END - RI - Religion Rework
 				int iNumExisting = relevant_cities[i]->calculateNumActiveBuilding(eLoopBuilding, false, false, true);
+				iCivLogNum += iNumExisting; // MOD - RI - TEMP Civic Value Log
 				if (iNumExisting > 0)
 				{
 					iExistingBuildingValue += iNumExisting * relevant_cities[i]->AI_buildingValue(eLoopBuilding, 0, 0, bConstCache, true, eCivic);
@@ -18323,10 +18407,11 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 				}
 			}
 			// MOD - END - Advanced Yield and Commerce Effects
+			int iExistRaw = iExistingBuildingValue, iPotRaw = iPotentialBuildingValue; // MOD - RI - TEMP Civic Value Log
 			// MOD - START - RI - Religion Rework
 			if (bSpreadable && !bLimitedBuilding && iFaithCities > 0 && iFaithlessCities > 0)
 			{
-				iPotentialBuildingValue += iFaithCityValue / iFaithCities * iFaithlessCities * GC.getDefineINT("RELIGION_AI_COMMUNITY_SPREAD_PERCENT") / 100;
+				iPotentialBuildingValue += iFaithCityValue / iFaithCities * iFaithlessCities * GC.getCachedINT(GD_RELIGION_AI_COMMUNITY_SPREAD_PERCENT) / 100;
 			}
 			if (bWonder)
 			{
@@ -18350,11 +18435,17 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 			
 			if (iExistingBuildingValue > 0)
 			{
-				// Scale the value based on the number of relevant cities
+				// MOD - START - RI - Civic Evaluation Fixes
+				// (was divided by the number of relevant cities: averaged, then halved in the return, a whole empire's standing
+				// buildings were worth half of one city's. Summed now; halved here and again in the return converts
+				// AI_buildingValue's ~4x commerce to AI_civicValue's ~1x, as AI_stateReligionBuildingValue does.)
+				//// Scale the value based on the number of relevant cities
 				if (!bLimitedBuilding)
 				{
-					iExistingBuildingValue /= std::max(1, (int)relevant_cities.size());
+					//iExistingBuildingValue /= std::max(1, (int)relevant_cities.size());
+					iExistingBuildingValue /= 2;
 				}
+				// MOD - END - RI - Civic Evaluation Fixes
 
 				// Scale by the number of other civic prereqs that we're missing
 				if (iNumPrereqCivicsMissing > 0)
@@ -18418,11 +18509,15 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 					iPotentialBuildingValue /= std::max(100, 100 * kLoopBuilding.getProductionCost() / std::max(1, iScale));
 				}
 
-				// Scale the total value based on the number of relevant cities
+				// MOD - START - RI - Civic Evaluation Fixes
+				// (was divided by the number of relevant cities - see the existing value above)
+				//// Scale the total value based on the number of relevant cities
 				if (!bLimitedBuilding)
 				{
-					iPotentialBuildingValue /= std::max(1, (int)relevant_cities.size());
+					//iPotentialBuildingValue /= std::max(1, (int)relevant_cities.size());
+					iPotentialBuildingValue /= 2;
 				}
+				// MOD - END - RI - Civic Evaluation Fixes
 
 				// Scale by the number of other civic prereqs that we're missing
 				if (iNumPrereqCivicsMissing > 0)
@@ -18442,6 +18537,14 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 					iTotalBuildingValue += iPotentialBuildingValue;
 				}
 			}
+			// MOD - START - RI - TEMP Civic Value Log
+			if (bCivLog)
+			{
+				gDLL->logMsg("CivicValue.log", CvString::format("  bld %S civic=%S %S n=%d relevant=%d existRaw=%d existFinal=%d potRaw=%d potFinal=%d missingCivics=%d limited=%d",
+					getCivilizationDescription(0), kCivic.getDescription(), kLoopBuilding.getDescription(), iCivLogNum, (int)relevant_cities.size(),
+					iExistRaw, iExistingBuildingValue, iPotRaw, iPotentialBuildingValue, iNumPrereqCivicsMissing, bLimitedBuilding ? 1 : 0).c_str());
+			}
+			// MOD - END - RI - TEMP Civic Value Log
 		}
 	}
 	
@@ -18449,6 +18552,13 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 	//return iTotalHappinessValue + (iTotalBuildingValue * iChange); // Note: iTotalHappinessValue already has iChange factored in
 
 
+	// MOD - START - RI - TEMP Civic Value Log
+	if (bCivLog)
+	{
+		gDLL->logMsg("CivicValue.log", CvString::format("  bldTotal %S civic=%S happy=%d health=%d buildings=%d bestNW=%d (buildings and NW halved in the return)",
+			getCivilizationDescription(0), kCivic.getDescription(), iTotalHappinessValue, iTotalHealthValue, iTotalBuildingValue, iBestNationalWonder).c_str());
+	}
+	// MOD - END - RI - TEMP Civic Value Log
 	// MOD - START - RI - Chain-aware civic building happiness/health valuation
 	//return iTotalHappinessValue + (iTotalBuildingValue / 2) + (iBestNationalWonder / 2);
 	return iTotalHappinessValue + iTotalHealthValue + (iTotalBuildingValue / 2) + (iBestNationalWonder / 2);
@@ -18739,6 +18849,15 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 	//iValue += -(getSingleCivicUpkeep(eCivic, true)*80)/100;
 	iValue -= getSingleCivicUpkeep(eCivic, true) * iMaintenanceFactor / 100; // K-Mod. (note. upkeep modifiers are included in getSingleCivicUpkeep.)
 
+	// MOD - START - RI - TEMP Civic Value Log
+	const bool bCivLog = isRICivicValueLogged(kCivic);
+	CvString szCivLog;
+	int iCivLogLast = 0;
+	int iCivLogImprRaw = 0;
+#define RI_CIVLOG_PART(szPart) if (bCivLog) { szCivLog += CvString::format(" %s=%d", szPart, iValue - iCivLogLast); iCivLogLast = iValue; }
+	RI_CIVLOG_PART("base");
+	// MOD - END - RI - TEMP Civic Value Log
+
 	CvCity* pCapital = getCapitalCity();
 	iValue += ((kCivic.getGreatPeopleRateModifier() * iCities) / 10);
 	iValue += ((kCivic.getGreatGeneralRateModifier() * getNumMilitaryUnits()) / 50);
@@ -18888,9 +19007,9 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 				}
 				// K-Mod. (What's with all the "losing means we need drafting" mentality in the BBAI code? It's... not the right way to look at it.)
 				// (NOTE: "conscript_population_per_cost" is actually "production_per_conscript_population". The developers didn't know what "per" means.)
-				int iConscriptPop = std::max(1, GC.getUnitInfo(eConscript).getProductionCost() / GC.getDefineINT("CONSCRIPT_POPULATION_PER_COST"));
+				int iConscriptPop = std::max(1, GC.getUnitInfo(eConscript).getProductionCost() / GC.getCachedINT(GD_CONSCRIPT_POPULATION_PER_COST));
 				int iProductionFactor = 100 * GC.getUnitInfo(eConscript).getProductionCost();
-				iProductionFactor /= iConscriptPop * GC.getDefineINT("CONSCRIPT_POPULATION_PER_COST");
+				iProductionFactor /= iConscriptPop * GC.getCachedINT(GD_CONSCRIPT_POPULATION_PER_COST);
 				iTempValue *= iProductionFactor;
 				iTempValue /= 100;
 				iTempValue *= std::min(iCities, iMaxConscript*3);
@@ -19392,8 +19511,10 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 		iValue += kCivic.getCivicPercentAnger() * (iCities * iCities - iCities) / (5*kGame.getNumCities()); // the 5* on the end is because "percent" is really per mil.
 	}
 
+	RI_CIVLOG_PART("misc"); // MOD - RI - TEMP Civic Value Log
 	if (kCivic.getExtraHealth() != 0)
 		iValue += (iCities * 6 * iS * AI_getHealthWeight(iS*kCivic.getExtraHealth(), 1)) / 100;
+	RI_CIVLOG_PART("health"); // MOD - RI - TEMP Civic Value Log
 
 	if (kCivic.getExtraHappiness() != 0) // New K-Mod effect
 		iValue += (iCities * 12 * iS * AI_getHappinessWeight(iS*kCivic.getExtraHappiness(), 0)) / 100; // (zero extra citizens... as a kind of kludge to get the value closer to where I want it)
@@ -19421,7 +19542,7 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 		// a civic that dislikes other faiths and gives us the means to remove them: they will not all stay
 		if (kCivic.getNonStateReligionHappiness() < 0 && isReligionRemovalCivic(eCivic))
 		{
-			iNonStateCount = iNonStateCount * GC.getDefineINT("RELIGION_AI_REMOVABLE_FAITH_PERCENT") / 100;
+			iNonStateCount = iNonStateCount * GC.getCachedINT(GD_RELIGION_AI_REMOVABLE_FAITH_PERCENT) / 100;
 		}
 		// The happiness per city, in hundredths: a fraction (now common, with the discount above) is valued pro rata from the
 		// nearest whole amount - a whole-number average would round 0.4 down to 0, which AI_getHappinessWeight takes as +1
@@ -19531,14 +19652,15 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 			int iCost = getProductionNeeded(eProject) * std::max(1, iRemaining);
 			if (kProject.getTechPrereq() != NO_TECH && !kTeam.isHasTech((TechTypes)kProject.getTechPrereq()))
 			{
-				iCost = iCost * GC.getDefineINT("AI_CIVIC_PROJECT_FUTURE_PERCENT") / 100;
+				iCost = iCost * GC.getCachedINT(GD_AI_CIVIC_PROJECT_FUTURE_PERCENT) / 100;
 			}
 			iSaved += iCost * abs(iModifier) / (100 + abs(iModifier));
 		}
-		iSaved /= std::max(1, GC.getDefineINT("AI_CIVIC_PROJECT_HORIZON_TURNS"));
+		iSaved /= std::max(1, GC.getCachedINT(GD_AI_CIVIC_PROJECT_HORIZON_TURNS));
 		iValue += (iModifier > 0) ? iSaved : -iSaved;
 	}
 	// MOD - END - RI - Religion Rework
+	RI_CIVLOG_PART("other"); // MOD - RI - TEMP Civic Value Log
 	if (kCivic.isStateReligion())
 	{
 		if (iBestReligionCities > 0)
@@ -19621,16 +19743,23 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 		// TODO: Consider the effect of losing a holy city?
 	}
 	// MOD - END - Holy City Migration
+	RI_CIVLOG_PART("srBlock"); // MOD - RI - TEMP Civic Value Log
 
 	// MOD - START - RI - Civic Evaluation Fixes
 	// State-religion happiness and great-people modifiers, for every civic carrying them. They were evaluated inside the
 	// block above, which only state-religion civics reach, so Caste System's and Theocracy's were ignored.
 	if (iBestReligionCities > 0)
 	{
-		if (kCivic.getStateReligionHappiness() != 0)
+		// MOD - START - RI - Civic Evaluation Fixes
+		// A State-religion civic also brings the base State-religion happiness (INITIAL_STATE_RELIGION_HAPPINESS) that a civic
+		// without a State religion (Animism) lacks: Paganism's -1 only cancels it, and is no loss against such a civic
+		//if (kCivic.getStateReligionHappiness() != 0)
+		int iStateReligionHappiness = kCivic.getStateReligionHappiness() + (kCivic.isStateReligion() ? GC.getCachedINT(GD_INITIAL_STATE_RELIGION_HAPPINESS) : 0);
+		if (iStateReligionHappiness != 0)
 		{
-			iValue += 10 * iCities * iS * AI_getHappinessWeight(iS * kCivic.getStateReligionHappiness(), 1) * iBestReligionPopulation / std::max(1, 100 * getTotalPopulation());
+			iValue += 10 * iCities * iS * AI_getHappinessWeight(iS * iStateReligionHappiness, 1) * iBestReligionPopulation / std::max(1, 100 * getTotalPopulation());
 		}
+		// MOD - END - RI - Civic Evaluation Fixes
 		if (kCivic.getStateReligionGreatPeopleRateModifier() != 0)
 		{
 			// This is not going to be very good. I'm sorry about that. I can't think of a neat way to make it better.
@@ -19659,6 +19788,7 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 			iValue += 2 * kCivic.getStateReligionGreatPeopleRateModifier() * iTempValue / 100;
 		}
 	}
+	RI_CIVLOG_PART("srHappyGP"); // MOD - RI - TEMP Civic Value Log
 
 
 	// MOD - START - RI - Religion Rework
@@ -19685,13 +19815,15 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 		{
 			int iLacking = std::max(0, iCities - getHasReligionCount(eFoundingFaith));
 			int iBonus = kGame.getNewReligionZealBonus(eFoundingFaith);
-			iValue += iLacking * GC.getDefineINT("RELIGION_AI_FOUNDING_ZEAL_CIVIC_PER_CITY") * iBonus / std::max(1, GC.getDefineINT("RELIGION_NEW_ZEAL_BONUS"));
+			iValue += iLacking * GC.getCachedINT(GD_RELIGION_AI_FOUNDING_ZEAL_CIVIC_PER_CITY) * iBonus / std::max(1, GC.getCachedINT(GD_RELIGION_NEW_ZEAL_BONUS));
 		}
 	}
 	// MOD - END - RI - Religion Rework
+	RI_CIVLOG_PART("founding"); // MOD - RI - TEMP Civic Value Log
 	// A civic that allows no state religion, in a category where another civic does, switches off every building of our
 	// state religion (temples, monasteries, cathedrals, great temple, holy place) - unless a civic we keep in another
 	// category still allows one. Charged whether or not we run the civic, against the religion we hold or would adopt.
+	bool bRulesOutStateReligion = false; // MOD - RI - Civic Evaluation Fixes: also read by the holy-city cut at the end
 	if (!kCivic.isStateReligion())
 	{
 		bool bOptionHasStateReligion = false;
@@ -19716,13 +19848,24 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 			}
 		}
 
-		if (bOptionHasStateReligion && !bOtherStateReligionCivic)
+		bRulesOutStateReligion = bOptionHasStateReligion && !bOtherStateReligionCivic;
+		if (bRulesOutStateReligion)
 		{
 			ReligionTypes eLostReligion = (getStateReligion() != NO_RELIGION) ? getStateReligion() : AI_bestReligion();
 			iValue -= AI_stateReligionBuildingValue(eLostReligion, bAsync);
+			RI_CIVLOG_PART("lostSR"); // MOD - RI - TEMP Civic Value Log
+
+			// A religious leader holding a holy city wants that faith as State religion: a civic ruling one out (Animism) passes it
+			// up. Per city and point of religion flavour, the less the more Secularization has taken from religion's Zeal. Not for
+			// civics whose own Flavors already price religion (Free Religion, Political Religion).
+			if (kCivic.getFlavorValue(FLAVOR_RELIGION) == 0 && countHolyCities() > 0)
+			{
+				iValue -= iCities * AI_getFlavorValue(FLAVOR_RELIGION) * GC.getCachedINT(GD_RELIGION_AI_NO_STATE_RELIGION_FLAVOR_PER_CITY) * kGame.getSecularizationZealPercent() / 100;
+			}
 		}
 	}
 	// MOD - END - RI - Civic Evaluation Fixes
+	RI_CIVLOG_PART("relFlavor"); // MOD - RI - TEMP Civic Value Log
 
 	// MOD - START - Advanced Yield and Commerce Effects
 	// Note: This code was moved here from above the commerce section and changes were made throughout
@@ -19841,6 +19984,10 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 					int iYieldChange = kCivic.getImprovementYieldChangeValue(iJ);
 					int iYieldMultiplier = AI_averageYieldMultiplier(eLoopYield) + kCivic.getYieldModifier(eLoopYield);
 					int iNumImprovements = getImprovementCount(eLoopImprovement);
+					int iCivLogBuilt = iNumImprovements; // MOD - RI - TEMP Civic Value Log
+					int iCivLogPotential = -1; // MOD - RI - TEMP Civic Value Log
+					int iCivLogWeight = -1; // MOD - RI - TEMP Civic Value Log
+					int iCivLogImprBefore = iCivLogImprRaw; // MOD - RI - TEMP Civic Value Log
 					if (canProduceImprovement(eLoopImprovement))
 					{
 						// Only value improvements that are the best in their class
@@ -19866,13 +20013,41 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 						}
 						iNumImprovements += std::min(iCities / 2, iPotentialPlots / 2);
 						// MOD - END - RI - Civic Evaluation Fixes
+						iCivLogPotential = iPotentialPlots; // MOD - RI - TEMP Civic Value Log
+						iCivLogWeight = iWeight; // MOD - RI - TEMP Civic Value Log
 
 						iTempValue += (iYieldMultiplier * iWeight * iYieldChange * iNumImprovements) / 10000;
+						iCivLogImprRaw += (iYieldMultiplier * iWeight * iYieldChange * iNumImprovements) / 10000; // MOD - RI - TEMP Civic Value Log
 					}
 					else
 					{
 						iTempValue += (iYieldMultiplier * iYieldChange * iNumImprovements) / 100;
+						iCivLogImprRaw += (iYieldMultiplier * iYieldChange * iNumImprovements) / 100; // MOD - RI - TEMP Civic Value Log
 					}
+					// MOD - START - RI - TEMP Civic Value Log
+					// built = owned plots with it (getImprovementCount); worked = of those, worked by a citizen;
+					// potential = city plots that could take it (counting stops at iCities); counted = built + min(cities/2, potential/2)
+					if (bCivLog)
+					{
+						int iWorked = 0;
+						int iOwned = 0;
+						for (int iPlotIndex = 0; iPlotIndex < GC.getMapINLINE().numPlotsINLINE(); iPlotIndex++)
+						{
+							const CvPlot* pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iPlotIndex);
+							if (pLoopPlot->getOwnerINLINE() == getID() && pLoopPlot->getImprovementType() == eLoopImprovement)
+							{
+								iOwned++;
+								if (pLoopPlot->isBeingWorked())
+								{
+									iWorked++;
+								}
+							}
+						}
+						gDLL->logMsg("CivicValue.log", CvString::format("  impr %S civic=%S %S yield=%d change=%d built=%d owned=%d worked=%d potential=%d counted=%d mult=%d weight=%d raw=%d",
+							getCivilizationDescription(0), kCivic.getDescription(), GC.getImprovementInfo(eLoopImprovement).getDescription(), (int)eLoopYield, iYieldChange,
+							iCivLogBuilt, iOwned, iWorked, iCivLogPotential, iNumImprovements, iYieldMultiplier, iCivLogWeight, iCivLogImprRaw - iCivLogImprBefore).c_str());
+					}
+					// MOD - END - RI - TEMP Civic Value Log
 				}
 			}
 		}
@@ -20012,8 +20187,10 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 	// MOD - START - RI - Async Civic Value
 	// (was a hard-coded bool bAsync = false; the caller's flag is now passed in, so UI calls don't update caches)
 	// MOD - END - RI - Async Civic Value
+	RI_CIVLOG_PART("yields"); // MOD - RI - TEMP Civic Value Log
 	int iBuildingValue = AI_civicBuildingValue(eCivic, iS, bAsync);
 	iValue += iBuildingValue;
+	RI_CIVLOG_PART("civicBld"); // MOD - RI - TEMP Civic Value Log
 	// MOD - END - Advanced Building Prerequisites (Civic)
 
 	// MOD - START - Relation Caching
@@ -20091,7 +20268,7 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 		// _POPULATION_PERCENT; the AI runs many specialists, more so late) takes the job - worth what the specialist makes at
 		// our weights, less about 2 for the tile or job given up.
 		int iValidElsewhere = getSpecialistValidCount(eSpecialist) - (isCivic(eCivic) ? 1 : 0);
-		if (kCivic.isSpecialistValid(eSpecialist) && iValidElsewhere <= 0 && eSpecialist != GC.getDefineINT("DEFAULT_SPECIALIST"))
+		if (kCivic.isSpecialistValid(eSpecialist) && iValidElsewhere <= 0 && eSpecialist != GC.getCachedINT(GD_DEFAULT_SPECIALIST))
 		{
 			int iSpecialistValue = 0;
 			for (int iCommerce = 0; iCommerce < NUM_COMMERCE_TYPES; iCommerce++)
@@ -20105,7 +20282,7 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 			iSpecialistValue = iSpecialistValue / 100 - 2;
 			if (iSpecialistValue > 0)
 			{
-				iTempValue += getTotalPopulation() * GC.getDefineINT("AI_CIVIC_UNLIMITED_SPECIALIST_POPULATION_PERCENT") / 100 * iSpecialistValue;
+				iTempValue += getTotalPopulation() * GC.getCachedINT(GD_AI_CIVIC_UNLIMITED_SPECIALIST_POPULATION_PERCENT) / 100 * iSpecialistValue;
 			}
 		}
 		iValue += iTempValue;
@@ -20145,6 +20322,7 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 	}
 	// K-Mod end
 
+	RI_CIVLOG_PART("hurrySpec"); // MOD - RI - TEMP Civic Value Log
 	if (GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteCivic() == eCivic)
 	{
 		if (!kCivic.isStateReligion() || iBestReligionCities > 0)
@@ -20169,6 +20347,7 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 	}
 /*** GRAVE'S FLAVORED CIVICS, 4 October 2007 by Grave END ***/
 	// MOD - END - Flavored Civics
+	RI_CIVLOG_PART("favFlavor"); // MOD - RI - TEMP Civic Value Log
 	
 // If a civic is affected by aspects, and an aspect is already set, its value should be baked into that civic's value
 	
@@ -20311,7 +20490,7 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 		{
 			int iTotalValue = 0;
 			AI_inquisitionTargets(NULL, &iTotalValue);
-			iValue += 12 * iTotalValue / 100 * GC.getDefineINT("RELIGION_AI_INQUISITION_CIVIC_PERCENT") / 100;
+			iValue += 12 * iTotalValue / 100 * GC.getCachedINT(GD_RELIGION_AI_INQUISITION_CIVIC_PERCENT) / 100;
 		}
 	}
 
@@ -20367,9 +20546,22 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 		ReligionTypes eHolyReligion = (eBestReligion != NO_RELIGION) ? eBestReligion : getStateReligion();
 		if (eHolyReligion == NO_RELIGION || !hasHolyCity(eHolyReligion))
 		{
-			iValue = iValue * GC.getDefineINT("RELIGION_AI_THEOCRACY_NO_HOLY_CITY_PERCENT") / 100;
+			iValue = iValue * GC.getCachedINT(GD_RELIGION_AI_THEOCRACY_NO_HOLY_CITY_PERCENT) / 100;
 		}
 	}
+
+	// MOD - START - RI - Civic Evaluation Fixes
+	// A civ holding a holy city passes up that faith under a civic ruling out a State religion (Animism) - the less, the more
+	// Secularization has taken from religion's Zeal. Not for civics whose own Flavors already price religion (Free Religion,
+	// Political Religion).
+	RI_CIVLOG_PART("preCut"); // MOD - RI - TEMP Civic Value Log
+	if (bRulesOutStateReligion && kCivic.getFlavorValue(FLAVOR_RELIGION) == 0 && countHolyCities() > 0 && iValue > 0)
+	{
+		int iCut = (100 - GC.getCachedINT(GD_RELIGION_AI_HOLY_CITY_NO_STATE_RELIGION_PERCENT)) * kGame.getSecularizationZealPercent() / 100;
+		iValue = iValue * (100 - iCut) / 100;
+	}
+	RI_CIVLOG_PART("hcCut"); // MOD - RI - TEMP Civic Value Log
+	// MOD - END - RI - Civic Evaluation Fixes
 
 	// MOD - END - RI - Religion Rework
 
@@ -20383,11 +20575,27 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 		CivicTypes eCurrent = getCivics((CivicOptionTypes)kCivic.getCivicOptionType());
 		if (eCurrent != eCivic && isReligionInvestmentCivic(eCurrent))
 		{
-			iValue -= iCities * GC.getDefineINT("RELIGION_AI_SECULAR_SWITCH_PER_CITY");
+			iValue -= iCities * GC.getCachedINT(GD_RELIGION_AI_SECULAR_SWITCH_PER_CITY);
 		}
 	}
 	// MOD - END - RI - Religion Rework
 	// MOD - END - RI - Civic Evaluation Fixes
+
+	// MOD - START - RI - TEMP Civic Value Log
+	RI_CIVLOG_PART("rest");
+	if (bCivLog)
+	{
+		CvString szLine = CvString::format("T%d %S civic=%S iS=%d cities=%d pop=%d holyCities=%d secZeal=%d relFlavor=%d state=%S best=%S bestCities=%d imprRaw=%d TOTAL=%d |",
+			GC.getGameINLINE().getGameTurn(), getCivilizationDescription(0), kCivic.getDescription(), iS, iCities, getTotalPopulation(),
+			countHolyCities(), kGame.getSecularizationZealPercent(), AI_getFlavorValue(FLAVOR_RELIGION),
+			getStateReligion() == NO_RELIGION ? L"none" : GC.getReligionInfo(getStateReligion()).getDescription(),
+			eBestReligion == NO_RELIGION ? L"none" : GC.getReligionInfo(eBestReligion).getDescription(),
+			iBestReligionCities, iCivLogImprRaw, iValue);
+		szLine += szCivLog;
+		gDLL->logMsg("CivicValue.log", szLine.c_str());
+	}
+#undef RI_CIVLOG_PART
+	// MOD - END - RI - TEMP Civic Value Log
 
 	return iValue;
 }
@@ -20440,7 +20648,7 @@ ReligionTypes CvPlayerAI::AI_bestReligion() const
 				CvCity* pFavouriteHolyCity = GC.getGameINLINE().getHolyCity(eFavorite);
 				if (pFavouriteHolyCity != NULL && pFavouriteHolyCity->getTeam() == getTeam())
 				{
-					iValue = iValue * GC.getDefineINT("RELIGION_AI_FOUNDED_FAVOURITE_PERCENT") / 100;
+					iValue = iValue * GC.getCachedINT(GD_RELIGION_AI_FOUNDED_FAVOURITE_PERCENT) / 100;
 				}
 				// MOD - END - RI - Religion Rework
 			}
@@ -20516,12 +20724,12 @@ int CvPlayerAI::AI_religionValue(ReligionTypes eReligion) const
 		iValue *= 110 + 5 * iReligionFlavor + (10+iReligionFlavor)*GC.getGameINLINE().calculateReligionPercent(eReligion)/10;
 		iValue /= 100;
 		// MOD - RI - Religion Rework: the faith whose holy city we hold is the one to champion, even where it is still small
-		iValue = iValue * GC.getDefineINT("RELIGION_AI_HOLY_CITY_RELIGION_PERCENT") / 100;
+		iValue = iValue * GC.getCachedINT(GD_RELIGION_AI_HOLY_CITY_RELIGION_PERCENT) / 100;
 		// MOD - RI - Religion Rework: a faith we founded (our only holy city) is best adopted while its founding Zeal lasts -
 		// as our State religion it fills our cities at the domestic pressure bonus; the pull fades with the bonus
 		if (pHolyCity->getOwnerINLINE() == getID() && countHolyCities() == 1)
 		{
-			iValue = iValue * (100 + GC.getGameINLINE().getNewReligionZealBonus(eReligion) * GC.getDefineINT("RELIGION_AI_FOUNDING_ZEAL_PERCENT") / 100) / 100;
+			iValue = iValue * (100 + GC.getGameINLINE().getNewReligionZealBonus(eReligion) * GC.getCachedINT(GD_RELIGION_AI_FOUNDING_ZEAL_PERCENT) / 100) / 100;
 		}
 	}
 
@@ -20549,7 +20757,7 @@ int CvPlayerAI::AI_religionValue(ReligionTypes eReligion) const
 					if ((GET_TEAM(getTeam()).isHasTech((TechTypes)(kLoopUnit.getPrereqAndTech()))))
 					{
 						bCanBuildMissionary = true;
-						for (int iJ = 0; iJ < GC.getDefineINT("NUM_UNIT_AND_TECH_PREREQS"); iJ++)
+						for (int iJ = 0; iJ < GC.getCachedINT(GD_NUM_UNIT_AND_TECH_PREREQS); iJ++)
 						{
 							if (GC.getUnitInfo(eLoopUnit).getPrereqAndTechs(iJ) != NO_TECH)
 							{
@@ -20948,8 +21156,8 @@ int CvPlayerAI::AI_espionageVal(PlayerTypes eTargetPlayer, EspionageMissionTypes
 
 					if (iChanceDelta > 0)
 					{
-						const int iUnitDamage = GC.getDefineINT("EPIDEMIC_CITY_DAMAGE_PER_TURN");
-						const int iMaxUnitDamage = GC.getDefineINT("EPIDEMIC_MAX_UNIT_DAMAGE");
+						const int iUnitDamage = GC.getCachedINT(GD_EPIDEMIC_CITY_DAMAGE_PER_TURN);
+						const int iMaxUnitDamage = GC.getCachedINT(GD_EPIDEMIC_MAX_UNIT_DAMAGE);
 						int iGarrisonValue = 0;
 						CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
 						while (pUnitNode != NULL)
@@ -21997,7 +22205,7 @@ if (eMinModTeam != NO_TEAM && !AI_avoidScience() && !bNoResearch && !AI_isDoVict
 {
 	if (eStealTechMission != NO_ESPIONAGEMISSION)
 	{
-		iMinModifier *= 100 - GC.getDefineINT("MAX_FORTIFY_TURNS") * GC.getDefineINT("ESPIONAGE_EACH_TURN_UNIT_COST_DECREASE");
+		iMinModifier *= 100 - GC.getCachedINT(GD_MAX_FORTIFY_TURNS) * GC.getCachedINT(GD_ESPIONAGE_EACH_TURN_UNIT_COST_DECREASE);
 		iMinModifier /= 100;
 		iMinModifier *= 100 + GC.getEspionageMissionInfo(eStealTechMission).getBuyTechCostFactor();
 		iMinModifier /= 100;
@@ -22084,7 +22292,7 @@ void CvPlayerAI::AI_getEspionageWeights(std::vector<int>& aiWeight)
 
 	// Give every met rival a baseline weight so we always keep some intel on neighbours, even the
 	// ones the routine would otherwise zero out. Tunable via GlobalDefine (0 disables the floor).
-	int iMinWeight = GC.getDefineINT("ESPIONAGE_AUTOMATION_MIN_WEIGHT");
+	int iMinWeight = GC.getCachedINT(GD_ESPIONAGE_AUTOMATION_MIN_WEIGHT);
 	if (iMinWeight > 0)
 	{
 		for (int iTeam = 0; iTeam < MAX_CIV_TEAMS; ++iTeam)
@@ -22110,7 +22318,7 @@ void CvPlayerAI::AI_doCommerce()
 		return;
 	}
 
-	const static int iCommerceIncrement = GC.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS");
+	const static int iCommerceIncrement = GC.getCachedINT(GD_COMMERCE_PERCENT_CHANGE_INCREMENTS);
 	CvTeamAI& kTeam = GET_TEAM(getTeam());
 
 	int iGoldTarget = AI_goldTarget();
@@ -22393,6 +22601,7 @@ void CvPlayerAI::AI_doCivics()
 	}
 
 	// FAssertMsg(AI_getCivicTimer() == 0, "AI Civic timer is expected to be 0"); // Disabled by K-Mod
+	RICivicValueLogScope kCivicLogScope; // MOD - RI - TEMP Civic Value Log
 
 	std::vector<CivicTypes> aeBestCivic(GC.getNumCivicOptionInfos());
 	std::vector<int> aiCurrentValue(GC.getNumCivicOptionInfos());
@@ -22428,6 +22637,15 @@ void CvPlayerAI::AI_doCivics()
 			// using ~30 percent as a rough estimate of revolution cost, and low threshold regardless of anarchy just for a bit of inertia.
 			// reduced threshold if we are already going to have a revolution.
 			int iThreshold = (iTestAnarchy > iAnarchyLength ? (!bFirstPass | bWantSwitch ? 20 : 30) : 5);
+			// MOD - START - RI - TEMP Civic Value Log
+			if (isRICivicValueLogged(GC.getCivicInfo(eNewCivic)))
+			{
+				gDLL->logMsg("CivicValue.log", CvString::format("T%d %S DECIDE current=%S %d best=%S %d threshold=%d -> %s",
+					GC.getGameINLINE().getGameTurn(), getCivilizationDescription(0), GC.getCivicInfo(eOtherCivic).getDescription(), aiCurrentValue[iI],
+					GC.getCivicInfo(eNewCivic).getDescription(), iBestValue, iThreshold,
+					(100*iBestValue > (100+iThreshold)*aiCurrentValue[iI]) ? "SWITCH" : "stay").c_str());
+			}
+			// MOD - END - RI - TEMP Civic Value Log
 
 			if (100*iBestValue > (100+iThreshold)*aiCurrentValue[iI])
 			{
@@ -22485,7 +22703,7 @@ void CvPlayerAI::AI_doCivics()
 	if (canRevolution(&aeBestCivic[0]))
 	{
 		revolution(&aeBestCivic[0]);
-		AI_setCivicTimer((getMaxAnarchyTurns() == 0) ? (GC.getDefineINT("MIN_REVOLUTION_TURNS") * 2) : CIVIC_CHANGE_DELAY);
+		AI_setCivicTimer((getMaxAnarchyTurns() == 0) ? (GC.getCachedINT(GD_MIN_REVOLUTION_TURNS) * 2) : CIVIC_CHANGE_DELAY);
 	}
 }
 
@@ -22540,7 +22758,7 @@ void CvPlayerAI::AI_doReligion()
 				eBestReligion == NO_RELIGION ? 0 : AI_religionValue(eBestReligion), getStateReligion() == NO_RELIGION ? 0 : AI_religionValue(getStateReligion()));
 		}
 		convert(eBestReligion);
-		AI_setReligionTimer((getMaxAnarchyTurns() == 0) ? (GC.getDefineINT("MIN_CONVERSION_TURNS") * 2) : RELIGION_CHANGE_DELAY);
+		AI_setReligionTimer((getMaxAnarchyTurns() == 0) ? (GC.getCachedINT(GD_MIN_CONVERSION_TURNS) * 2) : RELIGION_CHANGE_DELAY);
 	}
 }
 
@@ -23336,7 +23554,7 @@ void CvPlayerAI::AI_doDiplo()
 									if ((GET_TEAM(getTeam()).getLeaderID() == getID()) && (AI_getContactTimer(((PlayerTypes)iI), CONTACT_GIVE_HELP) == 0))
 									{
 										const TeamTypes eGiftTeam = GET_PLAYER((PlayerTypes)iI).getTeam();
-										const int iGiftSpare = getGold() - (AI_goldTarget() * GC.getDefineINT("AI_GIFT_MIN_TARGET_PERCENT")) / 100;
+										const int iGiftSpare = getGold() - (AI_goldTarget() * GC.getCachedINT(GD_AI_GIFT_MIN_TARGET_PERCENT)) / 100;
 
 										if ((iGiftSpare > 0) && !AI_isFinancialTrouble() && (GET_TEAM(getTeam()).AI_getWarPlan(eGiftTeam) == NO_WARPLAN)
 											&& (!GET_PLAYER((PlayerTypes)iI).isHuman() || !(abContacted[eGiftTeam])))
@@ -23348,15 +23566,15 @@ void CvPlayerAI::AI_doDiplo()
 											// friendship roll: contact rand times (their score / our discounted score) ^ exponent, never below the
 											// contact rand, so only a clearly trailing recipient gets the base chance and a leading one is rarely helped
 											const int iScoreRatio = range((GC.getGameINLINE().getPlayerScore((PlayerTypes)iI) * 10000)
-												/ std::max(1, GC.getGameINLINE().getPlayerScore(getID()) * GC.getDefineINT("AI_GIFT_FRIENDSHIP_SCORE_PERCENT")), 100, 1000);
+												/ std::max(1, GC.getGameINLINE().getPlayerScore(getID()) * GC.getCachedINT(GD_AI_GIFT_FRIENDSHIP_SCORE_PERCENT)), 100, 1000);
 											int iFriendRand = std::max(1, iGiftRand);
-											for (int iK = 0; iK < GC.getDefineINT("AI_GIFT_FRIENDSHIP_SCORE_EXPONENT"); iK++)
+											for (int iK = 0; iK < GC.getCachedINT(GD_AI_GIFT_FRIENDSHIP_SCORE_EXPONENT); iK++)
 											{
 												iFriendRand = std::min(MAX_UNSIGNED_SHORT, (iFriendRand * iScoreRatio) / 100);
 											}
 
 											if ((eWorstEnemy != NO_TEAM) && (eWorstEnemy != eGiftTeam) && atWar(eGiftTeam, eWorstEnemy)
-												&& (GC.getGameINLINE().getSorenRandNum(std::max(1, iGiftRand / std::max(1, GC.getDefineINT("AI_GIFT_COMMON_ENEMY_RAND_DIVISOR"))), "AI Gift Common Enemy") == 0))
+												&& (GC.getGameINLINE().getSorenRandNum(std::max(1, iGiftRand / std::max(1, GC.getCachedINT(GD_AI_GIFT_COMMON_ENEMY_RAND_DIVISOR))), "AI Gift Common Enemy") == 0))
 											{
 												bGift = true;
 											}
@@ -23365,7 +23583,7 @@ void CvPlayerAI::AI_doDiplo()
 											{
 												bGift = true;
 											}
-											else if ((GET_TEAM(eGiftTeam).getPower(true) * 100 >= GET_TEAM(getTeam()).getPower(true) * GC.getDefineINT("AI_GIFT_FEAR_POWER_PERCENT"))
+											else if ((GET_TEAM(eGiftTeam).getPower(true) * 100 >= GET_TEAM(getTeam()).getPower(true) * GC.getCachedINT(GD_AI_GIFT_FEAR_POWER_PERCENT))
 												&& (GC.getGameINLINE().getSorenRandNum(std::max(1, iGiftRand), "AI Gift Fear") == 0))
 											{
 												bGift = true;
@@ -23373,11 +23591,11 @@ void CvPlayerAI::AI_doDiplo()
 
 											if (bGift)
 											{
-												int iGiftGold = std::min((getGold() * GC.getDefineINT("AI_GIFT_GOLD_PERCENT")) / 100, iGiftSpare);
+												int iGiftGold = std::min((getGold() * GC.getCachedINT(GD_AI_GIFT_GOLD_PERCENT)) / 100, iGiftSpare);
 												iGiftGold = std::min(iGiftGold, AI_maxGoldTrade((PlayerTypes)iI));
-												iGiftGold -= (iGiftGold % GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
+												iGiftGold -= (iGiftGold % GC.getCachedINT(GD_DIPLOMACY_VALUE_REMAINDER));
 												setTradeItem(&item, TRADE_GOLD, iGiftGold);
-												if ((iGiftGold >= GC.getDefineINT("AI_GIFT_GOLD_MIN")) && canTradeItem(((PlayerTypes)iI), item, true))
+												if ((iGiftGold >= GC.getCachedINT(GD_AI_GIFT_GOLD_MIN)) && canTradeItem(((PlayerTypes)iI), item, true))
 												{
 													ourList.clear();
 													theirList.clear();
@@ -23581,7 +23799,7 @@ void CvPlayerAI::AI_doDiplo()
 															iReceiveGold = std::min(std::max(0, (GET_PLAYER((PlayerTypes)iI).getGold() - 50)), GET_PLAYER((PlayerTypes)iI).AI_goldTarget(false, true));
 															// MOD - END - RI - AI Gold Reserve
 
-															iReceiveGold -= (iReceiveGold % GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
+															iReceiveGold -= (iReceiveGold % GC.getCachedINT(GD_DIPLOMACY_VALUE_REMAINDER));
 
 															if (iReceiveGold > 50)
 															{
@@ -24853,7 +25071,7 @@ int CvPlayerAI::AI_eventValue(EventTypes eEvent, const EventTriggeredData& kTrig
 		// MOD - END - Game Speed Event Scaling
 		iValue += kEvent.getPopulationChange() * 30;
 		iValue -= kEvent.getRevoltTurns() * (12 + iCityPopulation * 16);
-		iValue -= (kEvent.getHurryAnger() * 6 * GC.getDefineINT("HURRY_ANGER_DIVISOR") * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getHurryConscriptAngerPercent()) / 100;
+		iValue -= (kEvent.getHurryAnger() * 6 * GC.getCachedINT(GD_HURRY_ANGER_DIVISOR) * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getHurryConscriptAngerPercent()) / 100;
 		iValue += kEvent.getHappyTurns() * 10;
 		iValue += kEvent.getCulture() / 2;
 	}
@@ -24870,7 +25088,7 @@ int CvPlayerAI::AI_eventValue(EventTypes eEvent, const EventTriggeredData& kTrig
 		iValue += (getEventFoodPercent(eEvent) * iNumCities) / 4;
 		// MOD - END - Game Speed Event Scaling
 		iValue += (kEvent.getPopulationChange() * iNumCities * 40);
-		iValue -= (iNumCities * kEvent.getHurryAnger() * 6 * GC.getDefineINT("HURRY_ANGER_DIVISOR") * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getHurryConscriptAngerPercent()) / 100;
+		iValue -= (iNumCities * kEvent.getHurryAnger() * 6 * GC.getCachedINT(GD_HURRY_ANGER_DIVISOR) * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getHurryConscriptAngerPercent()) / 100;
 		iValue += iNumCities * kEvent.getHappyTurns() * 10;
 		iValue += iNumCities * kEvent.getCulture() / 2;
 	}
@@ -25084,12 +25302,12 @@ int CvPlayerAI::AI_eventValue(EventTypes eEvent, const EventTriggeredData& kTrig
 			int iBonusValue = -AI_bonusVal((BonusTypes)kEvent.getBonusGift(), -1);
 			iBonusValue += (iOtherPlayerAttitudeWeight - 40) * kOtherPlayer.AI_bonusVal((BonusTypes)kEvent.getBonusGift(), +1);
 			//Positive for friends, negative for enemies.
-			iDiploValue += (iBonusValue * GC.getDefineINT("PEACE_TREATY_LENGTH")) / 60; */
+			iDiploValue += (iBonusValue * GC.getCachedINT(GD_PEACE_TREATY_LENGTH)) / 60; */
 
 			// K-Mod. The original code undervalued our loss of bonus by a factor of 100.
-			iValue -= AI_bonusVal((BonusTypes)kEvent.getBonusGift(), -1) * GC.getDefineINT("PEACE_TREATY_LENGTH") / 4;
+			iValue -= AI_bonusVal((BonusTypes)kEvent.getBonusGift(), -1) * GC.getCachedINT(GD_PEACE_TREATY_LENGTH) / 4;
 			int iGiftValue = kOtherPlayer.AI_bonusVal((BonusTypes)kEvent.getBonusGift(), +1) * (iOtherPlayerAttitudeWeight - 40) / 100;
-			iDiploValue += iGiftValue * GC.getDefineINT("PEACE_TREATY_LENGTH") / 4;
+			iDiploValue += iGiftValue * GC.getCachedINT(GD_PEACE_TREATY_LENGTH) / 4;
 			// K-Mod end
 		}
 		
@@ -25397,7 +25615,7 @@ int CvPlayerAI::AI_calculateCultureVictoryStage() const
 
 	// MOD - START - AI Plays To Win
 	/*
-	if( GC.getDefineINT("BBAI_VICTORY_STRATEGY_CULTURE") <= 0 )
+	if( GC.getCachedINT(GD_BBAI_VICTORY_STRATEGY_CULTURE) <= 0 )
 	{
 		return 0;
 	}
@@ -25662,7 +25880,7 @@ int CvPlayerAI::AI_calculateSpaceVictoryStage() const
 
 	// MOD - START - AI Plays To Win
 	/*
-	if( GC.getDefineINT("BBAI_VICTORY_STRATEGY_SPACE") <= 0 )
+	if( GC.getCachedINT(GD_BBAI_VICTORY_STRATEGY_SPACE) <= 0 )
 	{
 		return 0;
 	}
@@ -25861,7 +26079,7 @@ int CvPlayerAI::AI_calculateConquestVictoryStage() const
 	// check for validity of conquest victory
 	// MOD - START - AI Plays To Win
 	/*
-	if (GC.getGameINLINE().isOption(GAMEOPTION_ALWAYS_PEACE) || kTeam.isAVassal() || GC.getDefineINT("BBAI_VICTORY_STRATEGY_CONQUEST") <= 0)
+	if (GC.getGameINLINE().isOption(GAMEOPTION_ALWAYS_PEACE) || kTeam.isAVassal() || GC.getCachedINT(GD_BBAI_VICTORY_STRATEGY_CONQUEST) <= 0)
 	*/
 	if (GC.getGameINLINE().isOption(GAMEOPTION_ALWAYS_PEACE) || kTeam.isAVassal() || !GC.getGameINLINE().isOption(GAMEOPTION_AI_PLAYS_TO_WIN))
 	// MOD - END - AI Plays To Win
@@ -26017,7 +26235,7 @@ int CvPlayerAI::AI_calculateDominationVictoryStage() const
 
 	// MOD - START - AI Plays To Win
 	/*
-	if( GC.getDefineINT("BBAI_VICTORY_STRATEGY_DOMINATION") <= 0 )
+	if( GC.getCachedINT(GD_BBAI_VICTORY_STRATEGY_DOMINATION) <= 0 )
 	{
 		return 0;
 	}
@@ -26099,7 +26317,7 @@ int CvPlayerAI::AI_calculateDiplomacyVictoryStage() const
 
 	// MOD - START - AI Plays To Win
 	/*
-	if( GC.getDefineINT("BBAI_VICTORY_STRATEGY_DIPLOMACY") <= 0 )
+	if( GC.getCachedINT(GD_BBAI_VICTORY_STRATEGY_DIPLOMACY) <= 0 )
 	{
 		return 0;
 	}
@@ -26744,7 +26962,7 @@ void CvPlayerAI::AI_updateStrategyHash()
 		// Are we losing badly or recently attacked?
 		if( iWarSuccessRating < -50 || iMaxWarCounter < 10 )
 		{
-			if( kTeam.AI_getEnemyPowerPercent(true) > std::max(150, GC.getDefineINT("BBAI_TURTLE_ENEMY_POWER_RATIO")) )
+			if( kTeam.AI_getEnemyPowerPercent(true) > std::max(150, GC.getCachedINT(GD_BBAI_TURTLE_ENEMY_POWER_RATIO)) )
 			{
 				m_iStrategyHash |= AI_STRATEGY_TURTLE;
 			}
@@ -27607,7 +27825,7 @@ void CvPlayerAI::AI_updateGreatPersonWeights()
 			continue;
 
 		/* I've disabled the validity check, because 'invalid' specialists still affect the value of the things that enable them.
-		bool bValid = isSpecialistValid((SpecialistTypes)i) || i == GC.getDefineINT("DEFAULT_SPECIALIST");
+		bool bValid = isSpecialistValid((SpecialistTypes)i) || i == GC.getCachedINT(GD_DEFAULT_SPECIALIST);
 		int iLoop; // moved.
 		for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity && !bValid; pLoopCity = nextCity(&iLoop))
 		{
@@ -29296,7 +29514,7 @@ void CvPlayerAI::AI_doAdvancedStart(bool bNoExit)
 					{
 						CvPlot* pPlot = GC.getMapINLINE().plotByIndex(iPlotLoop);
 
-						if (plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pStartingPlot->getX_INLINE(), pStartingPlot->getY_INLINE()) <= GC.getDefineINT("ADVANCED_START_SIGHT_RANGE"))
+						if (plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pStartingPlot->getX_INLINE(), pStartingPlot->getY_INLINE()) <= GC.getCachedINT(GD_ADVANCED_START_SIGHT_RANGE))
 						{
 							pPlot->setRevealed(getTeam(), true, false, NO_TEAM, false);
 						}
@@ -29630,7 +29848,7 @@ int CvPlayerAI::AI_getMinFoundValue() const
 {
 	PROFILE_FUNC();
 	//int iValue = 600;
-	int iValue = GC.getDefineINT("BBAI_MINIMUM_FOUND_VALUE"); // K-Mod
+	int iValue = GC.getCachedINT(GD_BBAI_MINIMUM_FOUND_VALUE); // K-Mod
 	//int iNetCommerce = 1 + getCommerceRate(COMMERCE_GOLD) + getCommerceRate(COMMERCE_RESEARCH) + std::max(0, getGoldPerTurn());
 	int iNetCommerce = AI_getAvailableIncome(); // K-Mod
 	int iNetExpenses = calculateInflatedCosts() + std::max(0, -getGoldPerTurn());

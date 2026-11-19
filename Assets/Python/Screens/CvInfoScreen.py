@@ -348,6 +348,21 @@ class CvInfoScreen:
 
 		self.szWonderDisplayMode = self.szWDM_WorldWonder
 
+		# MOD - START - RI - Wonder Filter
+		self.WONDER_FILTER_ALL = 0
+		self.WONDER_FILTER_BUILDABLE = 1
+		self.WONDER_FILTER_RELIGIOUS = 2
+		self.WONDER_FILTER_DOCTRINES = 3
+		self.WONDER_FILTER_ART = 4
+		self.WONDER_FILTER_SCIENCE = 5
+		self.WONDER_FILTER_MERCANTILE = 6
+		self.WONDER_FILTER_KEYS = ["TXT_KEY_WONDER_FILTER_ALL", "TXT_KEY_WONDER_FILTER_BUILDABLE",
+			"TXT_KEY_WONDER_FILTER_RELIGIOUS", "TXT_KEY_WONDER_FILTER_DOCTRINES", "TXT_KEY_WONDER_FILTER_ART",
+			"TXT_KEY_WONDER_FILTER_SCIENCE", "TXT_KEY_WONDER_FILTER_MERCANTILE"]
+		self.iWonderFilter = self.WONDER_FILTER_ALL
+		self.szWondersFilterWidget = ""
+		# MOD - END - RI - Wonder Filter
+
 		self.iWonderID = -1			# BuildingType ID of the active wonder, e.g. Palace is 0, Globe Theater is 66
 		self.iActiveWonderCounter = 0		# Screen ID for this wonder (0, 1, 2, etc.) - different from the above variable
 
@@ -539,6 +554,7 @@ class CvInfoScreen:
 	def resetWonders(self):
 
 		self.szWonderDisplayMode = self.szWDM_WorldWonder
+		self.iWonderFilter = self.WONDER_FILTER_ALL		# MOD - RI - Wonder Filter
 
 		self.iWonderID = -1			# BuildingType ID of the active wonder, e.g. Palace is 0, Globe Theater is 66
 		self.iActiveWonderCounter = 0		# Screen ID for this wonder (0, 1, 2, etc.) - different from the above variable
@@ -1716,7 +1732,8 @@ class CvInfoScreen:
 					pBuilding = gc.getBuildingInfo(iBuildingLoop)
 
 					# If this building is a wonder...
-					if (isWorldWonderClass(gc.getBuildingInfo(iBuildingLoop).getBuildingClassType())):
+					if (isWorldWonderClass(gc.getBuildingInfo(iBuildingLoop).getBuildingClassType())
+					and (self.szWonderDisplayMode != self.szWDM_WorldWonder or self.isWonderInFilter(iBuildingLoop))):	# MOD - RI - Wonder Filter
 
 						if (pCity.getNumBuilding(iBuildingLoop) > 0):
 
@@ -1866,6 +1883,7 @@ class CvInfoScreen:
 		screen = self.getScreen()
 
 		self.szWondersDropdownWidget = self.getNextWidgetName()
+		self.szWondersFilterWidget = ""		# MOD - RI - Wonder Filter: no stale name may match a reused widget
 
 		if AdvisorOpt.isShowInfoWonders():
 			if self.szWonderDisplayMode == self.szWDM_WorldWonder:
@@ -1891,6 +1909,20 @@ class CvInfoScreen:
 			screen.setImageButton(self.BUGProjectWidget, sPj,  self.X_WONDERS_CHART + 60, self.Y_DROPDOWN, 24, 24, WidgetTypes.WIDGET_INFO_PROJECTS, -1, -1)
 
 			screen.setLabel(self.getNextWidgetName(), "Background", sDesc, CvUtil.FONT_LEFT_JUSTIFY, self.X_WONDERS_CHART + 100, self.Y_DROPDOWN + 9 - RIUIScale.scaleUp(14), self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+
+			# MOD - START - RI - Wonder Filter
+			if self.szWonderDisplayMode == self.szWDM_WorldWonder:
+				iW = RIUIScale.scaleUp(220)
+				# Centre the box (~30px tall at Normal, grows with the font) on the 24px mode icons
+				iY = self.Y_DROPDOWN + 12 - RIUIScale.scaleUp(30) / 2
+				self.szWondersFilterWidget = self.getNextWidgetName()
+				screen.addDropDownBoxGFC(self.szWondersFilterWidget,
+					self.X_WONDERS_CHART + self.W_WONDERS_CHART - iW, iY, iW,
+					WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
+				for i in range(len(self.WONDER_FILTER_KEYS)):
+					screen.addPullDownString(self.szWondersFilterWidget,
+						localText.getText(self.WONDER_FILTER_KEYS[i], ()), i, i, i == self.iWonderFilter)
+			# MOD - END - RI - Wonder Filter
 		else:
 			screen.addDropDownBoxGFC(self.szWondersDropdownWidget,
 				self.X_DROPDOWN, self.Y_DROPDOWN, self.W_DROPDOWN, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
@@ -2339,6 +2371,33 @@ class CvInfoScreen:
 #		print("List of wonders/projects Built:")
 #		print(self.aaWondersBuilt)
 
+	# MOD - START - RI - Wonder Filter
+	def isWonderInFilter(self, iBuilding):
+		if self.iWonderFilter == self.WONDER_FILTER_ALL:
+			return True
+		info = gc.getBuildingInfo(iBuilding)
+		# Religious = tied to a religion (shrines, great temples, holy places), whoever builds it
+		bReligious = (info.getReligionType() != -1 or info.getPrereqReligion() != -1)
+		if self.iWonderFilter == self.WONDER_FILTER_RELIGIOUS:
+			return bReligious
+		if self.iWonderFilter == self.WONDER_FILTER_BUILDABLE:
+			return info.getProductionCost() > 0 and not bReligious
+		if self.iWonderFilter == self.WONDER_FILTER_DOCTRINES:
+			return info.isMilitaryDoctrine()
+		if not info.isGreatWork():
+			return False
+		if self.iWonderFilter == self.WONDER_FILTER_ART:
+			eBuilder = gc.getInfoTypeForString("UNITCLASS_ARTIST")
+		elif self.iWonderFilter == self.WONDER_FILTER_SCIENCE:
+			eBuilder = gc.getInfoTypeForString("UNITCLASS_SCIENTIST")
+		else:
+			eBuilder = gc.getInfoTypeForString("UNITCLASS_MERCHANT")
+		for i in range(info.getNumBuilderUnitClasses()):
+			if info.getBuilderUnitClasses(i) == eBuilder:
+				return True
+		return False
+	# MOD - END - RI - Wonder Filter
+
 	def calculateWondersList_BUG(self):
 		# MOD - START - RI - advc.007 - Debug mode info
 		# advc.007: In Debug mode show the real owner instead of "Unknown" - unless the
@@ -2389,7 +2448,8 @@ class CvInfoScreen:
 #							pBuilding = gc.getBuildingInfo(iBuildingLoop)
 
 							# World Wonder Mode
-							if (self.szWonderDisplayMode == self.szWDM_WorldWonder and isWorldWonderClass(gc.getBuildingInfo(iBuildingLoop).getBuildingClassType())):
+							if (self.szWonderDisplayMode == self.szWDM_WorldWonder and isWorldWonderClass(gc.getBuildingInfo(iBuildingLoop).getBuildingClassType())
+							and self.isWonderInFilter(iBuildingLoop)):	# MOD - RI - Wonder Filter
 								# Is this city building a wonder?
 								if (iBuildingProd == iBuildingLoop):
 									if (iPlayerTeam == self.iActiveTeam):
@@ -3055,8 +3115,15 @@ class CvInfoScreen:
 
 			if (self.iActiveTab == self.iTopCitiesID):
 
+				# MOD - START - RI - Wonder Filter
+				if (szWidgetName == self.szWondersFilterWidget):
+					self.iWonderFilter = iSelected
+					self.reset()
+					self.redrawContents()
+				# MOD - END - RI - Wonder Filter
+
 				# Wonder type dropdown box
-				if (szWidgetName == self.szWondersDropdownWidget
+				elif (szWidgetName == self.szWondersDropdownWidget
 				or szShortWidgetName == self.BUGWorldWonderWidget
 				or szShortWidgetName == self.BUGNatWonderWidget
 				or szShortWidgetName == self.BUGProjectWidget):

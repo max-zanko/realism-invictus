@@ -203,6 +203,19 @@ namespace smc
 	// Called by CvGame::update: lays out again the cities whose gate wonder's gate changed.
 	void wallUpdateGateWonders();
 	// MOD - END - RI - Gate Wonder
+	// MOD - START - RI - Texture Cache Reset
+	// Called by CvGame::reset: forgets the D3D hooks' per-texture-pointer verdicts (terrain
+	// detail marker, border-dot companion). A load frees the previous map's textures, and a
+	// new texture can reuse a freed address and inherit the stale verdict.
+	void clearTextureCaches();
+	// MOD - END - RI - Texture Cache Reset
+	// MOD - START - RI - Load Pacing
+	// CvGame::reset opens a load window; the first CvGame::update closes it. Inside it the
+	// frame limiter drops early Presents instead of sleeping, so a load runs at full speed
+	// while the screen still flips no faster than the cap (no uncapped coil whine).
+	void beginLoadPacing();
+	void endLoadPacing();
+	// MOD - END - RI - Load Pacing
 };
 
 #endif

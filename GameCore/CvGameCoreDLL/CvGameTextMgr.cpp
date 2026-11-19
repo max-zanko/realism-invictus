@@ -228,15 +228,15 @@ void CvGameTextMgr::setDateStr(CvWString& szString, int iGameTurn, bool bSave, C
 		break;
 
 	case CALENDAR_WEEKS:
-		szWeekBuffer = gDLL->getText("TXT_KEY_TIME_WEEK", ((iGameTurn % GC.getDefineINT("WEEKS_PER_MONTHS")) + 1));
+		szWeekBuffer = gDLL->getText("TXT_KEY_TIME_WEEK", ((iGameTurn % GC.getCachedINT(GD_WEEKS_PER_MONTHS)) + 1));
 
 		if (bSave)
 		{
-			szString = (szYearBuffer + "-" + GC.getMonthInfo((MonthTypes)((iGameTurn / GC.getDefineINT("WEEKS_PER_MONTHS")) % GC.getNumMonthInfos())).getDescription() + "-" + szWeekBuffer);
+			szString = (szYearBuffer + "-" + GC.getMonthInfo((MonthTypes)((iGameTurn / GC.getCachedINT(GD_WEEKS_PER_MONTHS)) % GC.getNumMonthInfos())).getDescription() + "-" + szWeekBuffer);
 		}
 		else
 		{
-			szString = (szWeekBuffer + ", " + GC.getMonthInfo((MonthTypes)((iGameTurn / GC.getDefineINT("WEEKS_PER_MONTHS")) % GC.getNumMonthInfos())).getDescription() + ", " + szYearBuffer);
+			szString = (szWeekBuffer + ", " + GC.getMonthInfo((MonthTypes)((iGameTurn / GC.getCachedINT(GD_WEEKS_PER_MONTHS)) % GC.getNumMonthInfos())).getDescription() + ", " + szYearBuffer);
 		}
 		break;
 
@@ -459,7 +459,7 @@ void CvGameTextMgr::setEspionageMissionHelp(CvWStringBuffer &szBuffer, const CvU
 			}
 			else if (pUnit->getFortifyTurns() > 0)
 			{
-				int iModifier = -(pUnit->getFortifyTurns() * GC.getDefineINT("ESPIONAGE_EACH_TURN_UNIT_COST_DECREASE"));
+				int iModifier = -(pUnit->getFortifyTurns() * GC.getCachedINT(GD_ESPIONAGE_EACH_TURN_UNIT_COST_DECREASE));
 				if (0 != iModifier)
 				{
 					szBuffer.append(NEWLINE);
@@ -489,7 +489,7 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 
 	CvHandicapInfo& kHandicap = GC.getHandicapInfo(city.getHandicapType());
 
-	int iRandBase = GC.getDefineINT("EPIDEMIC_RAND_BASE");
+	int iRandBase = GC.getCachedINT(GD_EPIDEMIC_RAND_BASE);
 
 	// check for immunity
 	if (city.isImmune())
@@ -500,14 +500,14 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		szBuffer.append(L"\n-----------------------\n");
 	}
 	// check for minimum turns
-	else if (city.isEpidemic() && (GC.getDefineINT("EPIDEMIC_MIN_TURNS")!= -1) && (city.getEpidemicTurns() < GC.getDefineINT("EPIDEMIC_MIN_TURNS")))
+	else if (city.isEpidemic() && (GC.getCachedINT(GD_EPIDEMIC_MIN_TURNS)!= -1) && (city.getEpidemicTurns() < GC.getCachedINT(GD_EPIDEMIC_MIN_TURNS)))
 	{
-		szBuffer.append(gDLL->getText("TXT_KEY_HELP_EPIDEMIC_MIN_TURNS", GC.getDefineINT("EPIDEMIC_MIN_TURNS") - city.getEpidemicTurns() +1));
+		szBuffer.append(gDLL->getText("TXT_KEY_HELP_EPIDEMIC_MIN_TURNS", GC.getCachedINT(GD_EPIDEMIC_MIN_TURNS) - city.getEpidemicTurns() +1));
 		szBuffer.append(L"\n-----------------------\n");
 	}
 
 	// check for maximum turns
-	if (city.isEpidemic() && (GC.getDefineINT("EPIDEMIC_MAX_TURNS")!= -1) && (city.getEpidemicTurns() >= GC.getDefineINT("EPIDEMIC_MAX_TURNS")))
+	if (city.isEpidemic() && (GC.getCachedINT(GD_EPIDEMIC_MAX_TURNS)!= -1) && (city.getEpidemicTurns() >= GC.getCachedINT(GD_EPIDEMIC_MAX_TURNS)))
 	{
 		szBuffer.append(gDLL->getText("TXT_KEY_HELP_EPIDEMIC_MAX_TURNS"));
 		szBuffer.append(L"\n-----------------------\n");
@@ -682,7 +682,7 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 
 	// other modifications: previous turns, trade route, num of epidemic turns etc..
 	iTemp = 0;
-	for (iI = 0; iI < GC.getDefineINT("MAX_TRADE_ROUTES"); iI++)
+	for (iI = 0; iI < GC.getCachedINT(GD_MAX_TRADE_ROUTES); iI++)
 	{
 		pLoopCity = city.getTradeCity(iI);
 		if (pLoopCity != NULL)
@@ -718,13 +718,13 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	iTemp = 0;
 	if (city.isEpidemic())
 	{
-		if ( city.getEpidemicTurns() <  GC.getDefineINT("EPIDEMIC_TURN_IMMUNE"))
+		if ( city.getEpidemicTurns() <  GC.getCachedINT(GD_EPIDEMIC_TURN_IMMUNE))
 		{
-			iTemp += GC.getDefineINT("EPIDEMIC_TURN_RATE_SPREAD");
+			iTemp += GC.getCachedINT(GD_EPIDEMIC_TURN_RATE_SPREAD);
 		}
 		else
 		{
-			iTemp -= GC.getDefineINT("EPIDEMIC_TURN_RATE_IMMUNIZE");
+			iTemp -= GC.getCachedINT(GD_EPIDEMIC_TURN_RATE_IMMUNIZE);
 		}
 	}
 	if (iTemp != 0)
@@ -745,8 +745,8 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	if (iCount != 0)
 	{
 		int iRawSum = iSum;
-		iSum = std::min(iSum, GC.getDefineINT("EPIDEMIC_MAX_CHANCE"));
-		iSum = std::max(iSum, GC.getDefineINT("EPIDEMIC_MIN_CHANCE"));
+		iSum = std::min(iSum, GC.getCachedINT(GD_EPIDEMIC_MAX_CHANCE));
+		iSum = std::max(iSum, GC.getCachedINT(GD_EPIDEMIC_MIN_CHANCE));
 		szTempBuffer.Format(L"%d", iSum*100/iRandBase);
 		szBuffer.append(NEWLINE);
 		szBuffer.append(NEWLINE);
@@ -759,7 +759,7 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		}
 	}
 
-	if ((iCount != 0) && (GC.getDefineINT("EPIDEMIC_RANDOM_ROUND") == 2))
+	if ((iCount != 0) && (GC.getCachedINT(GD_EPIDEMIC_RANDOM_ROUND) == 2))
 	{
 
 		float y = (float)iSum / iRandBase;
@@ -788,7 +788,7 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		szBuffer.append(gDLL->getText("TXT_KEY_HELP_EPIDEMIC_PROBABILITY", szTempBuffer.GetCString()));
 	}
 
-	if ((iCount != 0) && (GC.getDefineINT("EPIDEMIC_RANDOM_ROUND") == 1))
+	if ((iCount != 0) && (GC.getCachedINT(GD_EPIDEMIC_RANDOM_ROUND) == 1))
 	{
 		szTempBuffer.Format(L"%+.1f", iSum*100.0/iRandBase);
 		szBuffer.append(NEWLINE);
@@ -2729,11 +2729,11 @@ static float getCombatOddsSpecific(CvUnit* pAttacker, CvUnit* pDefender, int n_A
 	iDefenderFirepower = pDefender->currFirepower(pDefender->plot(), pAttacker);
 
 	iStrengthFactor = ((iAttackerFirepower + iDefenderFirepower + 1) / 2);
-	iDamageToAttacker = std::max(1,((GC.getDefineINT("COMBAT_DAMAGE") * (iDefenderFirepower + iStrengthFactor)) / (iAttackerFirepower + iStrengthFactor)));
-	iDamageToDefender = std::max(1,((GC.getDefineINT("COMBAT_DAMAGE") * (iAttackerFirepower + iStrengthFactor)) / (iDefenderFirepower + iStrengthFactor)));
+	iDamageToAttacker = std::max(1,((GC.getCachedINT(GD_COMBAT_DAMAGE) * (iDefenderFirepower + iStrengthFactor)) / (iAttackerFirepower + iStrengthFactor)));
+	iDamageToDefender = std::max(1,((GC.getCachedINT(GD_COMBAT_DAMAGE) * (iAttackerFirepower + iStrengthFactor)) / (iDefenderFirepower + iStrengthFactor)));
 
-	iDefenderOdds = ((GC.getDefineINT("COMBAT_DIE_SIDES") * iDefenderStrength) / (iAttackerStrength + iDefenderStrength));
-	iAttackerOdds = GC.getDefineINT("COMBAT_DIE_SIDES") - iDefenderOdds;
+	iDefenderOdds = ((GC.getCachedINT(GD_COMBAT_DIE_SIDES) * iDefenderStrength) / (iAttackerStrength + iDefenderStrength));
+	iAttackerOdds = GC.getCachedINT(GD_COMBAT_DIE_SIDES) - iDefenderOdds;
 
 /* 	if (GC.getDefineINT("ACO_IgnoreBarbFreeWins")==0)
 	{
@@ -2745,8 +2745,8 @@ static float getCombatOddsSpecific(CvUnit* pAttacker, CvUnit* pDefender, int n_A
 				//attacker is not barb and attacker player has free wins left
 				//I have assumed in the following code only one of the units (attacker and defender) can be a barbarian
 
-				iDefenderOdds = std::min((10 * GC.getDefineINT("COMBAT_DIE_SIDES")) / 100, iDefenderOdds);
-				iAttackerOdds = std::max((90 * GC.getDefineINT("COMBAT_DIE_SIDES")) / 100, iAttackerOdds);
+				iDefenderOdds = std::min((10 * GC.getCachedINT(GD_COMBAT_DIE_SIDES)) / 100, iDefenderOdds);
+				iAttackerOdds = std::max((90 * GC.getCachedINT(GD_COMBAT_DIE_SIDES)) / 100, iAttackerOdds);
 			}
 		}
 		else if (pAttacker->isBarbarian())
@@ -2755,8 +2755,8 @@ static float getCombatOddsSpecific(CvUnit* pAttacker, CvUnit* pDefender, int n_A
 			if (!GET_PLAYER(pDefender->getOwnerINLINE()).isBarbarian() && GET_PLAYER(pDefender->getOwnerINLINE()).getWinsVsBarbs() < GC.getHandicapInfo(GET_PLAYER(pDefender->getOwnerINLINE()).getHandicapType()).getFreeWinsVsBarbs())
 			{
 				//defender is not barbarian and defender has free wins left and attacker is barbarian
-				iAttackerOdds = std::min((10 * GC.getDefineINT("COMBAT_DIE_SIDES")) / 100, iAttackerOdds);
-				iDefenderOdds = std::max((90 * GC.getDefineINT("COMBAT_DIE_SIDES")) / 100, iDefenderOdds);
+				iAttackerOdds = std::min((10 * GC.getCachedINT(GD_COMBAT_DIE_SIDES)) / 100, iAttackerOdds);
+				iDefenderOdds = std::max((90 * GC.getCachedINT(GD_COMBAT_DIE_SIDES)) / 100, iDefenderOdds);
 			}
 		}
 	} */
@@ -2778,8 +2778,8 @@ static float getCombatOddsSpecific(CvUnit* pAttacker, CvUnit* pDefender, int n_A
 	AttFSC = (pDefender->immuneToFirstStrikes()) ? 0 : (pAttacker->chanceFirstStrikes());
 	DefFSC = (pAttacker->immuneToFirstStrikes()) ? 0 : (pDefender->chanceFirstStrikes());
 
-	float P_A = (float)iAttackerOdds / GC.getDefineINT("COMBAT_DIE_SIDES");
-	float P_D = (float)iDefenderOdds / GC.getDefineINT("COMBAT_DIE_SIDES");
+	float P_A = (float)iAttackerOdds / GC.getCachedINT(GD_COMBAT_DIE_SIDES);
+	float P_D = (float)iDefenderOdds / GC.getCachedINT(GD_COMBAT_DIE_SIDES);
 	float answer = 0.0f;
 	if (n_A < N_A && n_D == iNeededRoundsAttacker)   // (1) Defender dies or is taken to combat limit
 	{
@@ -3131,12 +3131,12 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 			FAssert((iAttackerStrength + iDefenderStrength)*(iAttackerFirepower + iDefenderFirepower) > 0);
 
 			int iStrengthFactor    = ((iAttackerFirepower + iDefenderFirepower + 1) / 2);
-			int iDamageToAttacker  = std::max(1,((GC.getDefineINT("COMBAT_DAMAGE") * (iDefenderFirepower + iStrengthFactor)) / (iAttackerFirepower + iStrengthFactor)));
-			int iDamageToDefender  = std::max(1,((GC.getDefineINT("COMBAT_DAMAGE") * (iAttackerFirepower + iStrengthFactor)) / (iDefenderFirepower + iStrengthFactor)));
+			int iDamageToAttacker  = std::max(1,((GC.getCachedINT(GD_COMBAT_DAMAGE) * (iDefenderFirepower + iStrengthFactor)) / (iAttackerFirepower + iStrengthFactor)));
+			int iDamageToDefender  = std::max(1,((GC.getCachedINT(GD_COMBAT_DAMAGE) * (iAttackerFirepower + iStrengthFactor)) / (iDefenderFirepower + iStrengthFactor)));
 			int iFlankAmount       = iDamageToAttacker;
 
-			int iDefenderOdds = ((GC.getDefineINT("COMBAT_DIE_SIDES") * iDefenderStrength) / (iAttackerStrength + iDefenderStrength));
-			int iAttackerOdds = GC.getDefineINT("COMBAT_DIE_SIDES") - iDefenderOdds;
+			int iDefenderOdds = ((GC.getCachedINT(GD_COMBAT_DIE_SIDES) * iDefenderStrength) / (iAttackerStrength + iDefenderStrength));
+			int iAttackerOdds = GC.getCachedINT(GD_COMBAT_DIE_SIDES) - iDefenderOdds;
 
 
 /* 			// Barbarian related code.
@@ -3149,8 +3149,8 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 					{
 						//attacker is not barb and attacker player has free wins left
 						//I have assumed in the following code only one of the units (attacker and defender) can be a barbarian
-						iDefenderOdds = std::min((10 * GC.getDefineINT("COMBAT_DIE_SIDES")) / 100, iDefenderOdds);
-						iAttackerOdds = std::max((90 * GC.getDefineINT("COMBAT_DIE_SIDES")) / 100, iAttackerOdds);
+						iDefenderOdds = std::min((10 * GC.getCachedINT(GD_COMBAT_DIE_SIDES)) / 100, iDefenderOdds);
+						iAttackerOdds = std::max((90 * GC.getCachedINT(GD_COMBAT_DIE_SIDES)) / 100, iAttackerOdds);
 						szTempBuffer.Format(SETCOLR L"%d\n" ENDCOLR,
 							TEXT_COLOR("COLOR_HIGHLIGHT_TEXT"),GC.getHandicapInfo(GET_PLAYER(pAttacker->getOwnerINLINE()).getHandicapType()).getFreeWinsVsBarbs()-GET_PLAYER(pAttacker->getOwnerINLINE()).getWinsVsBarbs());
 						szString.append(gDLL->getText("TXT_ACO_BarbFreeWinsLeft"));
@@ -3166,8 +3166,8 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 						if (!GET_PLAYER(pDefender->getOwnerINLINE()).isBarbarian() && GET_PLAYER(pDefender->getOwnerINLINE()).getWinsVsBarbs() < GC.getHandicapInfo(GET_PLAYER(pDefender->getOwnerINLINE()).getHandicapType()).getFreeWinsVsBarbs())
 						{
 							//defender is not barbarian and defender has free wins left and attacker is barbarian
-							iAttackerOdds = std::min((10 * GC.getDefineINT("COMBAT_DIE_SIDES")) / 100, iAttackerOdds);
-							iDefenderOdds = std::max((90 * GC.getDefineINT("COMBAT_DIE_SIDES")) / 100, iDefenderOdds);
+							iAttackerOdds = std::min((10 * GC.getCachedINT(GD_COMBAT_DIE_SIDES)) / 100, iAttackerOdds);
+							iDefenderOdds = std::max((90 * GC.getCachedINT(GD_COMBAT_DIE_SIDES)) / 100, iDefenderOdds);
 							szTempBuffer.Format(SETCOLR L"%d\n" ENDCOLR,
 								TEXT_COLOR("COLOR_HIGHLIGHT_TEXT"),GC.getHandicapInfo(GET_PLAYER(pDefender->getOwnerINLINE()).getHandicapType()).getFreeWinsVsBarbs()-GET_PLAYER(pDefender->getOwnerINLINE()).getWinsVsBarbs());
 							szString.append(gDLL->getText("TXT_ACO_BarbFreeWinsLeft"));
@@ -3192,25 +3192,25 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 			//XP calculations
 			int iExperience;
 			int iWithdrawXP;//thanks to phungus420
-			iWithdrawXP = GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL");//thanks to phungus420
+			iWithdrawXP = GC.getCachedINT(GD_EXPERIENCE_FROM_WITHDRAWL);//thanks to phungus420
 
 			if (pAttacker->combatLimit() < 100)
 			{
-				iExperience        = GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL");
+				iExperience        = GC.getCachedINT(GD_EXPERIENCE_FROM_WITHDRAWL);
 			}
 			else
 			{
 				iExperience        = (pDefender->attackXPValue() * iDefenderStrength) / std::max(iAttackerStrength,1);
-				iExperience        = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT"));
+				iExperience        = range(iExperience, GC.getCachedINT(GD_MIN_EXPERIENCE_PER_COMBAT), GC.getCachedINT(GD_MAX_EXPERIENCE_PER_COMBAT));
 			}
 
 			int iDefExperienceKill;
 			iDefExperienceKill = (pAttacker->defenseXPValue() * iAttackerStrength) / std::max(iDefenderStrength,1);
-			iDefExperienceKill = range(iDefExperienceKill, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT"));
+			iDefExperienceKill = range(iDefExperienceKill, GC.getCachedINT(GD_MIN_EXPERIENCE_PER_COMBAT), GC.getCachedINT(GD_MAX_EXPERIENCE_PER_COMBAT));
 
 			int iBonusAttackerXP = (iExperience * iAttackerExperienceModifier) / 100;
 			int iBonusDefenderXP = (iDefExperienceKill * iDefenderExperienceModifier) / 100;
-			int iBonusWithdrawXP = (GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL") * iAttackerExperienceModifier) / 100;
+			int iBonusWithdrawXP = (GC.getCachedINT(GD_EXPERIENCE_FROM_WITHDRAWL) * iAttackerExperienceModifier) / 100;
 
 
 			//The following code adjusts the XP for barbarian encounters.  In standard game, barb and animal xp cap is 10,5 respectively.
@@ -3220,22 +3220,22 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 				if (pDefender->isAnimal())
 				{
 					//animal
-					iExperience = range(iExperience,0,GC.getDefineINT("ANIMAL_MAX_XP_VALUE")-(pAttacker->getExperience()));
+					iExperience = range(iExperience,0,GC.getCachedINT(GD_ANIMAL_MAX_XP_VALUE)-(pAttacker->getExperience()));
 					if (iExperience < 0 )
 					{
 						iExperience = 0;
 					}
-					iWithdrawXP = range(iWithdrawXP,0,GC.getDefineINT("ANIMAL_MAX_XP_VALUE")-(pAttacker->getExperience()));
+					iWithdrawXP = range(iWithdrawXP,0,GC.getCachedINT(GD_ANIMAL_MAX_XP_VALUE)-(pAttacker->getExperience()));
 					if (iWithdrawXP < 0 )
 					{
 						iWithdrawXP = 0;
 					}
-					iBonusAttackerXP = range(iBonusAttackerXP,0,GC.getDefineINT("ANIMAL_MAX_XP_VALUE")-(pAttacker->getExperience() + iExperience));
+					iBonusAttackerXP = range(iBonusAttackerXP,0,GC.getCachedINT(GD_ANIMAL_MAX_XP_VALUE)-(pAttacker->getExperience() + iExperience));
 					if (iBonusAttackerXP < 0 )
 					{
 						iBonusAttackerXP = 0;
 					}
-					iBonusWithdrawXP = range(iBonusWithdrawXP,0,GC.getDefineINT("ANIMAL_MAX_XP_VALUE")-(pAttacker->getExperience() + iWithdrawXP));
+					iBonusWithdrawXP = range(iBonusWithdrawXP,0,GC.getCachedINT(GD_ANIMAL_MAX_XP_VALUE)-(pAttacker->getExperience() + iWithdrawXP));
 					if (iBonusWithdrawXP < 0 )
 					{
 						iBonusWithdrawXP = 0;
@@ -3244,22 +3244,22 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 				else
 				{
 					//normal barbarian
-					iExperience = range(iExperience,0,GC.getDefineINT("BARBARIAN_MAX_XP_VALUE")-pAttacker->getExperience());
+					iExperience = range(iExperience,0,GC.getCachedINT(GD_BARBARIAN_MAX_XP_VALUE)-pAttacker->getExperience());
 					if (iExperience < 0 )
 					{
 						iExperience = 0;
 					}
-					iWithdrawXP = range(iWithdrawXP,0,GC.getDefineINT("BARBARIAN_MAX_XP_VALUE")-(pAttacker->getExperience()));
+					iWithdrawXP = range(iWithdrawXP,0,GC.getCachedINT(GD_BARBARIAN_MAX_XP_VALUE)-(pAttacker->getExperience()));
 					if (iWithdrawXP < 0 )
 					{
 						iWithdrawXP = 0;
 					}
-					iBonusAttackerXP = range(iBonusAttackerXP,0,GC.getDefineINT("BARBARIAN_MAX_XP_VALUE")-(pAttacker->getExperience() + iExperience));
+					iBonusAttackerXP = range(iBonusAttackerXP,0,GC.getCachedINT(GD_BARBARIAN_MAX_XP_VALUE)-(pAttacker->getExperience() + iExperience));
 					if (iBonusAttackerXP < 0 )
 					{
 						iBonusAttackerXP = 0;
 					}
-					iBonusWithdrawXP = range(iBonusWithdrawXP,0,GC.getDefineINT("BARBARIAN_MAX_XP_VALUE")-(pAttacker->getExperience() + iWithdrawXP));
+					iBonusWithdrawXP = range(iBonusWithdrawXP,0,GC.getCachedINT(GD_BARBARIAN_MAX_XP_VALUE)-(pAttacker->getExperience() + iWithdrawXP));
 					if (iBonusWithdrawXP < 0 )
 					{
 						iBonusWithdrawXP = 0;
@@ -3584,7 +3584,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 			else
 			{
 				szTempBuffer.Format(L": " SETCOLR L"%.2f%% " L"%d" ENDCOLR,
-					TEXT_COLOR("COLOR_POSITIVE_TEXT"),100.0f*PullOutOdds,GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"));
+					TEXT_COLOR("COLOR_POSITIVE_TEXT"),100.0f*PullOutOdds,GC.getCachedINT(GD_EXPERIENCE_FROM_WITHDRAWL));
 				//iExperience,TEXT_COLOR("COLOR_POSITIVE_TEXT"), E_HP_Att_Victory/AttackerKillOdds);
 				szString.append(gDLL->getText("TXT_ACO_Withdraw"));
 				szString.append(szTempBuffer.GetCString());
@@ -3622,7 +3622,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 			{
 				szString.append(NEWLINE);
 				szTempBuffer.Format(L": " SETCOLR L"%.2f%% " ENDCOLR SETCOLR L"%d" ENDCOLR,
-					TEXT_COLOR("COLOR_UNIT_TEXT"),100.0f*RetreatOdds,TEXT_COLOR("COLOR_POSITIVE_TEXT"),GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"));
+					TEXT_COLOR("COLOR_UNIT_TEXT"),100.0f*RetreatOdds,TEXT_COLOR("COLOR_POSITIVE_TEXT"),GC.getCachedINT(GD_EXPERIENCE_FROM_WITHDRAWL));
 				szString.append(gDLL->getText("TXT_ACO_Retreat"));
 				szString.append(szTempBuffer.GetCString());
 				if (iAttackerExperienceModifier > 0)
@@ -4079,7 +4079,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 				szString.append(szTempBuffer.GetCString());
 				szString.append(gDLL->getText("TXT_ACO_HitsAt"));
 				szTempBuffer.Format(SETCOLR L" %.1f%%" ENDCOLR,
-					TEXT_COLOR("COLOR_POSITIVE_TEXT"),float(iAttackerOdds)*100.0f / float(GC.getDefineINT("COMBAT_DIE_SIDES")));
+					TEXT_COLOR("COLOR_POSITIVE_TEXT"),float(iAttackerOdds)*100.0f / float(GC.getCachedINT(GD_COMBAT_DIE_SIDES)));
 				szString.append(szTempBuffer.GetCString());
 			}
 			if (!(iView & getBugOptionINT("ACO__ShowExperienceRange", 2, "ACO_SHOW_EXPERIENCE_RANGE")) || (pAttacker->combatLimit() < (pDefender->maxHitPoints() ))) //medium and high only
@@ -4098,13 +4098,13 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 
 				if (pAttacker->combatLimit() == (pDefender->maxHitPoints() ))
 				{
-					FAssert(GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT") > GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT")); //ensuring the differences is at least 1
-					int size = GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT") - GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT");
+					FAssert(GC.getCachedINT(GD_MAX_EXPERIENCE_PER_COMBAT) > GC.getCachedINT(GD_MIN_EXPERIENCE_PER_COMBAT)); //ensuring the differences is at least 1
+					int size = GC.getCachedINT(GD_MAX_EXPERIENCE_PER_COMBAT) - GC.getCachedINT(GD_MIN_EXPERIENCE_PER_COMBAT);
 					std::vector<float> CombatRatioThresholds(size);
 
 					for (int i = 0; i < size; i++) //setup the array
 					{
-						CombatRatioThresholds[i] = ((float)(pDefender->attackXPValue()))/((float)(GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT")-i));
+						CombatRatioThresholds[i] = ((float)(pDefender->attackXPValue()))/((float)(GC.getCachedINT(GD_MAX_EXPERIENCE_PER_COMBAT)-i));
 						//For standard game, this is the list created:
 						//  {4/10, 4/9, 4/8,
 						//   4/7, 4/6, 4/5,
@@ -4120,7 +4120,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 							{
 								szString.append(NEWLINE);
 								szTempBuffer.Format(L"(%.2f:%d",
-									CombatRatioThresholds[i],GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT")+1);
+									CombatRatioThresholds[i],GC.getCachedINT(GD_MIN_EXPERIENCE_PER_COMBAT)+1);
 								szString.append(szTempBuffer.GetCString());
 								szString.append(gDLL->getText("TXT_ACO_XP"));
 								szTempBuffer.Format(L"), (R=" SETCOLR L"%.2f" ENDCOLR L":%d",
@@ -4133,15 +4133,15 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 							{
 								szString.append(NEWLINE);
 								szTempBuffer.Format(L"(%.2f:%d",
-									CombatRatioThresholds[i],GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT")-i);
+									CombatRatioThresholds[i],GC.getCachedINT(GD_MAX_EXPERIENCE_PER_COMBAT)-i);
 								szString.append(szTempBuffer.GetCString());
 								szString.append(gDLL->getText("TXT_ACO_XP"));
 								szTempBuffer.Format(L"), (R=" SETCOLR L"%.2f" ENDCOLR L":%d",
-									TEXT_COLOR("COLOR_HIGHLIGHT_TEXT"),CombatRatio,GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT")-(i+1));
+									TEXT_COLOR("COLOR_HIGHLIGHT_TEXT"),CombatRatio,GC.getCachedINT(GD_MAX_EXPERIENCE_PER_COMBAT)-(i+1));
 								szString.append(szTempBuffer.GetCString());
 								szString.append(gDLL->getText("TXT_ACO_XP"));
 								szTempBuffer.Format(L"), (>%.2f:%d",
-									CombatRatioThresholds[i+1],GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT")-(i+2));
+									CombatRatioThresholds[i+1],GC.getCachedINT(GD_MAX_EXPERIENCE_PER_COMBAT)-(i+2));
 								szString.append(szTempBuffer.GetCString());
 								szString.append(gDLL->getText("TXT_ACO_XP"));
 								szString.append(")");
@@ -4155,11 +4155,11 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 							{
 								szString.append(NEWLINE);
 								szTempBuffer.Format(L"(R=" SETCOLR L"%.2f" ENDCOLR L":%d",
-									TEXT_COLOR("COLOR_POSITIVE_TEXT"),CombatRatio,GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT"));
+									TEXT_COLOR("COLOR_POSITIVE_TEXT"),CombatRatio,GC.getCachedINT(GD_MAX_EXPERIENCE_PER_COMBAT));
 								szString.append(szTempBuffer.GetCString());
 
 								szTempBuffer.Format(L"), (>%.2f:%d",
-									CombatRatioThresholds[i],GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT")-1);
+									CombatRatioThresholds[i],GC.getCachedINT(GD_MAX_EXPERIENCE_PER_COMBAT)-1);
 								szString.append(szTempBuffer.GetCString());
 								szString.append(gDLL->getText("TXT_ACO_XP"));
 								szString.append(")");
@@ -6229,7 +6229,7 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 					int iMaxThisSpecialist = pCity->getMaxSpecialistCount((SpecialistTypes) iI);
 					int iSpecialistCount = pCity->getSpecialistCount((SpecialistTypes) iI);
 					bool bUsingSpecialist = (iSpecialistCount > 0);
-					bool bIsDefaultSpecialist = (iI == GC.getDefineINT("DEFAULT_SPECIALIST"));
+					bool bIsDefaultSpecialist = (iI == GC.getCachedINT(GD_DEFAULT_SPECIALIST));
 					
 					// can this city have any of this specialist?
 					if (iMaxThisSpecialist > 0 || bIsDefaultSpecialist)
@@ -6436,7 +6436,7 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 					{
 						CvCity* pCity = pPlot->getPlotCity();
 						int iPopulation = pCity->getPopulation();
-						if (iPopulation > (GC.getDefineINT("CONSCRIPT_MIN_CITY_POPULATION") - 1))
+						if (iPopulation > (GC.getCachedINT(GD_CONSCRIPT_MIN_CITY_POPULATION) - 1))
 						{
 							int iCityLevel = pCity->getCultureLevel();
 							int iPlotCulture = pPlot->calculateCulturePercent(eRevealOwner);
@@ -6453,7 +6453,7 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 							}
 							else
 							{
-								szString.append(gDLL->getText("TXT_KEY_IDW_NO_DRAFT", GC.getDefineINT("CONSCRIPT_MIN_CITY_POPULATION") - 1));
+								szString.append(gDLL->getText("TXT_KEY_IDW_NO_DRAFT", GC.getCachedINT(GD_CONSCRIPT_MIN_CITY_POPULATION) - 1));
 							}
 							szString.append(NEWLINE);
 						}
@@ -6685,7 +6685,7 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 			// MOD - START - RI - advc.005c - Named city ruins
 			// advc.005c: City ruins name the city that stood here, when one is known
 			bool bNamedRuin = false;
-			if (eImprovement == (ImprovementTypes)GC.getDefineINT("RUINS_IMPROVEMENT"))
+			if (eImprovement == (ImprovementTypes)GC.getCachedINT(GD_RUINS_IMPROVEMENT))
 			{
 				CvWString szRuinsName = pPlot->getRuinsName();
 				if (!szRuinsName.empty())
@@ -7173,7 +7173,7 @@ void CvGameTextMgr::parseTraits(CvWStringBuffer &szHelpString, TraitTypes eTrait
 		// Epidemic system by Mexico
 		if (kTrait.getGlobalEpidemicModifier() != 0)
 		{
-			szTempBuffer.Format(L"%+d", (kTrait.getGlobalEpidemicModifier() * 100) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
+			szTempBuffer.Format(L"%+d", (kTrait.getGlobalEpidemicModifier() * 100) / GC.getCachedINT(GD_EPIDEMIC_RAND_BASE));
 			szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_GLOBAL_EPIDEMIC_MODIFIER", szTempBuffer.GetCString(), kTrait.getGlobalEpidemicModifier() < 0 ? L"[ICON_EPIDEMIC_END]" : L"[ICON_EPIDEMIC]"));
 		}
 		// MOD - END - Epidemics
@@ -8385,7 +8385,7 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 			{
 				szHelpString.append(NEWLINE);
 				szHelpString.append(gDLL->getText(bCivilopediaText ? "TXT_KEY_SPECIALIST_DEVOTION_COMMERCE_LINKED" : "TXT_KEY_SPECIALIST_DEVOTION_COMMERCE", kSpecialist.getDevotionCommerce(iI), GC.getCommerceInfo((CommerceTypes)iI).getChar(),
-					GC.getDefineINT("RELIGION_DEVOTION_SPECIALIST_STEP"), GC.getDefineINT("RELIGION_DEVOTION_SPECIALIST_THRESHOLD")));
+					GC.getCachedINT(GD_RELIGION_DEVOTION_SPECIALIST_STEP), GC.getCachedINT(GD_RELIGION_DEVOTION_SPECIALIST_THRESHOLD)));
 			}
 		}
 		// MOD - END - RI - Religion Rework
@@ -9599,7 +9599,7 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 	if (kCivic.getGlobalEpidemicModifier() != 0)
 	{
 		CvWString szTempBuffer;
-		szTempBuffer.Format(L"%+d", (kCivic.getGlobalEpidemicModifier() * 100) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
+		szTempBuffer.Format(L"%+d", (kCivic.getGlobalEpidemicModifier() * 100) / GC.getCachedINT(GD_EPIDEMIC_RAND_BASE));
 		szHelpText.append(NEWLINE);
 		szHelpText.append(gDLL->getText("TXT_KEY_GLOBAL_EPIDEMIC_MODIFIER", szTempBuffer.GetCString(), kCivic.getGlobalEpidemicModifier() < 0 ? L"[ICON_EPIDEMIC_END]" : L"[ICON_EPIDEMIC]"));
 	}
@@ -11271,7 +11271,7 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 
 	if (kUnit.getLeaderExperience() > 0)
 	{
-		if (0 == GC.getDefineINT("WARLORD_EXTRA_EXPERIENCE_PER_UNIT_PERCENT"))
+		if (0 == GC.getCachedINT(GD_WARLORD_EXTRA_EXPERIENCE_PER_UNIT_PERCENT))
 		{
 			szBuffer.append(NEWLINE);
 			szBuffer.append(gDLL->getText("TXT_KEY_UNIT_LEADER", kUnit.getLeaderExperience()));
@@ -11357,7 +11357,7 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 		if (kUnit.getReligionSpreads((ReligionTypes)iI) > 0)
 		{
 			szBuffer.append(NEWLINE);
-			szBuffer.append(gDLL->getText("TXT_KEY_UNIT_CAN_RALLY", GC.getDefineINT("RELIGION_RALLY_PERCENT")));
+			szBuffer.append(gDLL->getText("TXT_KEY_UNIT_CAN_RALLY", GC.getCachedINT(GD_RELIGION_RALLY_PERCENT)));
 			break;
 		}
 	}
@@ -11676,7 +11676,7 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 	// MOD - START - RI - Slave welfare (was: BuildKillChance consume-on-completion text)
 	if (kUnit.getBuildKillChance() > 0)
 	{
-		int iDecay = GC.getDefineINT("SLAVE_WELFARE_WORK_DECAY");
+		int iDecay = GC.getCachedINT(GD_SLAVE_WELFARE_WORK_DECAY);
 		if (iDecay <= 0)
 		{
 			iDecay = 10;
@@ -12426,7 +12426,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool
 			if (GC.getUnitClassInfo(eUnitClass).isZealScaledInstances() && eScaleReligion != NO_RELIGION)
 			{
 				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_UNIT_ZEAL_SCALED_INSTANCES", GC.getDefineINT("RELIGION_MISSIONARY_ZEAL_STEP"),
+				szBuffer.append(gDLL->getText("TXT_KEY_UNIT_ZEAL_SCALED_INSTANCES", GC.getCachedINT(GD_RELIGION_MISSIONARY_ZEAL_STEP),
 					GC.getReligionInfo(eScaleReligion).getTextKeyWide()));
 			}
 			// MOD - END - RI - Religion Rework
@@ -13758,13 +13758,13 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_PROVIDES_POWER"));
 
 		/* original bts code
-		if (kBuilding.isDirtyPower() && (GC.getDefineINT("DIRTY_POWER_HEALTH_CHANGE") != 0))
+		if (kBuilding.isDirtyPower() && (GC.getCachedINT(GD_DIRTY_POWER_HEALTH_CHANGE) != 0))
 		{
-			szTempBuffer.Format(L" (+%d%c)", abs(GC.getDefineINT("DIRTY_POWER_HEALTH_CHANGE")), ((GC.getDefineINT("DIRTY_POWER_HEALTH_CHANGE") > 0) ? gDLL->getSymbolID(HEALTHY_CHAR): gDLL->getSymbolID(UNHEALTHY_CHAR)));
+			szTempBuffer.Format(L" (+%d%c)", abs(GC.getCachedINT(GD_DIRTY_POWER_HEALTH_CHANGE)), ((GC.getCachedINT(GD_DIRTY_POWER_HEALTH_CHANGE) > 0) ? gDLL->getSymbolID(HEALTHY_CHAR): gDLL->getSymbolID(UNHEALTHY_CHAR)));
 			szBuffer.append(szTempBuffer);
 		} */
 		// K-Mod. Also include base health change from power.
-		int iPowerHealth = GC.getDefineINT("POWER_HEALTH_CHANGE") + (kBuilding.isDirtyPower() ? GC.getDefineINT("DIRTY_POWER_HEALTH_CHANGE") : 0);
+		int iPowerHealth = GC.getCachedINT(GD_POWER_HEALTH_CHANGE) + (kBuilding.isDirtyPower() ? GC.getCachedINT(GD_DIRTY_POWER_HEALTH_CHANGE) : 0);
 		if (iPowerHealth)
 		{
 			szTempBuffer.Format(L" (+%d%c)", abs(iPowerHealth), iPowerHealth > 0 ? gDLL->getSymbolID(HEALTHY_CHAR): gDLL->getSymbolID(UNHEALTHY_CHAR));
@@ -14207,14 +14207,14 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 	// Epidemic system by Mexico
 	if (kBuilding.getEpidemicModifier() != 0)
 	{
-		szTempBuffer.Format(L"%+d", (kBuilding.getEpidemicModifier() * 100) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
+		szTempBuffer.Format(L"%+d", (kBuilding.getEpidemicModifier() * 100) / GC.getCachedINT(GD_EPIDEMIC_RAND_BASE));
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_CITY_EPIDEMIC_MODIFIER", szTempBuffer.GetCString(), kBuilding.getEpidemicModifier() < 0 ? L"[ICON_EPIDEMIC_END]" : L"[ICON_EPIDEMIC]"));
 	}
 
 	if (kBuilding.getGlobalEpidemicModifier() != 0)
 	{
-		szTempBuffer.Format(L"%+d", (kBuilding.getGlobalEpidemicModifier() * 100) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
+		szTempBuffer.Format(L"%+d", (kBuilding.getGlobalEpidemicModifier() * 100) / GC.getCachedINT(GD_EPIDEMIC_RAND_BASE));
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_GLOBAL_EPIDEMIC_MODIFIER", szTempBuffer.GetCString(), kBuilding.getGlobalEpidemicModifier() < 0 ? L"[ICON_EPIDEMIC_END]" : L"[ICON_EPIDEMIC]"));
 	}
@@ -15005,13 +15005,13 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_PROVIDES_POWER_WITH", GC.getBonusInfo((BonusTypes)kBuilding.getPowerBonus()).getTextKeyWide()));
 
 			/* original bts code
-			if (kBuilding.isDirtyPower() && (GC.getDefineINT("DIRTY_POWER_HEALTH_CHANGE") != 0))
+			if (kBuilding.isDirtyPower() && (GC.getCachedINT(GD_DIRTY_POWER_HEALTH_CHANGE) != 0))
 			{
-				szTempBuffer.Format(L" (+%d%c)", abs(GC.getDefineINT("DIRTY_POWER_HEALTH_CHANGE")), ((GC.getDefineINT("DIRTY_POWER_HEALTH_CHANGE") > 0) ? gDLL->getSymbolID(HEALTHY_CHAR): gDLL->getSymbolID(UNHEALTHY_CHAR)));
+				szTempBuffer.Format(L" (+%d%c)", abs(GC.getCachedINT(GD_DIRTY_POWER_HEALTH_CHANGE)), ((GC.getCachedINT(GD_DIRTY_POWER_HEALTH_CHANGE) > 0) ? gDLL->getSymbolID(HEALTHY_CHAR): gDLL->getSymbolID(UNHEALTHY_CHAR)));
 				szBuffer.append(szTempBuffer);
 			} */
 			// K-Mod. Also include base health change from power.
-			int iPowerHealth = GC.getDefineINT("POWER_HEALTH_CHANGE") + (kBuilding.isDirtyPower() ? GC.getDefineINT("DIRTY_POWER_HEALTH_CHANGE") : 0);
+			int iPowerHealth = GC.getCachedINT(GD_POWER_HEALTH_CHANGE) + (kBuilding.isDirtyPower() ? GC.getCachedINT(GD_DIRTY_POWER_HEALTH_CHANGE) : 0);
 			if (iPowerHealth)
 			{
 				szTempBuffer.Format(L" (+%d%c)", abs(iPowerHealth), iPowerHealth > 0 ? gDLL->getSymbolID(HEALTHY_CHAR): gDLL->getSymbolID(UNHEALTHY_CHAR));
@@ -15127,7 +15127,7 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 				if (pCity->isWorldWondersMaxed())
 				{
 					szBuffer.append(NEWLINE);
-					szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_WORLD_WONDERS_PER_CITY", GC.getDefineINT("MAX_WORLD_WONDERS_PER_CITY")));
+					szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_WORLD_WONDERS_PER_CITY", GC.getCachedINT(GD_MAX_WORLD_WONDERS_PER_CITY)));
 				}
 			}
 			else if (isTeamWonderClass((BuildingClassTypes)(kBuilding.getBuildingClassType())))
@@ -15135,14 +15135,14 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 				if (pCity->isTeamWondersMaxed())
 				{
 					szBuffer.append(NEWLINE);
-					szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_TEAM_WONDERS_PER_CITY", GC.getDefineINT("MAX_TEAM_WONDERS_PER_CITY")));
+					szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_TEAM_WONDERS_PER_CITY", GC.getCachedINT(GD_MAX_TEAM_WONDERS_PER_CITY)));
 				}
 			}
 			else if (isNationalWonderClass((BuildingClassTypes)(kBuilding.getBuildingClassType())))
 			{
 				if (pCity->isNationalWondersMaxed())
 				{
-					int iMaxNumWonders = (GC.getGameINLINE().isOption(GAMEOPTION_ONE_CITY_CHALLENGE) && GET_PLAYER(pCity->getOwnerINLINE()).isHuman()) ? GC.getDefineINT("MAX_NATIONAL_WONDERS_PER_CITY_FOR_OCC") : GC.getDefineINT("MAX_NATIONAL_WONDERS_PER_CITY");
+					int iMaxNumWonders = (GC.getGameINLINE().isOption(GAMEOPTION_ONE_CITY_CHALLENGE) && GET_PLAYER(pCity->getOwnerINLINE()).isHuman()) ? GC.getCachedINT(GD_MAX_NATIONAL_WONDERS_PER_CITY_FOR_OCC) : GC.getCachedINT(GD_MAX_NATIONAL_WONDERS_PER_CITY);
 					szBuffer.append(NEWLINE);
 					szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_NATIONAL_WONDERS_PER_CITY", iMaxNumWonders));
 				}
@@ -15152,7 +15152,7 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 				if (pCity->isBuildingsMaxed())
 				{
 					szBuffer.append(NEWLINE);
-					szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_NUM_PER_CITY", GC.getDefineINT("MAX_BUILDINGS_PER_CITY")));
+					szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_NUM_PER_CITY", GC.getCachedINT(GD_MAX_BUILDINGS_PER_CITY)));
 				}
 			}
 		}
@@ -15375,7 +15375,7 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 				if (ePlayer == NO_PLAYER)
 				{
 					szBuffer.append(NEWLINE);
-					szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_FEUDAL", GC.getDefineINT("INITIAL_BASE_FEUDAL_BUILDINGS")));
+					szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_FEUDAL", GC.getCachedINT(GD_INITIAL_BASE_FEUDAL_BUILDINGS)));
 				}
 				else
 				{
@@ -16223,7 +16223,7 @@ void CvGameTextMgr::setProjectHelp(CvWStringBuffer &szBuffer, ProjectTypes eProj
 	// Epidemic system by Mexico
 	if (kProject.getGlobalEpidemicModifier() != 0)
 	{
-		szTempBuffer.Format(L"%+d", (kProject.getGlobalEpidemicModifier() * 100) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
+		szTempBuffer.Format(L"%+d", (kProject.getGlobalEpidemicModifier() * 100) / GC.getCachedINT(GD_EPIDEMIC_RAND_BASE));
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_GLOBAL_EPIDEMIC_MODIFIER", szTempBuffer.GetCString(), kProject.getGlobalEpidemicModifier() < 0 ? L"[ICON_EPIDEMIC_END]" : L"[ICON_EPIDEMIC]"));
 	}
@@ -16830,7 +16830,7 @@ void CvGameTextMgr::setAngerHelp(CvWStringBuffer &szBuffer, CvCity& city)
 /*
 ** K-Mod, 5/jan/11, karadoc
 ** all anger perecent bits were like this:
-iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_DIVISOR()) - ((iOldAngerPercent * city.getPopulation()) / GC.getDefineINT("PERCENT_ANGER_DIVISOR")));
+iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_DIVISOR()) - ((iOldAngerPercent * city.getPopulation()) / GC.getCachedINT(GD_PERCENT_ANGER_DIVISOR)));
 ** I've changed it to use GC.getPERCENT_ANGER_DIVISOR() for both parts.
 */
 		// XXX decomp these???
@@ -17285,7 +17285,7 @@ void CvGameTextMgr::setHappyHelp(CvWStringBuffer &szBuffer, CvCity& city)
 
 		if (city.getHappinessTimer() > 0)
 		{
-			iHappy = GC.getDefineINT("TEMP_HAPPY");
+			iHappy = GC.getCachedINT(GD_TEMP_HAPPY);
 			iTotalHappy += iHappy;
 			szBuffer.append(gDLL->getText("TXT_KEY_HAPPY_TEMP", iHappy, city.getHappinessTimer()));
 			appendTipReasonText(szBuffer, true, gDLL->getText(bReasons ? "TXT_KEY_TIP_REASON_RECENT_EVENT_TURNS" : "TXT_KEY_TIP_REASON_TURNS", city.getHappinessTimer())); // MOD - RI - Tooltip Reasons
@@ -17895,6 +17895,43 @@ void CvGameTextMgr::setBonusTradeHelp(CvWStringBuffer &szBuffer, BonusTypes eBon
 }
 // MOD - END - RI - AdvCiv Resource Trade (advc.036)
 
+// MOD - START - RI - Compact Bonus Building Effects
+// iPass 0 = happiness, 1 = health.
+static int getBonusBuildingChange(const CvBuildingInfo& kBuilding, BonusTypes eBonus, int iPass)
+{
+	return (iPass == 0) ? kBuilding.getBonusHappinessChanges(eBonus) : kBuilding.getBonusHealthChanges(eBonus);
+}
+
+static BuildingTypes getBonusHelpBuilding(BuildingClassTypes eBuildingClass, CivilizationTypes eCivilization)
+{
+	if (eCivilization == NO_CIVILIZATION)
+	{
+		return (BuildingTypes)GC.getBuildingClassInfo(eBuildingClass).getDefaultBuildingIndex();
+	}
+	return (BuildingTypes)GC.getCivilizationInfo(eCivilization).getCivilizationBuildings(eBuildingClass);
+}
+
+// True if every building of eSpecial (resolved for eCivilization) gives exactly iChange.
+static bool isSpecialBuildingBonusChangeUniform(SpecialBuildingTypes eSpecial, BonusTypes eBonus, CivilizationTypes eCivilization, int iPass, int iChange)
+{
+	for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+	{
+		BuildingTypes eLoopBuilding = getBonusHelpBuilding((BuildingClassTypes)iI, eCivilization);
+		if (eLoopBuilding == NO_BUILDING)
+		{
+			continue;
+		}
+
+		const CvBuildingInfo& kLoopBuilding = GC.getBuildingInfo(eLoopBuilding);
+		if (kLoopBuilding.getSpecialBuildingType() == eSpecial && getBonusBuildingChange(kLoopBuilding, eBonus, iPass) != iChange)
+		{
+			return false;
+		}
+	}
+	return true;
+}
+// MOD - END - RI - Compact Bonus Building Effects
+
 // This function has been effectly rewritten for K-Mod. (there were a lot of things to change.)
 void CvGameTextMgr::setBonusHelp(CvWStringBuffer &szBuffer, BonusTypes eBonus, bool bCivilopediaText)
 {
@@ -17989,39 +18026,85 @@ void CvGameTextMgr::setBonusHelpCiv(CvWStringBuffer &szBuffer, BonusTypes eBonus
 		//CivilizationTypes eCivilization = GC.getGameINLINE().getActiveCivilizationType();
 		// MOD - END - RI - Pedia Resource Civilization Context
 
-		// MOD - START - Relation Caching
-		for (int iRel = 0; iRel < kBonus.getNumRelatedBuildingClasses(); iRel++)
+		// MOD - START - RI - Compact Bonus Building Effects
+		// Buildings sharing a change go on one line, largest change first. A special building type
+		// (Temple, Cathedral...) whose every building gives the same change is named once instead.
+		for (int iPass = 0; iPass < 2; iPass++)
 		{
-			BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes)kBonus.getRelatedBuildingClasses(iRel);
-			BuildingTypes eLoopBuilding;
-			if (eCivilization == NO_CIVILIZATION)
-			{
-				eLoopBuilding = ((BuildingTypes)(GC.getBuildingClassInfo(eLoopBuildingClass).getDefaultBuildingIndex()));
-			}
-			else
-			{
-				eLoopBuilding = ((BuildingTypes)(GC.getCivilizationInfo(eCivilization).getCivilizationBuildings(eLoopBuildingClass)));
-			}
+			// change -> (special building type names, individual building names)
+			std::map<int, std::pair<CvWString, CvWString> > mapLines;
+			std::vector<bool> abSpecialListed(GC.getNumSpecialBuildingInfos(), false);
 
-			if (eLoopBuilding != NO_BUILDING)
+			// MOD - START - Relation Caching
+			for (int iRel = 0; iRel < kBonus.getNumRelatedBuildingClasses(); iRel++)
 			{
-				CvBuildingInfo& kBuilding = GC.getBuildingInfo(eLoopBuilding);
-				if (kBuilding.getBonusHappinessChanges(eBonus) != 0)
+				BuildingTypes eLoopBuilding = getBonusHelpBuilding((BuildingClassTypes)kBonus.getRelatedBuildingClasses(iRel), eCivilization);
+				if (eLoopBuilding == NO_BUILDING)
 				{
-					szBuffer.append(CvWString::format(L"\n%s", gDLL->getText("TXT_KEY_BUILDING_CIVIC_HEALTH_HAPPINESS_CHANGE", abs(kBuilding.getBonusHappinessChanges(eBonus)),
-						kBuilding.getBonusHappinessChanges(eBonus) > 0 ? gDLL->getSymbolID(HAPPY_CHAR) : gDLL->getSymbolID(UNHAPPY_CHAR)).c_str()));
-					szBuffer.append(CvWString::format(L"<link=literal>%s</link>", kBuilding.getDescription()));
+					continue;
 				}
 
-				if (kBuilding.getBonusHealthChanges(eBonus) != 0)
+				const CvBuildingInfo& kBuilding = GC.getBuildingInfo(eLoopBuilding);
+				int iChange = getBonusBuildingChange(kBuilding, eBonus, iPass);
+				if (iChange == 0)
 				{
-					szBuffer.append(CvWString::format(L"\n%s", gDLL->getText("TXT_KEY_BUILDING_CIVIC_HEALTH_HAPPINESS_CHANGE", abs(kBuilding.getBonusHealthChanges(eBonus)),
-						kBuilding.getBonusHealthChanges(eBonus) > 0 ? gDLL->getSymbolID(HEALTHY_CHAR) : gDLL->getSymbolID(UNHEALTHY_CHAR)).c_str()));
-					szBuffer.append(CvWString::format(L"<link=literal>%s</link>", kBuilding.getDescription()));
+					continue;
+				}
+
+				std::pair<CvWString, CvWString>& kLine = mapLines[iChange];
+				SpecialBuildingTypes eSpecial = (SpecialBuildingTypes)kBuilding.getSpecialBuildingType();
+				if (eSpecial != NO_SPECIALBUILDING && isSpecialBuildingBonusChangeUniform(eSpecial, eBonus, eCivilization, iPass, iChange))
+				{
+					if (!abSpecialListed[eSpecial])
+					{
+						abSpecialListed[eSpecial] = true;
+						if (!kLine.first.empty())
+						{
+							kLine.first += L", ";
+						}
+						kLine.first += GC.getSpecialBuildingInfo(eSpecial).getDescription();
+					}
+				}
+				else
+				{
+					if (!kLine.second.empty())
+					{
+						kLine.second += L", ";
+					}
+					kLine.second += CvWString::format(L"<link=literal>%s</link>", kBuilding.getDescription());
+				}
+			}
+			// MOD - END - Relation Caching
+
+			for (std::map<int, std::pair<CvWString, CvWString> >::reverse_iterator it = mapLines.rbegin(); it != mapLines.rend(); ++it)
+			{
+				int iChange = it->first;
+				int iSymbol;
+				if (iPass == 0)
+				{
+					iSymbol = (iChange > 0) ? gDLL->getSymbolID(HAPPY_CHAR) : gDLL->getSymbolID(UNHAPPY_CHAR);
+				}
+				else
+				{
+					iSymbol = (iChange > 0) ? gDLL->getSymbolID(HEALTHY_CHAR) : gDLL->getSymbolID(UNHEALTHY_CHAR);
+				}
+				CvWString szPrefix = gDLL->getText("TXT_KEY_BUILDING_CIVIC_HEALTH_HAPPINESS_CHANGE", abs(iChange), iSymbol);
+
+				if (!it->second.first.empty())
+				{
+					szBuffer.append(NEWLINE);
+					szBuffer.append(szPrefix);
+					szBuffer.append(gDLL->getText("TXT_KEY_BONUS_ANY_SPECIALBUILDING", it->second.first.GetCString()));
+				}
+				if (!it->second.second.empty())
+				{
+					szBuffer.append(NEWLINE);
+					szBuffer.append(szPrefix);
+					szBuffer.append(it->second.second);
 				}
 			}
 		}
-		// MOD - END - Relation Caching
+		// MOD - END - RI - Compact Bonus Building Effects
 
 		// MOD - START - RI - Bonus Production Modifiers in Pedia
 		// Grouped by modifier, largest first. The pedia only: a hover tooltip would grow far too long.
@@ -18158,7 +18241,7 @@ void CvGameTextMgr::setBonusHelpCiv(CvWStringBuffer &szBuffer, BonusTypes eBonus
 		// Epidemic system by Mexico
 		if (kBonus.getEpidemicModifier() != 0)
 		{
-			szTempBuffer.Format(L"%+d", (kBonus.getEpidemicModifier() * 100) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
+			szTempBuffer.Format(L"%+d", (kBonus.getEpidemicModifier() * 100) / GC.getCachedINT(GD_EPIDEMIC_RAND_BASE));
 			szBuffer.append(NEWLINE);
 			szBuffer.append(gDLL->getText("TXT_KEY_BONUS_EPIDEMIC_MODIFIER", szTempBuffer.GetCString(), kBonus.getEpidemicModifier() < 0 ? L"[ICON_EPIDEMIC_END]" : L"[ICON_EPIDEMIC]"));
 
@@ -19338,13 +19421,13 @@ void CvGameTextMgr::setMissionaryChanceDetails(CvWStringBuffer& szBuffer, const 
 	int iResistance = 0;
 	pUnit->getSpreadReligionChance(eReligion, pCity, &iPressure, &iResistance);
 
-	int iStrength = pUnit->getUnitInfo().getReligionSpreads(eReligion) * GC.getDefineINT("RELIGION_MISSIONARY_ZEAL_PERCENT") / 100;
+	int iStrength = pUnit->getUnitInfo().getReligionSpreads(eReligion) * GC.getCachedINT(GD_RELIGION_MISSIONARY_ZEAL_PERCENT) / 100;
 	szBuffer.append(NEWLINE);
 	szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_MISSIONARY_PRESSURE", iPressure, GET_PLAYER(pUnit->getOwnerINLINE()).getReligionProjectedZeal(eReligion),
 		GC.getReligionInfo(eReligion).getDescription(), iStrength));
 
 	const CvPlayer& kCityOwner = GET_PLAYER(pCity->getOwnerINLINE());
-	int iBase = GC.getDefineINT("RELIGION_RESISTANCE_BASE");
+	int iBase = GC.getCachedINT(GD_RELIGION_RESISTANCE_BASE);
 	int iEmptyModifier = kCityOwner.getEmptyCityResistanceModifier();
 	CvWString szParts;
 	if (pCity->getReligionCount() == 0 && eReligion != kCityOwner.getStateReligion() && iEmptyModifier != 0)
@@ -19370,7 +19453,7 @@ void CvGameTextMgr::setMissionaryChanceDetails(CvWStringBuffer& szBuffer, const 
 	if (pCity->getReligionCount() > 0)
 	{
 		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_MISSIONARY_DENT", iPressure * GC.getDefineINT("RELIGION_ATTEMPT_DENT_PERCENT") / 100));
+		szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_MISSIONARY_DENT", iPressure * GC.getCachedINT(GD_RELIGION_ATTEMPT_DENT_PERCENT) / 100));
 	}
 }
 
@@ -19390,9 +19473,9 @@ void CvGameTextMgr::setCanonActionHelp(CvWStringBuffer& szBuffer, const CvUnit* 
 	}
 	const CvGame& kGame = GC.getGameINLINE();
 	const CvReligionInfo& kReligion = GC.getReligionInfo(eReligion);
-	int iGain = GC.getDefineINT("RELIGION_PROPHET_CANON_GAIN");
-	int iLoss = GC.getDefineINT("RELIGION_PROPHET_CANON_LOSS");
-	int iMin = GC.getDefineINT("RELIGION_CANON_MIN");
+	int iGain = GC.getCachedINT(GD_RELIGION_PROPHET_CANON_GAIN);
+	int iLoss = GC.getCachedINT(GD_RELIGION_PROPHET_CANON_LOSS);
+	int iMin = GC.getCachedINT(GD_RELIGION_CANON_MIN);
 	int iOldZeal = kGame.getReligionCanonZeal(eReligion);
 	int iOldDevotion = kGame.getReligionCanonDevotion(eReligion);
 	int iNewZeal = std::max(iMin, kReligion.getBaseZeal() + kGame.getReligionCanonZealChange(eReligion) + (bTheology ? iGain : -iLoss));
@@ -19435,7 +19518,7 @@ void CvGameTextMgr::setRallyFaithfulHelp(CvWStringBuffer& szBuffer, const CvUnit
 	{
 		return;
 	}
-	int iCap = GC.getDefineINT("RELIGION_RALLY_PERCENT");
+	int iCap = GC.getCachedINT(GD_RELIGION_RALLY_PERCENT);
 	int iZealGap = std::max(0, iCap - pCity->getReligionZealChange(eReligion));
 	int iDevotionGap = std::max(0, iCap - pCity->getReligionDevotionChange(eReligion));
 	szBuffer.append(NEWLINE);
@@ -19503,13 +19586,13 @@ void CvGameTextMgr::setInquisitionTargetHelp(CvWStringBuffer& szBuffer, const Cv
 		{
 			bool bState = (eOwn == GET_PLAYER(pUnit->getOwnerINLINE()).getStateReligion());
 			szBuffer.append(gDLL->getText(bState ? "TXT_KEY_RELIGION_INQUISITION_STRENGTH" : "TXT_KEY_RELIGION_INQUISITION_STRENGTH_WORLD", iStrength,
-				pUnit->getRemoveReligionZeal(), GC.getReligionInfo(eOwn).getDescription(), GC.getDefineINT("RELIGION_INQUISITOR_ZEAL_PERCENT")));
+				pUnit->getRemoveReligionZeal(), GC.getReligionInfo(eOwn).getDescription(), GC.getCachedINT(GD_RELIGION_INQUISITOR_ZEAL_PERCENT)));
 		}
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_INQUISITION_RULE"));
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_INQUISITION_COST", pCity->flatPersecutionAngerLength(),
-			iStrength * GC.getDefineINT("RELIGION_ATTEMPT_DENT_PERCENT") / 100));
+			iStrength * GC.getCachedINT(GD_RELIGION_ATTEMPT_DENT_PERCENT) / 100));
 	}
 }
 
@@ -19521,7 +19604,7 @@ void CvGameTextMgr::setPaganismCityHelp(CvWStringBuffer& szBuffer, const CvCity&
 	szBuffer.append(NEWLINE);
 	szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_PAGAN_CITY_NONE"));
 
-	int iBase = GC.getDefineINT("RELIGION_RESISTANCE_BASE");
+	int iBase = GC.getCachedINT(GD_RELIGION_RESISTANCE_BASE);
 	int iModifier = kOwner.getEmptyCityResistanceModifier();
 	szBuffer.append(NEWLINE);
 	if (iModifier != 0)
@@ -19582,7 +19665,7 @@ void CvGameTextMgr::setSecularizationHelp(CvWStringBuffer& szBuffer)
 	const CvGame& kGame = GC.getGameINLINE();
 	szBuffer.append(CvWString::format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_HIGHLIGHT_TEXT"), gDLL->getText("TXT_KEY_RELIGION_SECULARIZATION_TITLE", kGame.getSecularization()).GetCString()));
 	szBuffer.append(NEWLINE);
-	szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_SECULARIZATION_EFFECT", 100 - kGame.getSecularizationZealPercent(), GC.getDefineINT("RELIGION_SECULARIZATION_MAX_ZEAL_PENALTY")));
+	szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_SECULARIZATION_EFFECT", 100 - kGame.getSecularizationZealPercent(), GC.getCachedINT(GD_RELIGION_SECULARIZATION_MAX_ZEAL_PENALTY)));
 
 	// Same count as CvGame::updateSecularization
 	int iAlive = 0;
@@ -19696,7 +19779,7 @@ void CvGameTextMgr::buildEpidemicGlobalModifierString(CvWStringBuffer &szBuffer,
 		}
 		
 		CvWString szTempBuffer;
-		szTempBuffer.Format(L"%+d", (GC.getTechInfo(eTech).getGlobalEpidemicModifier() * 100) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
+		szTempBuffer.Format(L"%+d", (GC.getTechInfo(eTech).getGlobalEpidemicModifier() * 100) / GC.getCachedINT(GD_EPIDEMIC_RAND_BASE));
 		szBuffer.append(gDLL->getText("TXT_KEY_GLOBAL_EPIDEMIC_MODIFIER", szTempBuffer.GetCString(), GC.getTechInfo(eTech).getGlobalEpidemicModifier() < 0 ? L"[ICON_EPIDEMIC_END]" : L"[ICON_EPIDEMIC]"));
 	}
 }
@@ -21035,7 +21118,7 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 		// Epidemic system by Mexico
 		if (kImprovement.getEpidemicModifier() != 0)
 		{
-			szTempBuffer.Format(L"%+d", (kImprovement.getEpidemicModifier() * 100) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
+			szTempBuffer.Format(L"%+d", (kImprovement.getEpidemicModifier() * 100) / GC.getCachedINT(GD_EPIDEMIC_RAND_BASE));
 			szBuffer.append(NEWLINE);
 			szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_EPIDEMIC_MODIFIER", szTempBuffer.GetCString(), kImprovement.getEpidemicModifier() < 0 ? L"[ICON_EPIDEMIC_END]" : L"[ICON_EPIDEMIC]"));
 		}
@@ -21200,7 +21283,7 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 	// MOD - END - RI - Attitude Cache Consistency
 
 	// advc.sha:
-	bool bSHowHiddenAttitude = (GC.getDefineINT("SHOW_HIDDEN_ATTITUDE") == 1 || g.isDebugMode());
+	bool bSHowHiddenAttitude = (GC.getCachedINT(GD_SHOW_HIDDEN_ATTITUDE) == 1 || g.isDebugMode());
 	bool bObscurePersonality = (g.isOption(GAMEOPTION_RANDOM_PERSONALITIES) && !g.isDebugMode());
 	// MOD - START - RI - Tooltip Reasons
 	const bool bReasons = getBugOptionBOOL("Scores__AttitudeReasons", true);
@@ -21879,7 +21962,7 @@ void CvGameTextMgr::setFeatureHelp(CvWStringBuffer &szBuffer, FeatureTypes eFeat
 	if (feature.getEpidemicModifier() != 0)
 	{
 		CvWString szTempBuffer;
-		szTempBuffer.Format(L"%+d", (feature.getEpidemicModifier() * 100) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
+		szTempBuffer.Format(L"%+d", (feature.getEpidemicModifier() * 100) / GC.getCachedINT(GD_EPIDEMIC_RAND_BASE));
 		szBuffer.append(gDLL->getText("TXT_KEY_FEATURE_EPIDEMIC", szTempBuffer.GetCString(), feature.getEpidemicModifier() < 0 ? L"[ICON_EPIDEMIC_END]" : L"[ICON_EPIDEMIC]"));
 	}
 	// MOD - END - Epidemics
@@ -22188,7 +22271,7 @@ void CvGameTextMgr::setHandicapHelp(CvWStringBuffer &szBuffer, HandicapTypes eHa
 	}
 
 	// MOD - START - Epidemics
-	const int iRandBase = GC.getDefineINT("EPIDEMIC_RAND_BASE");
+	const int iRandBase = GC.getCachedINT(GD_EPIDEMIC_RAND_BASE);
 
 	szTemp.Format(L"%d", (kHandicap.getEpidemicBaseRate() * 100) / iRandBase);
 	szBuffer.append(NEWLINE);
@@ -22606,7 +22689,7 @@ void CvGameTextMgr::buildFinanceAwaySupplyString(CvWStringBuffer& szBuffer, Play
 	if (iPaidUnits > 0)
 	{
 		szHandicap += gDLL->getText("TXT_KEY_FINANCE_ADVISOR_DETAIL_PAID_UNITS", iPaidUnits,
-				formatFinanceGoldTimes100(GC.getDefineINT("INITIAL_OUTSIDE_UNIT_GOLD_PERCENT")).GetCString());
+				formatFinanceGoldTimes100(GC.getCachedINT(GD_INITIAL_OUTSIDE_UNIT_GOLD_PERCENT)).GetCString());
 	}
 	appendFinanceInflationDetail(szHandicap, player);
 	// MOD - END - RI - Finance Tooltip Detail
@@ -24039,29 +24122,29 @@ void CvGameTextMgr::setVassalRevoltHelp(CvWStringBuffer& szBuffer, TeamTypes eMa
 
 	int iMasterLand = kMaster.getTotalLand(false);
 	int iVassalLand = kVassal.getTotalLand(false);
-	if (iMasterLand > 0 && GC.getDefineINT("FREE_VASSAL_LAND_PERCENT") >= 0)
+	if (iMasterLand > 0 && GC.getCachedINT(GD_FREE_VASSAL_LAND_PERCENT) >= 0)
 	{
-		szBuffer.append(gDLL->getText("TXT_KEY_MISC_VASSAL_LAND_STATS", (iVassalLand * 100) / iMasterLand, GC.getDefineINT("FREE_VASSAL_LAND_PERCENT")));
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_VASSAL_LAND_STATS", (iVassalLand * 100) / iMasterLand, GC.getCachedINT(GD_FREE_VASSAL_LAND_PERCENT)));
 	}
 
 	int iMasterPop = kMaster.getTotalPopulation(false);
 	int iVassalPop = kVassal.getTotalPopulation(false);
-	if (iMasterPop > 0 && GC.getDefineINT("FREE_VASSAL_POPULATION_PERCENT") >= 0)
+	if (iMasterPop > 0 && GC.getCachedINT(GD_FREE_VASSAL_POPULATION_PERCENT) >= 0)
 	{
-		szBuffer.append(gDLL->getText("TXT_KEY_MISC_VASSAL_POPULATION_STATS", (iVassalPop * 100) / iMasterPop, GC.getDefineINT("FREE_VASSAL_POPULATION_PERCENT")));
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_VASSAL_POPULATION_STATS", (iVassalPop * 100) / iMasterPop, GC.getCachedINT(GD_FREE_VASSAL_POPULATION_PERCENT)));
 	}
 
-	if (GC.getDefineINT("VASSAL_REVOLT_OWN_LOSSES_FACTOR") > 0 && kVassal.getVassalPower() > 0)
+	if (GC.getCachedINT(GD_VASSAL_REVOLT_OWN_LOSSES_FACTOR) > 0 && kVassal.getVassalPower() > 0)
 	{
-		szBuffer.append(gDLL->getText("TXT_KEY_MISC_VASSAL_AREA_LOSS", (iVassalLand * 100) / kVassal.getVassalPower(), GC.getDefineINT("VASSAL_REVOLT_OWN_LOSSES_FACTOR")));
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_VASSAL_AREA_LOSS", (iVassalLand * 100) / kVassal.getVassalPower(), GC.getCachedINT(GD_VASSAL_REVOLT_OWN_LOSSES_FACTOR)));
 	}
 
-	if (GC.getDefineINT("VASSAL_REVOLT_MASTER_LOSSES_FACTOR") > 0 && kVassal.getMasterPower() > 0)
+	if (GC.getCachedINT(GD_VASSAL_REVOLT_MASTER_LOSSES_FACTOR) > 0 && kVassal.getMasterPower() > 0)
 	{
 		// MOD - START - RI - Master land loss tooltip
 		// Match CvTeam::canVassalRevolt: MasterPower and the revolt check both use getTotalLand()
 		// (own land + half of each vassal's land); iMasterLand excludes vassals and understates the ratio.
-		szBuffer.append(gDLL->getText("TXT_KEY_MISC_MASTER_AREA_LOSS", (kMaster.getTotalLand() * 100) / kVassal.getMasterPower(), GC.getDefineINT("VASSAL_REVOLT_MASTER_LOSSES_FACTOR")));
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_MASTER_AREA_LOSS", (kMaster.getTotalLand() * 100) / kVassal.getMasterPower(), GC.getCachedINT(GD_VASSAL_REVOLT_MASTER_LOSSES_FACTOR)));
 		// MOD - END - RI - Master land loss tooltip
 	}
 
@@ -24266,7 +24349,7 @@ void CvGameTextMgr::parseGreatPeopleHelp(CvWStringBuffer &szBuffer, CvCity& city
 
 	if (owner.isGoldenAge())
 	{
-		int iGoldenAgeMod = GC.getDefineINT("GOLDEN_AGE_GREAT_PEOPLE_MODIFIER");
+		int iGoldenAgeMod = GC.getCachedINT(GD_GOLDEN_AGE_GREAT_PEOPLE_MODIFIER);
 
 		if (0 != iGoldenAgeMod)
 		{
@@ -24587,14 +24670,14 @@ void CvGameTextMgr::setScoreHelp(CvWStringBuffer &szString, PlayerTypes ePlayer)
 		int iPopScore = 0;
 		if (iMaxPop > 0)
 		{
-			iPopScore = (GC.getDefineINT("SCORE_POPULATION_FACTOR") * iPop) / iMaxPop;
+			iPopScore = (GC.getCachedINT(GD_SCORE_POPULATION_FACTOR) * iPop) / iMaxPop;
 		}
 		int iLand = player.getLandScore();
 		int iMaxLand = GC.getGameINLINE().getMaxLand();
 		int iLandScore = 0;
 		if (iMaxLand > 0)
 		{
-			iLandScore = (GC.getDefineINT("SCORE_LAND_FACTOR") * iLand) / iMaxLand;
+			iLandScore = (GC.getCachedINT(GD_SCORE_LAND_FACTOR) * iLand) / iMaxLand;
 		}
 		int iTech = player.getTechScore();
 		int iMaxTech = GC.getGameINLINE().getMaxTech();
@@ -24608,14 +24691,14 @@ void CvGameTextMgr::setScoreHelp(CvWStringBuffer &szString, PlayerTypes ePlayer)
 		int iTechScore = 0;
 		if( iMaxTech > 0 )
 		{
-			iTechScore = (GC.getDefineINT("SCORE_TECH_FACTOR") * iTech) / iMaxTech;
+			iTechScore = (GC.getCachedINT(GD_SCORE_TECH_FACTOR) * iTech) / iMaxTech;
 		}
 		int iWonders = player.getWondersScore();
 		int iMaxWonders = GC.getGameINLINE().getMaxWonders();
 		int iWondersScore = 0;
 		if( iMaxWonders > 0 )
 		{
-			iWondersScore = (GC.getDefineINT("SCORE_WONDER_FACTOR") * iWonders) / iMaxWonders;
+			iWondersScore = (GC.getCachedINT(GD_SCORE_WONDER_FACTOR) * iWonders) / iMaxWonders;
 		}
 		*/
 /************************************************************************************************/
@@ -24633,22 +24716,22 @@ void CvGameTextMgr::setScoreHelp(CvWStringBuffer &szString, PlayerTypes ePlayer)
 		int iPopulation = player.getPopScore();
 		int iInitPopulation = GC.getGameINLINE().getInitPopulation();
 		int iMaxPopulation = GC.getGameINLINE().getMaxPopulation();
-		int iPopulationScore = player.getScoreComponent(iPopulation, iInitPopulation, iMaxPopulation, GC.getDefineINT("SCORE_POPULATION_FACTOR"), true, false, false);
+		int iPopulationScore = player.getScoreComponent(iPopulation, iInitPopulation, iMaxPopulation, GC.getCachedINT(GD_SCORE_POPULATION_FACTOR), true, false, false);
 
 		int iLand = player.getLandScore();
 		int iInitLand = GC.getGameINLINE().getInitLand();
 		int iMaxLand = GC.getGameINLINE().getMaxLand();
-		int iLandScore = player.getScoreComponent(iLand, iInitLand, iMaxLand, GC.getDefineINT("SCORE_LAND_FACTOR"), true, false, false);
+		int iLandScore = player.getScoreComponent(iLand, iInitLand, iMaxLand, GC.getCachedINT(GD_SCORE_LAND_FACTOR), true, false, false);
 
 		int iTech = player.getTechScore();
 		int iInitTech = GC.getGameINLINE().getInitTech();
 		int iMaxTech = GC.getGameINLINE().getMaxTech();
-		int iTechScore = player.getScoreComponent(iTech, iInitTech, iMaxTech, GC.getDefineINT("SCORE_TECH_FACTOR"), true, false, false);
+		int iTechScore = player.getScoreComponent(iTech, iInitTech, iMaxTech, GC.getCachedINT(GD_SCORE_TECH_FACTOR), true, false, false);
 
 		int iWonders = player.getWondersScore();
 		int iInitWonders = GC.getGameINLINE().getInitWonders();
 		int iMaxWonders = GC.getGameINLINE().getMaxWonders();
-		int iWondersScore = player.getScoreComponent(iWonders, iInitWonders, iMaxWonders, GC.getDefineINT("SCORE_WONDER_FACTOR"), false, false, false);
+		int iWondersScore = player.getScoreComponent(iWonders, iInitWonders, iMaxWonders, GC.getCachedINT(GD_SCORE_WONDER_FACTOR), false, false, false);
 
 		int iTotalScore = player.calculateScore();
 		int iVictoryScore = player.calculateScore(true, true);
@@ -24856,12 +24939,12 @@ void CvGameTextMgr::setEventHelp(CvWStringBuffer& szBuffer, EventTypes eEvent, i
 		if (kEvent.isCityEffect() || kEvent.isOtherPlayerCityEffect())
 		{
 			szBuffer.append(NEWLINE);
-			szBuffer.append(gDLL->getText("TXT_KEY_EVENT_TEMP_HAPPY_CITY", GC.getDefineINT("TEMP_HAPPY"), kEvent.getHappyTurns(), szCity.GetCString()));
+			szBuffer.append(gDLL->getText("TXT_KEY_EVENT_TEMP_HAPPY_CITY", GC.getCachedINT(GD_TEMP_HAPPY), kEvent.getHappyTurns(), szCity.GetCString()));
 		}
 		else
 		{
 			szBuffer.append(NEWLINE);
-			szBuffer.append(gDLL->getText("TXT_KEY_EVENT_TEMP_HAPPY", GC.getDefineINT("TEMP_HAPPY"), kEvent.getHappyTurns()));
+			szBuffer.append(gDLL->getText("TXT_KEY_EVENT_TEMP_HAPPY", GC.getCachedINT(GD_TEMP_HAPPY), kEvent.getHappyTurns()));
 		}
 	}
 
@@ -25607,7 +25690,7 @@ void CvGameTextMgr::setTradeRouteHelp(CvWStringBuffer &szBuffer, int iRoute, CvC
 
 			if (pCity->isConnectedToCapital())
 			{
-				iNewMod = GC.getDefineINT("CAPITAL_TRADE_MODIFIER");
+				iNewMod = GC.getCachedINT(GD_CAPITAL_TRADE_MODIFIER);
 				if (0 != iNewMod)
 				{
 					szBuffer.append(NEWLINE);
@@ -25620,7 +25703,7 @@ void CvGameTextMgr::setTradeRouteHelp(CvWStringBuffer &szBuffer, int iRoute, CvC
 			{
 				if (pCity->area() != pOtherCity->area())
 				{
-					iNewMod = GC.getDefineINT("OVERSEAS_TRADE_MODIFIER");
+					iNewMod = GC.getCachedINT(GD_OVERSEAS_TRADE_MODIFIER);
 					if (0 != iNewMod)
 					{
 						szBuffer.append(NEWLINE);
@@ -25943,7 +26026,7 @@ void CvGameTextMgr::setEspionageCostHelp(CvWStringBuffer &szBuffer, EspionageMis
 		if (pCity != NULL && GC.getEspionageMissionInfo(eMission).isTargetsCity())
 		{
 			// City Population
-			iTempModifier = (GC.getDefineINT("ESPIONAGE_CITY_POP_EACH_MOD") * (pCity->getPopulation() - 1));
+			iTempModifier = (GC.getCachedINT(GD_ESPIONAGE_CITY_POP_EACH_MOD) * (pCity->getPopulation() - 1));
 			if (0 != iTempModifier)
 			{
 				szBuffer.append(NEWLINE);
@@ -25955,7 +26038,7 @@ void CvGameTextMgr::setEspionageCostHelp(CvWStringBuffer &szBuffer, EspionageMis
 			// Trade Route
 			if (pCity->isTradeRoute(kPlayer.getID()))
 			{
-				iTempModifier = GC.getDefineINT("ESPIONAGE_CITY_TRADE_ROUTE_MOD");
+				iTempModifier = GC.getCachedINT(GD_ESPIONAGE_CITY_TRADE_ROUTE_MOD);
 				if (0 != iTempModifier)
 				{
 					szBuffer.append(NEWLINE);
@@ -25974,12 +26057,12 @@ void CvGameTextMgr::setEspionageCostHelp(CvWStringBuffer &szBuffer, EspionageMis
 				{
 					if (GET_PLAYER(eTargetPlayer).getStateReligion() != eReligion)
 					{
-						iTempModifier += GC.getDefineINT("ESPIONAGE_CITY_RELIGION_STATE_MOD");
+						iTempModifier += GC.getCachedINT(GD_ESPIONAGE_CITY_RELIGION_STATE_MOD);
 					}
 
 					if (kPlayer.hasHolyCity(eReligion))
 					{
-						iTempModifier += GC.getDefineINT("ESPIONAGE_CITY_HOLY_CITY_MOD");
+						iTempModifier += GC.getCachedINT(GD_ESPIONAGE_CITY_HOLY_CITY_MOD);
 					}
 				}
 
@@ -25996,7 +26079,7 @@ void CvGameTextMgr::setEspionageCostHelp(CvWStringBuffer &szBuffer, EspionageMis
 			// MOD - START - Stock Culture
 			// TODO: Decide on culture style
 			/* original bts code */
-			iTempModifier = - (pCity->getCultureTimes100(kPlayer.getID()) * GC.getDefineINT("ESPIONAGE_CULTURE_MULTIPLIER_MOD")) / std::max(1, pCity->getCultureTimes100(eTargetPlayer) + pCity->getCultureTimes100(kPlayer.getID()));
+			iTempModifier = - (pCity->getCultureTimes100(kPlayer.getID()) * GC.getCachedINT(GD_ESPIONAGE_CULTURE_MULTIPLIER_MOD)) / std::max(1, pCity->getCultureTimes100(eTargetPlayer) + pCity->getCultureTimes100(kPlayer.getID()));
 			if (0 != iTempModifier)
 			{
 				szBuffer.append(NEWLINE);
@@ -26024,7 +26107,7 @@ void CvGameTextMgr::setEspionageCostHelp(CvWStringBuffer &szBuffer, EspionageMis
 			// K-Mod. Culture Mod. (Based on plot culture rather than city culture.)
 			if (eMission == NO_ESPIONAGEMISSION || GC.getEspionageMissionInfo(eMission).isSelectPlot() || GC.getEspionageMissionInfo(eMission).isTargetsCity())
 			{
-				iTempModifier = - (pPlot->getCulture(kPlayer.getID()) * GC.getDefineINT("ESPIONAGE_CULTURE_MULTIPLIER_MOD")) / std::max(1, pPlot->getCulture(eTargetPlayer) + pPlot->getCulture(kPlayer.getID()));
+				iTempModifier = - (pPlot->getCulture(kPlayer.getID()) * GC.getCachedINT(GD_ESPIONAGE_CULTURE_MULTIPLIER_MOD)) / std::max(1, pPlot->getCulture(eTargetPlayer) + pPlot->getCulture(kPlayer.getID()));
 				if (0 != iTempModifier)
 				{
 					szBuffer.append(NEWLINE);
@@ -26057,7 +26140,7 @@ void CvGameTextMgr::setEspionageCostHelp(CvWStringBuffer &szBuffer, EspionageMis
 				}
 			}
 
-			iTempModifier = (iDistance + GC.getMapINLINE().maxPlotDistance()) * GC.getDefineINT("ESPIONAGE_DISTANCE_MULTIPLIER_MOD") / GC.getMapINLINE().maxPlotDistance() - 100;
+			iTempModifier = (iDistance + GC.getMapINLINE().maxPlotDistance()) * GC.getCachedINT(GD_ESPIONAGE_DISTANCE_MULTIPLIER_MOD) / GC.getMapINLINE().maxPlotDistance() - 100;
 			if (0 != iTempModifier)
 			{
 				szBuffer.append(NEWLINE);
@@ -26070,7 +26153,7 @@ void CvGameTextMgr::setEspionageCostHelp(CvWStringBuffer &szBuffer, EspionageMis
 		// Spy presence mission cost alteration
 		if (NULL != pSpyUnit)
 		{
-			iTempModifier = -(pSpyUnit->getFortifyTurns() * GC.getDefineINT("ESPIONAGE_EACH_TURN_UNIT_COST_DECREASE"));
+			iTempModifier = -(pSpyUnit->getFortifyTurns() * GC.getCachedINT(GD_ESPIONAGE_EACH_TURN_UNIT_COST_DECREASE));
 			if (0 != iTempModifier)
 			{
 				szBuffer.append(NEWLINE);
@@ -26548,14 +26631,14 @@ void CvGameTextMgr::getTurnTimerText(CvWString& strText)
 				}
 			}
 
-			if (GC.getGameINLINE().isOption(GAMEOPTION_ADVANCED_START) && !GC.getGameINLINE().isOption(GAMEOPTION_ALWAYS_WAR) && GC.getGameINLINE().getElapsedGameTurns() <= GC.getDefineINT("PEACE_TREATY_LENGTH"))
+			if (GC.getGameINLINE().isOption(GAMEOPTION_ADVANCED_START) && !GC.getGameINLINE().isOption(GAMEOPTION_ALWAYS_WAR) && GC.getGameINLINE().getElapsedGameTurns() <= GC.getCachedINT(GD_PEACE_TREATY_LENGTH))
 			{
 				if (!strText.empty())
 				{
 					strText += L" -- ";
 				}
 
-				strText += gDLL->getText("TXT_KEY_MISC_ADVANCED_START_PEACE_REMAINING", GC.getDefineINT("PEACE_TREATY_LENGTH") - GC.getGameINLINE().getElapsedGameTurns());
+				strText += gDLL->getText("TXT_KEY_MISC_ADVANCED_START_PEACE_REMAINING", GC.getCachedINT(GD_PEACE_TREATY_LENGTH) - GC.getGameINLINE().getElapsedGameTurns());
 			}
 			else if (iMinVictoryTurns < MAX_INT)
 			{
@@ -26802,7 +26885,7 @@ void CvGameTextMgr::getUnitDataForAS(std::vector<CvWBData>& mapUnitList)
 				szBuffer.clear();
 				setUnitHelp(szBuffer, eUnit);
 
-				int iMaxUnitsPerCity = GC.getDefineINT("ADVANCED_START_MAX_UNITS_PER_CITY");
+				int iMaxUnitsPerCity = GC.getCachedINT(GD_ADVANCED_START_MAX_UNITS_PER_CITY);
 				if (iMaxUnitsPerCity >= 0 && GC.getUnitInfo(eUnit).isMilitarySupport())
 				{
 					szBuffer.append(NEWLINE);

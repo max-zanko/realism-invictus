@@ -368,6 +368,16 @@ m_paMainMenus(NULL)
 /* BETTER_BTS_AI_MOD                       END                                                  */
 /************************************************************************************************/
 {
+	// MOD - START - RI - Cached Global Defines
+	for (int iI = 0; iI < NUM_GLOBAL_DEFINE_INTS; iI++)
+	{
+		m_aiCachedDefineInt[iI] = 0;
+	}
+	for (int iI = 0; iI < NUM_GLOBAL_DEFINE_FLOATS; iI++)
+	{
+		m_afCachedDefineFloat[iI] = 0.0f;
+	}
+	// MOD - END - RI - Cached Global Defines
 }
 
 CvGlobals::~CvGlobals()
@@ -3009,6 +3019,60 @@ FVariableSystem* CvGlobals::getDefinesVarSystem()
 
 void CvGlobals::cacheGlobals()
 {
+	// MOD - START - RI - Cached Global Defines
+	// Names and absent-define defaults, in the same order as the GlobalDefine*Types enums.
+	static const char* const aszIntNames[] =
+	{
+#define DEFINE_INT(name, def) #name,
+#define DEFINE_FLOAT(name, def)
+#include "CvGlobalDefineList.h"
+#undef DEFINE_INT
+#undef DEFINE_FLOAT
+		NULL
+	};
+	static const int aiIntDefaults[] =
+	{
+#define DEFINE_INT(name, def) def,
+#define DEFINE_FLOAT(name, def)
+#include "CvGlobalDefineList.h"
+#undef DEFINE_INT
+#undef DEFINE_FLOAT
+		0
+	};
+	static const char* const aszFloatNames[] =
+	{
+#define DEFINE_INT(name, def)
+#define DEFINE_FLOAT(name, def) #name,
+#include "CvGlobalDefineList.h"
+#undef DEFINE_INT
+#undef DEFINE_FLOAT
+		NULL
+	};
+	static const float afFloatDefaults[] =
+	{
+#define DEFINE_INT(name, def)
+#define DEFINE_FLOAT(name, def) def,
+#include "CvGlobalDefineList.h"
+#undef DEFINE_INT
+#undef DEFINE_FLOAT
+		0.0f
+	};
+
+	for (int iI = 0; iI < NUM_GLOBAL_DEFINE_INTS; iI++)
+	{
+		m_aiCachedDefineInt[iI] = getDefineINT(aszIntNames[iI], aiIntDefaults[iI]);
+	}
+	for (int iI = 0; iI < NUM_GLOBAL_DEFINE_FLOATS; iI++)
+	{
+		float fValue = afFloatDefaults[iI];
+		if (!getDefinesVarSystem()->GetValue(aszFloatNames[iI], fValue))
+		{
+			fValue = afFloatDefaults[iI];
+		}
+		m_afCachedDefineFloat[iI] = fValue;
+	}
+	// MOD - END - RI - Cached Global Defines
+
 	m_iEXTRA_YIELD = getDefineINT("EXTRA_YIELD"); // K-Mod
 	// MOD - START - Cached hot-path defines (performance)
 	m_iMAX_TRADE_ROUTES = getDefineINT("MAX_TRADE_ROUTES");

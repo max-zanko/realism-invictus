@@ -278,6 +278,11 @@
 			<KFM>None</KFM>
 		</MovieArtInfo>
 		<MovieArtInfo>
+			<Type>ART_DEF_MOVIE_ASKLEPIEION</Type>
+			<Path>Art/Movies/asklepieion.bik</Path>
+			<KFM>None</KFM>
+		</MovieArtInfo>		
+		<MovieArtInfo>
 			<Type>ART_DEF_MOVIE_LOUVRE</Type>
 			<Path>Art/Movies/louvre.bik</Path>
 			<KFM>None</KFM>

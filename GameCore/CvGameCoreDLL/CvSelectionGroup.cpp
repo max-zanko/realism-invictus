@@ -179,7 +179,7 @@ void CvSelectionGroup::doTurn()
 			CvUnit* pHeadUnit = getHeadUnit();
 			if (pHeadUnit && pHeadUnit->isSpy() && pHeadUnit->plot()->getTeam() != getTeam())
 			{
-				if (pHeadUnit->getFortifyTurns() == GC.getDefineINT("MAX_FORTIFY_TURNS")-1)
+				if (pHeadUnit->getFortifyTurns() == GC.getCachedINT(GD_MAX_FORTIFY_TURNS)-1)
 				{
 					setActivityType(ACTIVITY_AWAKE); // time to wake up!
 				}
@@ -271,7 +271,7 @@ void CvSelectionGroup::doTurn()
 					CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
 					pUnitNode = nextUnitNode(pUnitNode);
 
-					int iWaitTurns = (GC.getDefineINT("MIN_TIMER_UNIT_DOUBLE_MOVES") - (GC.getGameINLINE().getTurnSlice() - pLoopUnit->getLastMoveTurn()));
+					int iWaitTurns = (GC.getCachedINT(GD_MIN_TIMER_UNIT_DOUBLE_MOVES) - (GC.getGameINLINE().getTurnSlice() - pLoopUnit->getLastMoveTurn()));
 
 					if (iWaitTurns > iBestWaitTurns)
 					{
@@ -3977,7 +3977,7 @@ bool CvSelectionGroup::groupBuild(BuildTypes eBuild)
 		{
 			if (GET_PLAYER(getOwnerINLINE()).isOption(PLAYEROPTION_SAFE_AUTOMATION))
 			{
-				if ((pPlot->getImprovementType() != NO_IMPROVEMENT) && (pPlot->getImprovementType() != (ImprovementTypes)(GC.getDefineINT("RUINS_IMPROVEMENT"))))
+				if ((pPlot->getImprovementType() != NO_IMPROVEMENT) && (pPlot->getImprovementType() != (ImprovementTypes)(GC.getCachedINT(GD_RUINS_IMPROVEMENT))))
 				{
 					BonusTypes eBonus = (BonusTypes)pPlot->getNonObsoleteBonusType(GET_PLAYER(getOwnerINLINE()).getTeam());
 					if ((eBonus == NO_BONUS) || !GC.getImprovementInfo(eImprovement).isImprovementBonusTrade(eBonus))
@@ -3995,7 +3995,7 @@ bool CvSelectionGroup::groupBuild(BuildTypes eBuild)
 	// Note. The only time this bit of code might matter is if the automated unit has orders queued. Ideally, the AI should never issue orders which violate the leave old improvements rule.
 	if (isAutomated() && GET_PLAYER(getOwnerINLINE()).isOption(PLAYEROPTION_SAFE_AUTOMATION) &&
 		GC.getBuildInfo(eBuild).getImprovement() != NO_IMPROVEMENT && pPlot->getImprovementType() != NO_IMPROVEMENT &&
-		pPlot->getImprovementType() != GC.getDefineINT("RUINS_IMPROVEMENT") && getAutomateType() != AUTOMATE_UPGRADE_FARMS &&
+		pPlot->getImprovementType() != GC.getCachedINT(GD_RUINS_IMPROVEMENT) && getAutomateType() != AUTOMATE_UPGRADE_FARMS &&
 		getAutomateType() != AUTOMATE_MECHANISE_FARMS) // MOD - RI - Mechanise Farms Automation
 	{
 		FAssertMsg(false, "AI has issued an order which violates PLAYEROPTION_SAFE_AUTOMATION"); 
@@ -4540,7 +4540,7 @@ bool CvSelectionGroup::canDoMission(int iMission, int iData1, int iData2, int iF
 /* Advanced Automations                                                                         */
 /************************************************************************************************/
 		case MISSION_ESPIONAGE_SLEEP:
-			if (pLoopUnit->canSleep(pPlot) && pLoopUnit->canEspionage(pPlot, true) && pLoopUnit->getFortifyTurns() != GC.getDefineINT("MAX_FORTIFY_TURNS"))
+			if (pLoopUnit->canSleep(pPlot) && pLoopUnit->canEspionage(pPlot, true) && pLoopUnit->getFortifyTurns() != GC.getCachedINT(GD_MAX_FORTIFY_TURNS))
 			{
 				return true;
 			}

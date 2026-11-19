@@ -267,7 +267,7 @@ void CvCityAI::AI_assignWorkingPlots()
 	PROFILE_FUNC();
 
 	/* original bts code
-	if (0 != GC.getDefineINT("AI_SHOULDNT_MANAGE_PLOT_ASSIGNMENT"))
+	if (0 != GC.getCachedINT(GD_AI_SHOULDNT_MANAGE_PLOT_ASSIGNMENT))
 	{
 		return;
 	} */ // K-Mod. that option would break a bunch of stuff.
@@ -1135,13 +1135,13 @@ void CvCityAI::AI_chooseProduction()
 	if (bMusterEligible && (bPlanMuster || warMusterHasPreyHold(GET_TEAM(getTeam()), pArea)))
 	{
 		const int iSiege = kPlayer.AI_countBombardUnits(UNITAI_ATTACK_CITY) + kPlayer.AI_countBombardUnitsMaking();
-		if (kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_ATTACK_CITY) - iSiege < GC.getDefineINT("WAR_MUSTER_ATTACKERS"))
+		if (kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_ATTACK_CITY) - iSiege < GC.getCachedINT(GD_WAR_MUSTER_ATTACKERS))
 		{
 			UnitTypes eAttacker = NO_UNIT;
 			kPlayer.AI_bestCityUnitAIValue(UNITAI_ATTACK_CITY, this, &eAttacker, /*bAttackerOnly*/ true);
 			if (eAttacker != NO_UNIT
-				&& getProductionTurnsLeft(eAttacker, 0) <= GC.getDefineINT("WAR_MUSTER_MAX_TURNS")
-				&& GC.getGameINLINE().getSorenRandNum(100, "AI war muster") < GC.getDefineINT("WAR_MUSTER_ODDS")
+				&& getProductionTurnsLeft(eAttacker, 0) <= GC.getCachedINT(GD_WAR_MUSTER_MAX_TURNS)
+				&& GC.getGameINLINE().getSorenRandNum(100, "AI war muster") < GC.getCachedINT(GD_WAR_MUSTER_ODDS)
 				&& AI_chooseUnit(eAttacker, UNITAI_ATTACK_CITY))
 			{
 				return;
@@ -4587,7 +4587,7 @@ BuildingTypes CvCityAI::AI_bestBuildingThreshold(int iFocusFlags, int iMaxTurns,
 			}
 			if (iLimit != -1)
 			{
-				const int iMaxNumWonders = (GC.getGameINLINE().isOption(GAMEOPTION_ONE_CITY_CHALLENGE) && isHuman()) ? GC.getDefineINT("MAX_NATIONAL_WONDERS_PER_CITY_FOR_OCC") : GC.getDefineINT("MAX_NATIONAL_WONDERS_PER_CITY");
+				const int iMaxNumWonders = (GC.getGameINLINE().isOption(GAMEOPTION_ONE_CITY_CHALLENGE) && isHuman()) ? GC.getCachedINT(GD_MAX_NATIONAL_WONDERS_PER_CITY_FOR_OCC) : GC.getCachedINT(GD_MAX_NATIONAL_WONDERS_PER_CITY);
 
 				if (isNationalWonderClass(eLoopClass) && iMaxNumWonders != -1)
 				{
@@ -5853,9 +5853,9 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 							}
 							// K-Mod. (What's with all the "losing means we need drafting" mentality in the BBAI code? It's... not the right way to look at it.)
 							// (NOTE: "conscript_population_per_cost" is actually "production_per_conscript_population". The developers didn't know what "per" means.)
-							int iConscriptPop = std::max(1, GC.getUnitInfo(eConscript).getProductionCost() / GC.getDefineINT("CONSCRIPT_POPULATION_PER_COST"));
+							int iConscriptPop = std::max(1, GC.getUnitInfo(eConscript).getProductionCost() / GC.getCachedINT(GD_CONSCRIPT_POPULATION_PER_COST));
 							int iProductionFactor = 100 * GC.getUnitInfo(eConscript).getProductionCost();
-							iProductionFactor /= iConscriptPop * GC.getDefineINT("CONSCRIPT_POPULATION_PER_COST");
+							iProductionFactor /= iConscriptPop * GC.getCachedINT(GD_CONSCRIPT_POPULATION_PER_COST);
 							iTempValue *= iProductionFactor;
 							iTempValue /= 100;
 							iTempValue *= iNumCities;
@@ -8478,7 +8478,7 @@ int CvCityAI::AI_neededDefenders()
 	if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_REVOLUTIONS))
 	{
 		int iMargin = -20;
-		int iUnitReduction = -GC.getDefineINT("SEPARATISM_UNIT");
+		int iUnitReduction = -GC.getCachedINT(GD_SEPARATISM_UNIT);
 		int iCitySeparatism = getCitySeparatism();
 		int iCitySeparatismTemp = getCitySeparatismTemp();
 		int iCitySeparatismUnit = getCitySeparatismDefenders();
@@ -8967,7 +8967,7 @@ int CvCityAI::AI_totalBestBuildValue(CvArea* pArea)
 			{
 				if (pLoopPlot->area() == pArea)
 				{
-					if ((pLoopPlot->getImprovementType() == NO_IMPROVEMENT) || !(GET_PLAYER(getOwnerINLINE()).isHumanOption(PLAYEROPTION_SAFE_AUTOMATION) && !(pLoopPlot->getImprovementType() == (GC.getDefineINT("RUINS_IMPROVEMENT"))))) // MOD - RI - Autoplay Ignores Player Options
+					if ((pLoopPlot->getImprovementType() == NO_IMPROVEMENT) || !(GET_PLAYER(getOwnerINLINE()).isHumanOption(PLAYEROPTION_SAFE_AUTOMATION) && !(pLoopPlot->getImprovementType() == (GC.getCachedINT(GD_RUINS_IMPROVEMENT))))) // MOD - RI - Autoplay Ignores Player Options
 					{
 						iTotalValue += AI_getBestBuildValue(iI);
 					}
@@ -9607,7 +9607,7 @@ int CvCityAI::AI_getImprovementValue(CvPlot* pPlot, ImprovementTypes eImprovemen
 				// Presumablly the original author wanted to subtract 1000 if eBestBuild would take away the bonus; not ... the nonsense they actually wrote.
 				if (kOwner.doesImprovementConnectBonus(pPlot->getImprovementType(), eNonObsoleteBonus))
 				{
-					if (GC.getDefineINT("WORKER_PROTECT_RESOURCE_IMPROVEMENTS") == 1)
+					if (GC.getCachedINT(GD_WORKER_PROTECT_RESOURCE_IMPROVEMENTS) == 1)
 					{
 						iValue -= 10000;	
 					}
@@ -10317,11 +10317,11 @@ void CvCityAI::AI_doDraft(bool bForce)
 			// K-Mod. See if our drafted unit is particularly good value.
 			// (cf. my calculation in CvPlayerAI::AI_civicValue)
 			UnitTypes eConscriptUnit = getConscriptUnit();
-			int iConscriptPop = std::max(1, GC.getUnitInfo(eConscriptUnit).getProductionCost() / GC.getDefineINT("CONSCRIPT_POPULATION_PER_COST"));
+			int iConscriptPop = std::max(1, GC.getUnitInfo(eConscriptUnit).getProductionCost() / GC.getCachedINT(GD_CONSCRIPT_POPULATION_PER_COST));
 
 			// call it "good value" if we get at least 1.4 times the normal hammers-per-conscript-pop.
 			// (with standard settings, this only happens for riflemen)
-			bool bGoodValue = 10 * GC.getUnitInfo(eConscriptUnit).getProductionCost() / (iConscriptPop * GC.getDefineINT("CONSCRIPT_POPULATION_PER_COST")) >= 14;
+			bool bGoodValue = 10 * GC.getUnitInfo(eConscriptUnit).getProductionCost() / (iConscriptPop * GC.getCachedINT(GD_CONSCRIPT_POPULATION_PER_COST)) >= 14;
 
 			// one more thing... it's not "good value" if we already have too many troops.
 			if (!bLandWar && bGoodValue)
@@ -10339,7 +10339,7 @@ void CvCityAI::AI_doDraft(bool bForce)
 
 			// Large cities want a little spare happiness
 			// MOD - RI - Religion Rework: no reserve for draft anger the city will not get (Motherland agitation)
-			int iHappyDiff = GC.getDefineINT("CONSCRIPT_POP_ANGER") * std::max(0, 100 + getConscriptAngerModifier()) / 100
+			int iHappyDiff = GC.getCachedINT(GD_CONSCRIPT_POP_ANGER) * std::max(0, 100 + getConscriptAngerModifier()) / 100
 				- iConscriptPop + (bGoodValue ? 0 : getPopulation()/10);
 
 			if ((bGoodValue || bLandWar) && angryPopulation(iHappyDiff) == 0)
@@ -10489,7 +10489,7 @@ void CvCityAI::AI_doHurry(bool bForce)
 		{
 			if (!isNoUnhappiness())
 			{
-				iHappyDiff = iHurryPopulation - GC.getDefineINT("HURRY_POP_ANGER");
+				iHappyDiff = iHurryPopulation - GC.getCachedINT(GD_HURRY_POP_ANGER);
 
 				if (iHurryAngerLength > 0 && getHurryAngerTimer() > 1)
 					iHappyDiff -= ROUND_DIVIDE((kOwner.AI_getFlavorValue(FLAVOR_GROWTH) > 0 ? 4 : 3) * getHurryAngerTimer(), iHurryAngerLength);
@@ -10520,7 +10520,7 @@ void CvCityAI::AI_doHurry(bool bForce)
 				return;
 			}
 
-			iPopCost = AI_citizenSacrificeCost(iHurryPopulation, iHappy, GC.getDefineINT("HURRY_POP_ANGER"), iHurryAngerLength);
+			iPopCost = AI_citizenSacrificeCost(iHurryPopulation, iHappy, GC.getCachedINT(GD_HURRY_POP_ANGER), iHurryAngerLength);
 			iPopCost += std::max(0, 6 * -iHappyDiff) * iHurryAngerLength;
 
 			if (kOwner.isHuman())
@@ -11032,7 +11032,7 @@ bool CvCityAI::AI_bestSpreadUnit(bool bMissionary, bool bExecutive, int iBaseCha
 
 										if (kPlayer.getGold() >= iCost)
 										{
-											iCost *= GC.getDefineINT("CORPORATION_FOREIGN_SPREAD_COST_PERCENT");
+											iCost *= GC.getCachedINT(GD_CORPORATION_FOREIGN_SPREAD_COST_PERCENT);
 											iCost /= 100;
 											if (kPlayer.getGold() < iCost && iTotalCount > 1)
 											{
@@ -11234,9 +11234,9 @@ bool CvCityAI::AI_isSeparatismProtectedSpecialist(SpecialistTypes eSpecialist) c
 
 	// This specialist's (negative) contribution to the city separatism score
 	int iContribution = iEspionage * getTotalCommerceRateModifier(COMMERCE_ESPIONAGE) / 100;
-	iContribution *= GC.getDefineINT("SEPARATISM_ESPIONAGE");
+	iContribution *= GC.getCachedINT(GD_SEPARATISM_ESPIONAGE);
 
-	return (getCitySeparatism() - iContribution) >= GC.getDefineINT("SEPARATISM_SAFETHRESHOLD");
+	return (getCitySeparatism() - iContribution) >= GC.getCachedINT(GD_SEPARATISM_SAFETHRESHOLD);
 }
 // MOD - END - RI - Separatism informant protection
 
@@ -12137,7 +12137,7 @@ int CvCityAI::AI_yieldValue(short* piYields, short* piCommerceYields, bool bRemo
 						{
 							if (kOwner.getNumCities() > 2)
 							{
-								iHappinessLevel += ((GC.getDefineINT("NO_MILITARY_PERCENT_ANGER") * (iPopulation + 1)) / GC.getPERCENT_ANGER_DIVISOR());
+								iHappinessLevel += ((GC.getCachedINT(GD_NO_MILITARY_PERCENT_ANGER) * (iPopulation + 1)) / GC.getPERCENT_ANGER_DIVISOR());
 							}
 						}
 
@@ -13437,7 +13437,7 @@ int CvCityAI::AI_getHappyFromHurry(int iHurryPopulation) const
 {
 	PROFILE_FUNC();
 
-	int iHappyDiff = iHurryPopulation - GC.getDefineINT("HURRY_POP_ANGER");
+	int iHappyDiff = iHurryPopulation - GC.getCachedINT(GD_HURRY_POP_ANGER);
 	if (iHappyDiff > 0)
 	{
 		if (getHurryAngerTimer() <= 1)

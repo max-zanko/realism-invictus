@@ -2199,7 +2199,7 @@ int getEspionageModifier(TeamTypes eOurTeam, TeamTypes eTargetTeam)
 	int iTargetPoints = GET_TEAM(eTargetTeam).getEspionagePointsEver();
 	int iOurPoints = GET_TEAM(eOurTeam).getEspionagePointsEver();
 
-	int iModifier = GC.getDefineINT("ESPIONAGE_SPENDING_MULTIPLIER") * (2 * iTargetPoints + iOurPoints);
+	int iModifier = GC.getCachedINT(GD_ESPIONAGE_SPENDING_MULTIPLIER) * (2 * iTargetPoints + iOurPoints);
 	iModifier /= std::max(1, iTargetPoints + 2 * iOurPoints);
 	return iModifier; */
 	// K-Mod. Scale the points modifier based on the teams' population. (Note ESPIONAGE_SPENDING_MULTIPLIER is 100 in the default xml.)
@@ -2210,7 +2210,7 @@ int getEspionageModifier(TeamTypes eOurTeam, TeamTypes eTargetTeam)
 	int iTargetPoints = 10 * kTargetTeam.getEspionagePointsEver() / std::max(1, iPopScale + kTargetTeam.getTotalPopulation(false));
 	int iOurPoints = 10 * kOurTeam.getEspionagePointsEver() / std::max(1, iPopScale + kOurTeam.getTotalPopulation(false));
 
-	return GC.getDefineINT("ESPIONAGE_SPENDING_MULTIPLIER") * std::max(1, 2 * iTargetPoints + iOurPoints) / std::max(1, iTargetPoints + 2 * iOurPoints);
+	return GC.getCachedINT(GD_ESPIONAGE_SPENDING_MULTIPLIER) * std::max(1, 2 * iTargetPoints + iOurPoints) / std::max(1, iTargetPoints + 2 * iOurPoints);
 	// K-Mod end
 }
 
@@ -3172,7 +3172,7 @@ static bool isUnknownPlotBarredToShips(CvSelectionGroup* pGroup, CvPlot* pPlot)
 			return false;
 	}
 
-	const int iDeepWater = GC.getDefineINT("DEEP_WATER_TERRAIN");
+	const int iDeepWater = GC.getCachedINT(GD_DEEP_WATER_TERRAIN);
 	CLLNode<IDInfo>* pUnitNode = pGroup->headUnitNode();
 	while (pUnitNode != NULL)
 	{
@@ -3795,7 +3795,7 @@ int baseYieldToSymbol(int iNumYieldTypes, int iYieldStack)
 	int iReturn;	// holds the return value we will be calculating
 
 	// get the base value for the iReturn value
-	iReturn = iNumYieldTypes * GC.getDefineINT("MAX_YIELD_STACK");
+	iReturn = iNumYieldTypes * GC.getCachedINT(GD_MAX_YIELD_STACK);
 	// then add the offset to the return value
 	iReturn += iYieldStack;
 
@@ -3909,7 +3909,7 @@ int getTurnMonthForGame(int iGameTurn, int iStartYear, CalendarTypes eCalendar, 
 		break;
 
 	case CALENDAR_WEEKS:
-		iTurnMonth += iGameTurn / GC.getDefineINT("WEEKS_PER_MONTHS");
+		iTurnMonth += iGameTurn / GC.getCachedINT(GD_WEEKS_PER_MONTHS);
 		break;
 
 	default:

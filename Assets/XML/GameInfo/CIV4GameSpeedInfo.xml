@@ -13,7 +13,7 @@
 			<Help>TXT_KEY_GAMESPEED_REALISM_HELP</Help>
 			<iGrowthPercent>200</iGrowthPercent>
 			<iTrainPercent>160</iTrainPercent>
-			<iConstructPercent>240</iConstructPercent>
+			<iConstructPercent>300</iConstructPercent>
 			<iCreatePercent>150</iCreatePercent>
 			<iResearchPercent>325</iResearchPercent>
 			<iBuildPercent>250</iBuildPercent>
@@ -84,7 +84,7 @@
 			<Help>TXT_KEY_GAMESPEED_REALISM_HELP</Help>
 			<iGrowthPercent>300</iGrowthPercent>
 			<iTrainPercent>240</iTrainPercent>
-			<iConstructPercent>360</iConstructPercent>
+			<iConstructPercent>450</iConstructPercent>
 			<iCreatePercent>225</iCreatePercent>
 			<iResearchPercent>540</iResearchPercent>
 			<iBuildPercent>375</iBuildPercent>
@@ -151,7 +151,7 @@
 			<Help>TXT_KEY_GAMESPEED_SEMI_HELP</Help>
 			<iGrowthPercent>150</iGrowthPercent>
 			<iTrainPercent>120</iTrainPercent>
-			<iConstructPercent>180</iConstructPercent>
+			<iConstructPercent>225</iConstructPercent>
 			<iCreatePercent>115</iCreatePercent>
 			<iResearchPercent>275</iResearchPercent>
 			<iBuildPercent>190</iBuildPercent>
@@ -218,7 +218,7 @@
 			<Help>TXT_KEY_GAMESPEED_DOUBLE_HELP</Help>
 			<iGrowthPercent>100</iGrowthPercent>
 			<iTrainPercent>80</iTrainPercent>
-			<iConstructPercent>120</iConstructPercent>
+			<iConstructPercent>150</iConstructPercent>
 			<iCreatePercent>75</iCreatePercent>
 			<iResearchPercent>185</iResearchPercent>
 			<iBuildPercent>125</iBuildPercent>
@@ -287,7 +287,7 @@
 			<Type>GAMESPEED_RC</Type>
 			<Description>TXT_KEY_GAMESPEED_RC</Description>
 			<Help>TXT_KEY_GAMESPEED_RC_HELP</Help>
-			<iGrowthPercent>40</iGrowthPercent>
+			<iGrowthPercent>50</iGrowthPercent>
 			<iTrainPercent>32</iTrainPercent>
 			<iConstructPercent>48</iConstructPercent>
 			<iCreatePercent>30</iCreatePercent>

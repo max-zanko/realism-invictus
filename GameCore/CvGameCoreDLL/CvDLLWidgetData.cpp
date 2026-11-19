@@ -48,7 +48,7 @@ void CvDLLWidgetData::parseHelp(CvWStringBuffer &szBuffer, CvWidgetDataStruct &w
 		break;
 
 	case WIDGET_PLOT_LIST_SHIFT:
-		szBuffer.assign(gDLL->getText("TXT_KEY_MISC_CTRL_SHIFT", (GC.getDefineINT("MAX_PLOT_LIST_SIZE") - 1)));
+		szBuffer.assign(gDLL->getText("TXT_KEY_MISC_CTRL_SHIFT", (GC.getCachedINT(GD_MAX_PLOT_LIST_SIZE) - 1)));
 		break;
 
 	case WIDGET_CITY_SCROLL:
@@ -770,7 +770,7 @@ bool CvDLLWidgetData::executeAction( CvWidgetDataStruct &widgetData )
 		break;
 
 	case WIDGET_PLOT_LIST_SHIFT:
-		gDLL->getInterfaceIFace()->changePlotListColumn(widgetData.m_iData1 * ((GC.ctrlKey()) ? (GC.getDefineINT("MAX_PLOT_LIST_SIZE") - 1) : 1));
+		gDLL->getInterfaceIFace()->changePlotListColumn(widgetData.m_iData1 * ((GC.ctrlKey()) ? (GC.getCachedINT(GD_MAX_PLOT_LIST_SIZE) - 1) : 1));
 		break;
 
 	case WIDGET_CITY_SCROLL:
@@ -2093,7 +2093,7 @@ void CvDLLWidgetData::parseHurryHelp(CvWidgetDataStruct &widgetDataStruct, CvWSt
 		if (iHurryAngerLength > 0)
 		{
 			szBuffer.append(NEWLINE);
-			szBuffer.append(gDLL->getText("TXT_KEY_MISC_ANGER_TURNS", GC.getDefineINT("HURRY_POP_ANGER"), (iHurryAngerLength + pHeadSelectedCity->getHurryAngerTimer())));
+			szBuffer.append(gDLL->getText("TXT_KEY_MISC_ANGER_TURNS", GC.getCachedINT(GD_HURRY_POP_ANGER), (iHurryAngerLength + pHeadSelectedCity->getHurryAngerTimer())));
 		}
 
 		if (!(pHeadSelectedCity->isProductionUnit()) && !(pHeadSelectedCity->isProductionBuilding()))
@@ -2159,7 +2159,7 @@ void CvDLLWidgetData::parseConscriptHelp(CvWidgetDataStruct &widgetDataStruct, C
 			if (iConscriptAngerLength > 0)
 			{
 				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_MISC_ANGER_TURNS", GC.getDefineINT("CONSCRIPT_POP_ANGER"), (iConscriptAngerLength + pHeadSelectedCity->getConscriptAngerTimer())));
+				szBuffer.append(gDLL->getText("TXT_KEY_MISC_ANGER_TURNS", GC.getCachedINT(GD_CONSCRIPT_POP_ANGER), (iConscriptAngerLength + pHeadSelectedCity->getConscriptAngerTimer())));
 			}
 
 			iMinCityPopulation = pHeadSelectedCity->conscriptMinCityPopulation();
@@ -2170,7 +2170,7 @@ void CvDLLWidgetData::parseConscriptHelp(CvWidgetDataStruct &widgetDataStruct, C
 				szBuffer.append(gDLL->getText("TXT_KEY_MISC_MIN_CITY_POP", iMinCityPopulation));
 			}
 
-			iMinCulturePercent = GC.getDefineINT("CONSCRIPT_MIN_CULTURE_PERCENT");
+			iMinCulturePercent = GC.getCachedINT(GD_CONSCRIPT_MIN_CULTURE_PERCENT);
 
 			if (pHeadSelectedCity->plot()->calculateTeamCulturePercent(pHeadSelectedCity->getTeam()) < iMinCulturePercent)
 			{
@@ -3727,7 +3727,7 @@ void CvDLLWidgetData::parseChangeSpecialistHelp(CvWidgetDataStruct &widgetDataSt
 		{
 			GAMETEXT.parseSpecialistHelp(szBuffer, ((SpecialistTypes)(widgetDataStruct.m_iData1)), pHeadSelectedCity);
 
-			if (widgetDataStruct.m_iData1 != GC.getDefineINT("DEFAULT_SPECIALIST"))
+			if (widgetDataStruct.m_iData1 != GC.getCachedINT(GD_DEFAULT_SPECIALIST))
 			{
 				if (!(GET_PLAYER(pHeadSelectedCity->getOwnerINLINE()).isSpecialistValid((SpecialistTypes)(widgetDataStruct.m_iData1))))
 				{
@@ -4398,7 +4398,7 @@ void CvDLLWidgetData::parseScoreboardCheatText(CvWidgetDataStruct &widgetDataStr
 	// MOD - START - RI - War Tension
 	{
 		int iWarTension = GC.getGameINLINE().getWarTension();
-		int iTensionBonus = iWarTension / std::max(1, GC.getDefineINT("WAR_TENSION_DIVISOR"));
+		int iTensionBonus = iWarTension / std::max(1, GC.getCachedINT(GD_WAR_TENSION_DIVISOR));
 		szBuffer.append(CvWString::format(SETCOLR L"War Tension: %d (+%d war threshold)\n" ENDCOLR,
 			TEXT_COLOR("COLOR_HIGHLIGHT_TEXT"), iWarTension, iTensionBonus));
 	}
@@ -6896,22 +6896,22 @@ void CvDLLWidgetData::parsePollutionHelp(CvWidgetDataStruct &widgetDataStruct, C
 	if (iFlags & POLLUTION_POPULATION)
 	{
 		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_POLLUTION_FROM_POPULATION", GC.getDefineINT("GLOBAL_WARMING_POPULATION_WEIGHT")));
+		szBuffer.append(gDLL->getText("TXT_KEY_POLLUTION_FROM_POPULATION", GC.getCachedINT(GD_GLOBAL_WARMING_POPULATION_WEIGHT)));
 	}
 	if (iFlags & POLLUTION_BUILDINGS)
 	{
 		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_POLLUTION_FROM_BUILDINGS", GC.getDefineINT("GLOBAL_WARMING_BUILDING_WEIGHT")));
+		szBuffer.append(gDLL->getText("TXT_KEY_POLLUTION_FROM_BUILDINGS", GC.getCachedINT(GD_GLOBAL_WARMING_BUILDING_WEIGHT)));
 	}
 	if (iFlags & POLLUTION_BONUSES)
 	{
 		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_POLLUTION_FROM_BONUSES", GC.getDefineINT("GLOBAL_WARMING_BONUS_WEIGHT")));
+		szBuffer.append(gDLL->getText("TXT_KEY_POLLUTION_FROM_BONUSES", GC.getCachedINT(GD_GLOBAL_WARMING_BONUS_WEIGHT)));
 	}
 	if (iFlags & POLLUTION_POWER)
 	{
 		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_POLLUTION_FROM_POWER", GC.getDefineINT("GLOBAL_WARMING_POWER_WEIGHT")));
+		szBuffer.append(gDLL->getText("TXT_KEY_POLLUTION_FROM_POWER", GC.getCachedINT(GD_GLOBAL_WARMING_POWER_WEIGHT)));
 	}
 }
 /*

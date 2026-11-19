@@ -1569,7 +1569,7 @@ bool CvDLLButtonPopup::launchRazeCityPopup(CvPopup* pPopup, CvPopupInfo &info)
 		return (false);
 	}
 
-	if (0 != GC.getDefineINT("PLAYER_ALWAYS_RAZES_CITIES"))
+	if (0 != GC.getCachedINT(GD_PLAYER_ALWAYS_RAZES_CITIES))
 	{
 		player.raze(pNewCity);
 		return false;

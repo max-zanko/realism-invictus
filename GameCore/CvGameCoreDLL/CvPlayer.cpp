@@ -280,7 +280,7 @@ void CvPlayer::init(PlayerTypes eID)
 
 		// MOD - START - Flexible Difficulty
 		// Stagger flexible difficulty evaluations of AI players across the turn interval
-		m_iFlexibleDifficultyTurnOffset = GC.getGameINLINE().getSorenRandNum(std::max(1, GC.getDefineINT("FLEXIBLE_DIFFICULTY_TURN_INTERVAL")), "Flexible Difficulty Turn Offset");
+		m_iFlexibleDifficultyTurnOffset = GC.getGameINLINE().getSorenRandNum(std::max(1, GC.getCachedINT(GD_FLEXIBLE_DIFFICULTY_TURN_INTERVAL)), "Flexible Difficulty Turn Offset");
 		// MOD - END - Flexible Difficulty
 
 		if (GC.getGameINLINE().isOption(GAMEOPTION_RANDOM_PERSONALITIES))
@@ -294,7 +294,7 @@ void CvPlayer::init(PlayerTypes eID)
 
 				for (iI = 0; iI < GC.getNumLeaderHeadInfos(); iI++)
 				{
-					if (iI != GC.getDefineINT("BARBARIAN_LEADER")) // XXX minor civ???
+					if (iI != GC.getCachedINT(GD_BARBARIAN_LEADER)) // XXX minor civ???
 					{
 						bool bPersonalityPlayable = false;
 						for (iK = 0; iK < GC.getNumCivilizationInfos(); iK++)
@@ -339,15 +339,15 @@ void CvPlayer::init(PlayerTypes eID)
 			}
 		}
 
-		changeBaseFeudalBuildings(GC.getDefineINT("INITIAL_BASE_FEUDAL_BUILDINGS"));
-		changeBaseFreeUnits(GC.getDefineINT("INITIAL_BASE_FREE_UNITS"));
-		changeBaseFreeMilitaryUnits(GC.getDefineINT("INITIAL_BASE_FREE_MILITARY_UNITS"));
-		changeFreeUnitsPopulationPercent(GC.getDefineINT("INITIAL_FREE_UNITS_POPULATION_PERCENT"));
-		changeFreeMilitaryUnitsPopulationPercent(GC.getDefineINT("INITIAL_FREE_MILITARY_UNITS_POPULATION_PERCENT"));
-		changeGoldPerUnit(GC.getDefineINT("INITIAL_GOLD_PER_UNIT"));
-		changeTradeRoutes(GC.getDefineINT("INITIAL_TRADE_ROUTES"));
-		changeStateReligionHappiness(GC.getDefineINT("INITIAL_STATE_RELIGION_HAPPINESS"));
-		changeNonStateReligionHappiness(GC.getDefineINT("INITIAL_NON_STATE_RELIGION_HAPPINESS"));
+		changeBaseFeudalBuildings(GC.getCachedINT(GD_INITIAL_BASE_FEUDAL_BUILDINGS));
+		changeBaseFreeUnits(GC.getCachedINT(GD_INITIAL_BASE_FREE_UNITS));
+		changeBaseFreeMilitaryUnits(GC.getCachedINT(GD_INITIAL_BASE_FREE_MILITARY_UNITS));
+		changeFreeUnitsPopulationPercent(GC.getCachedINT(GD_INITIAL_FREE_UNITS_POPULATION_PERCENT));
+		changeFreeMilitaryUnitsPopulationPercent(GC.getCachedINT(GD_INITIAL_FREE_MILITARY_UNITS_POPULATION_PERCENT));
+		changeGoldPerUnit(GC.getCachedINT(GD_INITIAL_GOLD_PER_UNIT));
+		changeTradeRoutes(GC.getCachedINT(GD_INITIAL_TRADE_ROUTES));
+		changeStateReligionHappiness(GC.getCachedINT(GD_INITIAL_STATE_RELIGION_HAPPINESS));
+		changeNonStateReligionHappiness(GC.getCachedINT(GD_INITIAL_NON_STATE_RELIGION_HAPPINESS));
 
 		for (iI = 0; iI < NUM_YIELD_TYPES; iI++)
 		{
@@ -594,7 +594,7 @@ void CvPlayer::initInGame(PlayerTypes eID, bool bReturn)
 
 		// MOD - START - Flexible Difficulty
 		// Stagger flexible difficulty evaluations of AI players across the turn interval
-		m_iFlexibleDifficultyTurnOffset = GC.getGameINLINE().getSorenRandNum(std::max(1, GC.getDefineINT("FLEXIBLE_DIFFICULTY_TURN_INTERVAL")), "Flexible Difficulty Turn Offset");
+		m_iFlexibleDifficultyTurnOffset = GC.getGameINLINE().getSorenRandNum(std::max(1, GC.getCachedINT(GD_FLEXIBLE_DIFFICULTY_TURN_INTERVAL)), "Flexible Difficulty Turn Offset");
 		// MOD - END - Flexible Difficulty
 
 		if (GC.getGameINLINE().isOption(GAMEOPTION_RANDOM_PERSONALITIES))
@@ -608,7 +608,7 @@ void CvPlayer::initInGame(PlayerTypes eID, bool bReturn)
 
 				for (iI = 0; iI < GC.getNumLeaderHeadInfos(); iI++)
 				{
-					if (iI != GC.getDefineINT("BARBARIAN_LEADER")) // XXX minor civ???
+					if (iI != GC.getCachedINT(GD_BARBARIAN_LEADER)) // XXX minor civ???
 					{
 						bool bPersonalityPlayable = false;
 						for (iK = 0; iK < GC.getNumCivilizationInfos(); iK++)
@@ -653,15 +653,15 @@ void CvPlayer::initInGame(PlayerTypes eID, bool bReturn)
 			}
 		}
 
-		changeBaseFeudalBuildings(GC.getDefineINT("INITIAL_BASE_FEUDAL_BUILDINGS"));
-		changeBaseFreeUnits(GC.getDefineINT("INITIAL_BASE_FREE_UNITS"));
-		changeBaseFreeMilitaryUnits(GC.getDefineINT("INITIAL_BASE_FREE_MILITARY_UNITS"));
-		changeFreeUnitsPopulationPercent(GC.getDefineINT("INITIAL_FREE_UNITS_POPULATION_PERCENT"));
-		changeFreeMilitaryUnitsPopulationPercent(GC.getDefineINT("INITIAL_FREE_MILITARY_UNITS_POPULATION_PERCENT"));
-		changeGoldPerUnit(GC.getDefineINT("INITIAL_GOLD_PER_UNIT"));
-		changeTradeRoutes(GC.getDefineINT("INITIAL_TRADE_ROUTES"));
-		changeStateReligionHappiness(GC.getDefineINT("INITIAL_STATE_RELIGION_HAPPINESS"));
-		changeNonStateReligionHappiness(GC.getDefineINT("INITIAL_NON_STATE_RELIGION_HAPPINESS"));
+		changeBaseFeudalBuildings(GC.getCachedINT(GD_INITIAL_BASE_FEUDAL_BUILDINGS));
+		changeBaseFreeUnits(GC.getCachedINT(GD_INITIAL_BASE_FREE_UNITS));
+		changeBaseFreeMilitaryUnits(GC.getCachedINT(GD_INITIAL_BASE_FREE_MILITARY_UNITS));
+		changeFreeUnitsPopulationPercent(GC.getCachedINT(GD_INITIAL_FREE_UNITS_POPULATION_PERCENT));
+		changeFreeMilitaryUnitsPopulationPercent(GC.getCachedINT(GD_INITIAL_FREE_MILITARY_UNITS_POPULATION_PERCENT));
+		changeGoldPerUnit(GC.getCachedINT(GD_INITIAL_GOLD_PER_UNIT));
+		changeTradeRoutes(GC.getCachedINT(GD_INITIAL_TRADE_ROUTES));
+		changeStateReligionHappiness(GC.getCachedINT(GD_INITIAL_STATE_RELIGION_HAPPINESS));
+		changeNonStateReligionHappiness(GC.getCachedINT(GD_INITIAL_NON_STATE_RELIGION_HAPPINESS));
 
 		for (iI = 0; iI < NUM_YIELD_TYPES; iI++)
 		{
@@ -1959,7 +1959,7 @@ void CvPlayer::changePersonalityType( )
 
 			for (iI = 0; iI < GC.getNumLeaderHeadInfos(); iI++)
 			{
-				if (iI != GC.getDefineINT("BARBARIAN_LEADER")) // XXX minor civ???
+				if (iI != GC.getCachedINT(GD_BARBARIAN_LEADER)) // XXX minor civ???
 				{
 					bool bPersonalityPlayable = false;
 					for (iK = 0; iK < GC.getNumCivilizationInfos(); iK++)
@@ -2136,7 +2136,7 @@ void CvPlayer::changeCiv( CivilizationTypes eNewCiv )
 		{
 			for (int iK = 0; iK < GC.getNumPlayerColorInfos(); iK++)
 			{
-				if (iK != GC.getCivilizationInfo((CivilizationTypes)GC.getDefineINT("BARBARIAN_CIVILIZATION")).getDefaultPlayerColor())
+				if (iK != GC.getCivilizationInfo((CivilizationTypes)GC.getCachedINT(GD_BARBARIAN_CIVILIZATION)).getDefaultPlayerColor())
 				{
 					bool bValid = true;
 
@@ -2364,7 +2364,7 @@ void CvPlayer::initFreeUnits()
 			{
 				CvPlot* pPlot = GC.getMapINLINE().plotByIndex(iPlotLoop);
 
-				if (plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pStartingPlot->getX_INLINE(), pStartingPlot->getY_INLINE()) <= GC.getDefineINT("ADVANCED_START_SIGHT_RANGE"))
+				if (plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pStartingPlot->getX_INLINE(), pStartingPlot->getY_INLINE()) <= GC.getCachedINT(GD_ADVANCED_START_SIGHT_RANGE))
 				{
 					pPlot->setRevealed(getTeam(), true, false, NO_TEAM, false);
 				}
@@ -2582,7 +2582,7 @@ int CvPlayer::startingPlotRange() const
 
 	iRange = (GC.getMapINLINE().maxStepDistance() + 10);
 
-	iRange *= GC.getDefineINT("STARTING_DISTANCE_PERCENT");
+	iRange *= GC.getCachedINT(GD_STARTING_DISTANCE_PERCENT);
 	iRange /= 100;
 
 	iRange *= (GC.getMapINLINE().getLandPlots() / (GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getTargetNumCities() * GC.getGameINLINE().countCivPlayersAlive()));
@@ -2597,7 +2597,7 @@ int CvPlayer::startingPlotRange() const
 		iRange /= 100;
 	}
 
-	return std::max(iRange, GC.getDefineINT("MIN_CIV_STARTING_DISTANCE"));
+	return std::max(iRange, GC.getCachedINT(GD_MIN_CIV_STARTING_DISTANCE));
 }
 
 
@@ -2628,12 +2628,12 @@ int CvPlayer::startingPlotDistanceFactor(CvPlot* pPlot, PlayerTypes ePlayer, int
 		{
 			if (GET_PLAYER(ePlayer).getTeam() == getTeam())
 			{
-				iRange *= GC.getDefineINT("OWN_TEAM_STARTING_MODIFIER");
+				iRange *= GC.getCachedINT(GD_OWN_TEAM_STARTING_MODIFIER);
 				iRange /= 100;
 			}
 			else
 			{
-				iRange *= GC.getDefineINT("RIVAL_TEAM_STARTING_MODIFIER");
+				iRange *= GC.getCachedINT(GD_RIVAL_TEAM_STARTING_MODIFIER);
 				iRange /= 100;
 			}
 		}
@@ -2959,7 +2959,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 
 								if (bForceUnowned)
 								{
-									pLoopPlot->setForceUnownedTimer(GC.getDefineINT("FORCE_UNOWNED_CITY_TIMER"));
+									pLoopPlot->setForceUnownedTimer(GC.getCachedINT(GD_FORCE_UNOWNED_CITY_TIMER));
 								}
 							}
 						}
@@ -3054,7 +3054,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 		&& (eOriginalOwner == NO_PLAYER || GET_PLAYER(eOriginalOwner).getTeam() != getTeam()))
 	{
 		CvTeamAI::AI_witnessHumanAggression(getTeam(), GET_PLAYER(eOldOwner).getTeam(),
-			GC.getDefineINT("HUMAN_REPUTATION_CAPTURE_PENALTY"), false, "captured a city");
+			GC.getCachedINT(GD_HUMAN_REPUTATION_CAPTURE_PENALTY), false, "captured a city");
 	}
 	// MOD - END - RI - Human Reputation
 
@@ -3416,9 +3416,9 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	{
 		iTeamCulturePercent = pNewCity->calculateTeamCulturePercent(getTeam());
 
-		if (iTeamCulturePercent < GC.getDefineINT("OCCUPATION_CULTURE_PERCENT_THRESHOLD"))
+		if (iTeamCulturePercent < GC.getCachedINT(GD_OCCUPATION_CULTURE_PERCENT_THRESHOLD))
 		{
-			pNewCity->changeOccupationTimer(((GC.getDefineINT("BASE_OCCUPATION_TURNS") + ((pNewCity->getPopulation() * GC.getDefineINT("OCCUPATION_TURNS_POPULATION_PERCENT")) / 100)) * (100 - iTeamCulturePercent)) / 100);
+			pNewCity->changeOccupationTimer(((GC.getCachedINT(GD_BASE_OCCUPATION_TURNS) + ((pNewCity->getPopulation() * GC.getCachedINT(GD_OCCUPATION_TURNS_POPULATION_PERCENT)) / 100)) * (100 - iTeamCulturePercent)) / 100);
 		}
 
 		GC.getMapINLINE().verifyUnitValidPlot();
@@ -5507,10 +5507,10 @@ int CvPlayer::calculateScore(bool bFinal, bool bVictory) const
 	return ((int)lScore);
 	*/
 
-	int iPopulationScore = getScoreComponent(getPopScore(), GC.getGameINLINE().getInitPopulation(), GC.getGameINLINE().getMaxPopulation(), GC.getDefineINT("SCORE_POPULATION_FACTOR"), true, bFinal, bVictory);
-	int iLandScore = getScoreComponent(getLandScore(), GC.getGameINLINE().getInitLand(), GC.getGameINLINE().getMaxLand(), GC.getDefineINT("SCORE_LAND_FACTOR"), true, bFinal, bVictory);
-	int iTechScore = getScoreComponent(getTechScore(), GC.getGameINLINE().getInitTech(), GC.getGameINLINE().getMaxTech(), GC.getDefineINT("SCORE_TECH_FACTOR"), true, bFinal, bVictory);
-	int iWondersScore = getScoreComponent(getWondersScore(), GC.getGameINLINE().getInitWonders(), GC.getGameINLINE().getMaxWonders(), GC.getDefineINT("SCORE_WONDER_FACTOR"), false, bFinal, bVictory);
+	int iPopulationScore = getScoreComponent(getPopScore(), GC.getGameINLINE().getInitPopulation(), GC.getGameINLINE().getMaxPopulation(), GC.getCachedINT(GD_SCORE_POPULATION_FACTOR), true, bFinal, bVictory);
+	int iLandScore = getScoreComponent(getLandScore(), GC.getGameINLINE().getInitLand(), GC.getGameINLINE().getMaxLand(), GC.getCachedINT(GD_SCORE_LAND_FACTOR), true, bFinal, bVictory);
+	int iTechScore = getScoreComponent(getTechScore(), GC.getGameINLINE().getInitTech(), GC.getGameINLINE().getMaxTech(), GC.getCachedINT(GD_SCORE_TECH_FACTOR), true, bFinal, bVictory);
+	int iWondersScore = getScoreComponent(getWondersScore(), GC.getGameINLINE().getInitWonders(), GC.getGameINLINE().getMaxWonders(), GC.getCachedINT(GD_SCORE_WONDER_FACTOR), false, bFinal, bVictory);
 
 	// MOD - START - Handicap Score Modifier
 	//return iPopulationScore + iLandScore + iWondersScore + iTechScore;
@@ -6234,7 +6234,7 @@ void CvPlayer::handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer
 		if (pCity != NULL)
 		{
 			pCity->area()->setTargetCity(getID(), pCity);
-			GET_PLAYER(getID()).AI_setCityTargetTimer(GC.getDefineINT("PEACE_TREATY_LENGTH")); // K-Mod. (I'd make it a virtual function, but that causes problems.)
+			GET_PLAYER(getID()).AI_setCityTargetTimer(GC.getCachedINT(GD_PEACE_TREATY_LENGTH)); // K-Mod. (I'd make it a virtual function, but that causes problems.)
 		}
 		break;
 	// K-Mod
@@ -7135,7 +7135,7 @@ void CvPlayer::findNewCapital()
 	int iBestValue;
 	int iLoop;
 
-	eCapitalBuilding = ((BuildingTypes)(GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(GC.getDefineINT("CAPITAL_BUILDINGCLASS"))));
+	eCapitalBuilding = ((BuildingTypes)(GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(GC.getCachedINT(GD_CAPITAL_BUILDINGCLASS))));
 
 	if (eCapitalBuilding == NO_BUILDING)
 	{
@@ -7251,7 +7251,7 @@ bool CvPlayer::canRaze(CvCity* pCity) const
 			return false;
 		}
 
-		if (pCity->calculateTeamCulturePercent(getTeam()) >= GC.getDefineINT("RAZING_CULTURAL_PERCENT_THRESHOLD"))
+		if (pCity->calculateTeamCulturePercent(getTeam()) >= GC.getCachedINT(GD_RAZING_CULTURAL_PERCENT_THRESHOLD))
 		{
 			return false;
 		}
@@ -7681,7 +7681,7 @@ void CvPlayer::doGoody(CvPlot* pPlot, CvUnit* pUnit)
 	pPlot->removeGoody();
 	if (!isBarbarian())
 	{
-		for (int iI = 0; iI < GC.getDefineINT("NUM_DO_GOODY_ATTEMPTS"); iI++)
+		for (int iI = 0; iI < GC.getCachedINT(GD_NUM_DO_GOODY_ATTEMPTS); iI++)
 		{
 			if (GC.getHandicapInfo(getHandicapType()).getNumGoodies() > 0)
 			{
@@ -8690,7 +8690,7 @@ int CvPlayer::getProductionNeeded(UnitTypes eUnit) const
 	iProductionNeeded /= 10000;
 	// MOD - END - Unit Roles
 
-	iProductionNeeded *= GC.getDefineINT("UNIT_PRODUCTION_PERCENT");
+	iProductionNeeded *= GC.getCachedINT(GD_UNIT_PRODUCTION_PERCENT);
 	iProductionNeeded /= 100;
 
 	iProductionNeeded *= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getTrainPercent();
@@ -8749,7 +8749,7 @@ int CvPlayer::getProductionNeeded(BuildingTypes eBuilding) const
 
 	iProductionNeeded = GC.getBuildingInfo(eBuilding).getProductionCost();
 
-	iProductionNeeded *= GC.getDefineINT("BUILDING_PRODUCTION_PERCENT");
+	iProductionNeeded *= GC.getCachedINT(GD_BUILDING_PRODUCTION_PERCENT);
 	iProductionNeeded /= 100;
 
 	iProductionNeeded *= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getConstructPercent();
@@ -8780,20 +8780,9 @@ int CvPlayer::getProductionNeeded(BuildingTypes eBuilding) const
 		// MOD - END - Flexible Difficulty
 	}
 
-	// MOD - START - Wonder production cost modifier
-	for (int iI = 0; iI < GC.getNumCivicOptionInfos(); iI++)
-	{
-		CivicTypes eCivic = getCivics((CivicOptionTypes)iI);
-		if (GC.getCivicInfo(eCivic).getWonderCostModifier() != 0)
-		{
-			if (isWorldWonderClass((BuildingClassTypes)(GC.getBuildingInfo(eBuilding).getBuildingClassType())))
-			{
-				iProductionNeeded *= std::max(0, (100 + GC.getCivicInfo(eCivic).getWonderCostModifier()));
-				iProductionNeeded /= 100;
-			}
-		}
-	}
-	// MOD - END - Wonder production cost modifier
+	// MOD - RI - Wonder production civic modifier: the civic wonder modifier is now a
+	// production-rate modifier (CvPlayer::getProductionModifier), not a cost multiplier,
+	// so switching civics can no longer complete a wonder instantly.
 
 	return std::max(1, iProductionNeeded);
 }
@@ -8805,7 +8794,7 @@ int CvPlayer::getProductionNeeded(ProjectTypes eProject) const
 
 	iProductionNeeded = GC.getProjectInfo(eProject).getProductionCost();
 
-	iProductionNeeded *= GC.getDefineINT("PROJECT_PRODUCTION_PERCENT");
+	iProductionNeeded *= GC.getCachedINT(GD_PROJECT_PRODUCTION_PERCENT);
 	iProductionNeeded /= 100;
 
 	iProductionNeeded *= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getCreatePercent();
@@ -8916,6 +8905,17 @@ int CvPlayer::getProductionModifier(BuildingTypes eBuilding) const
 	if (::isWorldWonderClass((BuildingClassTypes)(GC.getBuildingInfo(eBuilding).getBuildingClassType())))
 	{
 		iMultiplier += getMaxGlobalBuildingProductionModifier();
+
+		// MOD - START - RI - Wonder production civic modifier
+		for (int iI = 0; iI < GC.getNumCivicOptionInfos(); iI++)
+		{
+			CivicTypes eCivic = getCivics((CivicOptionTypes)iI);
+			if (eCivic != NO_CIVIC)
+			{
+				iMultiplier += GC.getCivicInfo(eCivic).getWonderCostModifier();
+			}
+		}
+		// MOD - END - RI - Wonder production civic modifier
 	}
 
 	if (::isTeamWonderClass((BuildingClassTypes)(GC.getBuildingInfo(eBuilding).getBuildingClassType())))
@@ -9566,10 +9566,10 @@ int CvPlayer::calculatePollution(int iTypes) const
 {
 	int iTotal = 0;
 
-	int iBuildingWeight = ((iTypes & POLLUTION_BUILDINGS) == 0)?0 :GC.getDefineINT("GLOBAL_WARMING_BUILDING_WEIGHT");
-	int iBonusWeight = ((iTypes & POLLUTION_BONUSES) == 0)?0 :GC.getDefineINT("GLOBAL_WARMING_BONUS_WEIGHT");
-	int iPowerWeight = ((iTypes & POLLUTION_POWER) == 0)?0 :GC.getDefineINT("GLOBAL_WARMING_POWER_WEIGHT");
-	int iPopWeight = ((iTypes & POLLUTION_POPULATION) == 0)?0 :GC.getDefineINT("GLOBAL_WARMING_POPULATION_WEIGHT");
+	int iBuildingWeight = ((iTypes & POLLUTION_BUILDINGS) == 0)?0 :GC.getCachedINT(GD_GLOBAL_WARMING_BUILDING_WEIGHT);
+	int iBonusWeight = ((iTypes & POLLUTION_BONUSES) == 0)?0 :GC.getCachedINT(GD_GLOBAL_WARMING_BONUS_WEIGHT);
+	int iPowerWeight = ((iTypes & POLLUTION_POWER) == 0)?0 :GC.getCachedINT(GD_GLOBAL_WARMING_POWER_WEIGHT);
+	int iPopWeight = ((iTypes & POLLUTION_POPULATION) == 0)?0 :GC.getCachedINT(GD_GLOBAL_WARMING_POPULATION_WEIGHT);
 
 	int iLoop;
 	for (CvCity* pCity = firstCity(&iLoop); pCity != NULL; pCity = nextCity(&iLoop))
@@ -9720,9 +9720,9 @@ int CvPlayer::calculateUnitSupply(int& iPaidUnits, int& iBaseSupplyCost) const
 {
 	int iSupply;
 
-	iPaidUnits = std::max(0, (getNumOutsideUnits() - GC.getDefineINT("INITIAL_FREE_OUTSIDE_UNITS")));
+	iPaidUnits = std::max(0, (getNumOutsideUnits() - GC.getCachedINT(GD_INITIAL_FREE_OUTSIDE_UNITS)));
 
-	iBaseSupplyCost = iPaidUnits * GC.getDefineINT("INITIAL_OUTSIDE_UNIT_GOLD_PERCENT");
+	iBaseSupplyCost = iPaidUnits * GC.getCachedINT(GD_INITIAL_OUTSIDE_UNIT_GOLD_PERCENT);
 	iBaseSupplyCost /= 100;
 
 	iSupply = iBaseSupplyCost;
@@ -9942,7 +9942,7 @@ int CvPlayer::calculateResearchModifier(TechTypes eTech) const
 
 		if (iPossibleKnownCount > 0)
 		{
-			iModifier += (GC.getDefineINT("TECH_COST_TOTAL_KNOWN_TEAM_MODIFIER") * iKnownCount) / iPossibleKnownCount;
+			iModifier += (GC.getCachedINT(GD_TECH_COST_TOTAL_KNOWN_TEAM_MODIFIER) * iKnownCount) / iPossibleKnownCount;
 		}
 	}
 
@@ -10001,7 +10001,7 @@ int CvPlayer::calculateResearchModifier(TechTypes eTech) const
 		eResearchTech = getCurrentResearch();
 	}
 
-	return (((GC.getDefineINT("BASE_RESEARCH_RATE") + getCommerceRate(COMMERCE_RESEARCH)) * calculateResearchModifier(eResearchTech)) / 100);
+	return (((GC.getCachedINT(GD_BASE_RESEARCH_RATE) + getCommerceRate(COMMERCE_RESEARCH)) * calculateResearchModifier(eResearchTech)) / 100);
 } */
 
 
@@ -10066,7 +10066,7 @@ int CvPlayer::calculateResearchRate(TechTypes eTech) const
 	}
 	else
 	{
-		return (GC.getDefineINT("BASE_RESEARCH_RATE"));
+		return (GC.getCachedINT(GD_BASE_RESEARCH_RATE));
 	}	
 	// K-Mod end
 }
@@ -10629,7 +10629,7 @@ void CvPlayer::revolution(CivicTypes* paeNewCivics, bool bForce)
 		}
 	}
 
-	setRevolutionTimer(std::max(1, ((100 + getAnarchyModifier()) * GC.getDefineINT("MIN_REVOLUTION_TURNS")) / 100) + iAnarchyLength);
+	setRevolutionTimer(std::max(1, ((100 + getAnarchyModifier()) * GC.getCachedINT(GD_MIN_REVOLUTION_TURNS)) / 100) + iAnarchyLength);
 
 	if (getID() == GC.getGameINLINE().getActivePlayer())
 	{
@@ -10777,7 +10777,7 @@ void CvPlayer::convert(ReligionTypes eReligion, /* f1rpo: */ bool bForce)
 
 	setLastStateReligion(eReligion);
 
-	setConversionTimer(std::max(1, ((100 + getAnarchyModifier()) * GC.getDefineINT("MIN_CONVERSION_TURNS")) / 100) + iAnarchyLength);
+	setConversionTimer(std::max(1, ((100 + getAnarchyModifier()) * GC.getCachedINT(GD_MIN_CONVERSION_TURNS)) / 100) + iAnarchyLength);
 }
 
 
@@ -10880,7 +10880,7 @@ void CvPlayer::foundReligion(ReligionTypes eReligion, ReligionTypes eSlotReligio
 		{
 			iValue = 10;
 			iValue += pLoopCity->getPopulation();
-			iValue += GC.getGameINLINE().getSorenRandNum(GC.getDefineINT("FOUND_RELIGION_CITY_RAND"), "Found Religion");
+			iValue += GC.getGameINLINE().getSorenRandNum(GC.getCachedINT(GD_FOUND_RELIGION_CITY_RAND), "Found Religion");
 
 			iValue /= (pLoopCity->getReligionCount() + 1);
 
@@ -11012,7 +11012,7 @@ void CvPlayer::foundCorporation(CorporationTypes eCorporation)
 				}
 			}
 
-			iValue += GC.getGameINLINE().getSorenRandNum(GC.getDefineINT("FOUND_CORPORATION_CITY_RAND"), "Found Corporation");
+			iValue += GC.getGameINLINE().getSorenRandNum(GC.getCachedINT(GD_FOUND_CORPORATION_CITY_RAND), "Found Corporation");
 
 			iValue /= (pLoopCity->getCorporationCount() + 1);
 
@@ -11065,7 +11065,7 @@ int CvPlayer::getCivicAnarchyLength(CivicTypes* paeNewCivics) const
 
 	if (bChange)
 	{
-		iAnarchyLength += GC.getDefineINT("BASE_CIVIC_ANARCHY_LENGTH");
+		iAnarchyLength += GC.getCachedINT(GD_BASE_CIVIC_ANARCHY_LENGTH);
 
 		iAnarchyLength += ((getNumCities() * GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getNumCitiesAnarchyPercent()) / 100);
 	}
@@ -11111,7 +11111,7 @@ int CvPlayer::getReligionAnarchyLength() const
 		return 0;
 	}
 
-	iAnarchyLength = GC.getDefineINT("BASE_RELIGION_ANARCHY_LENGTH");
+	iAnarchyLength = GC.getCachedINT(GD_BASE_RELIGION_ANARCHY_LENGTH);
 
 	iAnarchyLength += ((getNumCities() * GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getNumCitiesAnarchyPercent()) / 100);
 
@@ -11145,7 +11145,7 @@ int CvPlayer::getReligionAnarchyLength() const
 
 int CvPlayer::unitsRequiredForGoldenAge() const
 {
-	return (GC.getDefineINT("BASE_GOLDEN_AGE_UNITS") + (getNumUnitGoldenAges() * GC.getDefineINT("GOLDEN_AGE_UNITS_MULTIPLIER")));
+	return (GC.getCachedINT(GD_BASE_GOLDEN_AGE_UNITS) + (getNumUnitGoldenAges() * GC.getCachedINT(GD_GOLDEN_AGE_UNITS_MULTIPLIER)));
 }
 
 
@@ -11265,11 +11265,11 @@ int CvPlayer::greatPeopleThreshold(bool bMilitary) const
 
 	if (bMilitary)
 	{
-		iThreshold = ((GC.getDefineINT("GREAT_GENERALS_THRESHOLD") * std::max(0, (getGreatGeneralsThresholdModifier() + 100))) / 100);
+		iThreshold = ((GC.getCachedINT(GD_GREAT_GENERALS_THRESHOLD) * std::max(0, (getGreatGeneralsThresholdModifier() + 100))) / 100);
 	}
 	else
 	{
-		iThreshold = ((GC.getDefineINT("GREAT_PEOPLE_THRESHOLD") * std::max(0, (getGreatPeopleThresholdModifier() + 100))) / 100);
+		iThreshold = ((GC.getCachedINT(GD_GREAT_PEOPLE_THRESHOLD) * std::max(0, (getGreatPeopleThresholdModifier() + 100))) / 100);
 	}
 
 	iThreshold *= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGreatPeoplePercent();
@@ -11698,7 +11698,7 @@ void CvPlayer::updateMaxAnarchyTurns()
 	int iBestValue;
 	int iI;
 
-	iBestValue = GC.getDefineINT("MAX_ANARCHY_TURNS");
+	iBestValue = GC.getCachedINT(GD_MAX_ANARCHY_TURNS);
 
 	FAssertMsg((GC.getNumTraitInfos() > 0), "GC.getNumTraitInfos() is less than or equal to zero but is expected to be larger than zero in CvPlayer::updateMaxAnarchyTurns");
 	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
@@ -11842,7 +11842,7 @@ void CvPlayer::changeGreatGeneralRateModifier(int iChange)
 
 int CvPlayer::getDomesticGreatGeneralRateModifier() const
 {
-	return (GC.getDefineINT("COMBAT_EXPERIENCE_IN_BORDERS_PERCENT") + m_iDomesticGreatGeneralRateModifier);
+	return (GC.getCachedINT(GD_COMBAT_EXPERIENCE_IN_BORDERS_PERCENT) + m_iDomesticGreatGeneralRateModifier);
 }
 
 
@@ -12880,17 +12880,17 @@ void CvPlayer::updateWarWearinessPercentAnger()
 
 int CvPlayer::getModifiedWarWearinessPercentAnger(int iWarWearinessPercentAnger) const			
 {
-	iWarWearinessPercentAnger *= GC.getDefineINT("BASE_WAR_WEARINESS_MULTIPLIER");
+	iWarWearinessPercentAnger *= GC.getCachedINT(GD_BASE_WAR_WEARINESS_MULTIPLIER);
 
 	if (GC.getGameINLINE().isOption(GAMEOPTION_ALWAYS_WAR) || GC.getGameINLINE().isOption(GAMEOPTION_NO_CHANGING_WAR_PEACE))
 	{
-		iWarWearinessPercentAnger *= std::max(0, (GC.getDefineINT("FORCED_WAR_WAR_WEARINESS_MODIFIER") + 100));
+		iWarWearinessPercentAnger *= std::max(0, (GC.getCachedINT(GD_FORCED_WAR_WAR_WEARINESS_MODIFIER) + 100));
 		iWarWearinessPercentAnger /= 100;
 	}
 
 	if (GC.getGameINLINE().isGameMultiPlayer())
 	{
-		iWarWearinessPercentAnger *= std::max(0, (GC.getDefineINT("MULTIPLAYER_WAR_WEARINESS_MODIFIER") + 100));
+		iWarWearinessPercentAnger *= std::max(0, (GC.getCachedINT(GD_MULTIPLAYER_WAR_WEARINESS_MODIFIER) + 100));
 		iWarWearinessPercentAnger /= 100;
 	}
 
@@ -17182,7 +17182,7 @@ void CvPlayer::changeEmptyCityPressureModifier(int iChange)
 int CvPlayer::getReligionPlayerZeal(ReligionTypes eReligion) const
 {
 	int iTechBase = (eReligion == getStateReligion()) ? getReligionBaseZealChange() : 0;
-	return std::max(GC.getDefineINT("RELIGION_CANON_MIN"), GC.getGameINLINE().getReligionCanonZeal(eReligion) + iTechBase);
+	return std::max(GC.getCachedINT(GD_RELIGION_CANON_MIN), GC.getGameINLINE().getReligionCanonZeal(eReligion) + iTechBase);
 }
 
 // The civic and trait parts of the player-layer modifiers, for tooltip breakdowns.
@@ -17304,7 +17304,7 @@ int CvPlayer::getReligionPlayerDevotion(ReligionTypes eReligion) const
 {
 	const CvGame& kGame = GC.getGameINLINE();
 	int iTechBase = (eReligion == getStateReligion()) ? getReligionBaseDevotionChange() : 0;
-	return std::max(GC.getDefineINT("RELIGION_CANON_MIN"), kGame.getReligionCanonDevotion(eReligion) + iTechBase);
+	return std::max(GC.getCachedINT(GD_RELIGION_CANON_MIN), kGame.getReligionCanonDevotion(eReligion) + iTechBase);
 }
 // MOD - END - RI - Religion Rework
 
@@ -17779,8 +17779,8 @@ int CvPlayer::getSingleCivicUpkeep(CivicTypes eCivic, bool bIgnoreAnarchy) const
 
 	iUpkeep = 0;
 
-	iUpkeep += ((std::max(0, (getTotalPopulation() + GC.getDefineINT("UPKEEP_POPULATION_OFFSET") - GC.getCivicInfo(eCivic).getCivicOptionType())) * GC.getUpkeepInfo((UpkeepTypes)(GC.getCivicInfo(eCivic).getUpkeep())).getPopulationPercent()) / 100);
-	iUpkeep += ((std::max(0, (getNumCities() + GC.getDefineINT("UPKEEP_CITY_OFFSET") + GC.getCivicInfo(eCivic).getCivicOptionType() - (GC.getNumCivicOptionInfos() / 2))) * GC.getUpkeepInfo((UpkeepTypes)(GC.getCivicInfo(eCivic).getUpkeep())).getCityPercent()) / 100);
+	iUpkeep += ((std::max(0, (getTotalPopulation() + GC.getCachedINT(GD_UPKEEP_POPULATION_OFFSET) - GC.getCivicInfo(eCivic).getCivicOptionType())) * GC.getUpkeepInfo((UpkeepTypes)(GC.getCivicInfo(eCivic).getUpkeep())).getPopulationPercent()) / 100);
+	iUpkeep += ((std::max(0, (getNumCities() + GC.getCachedINT(GD_UPKEEP_CITY_OFFSET) + GC.getCivicInfo(eCivic).getCivicOptionType() - (GC.getNumCivicOptionInfos() / 2))) * GC.getUpkeepInfo((UpkeepTypes)(GC.getCivicInfo(eCivic).getUpkeep())).getCityPercent()) / 100);
 
 	iUpkeep *= std::max(0, (getUpkeepModifier() + 100));
 	iUpkeep /= 100;
@@ -19915,13 +19915,13 @@ int CvPlayer::getEspionageMissionCostModifier(EspionageMissionTypes eMission, Pl
 	if (pCity != NULL && (eMission == NO_ESPIONAGEMISSION || GC.getEspionageMissionInfo(eMission).isTargetsCity()))
 	{
 		// City Population
-		iModifier *= 100 + (GC.getDefineINT("ESPIONAGE_CITY_POP_EACH_MOD") * (pCity->getPopulation() - 1));
+		iModifier *= 100 + (GC.getCachedINT(GD_ESPIONAGE_CITY_POP_EACH_MOD) * (pCity->getPopulation() - 1));
 		iModifier /= 100;
 
 		// Trade Route
 		if (pCity->isTradeRoute(getID()))
 		{
-			iModifier *= 100 + GC.getDefineINT("ESPIONAGE_CITY_TRADE_ROUTE_MOD");
+			iModifier *= 100 + GC.getCachedINT(GD_ESPIONAGE_CITY_TRADE_ROUTE_MOD);
 			iModifier /= 100;
 		}
 
@@ -19935,12 +19935,12 @@ int CvPlayer::getEspionageMissionCostModifier(EspionageMissionTypes eMission, Pl
 			{
 				if (GET_PLAYER(eTargetPlayer).getStateReligion() != eReligion)
 				{
-					iReligionModifier += GC.getDefineINT("ESPIONAGE_CITY_RELIGION_STATE_MOD");
+					iReligionModifier += GC.getCachedINT(GD_ESPIONAGE_CITY_RELIGION_STATE_MOD);
 				}
 
 				if (hasHolyCity(eReligion))
 				{
-					iReligionModifier += GC.getDefineINT("ESPIONAGE_CITY_HOLY_CITY_MOD");
+					iReligionModifier += GC.getCachedINT(GD_ESPIONAGE_CITY_HOLY_CITY_MOD);
 				}
 			}
 
@@ -19953,7 +19953,7 @@ int CvPlayer::getEspionageMissionCostModifier(EspionageMissionTypes eMission, Pl
 		// MOD - START - Stock Culture
 		// TODO: Decide on what to do with this
 		/* original bts code */
-		iModifier *= 100 - (pCity->getCultureTimes100(getID()) * GC.getDefineINT("ESPIONAGE_CULTURE_MULTIPLIER_MOD")) / std::max(1, pCity->getCultureTimes100(eTargetPlayer) + pCity->getCultureTimes100(getID()));
+		iModifier *= 100 - (pCity->getCultureTimes100(getID()) * GC.getCachedINT(GD_ESPIONAGE_CULTURE_MULTIPLIER_MOD)) / std::max(1, pCity->getCultureTimes100(eTargetPlayer) + pCity->getCultureTimes100(getID()));
 		iModifier /= 100; /**/
 		// MOD - END - Stock Culture
 
@@ -19969,7 +19969,7 @@ int CvPlayer::getEspionageMissionCostModifier(EspionageMissionTypes eMission, Pl
 		// K-Mod. Culture Mod. (Based on plot culture rather than city culture.)
 		if (eMission == NO_ESPIONAGEMISSION || GC.getEspionageMissionInfo(eMission).isSelectPlot() || GC.getEspionageMissionInfo(eMission).isTargetsCity())
 		{
-			iModifier *= 100 - (pPlot->getCulture(getID()) * GC.getDefineINT("ESPIONAGE_CULTURE_MULTIPLIER_MOD")) / std::max(1, pPlot->getCulture(eTargetPlayer) + pPlot->getCulture(getID()));
+			iModifier *= 100 - (pPlot->getCulture(getID()) * GC.getCachedINT(GD_ESPIONAGE_CULTURE_MULTIPLIER_MOD)) / std::max(1, pPlot->getCulture(eTargetPlayer) + pPlot->getCulture(getID()));
 			iModifier /= 100;
 		}
 		// K-Mod end
@@ -19997,14 +19997,14 @@ int CvPlayer::getEspionageMissionCostModifier(EspionageMissionTypes eMission, Pl
 			}
 		}
 
-		iModifier *= (iDistance + GC.getMapINLINE().maxPlotDistance()) * GC.getDefineINT("ESPIONAGE_DISTANCE_MULTIPLIER_MOD") / GC.getMapINLINE().maxPlotDistance();
+		iModifier *= (iDistance + GC.getMapINLINE().maxPlotDistance()) * GC.getCachedINT(GD_ESPIONAGE_DISTANCE_MULTIPLIER_MOD) / GC.getMapINLINE().maxPlotDistance();
 		iModifier /= 100;
 	}
 
 	// Spy presence mission cost alteration
 	if (NULL != pSpyUnit)
 	{
-		iModifier *= 100 - (pSpyUnit->getFortifyTurns() * GC.getDefineINT("ESPIONAGE_EACH_TURN_UNIT_COST_DECREASE"));
+		iModifier *= 100 - (pSpyUnit->getFortifyTurns() * GC.getCachedINT(GD_ESPIONAGE_EACH_TURN_UNIT_COST_DECREASE));
 		iModifier /= 100;
 	}
 
@@ -20012,7 +20012,7 @@ int CvPlayer::getEspionageMissionCostModifier(EspionageMissionTypes eMission, Pl
 	/* original bts code
 	int iTargetPoints = kTargetTeam.getEspionagePointsEver();
 	int iOurPoints = GET_TEAM(getTeam()).getEspionagePointsEver();
-		iModifier *= (GC.getDefineINT("ESPIONAGE_SPENDING_MULTIPLIER") * (2 * iTargetPoints + iOurPoints)) / std::max(1, iTargetPoints + 2 * iOurPoints);
+		iModifier *= (GC.getCachedINT(GD_ESPIONAGE_SPENDING_MULTIPLIER) * (2 * iTargetPoints + iOurPoints)) / std::max(1, iTargetPoints + 2 * iOurPoints);
 		iModifier /= 100;
 	} */
 	// K-Mod. use the dedicated function that exists for this modifier, for consistency.
@@ -20244,7 +20244,7 @@ bool CvPlayer::doEspionageMission(EspionageMissionTypes eMission, PlayerTypes eT
 				iCultureAmount /= 10000;
 				iCultureAmount = std::max(1, iCultureAmount);
 
-				int iNumTurnsApplied = (GC.getDefineINT("GREAT_WORKS_CULTURE_TURNS") * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getUnitGreatWorkPercent()) / 100;
+				int iNumTurnsApplied = (GC.getCachedINT(GD_GREAT_WORKS_CULTURE_TURNS) * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getUnitGreatWorkPercent()) / 100;
 
 				for (int i = 0; i < iNumTurnsApplied; ++i)
 				{
@@ -20395,7 +20395,7 @@ bool CvPlayer::doEspionageMission(EspionageMissionTypes eMission, PlayerTypes eT
 
 			szBuffer = gDLL->getText("TXT_KEY_ESPIONAGE_TARGET_SWITCH_CIVIC", GC.getCivicInfo((CivicTypes) iCivic).getDescription()).GetCString();
 			GET_PLAYER(eTargetPlayer).setCivics((CivicOptionTypes) GC.getCivicInfo((CivicTypes) iCivic).getCivicOptionType(), (CivicTypes) iCivic);
-			GET_PLAYER(eTargetPlayer).setRevolutionTimer(std::max(1, ((100 + GET_PLAYER(eTargetPlayer).getAnarchyModifier()) * GC.getDefineINT("MIN_REVOLUTION_TURNS")) / 100));
+			GET_PLAYER(eTargetPlayer).setRevolutionTimer(std::max(1, ((100 + GET_PLAYER(eTargetPlayer).getAnarchyModifier()) * GC.getCachedINT(GD_MIN_REVOLUTION_TURNS)) / 100));
 			bSomethingHappened = true;
 		}
 	}
@@ -20411,7 +20411,7 @@ bool CvPlayer::doEspionageMission(EspionageMissionTypes eMission, PlayerTypes eT
 
 			szBuffer = gDLL->getText("TXT_KEY_ESPIONAGE_TARGET_SWITCH_RELIGION", GC.getReligionInfo((ReligionTypes) iReligion).getDescription()).GetCString();
 			GET_PLAYER(eTargetPlayer).setLastStateReligion((ReligionTypes) iReligion);
-			GET_PLAYER(eTargetPlayer).setConversionTimer(std::max(1, ((100 + GET_PLAYER(eTargetPlayer).getAnarchyModifier()) * GC.getDefineINT("MIN_CONVERSION_TURNS")) / 100));
+			GET_PLAYER(eTargetPlayer).setConversionTimer(std::max(1, ((100 + GET_PLAYER(eTargetPlayer).getAnarchyModifier()) * GC.getCachedINT(GD_MIN_CONVERSION_TURNS)) / 100));
 			bSomethingHappened = true;
 		}
 	}
@@ -21146,7 +21146,7 @@ int CvPlayer::getAdvancedStartUnitCost(UnitTypes eUnit, bool bAdd, CvPlot* pPlot
 	{
 		CvCity* pCity = NULL;
 
-		if (0 == GC.getDefineINT("ADVANCED_START_ALLOW_UNITS_OUTSIDE_CITIES"))
+		if (0 == GC.getCachedINT(GD_ADVANCED_START_ALLOW_UNITS_OUTSIDE_CITIES))
 		{
 			pCity = pPlot->getPlotCity();
 
@@ -21172,7 +21172,7 @@ int CvPlayer::getAdvancedStartUnitCost(UnitTypes eUnit, bool bAdd, CvPlot* pPlot
 
 		if (bAdd)
 		{
-			int iMaxUnitsPerCity = GC.getDefineINT("ADVANCED_START_MAX_UNITS_PER_CITY");
+			int iMaxUnitsPerCity = GC.getCachedINT(GD_ADVANCED_START_MAX_UNITS_PER_CITY);
 			if (iMaxUnitsPerCity >= 0)
 			{
 				if (GC.getUnitInfo(eUnit).isMilitarySupport() && getNumMilitaryUnits() >= iMaxUnitsPerCity * getNumCities())
@@ -21317,7 +21317,7 @@ int CvPlayer::getAdvancedStartCityCost(bool bAdd, CvPlot* pPlot) const
 		}
 
 		// Is there a distance limit on how far a city can be placed from a player's start/another city?
-		if (GC.getDefineINT("ADVANCED_START_CITY_PLACEMENT_MAX_RANGE") > 0)
+		if (GC.getCachedINT(GD_ADVANCED_START_CITY_PLACEMENT_MAX_RANGE) > 0)
 		{
 			PlayerTypes eClosestPlayer = NO_PLAYER;
 			int iClosestDistance = MAX_INT;
@@ -21333,7 +21333,7 @@ int CvPlayer::getAdvancedStartCityCost(bool bAdd, CvPlot* pPlot) const
 					if (NULL != pStartingPlot)
 					{
 						int iDistance = ::plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pStartingPlot->getX_INLINE(), pStartingPlot->getY_INLINE());
-						if (iDistance <= GC.getDefineINT("ADVANCED_START_CITY_PLACEMENT_MAX_RANGE"))
+						if (iDistance <= GC.getCachedINT(GD_ADVANCED_START_CITY_PLACEMENT_MAX_RANGE))
 						{
 							if (iDistance < iClosestDistance || (iDistance == iClosestDistance && getTeam() != kPlayer.getTeam()))
 							{
@@ -21359,7 +21359,7 @@ int CvPlayer::getAdvancedStartCityCost(bool bAdd, CvPlot* pPlot) const
 	}
 
 	// Increase cost if the XML defines that additional units will cost more
-	if (0 != GC.getDefineINT("ADVANCED_START_CITY_COST_INCREASE"))
+	if (0 != GC.getCachedINT(GD_ADVANCED_START_CITY_COST_INCREASE))
 	{
 		if (!bAdd)
 		{
@@ -21368,7 +21368,7 @@ int CvPlayer::getAdvancedStartCityCost(bool bAdd, CvPlot* pPlot) const
 
 		if (iNumCities > 0)
 		{
-			iCost *= 100 + GC.getDefineINT("ADVANCED_START_CITY_COST_INCREASE") * iNumCities;
+			iCost *= 100 + GC.getCachedINT(GD_ADVANCED_START_CITY_COST_INCREASE) * iNumCities;
 			iCost /= 100;
 		}
 	}
@@ -21387,7 +21387,7 @@ int CvPlayer::getAdvancedStartPopCost(bool bAdd, CvCity* pCity) const
 		return -1;
 	}
 
-	int iCost = (getGrowthThreshold(1) * GC.getDefineINT("ADVANCED_START_POPULATION_COST")) / 100;
+	int iCost = (getGrowthThreshold(1) * GC.getCachedINT(GD_ADVANCED_START_POPULATION_COST)) / 100;
 
 	if (NULL != pCity)
 	{
@@ -21403,22 +21403,22 @@ int CvPlayer::getAdvancedStartPopCost(bool bAdd, CvCity* pCity) const
 		{
 			--iPopulation;
 
-			if (iPopulation < GC.getDefineINT("INITIAL_CITY_POPULATION") + GC.getEraInfo(GC.getGameINLINE().getStartEra()).getFreePopulation())
+			if (iPopulation < GC.getCachedINT(GD_INITIAL_CITY_POPULATION) + GC.getEraInfo(GC.getGameINLINE().getStartEra()).getFreePopulation())
 			{
 				return -1;
 			}
 		}
 
-		iCost = (getGrowthThreshold(iPopulation) * GC.getDefineINT("ADVANCED_START_POPULATION_COST")) / 100;
+		iCost = (getGrowthThreshold(iPopulation) * GC.getCachedINT(GD_ADVANCED_START_POPULATION_COST)) / 100;
 
 		// Increase cost if the XML defines that additional Pop will cost more
-		if (0 != GC.getDefineINT("ADVANCED_START_POPULATION_COST_INCREASE"))
+		if (0 != GC.getCachedINT(GD_ADVANCED_START_POPULATION_COST_INCREASE))
 		{
 			--iPopulation;
 
 			if (iPopulation > 0)
 			{
-				iCost *= 100 + GC.getDefineINT("ADVANCED_START_POPULATION_COST_INCREASE") * iPopulation;
+				iCost *= 100 + GC.getCachedINT(GD_ADVANCED_START_POPULATION_COST_INCREASE) * iPopulation;
 				iCost /= 100;
 			}
 		}
@@ -21438,7 +21438,7 @@ int CvPlayer::getAdvancedStartCultureCost(bool bAdd, CvCity* pCity) const
 		return -1;
 	}
 
-	int iCost = GC.getDefineINT("ADVANCED_START_CULTURE_COST");
+	int iCost = GC.getCachedINT(GD_ADVANCED_START_CULTURE_COST);
 	if (iCost < 0)
 	{
 		return -1;
@@ -22016,7 +22016,7 @@ int CvPlayer::getAdvancedStartVisibilityCost(bool bAdd, CvPlot* pPlot) const
 	}
 
 	int iNumVisiblePlots = 0;
-	int iCost = GC.getDefineINT("ADVANCED_START_VISIBILITY_COST");
+	int iCost = GC.getCachedINT(GD_ADVANCED_START_VISIBILITY_COST);
 
 	// This denotes Visibility may not be purchased through Advanced Start
 	if (iCost == -1)
@@ -22048,7 +22048,7 @@ int CvPlayer::getAdvancedStartVisibilityCost(bool bAdd, CvPlot* pPlot) const
 	}
 
 	// Increase cost if the XML defines that additional units will cost more
-	if (0 != GC.getDefineINT("ADVANCED_START_VISIBILITY_COST_INCREASE"))
+	if (0 != GC.getCachedINT(GD_ADVANCED_START_VISIBILITY_COST_INCREASE))
 	{
 		int iPlotLoop = 0;
 		CvPlot* pPlot;
@@ -22070,7 +22070,7 @@ int CvPlayer::getAdvancedStartVisibilityCost(bool bAdd, CvPlot* pPlot) const
 
 		if (iNumVisiblePlots > 0)
 		{
-			iCost *= 100 + GC.getDefineINT("ADVANCED_START_VISIBILITY_COST_INCREASE") * iNumVisiblePlots;
+			iCost *= 100 + GC.getCachedINT(GD_ADVANCED_START_VISIBILITY_COST_INCREASE) * iNumVisiblePlots;
 			iCost /= 100;
 		}
 	}
@@ -22140,7 +22140,7 @@ void CvPlayer::verifyGoldCommercePercent()
 	/* original bts code
 	while ((getGold() + calculateGoldRate()) < 0)
 	{
-		changeCommercePercent(COMMERCE_GOLD, GC.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS"));
+		changeCommercePercent(COMMERCE_GOLD, GC.getCachedINT(GD_COMMERCE_PERCENT_CHANGE_INCREMENTS));
 
 		if (getCommercePercent(COMMERCE_GOLD) == 100)
 		{
@@ -22151,7 +22151,7 @@ void CvPlayer::verifyGoldCommercePercent()
 	bool bValid = isCommerceFlexible(COMMERCE_GOLD);
 	while (bValid && getCommercePercent(COMMERCE_GOLD) < 100 && getGold() + calculateGoldRate() < 0)
 	{
-		bValid = changeCommercePercent(COMMERCE_GOLD, GC.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS"));
+		bValid = changeCommercePercent(COMMERCE_GOLD, GC.getCachedINT(GD_COMMERCE_PERCENT_CHANGE_INCREMENTS));
 	}
 	// K-Mod end
 }
@@ -23689,13 +23689,13 @@ void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThre
 	{
 		incrementGreatPeopleCreated();
 
-		changeGreatPeopleThresholdModifier(GC.getDefineINT("GREAT_PEOPLE_THRESHOLD_INCREASE") * ((getGreatPeopleCreated() / 10) + 1));
+		changeGreatPeopleThresholdModifier(GC.getCachedINT(GD_GREAT_PEOPLE_THRESHOLD_INCREASE) * ((getGreatPeopleCreated() / 10) + 1));
 
 		for (int iI = 0; iI < MAX_PLAYERS; iI++)
 		{
 			if (GET_PLAYER((PlayerTypes)iI).getTeam() == getTeam())
 			{
-				GET_PLAYER((PlayerTypes)iI).changeGreatPeopleThresholdModifier(GC.getDefineINT("GREAT_PEOPLE_THRESHOLD_INCREASE_TEAM") * ((getGreatPeopleCreated() / 10) + 1));
+				GET_PLAYER((PlayerTypes)iI).changeGreatPeopleThresholdModifier(GC.getCachedINT(GD_GREAT_PEOPLE_THRESHOLD_INCREASE_TEAM) * ((getGreatPeopleCreated() / 10) + 1));
 			}
 		}
 	}
@@ -23704,13 +23704,13 @@ void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThre
 	{
 		incrementGreatGeneralsCreated();
 
-		changeGreatGeneralsThresholdModifier(GC.getDefineINT("GREAT_GENERALS_THRESHOLD_INCREASE") * ((getGreatGeneralsCreated() / 10) + 1));
+		changeGreatGeneralsThresholdModifier(GC.getCachedINT(GD_GREAT_GENERALS_THRESHOLD_INCREASE) * ((getGreatGeneralsCreated() / 10) + 1));
 
 		for (int iI = 0; iI < MAX_PLAYERS; iI++)
 		{
 			if (GET_PLAYER((PlayerTypes)iI).getTeam() == getTeam())
 			{
-				GET_PLAYER((PlayerTypes)iI).changeGreatGeneralsThresholdModifier(GC.getDefineINT("GREAT_GENERALS_THRESHOLD_INCREASE_TEAM") * ((getGreatGeneralsCreated() / 10) + 1));
+				GET_PLAYER((PlayerTypes)iI).changeGreatGeneralsThresholdModifier(GC.getCachedINT(GD_GREAT_GENERALS_THRESHOLD_INCREASE_TEAM) * ((getGreatGeneralsCreated() / 10) + 1));
 			}
 		}
 	}
@@ -25785,14 +25785,14 @@ void CvPlayer::doEvents()
 	}
 
 	bool bNewEventEligible = true;
-	if (GC.getGameINLINE().getElapsedGameTurns() < GC.getDefineINT("FIRST_EVENT_DELAY_TURNS"))
+	if (GC.getGameINLINE().getElapsedGameTurns() < GC.getCachedINT(GD_FIRST_EVENT_DELAY_TURNS))
 	{
 		bNewEventEligible = false;
 	}
 
 	if (bNewEventEligible)
 	{
-		if (GC.getGameINLINE().getSorenRandNum(GC.getDefineINT("EVENT_PROBABILITY_ROLL_SIDES"), "Global event check") >= GC.getEraInfo(getCurrentEra()).getEventChancePerTurn())
+		if (GC.getGameINLINE().getSorenRandNum(GC.getCachedINT(GD_EVENT_PROBABILITY_ROLL_SIDES), "Global event check") >= GC.getEraInfo(getCurrentEra()).getEventChancePerTurn())
 		{
 			bNewEventEligible = false;
 		}
@@ -26803,7 +26803,7 @@ bool CvPlayer::splitEmpire(int iAreaId)
 					pCity->setCultureTimes100(eNewPlayer, iCulture, false, false);
 				}
 
-				for (int i = 0; i < GC.getDefineINT("COLONY_NUM_FREE_DEFENDERS"); ++i)
+				for (int i = 0; i < GC.getCachedINT(GD_COLONY_NUM_FREE_DEFENDERS); ++i)
 				{
 					pCity->initConscriptedUnit();
 				}
@@ -27845,15 +27845,15 @@ int CvPlayer::getNewCityProductionValue() const
 		}
 	}
 
-	iValue *= 100 + GC.getDefineINT("NEW_CITY_BUILDING_VALUE_MODIFIER");
+	iValue *= 100 + GC.getCachedINT(GD_NEW_CITY_BUILDING_VALUE_MODIFIER);
 	iValue /= 100;
 
-	iValue += (GC.getDefineINT("ADVANCED_START_CITY_COST") * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent()) / 100;
+	iValue += (GC.getCachedINT(GD_ADVANCED_START_CITY_COST) * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent()) / 100;
 
-	int iPopulation = GC.getDefineINT("INITIAL_CITY_POPULATION") + GC.getEraInfo(GC.getGameINLINE().getStartEra()).getFreePopulation();
+	int iPopulation = GC.getCachedINT(GD_INITIAL_CITY_POPULATION) + GC.getEraInfo(GC.getGameINLINE().getStartEra()).getFreePopulation();
 	for (int i = 1; i <= iPopulation; ++i)
 	{
-		iValue += (getGrowthThreshold(i) * GC.getDefineINT("ADVANCED_START_POPULATION_COST")) / 100;
+		iValue += (getGrowthThreshold(i) * GC.getCachedINT(GD_ADVANCED_START_POPULATION_COST)) / 100;
 	}
 
 	return iValue;
@@ -27863,7 +27863,7 @@ int CvPlayer::getGrowthThreshold(int iPopulation) const
 {
 	int iThreshold;
 
-	iThreshold = (GC.getDefineINT("BASE_CITY_GROWTH_THRESHOLD") + (iPopulation * GC.getDefineINT("CITY_GROWTH_MULTIPLIER")));
+	iThreshold = (GC.getCachedINT(GD_BASE_CITY_GROWTH_THRESHOLD) + (iPopulation * GC.getCachedINT(GD_CITY_GROWTH_MULTIPLIER)));
 
 	iThreshold *= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent();
 	iThreshold /= 100;
@@ -28951,7 +28951,7 @@ const CvArtInfoUnit* CvPlayer::getUnitArtInfo(UnitTypes eUnit, int iMeshGroup) c
 	
 	if (eCivilization == NO_CIVILIZATION)
 	{
-		eCivilization = (CivilizationTypes) GC.getDefineINT("BARBARIAN_CIVILIZATION");
+		eCivilization = (CivilizationTypes) GC.getCachedINT(GD_BARBARIAN_CIVILIZATION);
 	}
 	UnitArtStyleTypes eStyle = (UnitArtStyleTypes) GC.getCivilizationInfo(eCivilization).getUnitArtStyleType();
 	EraTypes eEra = getCurrentEra();
@@ -29015,7 +29015,7 @@ int CvPlayer::getScoreComponent(int iRawScore, int iInitial, int iMax, int iFact
 		}
 	}
 
-	int iFree = (GC.getDefineINT("SCORE_FREE_PERCENT") * iMax) / 100;
+	int iFree = (GC.getCachedINT(GD_SCORE_FREE_PERCENT) * iMax) / 100;
 	int iScore;
 	if ((iFree + iMax) != 0)
 	{
@@ -29028,12 +29028,12 @@ int CvPlayer::getScoreComponent(int iRawScore, int iInitial, int iMax, int iFact
 
 	if (bVictory)
 	{
-		iScore = ((100 + GC.getDefineINT("SCORE_VICTORY_PERCENT")) * iScore) / 100;
+		iScore = ((100 + GC.getCachedINT(GD_SCORE_VICTORY_PERCENT)) * iScore) / 100;
 	}
 
 	if (bFinal)
 	{
-		iScore = ((100 + GC.getDefineINT("SCORE_HANDICAP_PERCENT_OFFSET") + (GC.getGameINLINE().getHandicapType() * GC.getDefineINT("SCORE_HANDICAP_PERCENT_PER"))) * iScore) / 100;
+		iScore = ((100 + GC.getCachedINT(GD_SCORE_HANDICAP_PERCENT_OFFSET) + (GC.getGameINLINE().getHandicapType() * GC.getCachedINT(GD_SCORE_HANDICAP_PERCENT_PER))) * iScore) / 100;
 	}
 
 	return iScore;
@@ -29138,7 +29138,7 @@ int CvPlayer::getFlexibleDifficultyCostModifier() const
 {
 	if (!isHuman() && GC.getGameINLINE().isOption(GAMEOPTION_FLEXIBLE_DIFFICULTY_AI))
 	{
-		return m_iFlexibleDifficultyDelta * GC.getDefineINT("FLEXIBLE_DIFFICULTY_AI_PERCENT_PER_STEP");
+		return m_iFlexibleDifficultyDelta * GC.getCachedINT(GD_FLEXIBLE_DIFFICULTY_AI_PERCENT_PER_STEP);
 	}
 
 	return 0;
@@ -29582,9 +29582,14 @@ void CvPlayer::doSlaveCapture(CvUnit* pWinner, CvUnit* pLoser)
 		return;
 	}
 
+	// Count this slave first, so the Nth captured slave itself triggers the building unit (and its culture
+	// takes part in the unit's art style roll)
+	int iStyle = pLoser->getUnitArtStyleType();
+	changeSlaveCount(iStyle, 1);
+
 	// Buildings that turn every Nth captured slave into a unit in their city
 	int iTotal = getTotalSlaveCount();
-	if (iTotal > 0 && GC.getNumSlaveCaptureUnitBuildings() > 0)
+	if (GC.getNumSlaveCaptureUnitBuildings() > 0)
 	{
 		int iLoop;
 		for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
@@ -29611,9 +29616,6 @@ void CvPlayer::doSlaveCapture(CvUnit* pWinner, CvUnit* pLoser)
 			}
 		}
 	}
-
-	int iStyle = pLoser->getUnitArtStyleType();
-	changeSlaveCount(iStyle, 1);
 
 	UnitTypes eSlave = (UnitTypes) GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(eSlaveClass);
 	if (eSlave == NO_UNIT)

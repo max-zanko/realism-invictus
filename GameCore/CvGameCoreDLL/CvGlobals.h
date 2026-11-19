@@ -163,6 +163,30 @@ class CvMainMenuInfo;
 class CvHotKeyClassInfo;
 // MOD - END - Improved Civilopedia
 
+// MOD - START - RI - Cached Global Defines
+// One enum entry per line of CvGlobalDefineList.h. Read with GC.getCachedINT(GD_X) /
+// GC.getCachedFLOAT(GD_X) instead of a by-name getDefineINT/FLOAT lookup.
+enum GlobalDefineIntTypes
+{
+#define DEFINE_INT(name, def) GD_##name,
+#define DEFINE_FLOAT(name, def)
+#include "CvGlobalDefineList.h"
+#undef DEFINE_INT
+#undef DEFINE_FLOAT
+	NUM_GLOBAL_DEFINE_INTS
+};
+
+enum GlobalDefineFloatTypes
+{
+#define DEFINE_INT(name, def)
+#define DEFINE_FLOAT(name, def) GD_##name,
+#include "CvGlobalDefineList.h"
+#undef DEFINE_INT
+#undef DEFINE_FLOAT
+	NUM_GLOBAL_DEFINE_FLOATS
+};
+// MOD - END - RI - Cached Global Defines
+
 
 class CvGlobals
 {
@@ -835,6 +859,18 @@ public:
 	void setDefineINT( const char * szName, int iValue );
 	void setDefineFLOAT( const char * szName, float fValue );
 	void setDefineSTRING( const char * szName, const char * szValue );
+	// MOD - START - RI - Cached Global Defines
+	inline int getCachedINT(GlobalDefineIntTypes eDefine) const
+	{
+		FAssertMsg(eDefine >= 0 && eDefine < NUM_GLOBAL_DEFINE_INTS, "eDefine out of range");
+		return m_aiCachedDefineInt[eDefine];
+	}
+	inline float getCachedFLOAT(GlobalDefineFloatTypes eDefine) const
+	{
+		FAssertMsg(eDefine >= 0 && eDefine < NUM_GLOBAL_DEFINE_FLOATS, "eDefine out of range");
+		return m_afCachedDefineFloat[eDefine];
+	}
+	// MOD - END - RI - Cached Global Defines
 
 	inline int getEXTRA_YIELD() { return m_iEXTRA_YIELD; } // K-Mod (why aren't all these functions inline?)
 	// MOD - START - Cached hot-path defines (performance)
@@ -1391,6 +1427,11 @@ protected:
 	//////////////////////////////////////////////////////////////////////////
 
 	FVariableSystem* m_VarSystem;
+
+	// MOD - START - RI - Cached Global Defines
+	int m_aiCachedDefineInt[NUM_GLOBAL_DEFINE_INTS];
+	float m_afCachedDefineFloat[NUM_GLOBAL_DEFINE_FLOATS];
+	// MOD - END - RI - Cached Global Defines
 
 	int m_iEXTRA_YIELD; // K-Mod
 	// MOD - START - Cached hot-path defines (performance)

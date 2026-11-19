@@ -223,6 +223,16 @@
 		<iDefineIntVal>10</iDefineIntVal>
 	</Define>
 	<Define>
+		<!-- AI civics: a civic ruling out a State religion (Animism) costs this per city and point of the leader's religion flavour while we hold a holy city -->
+		<DefineName>RELIGION_AI_NO_STATE_RELIGION_FLAVOR_PER_CITY</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- AI civics: while we hold a holy city, a civic ruling out a State religion (Animism) is worth this percent of its value - before Secularization; the cut shrinks with the share of Zeal Secularization takes -->
+		<DefineName>RELIGION_AI_HOLY_CITY_NO_STATE_RELIGION_PERCENT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
 		<!-- AI: how much more it values adopting a faith whose holy city our team holds (on top of the existing small holy-city factor) -->
 		<DefineName>RELIGION_AI_HOLY_CITY_RELIGION_PERCENT</DefineName>
 		<iDefineIntVal>250</iDefineIntVal>
@@ -1008,6 +1018,11 @@
 	<Define>
 		<DefineName>AI_BONUS_TRADE_UNIT_DIMINISH_PERCENT</DefineName>
 		<iDefineIntVal>50</iDefineIntVal> <!-- in AI resource trade prices, each trainable unit after the most valuable counts this percent of the one before -->
+	</Define>
+	<!-- MOD - RI - Consumer Resource Trade -->
+	<Define>
+		<DefineName>AI_BONUS_TRADE_CONSUMER_VALUE</DefineName>
+		<iDefineIntVal>18</iDefineIntVal> <!-- AI_bonusVal units added per consume-only building (no output, e.g. Elephant Stable) that a further traded copy would feed or starve -->
 	</Define>
 	<!-- MOD - START - RI - AdvCiv Resource Trade (advc.036) -->
 	<Define>

@@ -6000,6 +6000,12 @@
 			<PowerBonus>NONE</PowerBonus>
 			<FreeBonus>NONE</FreeBonus>
 			<iNumFreeBonuses>0</iNumFreeBonuses>
+			<ConsumesBonuses>
+				<ConsumesBonus>
+					<BonusType>BONUS_IRON</BonusType>
+					<iBonusAmount>1</iBonusAmount>
+				</ConsumesBonus>
+			</ConsumesBonuses>			
 			<FreeBuilding>NONE</FreeBuilding>
 			<FreePromotion>NONE</FreePromotion>
 			<CivicOption>NONE</CivicOption>
@@ -6113,7 +6119,7 @@
 			<SpecialistCounts>
 				<SpecialistCount>
 					<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
-					<iSpecialistCount>1</iSpecialistCount>
+					<iSpecialistCount>2</iSpecialistCount>
 				</SpecialistCount>
 			</SpecialistCounts>
 			<FreeSpecialistCounts/>
@@ -6431,6 +6437,12 @@
 			<PowerBonus>NONE</PowerBonus>
 			<FreeBonus>NONE</FreeBonus>
 			<iNumFreeBonuses>0</iNumFreeBonuses>
+			<ConsumesBonuses>
+				<ConsumesBonus>
+					<BonusType>BONUS_IVORY</BonusType>
+					<iBonusAmount>1</iBonusAmount>
+				</ConsumesBonus>
+			</ConsumesBonuses>
 			<FreeBuilding>NONE</FreeBuilding>
 			<FreePromotion>NONE</FreePromotion>
 			<CivicOption>NONE</CivicOption>
@@ -6579,7 +6591,7 @@
 					<ImprovementType>IMPROVEMENT_CAMP_IVORY</ImprovementType>
 					<YieldChanges>
 						<iYield>0</iYield>
-						<iYield>0</iYield>
+						<iYield>1</iYield>
 						<iYield>1</iYield>
 					</YieldChanges>
 				</ImprovementYieldChange>
@@ -57057,6 +57069,10 @@
 			<ConstructSound>AS2D_BUILD_BUDDHIST</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges>
+				<BonusHappinessChange>
+					<BonusType>BONUS_INCENSE</BonusType>
+					<iHappinessChange>1</iHappinessChange>
+				</BonusHappinessChange>
 				<BonusHappinessChange>
 					<BonusType>BONUS_MARBLE</BonusType>
 					<iHappinessChange>1</iHappinessChange>

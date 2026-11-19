@@ -30,7 +30,7 @@ CvReplayInfo::CvReplayInfo() :
 	m_bMultiplayer(false),
 	m_iStartYear(0)
 {
-	m_nMinimapSize = ((GC.getDefineINT("MINIMAP_RENDER_SIZE") * GC.getDefineINT("MINIMAP_RENDER_SIZE")) / 2); 
+	m_nMinimapSize = ((GC.getCachedINT(GD_MINIMAP_RENDER_SIZE) * GC.getCachedINT(GD_MINIMAP_RENDER_SIZE)) / 2); 
 }
 
 CvReplayInfo::~CvReplayInfo()

@@ -639,13 +639,13 @@ class CvMainInterface:
 		# iCommVSpace gives the whole block more vertical room (pushing everything below the rate rows
 		# down), iMaintUp lifts the maintenance line, iCommDown drops the whole rate block (percentages/
 		# labels/buttons); its background panel drops separately (see CITY_ADJUSTMENT_PANEL_Y).
-		self.iCommBtnX = RIUIScale.tuned(0, 0, 10, 20)
+		self.iCommBtnX = RIUIScale.tuned(0, 0, 10, 30)
 		self.iCommVSpace = RIUIScale.tuned(0, 0, 10, 10)
 		self.iMaintUp = RIUIScale.tuned(0, 0, 7, 6)
 		self.iCommDown = RIUIScale.tuned(0, 0, 4, 5)
 		# iCommBtnCityX: the +/- buttons sit further right still while the city screen is up.
 		# iCommBtnDY: the +/- buttons drop at Small.
-		self.iCommBtnCityX = RIUIScale.tuned(0, 0, 0, 10)
+		self.iCommBtnCityX = RIUIScale.tuned(0, 0, 0, 0)
 		self.iCommBtnDY = RIUIScale.tuned(2, 0, 0, 0)
 		# iTopTextDY: the top-row texts (gold, clock) lift at Small and at Extra Large.
 		# iCornerRowDY: the advisor / corner button row drops at Small.
@@ -7809,10 +7809,11 @@ class CvMainInterface:
 		xResolution = screen.getXResolution()
 
 		# MOD - RI - UI scaling: scale the icon pitch with the chosen size, and keep the row's
-		# horizontal footprint ~constant (15 icons at the stock 32px) so bigger icons wrap into more
-		# rows instead of overflowing to the right. iPitch/iPerRow are identity at 32px.
+		# horizontal footprint to the research bar's width (never less than the stock 15 icons at 32px)
+		# so bigger icons wrap into more rows instead of overflowing to the right. The last icon needs
+		# no trailing 2px gap, hence the + 2.
 		iPitch = self.getTechIconSize() + 2
-		iPerRow = (15 * 34) / iPitch
+		iPerRow = max(15 * 34, self.MAIN_RESEARCH_BAR_W + 2) / iPitch
 		if iPerRow < 1:
 			iPerRow = 1
 

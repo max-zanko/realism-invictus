@@ -5407,8 +5407,10 @@ class StartingPlotFinder :
 					bonuses = min(5, int(percentLacking / 0.2))
 					self.boostCityPlotValue(self.plotList[i].x, self.plotList[i].y, bonuses, self.plotList[i].isCoast())
 		#add bonuses due to player difficulty settings
-		self.addHandicapBonus()
-	
+		# RI - with Civ Start Bias the DLL calls normalizeAddHandicapBonuses() after moving starts instead
+		if not CyGame().isOption(GameOptionTypes.GAMEOPTION_CIV_START_BIAS):
+			self.addHandicapBonus()
+
 	def setupOldWorldAreaList(self):
 		gc = CyGlobalContext()
 		gameMap = CyMap()
@@ -6674,6 +6676,10 @@ def normalizeAddExtras():
 	mst.mapPrint.buildRiverMap( True, "normalizeAddExtras()" )
 	# Print mod and map statistics
 	mst.mapStats.mapStatistics()
+	return
+# RI - called by the DLL only with Civ Start Bias on, after starts are final
+def normalizeAddHandicapBonuses():
+	spf.addHandicapBonus()
 	return
 def normalizeRemovePeaks():
 	return

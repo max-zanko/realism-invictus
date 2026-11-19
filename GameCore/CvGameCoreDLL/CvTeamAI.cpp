@@ -1122,7 +1122,7 @@ void CvTeamAI::AI_getBarbNeighbourPrey(int& iNearby, int& iBestRatio, bool& bBes
 	bBestFort = false;
 	bEasy = false;
 
-	const int iHoldPercent = GC.getDefineINT("BARB_PREY_WAR_HOLD_PERCENT");
+	const int iHoldPercent = GC.getCachedINT(GD_BARB_PREY_WAR_HOLD_PERCENT);
 	const int iRange = AI_BARB_CITY_BORDER_RANGE;
 	const CvPlayerAI& kLeader = GET_PLAYER(getLeaderID());
 
@@ -1870,7 +1870,7 @@ int CvTeamAI::AI_warEconomyBreakEven(TeamTypes eTarget) const
 	iBreakEven /= std::max(1, getAliveCount());
 
 	if (eTarget != NO_TEAM && AI_getWarPlan(eTarget) != NO_WARPLAN)
-		iBreakEven -= GC.getDefineINT("WAR_ECONOMY_COMMITTED_ALLOWANCE");
+		iBreakEven -= GC.getCachedINT(GD_WAR_ECONOMY_COMMITTED_ALLOWANCE);
 
 	return iBreakEven;
 }
@@ -1880,7 +1880,7 @@ int CvTeamAI::AI_warEconomyBreakEven(TeamTypes eTarget) const
 // economy that cannot break even is suicidal however well the war goes.
 int CvTeamAI::AI_warEconomySpoilsPercent(int iBreakEven)
 {
-	const int iKnee = range(GC.getDefineINT("WAR_ECONOMY_KNEE"), 31, 99);
+	const int iKnee = range(GC.getCachedINT(GD_WAR_ECONOMY_KNEE), 31, 99);
 	const int iSoft = iKnee - 30;
 
 	if (iBreakEven <= iSoft)
@@ -2639,7 +2639,7 @@ int CvTeamAI::AI_startWarVal(TeamTypes eTarget, WarPlanTypes eWarPlan) const
 	int iTension = GC.getGameINLINE().getWarTension();
 	if (iSpoils > 0 && bPendingDoW && iTension > 0)
 	{
-		int iPct = 100 + (iTension * GC.getDefineINT("WAR_TENSION_SPOILS_PERCENT")) / std::max(1, GC.getDefineINT("WAR_TENSION_MAX"));
+		int iPct = 100 + (iTension * GC.getCachedINT(GD_WAR_TENSION_SPOILS_PERCENT)) / std::max(1, GC.getCachedINT(GD_WAR_TENSION_MAX));
 		iSpoils *= iPct;
 		iSpoils /= 100;
 	}
@@ -2878,11 +2878,11 @@ int CvTeamAI::AI_endWarVal(TeamTypes eTeam) const
 /* BETTER_BTS_AI_MOD                       END                                                  */
 /************************************************************************************************/
 
-	iValue -= (iValue % GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
+	iValue -= (iValue % GC.getCachedINT(GD_DIPLOMACY_VALUE_REMAINDER));
 
 	if (isHuman())
 	{
-		return std::max(iValue, GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
+		return std::max(iValue, GC.getCachedINT(GD_DIPLOMACY_VALUE_REMAINDER));
 	}
 	else
 	{
@@ -2958,11 +2958,11 @@ int CvTeamAI::AI_techTradeVal(TechTypes eTech, TeamTypes eTeam) const
 	iValue *= std::max(0, (GC.getTechInfo(eTech).getAITradeModifier() + 100));
 	iValue /= 100;
 
-	iValue -= (iValue % GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
+	iValue -= (iValue % GC.getCachedINT(GD_DIPLOMACY_VALUE_REMAINDER));
 
 	if (isHuman())
 	{
-		return std::max(iValue, GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
+		return std::max(iValue, GC.getCachedINT(GD_DIPLOMACY_VALUE_REMAINDER));
 	}
 	else
 	{
@@ -3175,11 +3175,11 @@ int CvTeamAI::AI_mapTradeVal(TeamTypes eTeam) const
 		iValue /= 2;
 	}
 
-	iValue -= (iValue % GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
+	iValue -= (iValue % GC.getCachedINT(GD_DIPLOMACY_VALUE_REMAINDER));
 
 	if (isHuman())
 	{
-		return std::max(iValue, GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
+		return std::max(iValue, GC.getCachedINT(GD_DIPLOMACY_VALUE_REMAINDER));
 	}
 	else
 	{
@@ -3475,7 +3475,7 @@ DenialTypes CvTeamAI::AI_surrenderTrade(TeamTypes eTeam, int iPowerMultiplier) c
 			{
 				// iFraction is the share of the commitment window remaining, in [0, 100].
 				int iFraction = std::min(100, (100 * getVassalCommitmentCounter()) / iInitial);
-				int iDamp = (GC.getDefineINT("VASSAL_COMMITMENT_POWER_DAMP") * iFraction) / 100;
+				int iDamp = (GC.getCachedINT(GD_VASSAL_COMMITMENT_POWER_DAMP) * iFraction) / 100;
 				iDamp = std::max(0, std::min(99, iDamp));
 				iVassalPower = (iVassalPower * (100 - iDamp)) / 100;
 			}
@@ -3673,7 +3673,7 @@ DenialTypes CvTeamAI::AI_surrenderTrade(TeamTypes eTeam, int iPowerMultiplier) c
 		AttitudeTypes eAttitude = AI_getAttitude(eTeam, false);
 
 		// Once already a vassal, tolerate a slightly worse attitude before breaking off (hysteresis on the attitude gate).
-		int iVassalStayBuffer = isAVassal() ? GC.getDefineINT("VASSAL_STAY_ATTITUDE_BUFFER") : 0;
+		int iVassalStayBuffer = isAVassal() ? GC.getCachedINT(GD_VASSAL_STAY_ATTITUDE_BUFFER) : 0;
 		// MOD - START - RI - Vassal commitment
 		// During the commitment window, add a further attitude tolerance on top of the standing
 		// buffer, fading linearly as the counter decays. So a fresh vassal will put up with a
@@ -3684,7 +3684,7 @@ DenialTypes CvTeamAI::AI_surrenderTrade(TeamTypes eTeam, int iPowerMultiplier) c
 			if (iInitial > 0)
 			{
 				int iFraction = std::min(100, (100 * getVassalCommitmentCounter()) / iInitial);
-				iVassalStayBuffer += (GC.getDefineINT("VASSAL_COMMITMENT_ATTITUDE_BONUS") * iFraction) / 100;
+				iVassalStayBuffer += (GC.getCachedINT(GD_VASSAL_COMMITMENT_ATTITUDE_BONUS) * iFraction) / 100;
 			}
 		}
 		// MOD - END - RI - Vassal commitment
@@ -3713,7 +3713,7 @@ DenialTypes CvTeamAI::AI_surrenderTrade(TeamTypes eTeam, int iPowerMultiplier) c
 /* Diplomacy AI                                                                                 */
 /************************************************************************************************/
 /* original BTS code
-		if (AI_getWarSuccess(eTeam) + 4 * GC.getDefineINT("WAR_SUCCESS_CITY_CAPTURING") > GET_TEAM(eTeam).AI_getWarSuccess(getID()))
+		if (AI_getWarSuccess(eTeam) + 4 * GC.getCachedINT(GD_WAR_SUCCESS_CITY_CAPTURING) > GET_TEAM(eTeam).AI_getWarSuccess(getID()))
 		{
 			return DENIAL_JOKING;
 		}
@@ -3861,7 +3861,7 @@ int CvTeamAI::AI_getWarSuccessRating() const
 			iMilitaryUnits += kLoopPlayer.getNumMilitaryUnits();
 		}
 	}
-	int iSuccessScale = iMilitaryUnits * GC.getDefineINT("WAR_SUCCESS_ATTACKING") / 5;
+	int iSuccessScale = iMilitaryUnits * GC.getCachedINT(GD_WAR_SUCCESS_ATTACKING) / 5;
 
 	int iThisTeamPower = getPower(true);
 	int iScore = 0;
@@ -4053,12 +4053,12 @@ static int humanReputationTurns(int iTurns)
 
 int CvTeamAI::AI_humanReputationTrustCap()
 {
-	return std::max(1, humanReputationTurns(GC.getDefineINT("HUMAN_REPUTATION_TRUST_CAP")));
+	return std::max(1, humanReputationTurns(GC.getCachedINT(GD_HUMAN_REPUTATION_TRUST_CAP)));
 }
 
 int CvTeamAI::AI_humanReputationWaryCap()
 {
-	return std::max(1, humanReputationTurns(GC.getDefineINT("HUMAN_REPUTATION_WARY_CAP")));
+	return std::max(1, humanReputationTurns(GC.getCachedINT(GD_HUMAN_REPUTATION_WARY_CAP)));
 }
 
 int CvTeamAI::AI_getHumanReputation(TeamTypes eIndex) const
@@ -4077,11 +4077,11 @@ int CvTeamAI::AI_humanThreatPercent(TeamTypes eTeam) const
 	int iRep = m_aiHumanReputation[eTeam];
 	if (iRep > 0)
 	{
-		return 100 - (100 - GC.getDefineINT("HUMAN_REPUTATION_MIN_THREAT_PERCENT")) * iRep / AI_humanReputationTrustCap();
+		return 100 - (100 - GC.getCachedINT(GD_HUMAN_REPUTATION_MIN_THREAT_PERCENT)) * iRep / AI_humanReputationTrustCap();
 	}
 	if (iRep < 0)
 	{
-		return 100 + (GC.getDefineINT("HUMAN_REPUTATION_MAX_THREAT_PERCENT") - 100) * -iRep / AI_humanReputationWaryCap();
+		return 100 + (GC.getCachedINT(GD_HUMAN_REPUTATION_MAX_THREAT_PERCENT) - 100) * -iRep / AI_humanReputationWaryCap();
 	}
 	return 100;
 }
@@ -4441,7 +4441,7 @@ bool CvTeamAI::AI_acceptSurrender( TeamTypes eSurrenderTeam ) const
 			const CvTeam& kLoopTeam = GET_TEAM(i);
 			if (isAtWar(i) && kLoopTeam.isAlive() && !kLoopTeam.isMinorCiv() && i != eSurrenderTeam && !kLoopTeam.isVassal(eSurrenderTeam))
 			{
-				if (kLoopTeam.AI_getWarSuccess(getID()) > 5*GC.getDefineINT("WAR_SUCCESS_ATTACKING"))
+				if (kLoopTeam.AI_getWarSuccess(getID()) > 5*GC.getCachedINT(GD_WAR_SUCCESS_ATTACKING))
 				{
 					return true;
 				}
@@ -4646,7 +4646,7 @@ void CvTeamAI::AI_getWarThresholds( int &iTotalWarThreshold, int &iLimitedWarThr
 	// Global tension raises willingness to open a war. Added to the thresholds (not the rand) so the effect is
 	// automatically personality-proportional: the war roll is getSorenRandNum(iMaxWarRand) <= threshold, so a
 	// flat bonus divided by each leader's own iMaxWarRand yields a bigger jump for trigger-happy leaders.
-	int iTensionBonus = GC.getGameINLINE().getWarTension() / std::max(1, GC.getDefineINT("WAR_TENSION_DIVISOR"));
+	int iTensionBonus = GC.getGameINLINE().getWarTension() / std::max(1, GC.getCachedINT(GD_WAR_TENSION_DIVISOR));
 	iTotalWarThreshold += iTensionBonus;
 	iLimitedWarThreshold += iTensionBonus;
 	// MOD - END - RI - War Tension
@@ -4718,11 +4718,11 @@ int CvTeamAI::AI_makePeaceTradeVal(TeamTypes ePeaceTeam, TeamTypes eTeam) const
 	iValue *= 40;
 	iValue /= (GET_TEAM(eTeam).AI_getAtWarCounter(ePeaceTeam) + 10);
 
-	iValue -= (iValue % GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
+	iValue -= (iValue % GC.getCachedINT(GD_DIPLOMACY_VALUE_REMAINDER));
 
 	if (isHuman())
 	{
-		return std::max(iValue, GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
+		return std::max(iValue, GC.getCachedINT(GD_DIPLOMACY_VALUE_REMAINDER));
 	}
 	else
 	{
@@ -4914,11 +4914,11 @@ int CvTeamAI::AI_declareWarTradeVal(TeamTypes eWarTeam, TeamTypes eTeam) const
 	iValue *= 60 + (140 * GC.getGameINLINE().getGameTurn()) / std::max(1, GC.getGameINLINE().getEstimateEndTurn());
 	iValue /= 100;
 
-	iValue -= (iValue % GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
+	iValue -= (iValue % GC.getCachedINT(GD_DIPLOMACY_VALUE_REMAINDER));
 
 	if (isHuman())
 	{
-		return std::max(iValue, GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
+		return std::max(iValue, GC.getCachedINT(GD_DIPLOMACY_VALUE_REMAINDER));
 	}
 	else
 	{
@@ -6164,12 +6164,12 @@ static int applyTensionToPowerRatio(int iRatio)
 	if (iTension <= 0)
 		return iRatio;
 
-	const int iMax = GC.getDefineINT("WAR_TENSION_MAX");
-	const int iStart = iMax * GC.getDefineINT("WAR_TENSION_POWER_RATIO_START_PERCENT") / 100;
+	const int iMax = GC.getCachedINT(GD_WAR_TENSION_MAX);
+	const int iStart = iMax * GC.getCachedINT(GD_WAR_TENSION_POWER_RATIO_START_PERCENT) / 100;
 	if (iTension <= iStart || iMax <= iStart)
 		return iRatio;
 
-	return iRatio * (100 + GC.getDefineINT("WAR_TENSION_POWER_RATIO_PERCENT") * (iTension - iStart) / (iMax - iStart)) / 100;
+	return iRatio * (100 + GC.getCachedINT(GD_WAR_TENSION_POWER_RATIO_PERCENT) * (iTension - iStart) / (iMax - iStart)) / 100;
 }
 // MOD - END - RI - War Tension
 
@@ -6948,7 +6948,7 @@ void CvTeamAI::AI_doWar()
 			if( AI_getAtWarCounter(eLoopTeam) > std::max(10, (14 * GC.getGameSpeedInfo(kGame.getGameSpeedType()).getVictoryDelayPercent())/100) )
 			{
 				// If nothing is happening in war
-				if( AI_getWarSuccess(eLoopTeam) + GET_TEAM(eLoopTeam).AI_getWarSuccess(getID()) < 2*GC.getDefineINT("WAR_SUCCESS_ATTACKING") )
+				if( AI_getWarSuccess(eLoopTeam) + GET_TEAM(eLoopTeam).AI_getWarSuccess(getID()) < 2*GC.getCachedINT(GD_WAR_SUCCESS_ATTACKING) )
 				{
 					if( (kGame.getSorenRandNum(8, "AI Make Peace 1") == 0) )
 					{

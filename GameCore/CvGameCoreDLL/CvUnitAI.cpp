@@ -1170,7 +1170,7 @@ bool CvUnitAI::AI_bestCityBuild(CvCity* pCity, CvPlot** ppBestPlot, BuildTypes* 
 			{
 				if (pLoopPlot->getImprovementType() == NO_IMPROVEMENT ||
 					!GET_PLAYER(getOwnerINLINE()).isHumanOption(PLAYEROPTION_SAFE_AUTOMATION) || // MOD - RI - Autoplay Ignores Player Options
-					pLoopPlot->getImprovementType() == GC.getDefineINT("RUINS_IMPROVEMENT"))
+					pLoopPlot->getImprovementType() == GC.getCachedINT(GD_RUINS_IMPROVEMENT))
 				{
 					int iValue = pCity->AI_getBestBuildValue(iI);
 
@@ -1618,7 +1618,7 @@ bool CvUnitAI::AI_settlerWouldFlee(CvPlot* pPlot)
 		return true;
 	}
 	int iAttack = kOwner.AI_localAttackStrength(pPlot, NO_TEAM, DOMAIN_LAND, 2, true, false, false,
-		GC.getDefineINT("SETTLER_DANGER_BARB_CITY_UNIT_PERCENT"));
+		GC.getCachedINT(GD_SETTLER_DANGER_BARB_CITY_UNIT_PERCENT));
 	return (100 * iAttack > 80 * getGroup()->AI_sumStrength(0));
 }
 // MOD - END - RI - Settler Barbarian Danger
@@ -6942,7 +6942,7 @@ bool CvUnitAI::AI_greatPersonMove()
 				iProphets++;
 			}
 		}
-		if (iProphets <= GC.getDefineINT("RELIGION_AI_BANKED_PROPHETS"))
+		if (iProphets <= GC.getCachedINT(GD_RELIGION_AI_BANKED_PROPHETS))
 		{
 			if (plot()->isCity() && plot()->getOwnerINLINE() == getOwnerINLINE())
 			{
@@ -7725,7 +7725,7 @@ void CvUnitAI::AI_spyMove()
 			{
 				// normal city handling
 
-				if (getFortifyTurns() >= GC.getDefineINT("MAX_FORTIFY_TURNS"))
+				if (getFortifyTurns() >= GC.getCachedINT(GD_MAX_FORTIFY_TURNS))
 				{
 					if (AI_espionageSpy())
 					{
@@ -7737,8 +7737,8 @@ void CvUnitAI::AI_spyMove()
 					// If we think we'll get caught soon, then do the mission early.
 					int iInterceptChance = getSpyInterceptPercent(plot()->getTeam(), false); // K-Mod
 					iInterceptChance *= 100 + (GET_TEAM(getTeam()).isOpenBorders(plot()->getTeam())
-						? GC.getDefineINT("ESPIONAGE_SPY_NO_INTRUDE_INTERCEPT_MOD")
-						: GC.getDefineINT("ESPIONAGE_SPY_INTERCEPT_MOD"));
+						? GC.getCachedINT(GD_ESPIONAGE_SPY_NO_INTRUDE_INTERCEPT_MOD)
+						: GC.getCachedINT(GD_ESPIONAGE_SPY_INTERCEPT_MOD));
 					iInterceptChance /= 100;
 					if (GC.getGame().getSorenRandNum(100, "AI Spy early attack") < iInterceptChance + getFortifyTurns())
 					{
@@ -7836,7 +7836,7 @@ void CvUnitAI::AI_spyMove()
 		&& plot()->isOwned() && kOwner.AI_isMaliciousEspionageTarget(plot()->getOwner()))
 	{
 		// assume this is the target of our destroy improvement mission.
-		if (getFortifyTurns() >= GC.getDefineINT("MAX_FORTIFY_TURNS"))
+		if (getFortifyTurns() >= GC.getCachedINT(GD_MAX_FORTIFY_TURNS))
 		{
 			if (AI_espionageSpy())
 			{
@@ -12671,7 +12671,7 @@ int CvUnitAI::AI_promotionValue(PromotionTypes ePromotion)
 	{
 		const int iNumEvaluationLevels = 12;
 
-		int iBarbarianMaxXpValue = GC.getDefineINT("BARBARIAN_MAX_XP_VALUE") + getExtraBarbarianMaxXPValue();
+		int iBarbarianMaxXpValue = GC.getCachedINT(GD_BARBARIAN_MAX_XP_VALUE) + getExtraBarbarianMaxXPValue();
 		int iModifier = kOwner.getLevelExperienceModifier();
 		int iLevelsBeforeLimit = 0;
 		int iLevelsAfterLimit = 0;
@@ -15377,7 +15377,7 @@ int CvUnitAI::AI_religionSpreadPlayerPercent(ReligionTypes eReligion, PlayerType
 // between its temporary Zeal / Devotion and the rally level - so a boost still running is worth little.
 int CvUnitAI::AI_rallyGainPercent(const CvCity* pCity, ReligionTypes eReligion) const
 {
-	const int iCap = GC.getDefineINT("RELIGION_RALLY_PERCENT");
+	const int iCap = GC.getCachedINT(GD_RELIGION_RALLY_PERCENT);
 	const int iZealGap = std::max(0, iCap - pCity->getReligionZealChange(eReligion));
 	const int iDevotionGap = std::max(0, iCap - pCity->getReligionDevotionChange(eReligion));
 	if (iZealGap == 0 && iDevotionGap == 0)
@@ -15392,12 +15392,12 @@ int CvUnitAI::AI_rallyGainPercent(const CvCity* pCity, ReligionTypes eReligion) 
 	bool bDented = (pCity->getReligionDevotionDent(eReligion) > 0);
 	if (bDented)
 	{
-		int iHorizon = GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getTrainPercent() / std::max(1, GC.getDefineINT("RELIGION_TEMP_DECAY_PERCENT"));
+		int iHorizon = GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getTrainPercent() / std::max(1, GC.getCachedINT(GD_RELIGION_TEMP_DECAY_PERCENT));
 		int iLoss = pCity->getReligionApostasyChance(eReligion) * iHorizon / 100;
 		ReligionTypes eOwnerState = kCityOwner.getStateReligion();
 		if (pCity->getPersecutionAngerTimer() > 0 && eOwnerState != NO_RELIGION && eOwnerState != eReligion)
 		{
-			int iStrength = kCityOwner.getReligionProjectedZeal(eOwnerState) * GC.getDefineINT("RELIGION_INQUISITOR_ZEAL_PERCENT") / 100;
+			int iStrength = kCityOwner.getReligionProjectedZeal(eOwnerState) * GC.getCachedINT(GD_RELIGION_INQUISITOR_ZEAL_PERCENT) / 100;
 			iLoss += iStrength * 100 / std::max(1, iStrength + pCity->getReligionDevotion(eReligion));
 		}
 		iGain += std::min(100, iLoss);
@@ -15648,7 +15648,7 @@ bool CvUnitAI::AI_spreadReligion(int iMinValue)
 										iValue /= iReligionCountFactor;
 										*/
 										int iSpreadChance = getSpreadReligionChance(eReligion, pLoopCity);
-										iValue = (iSpreadChance < GC.getDefineINT("RELIGION_AI_MISSIONARY_MIN_CHANCE")) ? 0 : iValue * iSpreadChance / 100;
+										iValue = (iSpreadChance < GC.getCachedINT(GD_RELIGION_AI_MISSIONARY_MIN_CHANCE)) ? 0 : iValue * iSpreadChance / 100;
 
 										// Our team's cities: follow the city owner's religious civics.
 										if (kLoopPlayer.getTeam() == kOwner.getTeam())
@@ -16184,7 +16184,7 @@ bool CvUnitAI::AI_spreadReligionAirlift()
 							iValue /= iReligionCountFactor;
 							*/
 							int iSpreadChance = getSpreadReligionChance(eReligion, pLoopCity);
-							iValue = (iSpreadChance < GC.getDefineINT("RELIGION_AI_MISSIONARY_MIN_CHANCE")) ? 0 : iValue * iSpreadChance / 100;
+							iValue = (iSpreadChance < GC.getCachedINT(GD_RELIGION_AI_MISSIONARY_MIN_CHANCE)) ? 0 : iValue * iSpreadChance / 100;
 							// MOD - END - RI - Religion Rework
 							if (iValue > iBestValue)
 							{
@@ -19325,7 +19325,7 @@ bool CvUnitAI::AI_mayAssaultFortWithGroup(const CvPlot* pPlot) const
 		return false;
 	}
 
-	const int iRatio = GC.getDefineINT("FORT_ASSAULT_OVERWHELMING_RATIO");
+	const int iRatio = GC.getCachedINT(GD_FORT_ASSAULT_OVERWHELMING_RATIO);
 	if (iRatio <= 0)
 	{
 		return false;
@@ -20187,7 +20187,7 @@ bool CvUnitAI::AI_pirateBlockade()
 						{
 							int iBlockadedCount = 0;
 							int iPopulationValue = 0;
-							int iRange = GC.getDefineINT("SHIP_BLOCKADE_RANGE") - 1;
+							int iRange = GC.getCachedINT(GD_SHIP_BLOCKADE_RANGE) - 1;
 							for (int iX = -iRange; iX <= iRange; iX++)
 							{
 								for (int iY = -iRange; iY <= iRange; iY++)
@@ -23847,7 +23847,7 @@ bool CvUnitAI::AI_improveLocalPlot(int iRange, CvCity* pIgnoreCity)
 
 			if (GET_PLAYER(getOwnerINLINE()).isHumanOption(PLAYEROPTION_SAFE_AUTOMATION)) // MOD - RI - Autoplay Ignores Player Options
 			{
-				if (pLoopPlot->getImprovementType() != NO_IMPROVEMENT && pLoopPlot->getImprovementType() != GC.getDefineINT("RUINS_IMPROVEMENT"))
+				if (pLoopPlot->getImprovementType() != NO_IMPROVEMENT && pLoopPlot->getImprovementType() != GC.getCachedINT(GD_RUINS_IMPROVEMENT))
 					continue;
 			}
 
@@ -24207,7 +24207,7 @@ bool CvUnitAI::AI_irrigateTerritory()
 				{
 					eImprovement = pLoopPlot->getImprovementType();
 
-					if ((eImprovement == NO_IMPROVEMENT) || !(GET_PLAYER(getOwnerINLINE()).isHumanOption(PLAYEROPTION_SAFE_AUTOMATION) && !(eImprovement == (GC.getDefineINT("RUINS_IMPROVEMENT"))))) // MOD - RI - Autoplay Ignores Player Options
+					if ((eImprovement == NO_IMPROVEMENT) || !(GET_PLAYER(getOwnerINLINE()).isHumanOption(PLAYEROPTION_SAFE_AUTOMATION) && !(eImprovement == (GC.getCachedINT(GD_RUINS_IMPROVEMENT))))) // MOD - RI - Autoplay Ignores Player Options
 					{
 						if ((eImprovement == NO_IMPROVEMENT) || !(GC.getImprovementInfo(eImprovement).isCarriesIrrigation()))
 						{
@@ -24881,7 +24881,7 @@ bool CvUnitAI::AI_improveBonus() // K-Mod. (all that junk wasn't being used anyw
 						{
 							bDoImprove = false;
 						}
-						else if (eImprovement == (ImprovementTypes)(GC.getDefineINT("RUINS_IMPROVEMENT")))
+						else if (eImprovement == (ImprovementTypes)(GC.getCachedINT(GD_RUINS_IMPROVEMENT)))
 						{
 							bDoImprove = true;
 						}
@@ -24900,7 +24900,7 @@ bool CvUnitAI::AI_improveBonus() // K-Mod. (all that junk wasn't being used anyw
 						BuildTypes eBestTempBuild = NO_BUILD;
 
 						if (eImprovement != NO_IMPROVEMENT &&
-							((kOwner.isHumanOption(PLAYEROPTION_SAFE_AUTOMATION) && eImprovement != GC.getDefineINT("RUINS_IMPROVEMENT")) || // MOD - RI - Autoplay Ignores Player Options
+							((kOwner.isHumanOption(PLAYEROPTION_SAFE_AUTOMATION) && eImprovement != GC.getCachedINT(GD_RUINS_IMPROVEMENT)) || // MOD - RI - Autoplay Ignores Player Options
 							kOwner.doesImprovementConnectBonus(eImprovement, eNonObsoleteBonus)))
 						{
 							bDoImprove = false;
@@ -25846,7 +25846,7 @@ bool CvUnitAI::AI_trappedShip()
 		pLoopUnit->m_iTrappedLastTurn = iTurn;
 	}
 
-	if (iTurn - m_iTrappedSinceTurn < std::max(30, 2 * GC.getDefineINT("PEACE_TREATY_LENGTH")))
+	if (iTurn - m_iTrappedSinceTurn < std::max(30, 2 * GC.getCachedINT(GD_PEACE_TREATY_LENGTH)))
 	{
 		return false;
 	}
@@ -27722,7 +27722,7 @@ bool CvUnitAI::AI_nuke()
 	bool bAggresive = kOwner.AI_isDoStrategy(AI_STRATEGY_CRUSH | AI_STRATEGY_DAGGER | AI_STRATEGY_FINAL_WAR) || 
 				      kOwner.AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST4 | AI_VICTORY_DOMINATION4);
 	int iNuclearWinterLevel = GC.getGameINLINE().getNuclearWinterLevel();
-	int iWillingnessToFireNukePercent = GC.getDefineINT("AI_WILLINGNESS_TO_FIRE_NUKE_PERCENT");
+	int iWillingnessToFireNukePercent = GC.getCachedINT(GD_AI_WILLINGNESS_TO_FIRE_NUKE_PERCENT);
 
 	int iBaseWeight = 10;
 	iBaseWeight += GC.getGameINLINE().isOption(GAMEOPTION_AGGRESSIVE_AI) ? 20 : 0;
@@ -27811,7 +27811,7 @@ bool CvUnitAI::AI_nukeRange(int iRange)
 	bool bAggresive = kOwner.AI_isDoStrategy(AI_STRATEGY_CRUSH | AI_STRATEGY_DAGGER | AI_STRATEGY_FINAL_WAR) || 
 				      kOwner.AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST4 | AI_VICTORY_DOMINATION4);
 	int iNuclearWinterLevel = GC.getGameINLINE().getNuclearWinterLevel();
-	int iWillingnessToFireNukePercent = GC.getDefineINT("AI_WILLINGNESS_TO_FIRE_NUKE_PERCENT");
+	int iWillingnessToFireNukePercent = GC.getCachedINT(GD_AI_WILLINGNESS_TO_FIRE_NUKE_PERCENT);
 
 	int iThresholdValue = std::max(0, 10 * getUnitInfo().getProductionCost());
 	iThresholdValue += bDanger || bAggresive ? 0 : 1000;
@@ -28796,12 +28796,12 @@ EspionageMissionTypes CvUnitAI::AI_bestPlotEspionage(PlayerTypes& eTargetPlayer,
 			{
 				int iTargetTotal = GET_TEAM(eTargetTeam).getEspionagePointsEver();
 				int iOurTotal = GET_TEAM(getTeam()).getEspionagePointsEver();
-				iBaseIntercept += (GC.getDefineINT("ESPIONAGE_INTERCEPT_SPENDING_MAX") * iTargetTotal) / std::max(1, iTargetTotal + iOurTotal);
+				iBaseIntercept += (GC.getCachedINT(GD_ESPIONAGE_INTERCEPT_SPENDING_MAX) * iTargetTotal) / std::max(1, iTargetTotal + iOurTotal);
 
 				if (GET_TEAM(eTargetTeam).getCounterespionageModAgainstTeam(getTeam()) > 0)
-					iBaseIntercept += GC.getDefineINT("ESPIONAGE_INTERCEPT_COUNTERESPIONAGE_MISSION");
+					iBaseIntercept += GC.getCachedINT(GD_ESPIONAGE_INTERCEPT_COUNTERESPIONAGE_MISSION);
 			}
-			int iEscapeCost = 2*iSpyValue * iBaseIntercept * (100+GC.getDefineINT("ESPIONAGE_SPY_MISSION_ESCAPE_MOD")) / 10000;
+			int iEscapeCost = 2*iSpyValue * iBaseIntercept * (100+GC.getCachedINT(GD_ESPIONAGE_SPY_MISSION_ESCAPE_MOD)) / 10000;
 
 			// One espionage mission loop to rule them all.
 			for (int iMission = 0; iMission < GC.getNumEspionageMissionInfos(); ++iMission)
@@ -29396,7 +29396,7 @@ bool CvUnitAI::AI_hasCityCaptureProspect(CvCity* pCity) const
 		}
 	}
 
-	const int iRatio = GC.getDefineINT("AI_PILLAGE_CAPTURE_PROSPECT_RATIO");
+	const int iRatio = GC.getCachedINT(GD_AI_PILLAGE_CAPTURE_PROSPECT_RATIO);
 	int iForce = getGroup()->AI_sumStrength(pCityPlot, DOMAIN_LAND);
 	if (100 * iForce < iRatio * iDefence) // the group loop below is the expensive part
 	{
@@ -29902,7 +29902,7 @@ int CvUnitAI::AI_finalOddsThreshold(CvPlot* pPlot, int iOddsThreshold)
 	{
 		if (pCity->getDefenseDamage() < ((GC.getMAX_CITY_DEFENSE_DAMAGE() * 3) / 4))
 		{
-			iFinalOddsThreshold += std::max(0, (pCity->getDefenseDamage() - pCity->getLastDefenseDamage() - (GC.getDefineINT("CITY_DEFENSE_DAMAGE_HEAL_RATE") * 2)));
+			iFinalOddsThreshold += std::max(0, (pCity->getDefenseDamage() - pCity->getLastDefenseDamage() - (GC.getCachedINT(GD_CITY_DEFENSE_DAMAGE_HEAL_RATE) * 2)));
 		}
 	}
 /************************************************************************************************/
@@ -30304,7 +30304,7 @@ bool CvUnitAI::AI_barbDisperseStack()
 	// The reach scales with the map: BARBARIAN_DISPERSE_MAX_PATH_PERCENT of its larger dimension, in path turns.
 	const CvMap& kMap = GC.getMapINLINE();
 	const int iMaxPath = std::max(1, std::max(kMap.getGridWidthINLINE(), kMap.getGridHeightINLINE())
-		* GC.getDefineINT("BARBARIAN_DISPERSE_MAX_PATH_PERCENT") / 100);
+		* GC.getCachedINT(GD_BARBARIAN_DISPERSE_MAX_PATH_PERCENT) / 100);
 
 	// Gather the other barbarian cities on this landmass with their loads.
 	std::vector<RI_BarbDisperseCandidate> aCandidates;

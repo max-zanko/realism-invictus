@@ -1163,6 +1163,43 @@
 		<Italian>Citt&#224;</Italian>
 		<Spanish>Ciudad</Spanish>
 	</TEXT>
+	<!-- MOD - START - RI - Wonder Filter -->
+	<TEXT>
+		<Tag>TXT_KEY_WONDER_FILTER_ALL</Tag>
+		<English>All Wonders</English>
+		<German>Alle Weltwunder</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WONDER_FILTER_BUILDABLE</Tag>
+		<English>Buildable</English>
+		<German>Baubar</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WONDER_FILTER_RELIGIOUS</Tag>
+		<English>Religious</English>
+		<German>Religi&#246;s</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WONDER_FILTER_DOCTRINES</Tag>
+		<English>Doctrines</English>
+		<German>Doktrinen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WONDER_FILTER_ART</Tag>
+		<English>Great Works of Art</English>
+		<German>Gro&#223;e Kunstwerke</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WONDER_FILTER_SCIENCE</Tag>
+		<English>Great Works of Science</English>
+		<German>Gro&#223;e wissenschaftliche Werke</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WONDER_FILTER_MERCANTILE</Tag>
+		<English>Mercantile Great Works</English>
+		<German>Gro&#223;e Handelswerke</German>
+	</TEXT>
+	<!-- MOD - END - RI - Wonder Filter -->
 
 	<!-- Victory Screen -->
 	

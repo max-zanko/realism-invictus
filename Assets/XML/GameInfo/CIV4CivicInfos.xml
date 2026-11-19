@@ -3089,7 +3089,7 @@
 			<iExtraHealth>0</iExtraHealth>
 			<iExtraHappiness>0</iExtraHappiness>
 			<iFreeExperience>0</iFreeExperience>
-			<iWonderCostModifier>50</iWonderCostModifier>
+			<iWonderCostModifier>-50</iWonderCostModifier>
 			<iWorkerSpeedModifier>-25</iWorkerSpeedModifier>
 			<iImprovementUpgradeRateModifier>0</iImprovementUpgradeRateModifier>
 			<iMilitaryProductionModifier>0</iMilitaryProductionModifier>

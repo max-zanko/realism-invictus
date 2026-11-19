@@ -1451,8 +1451,8 @@ void CvMap::updateBarbarianRegions()
 	const int iEurasianStyle = GC.getBarbarianRegionEurasianUnitArtStyle();
 	const int iAfricanStyle = GC.getBarbarianRegionAfricanUnitArtStyle();
 	const int iNewWorldStyle = GC.getBarbarianRegionNewWorldUnitArtStyle();
-	const int iMinTiles = GC.getDefineINT("BARBARIAN_REGION_MIN_LANDMASS_TILES", 9);
-	const int iGuaranteedNewWorld = GC.getDefineINT("BARBARIAN_REGION_GUARANTEED_NEW_WORLD", 3);
+	const int iMinTiles = GC.getCachedINT(GD_BARBARIAN_REGION_MIN_LANDMASS_TILES);
+	const int iGuaranteedNewWorld = GC.getCachedINT(GD_BARBARIAN_REGION_GUARANTEED_NEW_WORLD);
 	const int aiKindStyle[] = {iEurasianStyle, iAfricanStyle, iNewWorldStyle};
 
 	std::vector<BarbarianRegionArea> aAreas;

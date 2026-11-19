@@ -263,7 +263,7 @@ void CvGame::init(HandicapTypes eHandicap)
 		setEstimateEndTurn(getGameTurn() + getMaxTurns());
 	}
 
-	setStartYear(GC.getDefineINT("START_YEAR"));
+	setStartYear(GC.getCachedINT(GD_START_YEAR));
 
 	for (iI = 0; iI < GC.getNumSpecialUnitInfos(); iI++)
 	{
@@ -342,7 +342,7 @@ void CvGame::setInitialItems()
 // leader in the game, or a scenario-only religion (its founding tech is disabled). Not in scenarios.
 void CvGame::limitReligionsToMapSize()
 {
-	if (GC.getInitCore().getWBMapScript() || GC.getDefineINT("RELIGION_LIMIT_BY_MAP_SIZE") <= 0)
+	if (GC.getInitCore().getWBMapScript() || GC.getCachedINT(GD_RELIGION_LIMIT_BY_MAP_SIZE) <= 0)
 	{
 		return;
 	}
@@ -521,6 +521,8 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	//--------------------------------
 	// Uninit class
 	uninit();
+	smc::clearTextureCaches(); // MOD - RI - Texture Cache Reset: textures die with the old map; drop verdicts keyed by their addresses
+	smc::beginLoadPacing(); // MOD - RI - Load Pacing: drop early Presents instead of sleeping until the game runs
 
 	m_iElapsedGameTurns = 0;
 	m_iStartTurn = 0;
@@ -1483,7 +1485,7 @@ void CvGame::applyCivStartBias()
 		return;
 	}
 
-	const int iMaxRange = CITY_PLOTS_RADIUS + std::max(0, GC.getDefineINT("CIV_START_BIAS_OUTER_RANGE"));
+	const int iMaxRange = CITY_PLOTS_RADIUS + std::max(0, GC.getCachedINT(GD_CIV_START_BIAS_OUTER_RANGE));
 
 	// Candidate plots: the first iNumPlayers are the map script's starts (player i on plot i)
 	std::vector<CvPlot*> apPlots;
@@ -1507,7 +1509,7 @@ void CvGame::applyCivStartBias()
 	// One extra candidate per biased civ: its highest-scoring plot that beats every map-script start for it,
 	// lies on a landmass with a start, keeps half the minimum start distance from all other candidates, and
 	// has at least CIV_START_CANDIDATE_MIN_VALUE_PERCENT of the average start value
-	const int iMinCandidateValue = ((iTotalValue / iNumPlayers) * GC.getDefineINT("CIV_START_CANDIDATE_MIN_VALUE_PERCENT")) / 100;
+	const int iMinCandidateValue = ((iTotalValue / iNumPlayers) * GC.getCachedINT(GD_CIV_START_CANDIDATE_MIN_VALUE_PERCENT)) / 100;
 	const int iCandidateSpacing = std::max(1, iMinStartDistance / 2);
 	const int iNumMapPlots = GC.getMapINLINE().numPlotsINLINE();
 	std::vector<int> aiWeight(iNumMapPlots, 0);
@@ -1657,7 +1659,7 @@ void CvGame::applyCivStartBias()
 	// minimum start distance to the rest of the set. Each pass tries every replacement and applies the one that
 	// improves the optimal assignment most (a first-found replacement can block a better one through spacing).
 	// Each applied change strictly lowers the total; CIV_START_BIAS_MAX_SEARCH_PASSES bounds the work.
-	const int iMaxPasses = std::max(1, GC.getDefineINT("CIV_START_BIAS_MAX_SEARCH_PASSES"));
+	const int iMaxPasses = std::max(1, GC.getCachedINT(GD_CIV_START_BIAS_MAX_SEARCH_PASSES));
 	std::vector<int> aiTrialSlot;
 	std::vector<int> aiBestTrialSlot;
 	for (int iPass = 0; iPass < iMaxPasses; iPass++)
@@ -1749,7 +1751,7 @@ int CvGame::getCivStartBiasScore(CivilizationTypes eCiv, const CvPlot* pPlot) co
 
 	// Plots within the city radius count fully, plots up to CIV_START_BIAS_OUTER_RANGE rings beyond it
 	// at half weight. Summed in half-points, halved at the end.
-	const int iMaxRange = CITY_PLOTS_RADIUS + std::max(0, GC.getDefineINT("CIV_START_BIAS_OUTER_RANGE"));
+	const int iMaxRange = CITY_PLOTS_RADIUS + std::max(0, GC.getCachedINT(GD_CIV_START_BIAS_OUTER_RANGE));
 	int iHalfScore = 0;
 	for (int iDX = -iMaxRange; iDX <= iMaxRange; iDX++)
 	{
@@ -2014,7 +2016,7 @@ void CvGame::normalizeReduceStarts()
 
 	const int iAIAverage = std::max(1, iAITotal / iAICount);
 	const int iFloor = (iBestValue * 4) / 5; // the target normalizeAddExtras lifts weak starts to
-	const int iOutlierPercent = GC.getDefineINT("CIV_START_OUTLIER_CAP_PERCENT");
+	const int iOutlierPercent = GC.getCachedINT(GD_CIV_START_OUTLIER_CAP_PERCENT);
 
 	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
 	{
@@ -2081,7 +2083,7 @@ void CvGame::normalizeReduceStarts()
 bool CvGame::moveStartBonusAway(BonusTypes eBonus, PlayerTypes ePlayer, bool bIgnoreLatitude)
 {
 	const CvPlot* pOwnStart = GET_PLAYER(ePlayer).getStartingPlot();
-	const int iMinDistance = GC.getDefineINT("CIV_START_MOVED_BONUS_MIN_DISTANCE");
+	const int iMinDistance = GC.getCachedINT(GD_CIV_START_MOVED_BONUS_MIN_DISTANCE);
 
 	std::vector<CvPlot*> apCandidates;
 	for (int iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
@@ -3149,6 +3151,13 @@ void CvGame::normalizeStartingPlots()
 	{
 		normalizeReduceStarts();
 		applyStartAreaBonuses();
+
+		// MOD - START - RI - Late Handicap Bonuses
+		// Start bias can move the human off the plot the map script boosted, and the reduction pass strips
+		// anything above the handicap cap, so with the option on the map script adds the human's difficulty
+		// bonus resources here instead, after both. Maps without the function ignore the call.
+		gDLL->getPythonIFace()->callFunction(gDLL->getPythonIFace()->getMapScriptModule(), "normalizeAddHandicapBonuses", NULL);
+		// MOD - END - RI - Late Handicap Bonuses
 	}
 	// MOD - END - RI - Civ Start Bias
 }
@@ -3223,6 +3232,8 @@ void CvGame::update()
 	startProfilingDLL(false);
 	//OutputDebugString(CvString::format("Start profiling(false) for CvGame::update()\n").c_str());
 	PROFILE_BEGIN("CvGame::update");
+
+	smc::endLoadPacing(); // MOD - RI - Load Pacing: first game frame ends the load window
 
 	// MOD - START - Graphical Paging (45deg)
 	if (!GC.getGameINLINE().isPitboss()) {
@@ -3687,7 +3698,7 @@ void CvGame::updateGwPercentAnger()
 			// amplify the affects of responsibility
 			iResponsibilityFactor = std::max(0, 2*iResponsibilityFactor-100);
 
-			iAngerPercent = GC.getDefineINT("GLOBAL_WARMING_BASE_ANGER_PERCENT") * iGwSeverityRating * iResponsibilityFactor;
+			iAngerPercent = GC.getCachedINT(GD_GLOBAL_WARMING_BASE_ANGER_PERCENT) * iGwSeverityRating * iResponsibilityFactor;
 			iAngerPercent = ROUND_DIVIDE(iAngerPercent, 10000);// div, 100 * 100
 		}
 		kPlayer.setGwPercentAnger(iAngerPercent);
@@ -4184,7 +4195,7 @@ bool CvGame::isTeamVoteEligible(TeamTypes eTeam, VoteSourceTypes eVoteSource) co
 		}
 	}
 
-	int iExtraEligible = GC.getDefineINT("TEAM_VOTE_MIN_CANDIDATES") - iCount;
+	int iExtraEligible = GC.getCachedINT(GD_TEAM_VOTE_MIN_CANDIDATES) - iCount;
 	if (iExtraEligible <= 0)
 	{
 		return false;
@@ -4698,7 +4709,7 @@ int CvGame::goldenAgeLength() const
 {
 	int iLength;
 
-	iLength = GC.getDefineINT("GOLDEN_AGE_LENGTH");
+	iLength = GC.getCachedINT(GD_GOLDEN_AGE_LENGTH);
 
 	iLength *= GC.getGameSpeedInfo(getGameSpeedType()).getGoldenAgePercent();
 	iLength /= 100;
@@ -4954,7 +4965,7 @@ int CvGame::getMaxTurns() const
 // Peace treaties, and the lock on cancelling any deal, last PEACE_TREATY_LENGTH turns scaled by game speed.
 int CvGame::getPeaceTreatyLength() const
 {
-	const int iBase = GC.getDefineINT("PEACE_TREATY_LENGTH");
+	const int iBase = GC.getCachedINT(GD_PEACE_TREATY_LENGTH);
 	if (getGameSpeedType() == NO_GAMESPEED) // no game yet
 	{
 		return iBase;
@@ -5599,7 +5610,7 @@ int CvGame::getGlobalWarmingChances() const
 	// as you can see, I've scaled it by the number of turns in the game. The probability per chance is also scaled like this.
 	// I estimate that the global warming index will actually be roughly proportional to the number of turns in the game
 	// so by scaling the chances, and the probability per chance, I hope to get roughly the same number of actually events per game
-	int iIndexPerChance = GC.getDefineINT("GLOBAL_WARMING_INDEX_PER_CHANCE");
+	int iIndexPerChance = GC.getCachedINT(GD_GLOBAL_WARMING_INDEX_PER_CHANCE);
 	iIndexPerChance*=GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getVictoryDelayPercent();
 	iIndexPerChance/=100;
 	return ROUND_DIVIDE(getGlobalWarmingIndex(), std::max(1, iIndexPerChance));
@@ -5660,7 +5671,7 @@ int CvGame::calculateGwSustainabilityThreshold(PlayerTypes ePlayer) const
 {
 	// expect each pop to give ~10 pollution per turn at the time we cross the threshold, and ~1 pop per land tile...
 	// so default resistance should be around 10 per tile.
-	int iGlobalThreshold = GC.getMapINLINE().getLandPlots() * GC.getDefineINT("GLOBAL_WARMING_RESISTANCE");
+	int iGlobalThreshold = GC.getMapINLINE().getLandPlots() * GC.getCachedINT(GD_GLOBAL_WARMING_RESISTANCE);
 	
 	// maybe we should add some points for coastal tiles as well, so that watery maps don't get too much warming
 
@@ -5691,7 +5702,7 @@ int CvGame::calculateGwSeverityRating() const
 
 	// I recommend looking at the graph of this function to get a sense of how it works.
 
-	const long x = GC.getDefineINT("GLOBAL_WARMING_PROB") * GC.getGameINLINE().getGlobalWarmingIndex() / (std::max(1,4*GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getVictoryDelayPercent()*GC.getMapINLINE().getLandPlots()));
+	const long x = GC.getCachedINT(GD_GLOBAL_WARMING_PROB) * GC.getGameINLINE().getGlobalWarmingIndex() / (std::max(1,4*GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getVictoryDelayPercent()*GC.getMapINLINE().getLandPlots()));
 	const long b = 70; // shape parameter. Lower values result in the function being steeper earlier.
 	return 100L - b*100L/(b+x*x);
 }
@@ -5741,7 +5752,7 @@ bool CvGame::circumnavigationAvailable() const
 		return false;
 	}
 
-	if (GC.getDefineINT("CIRCUMNAVIGATE_FREE_MOVES") == 0)
+	if (GC.getCachedINT(GD_CIRCUMNAVIGATE_FREE_MOVES) == 0)
 	{
 		return false;
 	}
@@ -7091,7 +7102,7 @@ int CvGame::getUnitClassMaxPlayerInstances(UnitClassTypes eUnitClass) const
 		ReligionTypes eReligion = (ReligionTypes)GC.getUnitInfo((UnitTypes)kClass.getDefaultUnitIndex()).getPrereqReligion();
 		if (eReligion != NO_RELIGION)
 		{
-			iMax += getReligionCanonZeal(eReligion) / std::max(1, GC.getDefineINT("RELIGION_MISSIONARY_ZEAL_STEP"));
+			iMax += getReligionCanonZeal(eReligion) / std::max(1, GC.getCachedINT(GD_RELIGION_MISSIONARY_ZEAL_STEP));
 		}
 	}
 	return iMax;
@@ -7100,12 +7111,12 @@ int CvGame::getUnitClassMaxPlayerInstances(UnitClassTypes eUnitClass) const
 
 int CvGame::getReligionCanonZeal(ReligionTypes eReligion) const
 {
-	return std::max(GC.getDefineINT("RELIGION_CANON_MIN"), GC.getReligionInfo(eReligion).getBaseZeal() + getReligionCanonZealChange(eReligion));
+	return std::max(GC.getCachedINT(GD_RELIGION_CANON_MIN), GC.getReligionInfo(eReligion).getBaseZeal() + getReligionCanonZealChange(eReligion));
 }
 
 int CvGame::getReligionCanonDevotion(ReligionTypes eReligion) const
 {
-	return std::max(GC.getDefineINT("RELIGION_CANON_MIN"), GC.getReligionInfo(eReligion).getBaseDevotion() + getReligionCanonDevotionChange(eReligion));
+	return std::max(GC.getCachedINT(GD_RELIGION_CANON_MIN), GC.getReligionInfo(eReligion).getBaseDevotion() + getReligionCanonDevotionChange(eReligion));
 }
 
 // Zeal % for a newly founded religion, fading linearly to 0.
@@ -7116,7 +7127,7 @@ int CvGame::getNewReligionZealBonus(ReligionTypes eReligion) const
 		return 0;
 	}
 
-	int iFadeTurns = GC.getDefineINT("RELIGION_NEW_ZEAL_TURNS") * GC.getGameSpeedInfo(getGameSpeedType()).getVictoryDelayPercent() / 100;
+	int iFadeTurns = GC.getCachedINT(GD_RELIGION_NEW_ZEAL_TURNS) * GC.getGameSpeedInfo(getGameSpeedType()).getVictoryDelayPercent() / 100;
 	if (iFadeTurns <= 0)
 	{
 		return 0;
@@ -7124,7 +7135,7 @@ int CvGame::getNewReligionZealBonus(ReligionTypes eReligion) const
 
 	// getGameTurn() is a non-const DllExport; read the same value it returns.
 	int iAge = GC.getInitCore().getGameTurn() - getReligionGameTurnFounded(eReligion);
-	return GC.getDefineINT("RELIGION_NEW_ZEAL_BONUS") * std::max(0, iFadeTurns - iAge) / iFadeTurns;
+	return GC.getCachedINT(GD_RELIGION_NEW_ZEAL_BONUS) * std::max(0, iFadeTurns - iAge) / iFadeTurns;
 }
 
 int CvGame::getReligionZealMultiplierPercent(ReligionTypes eReligion) const
@@ -7158,21 +7169,21 @@ int CvGame::getSecularization() const
 // following (the advisor's influence %) - 25% of the world, -25% at 100.
 int CvGame::getReligionFollowingPressurePercent(ReligionTypes eReligion) const
 {
-	return std::max(0, 100 - calculateReligionPercent(eReligion) * GC.getDefineINT("RELIGION_PRESSURE_FOLLOWING_PERCENT") / 100);
+	return std::max(0, 100 - calculateReligionPercent(eReligion) * GC.getCachedINT(GD_RELIGION_PRESSURE_FOLLOWING_PERCENT) / 100);
 }
 
 // Shrine income follows its owner's Zeal: RELIGION_SHRINE_ZEAL_PERCENT of the way from the plain income (100%)
 // to Zeal% - at 100 one to one (200 Zeal doubles it), at 50 half as far (200 Zeal: x1.5), at 0 not at all.
 int CvGame::getShrineZealPercent(int iZeal) const
 {
-	return std::max(0, 100 + (iZeal - 100) * GC.getDefineINT("RELIGION_SHRINE_ZEAL_PERCENT") / 100);
+	return std::max(0, 100 + (iZeal - 100) * GC.getCachedINT(GD_RELIGION_SHRINE_ZEAL_PERCENT) / 100);
 }
 // MOD - END - RI - Religion Rework
 
 // Secularization cuts the final Zeal of every religion: a multiplier, not one more modifier.
 int CvGame::getSecularizationZealPercent() const
 {
-	return std::max(0, 100 - GC.getDefineINT("RELIGION_SECULARIZATION_MAX_ZEAL_PENALTY") * getSecularization() / 100);
+	return std::max(0, 100 - GC.getCachedINT(GD_RELIGION_SECULARIZATION_MAX_ZEAL_PENALTY) * getSecularization() / 100);
 }
 
 // Level 0-100: each secular tech contributes its iSecularization, scaled by the share of living
@@ -7220,7 +7231,7 @@ void CvGame::updateSecularization()
 		if ((iLevel / 25) != (m_iSecularization / 25))
 		{
 			CvWString szBuffer = gDLL->getText("TXT_KEY_RELIGION_SECULARIZATION_CHANGED", iLevel,
-				GC.getDefineINT("RELIGION_SECULARIZATION_MAX_ZEAL_PENALTY") * iLevel / 100);
+				GC.getCachedINT(GD_RELIGION_SECULARIZATION_MAX_ZEAL_PENALTY) * iLevel / 100);
 			for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
 			{
 				if (GET_PLAYER((PlayerTypes)iPlayer).isAlive() && GET_PLAYER((PlayerTypes)iPlayer).isHuman())
@@ -7248,8 +7259,8 @@ void CvGame::doReligionShock(ReligionTypes eReligion, CvCity* pHolyCity)
 		return;
 	}
 
-	int iMaxRadius = GC.getMapINLINE().getGridWidthINLINE() * GC.getDefineINT("RELIGION_SHOCK_RADIUS_PERCENT") / 100;
-	int iFullRadiusTurn = getEstimateEndTurn() * GC.getDefineINT("RELIGION_SHOCK_FULL_RADIUS_GAME_PERCENT") / 100;
+	int iMaxRadius = GC.getMapINLINE().getGridWidthINLINE() * GC.getCachedINT(GD_RELIGION_SHOCK_RADIUS_PERCENT) / 100;
+	int iFullRadiusTurn = getEstimateEndTurn() * GC.getCachedINT(GD_RELIGION_SHOCK_FULL_RADIUS_GAME_PERCENT) / 100;
 	int iRadius = (iFullRadiusTurn <= 0) ? iMaxRadius : iMaxRadius * std::min(GC.getInitCore().getGameTurn(), iFullRadiusTurn) / iFullRadiusTurn;
 	int iRadiusSquared = 2 * iRadius * iRadius;
 	if (iRadiusSquared <= 0)
@@ -7258,7 +7269,7 @@ void CvGame::doReligionShock(ReligionTypes eReligion, CvCity* pHolyCity)
 	}
 
 	// The new faith's Zeal in its holy city: founding bonus and holy city included.
-	int iStrength = pHolyCity->getReligionZeal(eReligion) * GC.getDefineINT("RELIGION_SHOCK_STRENGTH_PERCENT") / 100;
+	int iStrength = pHolyCity->getReligionZeal(eReligion) * GC.getCachedINT(GD_RELIGION_SHOCK_STRENGTH_PERCENT) / 100;
 	if (iStrength <= 0)
 	{
 		return;
@@ -7311,7 +7322,7 @@ void CvGame::doReligionShock(ReligionTypes eReligion, CvCity* pHolyCity)
 					pLoopCity->setHasReligion(eLoopReligion, false, false, true);
 				}
 				// MOD - START - RI - Religion Rework: purged or not, the faith is shaken here - and a purged one finds it hard to return
-				int iDentPoints = iShock * GC.getDefineINT("RELIGION_SHOCK_DENT_PERCENT") / 100;
+				int iDentPoints = iShock * GC.getCachedINT(GD_RELIGION_SHOCK_DENT_PERCENT) / 100;
 				pLoopCity->shockReligionStats(eLoopReligion, iDentPoints);
 				// MOD - END - RI - Religion Rework
 				if (bPurge)
@@ -7567,7 +7578,7 @@ void CvGame::setHolyCity(ReligionTypes eIndex, CvCity* pNewValue, bool bAnnounce
 
 		if (pOldValue != NULL)
 		{
-			pOldValue->changeReligionInfluence(eIndex, -(GC.getDefineINT("HOLY_CITY_INFLUENCE")));
+			pOldValue->changeReligionInfluence(eIndex, -(GC.getCachedINT(GD_HOLY_CITY_INFLUENCE)));
 
 			// MOD - START - Holy City Migration
 			for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
@@ -7592,7 +7603,7 @@ void CvGame::setHolyCity(ReligionTypes eIndex, CvCity* pNewValue, bool bAnnounce
 			pHolyCity = getHolyCity(eIndex);
 
 			pHolyCity->setHasReligion(eIndex, true, bAnnounce, true);
-			pHolyCity->changeReligionInfluence(eIndex, GC.getDefineINT("HOLY_CITY_INFLUENCE"));
+			pHolyCity->changeReligionInfluence(eIndex, GC.getCachedINT(GD_HOLY_CITY_INFLUENCE));
 
 			// MOD - START - Holy City Migration
 			for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
@@ -7628,12 +7639,12 @@ void CvGame::setHolyCity(ReligionTypes eIndex, CvCity* pNewValue, bool bAnnounce
 							if (pHolyCity->isRevealed(GET_PLAYER((PlayerTypes)iI).getTeam(), false))
 							{
 								szBuffer = gDLL->getText("TXT_KEY_MISC_REL_FOUNDED", GC.getReligionInfo(eIndex).getTextKeyWide(), pHolyCity->getNameKey());
-								gDLL->getInterfaceIFace()->addHumanMessage(((PlayerTypes)iI), false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer, GC.getReligionInfo(eIndex).getSound(), MESSAGE_TYPE_MAJOR_EVENT, GC.getReligionInfo(eIndex).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"), pHolyCity->getX_INLINE(), pHolyCity->getY_INLINE(), false, true);
+								gDLL->getInterfaceIFace()->addHumanMessage(((PlayerTypes)iI), false, GC.getCachedINT(GD_EVENT_MESSAGE_TIME_LONG), szBuffer, GC.getReligionInfo(eIndex).getSound(), MESSAGE_TYPE_MAJOR_EVENT, GC.getReligionInfo(eIndex).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"), pHolyCity->getX_INLINE(), pHolyCity->getY_INLINE(), false, true);
 							}
 							else
 							{
 								szBuffer = gDLL->getText("TXT_KEY_MISC_REL_FOUNDED_UNKNOWN", GC.getReligionInfo(eIndex).getTextKeyWide());
-								gDLL->getInterfaceIFace()->addHumanMessage(((PlayerTypes)iI), false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer, GC.getReligionInfo(eIndex).getSound(), MESSAGE_TYPE_MAJOR_EVENT, GC.getReligionInfo(eIndex).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+								gDLL->getInterfaceIFace()->addHumanMessage(((PlayerTypes)iI), false, GC.getCachedINT(GD_EVENT_MESSAGE_TIME_LONG), szBuffer, GC.getReligionInfo(eIndex).getSound(), MESSAGE_TYPE_MAJOR_EVENT, GC.getReligionInfo(eIndex).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 							}
 						}
 					}
@@ -7787,12 +7798,12 @@ void CvGame::setHeadquarters(CorporationTypes eIndex, CvCity* pNewValue, bool bA
 						{
 							if (pHeadquarters->isRevealed(GET_PLAYER((PlayerTypes)iI).getTeam(), false))
 							{
-								gDLL->getInterfaceIFace()->addHumanMessage(((PlayerTypes)iI), false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer, GC.getCorporationInfo(eIndex).getSound(), MESSAGE_TYPE_MAJOR_EVENT, GC.getCorporationInfo(eIndex).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"), pHeadquarters->getX_INLINE(), pHeadquarters->getY_INLINE(), false, true);
+								gDLL->getInterfaceIFace()->addHumanMessage(((PlayerTypes)iI), false, GC.getCachedINT(GD_EVENT_MESSAGE_TIME_LONG), szBuffer, GC.getCorporationInfo(eIndex).getSound(), MESSAGE_TYPE_MAJOR_EVENT, GC.getCorporationInfo(eIndex).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"), pHeadquarters->getX_INLINE(), pHeadquarters->getY_INLINE(), false, true);
 							}
 							else
 							{
 								CvWString szBuffer2 = gDLL->getText("TXT_KEY_MISC_CORPORATION_FOUNDED_UNKNOWN", GC.getCorporationInfo(eIndex).getTextKeyWide());
-								gDLL->getInterfaceIFace()->addHumanMessage(((PlayerTypes)iI), false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer2, GC.getCorporationInfo(eIndex).getSound(), MESSAGE_TYPE_MAJOR_EVENT, GC.getCorporationInfo(eIndex).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+								gDLL->getInterfaceIFace()->addHumanMessage(((PlayerTypes)iI), false, GC.getCachedINT(GD_EVENT_MESSAGE_TIME_LONG), szBuffer2, GC.getCorporationInfo(eIndex).getSound(), MESSAGE_TYPE_MAJOR_EVENT, GC.getCorporationInfo(eIndex).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 							}
 						}
 					}
@@ -7960,7 +7971,7 @@ void CvGame::doTurn()
 
 	// MOD - START - RI - War Tension
 	{
-		int iInc = GC.getDefineINT("WAR_TENSION_PER_TURN");
+		int iInc = GC.getCachedINT(GD_WAR_TENSION_PER_TURN);
 		if (iInc > 0)
 		{
 			bool bAnyMajorWar = false;
@@ -7990,11 +8001,11 @@ void CvGame::doTurn()
 			{
 				if (isOption(GAMEOPTION_AGGRESSIVE_AI))
 				{
-					iInc = iInc * GC.getDefineINT("WAR_TENSION_AGGRESSIVE_PERCENT") / 100;
+					iInc = iInc * GC.getCachedINT(GD_WAR_TENSION_AGGRESSIVE_PERCENT) / 100;
 				}
 				// Normalise to game-time so buildup feels the same across game speeds.
 				iInc = iInc * 100 / std::max(1, GC.getGameSpeedInfo(getGameSpeedType()).getVictoryDelayPercent());
-				setWarTension(std::min(GC.getDefineINT("WAR_TENSION_MAX"), getWarTension() + std::max(1, iInc)));
+				setWarTension(std::min(GC.getCachedINT(GD_WAR_TENSION_MAX), getWarTension() + std::max(1, iInc)));
 			}
 		}
 	}
@@ -8182,7 +8193,7 @@ void CvGame::doFlexibleDifficulty()
 	}
 
 	int iTurn = getGameTurn();
-	int iInterval = std::max(1, getDefineINT("FLEXIBLE_DIFFICULTY_TURN_INTERVAL"));
+	int iInterval = std::max(1, GC.getCachedINT(GD_FLEXIBLE_DIFFICULTY_TURN_INTERVAL));
 
 	// Everyone gets their first evaluation only after a full interval of play
 	if (iTurn < iInterval)
@@ -8217,10 +8228,10 @@ void CvGame::doFlexibleDifficulty()
 
 	int iTopScore = aiScores[0];
 	int iMedianScore = aiScores[iNumMajorsAlive / 2];
-	int iUpperMedianPercent = getDefineINT("FLEXIBLE_DIFFICULTY_UPPER_MEDIAN_PERCENT");
-	int iLowerTopPercent = getDefineINT("FLEXIBLE_DIFFICULTY_LOWER_TOP_PERCENT");
-	int iMaxChangeUp = getDefineINT("FLEXIBLE_DIFFICULTY_MAX_CHANGE_UP");
-	int iMaxChangeDown = getDefineINT("FLEXIBLE_DIFFICULTY_MAX_CHANGE_DOWN");
+	int iUpperMedianPercent = GC.getCachedINT(GD_FLEXIBLE_DIFFICULTY_UPPER_MEDIAN_PERCENT);
+	int iLowerTopPercent = GC.getCachedINT(GD_FLEXIBLE_DIFFICULTY_LOWER_TOP_PERCENT);
+	int iMaxChangeUp = GC.getCachedINT(GD_FLEXIBLE_DIFFICULTY_MAX_CHANGE_UP);
+	int iMaxChangeDown = GC.getCachedINT(GD_FLEXIBLE_DIFFICULTY_MAX_CHANGE_DOWN);
 
 	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
 	{
@@ -8322,7 +8333,7 @@ void CvGame::doFlexibleDifficulty()
 			setHandicapType((HandicapTypes)iHandicapNew);
 
 			CvWString szBuffer = gDLL->getText(szMessageKey, GC.getHandicapInfo((HandicapTypes)iHandicapCurrent).getText(), GC.getHandicapInfo((HandicapTypes)iHandicapNew).getText());
-			gDLL->getInterfaceIFace()->addHumanMessage(eLoopPlayer, false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer, "AS2D_GLOBALWARMING", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+			gDLL->getInterfaceIFace()->addHumanMessage(eLoopPlayer, false, GC.getCachedINT(GD_EVENT_MESSAGE_TIME_LONG), szBuffer, "AS2D_GLOBALWARMING", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 		}
 		else
 		{
@@ -8354,7 +8365,7 @@ void CvGame::doFlexibleDifficulty()
 
 					if (kObserver.isAlive() && kObserver.isHuman() && GET_TEAM(kObserver.getTeam()).isHasMet(kLoopPlayer.getTeam()))
 					{
-						gDLL->getInterfaceIFace()->addHumanMessage((PlayerTypes)iJ, false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+						gDLL->getInterfaceIFace()->addHumanMessage((PlayerTypes)iJ, false, GC.getCachedINT(GD_EVENT_MESSAGE_TIME), szBuffer, NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 					}
 				}
 			}
@@ -8386,9 +8397,9 @@ void CvGame::doGlobalWarming()
 			}
 		}
 	}
-	iGlobalWarmingDefense = iGlobalWarmingDefense * GC.getDefineINT("GLOBAL_WARMING_FOREST") / std::max(1, GC.getMapINLINE().getLandPlots());
+	iGlobalWarmingDefense = iGlobalWarmingDefense * GC.getCachedINT(GD_GLOBAL_WARMING_FOREST) / std::max(1, GC.getMapINLINE().getLandPlots());
 
-	int iUnhealthWeight = GC.getDefineINT("GLOBAL_WARMING_UNHEALTH_WEIGHT");
+	int iUnhealthWeight = GC.getCachedINT(GD_GLOBAL_WARMING_UNHEALTH_WEIGHT);
 	int iGlobalWarmingValue = 0;
 	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
 	{
@@ -8404,13 +8415,13 @@ void CvGame::doGlobalWarming()
 	}
 	iGlobalWarmingValue /= GC.getMapINLINE().numPlotsINLINE();
 
-	iGlobalWarmingValue += getNukesExploded() * GC.getDefineINT("GLOBAL_WARMING_NUKE_WEIGHT") / 100;
+	iGlobalWarmingValue += getNukesExploded() * GC.getCachedINT(GD_GLOBAL_WARMING_NUKE_WEIGHT) / 100;
 
-	TerrainTypes eWarmingTerrain = ((TerrainTypes)(GC.getDefineINT("GLOBAL_WARMING_TERRAIN")));
+	TerrainTypes eWarmingTerrain = ((TerrainTypes)(GC.getCachedINT(GD_GLOBAL_WARMING_TERRAIN)));
 
 	for (int iI = 0; iI < iGlobalWarmingValue; iI++)
 	{
-		if (getSorenRandNum(100, "Global Warming") + iGlobalWarmingDefense < GC.getDefineINT("GLOBAL_WARMING_PROB"))
+		if (getSorenRandNum(100, "Global Warming") + iGlobalWarmingDefense < GC.getCachedINT(GD_GLOBAL_WARMING_PROB))
 		{
 			CvPlot* pPlot = GC.getMapINLINE().syncRandPlot(RANDPLOT_LAND | RANDPLOT_NOT_CITY);
 
@@ -8420,7 +8431,7 @@ void CvGame::doGlobalWarming()
 
 				if (pPlot->getFeatureType() != NO_FEATURE)
 				{
-					if (pPlot->getFeatureType() != GC.getDefineINT("NUKE_FEATURE"))
+					if (pPlot->getFeatureType() != GC.getCachedINT(GD_NUKE_FEATURE))
 					{
 						pPlot->setFeatureType(NO_FEATURE);
 						bChanged = true;
@@ -8459,7 +8470,7 @@ void CvGame::doNuclearWinter()
 {
 	int m_iOldNuclearWinterLevel = m_iNuclearWinterLevel;
 	
-	m_iNuclearWinterLevel = m_iNuclearWinterLevel * 100 / (100 + GC.getDefineINT("NUCLEAR_WINTER_DECAY_PERCENT"));
+	m_iNuclearWinterLevel = m_iNuclearWinterLevel * 100 / (100 + GC.getCachedINT(GD_NUCLEAR_WINTER_DECAY_PERCENT));
 
 	if (getNuclearWinterFoodYieldEffect(m_iOldNuclearWinterLevel) != getNuclearWinterFoodYieldEffect(m_iNuclearWinterLevel))
 	{
@@ -8471,7 +8482,7 @@ void CvGame::doNuclearWinter()
 			if (kLoopPlayer.isAlive())
 			{
 				CvWString szBuffer = gDLL->getText("TXT_KEY_NUCLEAR_WINTER_DECREASE");
-				gDLL->getInterfaceIFace()->addHumanMessage(eLoopPlayer, false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer, "AS2D_GLOBALWARMING", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+				gDLL->getInterfaceIFace()->addHumanMessage(eLoopPlayer, false, GC.getCachedINT(GD_EVENT_MESSAGE_TIME_LONG), szBuffer, "AS2D_GLOBALWARMING", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 			}
 		}
 		for (int iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
@@ -8542,24 +8553,24 @@ void CvGame::doGlobalWarming()
 	//
 	int iGlobalWarmingRolls = getGlobalWarmingChances();
 
-	TerrainTypes eWarmingTerrain = ((TerrainTypes)(GC.getDefineINT("GLOBAL_WARMING_TERRAIN")));
-	TerrainTypes eFrozenTerrain = ((TerrainTypes)(GC.getDefineINT("FROZEN_TERRAIN")));
-	TerrainTypes eColdTerrain = ((TerrainTypes)(GC.getDefineINT("COLD_TERRAIN")));
-	TerrainTypes eTemperateTerrain = ((TerrainTypes)(GC.getDefineINT("TEMPERATE_TERRAIN")));
-	TerrainTypes eDryTerrain = ((TerrainTypes)(GC.getDefineINT("DRY_TERRAIN")));
-	TerrainTypes eBarrenTerrain = ((TerrainTypes)(GC.getDefineINT("BARREN_TERRAIN")));
+	TerrainTypes eWarmingTerrain = ((TerrainTypes)(GC.getCachedINT(GD_GLOBAL_WARMING_TERRAIN)));
+	TerrainTypes eFrozenTerrain = ((TerrainTypes)(GC.getCachedINT(GD_FROZEN_TERRAIN)));
+	TerrainTypes eColdTerrain = ((TerrainTypes)(GC.getCachedINT(GD_COLD_TERRAIN)));
+	TerrainTypes eTemperateTerrain = ((TerrainTypes)(GC.getCachedINT(GD_TEMPERATE_TERRAIN)));
+	TerrainTypes eDryTerrain = ((TerrainTypes)(GC.getCachedINT(GD_DRY_TERRAIN)));
+	TerrainTypes eBarrenTerrain = ((TerrainTypes)(GC.getCachedINT(GD_BARREN_TERRAIN)));
 
-	FeatureTypes eColdFeature = ((FeatureTypes)(GC.getDefineINT("COLD_FEATURE")));
-	FeatureTypes eTemperateFeature = ((FeatureTypes)(GC.getDefineINT("TEMPERATE_FEATURE")));
-	FeatureTypes eWarmFeature = ((FeatureTypes)(GC.getDefineINT("WARM_FEATURE")));
-	FeatureTypes eFalloutFeature = ((FeatureTypes)(GC.getDefineINT("NUKE_FEATURE")));
+	FeatureTypes eColdFeature = ((FeatureTypes)(GC.getCachedINT(GD_COLD_FEATURE)));
+	FeatureTypes eTemperateFeature = ((FeatureTypes)(GC.getCachedINT(GD_TEMPERATE_FEATURE)));
+	FeatureTypes eWarmFeature = ((FeatureTypes)(GC.getCachedINT(GD_WARM_FEATURE)));
+	FeatureTypes eFalloutFeature = ((FeatureTypes)(GC.getCachedINT(GD_NUKE_FEATURE)));
 
 	//Global Warming
 	for (int iI = 0; iI < iGlobalWarmingRolls; iI++)
 	{
 		// note, warming prob out of 1000, not percent.
 		int iLeftOdds = 10*GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getVictoryDelayPercent();
-		if (getSorenRandNum(iLeftOdds, "Global Warming") < GC.getDefineINT("GLOBAL_WARMING_PROB"))
+		if (getSorenRandNum(iLeftOdds, "Global Warming") < GC.getCachedINT(GD_GLOBAL_WARMING_PROB))
 		{
 			//CvPlot* pPlot = GC.getMapINLINE().syncRandPlot(RANDPLOT_LAND | RANDPLOT_NOT_CITY);
 
@@ -8654,7 +8665,7 @@ void CvGame::doGlobalWarming()
 
 	if (getGlobalWarmingIndex() > 0)
 	{
-		changeGlobalWarmingIndex(-getGlobalWarmingIndex()*GC.getDefineINT("GLOBAL_WARMING_RESTORATION_RATE", 0)/100);
+		changeGlobalWarmingIndex(-getGlobalWarmingIndex()*GC.getCachedINT(GD_GLOBAL_WARMING_RESTORATION_RATE)/100);
 	}
 }
 */
@@ -8669,12 +8680,12 @@ CvPlot* CvGame::getRandGWPlot(int iPool)
 	int iTestScore;
 	int i;
 
-	const TerrainTypes eFrozenTerrain = ((TerrainTypes)(GC.getDefineINT("FROZEN_TERRAIN")));
-	const TerrainTypes eColdTerrain = ((TerrainTypes)(GC.getDefineINT("COLD_TERRAIN")));
-	const TerrainTypes eTemperateTerrain = ((TerrainTypes)(GC.getDefineINT("TEMPERATE_TERRAIN")));
-	const TerrainTypes eDryTerrain = ((TerrainTypes)(GC.getDefineINT("DRY_TERRAIN")));
+	const TerrainTypes eFrozenTerrain = ((TerrainTypes)(GC.getCachedINT(GD_FROZEN_TERRAIN)));
+	const TerrainTypes eColdTerrain = ((TerrainTypes)(GC.getCachedINT(GD_COLD_TERRAIN)));
+	const TerrainTypes eTemperateTerrain = ((TerrainTypes)(GC.getCachedINT(GD_TEMPERATE_TERRAIN)));
+	const TerrainTypes eDryTerrain = ((TerrainTypes)(GC.getCachedINT(GD_DRY_TERRAIN)));
 
-	const FeatureTypes eColdFeature = ((FeatureTypes)(GC.getDefineINT("COLD_FEATURE")));
+	const FeatureTypes eColdFeature = ((FeatureTypes)(GC.getCachedINT(GD_COLD_FEATURE)));
 
 	// Currently we just choose the coldest tile; but I may include other tests in future versions
 	for (i = 0; i < iPool; i++)
@@ -8805,12 +8816,12 @@ void CvGame::doHolyCity()
 									if (pNewHolyCity->isRevealed(kLoopPlayer.getTeam(), false))
 									{
 										CvWString szBuffer = gDLL->getText("TXT_KEY_RM_HOLYCITY_RESPAWN", pNewHolyCity->getNameKey(), kReligion.getTextKeyWide());
-										gDLL->getInterfaceIFace()->addHumanMessage(eLoopPlayer, false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer, kReligion.getSound(), MESSAGE_TYPE_MAJOR_EVENT, kReligion.getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"), pNewHolyCity->getX_INLINE(), pNewHolyCity->getY_INLINE(), true, true);
+										gDLL->getInterfaceIFace()->addHumanMessage(eLoopPlayer, false, GC.getCachedINT(GD_EVENT_MESSAGE_TIME_LONG), szBuffer, kReligion.getSound(), MESSAGE_TYPE_MAJOR_EVENT, kReligion.getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"), pNewHolyCity->getX_INLINE(), pNewHolyCity->getY_INLINE(), true, true);
 									}
 									else
 									{
 										CvWString szBuffer = gDLL->getText("TXT_KEY_RM_HOLYCITY_RESPAWN_UNKNOWN", kReligion.getTextKeyWide());
-										gDLL->getInterfaceIFace()->addHumanMessage(eLoopPlayer, false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer, kReligion.getSound(), MESSAGE_TYPE_MAJOR_EVENT, kReligion.getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+										gDLL->getInterfaceIFace()->addHumanMessage(eLoopPlayer, false, GC.getCachedINT(GD_EVENT_MESSAGE_TIME_LONG), szBuffer, kReligion.getSound(), MESSAGE_TYPE_MAJOR_EVENT, kReligion.getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 									}
 								}
 							}
@@ -8838,12 +8849,12 @@ void CvGame::doHolyCity()
 									if (pHolyCity->isRevealed(kLoopPlayer.getTeam(), false))
 									{
 										CvWString szBuffer = gDLL->getText("TXT_KEY_RM_HOLY_CITY_BANISHED", kReligion.getTextKeyWide(), pHolyCity->getNameKey());
-										gDLL->getInterfaceIFace()->addHumanMessage(eLoopPlayer, false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer, kReligion.getSound(), MESSAGE_TYPE_MAJOR_EVENT, kReligion.getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"), pHolyCity->getX_INLINE(), pHolyCity->getY_INLINE(), true, true);
+										gDLL->getInterfaceIFace()->addHumanMessage(eLoopPlayer, false, GC.getCachedINT(GD_EVENT_MESSAGE_TIME_LONG), szBuffer, kReligion.getSound(), MESSAGE_TYPE_MAJOR_EVENT, kReligion.getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"), pHolyCity->getX_INLINE(), pHolyCity->getY_INLINE(), true, true);
 									}
 									else
 									{
 										CvWString szBuffer = gDLL->getText("TXT_KEY_RM_HOLY_CITY_BANISHED_UNKNOWN", kReligion.getTextKeyWide());
-										gDLL->getInterfaceIFace()->addHumanMessage(eLoopPlayer, false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer, kReligion.getSound(), MESSAGE_TYPE_MAJOR_EVENT, kReligion.getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+										gDLL->getInterfaceIFace()->addHumanMessage(eLoopPlayer, false, GC.getCachedINT(GD_EVENT_MESSAGE_TIME_LONG), szBuffer, kReligion.getSound(), MESSAGE_TYPE_MAJOR_EVENT, kReligion.getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 									}
 								}
 							}
@@ -9193,7 +9204,7 @@ void CvGame::createBarbarianCities()
 	}
 
 	CvPlayerAI::CvFoundSettings kFoundSet(GET_PLAYER(BARBARIAN_PLAYER), false); // K-Mod
-	kFoundSet.iMinRivalRange = GC.getDefineINT("MIN_BARBARIAN_CITY_STARTING_DISTANCE");
+	kFoundSet.iMinRivalRange = GC.getCachedINT(GD_MIN_BARBARIAN_CITY_STARTING_DISTANCE);
 
 	// MOD - START - RI - No barbarians on ice
 	const TerrainTypes eIce = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_SNOW");
@@ -9465,7 +9476,7 @@ void CvGame::createBarbarianCombatUnits(CvArea* pArea, const std::vector<UnitTyp
 	for (int iI = 0; iI < iNeededBarbs; iI++)
 	{
 		// MOD - START - RI - No barbarians on ice
-		CvPlot* pPlot = GC.getMapINLINE().syncRandPlot((RANDPLOT_NOT_VISIBLE_TO_CIV | RANDPLOT_ADJACENT_LAND | RANDPLOT_PASSIBLE | RANDPLOT_NOT_ICE), pArea->getID(), GC.getDefineINT("MIN_BARBARIAN_STARTING_DISTANCE"));
+		CvPlot* pPlot = GC.getMapINLINE().syncRandPlot((RANDPLOT_NOT_VISIBLE_TO_CIV | RANDPLOT_ADJACENT_LAND | RANDPLOT_PASSIBLE | RANDPLOT_NOT_ICE), pArea->getID(), GC.getCachedINT(GD_MIN_BARBARIAN_STARTING_DISTANCE));
 		// MOD - END - RI - No barbarians on ice
 
 		if (pPlot == NULL)
@@ -9548,7 +9559,7 @@ void CvGame::createAnimals(CvArea* pArea, const std::vector<UnitTypes>& aAnimals
 
 	for (int iI = 0; iI < iNeededAnimals; iI++)
 	{
-		CvPlot* pPlot = GC.getMapINLINE().syncRandPlot((RANDPLOT_NOT_VISIBLE_TO_CIV | RANDPLOT_PASSIBLE), pArea->getID(), GC.getDefineINT("MIN_ANIMAL_STARTING_DISTANCE"));
+		CvPlot* pPlot = GC.getMapINLINE().syncRandPlot((RANDPLOT_NOT_VISIBLE_TO_CIV | RANDPLOT_PASSIBLE), pArea->getID(), GC.getCachedINT(GD_MIN_ANIMAL_STARTING_DISTANCE));
 
 		if (pPlot == NULL)
 		{
@@ -11617,7 +11628,7 @@ void CvGame::addPlayer(PlayerTypes eNewPlayer, LeaderHeadTypes eLeader, Civiliza
 		{
 			for (int iK = 0; iK < GC.getNumPlayerColorInfos(); iK++)
 			{
-				if (iK != GC.getCivilizationInfo((CivilizationTypes)GC.getDefineINT("BARBARIAN_CIVILIZATION")).getDefaultPlayerColor())
+				if (iK != GC.getCivilizationInfo((CivilizationTypes)GC.getCachedINT(GD_BARBARIAN_CIVILIZATION)).getDefaultPlayerColor())
 				{
 					bool bValid = true;
 
@@ -11997,7 +12008,7 @@ int CvGame::getCultureThreshold(CultureLevelTypes eLevel) const
 	int iThreshold = GC.getCultureLevelInfo(eLevel).getSpeedThreshold(getGameSpeedType());
 	if (isOption(GAMEOPTION_NO_ESPIONAGE))
 	{
-		iThreshold *= 100 + GC.getDefineINT("NO_ESPIONAGE_CULTURE_LEVEL_MODIFIER");
+		iThreshold *= 100 + GC.getCachedINT(GD_NO_ESPIONAGE_CULTURE_LEVEL_MODIFIER);
 		iThreshold /= 100;
 	}
 	return iThreshold;
@@ -12530,7 +12541,7 @@ void CvGame::doVoteSelection()
 					}
 					else
 					{
-						setSecretaryGeneralTimer(eVoteSource, GC.getDefineINT("DIPLO_VOTE_SECRETARY_GENERAL_INTERVAL"));
+						setSecretaryGeneralTimer(eVoteSource, GC.getCachedINT(GD_DIPLO_VOTE_SECRETARY_GENERAL_INTERVAL));
 
 						for (int iJ = 0; iJ < GC.getNumVoteInfos(); iJ++)
 						{
@@ -12812,12 +12823,12 @@ void CvGame::changeNuclearWinterLevel(int iNewValue)
 
 int CvGame::getNuclearWinterUnhealthiness() const
 {
-	return m_iNuclearWinterLevel / GC.getDefineINT("NUCLEAR_WINTER_UNHEALTHINESS_DIVIDER");
+	return m_iNuclearWinterLevel / GC.getCachedINT(GD_NUCLEAR_WINTER_UNHEALTHINESS_DIVIDER);
 }
 
 int CvGame::getNuclearWinterFoodYieldEffect(int iNuclearWinterLevel) const
 {
-	return iNuclearWinterLevel / GC.getDefineINT("NUCLEAR_WINTER_YIELD_EFFECT_DIVIDER");
+	return iNuclearWinterLevel / GC.getCachedINT(GD_NUCLEAR_WINTER_YIELD_EFFECT_DIVIDER);
 }
 // MOD - END - Better Nukes
 
