@@ -270,8 +270,8 @@ Worship of Tengri is Tengrism. The core beings in Tengrism are Sky-Father (Tengr
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_VIKING_TEMPLE_PEDIA</Tag>
-		<English>[TAB] Heathen hofs were the temple buildings of Germanic paganism. The term hof is taken from Old Norse.</English>
-		<German>Hof</German>
+		<English>[TAB] In Germanic paganism, a v&#233; is a type of shrine, sacred enclosure or other place with religious significance. The term appears in skaldic poetry and in place names in Scandinavia (with the exception of Iceland), often in connection with an Old Norse deity or a geographic feature.</English>
+		<German>V&#233;</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FINLAND_TEMPLE_PEDIA</Tag>
@@ -1840,6 +1840,10 @@ Human rights refers to the concept of human beings as having universal rights or
 		<German>[TAB] xxx (from Wikipedia).</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SOLAR_CULT_TEMPLE_NORDIC_PEDIA</Tag>
+		<English>[TAB] A heathen hof or Germanic pagan temple is a temple building of the Germanic religion. The term hof is taken from Old Norse. In Scandinavia during the Viking Age, it appears to have displaced older terms for a sacred place, v&#233;, h&#246;rgr, lundr, vangr, and vin, particularly in the West Norse linguistic area, namely Norway and Iceland. It is the dominant word for a temple in the Icelandic sagas, but is rare in skaldic poetry.</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SOLAR_CULT_CATHEDRAL_PEDIA</Tag>
 		<English>[TAB] In Civilization IV, a cathedral is defined as an especially large and ornate religious building where the faithful worship. Only the most prosperous cities can afford to create cathedrals, as they require huge amounts of raw material and years of dedicated labor by skilled craftsmen. For example, the Notre Dame Cathedral in Paris, France, took over two centuries to complete. [PARAGRAPH:1] This building provided a way for the High Priests to observe changes in the sky and understand the Gods and Godesses. (Wikipedia and TR Team)</English>
 		<German>[TAB] xxx (from Wikipedia).</German>
@@ -1884,6 +1888,10 @@ Human rights refers to the concept of human beings as having universal rights or
 		<German>[TAB] xxx (from Wikipedia).</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SOLAR_CULT_MONASTERY_NORDIC_PEDIA</Tag>
+		<English>[TAB] Among the early Germanic peoples, a mead hall or feasting hall was a large building with a single room intended to receive guests and serve as a center of community social life. From the fifth century to the Early Middle Ages such a building was the residence of a lord or king and his retainers. These structures were also where lords could formally receive visitors and where the community would gather to socialize, allowing lords to oversee the social activity of their subjects.</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SOLAR_CULT_SHRINE_PEDIA</Tag>
 		<English>[TAB] The Pyramid of the Sun is the largest building in Teotihuac&#225;n and one of the largest in Mesoamerica. Found along the Avenue of the Dead, in between the Pyramid of the Moon and the Ciudadela, and in the shadow of the massive mountain Cerro Gordo, the pyramid is part of a large complex in the heart of the city.
 
@@ -1903,6 +1911,10 @@ Human rights refers to the concept of human beings as having universal rights or
 		<Tag>TXT_KEY_BUILDING_SOLAR_CULT_SHRINE_JAPAN_PEDIA</Tag>
 		<English>[TAB] Atsuta Shrine is a Shinto shrine traditionally believed to have been established during the reign of Emperor Keik&#333; (71-130) located in Atsuta-ku, Nagoya, Aichi Prefecture in Japan. Atsuta is the traditional repository of Kusanagi no Tsurugi, the ancient sword that is considered one of the Three Sacred Treasures of Japan. Central to the Shinto significance of Atsuta Shrine is the sacred sword which is understood to be a gift from Amaterasu &#332;mikami. This unique object has represented the authority and stature of Japan's emperors since time immemorial. Kusanagi is imbued with Amaterasu's spirit. (from Wikipedia).</English>
 		<German>[TAB] xxx (from Wikipedia).</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SOLAR_CULT_SHRINE_NORDIC_PEDIA</Tag>
+		<English>[TAB] Donar's Oak (also Thor's Oak or, via interpretatio romana, Jove's Oak) was a sacred tree of the Germanic pagans located in an unclear location around what is now Hesse, Germany. According to the 8th-century Vita Bonifatii auctore Willibaldo, Saint Boniface, an Anglo-Saxon missionary, and his retinue cut down the tree earlier in the same century. Wood from the oak was then reportedly used to build a church at the site dedicated to Saint Peter. Although no date is provided, the felling may have occurred around 723 or 724.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_GREAT_TEMPLE_SOLAR_CULT_PEDIA</Tag>
@@ -1930,6 +1942,14 @@ Templo Ithe enemy city of Calakmul and scenes of the maize deity being carried t
 		<German>[TAB] xxx (from Wikipedia).</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_GREAT_TEMPLE_SOLAR_CULT_NORDIC_PEDIA</Tag>
+		<English>[TAB] The Temple at Uppsala was long held to be a religious centre in the Norse religion once located at what became Gamla Uppsala (Swedish "Old Uppsala"), Sweden attested in Adam of Bremen's 11th-century work Gesta Hammaburgensis ecclesiae pontificum and in Heimskringla, written by Snorri Sturluson in the 13th century.
+
+[TAB] In Gesta Hammaburgensis ecclesiae pontificum, Adam of Bremen provides a description of the temple. Adam records that a "very famous temple called Ubsola" exists in a town close to Sigtuna. Adam details that the temple is "made out of gold" and that the people there worship statues of three specific gods that sit on a triple throne. Adam describes that near the temple stands a massive tree with far-spreading branches, which is evergreen both in summer and winter. At the tree is also a spring where sacrifices are held. According to Adam, a custom exists where a man, alive, is thrown into the spring, and if he fails to return to the surface, "the wish of the people will be fulfilled."
+
+[TAB] In 2013, the remains of two lines of large wooden poles were discovered. One line is approximately a kilometer long consisting of 144 poles and the other half a kilometer with each pole being separated by 5&#150;6 meters. The line probably continues but was not excavated due to lack of funds. The shorter line is perpendicular to the first, located a kilometer to the south and broken into a corner which indicates that if the lines mark an enclosure, as the one at Jelling Denmark, the enclosed area would be gigantic and by far the biggest structure north of the Alps at this time. The poles were very wide and have been estimated to be at least 7 meters in length. The construction, however, belongs to the mid-5th century. It was consequently gone for many centuries when Adam of Bremen described the Uppsala temple. There is nothing to suggest a connection between these posts and Adam's temple, but the interpretations they have provoked are illustrative of how everything around Uppsala still tends to be interpreted in the shadow of his description.</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_HOLY_PLACE_SOLAR_CULT_MEDITERRANEAN_PEDIA</Tag>
 		<English>[TAB] Trajan's Column (Italian: Colonna Traiana) is a Roman triumphal column in Rome, Italy, which commemorates Roman emperor Trajan's victory in the Dacian Wars. It was probably constructed under the supervision of the architect Apollodorus of Damascus at the order of the Roman Senate. It is located in Trajan's Forum, built near the Quirinal Hill, north of the Roman Forum. Completed in AD 113 , the freestanding column is most famous for its spiral bas relief, that artistically describes the epic wars between the Romans and Dacians (101-102 and 105-106). Its design has inspired numerous victory columns, both ancient and modern.
 
@@ -1944,6 +1964,12 @@ Templo Ithe enemy city of Calakmul and scenes of the maize deity being carried t
 
 [TAB] During the Edo period, the Tokugawa shogunate carried out stately processions from Edo to the Nikko Tosho-gu along the Nikko Kaido. The shrine's annual spring and autumn festivals reenact these occasions, and are known as "processions of a thousand warriors". Cedar trees line the roadway, termed the Cedar Avenue of Nikko.  (from Wikipedia).</English>
 		<German>[TAB] xxx (from Wikipedia).</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_HOLY_PLACE_SOLAR_CULT_NORDIC_PEDIA</Tag>
+		<English>[TAB] The Jaromarsburg was a cult site for the Slavic tribe of Rani dedicated to the god Svantovit and used from the 9th to the 12th century. It was located on the northeastern tip of the Baltic Sea island of R&#252;gen at Cape Arkona, and was protected on two sides by the cliffed coast and from the land side by a Slavic burgwall. The name Jaromarsburg is not used in the historical documents and was given to the burgwall later. Originally, during the time of its fame, the temple fort was known in chronicles and other texts as Arkona (and other similar spelling variants). The most used term, Arkona, was later given to the whole cape as its name.
+
+[TAB] The name itself in this form is most likely not the name Rani were using because Slavic names do not typically have A as their first letter, while e.g. Latin or German languages (used in most of the texts) use A at the beginning a lot (e.g. mare Adriaticum = more Jadersk&#233;). The end of the word, -ona, is probably also a result of changes the Latin authors did to the original name. Based on his linguistic research of similar changes, author Franti&#154;ek Adolf &#138;ubert in his work: Rujana, Wittow, Arkona: About the origin of these names assumes that the original form of the name was Jarkun, Jarkuon or Jarkun. He based etymology of the name on the description of the temple provided by Saxo Grammaticus. According to that, the temple was using a lot of red paint (typical for Slavic people), mainly on its prominent red roof, and due to its location, it was giving a significant contrast to the white cliffs for people coming from the sea and to the blue water surface for people coming from the land.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_HIMEJI_PEDIA</Tag>
@@ -2840,6 +2866,10 @@ TAB] The story revolves around a relationship between Gilgamesh and his close ma
 		<Tag>TXT_KEY_BUILDING_TURKISH_TEMPLE_PEDIA</Tag>
 		<English>[TAB] Balbals (supposedly from a Turkic word balbal meaning "ancestor" or "grandfather") are anthropomorphic stone stelae, images cut from stone, installed atop, within or around kurgans (i.e. tumuli), in kurgan cemeteries, or in a double line extending from a kurgan. The stelae are also described as "obelisks" or "statue menhirs".[PARAGRAPH:2]Spanning more than three millennia, they are clearly the product of various cultures. The earliest are associated with the Pit Grave culture of the Pontic-Caspian steppe. There are Iron Age specimens are identified with the Scythians and medieval examples with Turkic peoples. (from Wikipedia).</English>
 		<German>[TAB] Balbals (from Wikipedia).</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_RUNESTONE_PEDIA</Tag>
+		<English>[TAB] A runestone is typically a raised stone with a runic inscription, but the term can also be applied to inscriptions on boulders and on bedrock. The tradition of erecting runestones as a memorial to dead men began in the 4th century and lasted into the 12th century, but the majority of the extant runestones date from the late Viking Age. While most of these are located in Scandinavia, particularly Sweden, there are also scattered runestones in locations that were visited by Norsemen. Runestones were usually brightly coloured when erected, though this is no longer evident as the colour has worn off. The main purpose of a runestone was to mark territory, to explain inheritance, to boast about constructions, to bring glory to dead kinsmen and to tell of important events. In some parts of Uppland, the runestones also appear to have functioned as social and economical markers.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_MILITARY_ACADEMY_PEDIA</Tag>

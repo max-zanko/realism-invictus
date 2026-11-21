@@ -1367,6 +1367,15 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_CUIRASSIER_VENICE</Tag>
+		<English>Cuirassier (Venetian)</English>
+		<German>
+			<Text>Venezianischer K&#252;rassier</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_CUIRASSIER_INCA</Tag>
 		<English>Cuirassier (Mesoamerican)</English>
 		<German>

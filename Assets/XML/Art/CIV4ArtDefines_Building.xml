@@ -699,6 +699,16 @@
 			<Button>Art/Interface/Buttons/Buildings/Monument_NA.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_RUNESTONE</Type>
+			<LSystem>LSYSTEM_1x1</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.7</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Runestone/runestone.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/runestone.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_BORA_RING</Type>
 			<LSystem>LSYSTEM_2x1</LSystem>
 			<bAnimated>0</bAnimated>
@@ -4940,6 +4950,16 @@
 			<Button>Art/Interface/Buttons/Buildings/amaterasu_temple.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_SOLAR_CULT_TEMPLE_NORDIC</Type>
+			<LSystem>LSYSTEM_SOLAR_CULT_TEMPLE_NORDIC</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.8</fScale>
+			<fInterfaceScale>6.0</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Eurosolar_Temple/building n templeage2.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/eurosolar_temple.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_SOLAR_CULT_CATHEDRAL</Type>
 			<LSystem>LSYSTEM_3x3</LSystem>
 			<bAnimated>0</bAnimated>
@@ -4978,6 +4998,16 @@
 			<NIF>Art/Structures/Buildings/amaterasu_cathedral/temple.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/amaterasu_cathedral.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_SOLAR_CULT_CATHEDRAL_NORDIC</Type>
+			<LSystem>LSYSTEM_SOLAR_CULT_CATHEDRAL_NORDIC</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>6.5</fScale>
+			<fInterfaceScale>0.42</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Eurosolar_Cathedral/building n templeage3.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/eurosolar_cathedral.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_SOLAR_CULT_MONASTERY</Type>
@@ -5020,6 +5050,16 @@
 			<Button>Art/Interface/Buttons/Buildings/amaterasu_monastery.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_SOLAR_CULT_MONASTERY_NORDIC</Type>
+			<LSystem>LSYSTEM_SOLAR_CULT_MONASTERY_NORDIC</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>4.0</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Eurosolar_Monastery/feast.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/eurosolar_monastery.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_SOLAR_CULT_SHRINE</Type>
 			<LSystem>LSYSTEM_3x3</LSystem>
 			<bAnimated>0</bAnimated>
@@ -5058,6 +5098,16 @@
 			<NIF>Art/Structures/Buildings/atsuta/asian_earlytemple.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/amaterasu_shrine.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_SOLAR_CULT_SHRINE_NORDIC</Type>
+			<LSystem>LSYSTEM_SOLAR_CULT_SHRINE_NORDIC</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.3</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Eurosolar_Shrine/building n wonder.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/eurosolar_shrine.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_GREAT_TEMPLE_SOLAR_CULT</Type>
@@ -5100,6 +5150,16 @@
 			<Button>Art/Interface/Buttons/Buildings/amaterasu_great_temple.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_GREAT_TEMPLE_SOLAR_CULT_NORDIC</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.5</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Eurosolar_Great_Temple/building n templeage4.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/buttonmaker22_uppsala.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_HOLY_PLACE_SOLAR_CULT</Type>
 			<LSystem>LSYSTEM_3x3</LSystem>
 			<bAnimated>0</bAnimated>
@@ -5138,6 +5198,16 @@
 			<NIF>Art/Structures/Buildings/HOLY_PLACES/Toshogu/toshogu.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/toshogu.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_HOLY_PLACE_SOLAR_CULT_NORDIC</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.6</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Eurosolar_Holy_Place/building n hillfort age4.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/eurosolar_arkona.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_HIMEJI</Type>

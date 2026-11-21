@@ -7391,6 +7391,13 @@ void CvGameTextMgr::parseTraits(CvWStringBuffer &szHelpString, TraitTypes eTrait
 		}
 		// MOD - END - Trait Coastal Trade Routes
 
+		// MOD - START - RI - Civ Start Bias
+		if (kTrait.getStartBiasCoastal() > 0)
+		{
+			szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_START_BIAS_COASTAL"));
+		}
+		// MOD - END - RI - Civ Start Bias
+
 		// MOD - START - Trait Trade Modifier
 		if (kTrait.getTradeRouteIncomeModifier() != 0)
 		{

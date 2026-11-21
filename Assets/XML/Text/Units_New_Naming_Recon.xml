@@ -827,6 +827,15 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_LIGHT_INFANTRY_VENICE</Tag>
+		<English>Light Infantry (Schiavoni)</English>
+		<German>
+			<Text>Schiavoni</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_INFANTRY_INDIA</Tag>
 		<English>Light Infantry (Maratha)</English>
 		<German>

@@ -26009,6 +26009,9 @@ m_iWorkerSpeedModifier(0),
 m_iInsideCityCongestionThresholdChange(0),
 m_iOutsideCityCongestionThresholdChange(0),
 // MOD - END - Congestion
+// MOD - START - RI - Civ Start Bias
+m_iStartBiasCoastal(0),
+// MOD - END - RI - Civ Start Bias
 // MOD - START - Advanced Yield and Commerce Effects
 m_iNumImprovementYieldChanges(0),
 m_iNumSpecialistYieldChanges(0),
@@ -26234,6 +26237,13 @@ int CvTraitInfo::getOutsideCityCongestionThresholdChange() const
 	return m_iOutsideCityCongestionThresholdChange;
 }
 // MOD - END - Congestion
+
+// MOD - START - RI - Civ Start Bias
+int CvTraitInfo::getStartBiasCoastal() const
+{
+	return m_iStartBiasCoastal;
+}
+// MOD - END - RI - Civ Start Bias
 
 // MOD - START - Advanced Yield and Commerce Effects
 int CvTraitInfo::getNumImprovementYieldChanges() const
@@ -26548,6 +26558,9 @@ bool CvTraitInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iInsideCityCongestionThresholdChange, "iInsideCityCongestionThresholdChange");
 	pXML->GetChildXmlValByName(&m_iOutsideCityCongestionThresholdChange, "iOutsideCityCongestionThresholdChange");
 	// MOD - END - Congestion
+	// MOD - START - RI - Civ Start Bias
+	pXML->GetChildXmlValByName(&m_iStartBiasCoastal, "iStartBiasCoastal");
+	// MOD - END - RI - Civ Start Bias
 
 	return true;
 }

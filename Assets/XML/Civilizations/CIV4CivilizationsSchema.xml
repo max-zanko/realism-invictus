@@ -481,6 +481,9 @@
 	<ElementType name="iInsideCityCongestionThresholdChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iOutsideCityCongestionThresholdChange" content="textOnly" dt:type="int"/>
 	<!-- MOD - END - Congestion -->
+	<!-- MOD - START - RI - Civ Start Bias -->
+	<ElementType name="iStartBiasCoastal" content="textOnly" dt:type="int"/>
+	<!-- MOD - END - RI - Civ Start Bias -->
 	<ElementType name="TraitInfo" content="eltOnly">
 		<element type="Type"/>
 		<element type="Description"/>
@@ -560,6 +563,9 @@
 		<element type="iInsideCityCongestionThresholdChange"/>
 		<element type="iOutsideCityCongestionThresholdChange"/>
 		<!-- MOD - END - Congestion -->
+		<!-- MOD - START - RI - Civ Start Bias -->
+		<element type="iStartBiasCoastal" minOccurs="0"/>
+		<!-- MOD - END - RI - Civ Start Bias -->
 	</ElementType>
 	<ElementType name="TraitInfos" content="eltOnly">
 		<element type="TraitInfo" maxOccurs="*"/>
@@ -667,7 +673,7 @@
 	<ElementType name="iStartBiasHills" content="textOnly" dt:type="int"/>
 	<ElementType name="iStartBiasPeak" content="textOnly" dt:type="int"/>
 	<ElementType name="iStartBiasRiver" content="textOnly" dt:type="int"/>
-	<ElementType name="iStartBiasCoastal" content="textOnly" dt:type="int"/>
+	<!-- iStartBiasCoastal is declared above TraitInfo, which uses it too -->
 	<ElementType name="StartAreaBonuses" content="eltOnly">
 		<element type="BonusType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>

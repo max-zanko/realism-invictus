@@ -648,6 +648,21 @@
 			<KFM>None</KFM>
 		</MovieArtInfo>
 		<MovieArtInfo>
+			<Type>ART_DEF_MOVIE_SHRINE_SOLAR_CULT_NORDIC</Type>
+			<Path>Art/Movies/donars_oak.dds</Path>
+			<KFM>None</KFM>
+		</MovieArtInfo>
+		<MovieArtInfo>
+			<Type>ART_DEF_MOVIE_GREAT_TEMPLE_SOLAR_CULT_NORDIC</Type>
+			<Path>Art/Movies/gamla_uppsala.dds</Path>
+			<KFM>None</KFM>
+		</MovieArtInfo>
+		<MovieArtInfo>
+			<Type>ART_DEF_MOVIE_HOLY_PLACE_SOLAR_CULT_NORDIC</Type>
+			<Path>Art/Movies/arkona.dds</Path>
+			<KFM>None</KFM>
+		</MovieArtInfo>
+		<MovieArtInfo>
 			<Type>ART_DEF_MOVIE_ITER</Type>
 			<Path>Art/Movies/iter.bik</Path>
 			<KFM>None</KFM>

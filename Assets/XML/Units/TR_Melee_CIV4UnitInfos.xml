@@ -73623,6 +73623,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN_VENICE</EarlyArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_PIKEMAN_VENICE_REN</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -75229,7 +75230,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN_PORTUGAL_V2</EarlyArtDefineTag>
-					<RennArtDefineTag>ART_DEF_UNIT_PIKEMAN</RennArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_PIKEMAN_PORTUGAL_REN</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>

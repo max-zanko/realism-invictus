@@ -1111,5 +1111,10 @@ During the southern African migrations known as Mfecane, the Nguni peoples sprea
 		<English>Coast</English>
 		<German>K&#252;ste</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_START_BIAS_COASTAL</Tag>
+		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]Prefers coastal starting positions (Civilization Start Bias)</English>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]Bevorzugt Startpositionen an der K&#252;ste (Zivilisationsabh&#228;ngige Startpositionen)</German>
+	</TEXT>
 	<!-- MOD - END - RI - Civ Start Bias -->
 </Civ4GameText>

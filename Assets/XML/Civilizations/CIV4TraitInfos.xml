@@ -749,6 +749,7 @@
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iStartBiasCoastal>15</iStartBiasCoastal>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_AGRARIAN</Type>

@@ -12071,6 +12071,13 @@ int CvPlayerAI::AI_maxGoldPerTurnTrade(PlayerTypes ePlayer) const
 	// MOD - START - RI - Healthy GPT Cap
 	// Clamp at the income a healthy tax rate would yield, not at the current slider's snapshot
 	//return std::max(0, std::min(iMaxGoldPerTurn, calculateGoldRate()));
+	// MOD - START - RI - Human GPT Cap
+	// Humans set their own slider, so only their real income (plus treasury, above) limits them
+	if (isHuman())
+	{
+		return std::max(0, iMaxGoldPerTurn);
+	}
+	// MOD - END - RI - Human GPT Cap
 	return std::max(0, std::min(iMaxGoldPerTurn, AI_healthyGoldRate()));
 	// MOD - END - RI - Healthy GPT Cap
 }

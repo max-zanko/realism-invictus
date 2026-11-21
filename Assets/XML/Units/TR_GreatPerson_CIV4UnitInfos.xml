@@ -138,6 +138,14 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_SOLAR_CULT_SHRINE_NORDIC</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_GREAT_TEMPLE_SOLAR_CULT_NORDIC</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_GREAT_TEMPLE_CHRISTIAN</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -4629,6 +4637,14 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_SOLAR_CULT_SHRINE_NORDIC</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_GREAT_TEMPLE_SOLAR_CULT_NORDIC</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_GREAT_TEMPLE_CHRISTIAN</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -7755,6 +7771,14 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_SOLAR_CULT_SHRINE_NORDIC</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_GREAT_TEMPLE_SOLAR_CULT_NORDIC</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_GREAT_TEMPLE_CHRISTIAN</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -8285,6 +8309,14 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_GREAT_TEMPLE_SOLAR_CULT</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_SOLAR_CULT_SHRINE_NORDIC</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_GREAT_TEMPLE_SOLAR_CULT_NORDIC</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -9075,6 +9107,14 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_GREAT_TEMPLE_SOLAR_CULT</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_SOLAR_CULT_SHRINE_NORDIC</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_GREAT_TEMPLE_SOLAR_CULT_NORDIC</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -10106,6 +10146,14 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_GREAT_TEMPLE_SOLAR_CULT</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_SOLAR_CULT_SHRINE_NORDIC</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_GREAT_TEMPLE_SOLAR_CULT_NORDIC</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -12174,6 +12222,14 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_GREAT_TEMPLE_SOLAR_CULT</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_SOLAR_CULT_SHRINE_NORDIC</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_GREAT_TEMPLE_SOLAR_CULT_NORDIC</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>

@@ -113,7 +113,7 @@
 				-->
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_PAGAN_TEMPLE</BuildingClassType>
-					<BuildingType>BUILDING_CELTIC_TEMPLE</BuildingType>
+					<BuildingType>BUILDING_GERMAN_TEMPLE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_CARAVANHOUSE</BuildingClassType>
@@ -9221,6 +9221,30 @@
 					<BuildingClassType>BUILDINGCLASS_FEUDAL10</BuildingClassType>
 					<BuildingType>BUILDING_FEUDAL_GEN10_TOWER</BuildingType>
 				</Building>					
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_TEMPLE</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_TEMPLE_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_CATHEDRAL</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_CATHEDRAL_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_MONASTERY</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_MONASTERY_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_SHRINE</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_SHRINE_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_HOLY_PLACE_SOLAR_CULT</BuildingClassType>
+					<BuildingType>BUILDING_HOLY_PLACE_SOLAR_CULT_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_GREAT_TEMPLE_SOLAR_CULT</BuildingClassType>
+					<BuildingType>BUILDING_GREAT_TEMPLE_SOLAR_CULT_NORDIC</BuildingType>
+				</Building>
 			</Buildings>
 			<Units>
 				<Unit>
@@ -16206,6 +16230,30 @@
 					<BuildingClassType>BUILDINGCLASS_FEUDAL9</BuildingClassType>
 					<BuildingType>BUILDING_FEUDAL_RADZIWILL</BuildingType>
 				</Building>					
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_TEMPLE</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_TEMPLE_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_CATHEDRAL</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_CATHEDRAL_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_MONASTERY</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_MONASTERY_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_SHRINE</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_SHRINE_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_HOLY_PLACE_SOLAR_CULT</BuildingClassType>
+					<BuildingType>BUILDING_HOLY_PLACE_SOLAR_CULT_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_GREAT_TEMPLE_SOLAR_CULT</BuildingClassType>
+					<BuildingType>BUILDING_GREAT_TEMPLE_SOLAR_CULT_NORDIC</BuildingType>
+				</Building>
 			</Buildings>
 			<Units>
 				<Unit>
@@ -17632,6 +17680,30 @@
 					<BuildingClassType>BUILDINGCLASS_FEUDAL10</BuildingClassType>
 					<BuildingType>BUILDING_FEUDAL_GEN10_TOWER</BuildingType>
 				</Building>					
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_TEMPLE</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_TEMPLE_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_CATHEDRAL</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_CATHEDRAL_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_MONASTERY</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_MONASTERY_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_SHRINE</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_SHRINE_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_HOLY_PLACE_SOLAR_CULT</BuildingClassType>
+					<BuildingType>BUILDING_HOLY_PLACE_SOLAR_CULT_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_GREAT_TEMPLE_SOLAR_CULT</BuildingClassType>
+					<BuildingType>BUILDING_GREAT_TEMPLE_SOLAR_CULT_NORDIC</BuildingType>
+				</Building>
 			</Buildings>
 			<Units>
 				<Unit>
@@ -18911,6 +18983,34 @@
 					<BuildingClassType>BUILDINGCLASS_FEUDAL8</BuildingClassType>
 					<BuildingType>BUILDING_FEUDAL_GEN8_SHIP</BuildingType>
 				</Building>				
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_TEMPLE</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_TEMPLE_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_CATHEDRAL</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_CATHEDRAL_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_MONASTERY</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_MONASTERY_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_SHRINE</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_SHRINE_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_HOLY_PLACE_SOLAR_CULT</BuildingClassType>
+					<BuildingType>BUILDING_HOLY_PLACE_SOLAR_CULT_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_GREAT_TEMPLE_SOLAR_CULT</BuildingClassType>
+					<BuildingType>BUILDING_GREAT_TEMPLE_SOLAR_CULT_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_OBELISK</BuildingClassType>
+					<BuildingType>BUILDING_RUNESTONE</BuildingType>
+				</Building>
 			</Buildings>
 			<Units>
 				<Unit>

@@ -1314,6 +1314,27 @@ static int civStartBiasPercent(int iScore, int iBest)
 	return (iBest > 0) ? ((iScore * 100) / iBest) : 0;
 }
 
+// A player's coastal bias: the civ's own plus that of its leader's traits (Seafarer), so a leader can want the
+// coast whatever the civ
+static int playerStartBiasCoastal(PlayerTypes ePlayer)
+{
+	const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+	int iCoastal = GC.getCivilizationInfo(kPlayer.getCivilizationType()).getStartBiasCoastal();
+	for (int iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	{
+		if (kPlayer.hasTrait((TraitTypes)iI))
+		{
+			iCoastal += GC.getTraitInfo((TraitTypes)iI).getStartBiasCoastal();
+		}
+	}
+	return iCoastal;
+}
+
+static bool isPlayerAnyStartBias(PlayerTypes ePlayer)
+{
+	return GC.getCivilizationInfo(GET_PLAYER(ePlayer).getCivilizationType()).isAnyStartBias() || playerStartBiasCoastal(ePlayer) != 0;
+}
+
 // The per-tile part of a civ's bias for one plot (everything except the coastal bonus of the city plot)
 static int civStartBiasPlotWeight(const CvCivilizationInfo& kCiv, const CvPlot* pPlot)
 {
@@ -1345,9 +1366,9 @@ static int civStartBiasPlotWeight(const CvCivilizationInfo& kCiv, const CvPlot* 
 	return iWeight;
 }
 
-// Same result as CvGame::getCivStartBiasScore, but from per-plot weights precomputed for one civ (by plot
+// Same result as CvGame::getPlayerStartBiasScore, but from per-plot weights precomputed for one civ (by plot
 // index), so scanning the whole map for candidates costs array additions instead of getter calls
-static int civStartBiasScoreFromWeights(const CvCivilizationInfo& kCiv, const CvPlot* pPlot, const std::vector<int>& aiWeight, int iMaxRange)
+static int civStartBiasScoreFromWeights(int iCoastal, const CvPlot* pPlot, const std::vector<int>& aiWeight, int iMaxRange)
 {
 	int iHalfScore = 0;
 	for (int iDX = -iMaxRange; iDX <= iMaxRange; iDX++)
@@ -1370,7 +1391,7 @@ static int civStartBiasScoreFromWeights(const CvCivilizationInfo& kCiv, const Cv
 	}
 	if (pPlot->isCoastalLand())
 	{
-		iHalfScore += 2 * kCiv.getStartBiasCoastal();
+		iHalfScore += 2 * iCoastal;
 	}
 	return iHalfScore / 2;
 }
@@ -1472,7 +1493,7 @@ void CvGame::applyCivStartBias()
 		if (kPlayer.isAlive() && kPlayer.getStartingPlot() != NULL)
 		{
 			aePlayers.push_back((PlayerTypes)iI);
-			if (GC.getCivilizationInfo(kPlayer.getCivilizationType()).isAnyStartBias())
+			if (isPlayerAnyStartBias((PlayerTypes)iI))
 			{
 				bAnyBias = true;
 			}
@@ -1518,10 +1539,11 @@ void CvGame::applyCivStartBias()
 		CvPlayerAI& kPlayer = GET_PLAYER(aePlayers[iI]);
 		const CivilizationTypes eCiv = kPlayer.getCivilizationType();
 		const CvCivilizationInfo& kCiv = GC.getCivilizationInfo(eCiv);
-		if (!kCiv.isAnyStartBias())
+		if (!isPlayerAnyStartBias(aePlayers[iI]))
 		{
 			continue;
 		}
+		const int iCoastal = playerStartBiasCoastal(aePlayers[iI]);
 
 		for (int iP = 0; iP < iNumMapPlots; iP++)
 		{
@@ -1531,7 +1553,7 @@ void CvGame::applyCivStartBias()
 		int iBaseline = 0;
 		for (int iJ = 0; iJ < iNumPlayers; iJ++)
 		{
-			iBaseline = std::max(iBaseline, civStartBiasScoreFromWeights(kCiv, apPlots[iJ], aiWeight, iMaxRange));
+			iBaseline = std::max(iBaseline, civStartBiasScoreFromWeights(iCoastal, apPlots[iJ], aiWeight, iMaxRange));
 		}
 
 		CvPlot* pBest = NULL;
@@ -1559,7 +1581,7 @@ void CvGame::applyCivStartBias()
 				continue;
 			}
 
-			const int iScore = civStartBiasScoreFromWeights(kCiv, pLoopPlot, aiWeight, iMaxRange);
+			const int iScore = civStartBiasScoreFromWeights(iCoastal, pLoopPlot, aiWeight, iMaxRange);
 			if (iScore < iBestScore || (iScore == iBestScore && pBest == NULL))
 			{
 				continue;
@@ -1592,10 +1614,9 @@ void CvGame::applyCivStartBias()
 	std::vector<int> aiBest(iNumPlayers, 0);
 	for (int iI = 0; iI < iNumPlayers; iI++)
 	{
-		CivilizationTypes eCiv = GET_PLAYER(aePlayers[iI]).getCivilizationType();
 		for (int iJ = 0; iJ < iNumCandidates; iJ++)
 		{
-			aaiScore[iI][iJ] = getCivStartBiasScore(eCiv, apPlots[iJ]);
+			aaiScore[iI][iJ] = getPlayerStartBiasScore(aePlayers[iI], apPlots[iJ]);
 			aiBest[iI] = std::max(aiBest[iI], aaiScore[iI][iJ]);
 		}
 		for (int iJ = 0; iJ < iNumCandidates; iJ++)
@@ -1741,13 +1762,13 @@ void CvGame::applyCivStartBias()
 	}
 }
 
-int CvGame::getCivStartBiasScore(CivilizationTypes eCiv, const CvPlot* pPlot) const
+int CvGame::getPlayerStartBiasScore(PlayerTypes ePlayer, const CvPlot* pPlot) const
 {
-	const CvCivilizationInfo& kCiv = GC.getCivilizationInfo(eCiv);
-	if (!kCiv.isAnyStartBias())
+	if (!isPlayerAnyStartBias(ePlayer))
 	{
 		return 0;
 	}
+	const CvCivilizationInfo& kCiv = GC.getCivilizationInfo(GET_PLAYER(ePlayer).getCivilizationType());
 
 	// Plots within the city radius count fully, plots up to CIV_START_BIAS_OUTER_RANGE rings beyond it
 	// at half weight. Summed in half-points, halved at the end.
@@ -1775,7 +1796,7 @@ int CvGame::getCivStartBiasScore(CivilizationTypes eCiv, const CvPlot* pPlot) co
 
 	if (pPlot->isCoastalLand())
 	{
-		iHalfScore += 2 * kCiv.getStartBiasCoastal();
+		iHalfScore += 2 * playerStartBiasCoastal(ePlayer);
 	}
 
 	return iHalfScore / 2;

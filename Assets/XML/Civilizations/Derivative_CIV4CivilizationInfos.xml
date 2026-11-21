@@ -990,6 +990,30 @@
 					<BuildingClassType>BUILDINGCLASS_FEUDAL10</BuildingClassType>
 					<BuildingType>BUILDING_FEUDAL_GEN10_TOWER</BuildingType>
 				</Building>					
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_TEMPLE</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_TEMPLE_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_CATHEDRAL</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_CATHEDRAL_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_MONASTERY</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_MONASTERY_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_SHRINE</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_SHRINE_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_HOLY_PLACE_SOLAR_CULT</BuildingClassType>
+					<BuildingType>BUILDING_HOLY_PLACE_SOLAR_CULT_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_GREAT_TEMPLE_SOLAR_CULT</BuildingClassType>
+					<BuildingType>BUILDING_GREAT_TEMPLE_SOLAR_CULT_NORDIC</BuildingType>
+				</Building>
 			</Buildings>
 			<Units>
 				<Unit>
@@ -2693,6 +2717,30 @@
 					<BuildingClassType>BUILDINGCLASS_FEUDAL10</BuildingClassType>
 					<BuildingType>BUILDING_FEUDAL_GEN10_TOWER</BuildingType>
 				</Building>					
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_TEMPLE</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_TEMPLE_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_CATHEDRAL</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_CATHEDRAL_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_MONASTERY</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_MONASTERY_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_SHRINE</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_SHRINE_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_HOLY_PLACE_SOLAR_CULT</BuildingClassType>
+					<BuildingType>BUILDING_HOLY_PLACE_SOLAR_CULT_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_GREAT_TEMPLE_SOLAR_CULT</BuildingClassType>
+					<BuildingType>BUILDING_GREAT_TEMPLE_SOLAR_CULT_NORDIC</BuildingType>
+				</Building>
 			</Buildings>
 			<Units>
 				<Unit>
@@ -7439,6 +7487,30 @@
 					<BuildingClassType>BUILDINGCLASS_FEUDAL9</BuildingClassType>
 					<BuildingType>BUILDING_FEUDAL_GEN9_WHEAT</BuildingType>
 				</Building>					
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_TEMPLE</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_TEMPLE_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_CATHEDRAL</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_CATHEDRAL_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_MONASTERY</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_MONASTERY_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_SHRINE</BuildingClassType>
+					<BuildingType>BUILDING_SOLAR_CULT_SHRINE_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_HOLY_PLACE_SOLAR_CULT</BuildingClassType>
+					<BuildingType>BUILDING_HOLY_PLACE_SOLAR_CULT_NORDIC</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_GREAT_TEMPLE_SOLAR_CULT</BuildingClassType>
+					<BuildingType>BUILDING_GREAT_TEMPLE_SOLAR_CULT_NORDIC</BuildingType>
+				</Building>
 			</Buildings>
 			<Units>
 				<Unit>
@@ -8341,7 +8413,27 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_GRENADIER</UnitClassType>
-					<UnitType>UNIT_GRENADIER_ROME</UnitType>
+					<UnitType>UNIT_GRENADIER_VENICE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_FUSILIER</UnitClassType>
+					<UnitType>UNIT_FUSILIER_VENICE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_LIGHT_INFANTRY</UnitClassType>
+					<UnitType>UNIT_LIGHT_INFANTRY_VENICE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_CUIRASSIER</UnitClassType>
+					<UnitType>UNIT_CUIRASSIER_VENICE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_HUSSAR</UnitClassType>
+					<UnitType>UNIT_HUSSAR_VENICE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_CANNON</UnitClassType>
+					<UnitType>UNIT_CANNON_VENICE</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_SHOCK_TROOPS</UnitClassType>

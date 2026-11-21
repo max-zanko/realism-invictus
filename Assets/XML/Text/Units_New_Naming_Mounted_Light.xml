@@ -1092,6 +1092,15 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_HUSSAR_VENICE</Tag>
+		<English>Hussar (Cappelletti)</English>
+		<German>
+			<Text>Cappelletti</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_HUSSAR_INCA</Tag>
 		<English>Hussar (Peruvian)</English>
 		<German>

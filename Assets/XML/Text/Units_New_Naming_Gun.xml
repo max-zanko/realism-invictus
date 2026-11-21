@@ -553,6 +553,15 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_FUSILIER_VENICE</Tag>
+		<English>Line Infantry (Italiani)</English>
+		<German>
+			<Text>Italiani</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_FUSILIER_DUTCH</Tag>
 		<English>Line Infantry (Maurician)</English>
 		<German>
@@ -3257,6 +3266,15 @@
 		<English>Grenadier (Gr&#225;n&#225;tos)</English>
 		<German>
 			<Text>Gr&#225;n&#225;tos</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GRENADIER_VENICE</Tag>
+		<English>Grenadier (Provizionali)</English>
+		<German>
+			<Text>Provizionali</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

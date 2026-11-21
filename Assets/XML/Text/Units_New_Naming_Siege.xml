@@ -314,6 +314,15 @@
 		</German>
 	</TEXT>	
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_CANNON_VENICE</Tag>
+		<English>Cannon (Venetian)</English>
+		<German>
+			<Text>Venezianische Kanone</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_INDIA</Tag>
 		<English>Cannon (Sepoy)</English>
 		<German>

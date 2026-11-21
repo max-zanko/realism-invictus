@@ -3707,6 +3707,9 @@
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>1.5</Scale>
 		</ArtRef>		
+		<ArtRef Name="building:LSYSTEM_SOLAR_CULT_TEMPLE_NORDIC">
+			<Scale>8.15</Scale>
+		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_2x1">
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>1.0</Scale>
@@ -5632,6 +5635,9 @@
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>2.15</Scale>
 		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_SOLAR_CULT_MONASTERY_NORDIC">
+			<Scale>4.15</Scale>
+		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_ARTEMIS">
 			<Attribute Class="Rotation">90,270</Attribute>
 			<Scale>1.7</Scale>
@@ -6019,6 +6025,9 @@
 		<ArtRef Name="building:LSYSTEM_TRADING_COMPANY">
 			<Attribute Class="Rotation">90,270</Attribute>
 			<Scale>0.9</Scale>
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_SOLAR_CULT_CATHEDRAL_NORDIC">
+			<Scale>0.75</Scale>
 		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_SACRED">
 			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Sacred_Palace/sacred_asia.nif</Attribute>
@@ -6989,6 +6998,9 @@
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.8</Scale>
 		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_SOLAR_CULT_SHRINE_NORDIC">
+			<Scale>1.2</Scale>
+		</ArtRef>		
 		v<ArtRef Name="building:LSYSTEM_GREAT_PALACE">
 			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Forbiddenpalace/The_Palais_des_Nations.nif</Attribute>
 			<Attribute Class="Era">ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
@@ -7191,7 +7203,31 @@
 		</ArtRef>
 		<!-- EGYPT/MIDDLE_EAST WALLS -->
 		<ArtRef Name="building:LSYSTEM_WALLS">
-			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE,ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
+			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_EGYPT</Attribute>
+			<Attribute Class="Scalar">szSpecialLayout:CityCenter</Attribute>
+			<Attribute Class="Scalar">szBuilder:WallBuilder</Attribute>
+			<Attribute Class="Scalar">bLayoutAfterGenerics:1</Attribute>
+			<Attribute Class="Scalar">szPostArtFile:Art/Structures/Buildings/Walls/post01_egy.nif</Attribute>
+			<Attribute Class="Scalar">szWallArtFile:Art/Structures/Buildings/Walls/wall%1_egy.nif</Attribute>
+			<Attribute Class="Scalar">bNoContour:1</Attribute>
+			<Rotate>45</Rotate>
+			<!-- this needs to be the negative of the CITY_TWIST value in detail manager; note that this uses degrees but DetailManager uses radians. Sorry. -->
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_WALLS">
+			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_MIDDLE_EAST,ARTSTYLE_INDIA</Attribute>
+			<Attribute Class="Scalar">szSpecialLayout:CityCenter</Attribute>
+			<Attribute Class="Scalar">szBuilder:WallBuilder</Attribute>
+			<Attribute Class="Scalar">bLayoutAfterGenerics:1</Attribute>
+			<Attribute Class="Scalar">szPostArtFile:Art/Structures/Buildings/Walls/post01_me.nif</Attribute>
+			<Attribute Class="Scalar">szWallArtFile:Art/Structures/Buildings/Walls/wall%1_me.nif</Attribute>
+			<Attribute Class="Scalar">bNoContour:1</Attribute>
+			<Rotate>45</Rotate>
+			<!-- this needs to be the negative of the CITY_TWIST value in detail manager; note that this uses degrees but DetailManager uses radians. Sorry. -->
+		</ArtRef>		
+		<ArtRef Name="building:LSYSTEM_WALLS">
+			<Attribute Class="Era">ERA_MEDIEVAL,ERA_RENAISSANCE,ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
 			<Attribute Class="ArtStyle">ARTSTYLE_EGYPT,ARTSTYLE_MIDDLE_EAST</Attribute>
 			<Attribute Class="Scalar">szSpecialLayout:CityCenter</Attribute>
 			<Attribute Class="Scalar">szBuilder:WallBuilder</Attribute>
@@ -7201,9 +7237,9 @@
 			<Attribute Class="Scalar">bNoContour:1</Attribute>
 			<Rotate>45</Rotate>
 			<!-- this needs to be the negative of the CITY_TWIST value in detail manager; note that this uses degrees but DetailManager uses radians. Sorry. -->
-		</ArtRef>
+		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_WALLS">
-			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE,ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
+			<Attribute Class="Era">ERA_MEDIEVAL,ERA_RENAISSANCE,ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
 			<Attribute Class="ArtStyle">ARTSTYLE_INDIA</Attribute>
 			<Attribute Class="Scalar">szSpecialLayout:CityCenter</Attribute>
 			<Attribute Class="Scalar">szBuilder:WallBuilder</Attribute>

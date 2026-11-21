@@ -12,7 +12,7 @@
 		<English>"In the beginning there were two primal spirits,
 Twins spontaneously active,
 These are the Good and the Evil, in thought, and in word, and in deed.
-" - Zoroaster, from the Gathas, Yazna 30:3</English>
+" - Zoroaster, from the Gathas, Yasna 30:3</English>
 		<German>"In the beginning there were two primal spirits,
 Twins spontaneously active,
 These are the Good and the Evil, in thought, and in word, and in deed."</German>
@@ -25,10 +25,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_TOOLMAKING_QUOTE</Tag>
 		<English>"Man is a tool-using Animal. Nowhere do you find him without tools; without tools he is nothing, with tools he is all." - Thomas Carlyle
-"People who don't use the tools given to them only injure themselves." - Debra Wilson
 "The master's tools will never dismantle the master's house." - Audre Lorde</English>
 		<German>"Man is a tool-using Animal. Nowhere do you find him without tools; without tools he is nothing, with tools he is all." - Thomas Carlyle
-"People who don't use the tools given to them only injure themselves." - Debra Wilson
 "The master's tools will never dismantle the master's house." - Audre Lorde</German>
 	</TEXT>
 	<TEXT>
@@ -38,13 +36,13 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_METAL_LORE_QUOTE</Tag>
-		<English>"All that glitters is not gold" - Aesop </English>
-		<German>"All that glitters is not gold" - Aesop </German>
+		<English>"All that glitters is not gold" - Proverb</English>
+		<German>"All that glitters is not gold" - Proverb</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_WOODWORKING_QUOTE</Tag>
-		<English> "Rotten wood cannot be carved" - Chinese Proverb </English>
-		<German> "Rotten wood cannot be carved" - Chinese Proverb </German>
+		<English> "Rotten wood cannot be carved" - Confucius</English>
+		<German> "Rotten wood cannot be carved" - Confucius</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_STONECUTTING_QUOTE</Tag>
@@ -62,8 +60,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_SCULPTURE_QUOTE</Tag>
-		<English> "Every block of stone has a statue inside it and it is the task of the sculptor to discover it" - Michelangelo</English>
-		<German> "Every block of stone has a statue inside it and it is the task of the sculptor to discover it" - Michelangelo</German>
+		<English> "Every block of stone has a statue inside it and it is the task of the sculptor to discover it" - attributed to Michelangelo</English>
+		<German> "Every block of stone has a statue inside it and it is the task of the sculptor to discover it" - attributed to Michelangelo</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_SHIPBUILDING_QUOTE</Tag>
@@ -99,13 +97,13 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_POLITICS_QUOTE</Tag>
-		<English> "Never believe anything in politics until it has been officially denied" - Otto von Bismarck </English>
-		<German> "Never believe anything in politics until it has been officially denied" - Otto von Bismarck </German>
+		<English> "Never believe anything in politics until it has been officially denied" - attributed to Otto von Bismarck </English>
+		<German> "Never believe anything in politics until it has been officially denied" - attributed to Otto von Bismarck </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_WATER_PUMP_QUOTE</Tag>
-		<English> "Water sustains all" - Thales of Miletus </English>
-		<German> "Water sustains all" - Thales of Miletus </German>
+		<English> "Water sustains all" - attributed to Thales of Miletus </English>
+		<German> "Water sustains all" - attributed to Thales of Miletus </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_FORTIFICATION_QUOTE</Tag>
@@ -114,8 +112,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ARMOR_CRAFTING_QUOTE</Tag>
-		<English> "A man who is putting on his armour for war should not boast like a man who's taking it off" - African Proverb </English>
-		<German> "A man who is putting on his armour for war should not boast like a man who's taking it off" - African Proverb </German>
+		<English> "A man who is putting on his armour for war should not boast like a man who's taking it off" - The Bible, 1 Kings 20:11</English>
+		<German> "A man who is putting on his armour for war should not boast like a man who's taking it off" - The Bible, 1 Kings 20:11</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_IRRIGATION_QUOTE</Tag>
@@ -144,13 +142,13 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_PEASANT_SERVITUDE_QUOTE</Tag>
-		<English> "Give the peasants neither life nor death" - Ieyasu Tokugawa </English>
-		<German> "Give the peasants neither life nor death" - Ieyasu Tokugawa </German>
+		<English> "Give the peasants neither life nor death" - attributed to Ieyasu Tokugawa </English>
+		<German> "Give the peasants neither life nor death" - attributed to Ieyasu Tokugawa </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ALCHEMY_ASTROLOGY_QUOTE</Tag>
-		<English> "The alchemists in their search for gold discovered many other things of greater value" - Arthur Schopenhauer </English>
-		<German> "The alchemists in their search for gold discovered many other things of greater value" - Arthur Schopenhauer </German>
+		<English> "The alchemists in their search for gold discovered many other things of greater value" - Arthur Schopenhauer</English>
+		<German> "The alchemists in their search for gold discovered many other things of greater value" - Arthur Schopenhauer</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_GLASSBLOWING_QUOTE</Tag>
@@ -189,13 +187,13 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_HERALDRY_QUOTE</Tag>
-		<English> "The motto of chivalry is also the motto of wisdom; to serve all, but love only one" - Honore de Balzac </English>
-		<German> "The motto of chivalry is also the motto of wisdom; to serve all, but love only one" - Honore de Balzac </German>
+		<English> "The motto of chivalry is also the motto of wisdom; to serve all, but love only one" - Honore de Balzac</English>
+		<German> "The motto of chivalry is also the motto of wisdom; to serve all, but love only one" - Honore de Balzac</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ARCHERY_TRAINING_QUOTE</Tag>
-		<English> "The archer is the true weapon; the bow is just a long piece of wood" - Sebastien de Castell </English>
-		<German> "The archer is the true weapon; the bow is just a long piece of wood" - Sebastien de Castell </German>
+		<English> "The archer is the true weapon; the bow is just a long piece of wood" - Sebastien de Castell</English>
+		<German> "The archer is the true weapon; the bow is just a long piece of wood" - Sebastien de Castell</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_PLATE_ARMOR_QUOTE</Tag>
@@ -259,8 +257,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MERCHANT_ADVENTURES_QUOTE</Tag>
-		<English> "The merchant has no country" - Thomas Jefferson  </English>
-		<German> "The merchant has no country" - Thomas Jefferson  </German>
+		<English> "Merchants have no country" - Thomas Jefferson  </English>
+		<German> "Merchants have no country" - Thomas Jefferson  </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_DRYDOCK_QUOTE</Tag>
@@ -284,8 +282,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_LABOR_SPECIALIZATION_QUOTE</Tag>
-		<English> "A human being should be able to change a diaper, plan an invasion, butcher a hog, conn a ship, design a building, write a sonnet, balance accounts, build a wall, set a bone, comfort the dying, take orders, give orders, cooperate, act alone, solve equations, analyze a new problem, pitch manure, program a computer, cook a tasty meal, fight efficiently, die gallantly. Specialization is for insects." - Lazarus Long  </English>
-		<German> "A human being should be able to change a diaper, plan an invasion, butcher a hog, conn a ship, design a building, write a sonnet, balance accounts, build a wall, set a bone, comfort the dying, take orders, give orders, cooperate, act alone, solve equations, analyze a new problem, pitch manure, program a computer, cook a tasty meal, fight efficiently, die gallantly. Specialization is for insects." - Lazarus Long  </German>
+		<English> "A human being should be able to change a diaper, plan an invasion, butcher a hog, conn a ship, design a building, write a sonnet, balance accounts, build a wall, set a bone, comfort the dying, take orders, give orders, cooperate, act alone, solve equations, analyze a new problem, pitch manure, program a computer, cook a tasty meal, fight efficiently, die gallantly. Specialization is for insects." - Lazarus Long, in Robert A. Heinlein's Time Enough for Love  </English>
+		<German> "A human being should be able to change a diaper, plan an invasion, butcher a hog, conn a ship, design a building, write a sonnet, balance accounts, build a wall, set a bone, comfort the dying, take orders, give orders, cooperate, act alone, solve equations, analyze a new problem, pitch manure, program a computer, cook a tasty meal, fight efficiently, die gallantly. Specialization is for insects." - Lazarus Long, in Robert A. Heinlein's Time Enough for Love  </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MIXED_SAIL_ARMAMENT_QUOTE</Tag>
@@ -294,8 +292,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_FLINTLOCK_MUSKET_QUOTE</Tag>
-		<English> "Trust in God and keep your powder dry" - Oliver Cromwell </English>
-		<German> "Trust in God and keep your powder dry" - Oliver Cromwell </German>
+		<English> "Trust in God and keep your powder dry" - attributed to Oliver Cromwell </English>
+		<German> "Trust in God and keep your powder dry" - attributed to Oliver Cromwell </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ENLIGHTMENT_QUOTE</Tag>
@@ -319,8 +317,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MILITARY_THOUGHT_QUOTE</Tag>
-		<English> "To secure peace is to prepare for war" - Karl von Clausewitz </English>
-		<German> "To secure peace is to prepare for war" - Karl von Clausewitz </German>
+		<English> "To secure peace is to prepare for war" - Proverb, after Vegetius </English>
+		<German> "To secure peace is to prepare for war" - Proverb, after Vegetius </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_HIGH_SEAS_WARFARE_QUOTE</Tag>
@@ -334,8 +332,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_IMPERIALISM_QUOTE</Tag>
-		<English> "History is written by the victors" -  Winston Churchill </English>
-		<German> "History is written by the victors" -  Winston Churchill </German>
+		<English> "History is written by the victors" - Proverb </English>
+		<German> "History is written by the victors" - Proverb </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_FARMING_MECHANIZATION_QUOTE</Tag>
@@ -344,8 +342,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MARKET_REGULATION_QUOTE</Tag>
-		<English> "To enjoy freedom we have to control ourselves" - Virginia Woolf  </English>
-		<German> "To enjoy freedom we have to control ourselves" - Virginia Woolf  </German>
+		<English> "To enjoy freedom we have to control ourselves" - Virginia Woolf</English>
+		<German> "To enjoy freedom we have to control ourselves" - Virginia Woolf</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MILITARY_INDUSTRY_QUOTE</Tag>
@@ -354,8 +352,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MECHANIZED_MINING_QUOTE</Tag>
-		<English>"The industrial stomach cannot live without coal; industry is a carbonivorous animal and must have its proper food" - Jules Verne </English>
-		<German> "The industrial stomach cannot live without coal; industry is a carbonivorous animal and must have its proper food" - Jules Verne </German>
+		<English>"The industrial stomach cannot live without coal; industry is a carbonivorous animal and must have its proper food" - Jules Verne</English>
+		<German> "The industrial stomach cannot live without coal; industry is a carbonivorous animal and must have its proper food" - Jules Verne</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_PATENT_RIGHT_QUOTE</Tag>
@@ -364,8 +362,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_LABOR_MOVEMENT_QUOTE</Tag>
-		<English> "The proletarians have nothing to lose but their chains. They have a world to win." - Karl Marx </English>
-		<German> "The proletarians have nothing to lose but their chains. They have a world to win." - Karl Marx </German>
+		<English> "The proletarians have nothing to lose but their chains. They have a world to win." - Karl Marx and Friedrich Engels, The Communist Manifesto </English>
+		<German> "The proletarians have nothing to lose but their chains. They have a world to win." - Karl Marx and Friedrich Engels, The Communist Manifesto </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_BESSEMER_CONVERTER_QUOTE</Tag>
@@ -374,8 +372,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_FERTILIZERS_QUOTE</Tag>
-		<English> "If the grass on the other side of the fence appears greener... It must be all the fertilizer they are using." - Kevin Rodowicz  </English>
-		<German> "If the grass on the other side of the fence appears greener... It must be all the fertilizer they are using." - Kevin Rodowicz  </German>
+		<English> "If the grass on the other side of the fence appears greener... It must be all the fertilizer they are using." - Morgan Housel  </English>
+		<German> "If the grass on the other side of the fence appears greener... It must be all the fertilizer they are using." - Morgan Housel  </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ARMOR_PLATING_QUOTE</Tag>
@@ -394,8 +392,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_NITROGLYCERINE_QUOTE</Tag>
-		<English> "I have prepared one of my own timecapsules. I have placed some rather large samples of dynamite, gunpowder, and nitroglycerin. My time capsule is set to go off in the year 3000. It will show them what we are really like." - Alfred Hitchcock </English>
-		<German> "I have prepared one of my own timecapsules. I have placed some rather large samples of dynamite, gunpowder, and nitroglycerin. My time capsule is set to go off in the year 3000. It will show them what we are really like." - Alfred Hitchcock </German>
+		<English> "I have prepared one of my own timecapsules. I have placed some rather large samples of dynamite, gunpowder, and nitroglycerin. My time capsule is set to go off in the year 3000. It will show them what we are really like." - attributed to Alfred Hitchcock </English>
+		<German> "I have prepared one of my own timecapsules. I have placed some rather large samples of dynamite, gunpowder, and nitroglycerin. My time capsule is set to go off in the year 3000. It will show them what we are really like." - attributed to Alfred Hitchcock </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MEDICAL_SCIENCE_QUOTE</Tag>
@@ -439,13 +437,13 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_REPEATING_RIFLES_QUOTE</Tag>
-		<English> "The deadliest weapon in the world is a Marine and his rifle!" - John J. Pershing </English>
-		<German> "The deadliest weapon in the world is a Marine and his rifle!" - John J. Pershing </German>
+		<English> "The deadliest weapon in the world is a Marine and his rifle!" - attributed to John J. Pershing </English>
+		<German> "The deadliest weapon in the world is a Marine and his rifle!" - attributed to John J. Pershing </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ARMORED_VEHICLES_QUOTE</Tag>
-		<English> "...pretty mechanical toy but very limited military value" - Lord Kitchener upon overseeing trials of the tank </English>
-		<German> "...pretty mechanical toy but very limited military value" - Lord Kitchener upon overseeing trials of the tank </German>
+		<English> "...pretty mechanical toy but very limited military value" - Lord Kitchener on the trials of the tank</English>
+		<German> "...pretty mechanical toy but very limited military value" - Lord Kitchener on the trials of the tank</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MODERN_PHYSICS_QUOTE</Tag>
@@ -479,8 +477,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_NUCLEAR_PHYSICS_QUOTE</Tag>
-		<English> "The discovery of nuclear reactions need not bring about the destruction of mankind any more than the discovery of matches" - Albert Einstein  </English>
-		<German>  "The discovery of nuclear reactions need not bring about the destruction of mankind any more than the discovery of matches" - Albert Einstein </German>
+		<English> "The discovery of nuclear reactions need not bring about the destruction of mankind any more than the discovery of matches" - Albert Einstein</English>
+		<German>  "The discovery of nuclear reactions need not bring about the destruction of mankind any more than the discovery of matches" - Albert Einstein</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ELECTRONICS_QUOTE</Tag>
@@ -494,18 +492,18 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ROCKET_PROJECTILE_QUOTE</Tag>
-		<English> "A bazooka is the skeleton key of the impatient" - Will Timmins </English>
-		<German> "A bazooka is the skeleton key of the impatient" - Will Timmins </German>
+		<English> "A bazooka is the skeleton key of the impatient" - attributed to Will Timmins </English>
+		<German> "A bazooka is the skeleton key of the impatient" - attributed to Will Timmins </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_INFANTRY_MOBILITY_QUOTE</Tag>
-		<English> "The backbone of surprise is fusing speed with secrecy" - Karl von Clausewitz </English>
-		<German> "The backbone of surprise is fusing speed with secrecy" - Karl von Clausewitz </German>
+		<English> "The backbone of surprise is fusing speed with secrecy" - attributed to Carl von Clausewitz </English>
+		<German> "The backbone of surprise is fusing speed with secrecy" - attributed to Carl von Clausewitz </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ROCKET_SCIENCE_QUOTE</Tag>
-		<English> "We will never be an advanced civilization as long as rain showers can delay the launching of a space rocket" - George Carlin </English>
-		<German> "We will never be an advanced civilization as long as rain showers can delay the launching of a space rocket" - George Carlin </German>
+		<English> "We will never be an advanced civilization as long as rain showers can delay the launching of a space rocket" - George Carlin</English>
+		<German> "We will never be an advanced civilization as long as rain showers can delay the launching of a space rocket" - George Carlin</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_TELEVISION_QUOTE</Tag>
@@ -519,8 +517,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_TRANSISTORS_QUOTE</Tag>
-		<English> "Putting sixty-four transistors on a chip allowed people to dream of the future. Putting four million transistors on a chip actually gave them the future." - Malcolm Gladwell </English>
-		<German> "Putting sixty-four transistors on a chip allowed people to dream of the future. Putting four million transistors on a chip actually gave them the future." - Malcolm Gladwell </German>
+		<English> "Putting sixty-four transistors on a chip allowed people to dream of the future. Putting four million transistors on a chip actually gave them the future." - Malcolm Gladwell</English>
+		<German> "Putting sixty-four transistors on a chip allowed people to dream of the future. Putting four million transistors on a chip actually gave them the future." - Malcolm Gladwell</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_HELICOPTERS_QUOTE</Tag>
@@ -554,8 +552,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_WARHEAD_DELIVERY_QUOTE</Tag>
-		<English> "I do not know how the third world war will be fought, but I can tell you what they will use in the fourth... rocks." - Albert Einstein  </English>
-		<German> "I do not know how the third world war will be fought, but I can tell you what they will use in the fourth... rocks." - Albert Einstein  </German>
+		<English> "I do not know how the third world war will be fought, but I can tell you what they will use in the fourth... rocks." - attributed to Albert Einstein  </English>
+		<German> "I do not know how the third world war will be fought, but I can tell you what they will use in the fourth... rocks." - attributed to Albert Einstein  </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ALTERNATIVE_POWER_SOURCE_QUOTE</Tag>
@@ -589,8 +587,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_INFANTRY_LOGISTIC_QUOTE</Tag>
-		<English> "Make Do" - French Foreign Legion 2nd REP </English>
-		<German> "Make Do" - French Foreign Legion 2nd REP </German>
+		<English> "Make Do" - attributed to the French Foreign Legion </English>
+		<German> "Make Do" - attributed to the French Foreign Legion </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MASS_CONSCRIPTION_QUOTE</Tag>
@@ -614,8 +612,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_COMMERCE_CODE_QUOTE</Tag>
-		<English> "Free trade is not based on utility but on justice" - Edmund Burke </English>
-		<German> "Free trade is not based on utility but on justice" - Edmund Burke </German>
+		<English> "Free trade is not based on utility but on justice" - Peter J. Stanlis, Edmund Burke and the Natural Law </English>
+		<German> "Free trade is not based on utility but on justice" - Peter J. Stanlis, Edmund Burke and the Natural Law </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_JET_PROPULSION_QUOTE</Tag>
@@ -629,8 +627,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_COMBINED_ARMS_QUOTE</Tag>
-		<English> "Strike hard and fast and do not separate" - General Heinz Guderian </English>
-		<German> "Strike hard and fast and do not separate" - General Heinz Guderian </German>
+		<English> "Strike hard and fast and do not separate" - attributed to General Heinz Guderian </English>
+		<German> "Strike hard and fast and do not separate" - attributed to General Heinz Guderian </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ROADBUILDING_QUOTE</Tag>
@@ -654,8 +652,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ALGEBRA_GEOMETRY_QUOTE</Tag>
-		<English> "There is geometry in the humming of the strings, there is music in the spacing of the spheres" - Pythagoras </English>
-		<German> "There is geometry in the humming of the strings, there is music in the spacing of the spheres" - Pythagoras </German>
+		<English> "There is geometry in the humming of the strings, there is music in the spacing of the spheres" - attributed to Pythagoras </English>
+		<German> "There is geometry in the humming of the strings, there is music in the spacing of the spheres" - attributed to Pythagoras </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_HORSEBACK_RIDING_2_QUOTE</Tag>
@@ -666,5 +664,118 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 		<Tag>TXT_KEY_TECH_XXX_QUOTE</Tag>
 		<English>  </English>
 		<German>  </German>
+	</TEXT>
+	<!-- Vanilla tech quotes overridden to correct attributions -->
+	<TEXT>
+		<Tag>TXT_KEY_TECH_MONARCHY_QUOTE</Tag>
+		<English>"A multitude of rulers is not a good thing. Let there be one ruler, one king." - Homer, The Iliad</English>
+		<French>"Abondance de souverains nuit ! Il ne peut y en avoir qu'un, un seul Roi !" - Hom&#232;re, L'Iliade</French>
+		<German>"Zu viele Herrscher sind nicht gut. M&#246;ge ein Herrscher als K&#246;nig regieren!" - Homer, Ilias</German>
+		<Italian>"Non servono molti sovrani. Che il comando sia di un uomo solo, che sia proclamato un re." - Omero, Iliade</Italian>
+		<Spanish>"No es bueno el caudillaje de muchos; sea uno solo el caudillo, uno solo el rey." - Homero, La Il&#237;ada</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_WRITING_QUOTE</Tag>
+		<English>"True glory consists in doing what deserves to be written; in writing what deserves to be read." - Pliny the Younger</English>
+		<French>"La gloire s'acquiert en accomplissant ce qui m&#233;rite d'&#234;tre &#233;crit et en &#233;crivant ce qui m&#233;rite d'&#234;tre lu." - Pline le Jeune</French>
+		<German>"Gl&#252;cklich sind jene, die Taten vollbringen, die es wert sind, aufgezeichnet zu werden, oder Schriften verfassen, die es wert sind, gelesen zu werden." - Plinius der J&#252;ngere</German>
+		<Italian>"La vera gloria consiste nel fare ci&#242; che merita di essere scritto e nello scrivere ci&#242; che merita di essere letto." - Plinio il Giovane</Italian>
+		<Spanish>"La verdadera gloria consiste en hacer lo que merece escribirse y en escribir lo que merece leerse." - Plinio el Joven</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_FISHING_QUOTE</Tag>
+		<English>"Give a man a fish and you feed him for a day. Teach a man to fish and you feed him for a lifetime." - Proverb</English>
+		<French>"Donne un poisson &#224; un homme et tu le nourris pour un jour, apprends-lui &#224; p&#234;cher et tu le nourris pour toujours." - Proverbe</French>
+		<German>"Gib einem Menschen einen Fisch, und du ern&#228;hrst ihn f&#252;r einen Tag. Bring ihm bei zu fischen, und du ern&#228;hrst ihn sein Leben lang." - Sprichwort</German>
+		<Italian>"Un uomo pu&#242; saziarsi con un pesce al giorno. Un uomo che impara a pescare pu&#242; saziarsi per tutta la vita." - Proverbio</Italian>
+		<Spanish>"Si le das a un hombre un pescado, comer&#225; un d&#237;a. Si le ense&#241;as a pescar, comer&#225; toda la vida." - Proverbio</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_BIOLOGY_QUOTE</Tag>
+		<English>"It is not the strongest of the species that survive, but the one most responsive to change." - Leon C. Megginson, paraphrasing Charles Darwin</English>
+		<French>"Ce n'est pas l'esp&#232;ce la plus puissante qui survit mais celle qui s'adapte le mieux au changement." - Leon C. Megginson, paraphrasant Charles Darwin</French>
+		<German>"Nicht die st&#228;rksten Spezies werden &#252;berleben, sondern jene, die sich Ver&#228;nderungen am besten anpassen k&#246;nnen." - Leon C. Megginson, frei nach Charles Darwin</German>
+		<Italian>"Non sopravvive la specie pi&#249; forte, ma quella pi&#249; adatta al cambiamento." - Leon C. Megginson, parafrasando Charles Darwin</Italian>
+		<Spanish>"No sobrevive la especie m&#225;s fuerte, sino la m&#225;s adaptable al cambio." - Leon C. Megginson, parafraseando a Charles Darwin</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_DIVINE_RIGHT_QUOTE</Tag>
+		<English>"I am the state." - attributed to Louis XIV</English>
+		<French>"L'Etat, c'est moi." - attribu&#233; &#224; Louis XIV</French>
+		<German>"Der Staat bin ich." - Ludwig XIV. (zugeschrieben)</German>
+		<Italian>"Lo stato sono io." - attribuito a Luigi XIV</Italian>
+		<Spanish>"El Estado soy yo." - atribuido a Luis XIV</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ALPHABET_QUOTE</Tag>
+		<English>"Words have the power to both destroy and heal. When words are both true and kind, they can change our world." - attributed to the Buddha</English>
+		<French>"Les mots ont le pouvoir de d&#233;truire et de soigner. Lorsqu'ils sont justes et g&#233;n&#233;reux, ils peuvent changer le monde." - attribu&#233; &#224; Bouddha</French>
+		<German>"Worte haben die Kraft zu zerst&#246;ren oder zu heilen. Wenn Worte wahr und zugleich g&#252;tig sind, k&#246;nnen sie unsere Welt ver&#228;ndern." - Buddha (zugeschrieben)</German>
+		<Italian>"Le parole hanno il potere di distruggere e di creare. Quando le parole sono sincere e gentili, possono cambiare il mondo." - attribuito a Budda</Italian>
+		<Spanish>"Las palabras tienen el poder de destruir y sanar. Cuando las palabras son buenas y sinceras tienen el poder de cambiar el mundo." - atribuido a Buda</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ECONOMICS_QUOTE</Tag>
+		<English>"Compound interest is the most powerful force in the universe." - attributed to Albert Einstein</English>
+		<French>"Les int&#233;r&#234;ts compos&#233;s sont la plus grande force de tout l'univers." - attribu&#233; &#224; Albert Einstein</French>
+		<German>"Der Zinseszins war die gr&#246;&#223;te Erfindung des menschlichen Denkens." - Albert Einstein (zugeschrieben)</German>
+		<Italian>"L'interesse composto &#232; la forza pi&#249; potente dell'universo." - attribuito ad Albert Einstein</Italian>
+		<Spanish>"El inter&#233;s compuesto es la fuerza m&#225;s poderosa de la galaxia." - atribuido a Albert Einstein</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ELECTRICITY_QUOTE</Tag>
+		<English>"We will make electricity so cheap that only the rich will burn candles." - attributed to Thomas Edison</English>
+		<French>"L'&#233;lectricit&#233; sera si bon march&#233; que seuls les riches s'&#233;claireront encore &#224; la bougie." - attribu&#233; &#224; Thomas Edison</French>
+		<German>"Wir machen die Elektrizit&#228;t so billig, dass nur noch die Reichen Kerzen benutzen!" - Thomas Edison (zugeschrieben)</German>
+		<Italian>"Renderemo l'elettricit&#224; cos&#236; economica che solamente i ricchi accenderanno le candele." - attribuito a Thomas Edison</Italian>
+		<Spanish>"Abarataremos tanto la electricidad que solo los ricos usar&#225;n velas." - atribuido a Thomas Edison</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_FLIGHT_QUOTE</Tag>
+		<English>"For once you have tasted flight you will walk the earth with your eyes turned skywards, for there you have been and there you will long to return." - attributed to Leonardo Da Vinci</English>
+		<French>"Car lorsque vous aurez go&#251;t&#233; aux beaut&#233;s du vol, vous parcourrez la Terre les yeux tourn&#233;s vers le ciel, car vous y serez all&#233; et qu'il vous tardera d'y revenir." - attribu&#233; &#224; L&#233;onard de Vinci</French>
+		<German>"Wenn du einmal das Fliegen empfunden hast, wirst du f&#252;r immer auf der Erde wandeln mit deinen Augen himmelw&#228;rts gerichtet, denn dort bist du gewesen und dort wird es dich immer wieder hinziehen." - Leonardo Da Vinci (zugeschrieben)</German>
+		<Italian>"Una volta aver assaporato il volo, quando tornerai sulla terra continuerai a guardare verso il cielo." - attribuito a Leonardo Da Vinci</Italian>
+		<Spanish>"Una vez hayas probado el vuelo caminar&#225;s por la tierra con los ojos alzados hacia el cielo porque ya habr&#225;s estado all&#237; y querr&#225;s volver." - atribuido a Leonardo Da Vinci</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_MINING_QUOTE</Tag>
+		<English>"The man who moves a mountain begins by carrying away small stones." - attributed to Confucius</English>
+		<French>"L'homme qui d&#233;place une montagne commence par les petites pierres." - attribu&#233; &#224; Confucius</French>
+		<German>"Der Mann, der den Berg abtrug, war derselbe, der anfing, kleine Steine wegzutragen." - Konfuzius (zugeschrieben)</German>
+		<Italian>"Un uomo che deve spostare una montagna comincia dalle piccole pietre." - attribuito a Confucio</Italian>
+		<Spanish>"El hombre que mueve monta&#241;as empieza apartando piedrecitas." - atribuido a Confucio</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_GUNPOWDER_QUOTE</Tag>
+		<English>"You can get more of what you want with a kind word and a gun than you can with just a kind word." - attributed to Al Capone</English>
+		<French>"On obtient plus en demandant poliment une arme &#224; la main qu'en demandant juste poliment." - attribu&#233; &#224; Al Capone</French>
+		<German>"Wenn du etwas wirklich willst, musst du deinen Worten mit einer Waffe Nachdruck verleihen." - Al Capone (zugeschrieben)</German>
+		<Italian>"Con una parola gentile e una pistola, puoi ottenere di pi&#249; che con una sola parola gentile." - attribuito ad Al Capone</Italian>
+		<Spanish>"Uno puede conseguir m&#225;s con una palabra amable y una pistola que solo con una palabra amable." - atribuido a Al Capone</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_STEAM_POWER_QUOTE</Tag>
+		<English>"You would make a ship sail against the winds and currents by lighting a bon-fire under her deck? I have no time for such nonsense." - attributed to Napoleon, on Robert Fulton's Steamship</English>
+		<French>"Vous feriez avancer un navire contre vents et courants en allumant un brasier sous le pont ? Je n'ai pas de temps &#224; perdre avec de telles inepties." - attribu&#233; &#224; Napol&#233;on parlant du bateau &#224; vapeur de Robert Fulton</French>
+		<German>"Was veranlasst Sie zu der Annahme, dass ein Schiff gegen den Wind und gegen die Str&#246;mung segeln k&#246;nnte, wenn man nur ein Feuer unter Deck anz&#252;nde? Ich habe keine Zeit, mir so einen Unsinn anzuh&#246;ren." - Napoleon &#252;ber Robert Fultons Dampfschiff (zugeschrieben)</German>
+		<Italian>"Quindi per far andare una nave controvento dovresti accendere un fuoco nella stiva? Non ho tempo per queste idiozie." - attribuito a Napoleone a proposito della nave a vapore di Robert Fulton</Italian>
+		<Spanish>"-&#191;Usted har&#237;a barcos que navegaran contra las corrientes y los vientos con solo encender una caldera bajo la cubierta? &#173;Disc&#250;lpeme, no tengo tiempo para escuchar tonter&#237;as." - atribuido a Napole&#243;n, hablando del barco a vapor de Robert Fulton</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ARTILLERY_QUOTE</Tag>
+		<English>"Artillery adds dignity to what would otherwise be a vulgar brawl." - attributed to Frederick the Great</English>
+		<French>"L'artillerie conf&#232;re un peu de dignit&#233; &#224; ce qui ne serait que vulgaire bagarre !" - attribu&#233; &#224; Fr&#233;d&#233;ric le Grand</French>
+		<German>"Die Artillerie verleiht einem vulg&#228;ren Gemetzel W&#252;rde." - Friedrich der Gro&#223;e (zugeschrieben)</German>
+		<Italian>"L'artiglieria aggiunge dignit&#224; a quella che altrimenti sarebbe una volgare rissa." - attribuito a Federico il Grande</Italian>
+		<Spanish>"La artiller&#237;a da dignidad a lo que, de otro modo, ser&#237;a una vulgar pelea." - atribuido a Federico el Grande</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_COMPASS_QUOTE</Tag>
+		<English>"The wisest men follow their own direction." - attributed to Euripides</English>
+		<French>"L'homme avis&#233; suit sa propre direction." - attribu&#233; &#224; Euripide</French>
+		<German>"Ein weiser Mann folgt nur sich selbst." - Euripides (zugeschrieben)</German>
+		<Italian>"Gli uomini pi&#249; saggi conoscono la direzione in cui andare." - attribuito a Euripide</Italian>
+		<Spanish>"Los hombres m&#225;s sabios siguen su propio rumbo." - atribuido a Eur&#237;pides</Spanish>
 	</TEXT>
 </Civ4GameText>

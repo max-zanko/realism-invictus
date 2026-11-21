@@ -1538,6 +1538,11 @@ Trench War provides unique upgrades to gunpowder units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SOLAR_CULT_CATHEDRAL_NORDIC_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Great Hof[COLOR_REVERT] greatly increases a city's happiness and culture. It is especially useful for expanding your civilization's borders during the early game.</English>
+		<German> Not translated. </German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SOLAR_CULT_CATHEDRAL_MEDITERRANEAN_STRATEGY</Tag>
 		<English>The [COLOR_BUILDING_TEXT]Aedes[COLOR_REVERT] greatly increases a city's happiness and culture. It is especially useful for expanding your civilization's borders during the early game.</English>
 		<German> Not translated. </German>
@@ -1555,6 +1560,11 @@ Trench War provides unique upgrades to gunpowder units.</English>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SOLAR_CULT_MONASTERY_JAPAN_STRATEGY</Tag>
 		<English>The [COLOR_BUILDING_TEXT]Honden[COLOR_REVERT] allow the production of [COLOR_UNIT_TEXT]Kannushi[COLOR_REVERT] and provides a small culture bonus.</English>
+		<German> Not translated. </German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SOLAR_CULT_MONASTERY_NORDIC_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Feasting Hall[COLOR_REVERT] allow the production of [COLOR_UNIT_TEXT]Sun God Speaker[COLOR_REVERT] and provides a small culture bonus.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1578,6 +1588,11 @@ Trench War provides unique upgrades to gunpowder units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SOLAR_CULT_SHRINE_NORDIC_STRATEGY</Tag>
+		<English>[COLOR_BUILDING_TEXT]Donar's Oak[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Solar Cult Shrine[COLOR_REVERT]) produces five gold each turn. It also spreads [COLOR_HIGHLIGHT_TEXT]Solar Cult[COLOR_REVERT] throughout the world and increases its city's chances of generating a [COLOR_UNIT_TEXT]Great Prophet[COLOR_REVERT].</English>
+		<German> Not translated. </German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SOLAR_CULT_SHRINE_MEDITERRANEAN_STRATEGY</Tag>
 		<English>[COLOR_BUILDING_TEXT]The Pantheon[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Solar Cult Shrine[COLOR_REVERT]) produces five gold each turn. It also spreads [COLOR_HIGHLIGHT_TEXT]Solar Cult[COLOR_REVERT] throughout the world and increases its city's chances of generating a [COLOR_UNIT_TEXT]Great Prophet[COLOR_REVERT].</English>
 		<German> Not translated. </German>
@@ -1595,6 +1610,11 @@ Trench War provides unique upgrades to gunpowder units.</English>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SOLAR_CULT_TEMPLE_JAPAN_STRATEGY</Tag>
 		<English>The [COLOR_BUILDING_TEXT]Amaterasu Temple[COLOR_REVERT] increases a city's happiness and culture. It is especially useful for expanding your civilization's borders during the early game.</English>
+		<German> Not translated. </German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SOLAR_CULT_TEMPLE_NORDIC_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Hof[COLOR_REVERT] increases a city's happiness and culture. It is especially useful for expanding your civilization's borders during the early game.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>

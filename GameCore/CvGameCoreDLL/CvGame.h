@@ -925,7 +925,7 @@ protected:
 	void normalizeStartingPlotLocations();
 	// MOD - START - RI - Civ Start Bias
 	void applyCivStartBias();
-	int getCivStartBiasScore(CivilizationTypes eCiv, const CvPlot* pPlot) const;
+	int getPlayerStartBiasScore(PlayerTypes ePlayer, const CvPlot* pPlot) const;
 	void applyStartAreaBonuses();
 	bool isNearAnyStartingPlot(const CvPlot* pPlot, int iRange) const;
 	bool isInStartArea(const CvPlot* pPlot, const CvArea* pArea) const;

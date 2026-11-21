@@ -517,9 +517,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_VIKING_TEMPLE</Tag>
-		<English>Hof</English>
+		<English>V&#233;</English>
 		<German>
-			<Text>Hof</Text>
+			<Text>V&#233;</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2349,6 +2349,15 @@
 		<German>Geschnitzte Skulptur</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_RUNESTONE</Tag>
+		<English>Runestones</English>
+		<German>
+			<Text>Runensteine</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SPIRIT_POLE</Tag>
 		<English>Spirit Pole</English>
 		<German>Irokesen-Totempfahl</German>
@@ -2613,6 +2622,15 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SOLAR_CULT_TEMPLE_NORDIC</Tag>
+		<English>Hof</English>
+		<German>
+			<Text>Hof</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SOLAR_CULT_CATHEDRAL</Tag>
 		<English>Solar Cult Great Temple</English>
 		<German>
@@ -2635,6 +2653,15 @@
 		<English>Amaterasu Ichinomiya</English>
 		<German>
 			<Text>Ichi-no-miya</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SOLAR_CULT_CATHEDRAL_NORDIC</Tag>
+		<English>Great Hof</English>
+		<German>
+			<Text>Gro&#223;er Hof</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2667,6 +2694,15 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SOLAR_CULT_MONASTERY_NORDIC</Tag>
+		<English>Feasting Hall</English>
+		<German>
+			<Text>Festhalle</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SOLAR_CULT_SHRINE</Tag>
 		<English>Pyramid of the Sun</English>
 		<German>
@@ -2690,6 +2726,15 @@
 		<German>
 			<Text>Atsuta-jingu</Text>
 			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SOLAR_CULT_SHRINE_NORDIC</Tag>
+		<English>Donar's Oak</English>
+		<German>
+			<Text>Donareiche</Text>
+			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</German>
 	</TEXT>
@@ -2721,6 +2766,15 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_GREAT_TEMPLE_SOLAR_CULT_NORDIC</Tag>
+		<English>Gamla Uppsala Hof</English>
+		<German>
+			<Text>Hof von Alt-Uppsala</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_HOLY_PLACE_SOLAR_CULT</Tag>
 		<English>Pyramid of the Moon</English>
 		<German>
@@ -2744,6 +2798,15 @@
 		<German>
 			<Text>Nikko Tosho-gu</Text>
 			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_HOLY_PLACE_SOLAR_CULT_NORDIC</Tag>
+		<English>Arkona Temple Fort</English>
+		<German>
+			<Text>Tempelburg Arkona</Text>
+			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</German>
 	</TEXT>
