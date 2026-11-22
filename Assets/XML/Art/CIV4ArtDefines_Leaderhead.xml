@@ -2406,7 +2406,7 @@
 			<BackgroundKFM>art/LeaderHeads/Willem van Oranje/Willem van Oranje_BG.kfm</BackgroundKFM>
 		</LeaderheadArtInfo>
 		<LeaderheadArtInfo>
-			<Type>ART_DEF_LEADER_XIAO_OF_QIN</Type>
+			<Type>ART_DEF_LEADER_HONG_XIUQUAN</Type>
 			<Button>Art/interface/Buttons/LeaderHeads/xiao_of_qin_bt.dds</Button>
 			<NIF>art/LeaderHeads/xiao_of_qin.dds</NIF>
 			<KFM>art/LeaderHeads/Willem van Oranje/Willem van Oranje.kfm</KFM>

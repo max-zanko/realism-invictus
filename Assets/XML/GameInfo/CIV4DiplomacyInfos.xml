@@ -3312,14 +3312,14 @@
 					<Civilizations/>
 					<Leaders>
 						<Leader>
-							<LeaderType>LEADER_XIAO_OF_QIN</LeaderType>
+							<LeaderType>LEADER_HONG_XIUQUAN</LeaderType>
 							<bLeaderType>1</bLeaderType>
 						</Leader>
 					</Leaders>
 					<Attitudes/>
 					<DiplomacyPowers/>
 					<DiplomacyText>
-						<Text>AI_DIPLO_FIRST_CONTACT_LEADER_XIAO_OF_QIN_1</Text>
+						<Text>AI_DIPLO_FIRST_CONTACT_LEADER_HONG_XIUQUAN_1</Text>
 					</DiplomacyText>
 				</Response>	
 				<Response>

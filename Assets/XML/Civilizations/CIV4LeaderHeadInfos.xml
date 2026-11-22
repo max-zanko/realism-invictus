@@ -182558,17 +182558,17 @@
 			</DiplomacyMusicWar>
 		</LeaderHeadInfo>
 		<LeaderHeadInfo>
-			<Type>LEADER_XIAO_OF_QIN</Type>
-			<Description>TXT_KEY_LEADER_XIAO_OF_QIN</Description>
-			<Civilopedia>TXT_KEY_LEADER_XIAO_OF_QIN_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_LEADER_XIAO_OF_QIN</ArtDefineTag>
+			<Type>LEADER_HONG_XIUQUAN</Type>
+			<Description>TXT_KEY_LEADER_HONG_XIUQUAN</Description>
+			<Civilopedia>TXT_KEY_LEADER_HONG_XIUQUAN_PEDIA</Civilopedia>
+			<ArtDefineTag>ART_DEF_LEADER_HONG_XIUQUAN</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
 			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
-			<iBasePeaceWeight>4</iBasePeaceWeight>
+			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
 			<iWarmongerRespect>0</iWarmongerRespect>
-			<iEspionageWeight>100</iEspionageWeight>
+			<iEspionageWeight>80</iEspionageWeight>
 			<iRefuseToTalkWarThreshold>10</iRefuseToTalkWarThreshold>
 			<iNoTechTradeThreshold>5</iNoTechTradeThreshold>
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
@@ -182579,22 +182579,22 @@
 			<iConquestVictoryWeight>20</iConquestVictoryWeight>
 			<iDominationVictoryWeight>40</iDominationVictoryWeight>
 			<iDiplomacyVictoryWeight>40</iDiplomacyVictoryWeight>
-			<iMaxWarRand>150</iMaxWarRand>
-			<iMaxWarNearbyPowerRatio>70</iMaxWarNearbyPowerRatio>
-			<iMaxWarDistantPowerRatio>70</iMaxWarDistantPowerRatio>
+			<iMaxWarRand>50</iMaxWarRand>
+			<iMaxWarNearbyPowerRatio>85</iMaxWarNearbyPowerRatio>
+			<iMaxWarDistantPowerRatio>50</iMaxWarDistantPowerRatio>
 			<iMaxWarMinAdjacentLandPercent>3</iMaxWarMinAdjacentLandPercent>
 			<iLimitedWarRand>100</iLimitedWarRand>
 			<iLimitedWarPowerRatio>100</iLimitedWarPowerRatio>
-			<iDogpileWarRand>60</iDogpileWarRand>
-			<iMakePeaceRand>30</iMakePeaceRand>
+			<iDogpileWarRand>40</iDogpileWarRand>
+			<iMakePeaceRand>60</iMakePeaceRand>
 			<iDeclareWarTradeRand>40</iDeclareWarTradeRand>
-			<iDemandRebukedSneakProb>40</iDemandRebukedSneakProb>
-			<iDemandRebukedWarProb>0</iDemandRebukedWarProb>
+			<iDemandRebukedSneakProb>50</iDemandRebukedSneakProb>
+			<iDemandRebukedWarProb>25</iDemandRebukedWarProb>
 			<iRazeCityProb>-100</iRazeCityProb>
 			<iBuildUnitProb>15</iBuildUnitProb>
-			<iBaseAttackOddsChange>0</iBaseAttackOddsChange>
-			<iAttackOddsChangeRand>8</iAttackOddsChangeRand>
-			<iWorseRankDifferenceAttitudeChange>-2</iWorseRankDifferenceAttitudeChange>
+			<iBaseAttackOddsChange>4</iBaseAttackOddsChange>
+			<iAttackOddsChangeRand>10</iAttackOddsChangeRand>
+			<iWorseRankDifferenceAttitudeChange>-4</iWorseRankDifferenceAttitudeChange>
 			<iBetterRankDifferenceAttitudeChange>1</iBetterRankDifferenceAttitudeChange>
 			<iCloseBordersAttitudeChange>-4</iCloseBordersAttitudeChange>
 			<iLostWarAttitudeChange>-1</iLostWarAttitudeChange>
@@ -182604,8 +182604,8 @@
 			<iAtPeaceAttitudeChangeLimit>1</iAtPeaceAttitudeChangeLimit>
 			<iSameReligionAttitudeChange>1</iSameReligionAttitudeChange>
 			<iSameReligionAttitudeDivisor>10</iSameReligionAttitudeDivisor>
-			<iSameReligionAttitudeChangeLimit>4</iSameReligionAttitudeChangeLimit>
-			<iDifferentReligionAttitudeChange>-1</iDifferentReligionAttitudeChange>
+			<iSameReligionAttitudeChangeLimit>3</iSameReligionAttitudeChangeLimit>
+			<iDifferentReligionAttitudeChange>-2</iDifferentReligionAttitudeChange>
 			<iDifferentReligionAttitudeDivisor>-5</iDifferentReligionAttitudeDivisor>
 			<iDifferentReligionAttitudeChangeLimit>-4</iDifferentReligionAttitudeChangeLimit>
 			<iDifferentIdeologyAttitudeChange>-1</iDifferentIdeologyAttitudeChange>
@@ -182640,17 +182640,17 @@
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_PLEASED</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
 			<VassalRefuseAttitudeThreshold>ATTITUDE_PLEASED</VassalRefuseAttitudeThreshold>
-			<iVassalPowerModifier>50</iVassalPowerModifier>
+			<iVassalPowerModifier>70</iVassalPowerModifier>
 			<iFreedomAppreciation>10</iFreedomAppreciation>
-			<FavoriteCivic>CIVIC_AUTOCRACY</FavoriteCivic>
-			<FavoriteReligion>RELIGION_TAOISM</FavoriteReligion>
+			<FavoriteCivic>CIVIC_THEOCRACY</FavoriteCivic>
+			<FavoriteReligion>RELIGION_CHRISTIANITY</FavoriteReligion>
 			<Traits>
 				<Trait>
-					<TraitType>TRAIT_LEGISLATOR</TraitType>
+					<TraitType>TRAIT_SPIRITUAL</TraitType>
 					<bTrait>1</bTrait>
 				</Trait>
 				<Trait>
-					<TraitType>TRAIT_AGRARIAN</TraitType>
+					<TraitType>TRAIT_CHARISMATIC</TraitType>
 					<bTrait>1</bTrait>
 				</Trait>
 				<Trait>
@@ -182660,11 +182660,11 @@
 			</Traits>
 			<Flavors>
 				<Flavor>
-					<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+					<FlavorType>FLAVOR_MILITARY</FlavorType>
 					<iFlavor>2</iFlavor>
 				</Flavor>
 				<Flavor>
-					<FlavorType>FLAVOR_SCIENCE</FlavorType>
+					<FlavorType>FLAVOR_RELIGION</FlavorType>
 					<iFlavor>5</iFlavor>
 				</Flavor>
 			</Flavors>

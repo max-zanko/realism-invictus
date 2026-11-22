@@ -18645,35 +18645,50 @@ void CvUnitAI::AI_trimNonCapableCityAttackers()
 	CvSelectionGroup* pGroup = getGroup();
 	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
 
-	// MOD - START - RI - Siege Allowance: the allowed siege is kept and left out of the ratio
-	std::vector<CvUnit*> aUnits;
-	ca_addGroupUnits(pGroup, aUnits);
-	int iTotal, iCapable;
-	int iAllowedSiege = ca_siegeNeutralComposition(aUnits, kOwner, iCapable, iTotal);
-	if (iCapable == 0)
+	// MOD - START - RI - Trim Recomputes Siege Allowance
+	// Each split can shrink the siege allowance (it is sized on the non-siege units), turning allowed siege back
+	// into junk. Counting the allowance once and just decrementing iTotal stopped the trim at a ratio the stack
+	// no longer had; AI_allowCityAttackStackJoin, which recomputes, then readmitted the split unit, and every
+	// readmission woke the waiting stack - the turn-1285 relivelock. Recompute after every split.
+	// Bounded: each step removes one unit or stops.
+	while (true)
 	{
-		return;
-	}
-
-	int iMinPercent = AI_CITY_ATTACK_STACK_MIN_CAPABLE_PERCENT;
-	int iSiegeSeen = 0;
-	for (size_t iU = 0; iU < aUnits.size() && 100 * iCapable < iMinPercent * iTotal; iU++)
-	{
-		CvUnit* pLoopUnit = aUnits[iU];
-		if (pLoopUnit->bombardRate() > 0 && iSiegeSeen < iAllowedSiege)
+		// MOD - START - RI - Siege Allowance: the allowed siege is kept and left out of the ratio
+		std::vector<CvUnit*> aUnits;
+		ca_addGroupUnits(pGroup, aUnits);
+		int iTotal, iCapable;
+		int iAllowedSiege = ca_siegeNeutralComposition(aUnits, kOwner, iCapable, iTotal);
+		if (iCapable == 0 || 100 * iCapable >= AI_CITY_ATTACK_STACK_MIN_CAPABLE_PERCENT * iTotal)
 		{
-			iSiegeSeen++; // same units ca_siegeNeutralComposition left out (first in list order)
-			continue;
+			return;
 		}
-		// MOD - END - RI - Siege Allowance
 
-		if (pLoopUnit != this
-			&& !kOwner.AI_isCapableCityAttacker(pLoopUnit->getUnitType(), pLoopUnit->area()))
+		CvUnit* pSplit = NULL;
+		int iSiegeSeen = 0;
+		for (size_t iU = 0; iU < aUnits.size(); iU++)
 		{
-			pLoopUnit->joinGroup(NULL);
-			iTotal--;
+			CvUnit* pLoopUnit = aUnits[iU];
+			if (pLoopUnit->bombardRate() > 0 && iSiegeSeen < iAllowedSiege)
+			{
+				iSiegeSeen++; // same units ca_siegeNeutralComposition left out (first in list order)
+				continue;
+			}
+			// MOD - END - RI - Siege Allowance
+
+			if (pLoopUnit != this
+				&& !kOwner.AI_isCapableCityAttacker(pLoopUnit->getUnitType(), pLoopUnit->area()))
+			{
+				pSplit = pLoopUnit;
+				break;
+			}
 		}
+		if (pSplit == NULL)
+		{
+			return;
+		}
+		pSplit->joinGroup(NULL);
 	}
+	// MOD - END - RI - Trim Recomputes Siege Allowance
 }
 // MOD - END - RI - City Attack Stack Composition
 
