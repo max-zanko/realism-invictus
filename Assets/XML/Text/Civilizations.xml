@@ -152,42 +152,29 @@ Mesopotamia is the site of the earliest developments of the Neolithic Revolution
 		<Spanish/>
 	</TEXT>	
 	<TEXT>
-		<Tag>TXT_KEY_CIV_BANTU_DESC</Tag>
-		<English>Bantu Empires</English>
-		<German>Bantu-Reiche</German>
-	</TEXT>	
-	<TEXT>
-		<Tag>TXT_KEY_CIV_BANTU_SHORT_DESC</Tag>
-		<English>Bantu</English>
-		<German>Bantu</German>
+		<Tag>TXT_KEY_CIV_BENIN_DESC</Tag>
+		<English>Benin Empire</English>
+		<German>Reich Benin</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CIV_BANTU_ADJECTIVE</Tag>
-		<English>Bantu</English>
+		<Tag>TXT_KEY_CIV_BENIN_SHORT_DESC</Tag>
+		<English>Benin</English>
+		<German>Benin</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BENIN_ADJECTIVE</Tag>
+		<English>Beninese</English>
 		<German>
-			<Text>Bantuisch</Text>
+			<Text>Beninisch</Text>
 			<Gender>Neuter:Neuter:Neuter</Gender>
 			<Plural>0:0:0</Plural>
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CIV_BANTU_PEDIA</Tag>
-		<English>[TAB]The history of Africa begins with the first emergence of Homo sapiens in East Africa, continuing into the present as a patchwork of diverse and politically developing nation states.
-The history of Africa has been a challenge for researchers in the field of African studies due to the scarcity of written sources in large parts of Sub-Saharan Africa. Scholarly techniques such as the recording of oral history, historical linguistics, archaeology and genetics have been crucial.
-Around 1000 BCE, Bantu migrants had reached the Great Lakes of East Africa. Halfway through the first millennium BCE, the Bantu had also settled as far south as what is now Angola. The Bantu languages form a large category of African languages. Bantu also is used as a general label for 300-600 ethnic groups in Africa of speakers of Bantu languages, distributed from Cameroon  east across Central Africa and Eastern Africa to Southern Africa. They form about 1/3 of Africa's total population of 1 billion. (approximately 335,000,000).
-The Bantu family is fragmented into hundreds of individual groups, none of them larger than a few million people (the largest being the Zulu with some 10 million). Swahili is a Bantu language with less than a million native speakers but of super-regional importance as tens of millions are fluent second language speakers.
-Some Bantu Empires:
-[TAB]Swahili Coast:
-Historically, the Swahili people could be found as far north as northern Kenya, and as far south as the Ruvuma River in Mozambique. Arab geographers referred to the Swahili coast as the land of the zanj (blacks). Although once believed to be the descendants of Persian colonists, the ancient Swahili are now recognized by most historians, historical linguists, and archaeologists as a Bantu people who had sustained and important interactions with Muslim merchants, beginning in the late seventh and early eighth centuries CE. Medieval Swahili kingdoms are known to have had island trade ports, described by Greek historians as "metropolises", and to have established regular trade routes with the Islamic world and Asia. Famous African trade ports such as Mombasa, Zanzibar, and Kilwa were known to Chinese sailors under Zheng He and medieval Islamic geographers such as the Berber traveller Abu Abdullah ibn Battuta. The main Swahili exports were ivory, slaves, and gold. They traded with Arabia, India, Persia, and China.
-The Portuguese arrived in 1498. On a mission to economically control and Christianize the Swahili coast, the Portuguese attacked Kilwa first in 1505 and other cities later. Due to Swahili resistance, the Portuguese attempt at establishing commercial control was never successful. By the late 1600s, Portuguese authority on the Swahili coast began to diminish. With the help of Omani Arabs, by 1729 the Portuguese presence had been removed. The Swahili coast eventually became part of the Sultanate of Oman. Trade recovered, but it did not regain the levels of the past. 
-[TAB]Kitara and Bunyoro
-By 1000 CE, numerous states had arisen on the Lake Plateau among the Great Lakes of East Africa. Cattle herding, cereal growing, and banana cultivation were the economic mainstays of these states. The Ntusi and Bigo earthworks are representative of one of the first states, the Bunyoro kingdom, which oral tradition stipulates was part of the Empire of Kitara that dominated the whole lakes region. A Luo ethnic elite, from the Bito clan, ruled over the Bantu-speaking Nyoro people. The society was essentially Nyoro in its culture, based on the evidence from pottery, settlement patterns, and economic specialization.
-The Bito clan claimed legitimacy by being descended from the Bachwezi clan, who were said to have ruled the Empire of Kitara. However, very little is known about Kitara; some scholars even question its historical existence. Most founding leaders of the various polities in the lake region seem to have claimed descent from the Bachwezi.
-(...) (from Wikipedia) </English>
-		<French/>
-		<German/>
-		<Italian/>
-		<Spanish/>
+		<Tag>TXT_KEY_CIV_BENIN_PEDIA</Tag>
+		<English>[TAB]The forest belt behind the Bight of Benin, between the Volta and the lower Niger, was home to some of the most centralised states of pre-colonial West Africa. Edo tradition remembers a first dynasty of Ogiso kings; the second, founded by Oranmiyan, a prince of the Yoruba holy city of Ile-Ife, made the Oba a sacred monarch. In the fifteenth century Ewuare the Great rebuilt Benin City behind deep moats and earthen ramparts, the Iya, and carried the kingdom's rule across the Edo, Yoruba and Igbo borderlands. The royal guilds of brass-casters produced the plaques and commemorative heads that covered the palace walls.
+[TAB]Further west, the Yoruba kingdom of Oyo built a cavalry empire on the edge of the savanna, and from the 1720s it forced tribute from the Fon kingdom of Dahomey. Ruled from Abomey, Dahomey seized the coastal kingdoms of Allada and Ouidah under King Agaja and grew rich and formidable on the Atlantic trade, keeping a standing army that included a regiment of women soldiers whom Europeans called the Amazons. King Ghezo threw off the overlordship of Oyo in 1823.
+[TAB]European conquest ended the independence of the region at the close of the nineteenth century. France defeated B&#233;hanzin, the last independent king of Dahomey, in 1894, and a British punitive expedition sacked Benin City in 1897 and carried off thousands of its bronzes. When the former French colony of Dahomey became independent, it took the name of the Republic of Benin in 1975, after the bight and the old kingdom.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_BERBER_DESC</Tag>

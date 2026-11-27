@@ -108,6 +108,21 @@ int CvGameAI::AI_turnsPercent(int iTurns, int iPercent)
 	return std::max(1, iTurns);
 }
 
+// MOD - START - RI - Short horizon
+// Percent of a full payback horizon still left before the game's turn limit. iHorizonTurns is in
+// normal-speed turns, scaled by the speed's victory delay. 100 when the game has no turn limit.
+int CvGameAI::AI_horizonPercent(int iHorizonTurns) const
+{
+	if (getMaxTurns() <= 0 || iHorizonTurns <= 0)
+	{
+		return 100;
+	}
+	const int iTurnsLeft = std::max(0, getMaxTurns() - getElapsedGameTurns());
+	const int iHorizon = std::max(1, iHorizonTurns * GC.getGameSpeedInfo(getGameSpeedType()).getVictoryDelayPercent() / 100);
+	return range(100 * iTurnsLeft / iHorizon, 0, 100);
+}
+// MOD - END - RI - Short horizon
+
 
 void CvGameAI::read(FDataStreamBase* pStream)
 {

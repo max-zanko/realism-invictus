@@ -119,6 +119,10 @@ public:
 	// so farms start as just the farmhouse (see SelfMod.cpp). Located by signature. Call
 	// once at XML post-load.
 	void patchLSystemCropAreaOffset();
+	// MOD - RI - Griot flag badge: the unit-flag medallion shows sequence 97 (GriotMedallion)
+	// instead of the Great General's 96 when a stack's only leaders are trained ones (see
+	// SelfMod.cpp). Call once after gDLL is valid.
+	void patchFlagLeaderBadge();
 private:
 	// Writes iCharUnits (clamped 1..127) into the EXE plot-help width push.
 	// Locates the operand once, caches its address, then re-applies idempotently.
@@ -175,6 +179,7 @@ private:
 	bool m_bAqueductSourcePatched; // MOD - RI - Aqueduct Same Area: source-picker cave installed (one-shot)
 	bool m_bLSystemPlotJitterPatched; // MOD - RI - Farm growth jitter: priority jitter operand repointed (one-shot)
 	bool m_bLSystemCropAreaOffsetPatched; // MOD - RI - Farm growth offset: crop budget cave installed (one-shot)
+	bool m_bFlagLeaderBadgePatched; // MOD - RI - Griot flag badge: leader test + badge id patched (one-shot)
 };
 
 namespace smc

@@ -397,11 +397,6 @@
 		<iDefineIntVal>25</iDefineIntVal>
 	</Define>
 	<Define>
-		<!-- 1: at game start, disable random surplus religions beyond one per default civ of the map size (never a leader's favourite; not in scenarios) -->
-		<DefineName>RELIGION_LIMIT_BY_MAP_SIZE</DefineName>
-		<iDefineIntVal>1</iDefineIntVal>
-	</Define>
-	<Define>
 		<!-- AI civic value of a holy-city civic (Theocracy) without a holy city of its religion, percent -->
 		<DefineName>RELIGION_AI_THEOCRACY_NO_HOLY_CITY_PERCENT</DefineName>
 		<iDefineIntVal>50</iDefineIntVal>
@@ -1113,6 +1108,69 @@
 		<iDefineIntVal>15</iDefineIntVal>
 	</Define>
 	<!-- MOD - END - RI - War Muster -->
+	<!-- MOD - START - RI - Peer-gated garrisons -->
+	<Define>
+		<DefineName>AI_MIN_DEFENDER_PEER_POWER_PERCENT</DefineName>
+		<!-- Cities keep more than 2 minimum defenders only while a met team with cities on the same landmass has at least this percent of our power. -->
+		<iDefineIntVal>75</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - Peer-gated garrisons -->
+	<!-- MOD - START - RI - Short horizon -->
+	<Define>
+		<DefineName>AI_BUILDING_HORIZON_TURNS</DefineName>
+		<!-- Normal-speed turns (scaled by the speed's victory delay) of remaining game over which a building pays back in full; with fewer turns left before the turn limit, building values shrink proportionally. -->
+		<iDefineIntVal>150</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>AI_BUILDING_HORIZON_MIN_PERCENT</DefineName>
+		<!-- Floor on the horizon scaling of building values, so buildings still rank against each other near the end. -->
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>AI_BUILDING_MIN_USE_TURNS</DefineName>
+		<!-- Normal-speed turns (scaled by the speed's victory delay) a building must stand before the turn limit for the AI to start it; above that, its value is scaled by the share of the remaining game it would stand. World wonders only need to finish in time. -->
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - Short horizon -->
+	<!-- MOD - START - RI - War horizon -->
+	<Define>
+		<DefineName>AI_WAR_HORIZON_TURNS</DefineName>
+		<!-- Normal-speed turns (scaled by the speed's victory delay) of remaining game over which overextension counts in full when pricing a new war: enemies we already fight and the enemy-power penalty steps in the war commitment cost. -->
+		<iDefineIntVal>150</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>AI_WAR_HORIZON_MIN_PERCENT</DefineName>
+		<!-- Floor on that weighting, so being stretched across several wars still counts near the turn limit. -->
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - War horizon -->
+	<!-- MOD - START - RI - War fatigue -->
+	<Define>
+		<DefineName>AI_WAR_FATIGUE_MEMORY_TURNS</DefineName>
+		<!-- Normal-speed turns (scaled by the speed's victory delay) over which recent war success fades: each turn it loses 1/(this) of its value. -->
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>AI_WAR_FATIGUE_WIN_SUCCESS</DefineName>
+		<!-- Recent war success a side needs to count as winning a war (a city capture is worth WAR_SUCCESS_CITY_CAPTURING). -->
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>AI_WAR_FATIGUE_WIN_RATIO</DefineName>
+		<!-- ...and it must also be at least this percent of the other side's recent success. While neither side wins, the stalemate grows. -->
+		<iDefineIntVal>200</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>AI_WAR_FATIGUE_GRACE_TURNS</DefineName>
+		<!-- Normal-speed turns of stalemate before the AI side that wants peace less starts moving toward the other side's end-war value. -->
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>AI_WAR_FATIGUE_RAMP_TURNS</DefineName>
+		<!-- Further normal-speed turns of stalemate over which that pull rises to 100 percent (the two values become equal). -->
+		<iDefineIntVal>15</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - War fatigue -->
 	<Define>
 		<DefineName>WAR_ECONOMY_KNEE</DefineName>
 		<!-- Break-even gold slider (percent) above which the AI's eagerness to declare new wars falls off sharply: spoils are scaled 100 pct up to KNEE-30, down to 80 pct at KNEE, and to 0 at 100 pct break-even. -->
@@ -1182,6 +1240,53 @@
 		<iDefineIntVal>28</iDefineIntVal>
 	</Define>
 	<!-- MOD - END - RI - Farm growth offset -->
+	<!-- MOD - START - RI - Flag stack count -->
+	<Define>
+		<DefineName>FLAG_STACK_COUNT_X</DefineName>
+		<!-- Horizontal position of the unit-count number shown on a unit flag when the stack has more than 7 units, in the medallion billboard's units (the dots span -24.5 to 25). Measured in game: the plate centre lands about 1.2 right of this point at scale 0.7 with PLATE_X -1.5, so -1.2 puts it on the centre line through the middle dot of the upper row. Read once, the first time a number is shown. -->
+		<fDefineFloatVal>1.0</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>FLAG_STACK_COUNT_Y</DefineName>
+		<!-- Vertical position of the stack-count number's origin. The engine hangs the text and its plate about 16.5 x SCALE below it, so 96.5 centres them on the dot rows (82 and 88) at scale 0.7. Read once. -->
+		<fDefineFloatVal>89.0</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>FLAG_STACK_COUNT_Z</DefineName>
+		<!-- Depth of the stack-count number toward the camera (the dots sit at 0 and 1.1), so it draws over them. Read once. -->
+		<fDefineFloatVal>3.5</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>FLAG_STACK_COUNT_SCALE</DefineName>
+		<!-- Size of the stack-count number: a scale on the billboard gamefont (map signs use 0.7 inside a 2.5-scaled plate). Read once. -->
+		<fDefineFloatVal>0.7</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>FLAG_STACK_COUNT_PLATE_WIDTH</DefineName>
+		<!-- Width factor for the background plate behind the stack-count number (the engine plate is sized to the whole text mesh, far wider than the digits). Read once. -->
+		<fDefineFloatVal>0.4</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>FLAG_STACK_COUNT_PLATE_HEIGHT</DefineName>
+		<!-- Height factor for that plate (1 = one full font line). Read once. -->
+		<fDefineFloatVal>0.75</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>FLAG_STACK_COUNT_PLATE_X</DefineName>
+		<!-- Horizontal shift of the plate (and its border) relative to the digits, to centre them on it: the engine centres the text by glyph advances, so narrow digits like 1 leave extra space on the right (negative = plate left). Read once. -->
+		<fDefineFloatVal>0.0</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>FLAG_STACK_COUNT_PLATE_Y</DefineName>
+		<!-- Vertical shift of the plate relative to the digits, to centre them on it (negative = plate lower). Read once. -->
+		<fDefineFloatVal>-3.0</fDefineFloatVal>
+	</Define>
+	<Define>
+		<DefineName>FLAG_STACK_COUNT_BORDER</DefineName>
+		<!-- Width of the secondary-colour border around the stack-count plate, in the same units as the plate (one medallion dot is about 12 across); 0 = no border. Read once. -->
+		<fDefineFloatVal>2.0</fDefineFloatVal>
+	</Define>
+	<!-- MOD - END - RI - Flag stack count -->
 	<!-- MOD - START - RI - Automate espionage weights -->
 	<Define>
 		<DefineName>ESPIONAGE_AUTOMATION_MIN_WEIGHT</DefineName>

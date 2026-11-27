@@ -24,6 +24,7 @@
 /* AI logging                                                                                   */
 /************************************************************************************************/
 #include "BetterBTSAI.h"
+
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                       END                                                  */
 /************************************************************************************************/
@@ -1149,6 +1150,30 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
 	// MOD - END - RI - War Muster
+
+	// MOD - START - RI - Griot AI
+	// Train limited leader units (e.g. the Malian Griot) when there are units for them to lead. Placed with the other
+	// bounded named-unit requests, ahead of the building short-circuit: lower down it was almost never reached.
+	if (!isBarbarian() && !kPlayer.isHuman())
+	{
+		const int iTrainedLeaderPeaceOdds = 20;
+		const int iTrainedLeaderWarOdds = 40;
+		UnitTypes eLeaderUnit = AI_bestTrainedLeaderUnit();
+		if (eLeaderUnit != NO_UNIT)
+		{
+			const bool bLeaderGated = bDanger || bFinancialTrouble || (bDefenseWar && iWarSuccessRating < 0);
+			int iOdds = (bLandWar || GET_TEAM(getTeam()).getAnyWarPlanCount(true) > 0) ? iTrainedLeaderWarOdds : iTrainedLeaderPeaceOdds;
+			int iRoll = bLeaderGated ? -1 : GC.getGameINLINE().getSorenRandNum(100, "AI Train Leader Unit");
+			if (!bLeaderGated && iRoll < iOdds)
+			{
+				if (AI_chooseUnit(eLeaderUnit, UNITAI_GENERAL))
+				{
+					return;
+				}
+			}
+		}
+	}
+	// MOD - END - RI - Griot AI
 
 	// K-Mod. Make room for a 'best project'. -1 indicates that we haven't yet calculated the best project.
 	// Well evaluate it soon if we are aiming for a space victory; otherwise we'll just leave it until the end.
@@ -4548,6 +4573,30 @@ BuildingTypes CvCityAI::AI_bestBuildingThreshold(int iFocusFlags, int iMaxTurns,
 
 		int iTurnsLeft = getProductionTurnsLeft(eLoopBuilding, 0);
 
+		// MOD - START - RI - Short horizon
+		// A building pays only while it stands before the turn limit. Value it by the share of the remaining
+		// game it would stand; one that would stand fewer than AI_BUILDING_MIN_USE_TURNS is not started.
+		// World wonders score once built, so for them finishing in time is enough.
+		if (GC.getGameINLINE().getMaxTurns() > 0)
+		{
+			const int iGameTurnsLeft = std::max(1, GC.getGameINLINE().getMaxTurns() - GC.getGameINLINE().getElapsedGameTurns());
+			const int iUseTurns = iGameTurnsLeft - iTurnsLeft;
+			if (isWorldWonderClass(eLoopClass))
+			{
+				if (iUseTurns < 0)
+					continue;
+			}
+			else
+			{
+				const int iMinUseTurns = GC.getCachedINT(GD_AI_BUILDING_MIN_USE_TURNS)
+					* GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getVictoryDelayPercent() / 100;
+				if (iUseTurns < iMinUseTurns)
+					continue;
+				iValue = iValue * iUseTurns / iGameTurnsLeft;
+			}
+		}
+		// MOD - END - RI - Short horizon
+
 		// K-Mod
 		// Block construction of limited buildings in bad places
 		// (the value check is just for efficiency. 1250 takes into account the possible +25 random boost)
@@ -7418,6 +7467,12 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 		}
 	}
 
+	// MOD - START - RI - Short horizon
+	// Building value is a per-turn yield; it only pays for the turns left before the turn limit.
+	iValue = iValue * std::max(GC.getCachedINT(GD_AI_BUILDING_HORIZON_MIN_PERCENT),
+		GC.getGameINLINE().AI_horizonPercent(GC.getCachedINT(GD_AI_BUILDING_HORIZON_TURNS))) / 100;
+	// MOD - END - RI - Short horizon
+
 	// constructionValue cache
 	if (bUseConstructionValueCache && !bConstCache)
 	{
@@ -8558,6 +8613,20 @@ int CvCityAI::AI_neededFortifications() const
 int CvCityAI::AI_minDefenders()
 {
 	int iDefenders = 2;
+	// MOD - START - RI - Revolt garrison
+	// A city whose culture belongs to another team can revolt and flip. The revolt roll succeeds
+	// with (strength - garrison) / (strength + 2 * garrison), so such cities keep the full garrison.
+	const PlayerTypes eCulturalOwner = plot()->calculateCulturalOwner();
+	const bool bRevoltRisk = eCulturalOwner != NO_PLAYER && GET_PLAYER(eCulturalOwner).getTeam() != getTeam();
+	// MOD - END - RI - Revolt garrison
+	// MOD - START - RI - Peer-gated garrisons
+	// The era and coastal increments apply only while a team of comparable power is close to us;
+	// immediate threats are handled by the danger, floating-defender and separatism checks.
+	if (!bRevoltRisk && !AI_hasNearbyPeerRival()) // RI - Revolt garrison: bRevoltRisk
+	{
+		return iDefenders;
+	}
+	// MOD - END - RI - Peer-gated garrisons
 	int iEra = GET_PLAYER(getOwnerINLINE()).getCurrentEra();
 	if (iEra > 0)
 	{
@@ -8574,6 +8643,36 @@ int CvCityAI::AI_minDefenders()
 	
 	return iDefenders;
 }
+
+// MOD - START - RI - Peer-gated garrisons
+// True if some met, non-vassal team has at least AI_MIN_DEFENDER_PEER_POWER_PERCENT of our power
+// (vassals included on both sides) and is close to us: K-Mod team closeness > 0, i.e. one of its
+// cities is within DEFAULT_PLAYER_CLOSENESS path distance of one of ours - the same test the war
+// planner uses for a reachable target.
+bool CvCityAI::AI_hasNearbyPeerRival() const
+{
+	const CvTeamAI& kOurTeam = GET_TEAM(getTeam());
+	const int iOurPower = kOurTeam.getPower(true);
+	const int iPeerPercent = GC.getCachedINT(GD_AI_MIN_DEFENDER_PEER_POWER_PERCENT);
+	for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
+	{
+		const TeamTypes eLoopTeam = (TeamTypes)iI;
+		const CvTeam& kLoopTeam = GET_TEAM(eLoopTeam);
+		if (eLoopTeam == getTeam() || !kLoopTeam.isAlive() || kLoopTeam.isMinorCiv()
+			|| !kOurTeam.isHasMet(eLoopTeam) || kLoopTeam.isVassal(getTeam()))
+		{
+			continue;
+		}
+		// power first: closeness walks our cities
+		if (100 * kLoopTeam.getPower(true) >= iPeerPercent * iOurPower
+			&& kOurTeam.AI_teamCloseness(eLoopTeam) > 0)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+// MOD - END - RI - Peer-gated garrisons
 	
 int CvCityAI::AI_neededFloatingDefenders()
 {
@@ -10807,8 +10906,52 @@ bool CvCityAI::AI_chooseUnit(UnitTypes eUnit, UnitAITypes eUnitAI)
 		pushOrder(ORDER_TRAIN, eUnit, eUnitAI); // K-Mod
 		return true;
 	}
-	return false;	
+	return false;
 }
+
+// MOD - START - RI - Griot AI
+// A trainable unit that joins another unit as its leader (production cost and a LeaderPromotion), if one is wanted:
+// none is already in production, and there are at least 4 leadable units per such leader alive or joined.
+// canTrain() enforces the class limit, which counts joined leaders too (CvPlayer::getLedUnitClassCount).
+UnitTypes CvCityAI::AI_bestTrainedLeaderUnit() const
+{
+	const int iUnitsPerLeader = 4;
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+	CvCivilizationInfo& kCiv = GC.getCivilizationInfo(getCivilizationType());
+
+	int iLeadable = kPlayer.AI_totalUnitAIs(UNITAI_ATTACK) + kPlayer.AI_totalUnitAIs(UNITAI_ATTACK_CITY) +
+		kPlayer.AI_totalUnitAIs(UNITAI_COUNTER) + kPlayer.AI_totalUnitAIs(UNITAI_CITY_DEFENSE);
+
+	for (int iClass = 0; iClass < GC.getNumUnitClassInfos(); iClass++)
+	{
+		UnitTypes eUnit = (UnitTypes)kCiv.getCivilizationUnits(iClass);
+		if (eUnit == NO_UNIT)
+		{
+			continue;
+		}
+		CvUnitInfo& kUnit = GC.getUnitInfo(eUnit);
+		if (kUnit.getProductionCost() <= 0 || kUnit.getLeaderPromotion() == NO_PROMOTION)
+		{
+			continue;
+		}
+		int iLeaders = kPlayer.getUnitClassCount((UnitClassTypes)iClass) + kPlayer.getLedUnitClassCount((UnitClassTypes)iClass);
+		if (kPlayer.getUnitClassMaking((UnitClassTypes)iClass) > 0)
+		{
+			continue;
+		}
+		if (iLeadable < iUnitsPerLeader * (iLeaders + 1))
+		{
+			continue;
+		}
+		if (!canTrain(eUnit))
+		{
+			continue;
+		}
+		return eUnit;
+	}
+	return NO_UNIT;
+}
+// MOD - END - RI - Griot AI
 
 
 bool CvCityAI::AI_chooseDefender()

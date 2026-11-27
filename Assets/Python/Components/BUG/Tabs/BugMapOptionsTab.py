@@ -58,6 +58,10 @@ class BugMapOptionsTab(BugOptionsTab.BugOptionsTab):
 		self.addCheckbox(screen, right, "MainInterface__PromotionGlowSelectedOnly")
 		# MOD - END - RI - Promotion Glow
 
+		# MOD - START - RI - Flag stack count
+		self.addCheckbox(screen, right, "MainInterface__FlagStackCount")
+		# MOD - END - RI - Flag stack count
+
 		# MOD - START - RI - advc.011b - Partial build progress in tile hover
 		self.addLabel(screen, right, "TileHover", "Tile Hover:")
 		self.addCheckbox(screen, right, "MiscHover__PartialBuilds")

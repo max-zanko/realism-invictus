@@ -970,6 +970,13 @@ bool CyGame::isReligionFounded(int /*ReligionTypes*/ eIndex)
 	return m_pGame ? m_pGame->isReligionFounded((ReligionTypes) eIndex) : false;
 }
 
+// MOD - START - RI - Scenario-Only Religions
+int CyGame::getFavoriteReligion(int /*LeaderHeadTypes*/ eLeader)
+{
+	return m_pGame ? (int)m_pGame->getFavoriteReligion((LeaderHeadTypes)eLeader) : -1;
+}
+// MOD - END - RI - Scenario-Only Religions
+
 bool CyGame::isReligionSlotTaken(int /*ReligionTypes*/ eIndex)
 {
 	return m_pGame ? m_pGame->isReligionSlotTaken((ReligionTypes) eIndex) : false;

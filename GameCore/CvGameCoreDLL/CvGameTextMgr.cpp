@@ -11683,11 +11683,15 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 	// MOD - START - RI - Slave welfare (was: BuildKillChance consume-on-completion text)
 	if (kUnit.getBuildKillChance() > 0)
 	{
-		int iDecay = GC.getCachedINT(GD_SLAVE_WELFARE_WORK_DECAY);
-		if (iDecay <= 0)
-		{
-			iDecay = 10;
-		}
+		// MOD - START - RI - Slave welfare speed scaling
+		//int iDecay = GC.getCachedINT(GD_SLAVE_WELFARE_WORK_DECAY);
+		//if (iDecay <= 0)
+		//{
+		//	iDecay = 10;
+		//}
+		// Speed-adjusted, rounded to a whole percent for display
+		int iDecay = std::max(1, (CvUnit::getSlaveWelfareDecayTimes100() + 50) / 100);
+		// MOD - END - RI - Slave welfare speed scaling
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_WELFARE_DECAY", iDecay));
 		szBuffer.append(NEWLINE);
@@ -12459,7 +12463,9 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool
 			}
 			else
 			{				
-				iRemaining = std::max(0, iMaxInstances - (ePlayer != NO_PLAYER ? GET_PLAYER(ePlayer).getUnitClassCountPlusMaking(eUnitClass) : 0)); // MOD - RI - Religion Rework
+				// MOD - START - RI - Griot: a leader that joined a unit still occupies its slot
+				iRemaining = std::max(0, iMaxInstances - (ePlayer != NO_PLAYER ? GET_PLAYER(ePlayer).getUnitClassCountPlusMaking(eUnitClass) + GET_PLAYER(ePlayer).getLedUnitClassCount(eUnitClass) : 0)); // MOD - RI - Religion Rework
+				// MOD - END - RI - Griot
 			}
 			szBuffer.append(NEWLINE);
 

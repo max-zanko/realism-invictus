@@ -2243,9 +2243,18 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 
 	CvWString szTemp;
 	szTemp.Format(SETCOLR L"%s" ENDCOLR , TEXT_COLOR("COLOR_HIGHLIGHT_TEXT"), GC.getActionInfo(widgetDataStruct.m_iData1).getHotKeyDescription().c_str());
-	szBuffer.assign(szTemp);
 
 	pHeadSelectedUnit = gDLL->getInterfaceIFace()->getHeadSelectedUnit();
+
+	// MOD - START - RI - Griot: a trained leader (e.g. the Griot) joins the unit; it does not lead it as a warlord
+	if (pHeadSelectedUnit != NULL && GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType() == MISSION_LEAD &&
+		pHeadSelectedUnit->getUnitInfo().getProductionCost() > 0 && pHeadSelectedUnit->getUnitInfo().getLeaderPromotion() != NO_PROMOTION)
+	{
+		szTemp.Format(SETCOLR L"%s" ENDCOLR , TEXT_COLOR("COLOR_HIGHLIGHT_TEXT"),
+			gDLL->getText("TXT_KEY_MISSION_LEAD_AS_UNIT", pHeadSelectedUnit->getUnitInfo().getTextKeyWide()).GetCString());
+	}
+	// MOD - END - RI - Griot
+	szBuffer.assign(szTemp);
 
 	if (pHeadSelectedUnit != NULL)
 	{

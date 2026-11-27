@@ -230,9 +230,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_HORSEMAN_BANTU</Tag>
-		<English>Horseman (Luba)</English>
+		<English>Horseman (Oyo)</English>
 		<German>
-			<Text>Luba-Reiter</Text>
+			<Text>Oyo-Reiter</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

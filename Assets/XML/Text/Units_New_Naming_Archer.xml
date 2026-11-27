@@ -138,9 +138,9 @@
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_BANTU</Tag>
-    <English>Archer (Luba)</English>
+    <English>Archer (Edo)</English>
     <German>
-      <Text>Baluba-Bogensch&#252;tze</Text>
+      <Text>Edo-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
@@ -934,9 +934,9 @@
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_BANTU</Tag>
-    <English>Longbowman (Swahili)</English>
+    <English>Longbowman (Edo)</English>
     <German>
-      <Text>Swahili-Langbogensch&#252;tze</Text>
+      <Text>Edo-Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>

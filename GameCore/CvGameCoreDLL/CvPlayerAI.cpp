@@ -35,6 +35,7 @@
 #define CIVIC_CHANGE_DELAY			(20) // was 25
 #define RELIGION_CHANGE_DELAY		(15)
 
+
 // statics
 
 CvPlayerAI* CvPlayerAI::m_aPlayers = NULL;
@@ -472,6 +473,7 @@ void CvPlayerAI::AI_doTurnPre()
 	// MOD - START - RI - Fort Assault Restraint
 	AI_updateCanAssaultForts();
 	// MOD - END - RI - Fort Assault Restraint
+
 
 	// K-Mod note: attitude cache is not refreshed here because there are still some attitude-affecting changes to come, in CvTeamAI::AI_doCounter
 	//   for efficiency, I've put AI_updateCloseBorderAttitudeCache in CvTeam::doTurn rather than here.
@@ -5677,7 +5679,7 @@ bool CvPlayerAI::AI_isUnwantedReligionTech(TechTypes eTech) const
 		return false;
 	}
 
-	ReligionTypes eFavourite = (getLeaderType() != NO_LEADER) ? (ReligionTypes)GC.getLeaderHeadInfo(getLeaderType()).getFavoriteReligion() : NO_RELIGION;
+	ReligionTypes eFavourite = (getLeaderType() != NO_LEADER) ? (ReligionTypes)GC.getGameINLINE().getFavoriteReligion(getLeaderType()) : NO_RELIGION; // MOD - RI - Scenario-Only Religions
 
 	// With Pick Religion, any religion tech can found our favourite while it is still unfounded.
 	if (GC.getGameINLINE().isOption(GAMEOPTION_PICK_RELIGION) && eFavourite != NO_RELIGION && !GC.getGameINLINE().isReligionFounded(eFavourite))
@@ -5707,7 +5709,7 @@ bool CvPlayerAI::AI_isUnwantedReligionTech(TechTypes eTech) const
 // they founded another before - while its founding Zeal lasts.
 ReligionTypes CvPlayerAI::AI_getFoundingFavourite() const
 {
-	ReligionTypes eFavourite = (getLeaderType() != NO_LEADER) ? (ReligionTypes)GC.getLeaderHeadInfo(getLeaderType()).getFavoriteReligion() : NO_RELIGION;
+	ReligionTypes eFavourite = (getLeaderType() != NO_LEADER) ? (ReligionTypes)GC.getGameINLINE().getFavoriteReligion(getLeaderType()) : NO_RELIGION; // MOD - RI - Scenario-Only Religions
 	if (eFavourite == NO_RELIGION)
 	{
 		return NO_RELIGION;
@@ -5728,7 +5730,7 @@ bool CvPlayerAI::AI_isAwaitingFavouriteReligion() const
 	{
 		return false;
 	}
-	ReligionTypes eFavourite = (ReligionTypes)GC.getLeaderHeadInfo(getLeaderType()).getFavoriteReligion();
+	ReligionTypes eFavourite = (ReligionTypes)GC.getGameINLINE().getFavoriteReligion(getLeaderType()); // MOD - RI - Scenario-Only Religions
 	return (eFavourite != NO_RELIGION && !GC.getGameINLINE().isReligionSlotTaken(eFavourite));
 }
 
@@ -5739,7 +5741,7 @@ bool CvPlayerAI::AI_isFavouriteReligionWithinReach() const
 	{
 		return false;
 	}
-	TechTypes eTech = (TechTypes)GC.getReligionInfo((ReligionTypes)GC.getLeaderHeadInfo(getLeaderType()).getFavoriteReligion()).getTechPrereq();
+	TechTypes eTech = (TechTypes)GC.getReligionInfo((ReligionTypes)GC.getGameINLINE().getFavoriteReligion(getLeaderType())).getTechPrereq(); // MOD - RI - Scenario-Only Religions
 	return (eTech != NO_TECH && (GET_TEAM(getTeam()).isHasTech(eTech) || canResearch(eTech)));
 }
 // MOD - END - RI - Religion Rework
@@ -7337,7 +7339,7 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bFreeTech, b
 
 						if (!GC.getGame().isOption(GAMEOPTION_PICK_RELIGION))
 						{
-							ReligionTypes eFavorite = (ReligionTypes)GC.getLeaderHeadInfo(getLeaderType()).getFavoriteReligion();
+							ReligionTypes eFavorite = (ReligionTypes)GC.getGameINLINE().getFavoriteReligion(getLeaderType()); // MOD - RI - Scenario-Only Religions
 							if (eFavorite != NO_RELIGION)
 							{
 								if (iJ == eFavorite)
@@ -8922,6 +8924,7 @@ void CvPlayerAI::AI_chooseResearch()
 			pushResearch(eBestTech);
 		}
 	}
+
 } // chooseResearch
 
 // Compute the number of techs accelerated by open borders
@@ -9822,9 +9825,9 @@ int CvPlayerAI::AI_getFavoriteReligionAttitude(PlayerTypes ePlayer) const
 
 	iAttitude = 0;
 
-	if (GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteReligion() != NO_RELIGION)
+	if (GC.getGameINLINE().getFavoriteReligion(getPersonalityType()) != NO_RELIGION) // MOD - RI - Scenario-Only Religions
 	{
-		if (getStateReligion() == ((ReligionTypes)(GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteReligion())) && GET_PLAYER(ePlayer).getStateReligion() == ((ReligionTypes)(GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteReligion())))
+		if (getStateReligion() == ((ReligionTypes)(GC.getGameINLINE().getFavoriteReligion(getPersonalityType()))) && GET_PLAYER(ePlayer).getStateReligion() == ((ReligionTypes)(GC.getGameINLINE().getFavoriteReligion(getPersonalityType())))) // MOD - RI - Scenario-Only Religions
 		{
 			iAttitude += GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteReligionAttitudeChange();
 
@@ -14475,9 +14478,9 @@ DenialTypes CvPlayerAI::AI_religionTrade(ReligionTypes eReligion, PlayerTypes eP
 	}
 
 	// MOD - START - Favorite Religion
-	if (GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteReligion() != NO_RELIGION)
+	if (GC.getGameINLINE().getFavoriteReligion(getPersonalityType()) != NO_RELIGION) // MOD - RI - Scenario-Only Religions
 	{
-		if (getStateReligion() == ((ReligionTypes)(GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteReligion())))
+		if (getStateReligion() == ((ReligionTypes)(GC.getGameINLINE().getFavoriteReligion(getPersonalityType())))) // MOD - RI - Scenario-Only Religions
 		{
 			return DENIAL_FAVORITE_RELIGION;
 		}
@@ -15598,7 +15601,7 @@ int CvPlayerAI::AI_unitValue(UnitTypes eUnit, UnitAITypes eUnitAI, CvArea* pArea
 			{
 				iValue += 150;
 			}
-			if (getStateReligion() == GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteReligion())
+			if (getStateReligion() == GC.getGameINLINE().getFavoriteReligion(getPersonalityType())) // MOD - RI - Scenario-Only Religions
 			{
 				iValue *= 3;
 			}
@@ -16262,7 +16265,7 @@ int CvPlayerAI::AI_neededInquisitors(CvArea* pArea, ReligionTypes eReligion) con
 	if (iTargets > 0)
 	{
 		iCount = (iTargets + 1) / 2;
-		if (eReligion == GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteReligion())
+		if (eReligion == GC.getGameINLINE().getFavoriteReligion(getPersonalityType())) // MOD - RI - Scenario-Only Religions
 		{
 			iCount++;
 		}
@@ -19694,7 +19697,7 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 				{
 					iValue -= 3 * std::max(0, iCities + iBestReligionCities - iTotalReligonCount);
 				}
-				else if (eBestReligion == GC.getLeaderHeadInfo(getLeaderType()).getFavoriteReligion() ||
+				else if (eBestReligion == GC.getGameINLINE().getFavoriteReligion(getLeaderType()) || // MOD - RI - Scenario-Only Religions
 					(hasHolyCity(eBestReligion) && countHolyCities() == 1))
 				{
 					iValue += iCities * 2; // protection vs espionage? depriving foreign civs of religion revenue?
@@ -20620,7 +20623,7 @@ ReligionTypes CvPlayerAI::AI_bestReligion() const
 	int iBestValue = 0;
 	ReligionTypes eBestReligion = NO_RELIGION;
 
-	ReligionTypes eFavorite = (ReligionTypes)GC.getLeaderHeadInfo(getLeaderType()).getFavoriteReligion();
+	ReligionTypes eFavorite = (ReligionTypes)GC.getGameINLINE().getFavoriteReligion(getLeaderType()); // MOD - RI - Scenario-Only Religions
 
 	for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
 	{
@@ -21863,10 +21866,10 @@ void CvPlayerAI::AI_doCounter()
 					}
 
 					// MOD - START - Favorite Religion
-					if (GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteReligion() != NO_RELIGION)
+					if (GC.getGameINLINE().getFavoriteReligion(getPersonalityType()) != NO_RELIGION) // MOD - RI - Scenario-Only Religions
 					{
-						if (getStateReligion() == ((ReligionTypes)(GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteReligion())) &&
-							  GET_PLAYER((PlayerTypes)iI).getStateReligion() == ((ReligionTypes)(GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteReligion())))
+						if (getStateReligion() == ((ReligionTypes)(GC.getGameINLINE().getFavoriteReligion(getPersonalityType()))) && // MOD - RI - Scenario-Only Religions
+							  GET_PLAYER((PlayerTypes)iI).getStateReligion() == ((ReligionTypes)(GC.getGameINLINE().getFavoriteReligion(getPersonalityType())))) // MOD - RI - Scenario-Only Religions
 						{
 							AI_changeFavoriteReligionCounter(((PlayerTypes)iI), 1);
 						}
@@ -23415,7 +23418,7 @@ void CvPlayerAI::AI_doDiplo()
 										}
 
 										// MOD - START - Favorite Religion
-										eFavoriteReligion = ((ReligionTypes)(GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteReligion()));
+										eFavoriteReligion = ((ReligionTypes)(GC.getGameINLINE().getFavoriteReligion(getPersonalityType()))); // MOD - RI - Scenario-Only Religions
 
 										if (eFavoriteReligion != NO_RELIGION)
 										{
@@ -25344,6 +25347,13 @@ int CvPlayerAI::AI_eventValue(EventTypes eEvent, const EventTriggeredData& kTrig
 			{
 				if (kTeam.AI_refuseWar(eOtherTeam))
 					return INT_MIN/100; // Note: the divide by 100 is just to avoid an overflow later on.
+				// MOD - START - RI - Event war reach
+				// The event makes them declare on us, so the war skips the planner's reachability checks and
+				// AI_startWarVal(ATTACKED) can price spoils we can never take. A war on a team we cannot reach
+				// by land is never fought and never ends; if we want it, the war planner can still start it.
+				if (!kTeam.AI_isLandTarget(eOtherTeam))
+					return INT_MIN/100;
+				// MOD - END - RI - Event war reach
 			}
 			// K-Mod end
 
@@ -31955,7 +31965,7 @@ int CvPlayerAI::AI_disbandValue(const CvUnit* pUnit, bool bMilitaryOnly) const
 
 ReligionTypes CvPlayerAI::AI_chooseReligion()
 {
-	ReligionTypes eFavorite = (ReligionTypes)GC.getLeaderHeadInfo(getLeaderType()).getFavoriteReligion();
+	ReligionTypes eFavorite = (ReligionTypes)GC.getGameINLINE().getFavoriteReligion(getLeaderType()); // MOD - RI - Scenario-Only Religions
 	if (NO_RELIGION != eFavorite && !GC.getGameINLINE().isReligionFounded(eFavorite))
 	{
 		return eFavorite;

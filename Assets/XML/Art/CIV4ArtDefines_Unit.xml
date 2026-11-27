@@ -1416,9 +1416,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Bantu/bantu archer/nubian_archer_final.nif</NIF>
+			<NIF>Art/Units/Unique/Benin/LA_Archer_Benin/nubian_archer_final.nif</NIF>
 			<KFM>Art/Units/Archer_Egyptian/Archer_Egyptian.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Bantu/bantu archer/nubian_archer_final_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Benin/LA_Archer_Benin/nubian_archer_final_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -3600,9 +3600,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Bantu/bantu longbowman/nubianlongbowman.nif</NIF>
+			<NIF>Art/Units/Unique/Benin/LA_Longbow_Benin/nubianlongbowman.nif</NIF>
 			<KFM>Art/Units/Longbowman/Longbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Bantu/bantu longbowman/nubianlongbowman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Benin/LA_Longbow_Benin/nubianlongbowman_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -6480,9 +6480,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Bantu/Bantu skirmisher/african_spearman.nif</NIF>
+			<NIF>Art/Units/Unique/Benin/LA_Skirmish_Benin/african_spearman.nif</NIF>
 			<KFM>Art/Units/Unique/Mali/Skirmisher/MaliSkirmisher.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Bantu/Bantu skirmisher/african_spearman.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Benin/LA_Skirmish_Benin/african_spearman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -14496,9 +14496,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Bantu/bantu spearman/nubianspearmanfinal.nif</NIF>
+			<NIF>Art/Units/Unique/Benin/LA_Spear_Benin/nubianspearmanfinal.nif</NIF>
 			<KFM>Art/Units/Unique/Greek/Phalanx/GreekPhalanx.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Bantu/bantu spearman/nubianspearmanfinal_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Benin/LA_Spear_Benin/nubianspearmanfinal_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -16512,9 +16512,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/bantu/bantu axeman/nubianaxemannew.nif</NIF>
+			<NIF>Art/Units/Unique/Benin/LA_Axe_Benin/nubianaxemannew.nif</NIF>
 			<KFM>Art/Units/Unique_NativeAmerica_DogSoldier/DogSoldier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/bantu/bantu axeman/nubianaxemannew.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Benin/LA_Axe_Benin/nubianaxemannew.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -22824,9 +22824,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Bantu/bantu pikeman/nubianpikemanfinal.nif</NIF>
+			<NIF>Art/Units/Unique/Benin/LA_Pike_Benin/nubianpikemanfinal.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Bantu/bantu pikeman/nubianpikemanfinal.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Benin/LA_Pike_Benin/nubianpikemanfinal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -25080,9 +25080,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Bantu/bantu maceman/nubianheavyfootmanfinal.nif</NIF>
+			<NIF>Art/Units/Unique/Benin/LA_Mace_Benin/nubianheavyfootmanfinal.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Bantu/bantu maceman/nubianheavyfootmanfinal.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Benin/LA_Mace_Benin/nubianheavyfootmanfinal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -26211,6 +26211,30 @@
 			<NIF>Art/Units/Unique/Mali/footknight_mali/knightstemplar.nif</NIF>
 			<KFM>Art/Units/Unique_NativeAmerica_DogSoldier/DogSoldier.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Mali/footknight_mali/knightstemplar.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_FOOT_KNIGHT_BENIN</Type>
+			<Button>Art/Interface/Buttons/Units/foot_knight_ethiopia.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Benin/LA_FootKnight_Benin/HeavySwordsman.nif</NIF>
+			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Benin/LA_FootKnight_Benin/HeavySwordsman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -28635,9 +28659,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Bantu/bantu chariot/nubianchariot.nif</NIF>
+			<NIF>Art/Units/Unique/Benin/LC_Chariot_Benin/nubianchariot.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Bantu/bantu chariot/nubianchariot_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Benin/LC_Chariot_Benin/nubianchariot_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -30503,9 +30527,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Bantu/bantu horse companion/nubianhorsemancavalrynativearmor.nif</NIF>
+			<NIF>Art/Units/Unique/Benin/LC_Companion_Benin/nubianhorsemancavalrynativearmor.nif</NIF>
 			<KFM>Art/Units/Charlemagne_MountedInfantry/MountedInfantry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Bantu/bantu horse companion/nubianhorsemancavalrynativearmor.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Benin/LC_Companion_Benin/nubianhorsemancavalrynativearmor.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -32441,6 +32465,30 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_KNIGHT_BENIN</Type>
+			<Button>Art/Interface/Buttons/Units/knight_africa.dds</Button>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Benin/LC_Knight_Benin/NubianHvyCavalry.nif</NIF>
+			<KFM>Art/Units/Charlemagne_HeavyCavalry/HeavyCavalry.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Benin/LC_Knight_Benin/NubianHvyCavalry.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
+				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIQUE_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_KNIGHT_MAYA</Type>
 			<Button>Art/Interface/Buttons/Units/Knight_maya.dds</Button>
 			<fScale>0.42</fScale>
@@ -34361,6 +34409,30 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_CUIRASSIER_BENIN_EARLY</Type>
+			<Button>Art/Interface/Buttons/Units/cuirassier_ethiopia.dds</Button>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Benin/LC_Cuiras_Early_Benin/cuirassier.nif</NIF>
+			<KFM>Art/Units/Unique/Animations/Cuirassier/Cuirassier.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Benin/LC_Cuiras_Early_Benin/cuirassier.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_CUIRASSIER_MAYA_EARLY</Type>
 			<Button>Art/Interface/Buttons/Units/cuirassier_default.dds</Button>
 			<fScale>0.42</fScale>
@@ -34938,7 +35010,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_CAVALRY_AFRICAN</Type>
-			<Button>Art/Interface/Buttons/Units/cavalry.dds</Button>
+			<Button>Art/Interface/Buttons/Units/cavalry_african.dds</Button>
 			<fScale>0.42</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -56767,9 +56839,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Bantu/bantu Horseman_v1/NubianHorseman.nif</NIF>
+			<NIF>Art/Units/Unique/Benin/LC_Horseman_Benin_V1/NubianHorseman.nif</NIF>
 			<KFM>Art/Units/Charlemagne_MountedInfantry/MountedInfantry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Bantu/bantu Horseman_v1/NubianHorseman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Benin/LC_Horseman_Benin_V1/NubianHorseman_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -56791,9 +56863,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Bantu/bantu horseman_v2/NubianHorseman.nif</NIF>
+			<NIF>Art/Units/Unique/Benin/LC_Horseman_Benin_V2/NubianHorseman.nif</NIF>
 			<KFM>Art/Units/Charlemagne_MountedInfantry/MountedInfantry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Bantu/bantu horseman_v2/NubianHorseman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Benin/LC_Horseman_Benin_V2/NubianHorseman_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -57895,9 +57967,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Bantu/Bantu_pistolier/africanearlycavalry.nif</NIF>
+			<NIF>Art/Units/Unique/Benin/LC_Pistolier_Benin/africanearlycavalry.nif</NIF>
 			<KFM>Art/Units/Unique/Russia/Cossack/RussianCossack.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Bantu/Bantu_pistolier/africanearlycavalry_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Benin/LC_Pistolier_Benin/africanearlycavalry_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
@@ -89432,30 +89504,6 @@
 			<ActionSound>AS3D_UN_OCEAN_END1</ActionSound>
 		</UnitArtInfo>
 		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_BANTU_UNIQUE_ARCHER</Type>
-			<Button>Art/Interface/Buttons/Units/NU_bantu_archer.dds</Button>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Bantu/Massai_warrior/Zulu_Impi.nif</NIF>
-			<KFM>Art/Units/Zulu_Impi/Zulu_Impi.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Bantu/Massai_warrior/Zulu_Impi_fx.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_CHEROKEE_RAIDERS</Type>
 			<Button>Art/Interface/Buttons/Units/NU_apache_braves.dds</Button>
 			<fScale>0.44</fScale>
@@ -90449,6 +90497,30 @@
 			<NIF>Art/Units/Unique/Mali/mali_musketman/africanmusketman1.nif</NIF>
 			<KFM>Art/Units/Musketman/Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Mali/mali_musketman/africanmusketman1.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.05</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_MUSKETMAN_BENIN</Type>
+			<Button>Art/Interface/Buttons/Units/musketman_africa.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Benin/LI_Musket_Benin/Musketman.nif</NIF>
+			<KFM>Art/Units/Musketman/Musketman.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Benin/LI_Musket_Benin/Musketman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -110186,6 +110258,30 @@
 			<NIF>Art/Units/Unique/Artstyle_African/LN_Gen_Mod_Africa/Warlord_Modern.nif</NIF>
 			<KFM>Art/Units/Warlord_Modern/Warlord_Modern.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Artstyle_African/LN_Gen_Mod_Africa/Warlord_Modern_FX.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>Bip01 Pelvis</ShadowAttachNode>
+				<fShadowScale>0.9</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_MALI_GRIOT</Type>
+			<Button>Art/Interface/Buttons/units/NU_Mali_Griot.dds</Button>
+			<fScale>0.5</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Mali/NU_Griot/Warlord_Modern.nif</NIF>
+			<KFM>Art/Units/Warlord_Modern/Warlord_Modern.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Mali/NU_Griot/Warlord_Modern.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>Bip01 Pelvis</ShadowAttachNode>

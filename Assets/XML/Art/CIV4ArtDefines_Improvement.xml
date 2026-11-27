@@ -146,7 +146,7 @@
 			<bExtraAnimations>1</bExtraAnimations>
 			<fScale>0.8</fScale>
 			<fInterfaceScale>3.0</fInterfaceScale>
-			<NIF>Art/Structures/Improvements/Farm_slave_rome/slave_farm.nif</NIF>
+			<NIF>Art/Structures/Improvements/Farm_slave_rome/slave_farm_pedia.nif</NIF>
 			<KFM>Art/Structures/Improvements/Farm/an_eu_farm01.kfm</KFM>
 			<Button>Art/Interface/Buttons/Builds/Roman_latifundia.dds</Button>
 		</ImprovementArtInfo>
@@ -281,7 +281,7 @@
 			<bExtraAnimations>0</bExtraAnimations>
 			<fScale>0.8</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
-			<NIF>Art/Structures/Improvements/Salt_pit/Saltpit.nif</NIF>
+			<NIF>Art/Structures/Improvements/Salt_pit/Saltpit_pedia.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Builds/salt.dds</Button>
 		</ImprovementArtInfo>
@@ -803,7 +803,7 @@
 			<bExtraAnimations>0</bExtraAnimations>
 			<fScale>1.0</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
-			<NIF>Art/Structures/Improvements/Hungary_Horse/pasture.nif</NIF>
+			<NIF>Art/Structures/Improvements/Hungary_Horse/pasture_pedia.nif</NIF>
 			<KFM>Art/Structures/Improvements/Pasture/Pasture.kfm</KFM>
 			<Button>Art/Interface/Buttons/Builds/Hungary_horse.dds</Button>
 		</ImprovementArtInfo>

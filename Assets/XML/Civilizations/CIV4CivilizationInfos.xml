@@ -15341,6 +15341,11 @@
 					<MinEraType>ERA_ANCIENT</MinEraType>
 					<iWeight>100</iWeight>
 				</DerivativeCiv>
+				<DerivativeCiv>
+					<CivilizationType>CIVILIZATION_BENIN</CivilizationType>
+					<MinEraType>ERA_ANCIENT</MinEraType>
+					<iWeight>200</iWeight>
+				</DerivativeCiv>
 			</DerivativeCivs>
 			<CivilizationSelectionSound>AS3D_ZULU_SELECT</CivilizationSelectionSound>
 			<CivilizationActionSound>AS3D_ZULU_ORDER</CivilizationActionSound>
@@ -18649,8 +18654,8 @@
 					<UnitType>UNIT_RIFLEMAN_MALI</UnitType>
 				</Unit>
 				<Unit>
-					<UnitClassType>UNITCLASS_MALI_ONLY_2</UnitClassType>
-					<UnitType>UNIT_MALI_AMAZON_DAHOMEY</UnitType>
+					<UnitClassType>UNITCLASS_MALI_ONLY_3</UnitClassType>
+					<UnitType>UNIT_MALI_GRIOT</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_GRENADIER</UnitClassType>
@@ -18810,6 +18815,11 @@
 					<CivilizationType>CIVILIZATION_NUBIA</CivilizationType>
 					<MinEraType>ERA_ANCIENT</MinEraType>
 					<iWeight>100</iWeight>
+				</DerivativeCiv>
+				<DerivativeCiv>
+					<CivilizationType>CIVILIZATION_BENIN</CivilizationType>
+					<MinEraType>ERA_ANCIENT</MinEraType>
+					<iWeight>200</iWeight>
 				</DerivativeCiv>
 			</DerivativeCivs>
 			<CivilizationSelectionSound>AS3D_MALI_SELECT</CivilizationSelectionSound>

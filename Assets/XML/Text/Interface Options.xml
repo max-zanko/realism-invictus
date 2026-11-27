@@ -338,9 +338,9 @@
 	<!-- ============ Advanced Scoreboard Options ============ -->
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_SCORES__SHOWMINOR_TEXT</Tag>
-		<English>Show Minors and Hunter-Gatherers</English>
-		<French>Show Minors and Hunter-Gatherers</French>
-		<German>Unbedeutende Zivilisationen und J&#228;ger und Sammler</German>
+		<English>Show Hunter-Gatherers</English>
+		<French>Show Hunter-Gatherers</French>
+		<German>J&#228;ger und Sammler</German>
 		<Italian>Mostra Civilt&#224; Minori</Italian>
 		<Spanish>Mostrar Civilizaciones Menores</Spanish>
 	</TEXT>
@@ -3166,6 +3166,18 @@
 		<English>When checked, the glow marking a unit that can be promoted is only shown while that unit is selected. Takes effect when this screen is closed.</English>
 	</TEXT>
 	<!-- MOD - END - RI - Promotion Glow -->
+	<!-- MOD - START - RI - Flag stack count -->
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__FLAGSTACKCOUNT_TEXT</Tag>
+		<English>Show stack size on unit flags</English>
+		<German>Stapelgr&#246;&#223;e auf Einheitenflaggen anzeigen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__FLAGSTACKCOUNT_HOVER</Tag>
+		<English>When checked, a unit flag over a stack of more than 7 units shows the number of units, since the flag's dots stop at 7.</English>
+		<German>Wenn diese Option aktiviert ist, zeigt die Flagge eines Stapels mit mehr als 7 Einheiten deren Anzahl an, da die Punkte der Flagge bei 7 enden.</German>
+	</TEXT>
+	<!-- MOD - END - RI - Flag stack count -->
 	<!-- ============ BUG Options Screen ============ -->
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_TITLE</Tag>

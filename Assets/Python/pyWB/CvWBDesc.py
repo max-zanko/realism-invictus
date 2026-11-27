@@ -1138,6 +1138,7 @@ class CvCityDesc:
 		self.artStyle = None	# MOD - RI - WB City Art Style
 	## Platy Builder ##
 		self.szScriptData = ""
+		self.szVariety = ""	# MOD - RI - City Variety Record
 		self.lCulture = []
 		self.iDamage = 0
 		self.iOccupation = 0
@@ -1196,6 +1197,12 @@ class CvCityDesc:
 
 		if city.getScriptData():
 			f.write("\t\tScriptData=%s\n" %city.getScriptData())
+		# MOD - START - RI - City Variety Record
+		import DynamicCityNaming
+		sVariety = DynamicCityNaming.getCityVarietyForSave(city.getName())
+		if sVariety:
+			f.write("\t\tCityVariety=%s\n" %(sVariety,))
+		# MOD - END - RI - City Variety Record
 
 		# Player culture
 		for iPlayerLoop in range(gc.getMAX_PLAYERS()):
@@ -1333,6 +1340,13 @@ class CvCityDesc:
 				self.szScriptData = v
 				continue
 
+			# MOD - START - RI - City Variety Record
+			v=parser.findTokenValue(toks, "CityVariety")
+			if v!=-1:
+				self.szVariety = v
+				continue
+			# MOD - END - RI - City Variety Record
+
 		## Platy Builder ##
 			for iPlayerLoop in xrange(gc.getMAX_PLAYERS()):
 				szCityTag = ("Player%dCulture" %(iPlayerLoop))
@@ -1463,6 +1477,11 @@ class CvCityDesc:
 
 		if self.szScriptData:
 			self.city.setScriptData(self.szScriptData)
+		# MOD - START - RI - City Variety Record
+		if self.szVariety:
+			import DynamicCityNaming
+			DynamicCityNaming.setScenarioCityVariety(self.city.getX(), self.city.getY(), self.szVariety)
+		# MOD - END - RI - City Variety Record
 	## Platy Builder ##
 		if self.iDamage > 0:
 			self.city.changeDefenseDamage(self.iDamage)

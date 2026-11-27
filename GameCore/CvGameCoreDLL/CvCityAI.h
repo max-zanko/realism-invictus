@@ -88,6 +88,9 @@ public:
 	int AI_neededFortifications() const;
 	// MOD - END - Fortification Units
 	int AI_minDefenders();
+	// MOD - START - RI - Peer-gated garrisons
+	bool AI_hasNearbyPeerRival() const;
+	// MOD - END - RI - Peer-gated garrisons
 	int AI_neededFloatingDefenders();
 	void AI_updateNeededFloatingDefenders();
 
@@ -259,7 +262,8 @@ protected:
 
 	bool AI_chooseUnit(UnitAITypes eUnitAI = NO_UNITAI, int iOdds = -1, bool bIgnoreCombatInferiority = false); // bbai added iOdds
 	bool AI_chooseUnit(UnitTypes eUnit, UnitAITypes eUnitAI);
-	
+	UnitTypes AI_bestTrainedLeaderUnit() const; // MOD - RI - Griot AI
+
 	bool AI_chooseDefender();
 	bool AI_chooseLeastRepresentedUnit(UnitTypeWeightArray &allowedTypes, int iOdds = -1); // bbai added iOdds
 	bool AI_chooseBuilding(int iFocusFlags = 0, int iMaxTurns = MAX_INT, int iMinThreshold = 0, int iOdds = -1); // bbai added iOdds.

@@ -1316,6 +1316,45 @@
 					</UnitMeshGroup>
 				</StyleUnit>
 				<!-- MOD - END - RI - Barbarian Regional Art Styles -->
+				<!-- MOD - START - RI - Benin Civilization: African art for default units -->
+				<StyleUnit>
+					<UnitType>UNIT_LATE_SWORDSMAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_LATE_SWORDSMAN_MALI</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_RIFLEMAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_RIFLEMAN_MALI</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_HORSE_ARCHER</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_ARCHER_MALI</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_IMPROVED_HORSE_ARCHER</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_IMPROVED_HORSE_ARCHER_MALI</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_LIGHT_INFANTRY</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_MALI</EarlyArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_MALI</IndustrialArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_CANNON</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_CANNON_MALI</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<!-- MOD - END - RI - Benin Civilization: African art for default units -->
 			</StyleUnits>
 		</UnitArtStyleTypeInfo>
 		<UnitArtStyleTypeInfo>

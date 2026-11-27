@@ -164,7 +164,7 @@ class CvDawnOfMan:
 		#		screen.attachImageButton( "HeaderText3", "", gc.getTechInfo(iTech).getButton(), GenericButtonSizes.BUTTON_SIZE_CUSTOM, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, iTech, 1, False )
 
 		rel_ofset = 0
-		iReligion = gc.getLeaderHeadInfo(self.player.getLeaderType()).getFavoriteReligion()
+		iReligion = gc.getGame().getFavoriteReligion(self.player.getLeaderType()) # MOD - RI - Scenario-Only Religions
 		if (-1 != iReligion):
 			szReligionText = u"<link=literal>" + gc.getReligionInfo(iReligion).getDescription() + u"</link>"
 			screen.addMultilineText( "Religion Text", localText.getText("TXT_KEY_PEDIA_FAV_RELIGION", ()) + ": " + szReligionText, self.X_STATS_TEXT, self.Y_STATS_TEXT+20, self.W_STATS_TEXT, self.H_STATS_TEXT, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)

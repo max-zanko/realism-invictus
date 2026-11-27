@@ -38,7 +38,7 @@ public:
 
 	DllExport void initDiplomacy();
 	void initFreeState();
-	void limitReligionsToMapSize(); // MOD - RI - Religion Rework
+	void limitReligionsToCivCount(); // MOD - RI - Religion Rework
 	DllExport void initFreeUnits();
 
 	void initIsthmus();
@@ -471,6 +471,7 @@ public:
 
 	int getReligionGameTurnFounded(ReligionTypes eIndex) const; // Exposed to Python
 	bool isReligionFounded(ReligionTypes eIndex) const; // Exposed to Python
+	ReligionTypes getFavoriteReligion(LeaderHeadTypes eLeader) const; // Exposed to Python; MOD - RI - Scenario-Only Religions
 	void makeReligionFounded(ReligionTypes eIndex, PlayerTypes ePlayer);
 
 	bool isReligionSlotTaken(ReligionTypes eReligion) const; // Exposed to Python

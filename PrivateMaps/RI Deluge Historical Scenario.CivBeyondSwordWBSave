@@ -6983,7 +6983,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=0,y=37
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginUnit
@@ -7131,7 +7131,7 @@ BeginPlot
 	x=0,y=46
 	RiverNSDirection=0
 	isWOfRiver
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -7334,7 +7334,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=0,y=63
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -7438,7 +7438,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=1,y=1
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -7908,7 +7908,7 @@ BeginPlot
 	x=1,y=43
 	RiverNSDirection=0
 	isWOfRiver
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -7932,7 +7932,7 @@ BeginPlot
 		BuildingType=BUILDING_WALLS
 		BuildingType=BUILDING_BARONY
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_ARSENAL_ROME
+		BuildingType=BUILDING_ARSENAL
 		BuildingType=BUILDING_STABLE
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
@@ -8108,7 +8108,7 @@ BeginPlot
 	isNOfRiver
 	RiverWEDirection=3
 	isWOfRiver
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -8447,7 +8447,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=2,y=21
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -8638,7 +8638,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=2,y=26
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -8724,7 +8724,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=2,y=29
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -8794,7 +8794,6 @@ BeginPlot
 		BuildingType=BUILDING_CASTLE
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_ARSENAL
-		BuildingType=BUILDING_ARSENAL_ROME
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
@@ -8961,7 +8960,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=2,y=40
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -9123,7 +9122,7 @@ BeginPlot
 	x=2,y=50
 	RiverNSDirection=2
 	isWOfRiver
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -9425,7 +9424,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=3,y=7
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 	BeginUnit
@@ -9476,7 +9475,6 @@ BeginPlot
 		BuildingType=BUILDING_ARCHERY_RANGE
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_ARSENAL
-		BuildingType=BUILDING_ARSENAL_ROME
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
@@ -9547,11 +9545,11 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=3,y=12
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginUnit
-		UnitType=UNIT_BOMBARD, UnitOwner=9, (Juan Jose de Austria)
+		UnitType=UNIT_BOMBARD_SPAIN, UnitOwner=9, (Juan Jose de Austria)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT2
 		PromotionType=PROMOTION_AID_RANGED3
@@ -9593,7 +9591,7 @@ BeginPlot
 		CityPopulation=7
 		BuildingType=BUILDING_WALLS
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_ARSENAL_ROME
+		BuildingType=BUILDING_ARSENAL
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
@@ -9956,7 +9954,7 @@ BeginPlot
 	x=3,y=36
 	RiverNSDirection=0
 	isWOfRiver
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -9980,7 +9978,7 @@ BeginPlot
 		CityPopulation=7
 		BuildingType=BUILDING_BARONY
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_ARSENAL_ROME
+		BuildingType=BUILDING_ARSENAL
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
@@ -10148,7 +10146,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=3,y=47
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -10277,7 +10275,7 @@ BeginPlot
 	x=3,y=54
 	isNOfRiver
 	RiverWEDirection=1
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -10293,7 +10291,7 @@ BeginPlot
 		CityName=Aalborg
 		CityPopulation=6
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_ARSENAL_ROME
+		BuildingType=BUILDING_ARSENAL
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
@@ -10423,7 +10421,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=3,y=66
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -11306,11 +11304,11 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=5,y=18
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginUnit
-		UnitType=UNIT_BOMBARD, UnitOwner=9, (Juan Jose de Austria)
+		UnitType=UNIT_BOMBARD_SPAIN, UnitOwner=9, (Juan Jose de Austria)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT2
 		PromotionType=PROMOTION_AID_RANGED3
@@ -11354,7 +11352,6 @@ BeginPlot
 		BuildingType=BUILDING_CASTLE
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_ARSENAL
-		BuildingType=BUILDING_ARSENAL_ROME
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
@@ -11424,7 +11421,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=5,y=21
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -11865,7 +11862,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=5,y=51
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginUnit
@@ -11910,7 +11907,7 @@ BeginPlot
 		CityPopulation=8
 		BuildingType=BUILDING_WALLS
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_ARSENAL_ROME
+		BuildingType=BUILDING_ARSENAL
 		BuildingType=BUILDING_STABLE
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
@@ -12027,7 +12024,7 @@ BeginPlot
 	x=5,y=60
 	RiverNSDirection=2
 	isWOfRiver
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -12098,7 +12095,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=5,y=63
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	BeginUnit
@@ -12277,7 +12274,7 @@ BeginPlot
 	x=6,y=13
 	isNOfRiver
 	RiverWEDirection=3
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginUnit
@@ -12601,7 +12598,7 @@ BeginPlot
 	x=6,y=40
 	RiverNSDirection=0
 	isWOfRiver
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginUnit
@@ -12626,7 +12623,6 @@ BeginPlot
 		BuildingType=BUILDING_BARONY
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_ARSENAL
-		BuildingType=BUILDING_ARSENAL_ROME
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
@@ -12708,7 +12704,7 @@ EndPlot
 BeginPlot
 	x=6,y=44
 	StartingPlot
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -12745,7 +12741,6 @@ BeginPlot
 		BuildingType=BUILDING_BARONY
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_ARSENAL
-		BuildingType=BUILDING_ARSENAL_ROME
 		BuildingType=BUILDING_STABLE
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
@@ -12815,7 +12810,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=6,y=47
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -12828,7 +12823,7 @@ BeginPlot
 		UnitAIType=UNITAI_ATTACK
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_PIKEMAN, UnitOwner=1, (Karl X Gustav)
+		UnitType=UNIT_PIKEMAN_SWEDEN, UnitOwner=1, (Karl X Gustav)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_CITY_RAIDER1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -12956,7 +12951,7 @@ BeginPlot
 	x=6,y=56
 	RiverNSDirection=2
 	isWOfRiver
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -12969,7 +12964,7 @@ BeginPlot
 		UnitAIType=UNITAI_ATTACK
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_PIKEMAN, UnitOwner=1, (Karl X Gustav)
+		UnitType=UNIT_PIKEMAN_SWEDEN, UnitOwner=1, (Karl X Gustav)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_CITY_RAIDER1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -12981,7 +12976,6 @@ BeginPlot
 		CityName=Göteborg
 		CityPopulation=5
 		BuildingType=BUILDING_ARSENAL
-		BuildingType=BUILDING_ARSENAL_ROME
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_DOCK
@@ -13122,7 +13116,7 @@ BeginPlot
 	x=6,y=68
 	RiverNSDirection=0
 	isWOfRiver
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -13405,7 +13399,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=7,y=25
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 	BeginUnit
@@ -13544,7 +13538,6 @@ BeginPlot
 		BuildingType=BUILDING_CASTLE
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_ARSENAL
-		BuildingType=BUILDING_ARSENAL_ROME
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
@@ -13650,7 +13643,6 @@ BeginPlot
 		BuildingType=BUILDING_WALLS
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_ARSENAL
-		BuildingType=BUILDING_ARSENAL_ROME
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
@@ -14571,7 +14563,7 @@ BeginPlot
 	x=8,y=52
 	RiverNSDirection=2
 	isWOfRiver
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -14608,7 +14600,7 @@ BeginPlot
 		BuildingType=BUILDING_WALLS
 		BuildingType=BUILDING_BARONY
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_ARSENAL_ROME
+		BuildingType=BUILDING_ARSENAL
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_DOCK
@@ -14702,7 +14694,7 @@ BeginPlot
 	x=8,y=59
 	RiverNSDirection=2
 	isWOfRiver
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -14717,7 +14709,6 @@ BeginPlot
 		CityName=Karlstad
 		CityPopulation=3
 		BuildingType=BUILDING_ARSENAL
-		BuildingType=BUILDING_ARSENAL_ROME
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_WELL
@@ -14760,7 +14751,7 @@ BeginPlot
 	x=8,y=62
 	RiverNSDirection=2
 	isWOfRiver
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginUnit
@@ -14978,7 +14969,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=9,y=17
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -15358,7 +15349,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=9,y=46
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -15382,7 +15373,7 @@ BeginPlot
 		BuildingType=BUILDING_WALLS
 		BuildingType=BUILDING_BARONY
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_ARSENAL_ROME
+		BuildingType=BUILDING_ARSENAL
 		BuildingType=BUILDING_STABLE
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_AQUEDUCT
@@ -15434,7 +15425,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=9,y=49
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -15623,7 +15614,7 @@ BeginPlot
 	x=9,y=66
 	isNOfRiver
 	RiverWEDirection=1
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	BeginUnit
@@ -16008,7 +15999,6 @@ BeginPlot
 		BuildingType=BUILDING_CASTLE
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_ARSENAL
-		BuildingType=BUILDING_ARSENAL_ROME
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
@@ -16042,6 +16032,7 @@ BeginPlot
 		BuildingType=BUILDING_ART_CLASSICAL
 		BuildingType=BUILDING_ART_MEDIEVAL
 		BuildingType=BUILDING_ART_RENAISSANCE
+		BuildingType=BUILDING_STONECUTTER
 		ReligionType=RELIGION_JUDAISM
 		ReligionType=RELIGION_CHRISTIANITY
 		Player6Culture=750, (Ferdinand III)
@@ -16314,7 +16305,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=10,y=55
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -16337,7 +16328,7 @@ BeginPlot
 		UnitAIType=UNITAI_ATTACK
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_PIKEMAN, UnitOwner=1, (Karl X Gustav)
+		UnitType=UNIT_PIKEMAN_SWEDEN, UnitOwner=1, (Karl X Gustav)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_CITY_RAIDER1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -16352,7 +16343,6 @@ BeginPlot
 		BuildingType=BUILDING_CASTLE
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_ARSENAL
-		BuildingType=BUILDING_ARSENAL_ROME
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_DOCK
@@ -16524,7 +16514,7 @@ BeginPlot
 	x=11,y=0
 	RiverNSDirection=2
 	isWOfRiver
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -16938,7 +16928,7 @@ BeginPlot
 		CityPopulation=5
 		BuildingType=BUILDING_WALLS
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_ARSENAL_ROME
+		BuildingType=BUILDING_ARSENAL
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
@@ -17027,7 +17017,7 @@ BeginPlot
 	x=11,y=43
 	RiverNSDirection=0
 	isWOfRiver
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -17260,7 +17250,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=11,y=63
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -17276,7 +17266,6 @@ BeginPlot
 		CityPopulation=4
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_ARSENAL
-		BuildingType=BUILDING_ARSENAL_ROME
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_DOCK
@@ -17469,7 +17458,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=12,y=14
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -17606,7 +17595,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=12,y=21
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginUnit
@@ -17633,7 +17622,7 @@ BeginPlot
 		BuildingType=BUILDING_WALLS
 		BuildingType=BUILDING_CASTLE
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_ARSENAL_ROME
+		BuildingType=BUILDING_ARSENAL
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_BATH_EUROPE
@@ -17921,7 +17910,7 @@ BeginPlot
 	x=12,y=46
 	isNOfRiver
 	RiverWEDirection=3
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 	BeginUnit
@@ -18082,7 +18071,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=12,y=58
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -18107,7 +18096,6 @@ BeginPlot
 		BuildingType=BUILDING_CASTLE
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_ARSENAL
-		BuildingType=BUILDING_ARSENAL_ROME
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
@@ -18329,7 +18317,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=13,y=11
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -18964,7 +18952,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=13,y=54
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -19103,7 +19091,7 @@ BeginPlot
 	x=13,y=68
 	RiverNSDirection=2
 	isWOfRiver
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	BeginUnit
@@ -20121,7 +20109,7 @@ BeginPlot
 		CityPopulation=5
 		BuildingType=BUILDING_WALLS
 		BuildingType=BUILDING_CASTLE
-		BuildingType=BUILDING_ARSENAL_ROME
+		BuildingType=BUILDING_ARSENAL
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
@@ -20280,7 +20268,7 @@ BeginPlot
 	isNOfRiver
 	RiverWEDirection=1
 	isWOfRiver
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -20393,7 +20381,7 @@ BeginPlot
 	x=15,y=42
 	isNOfRiver
 	RiverWEDirection=3
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -20522,7 +20510,7 @@ BeginPlot
 	x=15,y=48
 	isNOfRiver
 	RiverWEDirection=3
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -20557,10 +20545,8 @@ BeginPlot
 		CityPopulation=8
 		BuildingType=BUILDING_WALLS
 		BuildingType=BUILDING_CASTLE
-		BuildingType=BUILDING_BARONY
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_ARSENAL
-		BuildingType=BUILDING_ARSENAL_ROME
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_BATH_EUROPE
@@ -21390,7 +21376,7 @@ BeginPlot
 	x=16,y=51
 	isNOfRiver
 	RiverWEDirection=3
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -21415,10 +21401,8 @@ BeginPlot
 		CityPopulation=6
 		BuildingType=BUILDING_WALLS
 		BuildingType=BUILDING_CASTLE
-		BuildingType=BUILDING_BARONY
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_ARSENAL
-		BuildingType=BUILDING_ARSENAL_ROME
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_BATH_EUROPE
@@ -21476,7 +21460,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=16,y=55
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -21550,7 +21534,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=16,y=61
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginCity
@@ -21602,7 +21586,7 @@ BeginPlot
 	x=16,y=65
 	RiverNSDirection=0
 	isWOfRiver
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -22099,7 +22083,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=17,y=45
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -22820,7 +22804,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=18,y=32
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -23238,7 +23222,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=18,y=69
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	BeginUnit
@@ -23295,7 +23279,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=19,y=5
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -23545,7 +23529,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=19,y=29
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginUnit
@@ -23734,11 +23718,11 @@ BeginPlot
 	x=19,y=42
 	isNOfRiver
 	RiverWEDirection=3
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_BOMBARD, UnitOwner=15, (John III Sobieski)
+		UnitType=UNIT_BOMBARD_POLAND, UnitOwner=15, (John III Sobieski)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_RANGED2
 		FacingDirection=4
@@ -23893,7 +23877,7 @@ BeginPlot
 	x=19,y=53
 	isNOfRiver
 	RiverWEDirection=3
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -23935,7 +23919,7 @@ BeginPlot
 		UnitAIType=UNITAI_ATTACK
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_PIKEMAN, UnitOwner=1, (Karl X Gustav)
+		UnitType=UNIT_PIKEMAN_SWEDEN, UnitOwner=1, (Karl X Gustav)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_CITY_RAIDER1
 		PromotionType=PROMOTION_AID_RECON2
@@ -24036,7 +24020,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=19,y=59
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -24113,7 +24097,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=19,y=62
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	BeginUnit
@@ -24546,7 +24530,7 @@ BeginPlot
 	x=20,y=38
 	RiverNSDirection=0
 	isWOfRiver
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -24686,7 +24670,7 @@ BeginPlot
 	x=20,y=48
 	isNOfRiver
 	RiverWEDirection=3
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -24726,7 +24710,6 @@ BeginPlot
 		BuildingType=BUILDING_CASTLE
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_ARSENAL
-		BuildingType=BUILDING_ARSENAL_ROME
 		BuildingType=BUILDING_STABLE
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
@@ -25205,7 +25188,7 @@ BeginPlot
 	x=21,y=25
 	isNOfRiver
 	RiverWEDirection=1
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -25581,7 +25564,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=21,y=57
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -25624,7 +25607,7 @@ BeginPlot
 		UnitAIType=UNITAI_ATTACK
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_PIKEMAN, UnitOwner=1, (Karl X Gustav)
+		UnitType=UNIT_PIKEMAN_SWEDEN, UnitOwner=1, (Karl X Gustav)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_CITY_RAIDER1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -25714,7 +25697,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=21,y=65
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	BeginUnit
@@ -26069,7 +26052,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=22,y=30
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginUnit
@@ -26265,11 +26248,11 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=22,y=45
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_BOMBARD, UnitOwner=15, (John III Sobieski)
+		UnitType=UNIT_BOMBARD_POLAND, UnitOwner=15, (John III Sobieski)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_RANGED2
 		FacingDirection=4
@@ -26365,7 +26348,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=22,y=51
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -26408,7 +26391,7 @@ BeginPlot
 		UnitAIType=UNITAI_ATTACK
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_PIKEMAN, UnitOwner=1, (Karl X Gustav)
+		UnitType=UNIT_PIKEMAN_SWEDEN, UnitOwner=1, (Karl X Gustav)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_CITY_RAIDER1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -26753,7 +26736,7 @@ BeginPlot
 		CityPopulation=6
 		ProductionUnit=UNIT_IMPROVED_HORSEMAN_OTTOMAN
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_ARSENAL_ROME
+		BuildingType=BUILDING_ARSENAL
 		BuildingType=BUILDING_STABLE
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
@@ -27454,7 +27437,7 @@ BeginPlot
 		CityPopulation=7
 		BuildingType=BUILDING_WALLS
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_ARSENAL_ROME
+		BuildingType=BUILDING_ARSENAL
 		BuildingType=BUILDING_STABLE
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
@@ -27725,7 +27708,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=24,y=37
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 	BeginUnit
@@ -27836,7 +27819,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=24,y=42
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -28152,11 +28135,11 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=24,y=69
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_PIKEMAN, UnitOwner=1, (Karl X Gustav)
+		UnitType=UNIT_PIKEMAN_SWEDEN, UnitOwner=1, (Karl X Gustav)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_CITY_RAIDER1
 		FacingDirection=4
@@ -28505,7 +28488,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=25,y=31
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginUnit
@@ -28589,7 +28572,7 @@ BeginPlot
 	x=25,y=34
 	isNOfRiver
 	RiverWEDirection=1
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 	BeginUnit
@@ -28760,7 +28743,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=25,y=49
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -28949,7 +28932,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=25,y=63
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	BeginUnit
@@ -28962,7 +28945,7 @@ BeginPlot
 		UnitAIType=UNITAI_ATTACK
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_PIKEMAN, UnitOwner=1, (Karl X Gustav)
+		UnitType=UNIT_PIKEMAN_SWEDEN, UnitOwner=1, (Karl X Gustav)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_CITY_RAIDER1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -30077,7 +30060,6 @@ BeginPlot
 		BuildingType=BUILDING_CASTLE
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_ARSENAL
-		BuildingType=BUILDING_ARSENAL_ROME
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
@@ -30116,6 +30098,7 @@ BeginPlot
 		BuildingType=BUILDING_ART_MEDIEVAL
 		BuildingType=BUILDING_ART_RENAISSANCE
 		BuildingType=BUILDING_HAGIA_SOPHIA
+		BuildingType=BUILDING_STONECUTTER
 		ReligionType=RELIGION_JUDAISM
 		ReligionType=RELIGION_ISLAM
 		ReligionType=RELIGION_ORTHODOXY
@@ -30377,7 +30360,7 @@ BeginPlot
 	x=27,y=44
 	RiverNSDirection=2
 	isWOfRiver
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -31019,7 +31002,7 @@ BeginPlot
 	x=28,y=30
 	RiverNSDirection=2
 	isWOfRiver
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -31153,7 +31136,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=28,y=39
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -31232,7 +31215,7 @@ BeginPlot
 		CityPopulation=5
 		BuildingType=BUILDING_WALLS
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_ARSENAL_ROME
+		BuildingType=BUILDING_ARSENAL_UKRAINE
 		BuildingType=BUILDING_STABLE
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
@@ -31985,7 +31968,7 @@ BeginPlot
 	x=29,y=48
 	isNOfRiver
 	RiverWEDirection=3
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -32009,7 +31992,7 @@ BeginPlot
 		CityPopulation=6
 		BuildingType=BUILDING_WALLS
 		BuildingType=BUILDING_CASTLE
-		BuildingType=BUILDING_ARSENAL_ROME
+		BuildingType=BUILDING_ARSENAL
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
@@ -32490,7 +32473,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=30,y=35
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -33219,7 +33202,7 @@ BeginPlot
 	isNOfRiver
 	RiverWEDirection=3
 	isWOfRiver
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -33395,7 +33378,7 @@ BeginPlot
 		CityPopulation=5
 		BuildingType=BUILDING_WALLS
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_ARSENAL_ROME
+		BuildingType=BUILDING_ARSENAL
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_BANYA
 		BuildingType=BUILDING_SAWMILL
@@ -33714,7 +33697,7 @@ BeginPlot
 		CityName=Amasra
 		CityPopulation=7
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_ARSENAL_ROME
+		BuildingType=BUILDING_ARSENAL
 		BuildingType=BUILDING_STABLE
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
@@ -33820,7 +33803,7 @@ BeginPlot
 	x=32,y=31
 	RiverNSDirection=2
 	isWOfRiver
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -34369,7 +34352,7 @@ BeginPlot
 		CityName=Ankara
 		CityPopulation=6
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_ARSENAL_ROME
+		BuildingType=BUILDING_ARSENAL
 		BuildingType=BUILDING_STABLE
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_OTTOMAN_HAMMAM
@@ -35169,7 +35152,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=34,y=28
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 	BeginUnit
@@ -35370,7 +35353,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=34,y=39
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -35959,7 +35942,7 @@ BeginPlot
 	x=35,y=34
 	RiverNSDirection=2
 	isWOfRiver
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -36309,7 +36292,6 @@ BeginPlot
 		BuildingType=BUILDING_CASTLE
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_ARSENAL
-		BuildingType=BUILDING_ARSENAL_ROME
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_BANYA
@@ -36781,7 +36763,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=36,y=31
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -37141,7 +37123,7 @@ BeginPlot
 		CityPopulation=6
 		BuildingType=BUILDING_WALLS
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_ARSENAL_ROME
+		BuildingType=BUILDING_ARSENAL
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_SAWMILL
@@ -37560,7 +37542,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=37,y=28
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -39724,7 +39706,7 @@ BeginPlot
 	x=40,y=36
 	isNOfRiver
 	RiverWEDirection=1
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -40636,6 +40618,7 @@ BeginPlot
 		BuildingType=BUILDING_TOLL_HOUSE
 		BuildingType=BUILDING_TAX_FARMING
 		BuildingType=BUILDING_CARAVANHOUSE
+		BuildingType=BUILDING_STONECUTTER
 		ReligionType=RELIGION_ORTHODOXY
 		Player18Culture=200, (Alexis I)
 		ModifiedBuilding=BUILDINGCLASS_CASTLE, Commerce=COMMERCE_CULTURE, Amount=1
@@ -41194,7 +41177,7 @@ BeginPlot
 	isNOfRiver
 	RiverWEDirection=1
 	isWOfRiver
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -41257,7 +41240,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=42,y=44
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -41307,7 +41290,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=42,y=48
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -41819,7 +41802,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=43,y=34
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -43280,7 +43263,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=45,y=58
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	BeginUnit
@@ -43591,7 +43574,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=46,y=23
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginCity
@@ -43728,7 +43711,7 @@ BeginPlot
 	x=46,y=38
 	RiverNSDirection=2
 	isWOfRiver
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
@@ -43834,7 +43817,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=46,y=48
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
@@ -44370,7 +44353,7 @@ BeginPlot
 	x=47,y=33
 	RiverNSDirection=0
 	isWOfRiver
-	RouteType=ROUTE_PAVED
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit

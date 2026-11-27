@@ -3342,4 +3342,114 @@
 		<English>Majlis</English>
 		<German>Majlis</German>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BENIN_TRI_DESC</Tag>
+		<English>Yoruba Tribes</English>
+		<German>Yoruba St&#228;mme</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BENIN_TRI_SHORT</Tag>
+		<English>Yoruba</English>
+		<German>Yoruba</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BENIN_TRI_ADJ</Tag>
+		<English>Yoruba</English>
+		<German>Yoruba</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BENIN_COM_DESC</Tag>
+		<English>People's Republic of Benin</English>
+		<German>Volksrepublik Benin</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BENIN_DES_DESC</Tag>
+		<English>Oyo Empire</English>
+		<German>Oyo-Reich</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BENIN_OYO_SHORT</Tag>
+		<English>Oyo</English>
+		<German>Oyo</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BENIN_OYO_ADJ</Tag>
+		<English>Oyo</English>
+		<German>Oyo</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BENIN_CON_DESC</Tag>
+		<English>Ife Confederation</English>
+		<German>Ife-Konf&#246;deration</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BENIN_CON_SHORT</Tag>
+		<English>Ife</English>
+		<German>Ife</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BENIN_CON_ADJ</Tag>
+		<English>Ife</English>
+		<German>Ife</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BENIN_REP_DESC</Tag>
+		<English>Oyo Republic</English>
+		<German>Republik Oyo</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BENIN_MON_DESC</Tag>
+		<English>Kingdom of Dahomey</English>
+		<German>K&#246;nigreich Dahomey</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BENIN_MON_SHORT</Tag>
+		<English>Dahomey</English>
+		<German>Dahomey</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BENIN_MON_ADJ</Tag>
+		<English>Dahomean</English>
+		<German>Dahomeyisch</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BENIN_THE_DESC</Tag>
+		<English>Sokoto Caliphate</English>
+		<German>Kalifat Sokoto</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BENIN_THE_SHORT</Tag>
+		<English>Sokoto</English>
+		<German>Sokoto</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BENIN_THE_ADJ</Tag>
+		<English>Sokoto</English>
+		<German>Sokoto</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BENIN_DEM_DESC</Tag>
+		<English>Republic of Benin</English>
+		<German>Republik Benin</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BENIN_FED_DESC</Tag>
+		<English>Federal Republic of Nigeria</English>
+		<German>Bundesrepublik Nigeria</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BENIN_DIC_DESC</Tag>
+		<English>Nigerian State</English>
+		<German>Nigerianischer Staat</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BENIN_NIGERIA_SHORT</Tag>
+		<English>Nigeria</English>
+		<German>Nigeria</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BENIN_NIGERIA_ADJ</Tag>
+		<English>Nigerian</English>
+		<German>Nigerianisch</German>
+	</TEXT>
 </Civ4GameText>

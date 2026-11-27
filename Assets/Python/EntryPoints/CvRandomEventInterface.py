@@ -4745,7 +4745,7 @@ def canTriggerMongolConquest(argsList):
 	destPlayer = gc.getPlayer(kTriggeredData.eOtherPlayer)
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
-	if ((player.getCivilizationType() == gc.getInfoTypeForString("CIVILIZATION_KOREA")) and (gc.getMap().getMapScriptName().endswith("Crusades Scenario.CivBeyondSwordWBSave"))):
+	if ((player.getCivilizationType() == gc.getInfoTypeForString("CIVILIZATION_KOREA")) and (gc.getMap().getMapScriptName().endswith("Crusades Historical Scenario.CivBeyondSwordWBSave"))):
 		if not player.isHuman():
 			if destPlayer.getCivilizationType() == gc.getInfoTypeForString("CIVILIZATION_MONGOL"):
 				return true

@@ -4259,6 +4259,20 @@
 			<DetrimentTypes/>
 		</UnitClassInfo>
 		<UnitClassInfo>
+			<Type>UNITCLASS_MALI_ONLY_3</Type>
+			<Description>TXT_KEY_UNIT_MALI_GRIOT</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>4</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
+			<DefaultUnit>NONE</DefaultUnit>
+			<Roles/>
+			<AidTypes/>
+			<DetrimentTypes/>
+		</UnitClassInfo>
+		<UnitClassInfo>
 			<Type>UNITCLASS_KOREA_ONLY</Type>
 			<Description>TXT_KEY_UNIT_KOREA_KOBUKSON</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
@@ -5279,24 +5293,6 @@
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
-			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>1000</iRoleCostModifier>
-			<bRoleLimited>1</bRoleLimited>
-			<DefaultUnit>NONE</DefaultUnit>
-			<Roles>
-				<Role>UNITROLE_NATIONAL_1</Role>
-			</Roles>
-			<AidTypes>
-				<AidType>AID_RANGED</AidType>
-			</AidTypes>
-			<DetrimentTypes/>
-		</UnitClassInfo>
-		<UnitClassInfo>
-			<Type>UNITCLASS_BANTU_ONLY</Type>
-			<Description>TXT_KEY_UNIT_BANTU_UNIQUE_ARCHER</Description>
-			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
-			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
 			<bRoleLimited>1</bRoleLimited>

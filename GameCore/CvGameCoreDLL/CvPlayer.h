@@ -1196,6 +1196,10 @@ public:
 	int getUnitClassMaking(UnitClassTypes eIndex) const;																							// Exposed to Python
 	void changeUnitClassMaking(UnitClassTypes eIndex, int iChange);
 	int getUnitClassCountPlusMaking(UnitClassTypes eIndex) const;																			// Exposed to Python
+	// MOD - START - RI - Griot: units led by a leader of this class (the leader itself died when it joined)
+	int getLedUnitClassCount(UnitClassTypes eIndex) const;
+	void changeLedUnitClassCount(UnitClassTypes eIndex, int iChange);
+	// MOD - END - RI - Griot
 
 	// MOD - START - Player Build Caching
 	int getBuilderCount(BuildTypes eBuild) const; // Exposed to Python
@@ -1902,6 +1906,7 @@ protected:
 	// MOD - END - Unit Roles
 	int* m_paiUnitClassCount;
 	int* m_paiUnitClassMaking;
+	int* m_paiLedUnitClassCount; // MOD - RI - Griot: not saved, rebuilt from the units in read()
 	// MOD - START - Player Build Caching
 	int* m_paiBuilderCount;
 	// MOD - END - Player Build Caching

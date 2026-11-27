@@ -38,6 +38,7 @@
 /* BETTER_BTS_AI_MOD                       END                                                  */
 /************************************************************************************************/
 
+
 // Public Functions...
 
 
@@ -454,7 +455,10 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 		{
 			iStart = 100; // safety fallback if the define is missing
 		}
-		m_iWelfare = iStart;
+		// MOD - START - RI - Slave welfare speed scaling
+		//m_iWelfare = iStart;
+		m_iWelfare = iStart * 100; // stored in hundredths so speed-scaled decay does not round off
+		// MOD - END - RI - Slave welfare speed scaling
 	}
 	else
 	{
@@ -677,6 +681,15 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 	{
 		CvEventReporter::getInstance().unitKilled(this, ePlayer);
 
+		// MOD - START - RI - Griot: a trained leader's loss (e.g. a Griot) is news only to its owner
+		if (NO_UNIT != getLeaderUnitType() && GC.getUnitInfo(getLeaderUnitType()).getProductionCost() > 0)
+		{
+			gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(),
+				gDLL->getText("TXT_KEY_MISC_TRAINED_LEADER_KILLED", GC.getUnitInfo(getLeaderUnitType()).getTextKeyWide(), getNameKey()),
+				"AS2D_INTERCEPTED", MESSAGE_TYPE_INFO);
+		}
+		else
+		// MOD - END - RI - Griot
 		if (NO_UNIT != getLeaderUnitType())
 		{
 			CvWString szBuffer;
@@ -761,6 +774,12 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 	// MOD - END - Unit Roles
 	GET_TEAM(getTeam()).changeUnitClassCount((UnitClassTypes)m_pUnitInfo->getUnitClassType(), -1);
 	GET_PLAYER(getOwnerINLINE()).changeUnitClassCount((UnitClassTypes)m_pUnitInfo->getUnitClassType(), -1);
+	// MOD - START - RI - Griot: the leader that joined this unit frees its slot with it
+	if (getLeaderUnitType() != NO_UNIT)
+	{
+		GET_PLAYER(getOwnerINLINE()).changeLedUnitClassCount((UnitClassTypes)GC.getUnitInfo(getLeaderUnitType()).getUnitClassType(), -1);
+	}
+	// MOD - END - RI - Griot
 	// MOD - START - RI - Slavery in DLL
 	if (isSlave())
 	{
@@ -8536,12 +8555,15 @@ bool CvUnit::build(BuildTypes eBuild)
 	// finishing the last turn of a build with a regular worker.
 	if (!isDelayedDeath() && isSlave())
 	{
-		int iDecay = GC.getCachedINT(GD_SLAVE_WELFARE_WORK_DECAY);
-		if (iDecay <= 0)
-		{
-			iDecay = 10; // safety fallback if the define is missing
-		}
-		changeWelfare(-iDecay);
+		// MOD - START - RI - Slave welfare speed scaling
+		//int iDecay = GC.getCachedINT(GD_SLAVE_WELFARE_WORK_DECAY);
+		//if (iDecay <= 0)
+		//{
+		//	iDecay = 10; // safety fallback if the define is missing
+		//}
+		//changeWelfare(-iDecay);
+		changeWelfareTimes100(-getSlaveWelfareDecayTimes100());
+		// MOD - END - RI - Slave welfare speed scaling
 		if (getWelfare() <= 0)
 		{
 			// MOD - START - RI - Slave event sounds
@@ -8638,8 +8660,13 @@ void CvUnit::promote(PromotionTypes ePromotion, int iLeaderUnitId)
 			}
 
 			//update graphics models
-			m_eLeaderUnitType = pWarlord->getUnitType();
-			reloadEntity();
+			// MOD - START - RI - Griot: go through the setter so the led-unit class count follows
+			if (m_eLeaderUnitType == pWarlord->getUnitType())
+			{
+				reloadEntity();
+			}
+			setLeaderUnitType(pWarlord->getUnitType());
+			// MOD - END - RI - Griot
 		}
 	}
 	// <f1rpo>
@@ -13422,6 +13449,16 @@ void CvUnit::setLeaderUnitType(UnitTypes leaderUnitType)
 {
 	if(m_eLeaderUnitType != leaderUnitType)
 	{
+		// MOD - START - RI - Griot: keep the owner's led-unit class counts in step
+		if (m_eLeaderUnitType != NO_UNIT)
+		{
+			GET_PLAYER(getOwnerINLINE()).changeLedUnitClassCount((UnitClassTypes)GC.getUnitInfo(m_eLeaderUnitType).getUnitClassType(), -1);
+		}
+		if (leaderUnitType != NO_UNIT)
+		{
+			GET_PLAYER(getOwnerINLINE()).changeLedUnitClassCount((UnitClassTypes)GC.getUnitInfo(leaderUnitType).getUnitClassType(), 1);
+		}
+		// MOD - END - RI - Griot
 		m_eLeaderUnitType = leaderUnitType;
 		reloadEntity();
 	}
@@ -16742,12 +16779,17 @@ bool CvUnit::isSlave() const
 	return (getBuildKillChance() > 0);
 }
 
+// MOD - START - RI - Slave welfare speed scaling
+// m_iWelfare is kept in hundredths of a percent. Round up, so a slave that is still alive never
+// reads as 0% (which would also zero its rush production).
 int CvUnit::getWelfare() const
 {
-	return m_iWelfare;
+	//return m_iWelfare;
+	return (m_iWelfare + 99) / 100;
 }
 
-void CvUnit::changeWelfare(int iChange)
+//void CvUnit::changeWelfare(int iChange)
+void CvUnit::changeWelfareTimes100(int iChange)
 {
 	if (iChange != 0)
 	{
@@ -16756,9 +16798,34 @@ void CvUnit::changeWelfare(int iChange)
 		{
 			iMax = 100; // safety fallback if the define is missing
 		}
-		m_iWelfare = range(m_iWelfare + iChange, 0, iMax);
+		//m_iWelfare = range(m_iWelfare + iChange, 0, iMax);
+		m_iWelfare = range(m_iWelfare + iChange, 0, iMax * 100);
 	}
 }
+
+// Welfare (in hundredths of a percent) a slave loses per turn of labour. SLAVE_WELFARE_WORK_DECAY
+// applies as-is on STANDARD_GAMESPEED; on other speeds it is scaled by the inverse of their
+// improvement build-time percent, so a slave's working life buys the same improvement output on
+// every speed.
+int CvUnit::getSlaveWelfareDecayTimes100()
+{
+	int iDecay = GC.getCachedINT(GD_SLAVE_WELFARE_WORK_DECAY);
+	if (iDecay <= 0)
+	{
+		iDecay = 10; // safety fallback if the define is missing
+	}
+	int iDecayTimes100 = iDecay * 100;
+
+	int iStandardSpeed = GC.getCachedINT(GD_STANDARD_GAMESPEED);
+	int iBuildPercent = GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getBuildPercent();
+	if (iStandardSpeed >= 0 && iStandardSpeed < GC.getNumGameSpeedInfos() && iBuildPercent > 0)
+	{
+		iDecayTimes100 = iDecayTimes100 * GC.getGameSpeedInfo((GameSpeedTypes)iStandardSpeed).getBuildPercent() / iBuildPercent;
+	}
+
+	return std::max(1, iDecayTimes100);
+}
+// MOD - END - RI - Slave welfare speed scaling
 // MOD - END - RI - Slave welfare
 
 

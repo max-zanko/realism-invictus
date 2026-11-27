@@ -1979,7 +1979,17 @@ bool CvDLLButtonPopup::launchLeadUnitPopup(CvPopup* pPopup, CvPopupInfo &info)
 		return (false);
 	}
 
-	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, gDLL->getText("TXT_KEY_CHOOSE_UNIT_TO_LEAD"));
+	// MOD - START - RI - Griot: a trained leader (e.g. the Griot) joins the unit rather than leading it
+	CvUnit* pLeader = GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getUnit(info.getData2());
+	if (pLeader != NULL && pLeader->getUnitInfo().getProductionCost() > 0)
+	{
+		gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, gDLL->getText("TXT_KEY_CHOOSE_UNIT_TO_JOIN", pLeader->getUnitInfo().getTextKeyWide()));
+	}
+	else
+	{
+		gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, gDLL->getText("TXT_KEY_CHOOSE_UNIT_TO_LEAD"));
+	}
+	// MOD - END - RI - Griot
 
 
 	iCount = 1;

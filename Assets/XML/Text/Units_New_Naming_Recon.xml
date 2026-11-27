@@ -329,9 +329,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SKIRMISHER_BANTU</Tag>
-		<English>Skirmisher (Luba Hunter)</English>
+		<English>Skirmisher (Edo Hunter)</English>
 		<German>
-			<Text>Luba-J&#228;ger</Text>
+			<Text>Edo-J&#228;ger</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

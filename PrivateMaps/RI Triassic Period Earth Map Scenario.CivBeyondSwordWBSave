@@ -46899,14 +46899,14 @@ BeginPlot
 	PlotType=2
 	ForcedUnitArtStyle=NONE
 	BeginUnit
-		UnitType=UNIT_SCOUT, UnitOwner=36, (Abdelkader El-Djezairi)
+		UnitType=UNIT_SCOUT_BERBER, UnitOwner=36, (Abdelkader El-Djezairi)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT2
 		FacingDirection=4
 		UnitAIType=UNITAI_EXPLORE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=36, (Abdelkader El-Djezairi)
+		UnitType=UNIT_BERBER_WARRIOR, UnitOwner=36, (Abdelkader El-Djezairi)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_POOR_MORALE
 		FacingDirection=4
@@ -48220,7 +48220,7 @@ BeginPlot
 	PlotType=2
 	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 	BeginUnit
-		UnitType=UNIT_SCOUT, UnitOwner=0, (Theodore Roosevelt)
+		UnitType=UNIT_SCOUT_NORDIC, UnitOwner=0, (Theodore Roosevelt)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT2
 		PromotionType=PROMOTION_POOR_ORGANIZATION
@@ -49633,7 +49633,7 @@ BeginPlot
 	PlotType=2
 	ForcedUnitArtStyle=NONE
 	BeginUnit
-		UnitType=UNIT_SCOUT, UnitOwner=23, (Karl XIV Johan)
+		UnitType=UNIT_SCOUT_NORDIC, UnitOwner=23, (Karl XIV Johan)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT2
 		FacingDirection=4
@@ -59949,7 +59949,7 @@ BeginPlot
 	PlotType=2
 	ForcedUnitArtStyle=NONE
 	BeginUnit
-		UnitType=UNIT_SCOUT, UnitOwner=14, (Alexander II the Liberator)
+		UnitType=UNIT_SCOUT_SLAVIC, UnitOwner=14, (Alexander II the Liberator)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT2
 		FacingDirection=4
@@ -63111,7 +63111,7 @@ BeginPlot
 	PlotType=2
 	ForcedUnitArtStyle=NONE
 	BeginUnit
-		UnitType=UNIT_SCOUT, UnitOwner=24, (Stephen Bathory)
+		UnitType=UNIT_SCOUT_SLAVIC, UnitOwner=24, (Stephen Bathory)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT2
 		FacingDirection=4
@@ -67530,7 +67530,7 @@ BeginPlot
 	PlotType=2
 	ForcedUnitArtStyle=NONE
 	BeginUnit
-		UnitType=UNIT_SCOUT, UnitOwner=32, (Bohdan Khmelnytsky)
+		UnitType=UNIT_SCOUT_SLAVIC, UnitOwner=32, (Bohdan Khmelnytsky)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT2
 		FacingDirection=4
@@ -95837,7 +95837,7 @@ BeginPlot
 		UnitAIType=UNITAI_ATTACK
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_FAREAST_SETTLER, UnitOwner=28, (Koxinga)
+		UnitType=UNIT_SETTLER_AUSTRONESIA, UnitOwner=28, (Koxinga)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_SETTLE

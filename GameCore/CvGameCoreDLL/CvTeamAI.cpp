@@ -19,6 +19,7 @@
 #include "CvDLLFAStarIFaceBase.h" // K-Mod (currently used in AI_isLandTarget)
 #include <numeric> // K-Mod. used in AI_warSpoilsValue
 
+
 // statics
 
 CvTeamAI* CvTeamAI::m_aTeams = NULL;
@@ -67,6 +68,10 @@ CvTeamAI::CvTeamAI()
 	// MOD - START - RI - Human Reputation
 	m_aiHumanReputation = new int[MAX_TEAMS];
 	// MOD - END - RI - Human Reputation
+	// MOD - START - RI - War fatigue
+	m_aiRecentWarSuccess = new int[MAX_TEAMS];
+	m_aiStalemateTurns = new int[MAX_TEAMS];
+	// MOD - END - RI - War fatigue
 
 	AI_reset(true);
 }
@@ -94,6 +99,10 @@ CvTeamAI::~CvTeamAI()
 	// MOD - START - RI - Human Reputation
 	SAFE_DELETE_ARRAY(m_aiHumanReputation);
 	// MOD - END - RI - Human Reputation
+	// MOD - START - RI - War fatigue
+	SAFE_DELETE_ARRAY(m_aiRecentWarSuccess);
+	SAFE_DELETE_ARRAY(m_aiStalemateTurns);
+	// MOD - END - RI - War fatigue
 	SAFE_DELETE_ARRAY(m_aeWarPlan);
 }
 
@@ -150,6 +159,10 @@ void CvTeamAI::AI_reset(bool bConstructor)
 		// MOD - START - RI - Human Reputation
 		m_aiHumanReputation[iI] = 0;
 		// MOD - END - RI - Human Reputation
+		// MOD - START - RI - War fatigue
+		m_aiRecentWarSuccess[iI] = 0;
+		m_aiStalemateTurns[iI] = 0;
+		// MOD - END - RI - War fatigue
 		m_aeWarPlan[iI] = NO_WARPLAN;
 
 		if (!bConstructor && getID() != NO_TEAM)
@@ -174,6 +187,10 @@ void CvTeamAI::AI_reset(bool bConstructor)
 			// MOD - START - RI - Human Reputation
 			kLoopTeam.m_aiHumanReputation[getID()] = 0;
 			// MOD - END - RI - Human Reputation
+			// MOD - START - RI - War fatigue
+			kLoopTeam.m_aiRecentWarSuccess[getID()] = 0;
+			kLoopTeam.m_aiStalemateTurns[getID()] = 0;
+			// MOD - END - RI - War fatigue
 			kLoopTeam.m_aeWarPlan[getID()] = NO_WARPLAN;
 		}
 	}
@@ -2240,6 +2257,13 @@ int CvTeamAI::AI_warCommitmentCost(TeamTypes eTarget, WarPlanTypes eWarPlan) con
 	bool bTotalWar = eWarPlan == WARPLAN_TOTAL || eWarPlan == WARPLAN_PREPARING_TOTAL;
 	bool bAttackWar = bTotalWar || (eWarPlan == WARPLAN_DOGPILE && kTargetMasterTeam.getAtWarCount(true) + (isAtWar(eTarget) ? 0 : 1) > 1);
 	bool bPendingDoW = !isAtWar(eTarget) && eWarPlan != WARPLAN_ATTACKED && eWarPlan != WARPLAN_ATTACKED_RECENT;
+	// MOD - START - RI - War horizon
+	// Overextension - the enemies we are already fighting, and the enemy-power penalty steps - matters less the
+	// closer the game's turn limit: when pricing a new war, weight both by the turns left (100 without a limit).
+	const int iWarHorizonPercent = !bPendingDoW ? 100 : std::max(GC.getCachedINT(GD_AI_WAR_HORIZON_MIN_PERCENT),
+		GC.getGameINLINE().AI_horizonPercent(GC.getCachedINT(GD_AI_WAR_HORIZON_TURNS)));
+	const int iEnemyPowerPercent = AI_getEnemyPowerPercent() * iWarHorizonPercent / 100;
+	// MOD - END - RI - War horizon
 
 	int iTotalCost = 0;
 
@@ -2288,6 +2312,10 @@ int CvTeamAI::AI_warCommitmentCost(TeamTypes eTarget, WarPlanTypes eWarPlan) con
 					// the + power is meant to account for the fact that the target may get stronger while we are planning for war - especially early in the game.
 					// use a slightly reduced value if we're actually not intending to attack this target. (full weight to all enemies in defensive wars)
 					int iWeight = !bAttackWar || isAtWar(i) || i == eTarget ? 100 : 80;
+					// MOD - START - RI - War horizon: wars we are already fighting, other than with the target's own bloc
+					if (isAtWar(i) && i != eTargetMaster && !kLoopTeam.isVassal(eTargetMaster))
+						iWeight = iWeight * iWarHorizonPercent / 100;
+					// MOD - END - RI - War horizon
 					iEnemyRelativeStrength += iWeight * ((isAtWar(i) ? 0 : iFreePowerBonus) + kLoopTeam.getPower(false)) / (((isAtWar(i) ? 1 : 2) + kLoopTeam.getAtWarCount(true, true))*kLoopTeam.AI_countMilitaryWeight(0)/2 + 20);
 				}
 			}
@@ -2431,27 +2459,29 @@ int CvTeamAI::AI_warCommitmentCost(TeamTypes eTarget, WarPlanTypes eWarPlan) con
 		}
 	}
 
-	if (AI_getEnemyPowerPercent() < 50)
+	// MOD - START - RI - War horizon: the steps read the horizon-weighted enemy power percent
+	if (iEnemyPowerPercent < 50)
 	{
 		iTotalCost /= 2;
 	}	
 	// The "let's not be suicidal even if the war spoils are very tempting" block
-	if  (AI_maxWarNearbyPowerRatio() < AI_getEnemyPowerPercent())
+	if  (AI_maxWarNearbyPowerRatio() < iEnemyPowerPercent)
 	{
 		iTotalCost *= 2;
 	}
-	if (AI_getEnemyPowerPercent() > 125)
+	if (iEnemyPowerPercent > 125)
 	{
 		iTotalCost *= 2;
 	}
-	if (AI_getEnemyPowerPercent() > 150)
+	if (iEnemyPowerPercent > 150)
 	{
 		iTotalCost *= 2;
 	}	
-	if (AI_getEnemyPowerPercent() > 200)
+	if (iEnemyPowerPercent > 200)
 	{
 		iTotalCost *= 2;
 	}	
+	// MOD - END - RI - War horizon
 
 	// war weariness
 	int iTotalWw = 0;
@@ -2697,7 +2727,31 @@ int CvTeamAI::AI_startWarVal(TeamTypes eTarget, WarPlanTypes eWarPlan) const
 // K-Mod end
 
 // XXX this should consider area power...
+// MOD - START - RI - War fatigue
+// In a war neither side is winning, the side that wants peace less is pulled toward the other's
+// end-war value as the stalemate drags on, so the existing peace deals and routes can conclude it.
 int CvTeamAI::AI_endWarVal(TeamTypes eTeam) const
+{
+	int iValue = AI_endWarValRaw(eTeam);
+	if (!isHuman())
+	{
+		const int iFatigue = AI_warFatiguePercent(eTeam);
+		if (iFatigue > 0)
+		{
+			const int iTheirValue = GET_TEAM(eTeam).AI_endWarValRaw(getID());
+			if (iTheirValue > iValue)
+			{
+				iValue += (iTheirValue - iValue) * iFatigue / 100;
+				iValue -= iValue % GC.getCachedINT(GD_DIPLOMACY_VALUE_REMAINDER);
+			}
+		}
+	}
+	return iValue;
+}
+
+// Former AI_endWarVal body.
+// MOD - END - RI - War fatigue
+int CvTeamAI::AI_endWarValRaw(TeamTypes eTeam) const
 {
 	FAssertMsg(eTeam != getID(), "shouldn't call this function on ourselves");
 	FAssertMsg(isAtWar(eTeam), "Current AI Team instance is expected to be at war with eTeam");
@@ -5708,6 +5762,10 @@ void CvTeamAI::AI_setWarSuccess(TeamTypes eIndex, int iNewValue)
 	{
 		m_aiWarSuccessFromBattles[eIndex] = 0;
 		m_aiWarSuccessFromCities[eIndex] = 0;
+		// MOD - START - RI - War fatigue
+		m_aiRecentWarSuccess[eIndex] = 0;
+		m_aiStalemateTurns[eIndex] = 0;
+		// MOD - END - RI - War fatigue
 	}
 	FAssert(AI_getWarSuccess(eIndex) >= 0);
 }
@@ -5716,7 +5774,61 @@ void CvTeamAI::AI_setWarSuccess(TeamTypes eIndex, int iNewValue)
 void CvTeamAI::AI_changeWarSuccess(TeamTypes eIndex, int iChange)
 {
 	AI_setWarSuccess(eIndex, (AI_getWarSuccess(eIndex) + iChange));
+	// MOD - START - RI - War fatigue
+	if (iChange > 0)
+	{
+		m_aiRecentWarSuccess[eIndex] += iChange * 100;
+	}
+	// MOD - END - RI - War fatigue
 }
+
+// MOD - START - RI - War fatigue
+int CvTeamAI::AI_getRecentWarSuccess(TeamTypes eIndex) const
+{
+	return m_aiRecentWarSuccess[eIndex];
+}
+
+int CvTeamAI::AI_getStalemateTurns(TeamTypes eIndex) const
+{
+	return m_aiStalemateTurns[eIndex];
+}
+
+// Called each turn we are at war with eTeam. Recent success fades by 1/(memory turns) per turn; the war
+// counts as won by a side whose recent success reaches AI_WAR_FATIGUE_WIN_SUCCESS and AI_WAR_FATIGUE_WIN_RATIO
+// percent of the other side's. Any such turn resets the stalemate, otherwise it grows by one.
+void CvTeamAI::AI_doWarFatigue(TeamTypes eTeam)
+{
+	const int iSpeedPercent = GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getVictoryDelayPercent();
+	const int iMemory = std::max(1, GC.getCachedINT(GD_AI_WAR_FATIGUE_MEMORY_TURNS) * iSpeedPercent / 100);
+	m_aiRecentWarSuccess[eTeam] -= m_aiRecentWarSuccess[eTeam] / iMemory;
+
+	const int iOurs = m_aiRecentWarSuccess[eTeam];
+	const int iTheirs = GET_TEAM(eTeam).AI_getRecentWarSuccess(getID());
+	const int iWinSuccess = GC.getCachedINT(GD_AI_WAR_FATIGUE_WIN_SUCCESS) * 100;
+	const int iWinRatio = GC.getCachedINT(GD_AI_WAR_FATIGUE_WIN_RATIO);
+	const bool bWeWin = iOurs >= iWinSuccess && 100 * iOurs >= iWinRatio * iTheirs;
+	const bool bTheyWin = iTheirs >= iWinSuccess && 100 * iTheirs >= iWinRatio * iOurs;
+	const int iOldStalemate = m_aiStalemateTurns[eTeam];
+	if (bWeWin || bTheyWin)
+	{
+		m_aiStalemateTurns[eTeam] = 0;
+	}
+	else
+	{
+		m_aiStalemateTurns[eTeam]++;
+	}
+}
+
+// 0 for the first AI_WAR_FATIGUE_GRACE_TURNS of stalemate, rising to 100 over AI_WAR_FATIGUE_RAMP_TURNS more
+// (both scaled by game speed).
+int CvTeamAI::AI_warFatiguePercent(TeamTypes eTeam) const
+{
+	const int iSpeedPercent = GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getVictoryDelayPercent();
+	const int iGrace = GC.getCachedINT(GD_AI_WAR_FATIGUE_GRACE_TURNS) * iSpeedPercent / 100;
+	const int iRamp = std::max(1, GC.getCachedINT(GD_AI_WAR_FATIGUE_RAMP_TURNS) * iSpeedPercent / 100);
+	return range((m_aiStalemateTurns[eTeam] - iGrace) * 100 / iRamp, 0, 100);
+}
+// MOD - END - RI - War fatigue
 
 
 int CvTeamAI::AI_getWarSuccessFromBattles(TeamTypes eIndex) const
@@ -6003,6 +6115,10 @@ void CvTeamAI::read(FDataStreamBase* pStream)
 	// MOD - START - RI - Human Reputation
 	pStream->Read(MAX_TEAMS, m_aiHumanReputation);
 	// MOD - END - RI - Human Reputation
+	// MOD - START - RI - War fatigue
+	pStream->Read(MAX_TEAMS, m_aiRecentWarSuccess);
+	pStream->Read(MAX_TEAMS, m_aiStalemateTurns);
+	// MOD - END - RI - War fatigue
 }
 
 
@@ -6039,6 +6155,10 @@ void CvTeamAI::write(FDataStreamBase* pStream)
 	// MOD - START - RI - Human Reputation
 	pStream->Write(MAX_TEAMS, m_aiHumanReputation);
 	// MOD - END - RI - Human Reputation
+	// MOD - START - RI - War fatigue
+	pStream->Write(MAX_TEAMS, m_aiRecentWarSuccess);
+	pStream->Write(MAX_TEAMS, m_aiStalemateTurns);
+	// MOD - END - RI - War fatigue
 }
 
 // K-Mod - AI tactical memory.
@@ -6416,6 +6536,9 @@ void CvTeamAI::AI_doCounter()
 				if (isAtWar((TeamTypes)iI))
 				{
 					AI_changeAtWarCounter(((TeamTypes)iI), 1);
+					// MOD - START - RI - War fatigue
+					AI_doWarFatigue((TeamTypes)iI);
+					// MOD - END - RI - War fatigue
 				}
 				else
 				{
@@ -6648,6 +6771,7 @@ void CvTeamAI::AI_doWar()
 		}
 
 		bool bEnemyVictoryLevel4 = GET_TEAM(eLoopTeam).AI_isAnyMemberDoVictoryStrategyLevel4();
+
 
 		if (AI_getWarPlan(eLoopTeam) == WARPLAN_PREPARING_LIMITED)
 		{
@@ -7086,6 +7210,7 @@ void CvTeamAI::AI_doWar()
 		}
 	}
 	// MOD - END - RI - Barbarian Prey First
+
 
 	// MOD - START - RI - Colonial Prey
 	// The one war a colonial power SHOULD be starting, and the reason the suppression above can stay as
@@ -7533,6 +7658,7 @@ void CvTeamAI::AI_doWar()
 					AI_setWarPlan(eBestTeam, WARPLAN_DOGPILE);
 				}
 			}
+
 		}
 	}
 }

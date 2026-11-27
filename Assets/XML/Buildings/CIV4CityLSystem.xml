@@ -1341,6 +1341,8 @@
 			<Scale>0.7</Scale>
 		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_WELL">
+			<Attribute Class="Era">ERA_ANCIENT</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/well/well.nif</Attribute>
 			<Scale>0.7</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_WELL">

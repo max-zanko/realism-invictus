@@ -698,9 +698,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SPEARMAN_BANTU</Tag>
-		<English>Spearman (Luba)</English>
+		<English>Spearman (Edo)</English>
 		<German>
-			<Text>Luba-Speerk&#228;mpfer</Text>
+			<Text>Edo-Speerk&#228;mpfer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1185,9 +1185,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_PIKEMAN_BANTU</Tag>
-		<English>Heavy Spearman (Swahili)</English>
+		<English>Heavy Spearman (Edo)</English>
 		<German>
-			<Text>Gepanzerter Swahili-Speerk&#228;mpfer</Text>
+			<Text>Gepanzerter Edo-Speerk&#228;mpfer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1997,9 +1997,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_AXEMAN_BANTU</Tag>
-		<English>Axeman (Luba)</English>
+		<English>Axeman (Edo)</English>
 		<German>
-			<Text>Luba-Axtk&#228;mpfer</Text>
+			<Text>Edo-Axtk&#228;mpfer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2484,9 +2484,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MACEMAN_BANTU</Tag>
-		<English>Man-at-Arms (Swahili)</English>
+		<English>Man-at-Arms (Edo)</English>
 		<German>
-			<Text>Swahili-Lakai</Text>
+			<Text>Edo-Lakai</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -3903,6 +3903,15 @@
 		<English>Foot Knight (Farimba)</English>
 		<German>
 			<Text>Farimba</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FOOT_KNIGHT_BENIN</Tag>
+		<English>Foot Knight (Edo)</English>
+		<German>
+			<Text>Edo-Ritter zu Fu&#223;</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

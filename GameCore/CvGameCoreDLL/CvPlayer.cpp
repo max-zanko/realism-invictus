@@ -40,6 +40,7 @@
 #include "BetterBTSAI.h"
 //bbai end
 
+
 // Public Functions...
 
 CvPlayer::CvPlayer()
@@ -108,6 +109,7 @@ CvPlayer::CvPlayer()
 	// MOD - END - Unit Roles
 	m_paiUnitClassCount = NULL;
 	m_paiUnitClassMaking = NULL;
+	m_paiLedUnitClassCount = NULL; // MOD - RI - Griot
 	// MOD - START - Player Build Caching
 	m_paiBuilderCount = NULL;
 	// MOD - END - Player Build Caching
@@ -927,6 +929,7 @@ void CvPlayer::uninit()
 	// MOD - END - Unit Roles
 	SAFE_DELETE_ARRAY(m_paiUnitClassCount);
 	SAFE_DELETE_ARRAY(m_paiUnitClassMaking);
+	SAFE_DELETE_ARRAY(m_paiLedUnitClassCount); // MOD - RI - Griot
 	// MOD - START - Player Build Caching
 	SAFE_DELETE_ARRAY(m_paiBuilderCount);
 	// MOD - END - Player Build Caching
@@ -1451,10 +1454,15 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 		m_paiUnitClassCount = new int [GC.getNumUnitClassInfos()];
 		FAssertMsg(m_paiUnitClassMaking==NULL, "about to leak memory, CvPlayer::m_paiUnitClassMaking");
 		m_paiUnitClassMaking = new int [GC.getNumUnitClassInfos()];
+		// MOD - START - RI - Griot
+		FAssertMsg(m_paiLedUnitClassCount==NULL, "about to leak memory, CvPlayer::m_paiLedUnitClassCount");
+		m_paiLedUnitClassCount = new int [GC.getNumUnitClassInfos()];
+		// MOD - END - RI - Griot
 		for (iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
 		{
 			m_paiUnitClassCount[iI] = 0;
 			m_paiUnitClassMaking[iI] = 0;
+			m_paiLedUnitClassCount[iI] = 0; // MOD - RI - Griot
 		}
 
 		// MOD - START - Player Build Caching
@@ -2893,6 +2901,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	int iI;
 	CLinkList<IDInfo> oldUnits;
 	std::vector<int> aeFreeSpecialists;
+
 
 	pCityPlot = pOldCity->plot();
 
@@ -13679,6 +13688,12 @@ void CvPlayer::setCombatExperience(int iExperience)
 						UnitTypes eLoopUnit = (UnitTypes)((iI + iRandOffset) % GC.getNumUnitInfos());
 						if (GC.getUnitInfo(eLoopUnit).getLeaderExperience() > 0 || GC.getUnitInfo(eLoopUnit).getLeaderPromotion() != NO_PROMOTION)
 						{
+							// MOD - START - RI - Griot: a trained leader is never born from combat experience
+							if (GC.getUnitInfo(eLoopUnit).getProductionCost() > 0)
+							{
+								continue;
+							}
+							// MOD - END - RI - Griot
 							// MOD - START - Unique Great People (Mexico)
 							UnitClassTypes eUnitClass = (UnitClassTypes)GC.getUnitInfo(eLoopUnit).getUnitClassType();
 							UnitTypes iUniqueUnit = (UnitTypes)GC.getCivilizationInfo((CivilizationTypes)getCivilizationType()).getCivilizationUnits((int)eUnitClass);
@@ -16694,9 +16709,26 @@ bool CvPlayer::isUnitClassMaxedOut(UnitClassTypes eIndex, int iExtra) const
 	}
 	else
 	{	
-		return ((getUnitClassCount(eIndex) + iExtra) >= iMaxInstances); // MOD - RI - Religion Rework
+		// MOD - START - RI - Griot: a leader that joined a unit still occupies its slot while that unit lives
+		return ((getUnitClassCount(eIndex) + getLedUnitClassCount(eIndex) + iExtra) >= iMaxInstances); // MOD - RI - Religion Rework
+		// MOD - END - RI - Griot
 	}
 }
+
+// MOD - START - RI - Griot
+int CvPlayer::getLedUnitClassCount(UnitClassTypes eIndex) const
+{
+	FASSERT_BOUNDS(0, GC.getNumUnitClassInfos(), eIndex, "CvPlayer::getLedUnitClassCount");
+	return m_paiLedUnitClassCount[eIndex];
+}
+
+void CvPlayer::changeLedUnitClassCount(UnitClassTypes eIndex, int iChange)
+{
+	FASSERT_BOUNDS(0, GC.getNumUnitClassInfos(), eIndex, "CvPlayer::changeLedUnitClassCount");
+	m_paiLedUnitClassCount[eIndex] += iChange;
+	FAssert(m_paiLedUnitClassCount[eIndex] >= 0);
+}
+// MOD - END - RI - Griot
 
 
 void CvPlayer::changeUnitClassCount(UnitClassTypes eIndex, int iChange)
@@ -22748,6 +22780,22 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	ReadStreamableFFreeListTrashArray(m_plotGroups, pStream);
 	ReadStreamableFFreeListTrashArray(m_cities, pStream);
 	ReadStreamableFFreeListTrashArray(m_units, pStream);
+	// MOD - START - RI - Griot: rebuild the led-unit counts from the units just read
+	{
+		for (int iClass = 0; iClass < GC.getNumUnitClassInfos(); iClass++)
+		{
+			m_paiLedUnitClassCount[iClass] = 0;
+		}
+		int iLoop;
+		for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+		{
+			if (pLoopUnit->getLeaderUnitType() != NO_UNIT)
+			{
+				changeLedUnitClassCount((UnitClassTypes)GC.getUnitInfo(pLoopUnit->getLeaderUnitType()).getUnitClassType(), 1);
+			}
+		}
+	}
+	// MOD - END - RI - Griot
 	ReadStreamableFFreeListTrashArray(m_selectionGroups, pStream);
 	ReadStreamableFFreeListTrashArray(m_eventsTriggered, pStream);
 

@@ -150,17 +150,6 @@
   </TEXT> 
   -->
   <!-- END:   UNITCLASS_BABYLON_ONLY -->
-   <!-- BEGIN:   UNITCLASS_BANTU_ONLY -->
-  <TEXT>
-    <Tag>TXT_KEY_UNIT_BANTU_UNIQUE_ARCHER</Tag>
-    <English>Maasai Moran</English>
-    <German>
-      <Text>Maasaikrieger</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </German>
-  </TEXT>
-  <!-- END:   UNITCLASS_BANTU_ONLY -->
   <!-- BEGIN:   UNITCLASS_BERBER_ONLY -->
   <TEXT>
     <Tag>TXT_KEY_UNIT_BERBER_BARBARY_CORSAIR</Tag>
@@ -665,6 +654,15 @@
     <English>Dahomey Amazons</English>
     <German>
       <Text>Dahomey-Amazone</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_MALI_GRIOT</Tag>
+    <English>Griot</English>
+    <German>
+      <Text>Griot</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>

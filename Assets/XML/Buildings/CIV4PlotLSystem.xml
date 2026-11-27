@@ -12156,6 +12156,19 @@
 			<Attribute Class="Scalar">szForceContourGeometry:shadow</Attribute>
 			<Scale>0.4</Scale>
 			<Translate>-1,11</Translate>
+		</ArtRef>	
+		<ArtRef Name="goal:IMPROVEMENT_QUARRY_SALT">
+			<Attribute Class="Improvement">IMPROVEMENT_QUARRY_SALT</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Salt_pit/saltpit.nif</Attribute>
+		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_HORSE_BREEDER">
+			<Attribute Class="Improvement">IMPROVEMENT_QUARRY_SALT</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Hungary_Horse/pasture.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Pasture/Pasture.kfm</Attribute>
 		</ArtRef>		
 		<!-- mine -->
 		<ArtRef Name="goal:IMPROVEMENT_FORTIFIED_MONASTERY_CELT">
@@ -12379,30 +12392,6 @@
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Quarry/QuarryModern.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Quarry/QuarryModern.kfm</Attribute>
 		</ArtRef>
-		<ArtRef Name="goal:IMPROVEMENT_QUARRY_SALT">
-			<Attribute Class="Improvement">IMPROVEMENT_QUARRY</Attribute>
-			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
-			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
-			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
-			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Quarry/Quarry.nif</Attribute>
-			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Quarry/Quarry.kfm</Attribute>
-		</ArtRef>
-		<ArtRef Name="goal:IMPROVEMENT_QUARRY_SALT">
-			<Attribute Class="Improvement">IMPROVEMENT_QUARRY</Attribute>
-			<Attribute Class="Era">ERA_INDUSTRIAL</Attribute>
-			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
-			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
-			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Quarry/QuarryInd.nif</Attribute>
-			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Quarry/QuarryModern.kfm</Attribute>
-		</ArtRef>
-		<ArtRef Name="goal:IMPROVEMENT_QUARRY_SALT">
-			<Attribute Class="Improvement">IMPROVEMENT_QUARRY</Attribute>
-			<Attribute Class="Era">ERA_MODERN,ERA_FUTURE</Attribute>
-			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
-			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
-			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Quarry/QuarryModern.nif</Attribute>
-			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Quarry/QuarryModern.kfm</Attribute>
-		</ArtRef>
 		<!-- Windmill -->
 		<ArtRef Name="goal:IMPROVEMENT_WINDMILL">
 			<Attribute Class="Improvement">IMPROVEMENT_WINDMILL</Attribute>
@@ -12484,12 +12473,12 @@
 	<!-- *************************************************************************** -->
 	<!-- ERA WATERWORKED START -->
 	<LProduction From="PLOT_ROOT">
-		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_WATER_WORKED,!IMPROVEMENT_DEPLETED_LAND,!IMPROVEMENT_MINE,!IMPROVEMENT_MINE_PRECIOUS,!IMPROVEMENT_WELL,!IMPROVEMENT_WORKSHOP,!IMPROVEMENT_LUMBERMILL,!IMPROVEMENT_PASTURE,!IMPROVEMENT_QUARRY,!IMPROVEMENT_WHALING_BOATS,!IMPROVEMENT_WINDMILL,!IMPROVEMENT_TIMAR_OTTOMAN,!IMPROVEMENT_FISHING_BOATS,!IMPROVEMENT_FISHING_BOATS_JAPAN,!IMPROVEMENT_FISHING_BOATS_AUSTRONESIA,!IMPROVEMENT_FISHING_BOATS_VIKING,!IMPROVEMENT_FISHING_FLOTILLA_VIKING,!IMPROVEMENT_FISHING_FLEET_VIKING,!IMPROVEMENT_CHINAMPA,!IMPROVEMENT_FORTIFIED_MONASTERY_CELT,!IMPROVEMENT_SETTLEMENT,!IMPROVEMENT_SETTLEMENT_ARABIA,!IMPROVEMENT_SETTLEMENT_BERBER,!IMPROVEMENT_OFFSHORE_PLATFORM,!IMPROVEMENT_OFFSHORE_PLATFORM_GAS</Attribute>
+		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_WATER_WORKED,!IMPROVEMENT_DEPLETED_LAND,!IMPROVEMENT_MINE,!IMPROVEMENT_MINE_PRECIOUS,!IMPROVEMENT_WELL,!IMPROVEMENT_WORKSHOP,!IMPROVEMENT_LUMBERMILL,!IMPROVEMENT_PASTURE,!IMPROVEMENT_QUARRY,!IMPROVEMENT_WHALING_BOATS,!IMPROVEMENT_WINDMILL,!IMPROVEMENT_TIMAR_OTTOMAN,!IMPROVEMENT_FISHING_BOATS,!IMPROVEMENT_FISHING_BOATS_JAPAN,!IMPROVEMENT_FISHING_BOATS_AUSTRONESIA,!IMPROVEMENT_FISHING_BOATS_VIKING,!IMPROVEMENT_FISHING_FLOTILLA_VIKING,!IMPROVEMENT_FISHING_FLEET_VIKING,!IMPROVEMENT_CHINAMPA,!IMPROVEMENT_FORTIFIED_MONASTERY_CELT,!IMPROVEMENT_SETTLEMENT,!IMPROVEMENT_SETTLEMENT_ARABIA,!IMPROVEMENT_SETTLEMENT_BERBER,!IMPROVEMENT_OFFSHORE_PLATFORM,!IMPROVEMENT_OFFSHORE_PLATFORM_GAS,!IMPROVEMENT_QUARRY_SALT,!IMPROVEMENT_HORSE_BREEDER</Attribute>
 		<To Name="Node_24x24"/>
 	</LProduction>
 	<!-- *************************************************************************** -->
 	<LProduction From="PLOT_ROOT" Name="LandImprovementProd">
-		<Attribute Class="Improvement">IMPROVEMENT_MINE,IMPROVEMENT_MINE_PRECIOUS,IMPROVEMENT_WELL,IMPROVEMENT_WORKSHOP,IMPROVEMENT_LUMBERMILL,IMPROVEMENT_FORT,IMPROVEMENT_PASTURE,IMPROVEMENT_QUARRY,IMPROVEMENT_WINDMILL,IMPROVEMENT_TIMAR_OTTOMAN,IMPROVEMENT_CHINAMPA,IMPROVEMENT_FORTIFIED_MONASTERY_CELT,IMPROVEMENT_SLASH_AND_FIRE,IMPROVEMENT_SETTLEMENT,IMPROVEMENT_SETTLEMENT_ARABIA,IMPROVEMENT_SETTLEMENT_BERBER</Attribute>
+		<Attribute Class="Improvement">IMPROVEMENT_MINE,IMPROVEMENT_MINE_PRECIOUS,IMPROVEMENT_WELL,IMPROVEMENT_WORKSHOP,IMPROVEMENT_LUMBERMILL,IMPROVEMENT_FORT,IMPROVEMENT_PASTURE,IMPROVEMENT_QUARRY,IMPROVEMENT_WINDMILL,IMPROVEMENT_TIMAR_OTTOMAN,IMPROVEMENT_CHINAMPA,IMPROVEMENT_FORTIFIED_MONASTERY_CELT,IMPROVEMENT_SLASH_AND_FIRE,IMPROVEMENT_SETTLEMENT,IMPROVEMENT_SETTLEMENT_ARABIA,IMPROVEMENT_SETTLEMENT_BERBER,IMPROVEMENT_QUARRY_SALT,IMPROVEMENT_HORSE_BREEDER</Attribute>
 		<Attribute Class="Scalar">bNotBFS:1</Attribute>
 		<To Name="Leaf_LandImprovement_4x4"/>
 	</LProduction>

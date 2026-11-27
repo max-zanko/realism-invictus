@@ -6868,7 +6868,7 @@ BeginPlot
 	PlotType=2
 	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=37, (Massinissa)
+		UnitType=UNIT_BERBER_WARRIOR, UnitOwner=37, (Massinissa)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -6876,7 +6876,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=37, (Massinissa)
+		UnitType=UNIT_BERBER_WARRIOR, UnitOwner=37, (Massinissa)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -6884,7 +6884,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=37, (Massinissa)
+		UnitType=UNIT_SETTLER_BERBER, UnitOwner=37, (Massinissa)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_EXPANSIONIST
 		FacingDirection=4
@@ -19746,7 +19746,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=26, (Matthias Corvinus)
+		UnitType=UNIT_SETTLER_HUNGARY, UnitOwner=26, (Matthias Corvinus)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_EXPANSIONIST
 		FacingDirection=4
@@ -28082,7 +28082,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=38, (David)
+		UnitType=UNIT_SETTLER_ISRAEL, UnitOwner=38, (David)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_SETTLE
@@ -32438,7 +32438,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=25, (Hammurabi)
+		UnitType=UNIT_SETTLER_BABYLON, UnitOwner=25, (Hammurabi)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_SETTLE
@@ -36509,7 +36509,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=14, (Cyrus II)
+		UnitType=UNIT_INDO_ARYAN_SETTLER, UnitOwner=14, (Cyrus II)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_EXPANSIONIST
 		FacingDirection=4
@@ -57498,7 +57498,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=28, (Suryavarman II)
+		UnitType=UNIT_SETTLER_KHMER, UnitOwner=28, (Suryavarman II)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_SETTLE
@@ -104832,7 +104832,7 @@ BeginPlot
 		UnitAIType=UNITAI_ATTACK
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=34, (Pacal II)
+		UnitType=UNIT_SETTLER_MAYA, UnitOwner=34, (Pacal II)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_EXPANSIONIST
 		FacingDirection=4

@@ -150,6 +150,7 @@ Civ4BeyondSwordMods::Civ4BeyondSwordMods()
 	, m_bAqueductSourcePatched(false) // MOD - RI - Aqueduct Same Area
 	, m_bLSystemPlotJitterPatched(false) // MOD - RI - Farm growth jitter
 	, m_bLSystemCropAreaOffsetPatched(false) // MOD - RI - Farm growth offset
+	, m_bFlagLeaderBadgePatched(false) // MOD - RI - Griot flag badge
 {
 }
 
@@ -1946,6 +1947,717 @@ public:
 		}
 	}
 };
+
+// MOD - START - RI - Griot flag badge
+/*	FUN_006020e0 (V1; V2 0x1C0 lower) updates a unit flag's medallion actor (Medallions.kfm).
+	Its plot-unit loop sets a byte local [ESP+0x13] when any unit is led, and after the loop it
+	activates medallion sequence 0x5F + (byte != 0): 95 hides the badge, 96 shows the Great
+	General's. We let the byte carry which kind of leader it is and use it as the offset:
+	95 none, 96 Great General, 97 trained leader (Griot). Sequence 97 is RI's
+	Medallions_MD_UpgradeMedallion_08_GriotMedallionON.kf (GriotMedallion node); RI's 95/96
+	clips also hide that node.
+
+	Site A, the leader test in the loop (18 bytes; ESI = CvUnit*):
+	  8B CE  FF 15 <imp32>  83 F8 FF  74 05  C6 44 24 13 01
+	  MOV ECX,ESI / CALL [getLeaderUnitType] / CMP EAX,-1 / JZ +5 / MOV byte [ESP+0x13],1
+	-> 8D 44 24 13  50  56  E8 <rel32>  83 C4 08  90 90 90 90
+	  LEA EAX,[ESP+0x13] / PUSH EAX / PUSH ESI / CALL smcFlagLeaderBadge / ADD ESP,8 / NOPs
+	The helper is cdecl, so EBX/EBP/ESI/EDI survive; EAX/ECX/EDX are reloaded before use.
+
+	Site B, the sequence id (14 bytes):
+	  33 C9  38 4C 24 13  66 89 54 24 18  0F 95 C1
+	  XOR ECX,ECX / CMP [ESP+0x13],CL / MOV [ESP+0x18],DX / SETNZ CL   (then ADD ECX,0x5F)
+	-> CMP becomes 8A 4C 24 13 (MOV CL,[ESP+0x13]) and SETNZ becomes 90 90 90. */
+static void __cdecl smcFlagLeaderBadge(CvUnit* pUnit, char* pBadge)
+{
+	UnitTypes const eLeader = pUnit->getLeaderUnitType();
+	if (eLeader == NO_UNIT)
+		return;
+	if (GC.getUnitInfo(eLeader).getProductionCost() > 0)
+	{
+		if (*pBadge == 0)
+			*pBadge = 2; // trained leader; a Great General in the stack takes precedence
+	}
+	else
+		*pBadge = 1;
+}
+
+class FlagLeaderBadgePatch : public RuntimePatch
+{
+public:
+	void apply() // override
+	{
+		static const byte aLoop[] = {
+			0x8B, 0xCE,  0xFF, 0x15, 0x00, 0x00, 0x00, 0x00,  0x83, 0xF8, 0xFF,  0x74, 0x05,
+			0xC6, 0x44, 0x24, 0x13, 0x01 };
+		static const byte aLoopMask[] = {
+			0xFF, 0xFF,  0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,  0xFF, 0xFF, 0xFF,  0xFF, 0xFF,
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF };
+		static const byte aId[] = {
+			0x33, 0xC9,  0x38, 0x4C, 0x24, 0x13,  0x66, 0x89, 0x54, 0x24, 0x18,  0x0F, 0x95, 0xC1 };
+		static const DWORD aLoopKnown[] = { 0x006021C7u, 0x00602007u };   // V1, V2
+		static const DWORD aIdKnown[]   = { 0x00602298u, 0x006020D8u };   // V1, V2 (the XOR ECX,ECX)
+		char const* szHowLoop = "";
+		char const* szHowId = "";
+		byte* const pLoop = smcLocate(aLoop, aLoopMask, ARRAYSIZE(aLoop), aLoopKnown, 2, 0, &szHowLoop);
+		byte* const pId = smcLocate(aId, NULL, ARRAYSIZE(aId), aIdKnown, 2, 0, &szHowId);
+		if (pLoop == NULL || pId == NULL)
+		{
+			smcLog("FlagLeaderBadgePatch: site not found (loop %p, id %p); skipped", pLoop, pId);
+			return;
+		}
+		byte aNewLoop[18] = {
+			0x8D, 0x44, 0x24, 0x13,  0x50,  0x56,  0xE8, 0x00, 0x00, 0x00, 0x00,
+			0x83, 0xC4, 0x08,  0x90, 0x90, 0x90, 0x90 };
+		INT32 const iRel = static_cast<INT32>(
+				reinterpret_cast<byte*>(&smcFlagLeaderBadge) - (pLoop + 11));
+		memcpy(aNewLoop + 7, &iRel, 4);
+		byte aNewId[14];
+		memcpy(aNewId, aId, sizeof(aNewId));
+		aNewId[2] = 0x8A;                                        // CMP r/m8,r8 -> MOV r8,r/m8
+		aNewId[11] = 0x90; aNewId[12] = 0x90; aNewId[13] = 0x90; // SETNZ CL -> NOPs
+		if (!smcWrite(pId, aNewId, sizeof(aNewId)) || !smcWrite(pLoop, aNewLoop, sizeof(aNewLoop)))
+		{
+			smcLog("FlagLeaderBadgePatch: write FAILED");
+			return;
+		}
+		smcLog("FlagLeaderBadgePatch: leader test at 0x%p (%s), badge id at 0x%p (%s)",
+				pLoop, szHowLoop, pId, szHowId);
+	}
+};
+// MOD - END - RI - Griot flag badge
+
+// MOD - START - RI - Flag stack count
+/*	Medallions.kfm has 7 dot slots, so a unit flag shows at most 7 dots. For bigger stacks we
+	add a gamefont number to the medallion billboard (UpgradeMedallion01), built with the same
+	engine text object map signs use (FUN_00608330, text at sign+0xA0). That object is 16 bytes:
+	  [0] font  [1] text geometry  [2] backing plate  [3] NiNode (not owned: its parent holds it)
+	Engine calls (V1 addresses; all read at runtime from CALLs in the sign builder):
+	  FUN_00411d50()                          font owner; billboard font = [[owner+0x138]+0xC]
+	  FUN_006a0ea0  ESI=T, push font, RET 4   init T, create its node
+	  FUN_00415c60  EAX=&slot, EBX=wchar_t*   build an engine wide string in the slot, RET
+	  FUN_006a0f10  ECX=T, push char, push string, RET 8   set the text (frees the string)
+	  FUN_006a10e0  push NiColorA, push T, RET 0x14        size the plate to the text, colour it
+	  FUN_006a0d90  EDI=T, RET                detach + free text and plate, T[3] = 0
+	                (0x110 before FUN_006a0ea0, same object file; its prologue is checked)
+	  FUN_004a5c50  cdecl (root, name)        find a named node
+	Node refcount is at +4 (Release at 0 = vtable[0](1)); NiNode vtable +0x78 = AttachChild
+	(child, 0), +0x7C = DetachChild(&out, child); local translation +0x54, scale +0x60.
+
+	Hook 1 (update), in FUN_006020e0 (V1 0x006021AB, V2 0x1C0 lower):
+	  3B D8  0F 8D <rel32>  8B 34 99      CMP EBX,EAX / JGE loop-exit / MOV ESI,[ECX+EBX*4]
+	The JGE is retargeted to a cave: MOV EDI,[ESP+0x30] (the loop exit's own instruction),
+	PUSH ECX (the plot's unit array: the loop reloads ECX = vector begin each pass),
+	PUSH EBX (unit count), PUSH EDI (flag), [badge sync], CALL smcFlagStackCount, JMP to the
+	loop exit's successor (0x0060227D). EBP (dots activated) survives the stdcall helpers.
+	Colours follow the city population number (getCityBillboardSizeIconColors for a foreign
+	city): owner's secondary colour as <color> markup on the text, primary on the plate.
+	Hook 2 (teardown), the entry of the flag destructor FUN_006023b0 (V1; V2 0x006021F0):
+	  6A FF 68 <imm32> 64 A1 00 00 00 00 ... C7 06 <vtable>   (7 bytes moved to the cave)
+	The cave calls smcFlagDestroyed(this) and replays PUSH -1 / PUSH imm32 before jumping back.
+
+	We hold a reference on the text node and on its parent, so neither can be freed (or its
+	address reused) while we point at it: a medallion NIF rebuilt under a living flag shows up
+	as a different parent and is torn down and rebuilt. If hook 2 fails, the cost is a leak. */
+typedef DWORD (__cdecl* SmcFontOwnerFn)();
+typedef byte* (__cdecl* SmcFindNodeFn)(void* pRoot, char const* szName);
+typedef void (__stdcall* SmcTextPlateFn)(DWORD* pText, float fR, float fG, float fB, float fA);
+
+static DWORD g_pfnFlagCountFontOwner = 0;  // FUN_00411d50
+static DWORD g_pfnFlagCountTextInit = 0;   // FUN_006a0ea0
+static DWORD g_pfnFlagCountMakeWStr = 0;   // FUN_00415c60
+static DWORD g_pfnFlagCountSetText = 0;    // FUN_006a0f10
+static DWORD g_pfnFlagCountPlate = 0;      // FUN_006a10e0
+static DWORD g_pfnFlagCountTeardown = 0;   // FUN_006a0d90
+static DWORD g_pfnFlagCountFindNode = 0;   // FUN_004a5c50
+static DWORD g_pfnFlagCountUpdateProps = 0; // FUN_008f72f0 (UpdateProperties, ECX=node, no args)
+static DWORD g_pfnFlagCountPlateGeom = 0;   // FUN_00435b60 (EAX=plate, ESI=&smart ptr out; called by the teardown)
+
+static int const kFlagMedallionDots = 7; // dot slots in Medallions.kfm
+
+struct SmcTextLayer
+{
+	DWORD aText[4];   // the engine text object
+	byte* pNode;      // aText[3] (referenced)
+	byte* pPlateGeom; // plate geometry last reshaped (referenced, so a new plate never reuses its address)
+};
+struct SmcFlagCount
+{
+	byte* pParent;          // UpgradeMedallion01 (referenced)
+	SmcTextLayer kMain;     // the number on its primary-colour plate
+	SmcTextLayer kBorder;   // the same digits, on a plate one border wider all round, set just behind
+	int iShown;             // count on display; 0 = hidden
+	PlayerTypes eShownOwner; // whose colours it is drawn in
+};
+typedef std::map<void*, SmcFlagCount*> SmcFlagCountMap;
+static SmcFlagCountMap g_flagCounts;
+
+static bool g_bFlagCountDefinesRead = false;
+static float g_fFlagCountX = 0.0f;
+static float g_fFlagCountY = 0.0f;
+static float g_fFlagCountZ = 0.0f;
+static float g_fFlagCountScale = 0.0f;
+static float g_fFlagCountPlateWidth = 1.0f;
+static float g_fFlagCountPlateHeight = 1.0f;
+static float g_fFlagCountPlateX = 0.0f;
+static float g_fFlagCountPlateY = 0.0f;
+static float g_fFlagCountBorder = 0.0f;
+// BUG option MainInterface__FlagStackCount (Map tab), refreshed live in refreshPlotHelp()
+static bool g_bFlagStackCountEnabled = true;
+
+static void niAddRef(byte* p)
+{
+	InterlockedIncrement(reinterpret_cast<LONG*>(p + 4));
+}
+
+static void niRelease(byte* p)
+{
+	if (p != NULL && InterlockedDecrement(reinterpret_cast<LONG*>(p + 4)) == 0)
+	{
+		__asm
+		{
+			mov ecx, p
+			mov eax, [ecx]
+			push 1
+			call dword ptr [eax]   // scalar deleting destructor
+		}
+	}
+}
+
+static void niAttachChild(byte* pParent, byte* pChild)
+{
+	__asm
+	{
+		mov ecx, pParent
+		mov eax, [ecx]
+		push 0
+		push pChild
+		call dword ptr [eax + 0x78]
+	}
+}
+
+static void niDetachChild(byte* pParent, byte* pChild)
+{
+	byte* pOut = NULL;
+	__asm
+	{
+		mov ecx, pParent
+		mov eax, [ecx]
+		push pChild
+		lea edx, pOut
+		push edx
+		call dword ptr [eax + 0x7C]
+	}
+	niRelease(pOut); // the smart pointer DetachChild hands back
+}
+
+static void smcTextInit(DWORD* pText, DWORD uiFont)
+{
+	DWORD const fn = g_pfnFlagCountTextInit;
+	__asm
+	{
+		mov esi, pText
+		push uiFont
+		call fn
+	}
+}
+
+static void smcTextSetString(DWORD* pText, wchar_t const* szText)
+{
+	DWORD const fnMake = g_pfnFlagCountMakeWStr;
+	DWORD const fnSet = g_pfnFlagCountSetText;
+	__asm
+	{
+		push 0          // char: no vertical recentring
+		push 0          // string slot, filled by FUN_00415c60
+		mov eax, esp
+		mov ebx, szText
+		call fnMake
+		mov ecx, pText
+		call fnSet      // RET 8 pops both; frees the string
+	}
+}
+
+/*	New geometry has no render state until UpdateProperties runs on it (the sign builder calls
+	FUN_008f72f0 after attaching its text); without it the renderer skips the number. */
+static void niUpdateProperties(byte* pNode)
+{
+	DWORD const fn = g_pfnFlagCountUpdateProps;
+	__asm
+	{
+		mov ecx, pNode
+		call fn
+	}
+}
+
+static void smcTextTeardown(DWORD* pText)
+{
+	DWORD const fn = g_pfnFlagCountTeardown;
+	__asm
+	{
+		mov edi, pText
+		call fn
+	}
+}
+
+/*	The engine plate (FUN_006a10e0) spans the text mesh's largest coordinate either way and
+	sits half a line below the text origin: far wider than the digits on our flag. After each
+	plate build we scale its rows (node-space x and y; NiMatrix3 is row-major, v' = M v) and
+	shift it vertically, once per plate geometry. The engine only rebuilds the geometry when
+	the text outgrows it; we hold a reference on the one we reshaped so a rebuilt plate can't
+	come back at the same address and be skipped. */
+static byte* smcTextPlateGeometry(DWORD* pText) // referenced pointer, or NULL
+{
+	if (pText[2] == 0 || g_pfnFlagCountPlateGeom == 0)
+		return NULL;
+	byte* pSlot = NULL;
+	DWORD const uiPlate = pText[2];
+	DWORD const fn = g_pfnFlagCountPlateGeom;
+	__asm
+	{
+		mov eax, uiPlate
+		lea esi, pSlot
+		call fn
+	}
+	return pSlot;
+}
+
+/*	The engine plate's size before our reshape, measured as FUN_006a10e0 does: half-width =
+	FUN_006b0a00, the largest |coordinate| of the text mesh (text object +0x34 -> geometry,
+	+0xB4 -> data: vertex count u16 at +0xC, vertices at +0x20); height = the line height at
+	[text object]+4. Used to grow the border plate by the same amount on every side. */
+static bool smcTextPlateExtents(DWORD const* pText, float& fHalfWidth, float& fHeight)
+{
+	fHalfWidth = 0.0f;
+	fHeight = 0.0f;
+	if (pText[1] == 0)
+		return false;
+	byte const* const pTextObj = reinterpret_cast<byte const*>(pText[1]);
+	byte const* const pLine = *reinterpret_cast<byte* const*>(pTextObj);
+	byte const* const pGeom = *reinterpret_cast<byte* const*>(pTextObj + 0x34);
+	if (pLine == NULL || pGeom == NULL)
+		return false;
+	fHeight = *reinterpret_cast<float const*>(pLine + 4);
+	byte const* const pData = *reinterpret_cast<byte* const*>(pGeom + 0xB4);
+	if (pData == NULL)
+		return false;
+	int const iFloats = 3 * *reinterpret_cast<unsigned short const*>(pData + 0xC);
+	float const* const pVerts = *reinterpret_cast<float* const*>(pData + 0x20);
+	if (pVerts == NULL)
+		return false;
+	for (int i = 0; i < iFloats; i++)
+		fHalfWidth = std::max(fHalfWidth, (float)fabs(pVerts[i]));
+	return fHalfWidth > 0.0f && fHeight > 0.0f;
+}
+
+static void smcTextLayerReshape(SmcTextLayer& kLayer, float fWidth, float fHeight, float fShiftX, float fShiftY, float fShiftZ)
+{
+	byte* const pGeom = smcTextPlateGeometry(kLayer.aText);
+	if (pGeom == NULL)
+		return;
+	if (pGeom == kLayer.pPlateGeom) // already reshaped
+	{
+		niRelease(pGeom);
+		return;
+	}
+	niRelease(kLayer.pPlateGeom);
+	kLayer.pPlateGeom = pGeom; // keeps the getter's reference
+	float* const pRotate = reinterpret_cast<float*>(pGeom + 0x30);
+	for (int i = 0; i < 3; i++)
+	{
+		pRotate[i] *= fWidth;       // row 0: node-space x
+		pRotate[3 + i] *= fHeight;  // row 1: node-space y
+	}
+	reinterpret_cast<float*>(pGeom + 0x54)[0] += fShiftX;
+	reinterpret_cast<float*>(pGeom + 0x54)[1] += fShiftY;
+	reinterpret_cast<float*>(pGeom + 0x54)[2] += fShiftZ;
+}
+
+static bool smcTextLayerCreate(SmcTextLayer& kLayer, DWORD uiFont, byte* pParent, float fZ)
+{
+	smcTextInit(kLayer.aText, uiFont);
+	kLayer.pNode = reinterpret_cast<byte*>(kLayer.aText[3]);
+	if (kLayer.pNode == NULL)
+		return false;
+	niAddRef(kLayer.pNode);
+	niAttachChild(pParent, kLayer.pNode);
+	float* const pTranslate = reinterpret_cast<float*>(kLayer.pNode + 0x54);
+	pTranslate[0] = g_fFlagCountX;
+	pTranslate[1] = g_fFlagCountY;
+	pTranslate[2] = fZ;
+	return true;
+}
+
+static void smcTextLayerSet(SmcTextLayer& kLayer, wchar_t const* szText, NiColorA const& kPlate)
+{
+	smcTextSetString(kLayer.aText, szText);
+	reinterpret_cast<SmcTextPlateFn>(g_pfnFlagCountPlate)(kLayer.aText, kPlate.r, kPlate.g, kPlate.b, 1.0f);
+}
+
+static void smcTextLayerShow(SmcTextLayer& kLayer, float fScale)
+{
+	if (kLayer.pNode != NULL)
+		*reinterpret_cast<float*>(kLayer.pNode + 0x60) = fScale;
+}
+
+static void smcTextLayerRelease(SmcTextLayer& kLayer, byte* pParent)
+{
+	if (kLayer.pNode == NULL) // never created
+		return;
+	smcTextTeardown(kLayer.aText);
+	niRelease(kLayer.pPlateGeom);
+	niDetachChild(pParent, kLayer.pNode);
+	niRelease(kLayer.pNode);
+}
+
+static void smcFlagCountRelease(SmcFlagCount* pEntry)
+{
+	smcTextLayerRelease(pEntry->kBorder, pEntry->pParent);
+	smcTextLayerRelease(pEntry->kMain, pEntry->pParent);
+	niRelease(pEntry->pParent);
+	delete pEntry;
+}
+
+static void __stdcall smcFlagStackCount(byte* pFlag, int iCount, CvUnit* const* ppUnits)
+{
+	SmcFlagCountMap::iterator it = g_flagCounts.find(pFlag);
+	SmcFlagCount* pEntry = (it == g_flagCounts.end() ? NULL : it->second);
+	if (iCount <= kFlagMedallionDots || !g_bFlagStackCountEnabled) // off: every stack is treated as fitting the dots
+	{
+		if (pEntry != NULL && pEntry->iShown != 0)
+		{
+			smcTextLayerShow(pEntry->kMain, 0.0f); // hide
+			smcTextLayerShow(pEntry->kBorder, 0.0f);
+			pEntry->iShown = 0;
+		}
+		return;
+	}
+	byte* const pRoot = *reinterpret_cast<byte**>(pFlag + 0xC);
+	if (pRoot == NULL || ppUnits == NULL || ppUnits[0] == NULL)
+		return;
+	byte* const pParent = reinterpret_cast<SmcFindNodeFn>(g_pfnFlagCountFindNode)(pRoot, "UpgradeMedallion01");
+	if (pParent == NULL)
+		return;
+	if (pEntry != NULL && pEntry->pParent != pParent) // medallion NIF rebuilt
+	{
+		smcFlagCountRelease(pEntry);
+		g_flagCounts.erase(it);
+		pEntry = NULL;
+	}
+	if (pEntry == NULL)
+	{
+		if (!g_bFlagCountDefinesRead)
+		{
+			g_bFlagCountDefinesRead = true;
+			g_fFlagCountX = GC.getDefineFLOAT("FLAG_STACK_COUNT_X");
+			g_fFlagCountY = GC.getDefineFLOAT("FLAG_STACK_COUNT_Y");
+			g_fFlagCountZ = GC.getDefineFLOAT("FLAG_STACK_COUNT_Z");
+			g_fFlagCountScale = GC.getDefineFLOAT("FLAG_STACK_COUNT_SCALE");
+			g_fFlagCountPlateWidth = GC.getDefineFLOAT("FLAG_STACK_COUNT_PLATE_WIDTH");
+			g_fFlagCountPlateHeight = GC.getDefineFLOAT("FLAG_STACK_COUNT_PLATE_HEIGHT");
+			g_fFlagCountPlateX = GC.getDefineFLOAT("FLAG_STACK_COUNT_PLATE_X");
+			g_fFlagCountPlateY = GC.getDefineFLOAT("FLAG_STACK_COUNT_PLATE_Y");
+			g_fFlagCountBorder = GC.getDefineFLOAT("FLAG_STACK_COUNT_BORDER");
+		}
+		DWORD const uiOwner = reinterpret_cast<SmcFontOwnerFn>(g_pfnFlagCountFontOwner)();
+		DWORD const uiFont = *reinterpret_cast<DWORD*>(*reinterpret_cast<DWORD*>(uiOwner + 0x138) + 0xC);
+		pEntry = new SmcFlagCount;
+		memset(pEntry, 0, sizeof(SmcFlagCount));
+		pEntry->eShownOwner = NO_PLAYER;
+		pEntry->pParent = pParent;
+		niAddRef(pParent);
+		// Toward the camera is +z: the engine puts each plate 1 behind its text. Both layers sit
+		// at the same depth (their digits are identical and coincide); only the border plate is
+		// pushed slightly further back. The flag billboard doesn't face the camera squarely, so a
+		// bigger depth gap shows as a vertical shift (a 2-unit gap cut off the bottom border).
+		if (!smcTextLayerCreate(pEntry->kMain, uiFont, pParent, g_fFlagCountZ)
+				|| !smcTextLayerCreate(pEntry->kBorder, uiFont, pParent, g_fFlagCountZ))
+		{
+			smcFlagCountRelease(pEntry);
+			return;
+		}
+		g_flagCounts[pFlag] = pEntry;
+	}
+	// The flag's colours: the plot's first unit is the one the flag belongs to
+	PlayerTypes const eOwner = ppUnits[0]->getOwnerINLINE();
+	if (pEntry->iShown != iCount || pEntry->eShownOwner != eOwner)
+	{
+		CvPlayerColorInfo& kPlayerColor = GC.getPlayerColorInfo(GET_PLAYER(eOwner).getPlayerColor());
+		NiColorA const& kPrimary = GC.getColorInfo((ColorTypes)kPlayerColor.getColorTypePrimary()).getColor();
+		NiColorA const& kSecondary = GC.getColorInfo((ColorTypes)kPlayerColor.getColorTypeSecondary()).getColor();
+		CvWString const szCount = CvWString::format(SETCOLR L"%d" ENDCOLR, (int)(kSecondary.r * 255.0f),
+				(int)(kSecondary.g * 255.0f), (int)(kSecondary.b * 255.0f), 255, iCount);
+		smcTextLayerSet(pEntry->kMain, szCount.GetCString(), kPrimary);
+		// Border: the same text, so the engine plate has the same base size, grown by the border
+		// width on each side and coloured like the digits.
+		float fHalfWidth = 0.0f;
+		float fLineHeight = 0.0f;
+		bool const bBorder = (g_fFlagCountBorder > 0.0f
+				&& smcTextPlateExtents(pEntry->kMain.aText, fHalfWidth, fLineHeight));
+		if (bBorder)
+		{
+			smcTextLayerSet(pEntry->kBorder, szCount.GetCString(), kSecondary);
+			float const fHalfHeight = 0.5f * fLineHeight;
+			smcTextLayerReshape(pEntry->kBorder,
+					(g_fFlagCountPlateWidth * fHalfWidth + g_fFlagCountBorder) / fHalfWidth,
+					(g_fFlagCountPlateHeight * fHalfHeight + g_fFlagCountBorder) / fHalfHeight,
+					g_fFlagCountPlateX, g_fFlagCountPlateY, -0.3f);
+			niUpdateProperties(pEntry->kBorder.pNode);
+		}
+		smcTextLayerReshape(pEntry->kMain, g_fFlagCountPlateWidth, g_fFlagCountPlateHeight,
+				g_fFlagCountPlateX, g_fFlagCountPlateY, 0.0f);
+		niUpdateProperties(pEntry->kMain.pNode); // the new text and plate geometry need render state
+		smcTextLayerShow(pEntry->kMain, g_fFlagCountScale);
+		smcTextLayerShow(pEntry->kBorder, bBorder ? g_fFlagCountScale : 0.0f);
+		pEntry->iShown = iCount;
+		pEntry->eShownOwner = eOwner;
+	}
+}
+
+// MOD - START - RI - Griot flag badge
+/*	The badge activation (FUN_00938330, the actor's ActivateSequence) never deactivates the
+	badge shown before, so a stale 97 kept beating a newly activated 96 (same channels, same
+	priority, first one wins). Called from the loop-exit cave with the badge byte (0/1/2) just
+	before the badge is activated: deactivates the other two badge sequences through the
+	actor's DeactivateSequence (FUN_009383d0, thiscall (id, fEaseOut), RET 8). It returns
+	harmlessly for a sequence that isn't loaded or isn't active. Actor = [[flag+0x78]]. */
+static DWORD g_pfnFlagActorDeactivate = 0; // FUN_009383d0
+
+static void smcActorDeactivate(byte* pActor, DWORD uiId)
+{
+	DWORD const fn = g_pfnFlagActorDeactivate;
+	__asm
+	{
+		push 0          // fEaseOut = 0.0f
+		push uiId
+		mov ecx, pActor
+		call fn
+	}
+}
+
+static void __stdcall smcFlagBadgeSync(byte* pFlag, int iBadge)
+{
+	if (g_pfnFlagActorDeactivate == 0)
+		return;
+	byte* const pWrapper = *reinterpret_cast<byte**>(pFlag + 0x78);
+	if (pWrapper == NULL)
+		return;
+	byte* const pActor = *reinterpret_cast<byte**>(pWrapper);
+	if (pActor == NULL)
+		return;
+	for (int i = 0; i < 3; i++)
+	{
+		if (i != iBadge)
+			smcActorDeactivate(pActor, 0x5F + i);
+	}
+}
+// MOD - END - RI - Griot flag badge
+
+static void __stdcall smcFlagDestroyed(void* pFlag)
+{
+	SmcFlagCountMap::iterator it = g_flagCounts.find(pFlag);
+	if (it == g_flagCounts.end())
+		return;
+	smcFlagCountRelease(it->second);
+	g_flagCounts.erase(it);
+}
+
+// Absolute target of the E8 rel32 CALL at p.
+static DWORD smcCallTarget(byte const* p)
+{
+	return reinterpret_cast<DWORD>(p + 5) + *reinterpret_cast<INT32 const*>(p + 1);
+}
+
+class FlagStackCountPatch : public RuntimePatch
+{
+public:
+	void apply() // override
+	{
+		// Sign builder, from the font-owner CALL to the set-text CALL (V1 0x0060853E).
+		static const byte aSign[] = {
+			0xE8, 0x00, 0x00, 0x00, 0x00,          // +0x00 CALL FUN_00411d50
+			0x8B, 0x80, 0x38, 0x01, 0x00, 0x00,    //       MOV EAX,[EAX+0x138]
+			0x8B, 0x40, 0x0C,                      //       MOV EAX,[EAX+0xC]
+			0x8B, 0xB5, 0xA0, 0x00, 0x00, 0x00,    //       MOV ESI,[EBP+0xA0]
+			0x50,                                  //       PUSH EAX
+			0xE8, 0x00, 0x00, 0x00, 0x00,          // +0x15 CALL FUN_006a0ea0
+			0x83, 0x7C, 0x24, 0x00, 0x08,          //       CMP [ESP+x],8
+			0x8B, 0x5C, 0x24, 0x00,                //       MOV EBX,[ESP+x]
+			0x6A, 0x00,  0x73, 0x04,               //       PUSH 0 / JNC +4
+			0x8D, 0x5C, 0x24, 0x00,                //       LEA EBX,[ESP+x]
+			0x51,  0x8B, 0xC4,                     //       PUSH ECX / MOV EAX,ESP
+			0x89, 0x64, 0x24, 0x00,                //       MOV [ESP+x],ESP
+			0xE8, 0x00, 0x00, 0x00, 0x00,          // +0x32 CALL FUN_00415c60
+			0x8B, 0x8D, 0xA0, 0x00, 0x00, 0x00,    //       MOV ECX,[EBP+0xA0]
+			0xE8, 0x00, 0x00, 0x00, 0x00 };        // +0x3D CALL FUN_006a0f10
+		static const byte aSignMask[] = {
+			0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+			0xFF,
+			0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0x00, 0xFF,
+			0xFF, 0xFF, 0xFF, 0x00,
+			0xFF, 0xFF,  0xFF, 0xFF,
+			0xFF, 0xFF, 0xFF, 0x00,
+			0xFF,  0xFF, 0xFF,
+			0xFF, 0xFF, 0xFF, 0x00,
+			0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+			0xFF, 0x00, 0x00, 0x00, 0x00 };
+		// Plate: MOV EDX,[EBP+0xA0] / PUSH EDX / CALL FUN_006a10e0 (V1 0x006085C0)
+		static const byte aPlate[] = { 0x8B, 0x95, 0xA0, 0x00, 0x00, 0x00, 0x52, 0xE8 };
+		// Marker lookup: PUSH "StrategyTextMarker" / PUSH EAX / CALL FUN_004a5c50 / ADD ESP,8 (V1 0x00608626)
+		static const byte aFind[]     = { 0x68, 0x00, 0x00, 0x00, 0x00, 0x50, 0xE8, 0x00, 0x00, 0x00, 0x00, 0x83, 0xC4, 0x08 };
+		static const byte aFindMask[] = { 0xFF, 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF };
+		// FUN_006a0d90 prologue (teardown)
+		static const byte aTeardown[] = {
+			0x64, 0xA1, 0x00, 0x00, 0x00, 0x00,  0x6A, 0xFF,  0x68, 0x00, 0x00, 0x00, 0x00,  0x50,
+			0x64, 0x89, 0x25, 0x00, 0x00, 0x00, 0x00,  0x8B, 0x47, 0x04,  0x83, 0xEC, 0x0C };
+		static const byte aTeardownMask[] = {
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  0xFF, 0xFF,  0xFF, 0x00, 0x00, 0x00, 0x00,  0xFF,
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  0xFF, 0xFF, 0xFF,  0xFF, 0xFF, 0xFF };
+		// Hook 1: CMP EBX,EAX / JGE <loop exit> / MOV ESI,[ECX+EBX*4] in FUN_006020e0
+		static const byte aLoopExit[]     = { 0x3B, 0xD8, 0x0F, 0x8D, 0x00, 0x00, 0x00, 0x00, 0x8B, 0x34, 0x99 };
+		static const byte aLoopExitMask[] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF };
+		// Hook 2: flag destructor FUN_006023b0 entry, through the vtable store
+		static const byte aDtor[] = {
+			0x6A, 0xFF,  0x68, 0x00, 0x00, 0x00, 0x00,  0x64, 0xA1, 0x00, 0x00, 0x00, 0x00,  0x50,
+			0x64, 0x89, 0x25, 0x00, 0x00, 0x00, 0x00,  0x51,  0x56,  0x8B, 0xF1,  0x57,
+			0x89, 0x74, 0x24, 0x08,  0xC7, 0x06 };
+		static const byte aDtorMask[] = {
+			0xFF, 0xFF,  0xFF, 0x00, 0x00, 0x00, 0x00,  0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  0xFF,
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  0xFF,  0xFF,  0xFF, 0xFF,  0xFF,
+			0xFF, 0xFF, 0xFF, 0xFF,  0xFF, 0xFF };
+		static const DWORD aSignKnown[]     = { 0x0060853Eu, 0x0060834Eu };   // V1, V2 (V2 confirmed in Ghidra)
+		static const DWORD aLoopExitKnown[] = { 0x006021ABu, 0x00601FEBu };   // V1, V2
+		static const DWORD aDtorKnown[]     = { 0x006023B0u, 0x006021F0u };   // V1, V2
+
+		char const* szHowSign = "";
+		char const* szHowLoop = "";
+		char const* szHowDtor = "";
+		byte* const pSign = smcLocate(aSign, aSignMask, ARRAYSIZE(aSign), aSignKnown, 2, 0x4000, &szHowSign);
+		byte* const pLoop = smcLocate(aLoopExit, aLoopExitMask, ARRAYSIZE(aLoopExit), aLoopExitKnown, 2, 0, &szHowLoop);
+		byte* const pDtor = smcLocate(aDtor, aDtorMask, ARRAYSIZE(aDtor), aDtorKnown, 2, 0, &szHowDtor);
+		if (pSign == NULL || pLoop == NULL || pDtor == NULL)
+		{
+			smcLog("FlagStackCountPatch: site not found (sign %p, loop %p, dtor %p); skipped", pSign, pLoop, pDtor);
+			return;
+		}
+		byte* const pPlate = findBytes(pSign, pSign + 0x100, aPlate, NULL, ARRAYSIZE(aPlate));
+		byte* const pFind = findBytes(pSign, pSign + 0x180, aFind, aFindMask, ARRAYSIZE(aFind));
+		// UpdateProperties: MOV ECX,[EDI] / ADD ESP,8 / CALL FUN_008f72f0 (V1 0x006087A0)
+		static const byte aProps[] = { 0x8B, 0x0F, 0x83, 0xC4, 0x08, 0xE8 };
+		byte* const pProps = findBytes(pSign, pSign + 0x300, aProps, NULL, ARRAYSIZE(aProps));
+		if (pPlate == NULL || pFind == NULL || pProps == NULL)
+		{
+			smcLog("FlagStackCountPatch: plate/find/properties call not found near sign builder 0x%p; skipped", pSign);
+			return;
+		}
+		g_pfnFlagCountUpdateProps = smcCallTarget(pProps + 5);
+		g_pfnFlagCountFontOwner = smcCallTarget(pSign);
+		g_pfnFlagCountTextInit  = smcCallTarget(pSign + 0x15);
+		g_pfnFlagCountMakeWStr  = smcCallTarget(pSign + 0x32);
+		g_pfnFlagCountSetText   = smcCallTarget(pSign + 0x3D);
+		g_pfnFlagCountPlate     = smcCallTarget(pPlate + 7);
+		g_pfnFlagCountFindNode  = smcCallTarget(pFind + 6);
+		byte* const pTeardown = reinterpret_cast<byte*>(g_pfnFlagCountTextInit - 0x110);
+		if (!isReadableMem(pTeardown, ARRAYSIZE(aTeardown))
+				|| !matchBytes(pTeardown, aTeardown, aTeardownMask, ARRAYSIZE(aTeardown)))
+		{
+			smcLog("FlagStackCountPatch: text teardown not at 0x%p; skipped", pTeardown);
+			return;
+		}
+		g_pfnFlagCountTeardown = reinterpret_cast<DWORD>(pTeardown);
+		// Plate geometry getter: the teardown's LEA ESI,[ESP+0x14] / CALL FUN_00435b60 at +0x7B (V1 0x006A0E0B)
+		{
+			static const byte aGetPlate[] = { 0x8D, 0x74, 0x24, 0x14, 0xE8 };
+			if (isReadableMem(pTeardown + 0x7B, 9) && matchBytes(pTeardown + 0x7B, aGetPlate, NULL, ARRAYSIZE(aGetPlate)))
+				g_pfnFlagCountPlateGeom = smcCallTarget(pTeardown + 0x7F);
+			else
+				smcLog("FlagStackCountPatch: plate geometry getter not found; plates keep the engine size");
+		}
+
+		// Hook 1: JGE target -> cave
+		byte* const pJge = pLoop + 2;
+		byte* const pExit = reinterpret_cast<byte*>(reinterpret_cast<DWORD>(pJge + 6)
+				+ *reinterpret_cast<INT32*>(pJge + 2));
+		static const byte aExitInstr[] = { 0x8B, 0x7C, 0x24, 0x30 }; // MOV EDI,[ESP+0x30]
+		if (!isReadableMem(pExit, ARRAYSIZE(aExitInstr))
+				|| !matchBytes(pExit, aExitInstr, NULL, ARRAYSIZE(aExitInstr)))
+		{
+			smcLog("FlagStackCountPatch: loop exit at 0x%p is not MOV EDI,[ESP+0x30]; skipped", pExit);
+			return;
+		}
+		// MOD - START - RI - Griot flag badge
+		/*	The badge activation CALL sits 0x140 after the loop-exit CMP (V1 0x006022EB:
+			57 8B CB E8 = PUSH EDI / MOV ECX,EBX / CALL FUN_00938330). DeactivateSequence
+			(FUN_009383d0) is 0xA0 after the activate; check that its CALL at +0x11 goes to the
+			same sequence lookup (FUN_004607a0) as the activate's first CALL at +0x15. */
+		{
+			static const byte aActivate[] = { 0x57, 0x8B, 0xCB, 0xE8 };
+			byte* const pActivateCall = pLoop + 0x140 - 3;
+			if (isReadableMem(pActivateCall, 8) && matchBytes(pActivateCall, aActivate, NULL, ARRAYSIZE(aActivate)))
+			{
+				byte* const pActivate = reinterpret_cast<byte*>(smcCallTarget(pActivateCall + 3));
+				byte* const pDeactivate = pActivate + 0xA0;
+				if (isReadableMem(pActivate + 0x15, 5) && pActivate[0x15] == 0xE8
+						&& isReadableMem(pDeactivate + 0x11, 5) && pDeactivate[0x11] == 0xE8
+						&& smcCallTarget(pActivate + 0x15) == smcCallTarget(pDeactivate + 0x11))
+				{
+					g_pfnFlagActorDeactivate = reinterpret_cast<DWORD>(pDeactivate);
+				}
+			}
+			smcLog("FlagStackCountPatch: badge deactivate %s (0x%08X)",
+					g_pfnFlagActorDeactivate != 0 ? "found" : "NOT found, stale badges stay", g_pfnFlagActorDeactivate);
+		}
+		// MOD - END - RI - Griot flag badge
+		SmcCave caveLoop(48);
+		// smcFlagStackCount's arguments go first: ECX (the unit array) dies in the badge call.
+		caveLoop.op(0x8B, 0x7C, 0x24, 0x30)    // MOV EDI,[ESP+0x30]
+				.op(0x51)                      // PUSH ECX  (plot unit array)
+				.op(0x53)                      // PUSH EBX  (unit count)
+				.op(0x57)                      // PUSH EDI  (flag)
+				// MOD - START - RI - Griot flag badge
+				.op(0x0F, 0xB6, 0x44, 0x24).op(0x1F) // MOVZX EAX,byte [ESP+0x1F]  (badge 0/1/2: [ESP+0x13] before the 3 pushes)
+				.op(0x50)                      // PUSH EAX
+				.op(0x57)                      // PUSH EDI  (flag)
+				.call(reinterpret_cast<void const*>(&smcFlagBadgeSync))
+				// MOD - END - RI - Griot flag badge
+				.call(reinterpret_cast<void const*>(&smcFlagStackCount))
+				.jmp(pExit + 4);
+		// Hook 2: destructor entry -> cave
+		SmcCave caveDtor(32);
+		caveDtor.op(0x51)                      // PUSH ECX  (preserve this)
+				.op(0x51)                      // PUSH ECX  (argument)
+				.call(reinterpret_cast<void const*>(&smcFlagDestroyed))
+				.op(0x59)                      // POP ECX
+				.op(0x6A, 0xFF)                // PUSH -1
+				.op(0x68).imm32(*reinterpret_cast<DWORD*>(pDtor + 3)) // PUSH <SEH handler>
+				.jmp(pDtor + 7);
+		if (!caveLoop.ok() || !caveDtor.ok())
+		{
+			smcLog("FlagStackCountPatch: cave allocation FAILED");
+			return;
+		}
+		if (!caveDtor.install(pDtor, 7))
+		{
+			smcLog("FlagStackCountPatch: destructor hook install FAILED");
+			return;
+		}
+		FlushInstructionCache(GetCurrentProcess(), caveLoop.base(), caveLoop.size());
+		INT32 const iRel = static_cast<INT32>(caveLoop.base() - (pJge + 6));
+		if (!smcWriteValue(pJge + 2, iRel))
+		{
+			smcLog("FlagStackCountPatch: loop-exit retarget FAILED (destructor hook stays, harmless)");
+			return;
+		}
+		smcLog("FlagStackCountPatch: sign builder 0x%p (%s), loop exit 0x%p (%s), destructor 0x%p (%s), teardown 0x%p, update properties 0x%08X",
+				pSign, szHowSign, pLoop, szHowLoop, pDtor, szHowDtor, pTeardown, g_pfnFlagCountUpdateProps);
+	}
+};
+// MOD - END - RI - Flag stack count
 
 /*	Routes the per-tile bridge art key through a mutable global so Realism's six
 	route types each reach their own bridge NIF slot.
@@ -3751,6 +4463,10 @@ void Civ4BeyondSwordMods::refreshPlotHelp()
 		the option directly). refreshPlotHelp() runs on the screen-dims hook and on
 		setUIFlagKey(), so flipping the checkbox applies without a restart. */
 	g_bWASDScrollEnabled = getBugOptionBOOL("MainInterface__WASDScroll", true);
+	// MOD - START - RI - Flag stack count
+	// Off hides each flag's number at that flag's next medallion update (stack change or selection).
+	g_bFlagStackCountEnabled = getBugOptionBOOL("MainInterface__FlagStackCount", true);
+	// MOD - END - RI - Flag stack count
 
 	// MOD - RI - UI scaling: per-font popup right-margin. Widened button-popups (theme
 	// Window_Popup_DefaultMin: 168/168/450/640 px at Small/Normal/Large/XL) would overflow the
@@ -7597,6 +8313,24 @@ void Civ4BeyondSwordMods::patchFlagArtKey()
 	FlagArtKeyPatch patch;
 	patch.apply();
 }
+
+// MOD - START - RI - Griot flag badge
+void Civ4BeyondSwordMods::patchFlagLeaderBadge()
+{
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
+	if (m_bFlagLeaderBadgePatched)
+		return;
+	m_bFlagLeaderBadgePatched = true;
+	FlagLeaderBadgePatch patch;
+	patch.apply();
+	// MOD - START - RI - Flag stack count
+	FlagStackCountPatch countPatch;
+	countPatch.apply();
+	// MOD - END - RI - Flag stack count
+}
+// MOD - END - RI - Griot flag badge
 
 
 void Civ4BeyondSwordMods::patchBridgeRouteType()

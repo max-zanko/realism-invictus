@@ -25,6 +25,9 @@ public:
 	int AI_combatValue(UnitTypes eUnit) const;
 
 	int AI_turnsPercent(int iTurns, int iPercent);
+	// MOD - START - RI - Short horizon
+	int AI_horizonPercent(int iHorizonTurns) const;
+	// MOD - END - RI - Short horizon
 
 	virtual void read(FDataStreamBase* pStream);
 	virtual void write(FDataStreamBase* pStream);

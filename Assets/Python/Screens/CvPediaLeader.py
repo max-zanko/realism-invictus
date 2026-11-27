@@ -4,6 +4,7 @@ from CvPythonExtensions import *
 import CvUtil
 import CvPediaPage
 import RIUIScale
+import ReligionUtil # MOD - RI - Scenario-Only Religions
 #import ScreenInput
 
 # globals
@@ -133,7 +134,7 @@ class CvPediaLeader(CvPediaPage.CvPediaPage):
 		screen.addPanel(self.record(self.FAVORITE_RELIGION_PANEL_ID), localText.getText("TXT_KEY_PEDIA_FAV_RELIGION", ()), "", False, True, self.FAVORITE_RELIGION_PANEL_X, self.FAVORITE_RELIGION_PANEL_Y, self.FAVORITE_RELIGION_PANEL_W, self.FAVORITE_RELIGION_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)
 		screen.attachLabel(self.FAVORITE_RELIGION_PANEL_ID, "", "  ")
 		
-		eReligion = info.getFavoriteReligion()
+		eReligion = ReligionUtil.getFavoriteReligion(self.eLeader) # MOD - RI - Scenario-Only Religions
 		if (eReligion != -1):
 			screen.attachImageButton(self.FAVORITE_RELIGION_PANEL_ID, "", gc.getReligionInfo(eReligion).getButton(), GenericButtonSizes.BUTTON_SIZE_CUSTOM, WidgetTypes.WIDGET_PEDIA_JUMP_TO_RELIGION, eReligion, -1, False)
 	

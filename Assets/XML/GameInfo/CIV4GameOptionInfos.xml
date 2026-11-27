@@ -339,5 +339,12 @@
 			<bDefault>1</bDefault>
 			<bVisible>1</bVisible>
 		</GameOptionInfo>
+		<GameOptionInfo>
+			<Type>GAMEOPTION_LIMIT_RELIGIONS</Type>
+			<Description>TXT_KEY_GAME_OPTION_LIMIT_RELIGIONS</Description>
+			<Help>TXT_KEY_GAME_OPTION_LIMIT_RELIGIONS_HELP</Help>
+			<bDefault>1</bDefault>
+			<bVisible>1</bVisible>
+		</GameOptionInfo>
 	</GameOptionInfos>
 </Civ4GameOptionInfos>

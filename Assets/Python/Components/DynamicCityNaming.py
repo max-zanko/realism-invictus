@@ -65,10 +65,10 @@ dLeaderCities = {
 								("Homs", 2, "VARIETY_HOMS"), ("Shiraz", 2, "VARIETY_SHIRAZ"), ("Tarabulus", 2, "VARIETY_TRIPOLI"), ("Tadmor", 2, "VARIETY_PALMYRA"), ("Siraf", 2, "-1"), ("Tabriz", 2, "-1"), ("Jeddah", 2, "-1"), ("Wasit", 2, "-1"), ("Tikrit", 2, "-1"), 
 								("Akka", 2, "VARIETY_ACRE"), ("Hunayn", 2, "-1"), ("Ta'if", 2, "-1"), ("Tabuk", 4, "-1"), ("Ar-Ramlah", 3, "-1"), ("Khaybar", 3, "-1"), ("Qayrawan", 6, "VARIETY_KAIROUAN")],
 'LEADER_SALADIN'			: [("Al-Qahirah", 9, "VARIETY_CAIRO"),("Mecca", 8, "-1"), ("Medina", 8, "-1"), ("Al-Raqqah", 7, "VARIETY_RAKKA"), ("Dimashq", 7, "VARIETY_DAMASCUS"), ("Al-Iskandariyyah", 5, "VARIETY_ALEXANDRIA"), ("Aleppo", 6, "VARIETY_ALEPPO"), 
-								("Mayyafariqin", 6, "VARIETY_SILVAN"), ("Al-Quds", 6, "VARIETY_JERUSALEM"), ("Dumyat", 6, "VARIETY_DAMIETTA"), ("Zabid", 6, "-1"), ("Bosra", 6, "VARIETY_BOSRA"), ("Baʿalbek", 4, "-1"), ("Rashid", 4, "VARIETY_ROSETTA"), 
+								("Mayyafariqin", 6, "VARIETY_SILVAN"), ("Al-Quds", 6, "VARIETY_JERUSALEM"), ("Dumyat", 6, "VARIETY_DAMIETTA"), ("Zabid", 6, "-1"), ("Busra Al-Sham", 6, "VARIETY_BOSRA"), ("Ba'albek", 4, "-1"), ("Rashid", 4, "VARIETY_ROSETTA"), 
 								("Al-Karak", 4, "-1"), ("Ayla", 4, "VARIETY_AQABA"), ("Kalikala", 5, "VARIETY_KARIN"), ("Manbij", 5, "-1"), ("Samarra", 5, "-1"), ("Aswan", 4, "VARIETY_ASWAN"), ("Barqah", 4, "VARIETY_CYRENAICA"), ("Kufa", 4, "-1"), ("Bilbeis", 3, "-1"), 
 								("Antakiyyah", 4, "VARIETY_ANTIOCH"), ("Homs", 2, "VARIETY_HOMS"), ("Irbil", 2, "VARIETY_ARBELA"), ("Tartus", 2, "-1"), ("Tadmor", 4, "VARIETY_PALMYRA"), ("Siraf", 2, "-1"), ("Hattin", 2, "-1"), ("Jeddah", 2, "-1"), 
-								("Edessa", 2, "VARIETY_EDESSA"), ("Tikrit", 2, "-1"), ("Yanbu", 2, "-1"), ("Hunayn", 2, "-1"), ("Ta'if", 2, "-1"), ("Tabuk", 4, "-1"), ("Ar-Ramlah", 3, "-1"), ("Khaybar", 3, "-1"), ("Ascalon", 6, "VARIETY_ASCALON")],
+								("Edessa", 2, "VARIETY_EDESSA"), ("Tikrit", 2, "-1"), ("Yanbu", 2, "-1"), ("Hunayn", 2, "-1"), ("Ta'if", 2, "-1"), ("Tabuk", 4, "-1"), ("Ar-Ramlah", 3, "-1"), ("Khaybar", 3, "-1"), ("Asqalan", 6, "VARIETY_ASCALON")],
 'LEADER_UMAR'				: [("Mecca", 9, "-1"), ("Medina", 8, "-1"), ("Al-Raqqah", 7, "VARIETY_RAKKA"), ("Dimashq", 7, "VARIETY_DAMASCUS"), ("Al-Iskandariyyah", 7, "VARIETY_ALEXANDRIA"), ("Aleppo", 6, "VARIETY_ALEPPO"), ("Mosul", 6, "VARIETY_ASSYRIAN"), 
 								("Al-Quds", 6, "VARIETY_JERUSALEM"), ("Fustat", 6, "-1"), ("Sana'a", 6, "-1"), ("Basra", 6, "VARIETY_BASRA"), ("Isfahan", 4, "VARIETY_ISFAHAN"), ("Rashid", 4, "VARIETY_ROSETTA"), ("Hamadan", 4, "VARIETY_HAMADAN"), ("Rayy", 5, "VARIETY_REY"), 
 								("Kalikala", 5, "VARIETY_KARIN"), ("Fars", 5, "-1"), ("Samarra", 5, "-1"), ("Muscat", 4, "-1"), ("Barqah", 4, "VARIETY_CYRENAICA"), ("Kufa", 4, "-1"), ("Nishapur", 3, "-1"), ("Antakiyyah", 2, "VARIETY_ANTIOCH"), 
@@ -76,7 +76,7 @@ dLeaderCities = {
 								("Akka", 2, "VARIETY_ACRE"), ("Hunayn", 2, "-1"), ("Ta'if", 2, "-1"), ("Tabuk", 4, "-1"), ("Ar-Ramlah", 3, "-1"), ("Khaybar", 3, "-1")],
 # Armenia
 'LEADER_ARGISHTI'			: [("Tushpa", 9, "VARIETY_VAN"), ("Erebuni", 8, "VARIETY_YEREVAN"), ("Argishtikhinili", 8, "VARIETY_ARMAVIR"), ("Ardini", 7, "-1"), ("Ordaklu", 7, "-1"), ("Bastam", 6, "-1"), ("Anashi", 6, "-1"), ("Amimu", 6, "-1"), 
-								("Menuaini", 5, "-1"), ("Delibala", 5, "-1"), ("Ushnu", 5, "-1"), ("Tashtepe", 5, "-1"), ("Arzashkun", 4, "-1"), ("Manazkert", 4, "VARIETY_MANZIKERT"), ("Ardini", 4, "-1"), ("Horom", 4, "-1"), ("Kelashin", 4, "-1"), 
+								("Menuaini", 5, "-1"), ("Delibala", 5, "-1"), ("Ushnu", 5, "-1"), ("Tashtepe", 5, "-1"), ("Arzashkun", 4, "-1"), ("Manazkert", 4, "VARIETY_MANZIKERT"), ("Horom", 4, "-1"), ("Kelashin", 4, "-1"), 
 								("Sugunia", 3, "-1"), ("Gilzan", 3, "-1"), ("Izirtu", 3, "-1"), ("Yeraskh", 3, "-1"), ("Kef Kalesi", 3, "-1"), ("Sardurikhinili", 3, "-1")],
 'LEADER_THOROS_II'			: [("Sis", 9, "-1"), ("Ayas", 8, "VARIETY_AYAS"), ("Korykos", 8, "VARIETY_KORYKOS"), ("Msis", 8, "VARIETY_MSIS"), ("Tarson", 7, "VARIETY_TARSUS"), ("Hromkla", 7, "VARIETY_HROMKLA"), ("Anazarva", 6, "VARIETY_HITTITE"), 
 								("Vahka", 6, "VARIETY_VAHKA"), ("Kovara", 6, "VARIETY_KOVARA"), ("Sarvandikar", 6, "-1"), ("Kuklak", 6, "VARIETY_KUKLAK"), ("T'il Hamtun", 6, "VARIETY_HAMTUN"), ("Hadjin", 6, "VARIETY_HADJIN"), 
@@ -104,7 +104,7 @@ dLeaderCities = {
 								("Perlak", 5, "-1"), ("Kelang", 5, "-1"), ("Tuban", 4, "-1"), ("Madura", 4, "-1")],
 'LEADER_ISKANDAR_MUDA'		: [("Kutaraja", 9, "-1"), ("Pasai", 8, "-1"), ("Peureulak", 8, "-1"), ("Pariaman", 8, "-1"), ("Padang", 8, "-1"), ("Indrapura", 8, "-1"), ("Muko-Muko", 8, "-1"), ("Weh", 8, "-1"), ("Johor", 7, "-1"), ("Pahang", 7, "-1"), 
 								("Kedah", 7, "-1"), ("Nias", 7, "-1"), ("Siak", 7, "-1"), ("Trengganu", 7, "-1"), ("Indragiri", 7, "-1"), ("Rengat", 7, "-1"), ("Simeulue", 6, "-1"), ("Siberut", 6, "-1"), ("Aru", 6, "-1"), ("Deli", 6, "-1"), 
-								("Lhokseumawe", 6, "-1"), ("Pariaman", 6, "-1"), ("Pedir", 6, "-1"), ("Langsa", 6, "-1"), ("Lamuri", 5, "-1"), ("Rantau Prapat", 5, "-1"), ("Samalanga", 5, "-1"), ("Langsar", 5, "-1"), ("Arun", 5, "-1"), ("Kluang", 5, "-1"), 
+								("Lhokseumawe", 6, "-1"), ("Pedir", 6, "-1"), ("Langsa", 6, "-1"), ("Lamuri", 5, "-1"), ("Rantau Prapat", 5, "-1"), ("Samalanga", 5, "-1"), ("Langsar", 5, "-1"), ("Arun", 5, "-1"), ("Kluang", 5, "-1"), 
 								("Pineueng", 5, "-1"), ("Unu", 5, "-1"), ("Bambi", 5, "-1"), ("Satun", 5, "-1"), ("Ulee Lheue", 5, "-1")],
 'LEADER_PARAMESWARA'		: [("Malacca", 9, "-1"), ("Pattani", 8, "-1"), ("Kelantan", 8, "-1"), ("Trengganu", 8, "-1"), ("Pahang", 8, "-1"), ("Temasek", 8, "-1"), ("Tanjung Pinang", 8, "-1"), ("Selangor", 8, "-1"), ("Singora", 7, "-1"), ("Rokan", 7, "-1"), 
 								("Kedah", 7, "-1"), ("Indrapura", 7, "-1"), ("Rengat", 7, "-1"), ("Johor", 7, "-1"), ("Indragiri", 7, "-1"), ("Kuantan", 7, "-1"), ("Muar", 6, "-1"), ("Sening Ujong", 6, "-1"), ("Klang", 6, "-1"), ("Penang", 6, "-1"), 
@@ -130,9 +130,9 @@ dLeaderCities = {
 								("Tlapan", 6, "-1"), ("Tochpan", 6, "-1"), ("Tochtepec", 6, "-1"), ("Tzicoac", 6, "-1"), ("Xilotepec", 6, "-1"), ("Xocotilan", 6, "-1"), ("Yoaltepec", 6, "-1"), ("Chiapan", 5, "-1"), ("Ixtlahuaca", 5, "-1"), 
 								("Misantla", 5, "-1"), ("Ocuituco", 5, "-1"), ("Xalapa", 5, "-1"), ("Cempoalatl", 5, "-1"), ("Zompaynco", 5, "-1")],
 'LEADER_BENITO_JUAREZ'		: [("Mexico", 9, "-1"), ("Guadalajara", 8, "VARIETY_GUADALAJARA"), ("Puebla", 8, "-1"), ("Leon", 8, "-1"), ("Morelia", 8, "-1"), ("Oaxaca", 8, "VARIETY_ZAPOTEC"), ("Veracruz", 8, "VARIETY_OLMEC"), ("San Luis Potosi", 7, "-1"), ("Zapopan", 7, "-1"), 
-								("Ecatepec", 7, "-1"), ("El Paso del Norte", 7, "-1"), ("Pachuca", 7, "-1"), ("Zapopan", 7, "-1"), ("Zacatecas", 7, "-1"), ("Acapulco", 7, "-1"), ("Tuxtla Gutierrez", 7, "-1"), ("Monterrey", 7, "-1"), ("Guadalupe", 7, "-1"), 
+								("Ecatepec", 7, "-1"), ("El Paso del Norte", 7, "-1"), ("Pachuca", 7, "-1"), ("Zacatecas", 7, "-1"), ("Acapulco", 7, "-1"), ("Tuxtla Gutierrez", 7, "-1"), ("Monterrey", 7, "-1"), ("Guadalupe", 7, "-1"), 
 								("Merida", 6, "-1"), ("Chihuahua", 6, "-1"), ("Durango", 6, "VARIETY_ANASAZI"), ("Culiacan", 6, "-1"), ("Saltillo", 6, "-1"), ("Reynosa", 6, "-1"), ("Queretaro", 6, "-1"), ("Tlaxcala", 5, "-1"), ("Hermosillo", 5, "VARIETY_HERMOSILLO"), ("Cancun", 5, "-1"), 
-								("Chimalhuacan", 5, "-1"), ("Morelia", 5, "-1"), ("Tlaquepaque", 5, "-1"), ("Matamoros", 5, "-1"), ("Xalapa", 5, "-1"), ("Mazatlan", 4, "-1"), ("Queretaro", 4, "-1")],
+								("Chimalhuacan", 5, "-1"), ("Tlaquepaque", 5, "-1"), ("Matamoros", 5, "-1"), ("Xalapa", 5, "-1"), ("Mazatlan", 4, "-1")],
 'LEADER_MONTEZUMA'			: [("Tenochtitlan", 9, "-1"), ("Texcoco", 8, "-1"), ("Tlacopan", 8, "-1"), ("Coixtlahuaca", 7, "-1"), ("Cotaxtla", 7, "-1"), ("Cuauhnahuac", 7, "-1"), ("Cuilapan", 7, "-1"), ("Huatusco", 7, "-1"), ("Malinalco", 7, "-1"), 
 								("Ocuilan", 7, "-1"), ("Soconusco", 7, "-1"), ("Tepeaca", 7, "-1"), ("Tlapacoyan", 7, "-1"), ("Tlatlauhquitepec", 7, "-1"), ("Tlaxiaco", 7, "-1"), ("Toluca", 7, "-1"), ("Atlan", 6, "-1"), ("Atotonilco", 6, "-1"), 
 								("Axocopan", 6, "-1"), ("Cihuatlan", 6, "-1"), ("Cuahuacan", 6, "-1"), ("Huaxtepec", 6, "-1"), ("Oxitipan", 6, "-1"), ("Quiauhteopan", 6, "-1"), ("Tepecoacuilco", 6, "-1"), ("Tlachco", 6, "-1"), ("Tlacozauhtitlan", 6, "-1"), 
@@ -162,14 +162,14 @@ dLeaderCities = {
 'LEADER_AHMAD_AL_MANSUR'	: [("Fez", 9, "-1"), ("Marrakesh", 8, "VARIETY_MARRAKESH"), ("Rabat", 8, "-1"), ("Mogador", 7, "VARIETY_MOGADOR"), ("Djenne", 8, "-1"), ("Larache", 7, "-1"), ("Tafilet", 7, "-1"), ("Sale", 7, "-1"), ("Kenitra", 6, "-1"), 
 								("Tetouan", 6, "-1"), ("Tuat", 6, "-1"), ("Debdou", 7, "-1"), ("Meknes", 8, "-1"), ("Safi", 6, "-1"), ("Gao", 7, "-1"), ("Timbuktu", 6, "-1"), ("Ksar el-Kebir", 6, "-1"), ("Beni Mellal", 5, "-1"), ("Mehedya", 5, "-1"), 
 								("Agadir", 5, "-1"), ("Ksar es-Seghir", 5, "-1"), ("Temara", 5, "-1"), ("Asilah", 5, "-1"), ("Khenifra", 5, "-1"), ("Taza", 5, "-1"), ("Fedala", 5, "-1"), ("Khemisset", 4, "-1"), ("Sidi Ifni", 4, "-1"), ("Azrou", 4, "-1"), 
-								("Ifrane", 4, "-1"), ("Ksar Es Souk", 4, "-1"), ("Taroudant", 6, "-1"), ("Zraqten", 4, "-1"), ("Telouet", 4, "-1"), ("Asilah", 4, "-1"), ("Sijilmasa", 7, "-1"), ("Ouazzane", 4, "-1"), ("Tiznit", 4, "-1"), ("Ouarzazate", 4, "-1"), 
+								("Ifrane", 4, "-1"), ("Ksar Es Souk", 4, "-1"), ("Taroudant", 6, "-1"), ("Zraqten", 4, "-1"), ("Telouet", 4, "-1"), ("Sijilmasa", 7, "-1"), ("Ouazzane", 4, "-1"), ("Tiznit", 4, "-1"), ("Ouarzazate", 4, "-1"), 
 								("Taourirt", 4, "-1"), ("El Hajeb", 4, "-1"), ("Sefrou", 4, "-1"), ("Chefchaouen", 4, "-1")],
-'LEADER_KAHINA'				: [("Kasantina", 8, "VARIETY_NUMIDIAN"), ("Tbessa", 8, "VARIETY_TEBESSA"), ("Dougga", 8, "VARIETY_THUGGA"), ("Russicada", 7, "-1"), ("Cartenna", 7, "VARIETY_CARTENNAS"), ("Igilgili", 7, "-1"), ("Saldae", 7, "-1"), ("Zucchabar", 7, "-1"), 
+'LEADER_KAHINA'				: [("Kasantina", 8, "VARIETY_NUMIDIAN"), ("Tbessa", 8, "VARIETY_TEBESSA"), ("Dougga", 8, "VARIETY_THUGGA"), ("Rusicade", 7, "VARIETY_SKIKDA"), ("Cartenna", 7, "VARIETY_CARTENNAS"), ("Igilgili", 7, "-1"), ("Saldae", 7, "-1"), ("Zucchabar", 7, "-1"), 
 								("Bida", 6, "-1"), ("Arzew", 6, "-1"), ("Siga", 6, "-1"), ("Altava", 6, "-1"), ("Rusadir", 6, "-1"), ("Auzia", 6, "-1"), ("Setif", 6, "VARIETY_SETIF"), ("Capsa", 6, "-1"), ("Iol", 6, "-1"), ("Awjila", 5, "-1"), 
 								("Tunes", 5, "-1"), ("Bulla", 5, "VARIETY_BULLA"), ("Sabratha", 5, "-1"), ("Ruspa", 5, "-1"), ("Pupput", 5, "-1"), ("Maktar", 5, "-1"), ("Simitthu", 5, "-1"), ("Tabarka", 5, "-1"), ("Vaga", 4, "-1"), ("Thubursicum", 4, "-1"), 
 								("Thibilis", 4, "-1"), ("Thagaste", 4, "-1"), ("Nicives", 4, "-1"), ("Mutugenna", 4, "-1"), ("Mileum", 4, "-1"), ("Mesarfelta", 4, "-1"), ("Madauros", 4, "-1"), ("Fussala", 4, "-1"), ("Cuicul", 4, "-1"), ("Calama", 4, "-1"), 
 								("Zama", 4, "-1"), ("Xencelt", 8, "-1"), ("Ghadames", 9, "-1"), ("Meskiana", 8, "-1"), ("Thysdrus", 7, "-1")],
-'LEADER_MASSINISSA'			: [("Cirta", 9, "VARIETY_NUMIDIAN"), ("Tbessa", 8, "VARIETY_TEBESSA"), ("Dougga", 8, "VARIETY_THUGGA"), ("Russicada", 7, "-1"), ("Cartenna", 7, "VARIETY_CARTENNAS"), ("Igilgili", 7, "-1"), ("Saldae", 7, "-1"), ("Zucchabar", 7, "-1"), 
+'LEADER_MASSINISSA'			: [("Cirta", 9, "VARIETY_NUMIDIAN"), ("Tbessa", 8, "VARIETY_TEBESSA"), ("Dougga", 8, "VARIETY_THUGGA"), ("Rusicade", 7, "VARIETY_SKIKDA"), ("Cartenna", 7, "VARIETY_CARTENNAS"), ("Igilgili", 7, "-1"), ("Saldae", 7, "-1"), ("Zucchabar", 7, "-1"), 
 								("Bida", 6, "-1"), ("Arzew", 6, "-1"), ("Siga", 6, "-1"), ("Altava", 6, "-1"), ("Rusadir", 6, "-1"), ("Auzia", 6, "-1"), ("Setif", 6, "VARIETY_SETIF"), ("Capsa", 6, "-1"), ("Iol", 6, "-1"), ("Awjila", 5, "-1"), 
 								("Tunes", 5, "-1"), ("Bulla", 5, "VARIETY_BULLA"), ("Sabratha", 5, "-1"), ("Ruspa", 5, "-1"), ("Pupput", 5, "-1"), ("Maktar", 5, "-1"), ("Simitthu", 5, "-1"), ("Tabarka", 5, "-1"), ("Vaga", 4, "-1"), ("Thubursicum", 4, "-1"), 
 								("Thibilis", 4, "-1"), ("Thagaste", 4, "-1"), ("Nicives", 4, "-1"), ("Mutugenna", 4, "-1"), ("Mileum", 4, "-1"), ("Mesarfelta", 4, "-1"), ("Madauros", 4, "-1"), ("Fussala", 4, "-1"), ("Cuicul", 4, "-1"), ("Calama", 4, "-1"), 
@@ -184,7 +184,7 @@ dLeaderCities = {
 'LEADER_BARBAROSSA'			: [("Tunis", 9, "-1"), ("Oran", 8, "-1"), ("Algiers", 8, "VARIETY_ALGIERS"), ("Bona", 7, "VARIETY_ANNABA"), ("Sale", 7, "-1"), ("Djerba", 7, "-1"), ("Tabarka", 7, "-1"), ("Ghar al Milh", 7, "-1"), ("Sfax", 6, "-1"), ("Bizerte", 6, "VARIETY_BIZERTE"), 
 								("Sousse", 6, "VARIETY_SOUSSE"), ("Bayda", 6, "-1"), ("Derna", 6, "-1"), ("Tripoli", 6, "VARIETY_TRIPOLI"), ("Tlemcen", 6, "-1"), ("Capri", 6, "-1"), ("Bougie", 6, "-1"), ("Cherchell", 5, "-1"), ("Jijel", 5, "-1"), ("Mahdia", 5, "-1"), 
 								("Miliana", 5, "-1"), ("Medea", 5, "-1"), ("Tenes", 5, "VARIETY_CARTENNAS"), ("Monastir", 5, "-1"), ("Tarhuna", 5, "-1"), ("Misrata", 5, "-1"), ("Gafsa", 4, "-1"), ("Gharyan", 4, "-1"), ("Taorga", 4, "-1"), ("Tagiora", 4, "-1"), 
-								("Mers El Kebir", 4, "-1"), ("Kairouan", 4, "VARIETY_KAIROUAN"), ("Tataouine", 4, "-1"), ("Rades", 4, "-1"), ("Ḥalq el-Wad", 4, "-1"), ("Qassasa", 4, "-1"), ("Mostaganem", 4, "-1"), ("Constantine", 4, "VARIETY_NUMIDIAN")],
+								("Mers El Kebir", 4, "-1"), ("Kairouan", 4, "VARIETY_KAIROUAN"), ("Tataouine", 4, "-1"), ("Rades", 4, "-1"), ("Halq el-Wad", 4, "-1"), ("Qassasa", 4, "-1"), ("Mostaganem", 4, "-1"), ("Constantine", 4, "VARIETY_NUMIDIAN")],
 'LEADER_ELISSA'				: [("Qart-Hadasht", 9, "VARIETY_CARTHAGE"), ("Atiq", 8, "VARIETY_UTICA"), ("Hippo Acra", 8, "VARIETY_BIZERTE"), ("Hippo Regius", 8, "VARIETY_ANNABA"), ("Kerkouane", 8, "-1"), ("Adrumet", 7, "VARIETY_SOUSSE"), ("Leptis", 7, "VARIETY_LEPTIS"), ("Taynat", 7, "VARIETY_THAENAE"), 
 								("Tabraqa", 6, "-1"), ("Gorza", 6, "VARIETY_UZALIS"), ("Sicca", 6, "-1"), ("Tbugga", 6, "VARIETY_THUGGA"), ("Vaga", 6, "-1"), ("Bulla", 6, "VARIETY_BULLA"), ("Tburba", 6, "VARIETY_THUBURBO"), ("Naraggara", 6, "-1"), 
 								("Leptis Magna", 5, "-1"), ("Oyat", 5, "VARIETY_TRIPOLI"), ("Saldae", 5, "-1"), ("Iol", 5, "-1"), ("Qart-Tinis", 5, "VARIETY_CARTENNAS"), ("Rusadir", 5, "-1"), ("Tingi", 5, "VARIETY_TANGIER"), ("Lixus", 5, "-1"), ("Shalat", 5, "VARIETY_SALA"),	("Iboshim", 5, "VARIETY_IBIZA"), ("Rusucurru", 5, "VARIETY_DELLYS"),	
@@ -255,7 +255,7 @@ dLeaderCities = {
 								("Shang", 8, "-1"), ("Jiuyuan", 8, "-1"), ("Yunzhong", 8, "-1"), ("Beidi", 8, "-1"), ("Ba", 8, "VARIETY_CHENGDU"), ("Shu", 8, "-1"), ("Qianzhong", 8, "-1"), ("Nan", 8, "-1"), ("Hengshan", 8, "-1"), ("Jiujiang", 8, "-1"), ("Huiji", 8, "-1"), 
 								("Minzhong", 8, "-1"), ("Nanhai", 8, "-1"), ("Guilin", 8, "-1"), ("Xiang", 8, "-1"), ("Sanchuan", 7, "-1"), ("Nanyang", 7, "-1"), ("Yingchuan", 7, "-1"), ("Chen", 7, "-1"), ("Dong", 7, "-1"), ("Dang", 7, "-1"), 
 								("Sishui", 7, "-1"), ("Jibei", 7, "-1"), ("Xue", 7, "-1"), ("Linzi", 7, "-1"), ("Jiaodong", 7, "-1"), ("Langya", 7, "-1"), ("Donghai", 7, "-1"), ("Hedong", 6, "-1"), ("Henei", 6, "-1"), ("Shangdang", 6, "-1"), 
-								("Handan", 6, "-1"), ("Julu", 6, "-1"), ("Yanmen", 6, "-1"), ("Dai", 6, "-1"), ("Shanggu", 6, "-1"), ("Yuyang", 6, "-1"), ("Liaodong", 6, "-1"), ("Moling", 8, "VARIETY_NANJING"), ("Hancheng", 8, "VARIETY_YANGZHOU")], 
+								("Julu", 6, "-1"), ("Yanmen", 6, "-1"), ("Dai", 6, "-1"), ("Shanggu", 6, "-1"), ("Yuyang", 6, "-1"), ("Liaodong", 6, "-1"), ("Moling", 8, "VARIETY_NANJING"), ("Hancheng", 8, "VARIETY_YANGZHOU")], 
 'LEADER_TANG'				: [("Luoyang", 9, "VARIETY_ZHOU"), ("Chang'an", 10, "VARIETY_XIAN"), ("Beidu", 9, "VARIETY_TAIYUAN"), ("Youzhou", 8, "VARIETY_BEIJING"), ("Hangzhou", 8, "VARIETY_HANGZHOU"), ("Guangzhou", 8, "VARIETY_GUANGZHOU"), 
 								("Fuzhou", 8, "VARIETY_FUZHOU"), ("Weizhou", 8, "-1"), ("Shengzhou", 8, "VARIETY_NANJING"), ("Puzhou", 8, "-1"), ("Yizhou", 8, "VARIETY_CHENGDU"), ("Shanzhou", 8, "-1"), ("Liangzhou", 7, "-1"), ("Xiangzhou", 7, "-1"), 
 								("Qianzhou", 7, "-1"), ("Hongzhou", 7, "-1"), ("Suzhou", 7, "-1"), ("Dunhuang", 7, "-1"), ("Zangzhou", 7, "-1"), ("Beizhou", 7, "-1"), ("Huazhou", 7, "-1"), ("Bianzhou", 7, "-1"), ("Yangzhou", 7, "VARIETY_YANGZHOU"), 
@@ -263,7 +263,7 @@ dLeaderCities = {
 								("Liaodongcheng", 6, "-1"), ("Pingzhou", 6, "-1"), ("Liaoxi", 6, "-1")], 
 'LEADER_CHINESE_LEADER'		: [("Shanghai", 9, "-1"), ("Xi'an", 7, "VARIETY_XIAN"), ("Taiyuan", 7, "VARIETY_TAIYUAN"), ("Beijing", 10, "VARIETY_BEIJING"), ("Tianjin", 9, "-1"), ("Shenyang", 8, "-1"), ("Chongqing", 8, "VARIETY_CHONGQING"), ("Wuhan", 8, "-1"), 
 								("Nanjing", 8, "VARIETY_NANJING"), ("Chengdu", 8, "VARIETY_CHENGDU"), ("Haerbin", 8, "-1"), ("Guangzhou", 8, "VARIETY_GUANGZHOU"), ("Changchun", 7, "-1"), ("Dalian", 7, "VARIETY_DALIAN"), ("Ji'nan", 7, "-1"), 
-								("Hangzhou", 7, "VARIETY_HANGZHOU"), ("Lanzhou", 6, "-1"), ("Qingdao", 6, "-1"), ("Fushun", 6, "-1"), ("Anshan", 6, "-1"), ("Wenzhou", 6, "-1"), ("Taiyuan", 6, "VARIETY_TAIYUAN"), ("Shijiazhuang", 6, "-1"), ("Changsha", 6, "VARIETY_CHANGSHA"), 
+								("Hangzhou", 7, "VARIETY_HANGZHOU"), ("Lanzhou", 6, "-1"), ("Qingdao", 6, "-1"), ("Fushun", 6, "-1"), ("Anshan", 6, "-1"), ("Wenzhou", 6, "-1"), ("Shijiazhuang", 6, "-1"), ("Changsha", 6, "VARIETY_CHANGSHA"), 
 								("Baotou", 6, "-1"), ("Guiyang", 5, "-1"), ("Urumqi", 5, "VARIETY_URUMQI"), ("Qiqihaer", 5, "-1"), ("Tangshan", 5, "-1"), ("Nanchang", 5, "-1"), ("Wuxi", 5, "VARIETY_WUXI"), ("Jilin", 5, "VARIETY_BALHAE"), ("Yichun", 5, "-1"), ("Zhengzhou", 5, "-1"), 
 								("Fuzhou", 5, "VARIETY_FUZHOU")], 
 'LEADER_WEN_OF_SUI'			: [("Luoyang", 9, "VARIETY_ZHOU"), ("Daxing", 10, "VARIETY_XIAN"), ("Taiyuan", 8, "VARIETY_TAIYUAN"), ("Chengdu", 8, "VARIETY_CHENGDU"), ("Jixian", 7, "VARIETY_BEIJING"), ("Jiangdu", 7, "VARIETY_YANGZHOU"), ("Changsha", 7, "VARIETY_CHANGSHA"), 
@@ -282,7 +282,7 @@ dLeaderCities = {
 								("Kadiyalur", 6, "-1"), ("Kodumbalur", 6, "-1"), ("Tripuranthakam", 6, "-1"), ("Pithapuram", 6, "-1"), ("Thiruvalangadu", 6, "-1"), ("Dhanyakatakam", 6, "-1"), ("Mahodayapuram", 6, "-1"), ("Vedapuri", 6, "-1")],
 'LEADER_KRISHNADEVARAYA'	: [("Vijayanagara", 10, "-1"), ("Raichur", 9, "-1"), ("Hampi", 9, "-1"), ("Anantapur", 9, "-1"), ("Penukonda", 9, "-1"), ("Kanchipuram", 8, "-1"), ("Madurai", 8, "-1"), ("Vengi", 8, "-1"), ("Thanjavur", 8, "-1"), 
 								("Polonnaruwa", 8, "-1"), ("Tirupati", 7, "-1"), ("Chandragiri", 7, "-1"), ("Kadapa", 7, "-1"), ("Kadiri", 7, "-1"), ("Kolar", 7, "-1"), ("Bangalore", 7, "-1"), ("Tumkur", 7, "-1"), ("Srirangapatna", 7, "-1"), 
-								("Mysore", 7, "-1"), ("Anantapur", 7, "-1"), ("Gooty", 7, "-1"), ("Guntakal", 7, "-1"), ("Adoni", 7, "-1"), ("Raichur", 7, "-1"), ("Ballari", 7, "-1"), ("Koppal", 7, "-1"), ("Dharwad", 7, "-1"), 
+								("Mysore", 7, "-1"), ("Gooty", 7, "-1"), ("Guntakal", 7, "-1"), ("Adoni", 7, "-1"), ("Ballari", 7, "-1"), ("Koppal", 7, "-1"), ("Dharwad", 7, "-1"), 
 								("Gokak", 7, "-1"), ("Kolhapur", 7, "-1"), ("Dabhol", 7, "-1"), ("Mangalore", 7, "-1"), ("Karwar", 7, "-1"), ("Kannur", 7, "-1")],		
 'LEADER_KRISHNA_RAJA_WADIYAR_IV': [("Mysore", 10, "-1"), ("Bangalore", 9, "-1"), ("Shimoga", 8, "-1"), ("Tumkur", 8, "-1"), ("Chitradurga", 7, "-1"), ("Chikmagalur", 7, "-1"), ("Chikkaballapur", 7, "-1"), ("Kallar", 7, "-1"), ("Hassan", 7, "-1"), 
 								("Honnali", 6, "-1"), ("Davanagere", 6, "-1"), ("Harihar", 6, "-1"), ("Shikaripur", 6, "-1"), ("Tarikere", 6, "-1"), ("Sringeri", 6, "-1"), ("Hosadurga", 6, "-1"), ("Hiriyur",6, "-1"), ("Chamarajanagar", 6, "-1"), 
@@ -481,7 +481,7 @@ dLeaderCities = {
 								("Opis", 6, "-1"), ("Zadracarta", 6, "VARIETY_GORGAN"), ("Alexandria in the Caucasus", 6, "VARIETY_BAGRAM"), ("Alexandria in Arachosia", 6, "VARIETY_KANDAHAR"), ("Alexandria in Margiana", 6, "VARIETY_MARGIANA"), 
 								("Alexandria Eschate", 6, "VARIETY_KHUJAND"), ("Alexandria Opiana", 6, "VARIETY_GHAZNI"), ("Alexandria by the Latmos", 6, "VARIETY_ALINDA"), ("Alexandria Charax", 6, "VARIETY_BASRA")],
 'LEADER_BASIL'				: [("Konstantinoupolis", 10, "VARIETY_CONSTANTINOPLE"), ("Thessalonica", 9, "VARIETY_THESSALONIKI"), ("Antiochia", 9, "VARIETY_ANTIOCH"), ("Neapolis", 8, "VARIETY_NAPLES"), ("Nicaea", 8, "VARIETY_NICAEA"), 
-								("Hadrianoupolis", 8, "VARIETY_EDIRNE"), ("Herakleia", 8, "VARIETY_HERACLEA"), ("Athinai", 8, "VARIETY_ATHENS"), ("Ancyra", 8, "VARIETY_ANKARA"), ("Trebizond", 8, "VARIETY_TREBIZOND"), ("Varna", 8, "-1"), ("Korinthos", 7, "VARIETY_CORINTH"), 
+								("Hadrianoupolis", 8, "VARIETY_EDIRNE"), ("Herakleia", 8, "VARIETY_HERACLEA"), ("Athinai", 8, "VARIETY_ATHENS"), ("Ancyra", 8, "VARIETY_ANKARA"), ("Trapezous", 8, "VARIETY_TREBIZOND"), ("Varna", 8, "-1"), ("Korinthos", 7, "VARIETY_CORINTH"), 
 								("Varis", 7, "VARIETY_BARI"), ("Sirmion", 7, "VARIETY_GEPID"), ("Dyrrachion", 7, "VARIETY_DURRES"), ("Smyrna", 7, "VARIETY_SMYRNA"), ("Nicomedia", 7, "VARIETY_IZMIT"), ("Attaleia", 7, "VARIETY_ANTALYA"), 
 								("Sebasteia", 7, "VARIETY_SEBASTIA"), ("Seleukeia Trachea", 7, "VARIETY_SELEUKEIA"), ("Dorystolon", 6, "VARIETY_SILISTRA"), ("Skoupoi", 6, "VARIETY_SKOPJE"), ("Rhaousin", 6, "VARIETY_RAGUSA"), 
 								("Naupactos", 6, "VARIETY_LEPANTO"), ("Samosata", 6, "VARIETY_SAMOSATA"), ("Lefkosia", 5, "VARIETY_NICOSIA"), ("Chandax", 5, "VARIETY_HERAKLION"), ("Telouch", 5, "VARIETY_AINTAB"), ("Melitene", 5, "VARIETY_MALATYA"), 
@@ -494,7 +494,7 @@ dLeaderCities = {
 								("Mytilene", 4, "-1"), ("Rethymno", 3, "VARIETY_RETIMO"), ("Chios", 3, "-1"), ("Giannitsa", 3, "VARIETY_GIANNITSA"), ("Aigio", 3, "-1"), ("Argos", 3, "-1"), ("Megara", 3, "-1"), ("Naousa", 3, "VARIETY_NAOUSA"), 
 								("Thebes", 4, "VARIETY_THEBAI")],	
 'LEADER_JOHN_II_KOMNENOS'	: [("Konstantinoupolis", 10, "VARIETY_CONSTANTINOPLE"), ("Thessalonica", 9, "VARIETY_THESSALONIKI"), ("Antiochia", 9, "VARIETY_ANTIOCH"), ("Sinope", 8, "-1"), ("Nicaea", 8, "VARIETY_NICAEA"), ("Hadrianoupolis", 8, "VARIETY_EDIRNE"), 
-								("Sozopolis", 8, "VARIETY_SOZOPOLIS"), ("Athinai", 8, "VARIETY_ATHENS"), ("Ancyra", 8, "VARIETY_ANKARA"), ("Trebizond", 8, "VARIETY_TREBIZOND"), ("Varna", 8, "-1"), ("Korinthos", 7, "VARIETY_CORINTH"), ("Monemvasia", 7, "VARIETY_MONEMVASIA"), 
+								("Sozopolis", 8, "VARIETY_SOZOPOLIS"), ("Athinai", 8, "VARIETY_ATHENS"), ("Ancyra", 8, "VARIETY_ANKARA"), ("Trapezous", 8, "VARIETY_TREBIZOND"), ("Varna", 8, "-1"), ("Korinthos", 7, "VARIETY_CORINTH"), ("Monemvasia", 7, "VARIETY_MONEMVASIA"), 
 								("Sirmion", 7, "VARIETY_GEPID"), ("Dyrrachion", 7, "VARIETY_DURRES"), ("Smyrna", 7, "VARIETY_SMYRNA"), ("Nicomedia", 7, "VARIETY_IZMIT"), ("Attaleia", 7, "VARIETY_ANTALYA"), ("Sardis", 7, "-1"), 
 								("Seleukeia Trachea", 7, "VARIETY_SELEUKEIA"), ("Dorystolon", 6, "VARIETY_SILISTRA"), ("Skoupoi", 6, "VARIETY_SKOPJE"), ("Rhaousin", 6, "VARIETY_RAGUSA"), ("Naupactos", 6, "VARIETY_LEPANTO"), ("Tzurulum", 6, "VARIETY_TZURULUM"), 
 								("Lefkosia", 5, "VARIETY_NICOSIA"), ("Chandax", 5, "VARIETY_HERAKLION"), ("Cyzicus", 5, "VARIETY_CYZICUS"), ("Melitene", 5, "VARIETY_MALATYA"), ("Gangra", 5, "VARIETY_GANGRA"), ("Philippopolis", 5, "VARIETY_THRACIAN"), 
@@ -583,7 +583,7 @@ dLeaderCities = {
 								("Ajanta", 6, "-1"), ("Bakshali", 6, "-1"), ("Ranigat", 6, "-1"), ("Meerut", 6, "-1"), ("Prayaga", 9, "VARIETY_ALLAHABAD"), ("Amaravathi", 6, "-1"), ("Nigliva", 6, "-1"), ("Deogarh", 6, "-1"), ("Durjanpur", 6, "-1"), 
 								("Samapa", 7, "-1"), ("Ahichchhatra", 6, "-1"), ("Bharhut", 6, "-1"), ("Dashpura", 6, "-1")],  
 'LEADER_CHANDRAGUPTA_MAURYA': [("Pataliputra", 10, "-1"), ("Indraprastha", 9, "-1"), ("Taxila", 9, "VARIETY_KUSHANS"), ("Ujjain", 9, "-1"), ("Patala", 8, "VARIETY_MOHENJO-DARO"), ("Mathura", 8, "-1"), ("Tamralipta", 8, "-1"), 
-								("Kapilavastu", 8, "-1"), ("Sarnath", 8, "-1"), ("Pratishthanpura", 8, "-1"), ("Bodh Gaya", 8, "-1"), ("Kandahar", 7, "VARIETY_KANDAHAR"), ("Sibipura", 7, "-1"), ("Indraprastha", 7, "-1"), ("Vidisha", 7, "-1"), ("Shravasti", 7, "-1"), 
+								("Kapilavastu", 8, "-1"), ("Sarnath", 8, "-1"), ("Pratishthanpura", 8, "-1"), ("Bodh Gaya", 8, "-1"), ("Kandahar", 7, "VARIETY_KANDAHAR"), ("Sibipura", 7, "-1"), ("Vidisha", 7, "-1"), ("Shravasti", 7, "-1"), 
 								("Mahishmati", 7, "-1"), ("Junagadh", 7, "-1"), ("Bhragukutchh", 7, "VARIETY_BARYGAZA"), ("Vallabhipura", 7, "-1"), ("Kosambi", 7, "-1"), ("Pundranagara", 6, "-1"), ("Rampurva", 6, "-1"), ("Lauriya", 6, "-1"), 
 								("Lumbini", 6, "-1"), ("Ranigat", 6, "-1"), ("Meerut", 6, "-1"), ("Prayaga", 6, "VARIETY_ALLAHABAD"), ("Amaravathi", 6, "-1"), ("Nigliva", 6, "-1"), ("Girinagara", 6, "-1"), ("Supparaka", 6, "-1")],
 'LEADER_GANDHI'				: [("Delhi", 10, "VARIETY_DELHI"), ("Calcutta", 9, "-1"), ("Bombay", 8, "-1"), ("Madras", 8, "-1"), ("Hyderabad", 8, "VARIETY_HYDERABAD"), ("Ahmadabad", 7, "-1"), ("Bangalore", 7, "-1"), ("Pune", 7, "VARIETY_PUNE"), 
@@ -647,7 +647,7 @@ dLeaderCities = {
 								("Mokpo", 5, "VARIETY_MOKPO"), ("Chemulpo", 5, "VARIETY_INCHEON"), ("Wonsan", 5, "VARIETY_WONSAN"), ("Songjin", 5, "VARIETY_SONGJIN"), ("Asan", 5, "VARIETY_ASAN"), 
 								("Gunsan", 5, "-1"), ("Andong", 5, "VARIETY_ANDONG"), ("Masan", 5, "-1"), ("Wiju", 5, "VARIETY_WIJU"), ("Kilju", 5, "VARIETY_KILJU"), ("Song-Chin", 5, "-1"), 
 								("Daemado", 5, "VARIETY_TSUSHIMA"), ("Cheonan", 5, "-1") ],
-'LEADER_SEONDEOK'			: [("Geumseong", 10, "VARIETY_GYEONGJU"), ("Gochang", 9, "VARIETY_ANDONG"), ("Sangju", 9, "VARIETY_SANGJU"), ("Yeomhae", 9, "-1"), ("Siljik", 8, "-1"), ("Wonju", 8, "-1"), ("Yeomhae", 8, "-1"), ("Pusan", 8, "VARIETY_PUSAN"), 
+'LEADER_SEONDEOK'			: [("Geumseong", 10, "VARIETY_GYEONGJU"), ("Gochang", 9, "VARIETY_ANDONG"), ("Sangju", 9, "VARIETY_SANGJU"), ("Yeomhae", 9, "-1"), ("Siljik", 8, "-1"), ("Wonju", 8, "-1"), ("Pusan", 8, "VARIETY_PUSAN"), 
 								("Tamna", 7, "VARIETY_CHEJU"), ("Geumgwan", 7, "-1"), ("Kangnung", 7, "VARIETY_KANGNUNG"), ("Yangsan", 7, "VARIETY_YANGSAN"), ("Taegu", 7, "VARIETY_TAEGU"), ("Bihwa", 6, "-1"), ("Geun-gi", 6, "-1"), ("Nanmirimidong", 6, "-1"), 
 								("Gunmi", 6, "-1"), ("Yeodam", 6, "-1"), ("Horo", 6, "-1"), ("Juseon", 6, "-1"), ("Mayeon", 6, "-1"), ("U-yu", 6, "-1"), ("Ara", 5, "-1"), ("Goryeong", 5, "-1"), ("Seongsan", 5, "-1"), ("Gimhae", 5, "VARIETY_GIMHAE"), 
 								("Eumjipbeol", 4, "-1"), ("Siljikgok", 4, "-1"), ("Apdok", 4, "-1"), ("Biji", 4, "-1"), ("Changnyeong", 4, "-1"), ("Chopal", 4, "-1"), ("Dabeol", 4, "-1"), ("Gimcheon", 4, "-1"), ("Uiseong", 4, "-1"), ("Yeongcheon", 4, "-1")],
@@ -657,19 +657,19 @@ dLeaderCities = {
 								("Iksan", 3, "-1"), ("Pyeongtaek", 3, "-1"), ("Gyeongju", 3, "VARIETY_GYEONGJU"), ("Gunsan", 3, "-1"), ("Suncheon", 3, "-1"), ("Mokpo", 3, "VARIETY_MOKPO"), ("Wonju", 3, "-1"), ("Gunpo", 3, "-1"), ("Chuncheon", 3, "-1"), 
 								("Namyangyu", 3, "-1"), ("Kangnung", 3, "VARIETY_KANGNUNG")],
 # Mali
-'LEADER_ABU_BAKR_II'		: [("Timbuktu", 9, "-1"), ("Koumbi Saleh", 9, "-1"), ("Djenne", 9, "-1"), ("Gao", 9, "-1"), ("Niani", 10, "-1"), ("Oualata", 8, "-1"), ("Takedda", 8, "-1"), ("Gao", 8, "-1"), ("Bamako", 7, "-1"), ("Segou", 7, "-1"), 
+'LEADER_ABU_BAKR_II'		: [("Timbuktu", 9, "-1"), ("Koumbi Saleh", 9, "-1"), ("Djenne", 9, "-1"), ("Gao", 9, "-1"), ("Niani", 10, "-1"), ("Oualata", 8, "-1"), ("Takedda", 8, "-1"), ("Bamako", 7, "-1"), ("Segou", 7, "-1"), 
 								("Kangaba", 7, "-1"), ("Tadmekka", 7, "-1"), ("Taghaza", 7, "-1"), ("Silla", 7, "-1"), ("Tura", 6, "-1"), ("Muli", 6, "-1"), ("Diaghan", 6, "-1"), ("Kansala", 6, "-1"), ("Kirina", 6, "-1"), ("Kaniaga", 6, "-1"), 
 								("Mboul", 5, "-1"), ("Gabu", 5, "-1"), ("Timbo", 5, "-1"), ("Siguiri", 5, "-1"), ("Macina", 5, "-1"), ("Kumasi", 5, "VARIETY_KUMASI"), ("Lulama", 5, "-1"), ("Kurussa", 5, "-1"), ("San", 4, "-1"), ("Sutuco", 4, "-1"), ("Tengrela", 4, "-1"), 
 								("Dia", 4, "-1"), ("Gaoua", 4, "-1"), ("Arwan", 4, "-1"), ("Gadiaro", 4, "-1"), ("Nioro", 4, "-1")],
-'LEADER_MANSA_MUSA'			: [("Timbuktu", 9, "-1"), ("Koumbi Saleh", 9, "-1"), ("Djenne", 9, "-1"), ("Gao", 9, "-1"), ("Niani", 10, "-1"), ("Oualata", 8, "-1"), ("Takedda", 8, "-1"), ("Gao", 8, "-1"), ("Bamako", 7, "-1"), ("Segou", 7, "-1"), 
+'LEADER_MANSA_MUSA'			: [("Timbuktu", 9, "-1"), ("Koumbi Saleh", 9, "-1"), ("Djenne", 9, "-1"), ("Gao", 9, "-1"), ("Niani", 10, "-1"), ("Oualata", 8, "-1"), ("Takedda", 8, "-1"), ("Bamako", 7, "-1"), ("Segou", 7, "-1"), 
 								("Kangaba", 7, "-1"), ("Tadmekka", 7, "-1"), ("Taghaza", 7, "-1"), ("Silla", 7, "-1"), ("Tura", 6, "-1"), ("Muli", 6, "-1"), ("Diaghan", 6, "-1"), ("Kansala", 6, "-1"), ("Kirina", 6, "-1"), ("Kaniaga", 6, "-1"), 
 								("Mboul", 5, "-1"), ("Gabu", 5, "-1"), ("Timbo", 5, "-1"), ("Siguiri", 5, "-1"), ("Macina", 5, "-1"), ("Kumasi", 5, "VARIETY_KUMASI"), ("Lulama", 5, "-1"), ("Kurussa", 5, "-1"), ("San", 4, "-1"), ("Sutuco", 4, "-1"), ("Tengrela", 4, "-1"), 
 								("Dia", 4, "-1"), ("Gaoua", 4, "-1"), ("Arwan", 4, "-1"), ("Gadiaro", 4, "-1"), ("Nioro", 4, "-1")],
-'LEADER_SUNDIATA_KEITA'		: [("Timbuktu", 9, "-1"), ("Koumbi Saleh", 9, "-1"), ("Djenne", 9, "-1"), ("Gao", 9, "-1"), ("Niani", 10, "-1"), ("Oualata", 8, "-1"), ("Takedda", 8, "-1"), ("Gao", 8, "-1"), ("Bamako", 7, "-1"), ("Segou", 7, "-1"), 
+'LEADER_SUNDIATA_KEITA'		: [("Timbuktu", 9, "-1"), ("Koumbi Saleh", 9, "-1"), ("Djenne", 9, "-1"), ("Gao", 9, "-1"), ("Niani", 10, "-1"), ("Oualata", 8, "-1"), ("Takedda", 8, "-1"), ("Bamako", 7, "-1"), ("Segou", 7, "-1"), 
 								("Kangaba", 7, "-1"), ("Tadmekka", 7, "-1"), ("Taghaza", 7, "-1"), ("Silla", 7, "-1"), ("Tura", 6, "-1"), ("Muli", 6, "-1"), ("Diaghan", 6, "-1"), ("Kansala", 6, "-1"), ("Kirina", 6, "-1"), ("Kaniaga", 6, "-1"), 
 								("Mboul", 5, "-1"), ("Gabu", 5, "-1"), ("Timbo", 5, "-1"), ("Siguiri", 5, "-1"), ("Macina", 5, "-1"), ("Kumasi", 5, "VARIETY_KUMASI"), ("Lulama", 5, "-1"), ("Kurussa", 5, "-1"), ("San", 4, "-1"), ("Sutuco", 4, "-1"), ("Tengrela", 4, "-1"), 
 								("Dia", 4, "-1"), ("Gaoua", 4, "-1"), ("Arwan", 4, "-1"), ("Gadiaro", 4, "-1"), ("Nioro", 4, "-1")],
-'LEADER_ASKIA'				: [("Timbuktu", 9, "-1"), ("Koumbi Saleh", 8, "-1"), ("Djenne", 9, "-1"), ("Gao", 9, "-1"), ("Niani", 8, "-1"), ("Oualata", 8, "-1"), ("Takedda", 8, "-1"), ("Gao", 10, "-1"), ("Bamako", 7, "-1"), ("Segou", 7, "-1"), 
+'LEADER_ASKIA'				: [("Timbuktu", 9, "-1"), ("Koumbi Saleh", 8, "-1"), ("Djenne", 9, "-1"), ("Niani", 8, "-1"), ("Oualata", 8, "-1"), ("Takedda", 8, "-1"), ("Gao", 10, "-1"), ("Bamako", 7, "-1"), ("Segou", 7, "-1"), 
 								("Kangaba", 7, "-1"), ("Tadmekka", 7, "-1"), ("Taghaza", 9, "-1"), ("Silla", 7, "-1"), ("Tura", 6, "-1"), ("Muli", 6, "-1"), ("Diaghan", 6, "-1"), ("Kansala", 6, "-1"), ("Kirina", 6, "-1"), ("Kaniaga", 6, "-1"), 
 								("Mboul", 5, "-1"), ("Gabu", 5, "-1"), ("Timbo", 5, "-1"), ("Siguiri", 5, "-1"), ("Macina", 5, "-1"), ("Kumasi", 5, "VARIETY_KUMASI"), ("Lulama", 5, "-1"), ("Kurussa", 5, "-1"), ("San", 4, "-1"), ("Sutuco", 4, "-1"), ("Tengrela", 4, "-1"), 
 								("Dia", 4, "-1"), ("Gaoua", 4, "-1"), ("Arwan", 4, "-1"), ("Gadiaro", 4, "-1"), ("Agadez", 8, "-1")],
@@ -683,19 +683,19 @@ dLeaderCities = {
 								("Matagalpa", 6, "-1"), ("Yoro", 6, "-1"), ("Trujillo", 6, "-1"), ("Cartago", 6, "-1"), ("San Juan Sacatepequez", 6, "-1"), ("Chiquimulilla", 6, "-1"), ("El Realejo", 6, "-1"), ("Sonsonate", 6, "-1"), ("Omoa", 5, "-1"), 
 								("Acoyapa", 5, "-1"), ("Santiago Atitlan", 5, "-1"), ("Tipitapa", 5, "-1"), ("Flores", 5, "-1"), ("Jinotepe", 5, "-1"), ("Santa Ana", 5, "-1"), ("Boaco", 5, "-1"), ("Comolapa", 5, "-1"), ("Gracias", 5, "-1")],
 'LEADER_KAK_TILIW'			: [("Quirigua", 10, "-1"), ("Tikal", 9, "-1"), ("Calakmul", 9, "-1"), ("Uuc Yabnal", 8, "-1"), ("Copan", 8, "-1"), ("Oxhuitza", 8, "-1"), ("Uaxactun", 8, "-1"), ("Dzibanche", 7, "-1"), ("Coba", 7, "-1"), ("Seibal", 7, "-1"), 
-								("Palenque", 8, "-1"), ("Yaxchilan", 7, "-1"), ("Uxmal", 7, "-1"), ("Cancuen", 7, "-1"), ("Kaminaljuyu", 7, "-1"), ("Yaxchilan", 6, "-1"), ("Yokib", 6, "-1"), ("Altun Ha", 6, "-1"), ("Izamal", 6, "-1"), ("Cozumel", 6, "-1"), 
+								("Palenque", 8, "-1"), ("Yaxchilan", 7, "-1"), ("Uxmal", 7, "-1"), ("Cancuen", 7, "-1"), ("Kaminaljuyu", 7, "-1"), ("Yokib", 6, "-1"), ("Altun Ha", 6, "-1"), ("Izamal", 6, "-1"), ("Cozumel", 6, "-1"), 
 								("Oxkintok", 6, "-1"), ("Becan", 6, "-1"), ("Nakbe", 5, "-1"), ("Cival", 5, "-1"), ("Lamanai", 5, "-1"), ("Takalik Abaj", 5, "-1"), ("Holmul", 7, "-1"), ("Waka", 5, "-1"), ("Lubaantun", 5, "-1"), ("Bonampak", 5, "-1"), 
 								("Tonina", 5, "-1"), ("Tazumal", 5, "-1"), ("Comalcalco", 5, "-1"), ("Nim Li Punit", 5, "-1"), ("Ekbalam", 5, "-1"), ("Xunantunich", 5, "-1")],	
 'LEADER_LADY_XOC'			: [("Quirigua", 7, "-1"), ("Tikal", 9, "-1"), ("Calakmul", 9, "-1"), ("Uuc Yabnal", 8, "-1"), ("Copan", 8, "-1"), ("Oxhuitza", 8, "-1"), ("Uaxactun", 8, "-1"), ("Dzibanche", 7, "-1"), ("Coba", 7, "-1"), ("Seibal", 7, "-1"), 
-								("Palenque", 8, "-1"), ("Yaxchilan", 10, "-1"), ("Uxmal", 7, "-1"), ("Cancuen", 7, "-1"), ("Kaminaljuyu", 7, "-1"), ("Yaxchilan", 6, "-1"), ("Yokib", 6, "-1"), ("Altun Ha", 6, "-1"), ("Izamal", 6, "-1"), ("Cozumel", 6, "-1"), 
+								("Palenque", 8, "-1"), ("Yaxchilan", 10, "-1"), ("Uxmal", 7, "-1"), ("Cancuen", 7, "-1"), ("Kaminaljuyu", 7, "-1"), ("Yokib", 6, "-1"), ("Altun Ha", 6, "-1"), ("Izamal", 6, "-1"), ("Cozumel", 6, "-1"), 
 								("Oxkintok", 6, "-1"), ("Becan", 6, "-1"), ("Nakbe", 5, "-1"), ("Cival", 5, "-1"), ("Lamanai", 5, "-1"), ("Takalik Abaj", 5, "-1"), ("Holmul", 7, "-1"), ("Waka", 5, "-1"), ("Lubaantun", 5, "-1"), ("Bonampak", 5, "-1"), 
 								("Tonina", 5, "-1"), ("Tazumal", 5, "-1"), ("Comalcalco", 5, "-1"), ("Nim Li Punit", 5, "-1"), ("Ekbalam", 5, "-1"), ("Xunantunich", 5, "-1")],	
 'LEADER_PACAL'				: [("Quirigua", 7, "-1"), ("Tikal", 9, "-1"), ("Calakmul", 9, "-1"), ("Uuc Yabnal", 8, "-1"), ("Copan", 8, "-1"), ("Oxhuitza", 8, "-1"), ("Uaxactun", 8, "-1"), ("Dzibanche", 7, "-1"), ("Coba", 7, "-1"), ("Seibal", 7, "-1"), 
-								("Palenque", 10, "-1"), ("Yaxchilan", 7, "-1"), ("Uxmal", 7, "-1"), ("Cancuen", 7, "-1"), ("Kaminaljuyu", 7, "-1"), ("Yaxchilan", 6, "-1"), ("Yokib", 6, "-1"), ("Altun Ha", 6, "-1"), ("Izamal", 6, "-1"), ("Cozumel", 6, "-1"), 
+								("Palenque", 10, "-1"), ("Yaxchilan", 7, "-1"), ("Uxmal", 7, "-1"), ("Cancuen", 7, "-1"), ("Kaminaljuyu", 7, "-1"), ("Yokib", 6, "-1"), ("Altun Ha", 6, "-1"), ("Izamal", 6, "-1"), ("Cozumel", 6, "-1"), 
 								("Oxkintok", 6, "-1"), ("Becan", 6, "-1"), ("Nakbe", 5, "-1"), ("Cival", 5, "-1"), ("Lamanai", 5, "-1"), ("Takalik Abaj", 5, "-1"), ("Holmul", 7, "-1"), ("Waka", 5, "-1"), ("Lubaantun", 5, "-1"), ("Bonampak", 5, "-1"), 
 								("Tonina", 5, "-1"), ("Tazumal", 5, "-1"), ("Comalcalco", 5, "-1"), ("Nim Li Punit", 5, "-1"), ("Ekbalam", 5, "-1"), ("Xunantunich", 5, "-1")],	
 'LEADER_SPEARTHROWER_OWL'	: [("Quirigua", 7, "-1"), ("Tikal", 10, "-1"), ("Calakmul", 9, "-1"), ("Uuc Yabnal", 8, "-1"), ("Copan", 8, "-1"), ("Oxhuitza", 8, "-1"), ("Uaxactun", 8, "-1"), ("Dzibanche", 7, "-1"), ("Coba", 7, "-1"), ("Seibal", 7, "-1"), 
-								("Palenque", 8, "-1"), ("Yaxchilan", 7, "-1"), ("Uxmal", 7, "-1"), ("Cancuen", 7, "-1"), ("Kaminaljuyu", 7, "-1"), ("Yaxchilan", 6, "-1"), ("Yokib", 6, "-1"), ("Altun Ha", 6, "-1"), ("Izamal", 6, "-1"), ("Cozumel", 6, "-1"), 
+								("Palenque", 8, "-1"), ("Yaxchilan", 7, "-1"), ("Uxmal", 7, "-1"), ("Cancuen", 7, "-1"), ("Kaminaljuyu", 7, "-1"), ("Yokib", 6, "-1"), ("Altun Ha", 6, "-1"), ("Izamal", 6, "-1"), ("Cozumel", 6, "-1"), 
 								("Oxkintok", 6, "-1"), ("Becan", 6, "-1"), ("Nakbe", 5, "-1"), ("Cival", 5, "-1"), ("Lamanai", 5, "-1"), ("Takalik Abaj", 5, "-1"), ("Holmul", 7, "-1"), ("Waka", 5, "-1"), ("Lubaantun", 5, "-1"), ("Bonampak", 5, "-1"), 
 								("Tonina", 5, "-1"), ("Tazumal", 5, "-1"), ("Comalcalco", 5, "-1"), ("Nim Li Punit", 5, "-1"), ("Ekbalam", 5, "-1"), ("Xunantunich", 5, "-1")],		
 # Mongols
@@ -768,12 +768,12 @@ dLeaderCities = {
 								("Jerusalem", 8, "VARIETY_JERUSALEM"), ("Sardis", 8, "-1"), ("Saddarvazeh", 7, "VARIETY_HECATOMPYLOS"), ("Gabae", 7, "VARIETY_ISFAHAN"), ("Arbaira", 7, "VARIETY_ARBELA"), ("Nineveh", 7, "VARIETY_ASSYRIAN"), 
 								("Tadmor", 6, "VARIETY_PALMYRA"), ("Tyre", 6, "VARIETY_PHEONICIAN"), ("Ephesos", 6, "VARIETY_EFES"), ("Halikarnassos", 6, "VARIETY_BODRUM"), ("Assur", 6, "-1"), ("Sidon", 6, "-1"), ("Hormirzad", 6, "VARIETY_HORMUZ"), 
 								("Artacoana", 5, "-1"), ("Thospia", 5, "VARIETY_VAN"), ("Karmana", 5, "VARIETY_JIROFT"), ("Gabala", 5, "VARIETY_QABALA"), ("Tarsus", 5, "VARIETY_TARSUS"), ("Pura", 5, "-1"), ("Zadracarta", 5, "VARIETY_GORGAN"), ("Margu", 5, "VARIETY_MERV"), 
-								("Gordion", 5, "VARIETY_GORDIUM"), ("Halab", 4, "VARIETY_ALEPPO"), ("Trebizond", 4, "VARIETY_TREBIZOND"), ("Opis", 4, "-1"), ("Zranka", 4, "-1"), ("Xanthos", 4, "-1"), ("Damascus", 4, "VARIETY_DAMASCUS"), ("Thapsacus", 4, "VARIETY_EUROPOS"), ("Rhages", 4, "VARIETY_REY"), ("Mazaca", 4, "VARIETY_HITTITE"), ("Ganzak", 4, "-1")],	
+								("Gordion", 5, "VARIETY_GORDIUM"), ("Halab", 4, "VARIETY_ALEPPO"), ("Trebizond", 4, "VARIETY_TREBIZOND"), ("Opis", 4, "-1"), ("Zranka", 4, "-1"), ("Xanthos", 4, "-1"), ("Thapsacus", 4, "VARIETY_EUROPOS"), ("Rhages", 4, "VARIETY_REY"), ("Mazaca", 4, "VARIETY_HITTITE"), ("Ganzak", 4, "-1")],	
 'LEADER_DARIUS'				: [("Parsa", 10, "VARIETY_PERSEPOLIS"), ("Pasargadae", 9, "-1"), ("Ecbatana", 9, "VARIETY_HAMADAN"), ("Babylon", 9, "VARIETY_BAGHDAD"), ("Susa", 8, "VARIETY_SHUSH"), ("Bactra", 8, "VARIETY_BALKH"), ("Damascus", 8, "VARIETY_DAMASCUS"), 
 								("Jerusalem", 8, "VARIETY_JERUSALEM"), ("Sardis", 8, "-1"), ("Saddarvazeh", 7, "VARIETY_HECATOMPYLOS"), ("Gabae", 7, "VARIETY_ISFAHAN"), ("Arbaira", 7, "VARIETY_ARBELA"), ("Nineveh", 7, "VARIETY_ASSYRIAN"), 
 								("Tadmor", 6, "VARIETY_PALMYRA"), ("Tyre", 6, "VARIETY_PHEONICIAN"), ("Ephesos", 6, "VARIETY_EFES"), ("Halikarnassos", 6, "VARIETY_BODRUM"), ("Assur", 6, "-1"), ("Sidon", 6, "-1"), ("Hormirzad", 6, "VARIETY_HORMUZ"), 
 								("Artacoana", 5, "-1"), ("Thospia", 5, "VARIETY_VAN"), ("Karmana", 5, "VARIETY_JIROFT"), ("Gabala", 5, "VARIETY_QABALA"), ("Tarsus", 5, "VARIETY_TARSUS"), ("Pura", 5, "-1"), ("Zadracarta", 5, "VARIETY_GORGAN"), ("Margu", 5, "VARIETY_MERV"), 
-								("Gordion", 5, "VARIETY_GORDIUM"), ("Halab", 4, "VARIETY_ALEPPO"), ("Trebizond", 4, "VARIETY_TREBIZOND"), ("Opis", 4, "-1"), ("Zranka", 4, "-1"), ("Xanthos", 4, "-1"), ("Damascus", 4, "VARIETY_DAMASCUS"), ("Thapsacus", 4, "VARIETY_EUROPOS"), ("Rhages", 4, "VARIETY_REY"), ("Ganzak", 4, "-1"), 
+								("Gordion", 5, "VARIETY_GORDIUM"), ("Halab", 4, "VARIETY_ALEPPO"), ("Trebizond", 4, "VARIETY_TREBIZOND"), ("Opis", 4, "-1"), ("Zranka", 4, "-1"), ("Xanthos", 4, "-1"), ("Thapsacus", 4, "VARIETY_EUROPOS"), ("Rhages", 4, "VARIETY_REY"), ("Ganzak", 4, "-1"), 
 								("Memphis", 7, "VARIETY_MEMPHIS"), ("Thebes", 6, "VARIETY_THEBES"), ("Sais", 5, "VARIETY_SAIS"), ("Gaza", 4, "VARIETY_GAZA"), ("Cyrene", 4, "VARIETY_CYRENAICA"), ("Mazaca", 4, "VARIETY_HITTITE")],	
 'LEADER_NADER'				: [("Isfahan", 9, "VARIETY_ISFAHAN"), ("Tabriz", 9, "-1"), ("Shiraz", 8, "VARIETY_SHIRAZ"), ("Mashhad", 10, "-1"), ("Kandahar", 8, "VARIETY_KANDAHAR"), ("Tehran", 7, "VARIETY_TEHRAN"), ("Bandar Abbas", 6, "VARIETY_HORMUZ"), 
 								("Qom", 7, "VARIETY_QOM"), ("Herat", 7, "VARIETY_HERAT"), ("Baghdad", 7, "VARIETY_BAGHDAD"), ("Maragheh", 7, "-1"), ("Samarkand", 8, "VARIETY_SAMARKAND"), ("Karbala", 7, "-1"), ("Kerman", 6, "-1"), ("Yazd", 6, "VARIETY_YAZD"), 
@@ -882,7 +882,7 @@ dLeaderCities = {
 'LEADER_POPE_ALEXANDER_BORGIA'	: [("Roma", 10, "VARIETY_ROME"), ("Bologna", 9, "VARIETY_BOLOGNA"), ("Urbino", 8, "-1"), ("Benevento", 8, "-1"), ("Avignon", 8, "VARIETY_AVIGNON"), ("Forli", 7, "-1"), ("Ancona", 7, "-1"), ("Perugia", 7, "-1"), 
 								("Foligno", 7, "-1"), ("Terni", 7, "-1"), ("Rimini", 7, "VARIETY_RIMINI"), ("Assisi", 7, "-1"), ("Cesena", 7, "-1"), ("Camerino", 6, "-1"), ("Orvieto", 6, "VARIETY_ESTRUSCAN"), ("Viterbo", 6, "-1"), 
 								("Ostia", 6, "-1"), ("Tivoli", 6, "-1"), ("Frosinone", 5, "-1"), ("Ascoli", 5, "-1"), ("Macerata", 5, "-1"), ("Pesaro", 5, "-1"), ("Anagni", 4, "-1"), ("Farfa", 4, "-1"), ("Sutri", 4, "-1"), ("Rieti", 4, "-1"), 
-								("Narni", 4, "-1"), ("Todi", 4, "-1"), ("Nursia", 4, "-1"), ("Ascoli", 4, "-1"), ("Fermo", 4, "-1"), ("Gubbio", 4, "-1"), ("Recanati", 4, "-1"), ("Osimo", 4, "-1"), ("Fano", 4, "-1"), ("Faenza", 4, "-1")],
+								("Narni", 4, "-1"), ("Todi", 4, "-1"), ("Nursia", 4, "-1"), ("Fermo", 4, "-1"), ("Gubbio", 4, "-1"), ("Recanati", 4, "-1"), ("Osimo", 4, "-1"), ("Fano", 4, "-1"), ("Faenza", 4, "-1")],
 'LEADER_TRAJAN'				: [("Rome", 10, "VARIETY_ROME"), ("Alexandria", 9, "VARIETY_ALEXANDRIA"), ("Antioch", 8, "VARIETY_ANTIOCH"), ("Smyrna", 8, "VARIETY_SMYRNA"), ("Capua", 7, "-1"), ("Gades", 7, "VARIETY_CADIZ"), ("Ephesus", 7, "VARIETY_EFES"), 
 								("Carthage", 7, "VARIETY_CARTHAGE"), ("Corinth", 7, "VARIETY_CORINTH"), ("Apamea", 6, "-1"), ("Ancyra", 6, "VARIETY_ANKARA"), ("Nicomedia", 6, "VARIETY_IZMIT"), ("Oxyrhynchus", 6, "VARIETY_BAHNASA"), ("Memphis", 6, "VARIETY_MEMPHIS"), 
 								("Damascus", 6, "VARIETY_DAMASCUS"), ("Bostra", 6, "VARIETY_BOSRA"), ("Pisa", 6, "-1"), ("Catania", 6, "VARIETY_CATANIA"), ("Neapolis", 6, "VARIETY_NAPLES"), ("Athens", 5, "VARIETY_ATHENS"), ("Tarraco", 5, "VARIETY_TARRAGONA"), 
@@ -913,7 +913,7 @@ dLeaderCities = {
 'LEADER_IVAN_III'			: [("Moscow", 9, "VARIETY_MOSCOW"), ("Novgorod", 8, "VARIETY_NOVGOROD"), ("Pskov", 7, "VARIETY_PSKOV"), ("Vladimir", 7, "VARIETY_VLADIMIR"), ("Rostov", 7, "VARIETY_ROSTOV"), ("Tver", 7, "VARIETY_TVER"), 
 								("Yaroslavl", 7, "VARIETY_YAROSLAVL"), ("Kostroma", 6, "-1"), ("Nizhny Novgorod", 6, "VARIETY_NNOVGOROD"), ("Chernigov", 6, "VARIETY_CHERNIGOV"), ("Bryansk", 6, "-1"), ("Starodub", 6, "-1"), 
 								("Novgorod-Seversky", 6, "-1"), ("Tula", 5, "-1"), ("Kolomna", 5, "VARIETY_KOLOMNA"), ("Murom", 5, "VARIETY_MUROM"), ("Vyatka", 5, "-1"), ("Ustyug", 5, "VARIETY_USTYUG"), ("Vyzama", 5, "-1"), 
-								("Kolomna", 5, "VARIETY_KOLOMNA"), ("Beloozero", 4, "VARIETY_BELOOZERO"), ("Mozhaysk", 4, "-1"), ("Zvenigorod", 4, "-1"), ("Olonets", 4, "VARIETY_OLONETS"), ("Serpukhov", 4, "-1"), ("Staraya Russa", 3, "-1"), 
+								("Beloozero", 4, "VARIETY_BELOOZERO"), ("Mozhaysk", 4, "-1"), ("Zvenigorod", 4, "-1"), ("Olonets", 4, "VARIETY_OLONETS"), ("Serpukhov", 4, "-1"), ("Staraya Russa", 3, "-1"), 
 								("Ivangorod", 3, "-1"), ("Galich", 3, "-1"), ("Kargopol", 3, "-1"), ("Velikiye Luki", 2, "-1"), ("Dorogobuzh", 2, "-1"), ("Koporye", 2, "-1"), ("Pronsk", 2, "-1"), ("Arzamas", 2, "-1"), 
 								("Odoev", 2, "-1"), ("Torzhok", 2, "-1")],
 'LEADER_LENIN'				: [("Moscow", 9, "VARIETY_MOSCOW"), ("Petrograd", 8, "VARIETY_PETROGRAD"), ("Rostov", 7, "VARIETY_ROSTOV"), ("Saratov", 7, "VARIETY_SARATOV"), ("Nizhny Novgorod", 7, "VARIETY_NNOVGOROD"), 
@@ -951,11 +951,11 @@ dLeaderCities = {
 								("Yangzhou", 8, "VARIETY_YANGZHOU"), ("Gong", 8, "VARIETY_CHONGQING"), ("Changsha", 8, "VARIETY_CHANGSHA"), ("Fuzhou", 8, "VARIETY_FUZHOU"), ("Guangzhou", 8, "VARIETY_GUANGZHOU"), ("Zhongdu", 8, "VARIETY_BEIJING"), 
 								("Tongchuan", 7, "-1"), ("Xingyuan", 7, "-1"), ("Kui", 7, "-1"), ("Jiangling", 7, "-1"), ("Xiangyang", 7, "-1"), ("Lu", 7, "-1"), ("Yang", 7, "-1"), ("Hangzhou", 7, "VARIETY_HANGZHOU"), ("Shaoxing", 7, "-1"), 
 								("Tan", 7, "-1"), ("Hong", 7, "-1"), ("Fu", 7, "-1"), ("Jingning", 7, "-1"), ("Guang", 7, "-1"), ("Taiyuan", 6, "VARIETY_TAIYUAN"), ("Zhending", 6, "-1"), ("Daming", 6, "-1"), 
-								("Chenliu", 6, "-1"), ("Zhending", 6, "-1"), ("Jingzhao", 6, "-1"), ("Qing", 6, "-1"), ("Zi", 6, "-1")],
+								("Chenliu", 6, "-1"), ("Jingzhao", 6, "-1"), ("Qing", 6, "-1"), ("Zi", 6, "-1")],
 'LEADER_SUN_QUAN'			: [("Jianye", 10, "VARIETY_NANJING"), ("Jiangling", 9, "-1"), ("Panyu", 9, "VARIETY_GUANGZHOU"), ("Longbian", 9, "-1"), ("Wuchang", 8, "-1"), ("Nanhai", 8, "-1"), ("Wu", 7, "-1"), ("Qichun", 5, "-1"),
 								("Shanyin", 7, "-1"), ("Nanchang", 7, "-1"), ("Wan", 5, "-1"), ("Gaochang", 7, "-1"), ("Poyang", 6, "-1"), ("Shixin", 6, "-1"), ("Nancheng", 7, "-1"), ("Zhang'an", 6, "-1"),  
 								("Jian'an", 6, "-1"), ("Wucheng", 6, "-1"), ("Changshan", 6, "-1"), ("Piling", 5, "-1"), ("Yudu", 6, "-1"), ("Linyuan", 7, "-1"), ("Quanling", 7, "-1"), ("Chen", 6, "-1"), ("Linxiang", 7, "-1"), 
-								("Wuchang", 6, "-1"), ("Ancheng", 6, "-1"), ("Pengze", 5, "-1"), ("Yidao", 5, "-1"), ("Linhe", 6, "-1"), ("Xiangnan", 7, "-1"), ("Ling", 6, "-1"), ("Zhuwu", 6, "-1"), ("Luzhong", 5, "-1"),
+								("Ancheng", 6, "-1"), ("Pengze", 5, "-1"), ("Yidao", 5, "-1"), ("Linhe", 6, "-1"), ("Xiangnan", 7, "-1"), ("Ling", 6, "-1"), ("Zhuwu", 6, "-1"), ("Luzhong", 5, "-1"),
 								("Zhaoling", 5, "-1"), ("Shi'an", 6, "-1"), ("Qujiang", 6, "-1"), ("Guangxin", 7, "-1"), ("Bushan", 6, "-1"), ("Siping", 5, "-1"), ("Guanghua", 6, "-1"), ("Wu'an", 6, "-1"), ("Anguang", 5, "-1")],
 'LEADER_HONG_XIUQUAN'		: [("Tianjing", 10, "VARIETY_NANJING"), ("Anqing", 9, "-1"), ("Suzhou", 9, "-1"), ("Hangzhou", 9, "VARIETY_HANGZHOU"), ("Wuqiang", 8, "VARIETY_WUCHANG"), ("Jiujiang", 8, "-1"), ("Zhenjiang", 7, "-1"), ("Changzhou", 7, "-1"), ("Jiaxing", 7, "-1"),
  								("Huzhou", 7, "-1"), ("Shaoxing", 7, "-1"), ("Jinhua", 7, "-1"), ("Wuhu", 7, "-1"), ("Luzhou", 7, "-1"), ("Chizhou", 7, "-1"), ("Ningguo", 7, "-1"), ("Huizhou", 6, "-1"), ("Ji'an", 6, "-1"),
@@ -982,7 +982,7 @@ dLeaderCities = {
 								("La Corunha", 6, "-1"), ("Teruel", 6, "VARIETY_TERUEL"), ("Jaen", 6, "VARIETY_JAEN"), ("Gerona", 6, "VARIETY_GERONA"), ("Syracuse", 5, "VARIETY_SYRACUSE"), ("Bari", 5, "VARIETY_BARI"), ("Alicante", 5, "VARIETY_ALICANTE"), 
 								("Tarrega", 5, "-1"), ("Aguila", 5, "VARIETY_AQUILA"), ("Huesca", 5, "VARIETY_HUESCA"), ("Pamplona", 5, "VARIETY_PAMPLONA"), ("Caceres", 5, "VARIETY_CACERES"), ("Almeria", 5, "VARIETY_ALMERIA"), 
 								("Gibraltar", 5, "VARIETY_GIBRALTAR"), ("Bilbao", 5, "VARIETY_BILBAO"), ("Milan", 7, "VARIETY_MILAN"), ("Bruselas", 7, "VARIETY_BRUSSELS"), ("Amberes", 7, "VARIETY_ANTWERP"), ("Novara", 6, "VARIETY_NOVARA"), 
-								("Siena", 6, "-1"), ("Amsterdam", 6, "-1"), ("Breda", 6, "-1"), ("Cremona", 5, "-1"), ("Cremona", 5, "-1"), ("Arras", 5, "VARIETY_ARRAS"), ("Namur", 5, "-1"), ("Ghent", 5, "VARIETY_GHENT")],
+								("Siena", 6, "-1"), ("Amsterdam", 6, "-1"), ("Breda", 6, "-1"), ("Cremona", 5, "-1"), ("Arras", 5, "VARIETY_ARRAS"), ("Namur", 5, "-1"), ("Ghent", 5, "VARIETY_GHENT")],
 'LEADER_CHARLES_III_SPAIN'	: [("Toledo", 8, "VARIETY_TOLEDO"), ("Salamanca", 9, "VARIETY_SALAMANCA"), ("Seville", 9, "VARIETY_SEVILLE"), ("Madrid", 10, "VARIETY_MADRID"), ("Zaragoza", 8, "VARIETY_ZARAGOZA"), ("Granada", 7, "VARIETY_GRANADA"), 
 								("Barcelona", 7, "VARIETY_BARCELONA"), ("Cartagena", 7, "VARIETY_CARTAGENA"), ("Guadalajara", 7, "VARIETY_GUADALAJARA"), ("Oviedo", 7, "-1"), ("Leon", 7, "VARIETY_LEON"), ("Burgos", 7, "VARIETY_BURGOS"), 
 								("Tarragona", 7, "VARIETY_TARRAGONA"), ("Cadiz", 7, "VARIETY_CADIZ"), ("Badajoz", 7, "VARIETY_BADAJOZ"), ("Palma", 7, "VARIETY_MAJORCA"), ("Santander", 6, "-1"), ("Cuenca", 6, "VARIETY_CUENCA"), 
@@ -1016,7 +1016,7 @@ dLeaderCities = {
 								("Sirkap", 6, "-1"), ("Kapisi", 5, "-1"), ("Pura", 5, "-1"), ("Emshi Tepe", 5, "-1"), ("Sheberghan", 5, "-1"), ("Kilif", 5, "-1"), ("Kampyr Tepe", 5, "-1"), ("Kobadian", 5, "-1"), ("Aornos", 4, "-1"), 
 								("Gandaris", 4, "-1"), ("Biyt", 4, "-1"), ("Pharsana", 4, "-1"), ("Chorochoad", 4, "-1")],
 'LEADER_ISMAIL_SAMANI'		: [("Bukhara", 10, "-1"), ("Samarkand", 9, "VARIETY_SAMARKAND"), ("Nishapur", 8, "-1"), ("Herat", 8, "VARIETY_HERAT"), ("Balkh", 8, "VARIETY_BALKH"), ("Chach", 7, "VARIETY_TASHKENT"), ("Fergana", 7, "VARIETY_FERGANA"), 
-								("Kerman", 7, "-1"), ("Nishapur", 7, "-1"), ("Tus", 7, "VARIETY_TUS"), ("Merv", 7, "VARIETY_MERV"), ("Gurganj", 7, "VARIETY_URGENCH"), ("Kath", 7, "-1"), ("Kabul", 7, "-1"), ("Sarakhs", 6, "-1"), ("Ghazni", 6, "VARIETY_GHAZNI"), 
+								("Kerman", 7, "-1"), ("Tus", 7, "VARIETY_TUS"), ("Merv", 7, "VARIETY_MERV"), ("Gurganj", 7, "VARIETY_URGENCH"), ("Kath", 7, "-1"), ("Kabul", 7, "-1"), ("Sarakhs", 6, "-1"), ("Ghazni", 6, "VARIETY_GHAZNI"), 
 								("Farava", 6, "-1"), ("Isfijab", 6, "VARIETY_SAYRAM"), ("Bost", 6, "-1"), ("Binkath", 6, "-1"), ("Sistan", 6, "-1"), ("Isfahan", 6, "VARIETY_ISFAHAN"), ("Zaranj", 6, "-1"), ("Chardzhou", 6, "-1"), ("Qazvin", 6, "-1"), 
 								("Sabzevar", 6, "-1"), ("Tunkath", 5, "-1"), ("Bunjikath", 5, "-1"), ("Talas", 5, "-1"), ("Rey", 5, "VARIETY_REY"), ("Sari", 5, "-1"), ("Mashhad", 5, "-1"), ("Bamiyan", 5, "-1"), ("Khujand", 5, "VARIETY_KHUJAND"), 
 								("Kunduz", 5, "-1"), ("Kesh", 5, "VARIETY_SHAHRISABZ")],
@@ -1048,7 +1048,7 @@ dLeaderCities = {
 'LEADER_MAHMUD_II'			: [("Kostantiniyye", 10, "VARIETY_CONSTANTINOPLE"), ("Edirne", 9, "VARIETY_EDIRNE"), ("Izmir", 9, "VARIETY_SMYRNA"), ("Iznik", 8, "VARIETY_NICAEA"), ("Selanik", 8, "VARIETY_THESSALONIKI"), ("Baghdad", 8, "VARIETY_BAGHDAD"), 
 								("Haleb", 8, "VARIETY_ALEPPO"), ("Hudavendigar", 7, "VARIETY_BURSA"), ("Iskenderiye", 7, "VARIETY_ALEXANDRIA"), ("Kahire", 7, "VARIETY_CAIRO"), ("Konya", 7, "VARIETY_KONYA"), ("Trabzon", 7, "VARIETY_TREBIZOND"), 
 								("Antakya", 7, "VARIETY_ANTIOCH"), ("Beirut", 6, "VARIETY_BEIRUT"), ("Izmit", 6, "VARIETY_IZMIT"), ("Sofia", 5, "VARIETY_BULGAR"), ("Sivas", 5, "VARIETY_SEBASTIA"), ("Antep", 5, "VARIETY_AINTAB"), 
-								("Erzurum", 5, "VARIETY_KARIN"), ("Kudus", 5, "VARIETY_JERUSALEM"), ("Dumyat", 5, "VARIETY_DAMIETTA"), ("Samsun", 5, "VARIETY_AMISOS"), ("Tunis", 5, "-1"), ("Marsa ibn Ghazi", 4, "VARIETY_BENGHAZI"), 
+								("Erzurum", 5, "VARIETY_KARIN"), ("Kudus", 5, "VARIETY_JERUSALEM"), ("Dimyat", 5, "VARIETY_DAMIETTA"), ("Samsun", 5, "VARIETY_AMISOS"), ("Tunis", 5, "-1"), ("Marsa ibn Ghazi", 4, "VARIETY_BENGHAZI"), 
 								("Trablusgarp", 5, "VARIETY_TRIPOLI"), ("Lefkosa", 4, "VARIETY_NICOSIA"), ("Kars", 4, "-1"), ("Aden", 4, "VARIETY_ADEN"), ("Tirana", 4, "-1"), ("Van", 4, "VARIETY_VAN"), ("Bender", 4, "-1"), ("Suez", 4, "VARIETY_SUEZ"), 
 								("Sinope", 4, "-1"), ("Angora", 4, "VARIETY_ANKARA"), ("Nis", 4, "VARIETY_NIS"), ("Mecca", 4, "-1")],
 'LEADER_MEHMED'				: [("Kostantiniyye", 10, "VARIETY_CONSTANTINOPLE"), ("Hudavendigar", 9, "VARIETY_BURSA"), ("Edirne", 9, "VARIETY_EDIRNE"), ("Izmir", 9, "VARIETY_SMYRNA"), ("Iznik", 8, "VARIETY_NICAEA"), ("Selanik", 8, "VARIETY_THESSALONIKI"), 
@@ -1066,7 +1066,7 @@ dLeaderCities = {
 'LEADER_SULEIMAN'			: [("Kostantiniyye", 10, "VARIETY_CONSTANTINOPLE"), ("Hudavendigar", 9, "VARIETY_BURSA"), ("Edirne", 9, "VARIETY_EDIRNE"), ("Iznik", 8, "VARIETY_NICAEA"), ("Selanik", 8, "VARIETY_THESSALONIKI"), ("Baghdad", 8, "VARIETY_BAGHDAD"), 
 								("Izmir", 8, "VARIETY_SMYRNA"), ("Iskenderiye", 7, "VARIETY_ALEXANDRIA"), ("Kahire", 7, "VARIETY_CAIRO"), ("Konya", 7, "VARIETY_KONYA"), ("Trabzon", 7, "VARIETY_TREBIZOND"), ("Antakya", 7, "VARIETY_ANTIOCH"), 
 								("Izmit", 6, "VARIETY_IZMIT"), ("Haleb", 6, "VARIETY_ALEPPO"), ("Buda", 6, "VARIETY_BUDA"), ("Azaq", 5, "VARIETY_AZOV"), ("Sivas", 5, "VARIETY_SEBASTIA"), ("Antep", 5, "VARIETY_AINTAB"), ("Erzurum", 5, "VARIETY_KARIN"), 
-								("Kudus", 5, "VARIETY_JERUSALEM"), ("Dumyat", 5, "VARIETY_DAMIETTA"), ("Samsun", 5, "VARIETY_AMISOS"), ("Cezayir", 5, "VARIETY_ALGIERS"), ("Tunis", 5, "-1"), ("Trablusgarp", 5, "VARIETY_TRIPOLI"), ("Atina", 5, "VARIETY_ATHENS"), 
+								("Kudus", 5, "VARIETY_JERUSALEM"), ("Dimyat", 5, "VARIETY_DAMIETTA"), ("Samsun", 5, "VARIETY_AMISOS"), ("Cezayir", 5, "VARIETY_ALGIERS"), ("Tunis", 5, "-1"), ("Trablusgarp", 5, "VARIETY_TRIPOLI"), ("Atina", 5, "VARIETY_ATHENS"), 
 								("Mohac", 5, "VARIETY_MOHACS"), ("Marsa ibn Ghazi", 4, "VARIETY_BENGHAZI"), ("Sam", 4, "VARIETY_DAMASCUS"), ("Kefe", 4, "VARIETY_KAFFA"), ("Angora", 4, "VARIETY_ANKARA"), ("Aden", 4, "VARIETY_ADEN"), ("Uskup", 4, "VARIETY_SKOPJE"), 
 								("Van", 4, "VARIETY_VAN"), ("Kars", 4, "-1"), ("Akkerman", 4, "VARIETY_AKKERMAN"), ("Sofia", 4, "VARIETY_BULGAR")], 
 # Scandinavia
@@ -1179,14 +1179,19 @@ dLeaderCities = {
 # Venice
 'LEADER_ENRICO_DANDOLO'		: [("Venice", 10, "VARIETY_VENICE"), ("Verona", 9, "-1"), ("Vicenza", 9, "-1"), ("Parenzo", 8, "-1"), ("Zara", 8, "VARIETY_ZARA"), ("Spalato", 8, "VARIETY_SPLIT"), ("Durazzo", 8, "VARIETY_DURRES"), ("Candia", 7, "VARIETY_HERAKLION"), 
 								("Negroponte", 7, "VARIETY_NEGROPONTE"), ("Aquileia", 6, "VARIETY_AQUILEIA"), ("Nicosia", 6, "VARIETY_NICOSIA"), ("Brescia", 6, "VARIETY_BRESCIA"), ("Padua", 6, "VARIETY_PADUA"), ("Scutari", 6, "VARIETY_ILLYRIA"), ("Corfu", 6, "VARIETY_CORFU")],													
+# Benin
+'LEADER_BENIN'				: [("Edo", 10, "-1"), ("Ughoton", 9, "-1"), ("Udo", 9, "-1"), ("Owo", 8, "-1"), ("Ile-Ife", 8, "-1"), ("Eko", 8, "-1"), ("Uromi", 7, "-1"), ("Akure", 7, "-1"), ("Ijebu-Ode", 7, "-1"), ("Agbor", 7, "-1"), 
+								("Ondo", 6, "-1"), ("Oyo-Ile", 6, "-1"), ("Warri", 6, "-1"), ("Idah", 6, "-1"), ("Ado-Ekiti", 6, "-1"), ("Allada", 5, "-1"), ("Abomey", 5, "VARIETY_ABOMEY"), ("Ouidah", 5, "-1"), ("Ajase", 5, "-1"), ("Ketu", 5, "-1"), 
+								("Onitsha", 5, "-1"), ("Badagry", 4, "-1"), ("Ibadan", 4, "-1"), ("Abeokuta", 4, "-1"), ("Savalou", 4, "-1"), ("Auchi", 4, "-1"), ("Igbo-Ukwu", 3, "-1"), ("Nri", 3, "-1"), ("Cotonou", 3, "-1"), ("Lokoja", 3, "-1"), 
+								("Ilorin", 3, "-1"), ("Calabar", 2, "-1")],
 # Barbarians
 'LEADER_BARBARIAN'			: [("Ainu", 1, "VARIETY_AINU"), ("Alemanni", 1, "VARIETY_ALEMANNI"), ("Angle", 1, "VARIETY_KIEL"), ("Aryan", 1, "VARIETY_ARYAN"),
 								("Assyrian", 1, "VARIETY_ASSYRIAN"), ("Avar", 1, "VARIETY_AVAR"), ("Hurrian", 1, "VARIETY_ALEPPO"), ("Bactrian", 1, "VARIETY_BALKH"), ("Bulgar", 1, "VARIETY_BULGAR"), ("Burgundian", 1, "VARIETY_BURGUNDIAN"), ("Cimmerian", 1, "VARIETY_CIMMERIAN"), ("Circassian", 1, "VARIETY_CIRCASSIAN"), ("Cuman", 1, "VARIETY_CUMAN"), ("Etruscan", 1, "VARIETY_ESTRUSCAN"), ("Gaul", 1, "VARIETY_GAUL"), ("Gepid", 1, "VARIETY_GEPID"), ("Oghuz", 1, "VARIETY_GHUZZ"), 
 								("Goth", 1, "VARIETY_GOTH"), ("Parthian", 1, "VARIETY_HAMADAN"), ("Harappan", 1, "VARIETY_HARAPPAN"), ("Hittite", 1, "VARIETY_HITTITE"), ("Hsung-Nu", 1, "VARIETY_HSUNGNU"), ("Hun", 1, "VARIETY_HUN"), ("Jute", 1, "VARIETY_JUTE"), ("Kassite", 1, "VARIETY_KASSITE"), ("Khazak", 1, "VARIETY_KHAZAK"), ("Kushans", 1, "VARIETY_KUSHANS"), ("Ligurian", 1, "VARIETY_LIGURIAN"), ("Magyar", 1, "VARIETY_BUDA"), ("Minoan", 1, "VARIETY_MINOAN"), ("Mycenian", 1, "VARIETY_MYCENIAN"), ("Numidian", 1, "VARIETY_NUMIDIAN"), ("Phoenician", 1, "VARIETY_PHEONICIAN"), ("Phrygian", 1, "VARIETY_GORDIUM"), ("Alan", 1, "VARIETY_POZSONY"), ("Sakae", 1, "VARIETY_SAKAE"), ("Sarmatian", 1, "VARIETY_SARMATIAN"), ("Saxon", 1, "VARIETY_SAXON"), ("Scythian", 1, "VARIETY_SCYTHIAN"), ("Shangian", 1, "VARIETY_SHANGIAN"), ("Tatar", 1, "VARIETY_VOLGOGRAD"), ("Thracian", 1, "VARIETY_THRACIAN"), ("Libyan", 1, "VARIETY_TRIPOLI"), ("Vandal", 1, "VARIETY_VANDAL"), ("Visigoth", 1, "VARIETY_VISIGOTH"), ("Yayoi", 1, "VARIETY_YAYOI"), ("Yue-Chi", 1, "VARIETY_BAGRAM"), ("Zhou", 1, "VARIETY_ZHOU"), ("Khitan", 1, "VARIETY_KHITAN"), ("Buryat", 1, "VARIETY_BURYAT"), ("Bashkir", 1, "VARIETY_UFA"), ("Hmong", 1, "VARIETY_KUNMING"), ("Qiang", 1, "VARIETY_XINING"), ("Ba", 1, "VARIETY_CHENGDU"), ("Manchu", 1, "VARIETY_HARBIN")],
 'LEADER_BARBARIAN_AFRICAN'	: [("Bantu", 1, "VARIETY_BANTU"), ("Khoisan", 1, "VARIETY_KHOISAN"), ("Nubian", 1, "VARIETY_NUBIAN"), ("Ife", 1, "-1"), ("Bonoman", 1, "-1"),
-								("Nri", 1, "-1"), ("Ashanti", 1, "VARIETY_KUMASI"), ("Luba", 1, "-1"), ("Kuba", 1, "-1"), ("Mutapa", 1, "-1"), ("Rozvi", 1, "-1"), ("Mossi", 1, "-1"), ("Dahomey", 1, "VARIETY_ABOMEY"), ("Kitara", 1, "-1"), ("Maasai", 1, "-1"), ("Shona", 1, "-1"), ("Fulani", 1, "-1"), ("Hehe", 1, "-1"), ("Hehe", 1, "-1"), ("Zande", 1, "-1")],
+								("Nri", 1, "-1"), ("Ashanti", 1, "VARIETY_KUMASI"), ("Luba", 1, "-1"), ("Kuba", 1, "-1"), ("Mutapa", 1, "-1"), ("Rozvi", 1, "-1"), ("Mossi", 1, "-1"), ("Dahomey", 1, "VARIETY_ABOMEY"), ("Kitara", 1, "-1"), ("Maasai", 1, "-1"), ("Shona", 1, "-1"), ("Fulani", 1, "-1"), ("Hehe", 1, "-1"), ("Zande", 1, "-1")],
 'LEADER_BARBARIAN_NEW_WORLD'	: [("Yaqui", 1, "VARIETY_HERMOSILLO"), ("Choctaw", 1, "VARIETY_NEW_ORLEANS"), ("Ciboney", 1, "VARIETY_SANTIAGO_CUBA"), ("Guanahatabey", 1, "VARIETY_HAVANA"), ("Seminole", 1, "VARIETY_MIAMI"), ("Anasazi", 1, "VARIETY_ANASAZI"), ("Apache", 1, "VARIETY_APACHE"), ("Cahokia", 1, "VARIETY_ILLINOIS"), ("Chehalis", 1, "VARIETY_CHEHALIS"), 
-								("Cherokee", 1, "VARIETY_CHEROKEE"), ("Chinook", 1, "VARIETY_CHINOOK"), ("Navajo", 1, "VARIETY_NAVAJO"), ("Olmec", 1, "VARIETY_OLMEC"), ("Polynesian", 1, "VARIETY_POLYNESIAN"), ("Zapotec", 1, "VARIETY_ZAPOTEC"), ("Comanche", 1, "VARIETY_SANANTONIO"), ("Comanche", 1, "VARIETY_SANANTONIO"), ("Wichita", 1, "VARIETY_DALLAS"), ("Mescalero", 1, "VARIETY_ELPASO"), ("Zuni", 1, "VARIETY_PHOENIX"), ("Tlingit", 1, "VARIETY_ANCHORAGE"), ("Blackfoot", 1, "VARIETY_GREAT_FALLS"), ("Beothuk", 1, "VARIETY_NEWFOUNDLAND"), ("Haida", 1, "VARIETY_YAKUTAT"), ("Osage", 1, "VARIETY_OKLAHOMA"), ("Lakota Sioux", 1, "VARIETY_SIOUXFALLS"), ("Crow", 1, "VARIETY_BILLINGS"), ("Assiniboine", 1, "VARIETY_FARGO"), ("Mohawk", 1, "VARIETY_NEW_YORK"), ("Cree", 1, "VARIETY_TORONTO"), ("Cheyenne", 1, "VARIETY_HELENA")],
+								("Cherokee", 1, "VARIETY_CHEROKEE"), ("Chinook", 1, "VARIETY_CHINOOK"), ("Navajo", 1, "VARIETY_NAVAJO"), ("Olmec", 1, "VARIETY_OLMEC"), ("Polynesian", 1, "VARIETY_POLYNESIAN"), ("Zapotec", 1, "VARIETY_ZAPOTEC"), ("Comanche", 1, "VARIETY_SANANTONIO"), ("Wichita", 1, "VARIETY_DALLAS"), ("Mescalero", 1, "VARIETY_ELPASO"), ("Zuni", 1, "VARIETY_PHOENIX"), ("Tlingit", 1, "VARIETY_ANCHORAGE"), ("Blackfoot", 1, "VARIETY_GREAT_FALLS"), ("Beothuk", 1, "VARIETY_NEWFOUNDLAND"), ("Haida", 1, "VARIETY_YAKUTAT"), ("Osage", 1, "VARIETY_OKLAHOMA"), ("Lakota Sioux", 1, "VARIETY_SIOUXFALLS"), ("Crow", 1, "VARIETY_BILLINGS"), ("Assiniboine", 1, "VARIETY_FARGO"), ("Mohawk", 1, "VARIETY_NEW_YORK"), ("Cree", 1, "VARIETY_TORONTO"), ("Cheyenne", 1, "VARIETY_HELENA")],
 }
 
 # RI - Barbarian Regional City Names: barbarian cities in a region of these unit art styles first take names from the
@@ -1199,7 +1204,7 @@ dBarbarianRegionCities = {
 dVarietyNames = {
 'VARIETY_AACHEN'			:[("Aachen", 'DEFAULT'), ("Aix-la-Chapelle", 'CIVILIZATION_FRANCE'), ("Akwizgran", 'CIVILIZATION_POLAND'), ("Aquisgran", 'CIVILIZATION_SPAIN'), ("Aquae Granni", 'CIVILIZATION_ROME'), ("Aken", 'CIVILIZATION_NETHERLANDS'), ("Aquisgrana", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Aquisgrana", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_ABERDEEN'			:[("Aberdeen", 'DEFAULT'), ("Picts", 'CIVILIZATION_BARBARIAN'), ("Aberdonia", 'CIVILIZATION_ROME'), ("Apardion", 'CIVILIZATION_VIKING'), ("Obar Dheathain", 'LEADER_ROBERT_THE_BRUCE'), ("Aberdonia", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Aberdonia", 'LEADER_BENITO_MUSSOLINI')],
-'VARIETY_ABOMEY'			:[("Abomey", 'DEFAULT'), ("Dahomey", 'CIVILIZATION_BANTU'), ("Bohicon", 'CIVILIZATION_FRANCE')],
+'VARIETY_ABOMEY'			:[("Abomey", 'DEFAULT'), ("Dahomey", 'CIVILIZATION_BARBARIAN'), ("Bohicon", 'CIVILIZATION_FRANCE')],
 'VARIETY_ABYDOS'			:[("Balyana", 'DEFAULT'), ("Abdju", 'CIVILIZATION_EGYPT'), ("Abydos", 'CIVILIZATION_GREECE'), ("Abydos", 'CIVILIZATION_ROME'), ("Abydos", 'LEADER_PTOLEMY_SOTER'), ("Balyana", 'LEADER_BAIBARS'), ("Abido", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Abido", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_ACRE'				:[("Acre", 'DEFAULT'), ("Akko", 'CIVILIZATION_CARTHAGE'), ("Akka", 'CIVILIZATION_ARABIA'), ("Ptolemais", 'CIVILIZATION_ARMENIA'), ("Ptolemais", 'CIVILIZATION_GREECE'), ("Acca", 'CIVILIZATION_OTTOMAN'), ("Ptolemais", 'CIVILIZATION_ROME'), ("Acri", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Acri", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_ADELAIDE'			:[("Adelaide", 'DEFAULT'), ("Kaurna", 'CIVILIZATION_ABORIGINES')],
@@ -1241,7 +1246,7 @@ dVarietyNames = {
 'VARIETY_AMUNIA'			:[("Amunia", 'DEFAULT'), ("Paraitonion", 'CIVILIZATION_GREECE'), ("Paraetonium", 'CIVILIZATION_ROME'), ("Mersa Matruh", 'LEADER_GAMAL_ABDEL_NASSER'), ("Mersa Matruh", 'LEADER_MEHMET_ALIPASHA'), ("Paraitonion", 'LEADER_PTOLEMY_SOTER'), ("Amunia", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Amunia", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_ANADYR'			:[("Anadyr", 'DEFAULT'), ("Chukchi", 'CIVILIZATION_BARBARIAN')],
 'VARIETY_ANASAZI'			:[("Durango", 'DEFAULT'), ("Anasazi", 'CIVILIZATION_BARBARIAN')],
-'VARIETY_ANCHORAGE'			:[("Anchorage", 'DEFAULT')],
+'VARIETY_ANCHORAGE'			:[("Anchorage", 'DEFAULT'), ("Tlingit", 'CIVILIZATION_BARBARIAN')],
 'VARIETY_ANDONG'			:[("Andong", 'DEFAULT'), ("Anto", 'CIVILIZATION_JAPAN'), ("Bakjak", 'CIVILIZATION_KOREA'), ("Gochang", 'LEADER_SEONDEOK')],
 'VARIETY_ANGERS'			:[("Angers", 'DEFAULT'), ("Andecavis", 'CIVILIZATION_ROME'), ("Angers", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Angers", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_ANGKOR'			:[("Siem Reap", 'DEFAULT'), ("Angkor", 'CIVILIZATION_KHMER'), ("Xianli", 'CIVILIZATION_CHINA'), ("Xianli", 'CIVILIZATION_SOUTH_CHINA')],
@@ -1276,7 +1281,7 @@ dVarietyNames = {
 'VARIETY_ARWAD'				:[("Arwad", 'DEFAULT'), ("Arados", 'CIVILIZATION_GREECE'), ("Aradus", 'CIVILIZATION_ROME'), ("Antiochia in Pieria", 'LEADER_SELEUCUS_NICATOR'), ("Arado", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Arado", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_ARYAN'				:[("Peshawar", 'DEFAULT'), ("Aryan", 'CIVILIZATION_BARBARIAN'), ("Purusapura", 'CIVILIZATION_DRAVIDIAN'), ("Purusapura", 'CIVILIZATION_INDIA')],
 'VARIETY_ASAN'				:[("Asan", 'DEFAULT'), ("Gazan", 'CIVILIZATION_JAPAN')],
-'VARIETY_ASCALON'			:[("Ascalon", 'DEFAULT'), ("al-Majdal Asqalan", 'CIVILIZATION_ARABIA'), ("Ashkelon", 'CIVILIZATION_ISRAEL'), ("al-Majdal Asqalan", 'CIVILIZATION_OTTOMAN'), ("Ashkelon", 'CIVILIZATION_PERSIA')],
+'VARIETY_ASCALON'			:[("Ascalon", 'DEFAULT'), ("Asqalan", 'CIVILIZATION_ARABIA'), ("Ashkelon", 'CIVILIZATION_ISRAEL'), ("al-Majdal Asqalan", 'CIVILIZATION_OTTOMAN'), ("Ashkelon", 'CIVILIZATION_PERSIA')],
 'VARIETY_ASPIS'				:[("Kelibia", 'DEFAULT'), ("Aspis", 'CIVILIZATION_CARTHAGE'), ("Clupea", 'CIVILIZATION_ROME'), ("Clupea", 'LEADER_GENSERIC'), ("Kelibia", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Kelibia", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_ASSAM'				:[("Assam", 'DEFAULT'), ("Ahom", 'CIVILIZATION_BARBARIAN')],
 'VARIETY_ASSYRIAN'			:[("Nineveh", 'DEFAULT'), ("Mosul", 'CIVILIZATION_ARABIA'), ("Assyrian", 'CIVILIZATION_BARBARIAN'), ("Mosul", 'CIVILIZATION_MONGOL'), ("Mosul", 'CIVILIZATION_OTTOMAN'), ("Mosul", 'LEADER_ABBAS'), ("Mosul", 'LEADER_NADER')],
@@ -1307,7 +1312,7 @@ dVarietyNames = {
 'VARIETY_BALHAE'			:[("Jilin", 'DEFAULT'), ("Balhae", 'CIVILIZATION_BARBARIAN')],
 'VARIETY_BALIKESIR'			:[("Balikesir", 'DEFAULT'), ("Palaeokastron", 'CIVILIZATION_GREECE'), ("Hadrianutherae", 'CIVILIZATION_ROME'), ("Nisiro", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Nisiro", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_BALKH'				:[("Balkh", 'DEFAULT'), ("Umm Al-Belaad", 'CIVILIZATION_ARABIA'), ("Bahl", 'CIVILIZATION_ARMENIA'), ("Bactrian", 'CIVILIZATION_BARBARIAN'), ("Balhika", 'CIVILIZATION_DRAVIDIAN'), ("Balhika", 'CIVILIZATION_INDIA'), ("Bactra", 'CIVILIZATION_GREECE'), ("Balx", 'CIVILIZATION_PERSIA'), ("Bactra", 'LEADER_MITHRIDATES_I_PARTHIA'), ("Bactra", 'LEADER_CYRUS'), ("Bactra", 'LEADER_DARIUS'), ("Bactra", 'LEADER_DEMETRIUS_OF_BACTRIA')],
-'VARIETY_BANGUI'			:[("Bangui", 'DEFAULT'), ("Mongos", 'CIVILIZATION_BANTU')],
+'VARIETY_BANGUI'			:[("Bangui", 'DEFAULT'), ("Mongos", 'CIVILIZATION_BARBARIAN')],
 'VARIETY_BANNOCKBURN'		:[("Bannockburn", 'DEFAULT'), ("Allt a' Bhonnaich", 'LEADER_ROBERT_THE_BRUCE')],
 'VARIETY_BANTU'				:[("Kinshasa", 'DEFAULT'), ("Bantu", 'CIVILIZATION_BARBARIAN'), ("Leopoldville", 'CIVILIZATION_FRANCE')],
 'VARIETY_BARCELONA'			:[("Barcelona", 'DEFAULT'), ("Barshaluna", 'CIVILIZATION_ARABIA'), ("Ilercavones", 'CIVILIZATION_BARBARIAN'), ("Barshaluna", 'CIVILIZATION_BERBER'), ("Barkinon", 'CIVILIZATION_GREECE'), ("Barcelone", 'CIVILIZATION_FRANCE'), ("Barcino", 'CIVILIZATION_ROME'), ("Barcino", 'LEADER_ALARIC_II'), ("Barcellona", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Barcellona", 'LEADER_BENITO_MUSSOLINI')],
@@ -1346,7 +1351,7 @@ dVarietyNames = {
 'VARIETY_BILA'				:[("Bila Tserkva", 'DEFAULT'), ("Biala Cerkiew", 'CIVILIZATION_POLAND'), ("Belaya Tserkov", 'CIVILIZATION_RUSSIA')],
 'VARIETY_BILBAO'			:[("Bilbao", 'DEFAULT'), ("Amanun Portus", 'CIVILIZATION_ROME'), ("Bilbao", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Bilbao", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_BILIBINO'			:[("Bilibino", 'DEFAULT'), ("Koryak", 'CIVILIZATION_BARBARIAN')],
-'VARIETY_BILLINGS'			:[("Billings", 'DEFAULT')],
+'VARIETY_BILLINGS'			:[("Billings", 'DEFAULT'), ("Crow", 'CIVILIZATION_BARBARIAN')],
 'VARIETY_BISMARCK'			:[("Bismarck", 'DEFAULT')],
 'VARIETY_BISTRITA'			:[("Bistrita", 'DEFAULT'), ("Bistritz", 'CIVILIZATION_GERMANY'), ("Bistritz", 'CIVILIZATION_AUSTRIA'), ("Beszterce", 'CIVILIZATION_HUNGARY')],
 'VARIETY_BIZERTE'			:[("Bizerte", 'DEFAULT'), ("Benzart", 'CIVILIZATION_ARABIA'), ("Hippo Acra", 'CIVILIZATION_CARTHAGE'), ("Hippo Diarrhytus", 'CIVILIZATION_ROME'), ("Hippo Diarrhytus", 'LEADER_GENSERIC'), ("Biserta", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Biserta", 'LEADER_BENITO_MUSSOLINI')],
@@ -1411,7 +1416,7 @@ dVarietyNames = {
 'VARIETY_CARDIFF'			:[("Cardiff", 'DEFAULT'), ("Silures", 'CIVILIZATION_BARBARIAN'), ("Caerdyf", 'CIVILIZATION_CELT'), ("Isca Augusta", 'CIVILIZATION_ROME'), ("Cardiff", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Cardiff", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_CARTAGENA'			:[("Cartagena", 'DEFAULT'), ("Al-Qartajanna", 'CIVILIZATION_ARABIA'), ("Carthago Nova", 'CIVILIZATION_CARTHAGE'), ("Carthagène", 'CIVILIZATION_FRANCE'), ("Mastia", 'CIVILIZATION_CELT'), ("Carthago Nova", 'CIVILIZATION_ROME'), ("Carthago Nova", 'LEADER_ALARIC_II'), ("Cartagena", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Cartagena", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_CARTENNAS'			:[("Cartenna", 'DEFAULT'), ("Tenes", 'CIVILIZATION_ARABIA'), ("Tinas", 'CIVILIZATION_BERBER'), ("Tenes", 'CIVILIZATION_CARTHAGE'), ("Kartennai", 'CIVILIZATION_GREECE'), ("Cartennae", 'CIVILIZATION_ROME'), ("Qart-Tinis", 'LEADER_BILQUIS'), ("Qart-Tinis", 'LEADER_HANNO'), ("Qart-Tinis", 'LEADER_HANNIBAL'), ("Cartenna", 'LEADER_KAHINA'), ("Cartenna", 'LEADER_MASSINISSA'), ("Mostaganem", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Mostaganem", 'LEADER_BENITO_MUSSOLINI')],
-'VARIETY_CARTHAGE'			:[("Carthage", 'DEFAULT'), ("Qartaj", 'CIVILIZATION_ARABIA'), ("Qart-Hadasht", 'LEADER_BILQUIS'), ("Qart-Hadasht", 'LEADER_HANNO'), ("Qart-Hadasht", 'LEADER_HANNIBAL')],
+'VARIETY_CARTHAGE'			:[("Carthage", 'DEFAULT'), ("Qartaj", 'CIVILIZATION_ARABIA'), ("Qart-Hadasht", 'LEADER_ELISSA'), ("Qart-Hadasht", 'LEADER_HANNO'), ("Qart-Hadasht", 'LEADER_HANNIBAL')],
 'VARIETY_CARRHAE'			:[("Harran", 'DEFAULT'), ("Kharani", 'CIVILIZATION_ARMENIA'), ("Hellenopolis", 'CIVILIZATION_GREECE'), ("Carrhae", 'CIVILIZATION_ROME'), ("Carrhae", 'LEADER_SELEUCUS_NICATOR'), ("Carrhae", 'LEADER_MITHRIDATES_I_PARTHIA'), ("Harran", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Harran", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_CASABLANCA'		:[("Casablanca", 'DEFAULT'), ("ad-Dar al-Bayda", 'CIVILIZATION_BERBER')],
 'VARIETY_CASHEL'			:[("Cashel", 'DEFAULT'), ("Carraig Phadraig", 'LEADER_BRIAN_BORU')],
@@ -1477,12 +1482,12 @@ dVarietyNames = {
 'VARIETY_CZERSK'			:[("Czersk", 'DEFAULT'), ("Heiderode", 'CIVILIZATION_GERMANY'), ("Heiderode", 'CIVILIZATION_AUSTRIA')],
 'VARIETY_CZESTOCHOWA'		:[("Czestochowa", 'DEFAULT'), ("Tschenstochau", 'CIVILIZATION_GERMANY'), ("Tschenstochau", 'CIVILIZATION_AUSTRIA'), ("Czestochovia", 'CIVILIZATION_ROME'), ("Chenstokhov", 'CIVILIZATION_RUSSIA'), ("Cestocòva", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Cestocòva", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_DALIAN'			:[("Dalian", 'DEFAULT'), ("Dairen", 'CIVILIZATION_JAPAN'), ("Dalny", 'CIVILIZATION_RUSSIA')],
-'VARIETY_DALLAS'			:[("Dallas", 'DEFAULT')],
+'VARIETY_DALLAS'			:[("Dallas", 'DEFAULT'), ("Wichita", 'CIVILIZATION_BARBARIAN')],
 'VARIETY_DALY'				:[("Daly Waters", 'DEFAULT'), ("Warlpiri", 'CIVILIZATION_ABORIGINES')],
 'VARIETY_DAMALA'			:[("Damala", 'DEFAULT'), ("Troezen", 'CIVILIZATION_GREECE')],
 'VARIETY_DAMANHUR'			:[("Damanhur", 'DEFAULT'), ("Dmi en Hor", 'CIVILIZATION_EGYPT'), ("Hermopolis Mikra", 'CIVILIZATION_GREECE'), ("Hermopolis Parva", 'CIVILIZATION_ROME'), ("Hermopolis Mikra", 'LEADER_PTOLEMY_SOTER'), ("Damanhur", 'LEADER_BAIBARS'), ("Damanhur", 'LEADER_GAMAL_ABDEL_NASSER'), ("Damanhur", 'LEADER_MEHMET_ALIPASHA'), ("Damanhur", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Damanhur", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_DAMASCUS'			:[("Damascus", 'DEFAULT'), ("Dimashq", 'CIVILIZATION_ARABIA'), ("Damaskos", 'CIVILIZATION_ARMENIA'), ("Damas", 'CIVILIZATION_FRANCE'), ("Damaskos", 'CIVILIZATION_GREECE'), ("Sam", 'CIVILIZATION_OTTOMAN'), ("Damasco", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Damasco", 'LEADER_BENITO_MUSSOLINI')],
-'VARIETY_DAMIETTA'			:[("Damietta", 'DEFAULT'), ("Dumyat", 'CIVILIZATION_ARABIA'), ("Tamiat", 'CIVILIZATION_EGYPT'), ("Tamiathis", 'CIVILIZATION_GREECE'), ("Damietta", 'LEADER_BAIBARS'), ("Damietta", 'LEADER_GAMAL_ABDEL_NASSER'), ("Damietta", 'LEADER_MEHMET_ALIPASHA')],
+'VARIETY_DAMIETTA'			:[("Damietta", 'DEFAULT'), ("Dumyat", 'CIVILIZATION_ARABIA'), ("Tamiat", 'CIVILIZATION_EGYPT'), ("Tamiathis", 'CIVILIZATION_GREECE'), ("Dimyat", 'CIVILIZATION_OTTOMAN'), ("Damietta", 'LEADER_BAIBARS'), ("Damietta", 'LEADER_GAMAL_ABDEL_NASSER'), ("Damietta", 'LEADER_MEHMET_ALIPASHA')],
 'VARIETY_DANZIG'			:[("Gdansk", 'DEFAULT'), ("Danzig", 'CIVILIZATION_GERMANY'), ("Danzig", 'CIVILIZATION_AUSTRIA'), ("Danzig", 'CIVILIZATION_VIKING'), ("Dansik", 'CIVILIZATION_OTTOMAN'), ("Gedania", 'CIVILIZATION_ROME'), ("Danzica", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Danzica", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_DARMSTADT'			:[("Darmstadt", 'DEFAULT'), ("Darmstadium", 'CIVILIZATION_ROME'), ("Darmstadt", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Darmstadt", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_DAUGAVPILS'		:[("Daugavpils", 'DEFAULT'), ("Dvinsk", 'CIVILIZATION_RUSSIA'), ("Dinaburg", 'CIVILIZATION_GERMANY'), ("Dinaburg", 'CIVILIZATION_AUSTRIA'), ("Dzwinsk", 'CIVILIZATION_POLAND'), ("Dyneburg", 'CIVILIZATION_VIKING'), ("Borisoglebsk", 'LEADER_ALEXIS_I')],
@@ -1528,7 +1533,7 @@ dVarietyNames = {
 'VARIETY_ELBLAG'			:[("Elblag", 'DEFAULT'), ("Elbing", 'CIVILIZATION_GERMANY'), ("Elbing", 'CIVILIZATION_AUSTRIA'), ("Elbinga", 'CIVILIZATION_ROME'), ("Elblag", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Elblag", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_ELEPHANTINE'		:[("Elephantine", 'DEFAULT'), ("Abu", 'CIVILIZATION_EGYPT'), ("Elephantine", 'LEADER_PTOLEMY_SOTER')],
 'VARIETY_ELGIN'				:[("Elgin", 'DEFAULT'), ("Eilginn", 'LEADER_ROBERT_THE_BRUCE'), ("Ailgin", 'LEADER_JAMES_IV_SCOTLAND')],
-'VARIETY_ELPASO'			:[("El Paso", 'DEFAULT')],
+'VARIETY_ELPASO'			:[("El Paso", 'DEFAULT'), ("Mescalero", 'CIVILIZATION_BARBARIAN')],
 'VARIETY_ELX'				:[("Elx", 'DEFAULT'), ("Als", 'CIVILIZATION_ARABIA'), ("Als", 'CIVILIZATION_BERBER'), ("Helike", 'CIVILIZATION_GREECE'), ("Ilici", 'CIVILIZATION_ROME'), ("Elche", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Elche", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_EMBRUN'			:[("Embrun", 'DEFAULT'), ("Ebrodunum", 'CIVILIZATION_CELT'), ("Ebrodunum", 'CIVILIZATION_ROME'), ("Ambruno", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Ambruno", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_ERD'				:[("Érd", 'DEFAULT'), ("Hanselbeck", 'CIVILIZATION_GERMANY'), ("Hanselbeck", 'CIVILIZATION_AUSTRIA'), ("Hamzabey", 'CIVILIZATION_OTTOMAN')],
@@ -1548,7 +1553,7 @@ dVarietyNames = {
 'VARIETY_FAIRBANKS'			:[("Fairbanks", 'DEFAULT')],
 'VARIETY_FAIYUM'			:[("Faiyum", 'DEFAULT'), ("Shedet", 'CIVILIZATION_EGYPT'), ("Crocodilopolis", 'CIVILIZATION_GREECE'), ("Arsinoe", 'CIVILIZATION_ROME'), ("Ptolemais Euergetis", 'LEADER_PTOLEMY_SOTER'), ("Faiyum", 'LEADER_BAIBARS'), ("Faiyum", 'LEADER_GAMAL_ABDEL_NASSER'), ("Faiyum", 'LEADER_MEHMET_ALIPASHA'), ("Faiyum", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Faiyum", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_FALKIRK'			:[("Falkirk", 'DEFAULT'), ("An Eaglais Bhreac", 'LEADER_ROBERT_THE_BRUCE'), ("Fawkirk", 'LEADER_JAMES_IV_SCOTLAND')],
-'VARIETY_FARGO'				:[("Fargo", 'DEFAULT')],
+'VARIETY_FARGO'				:[("Fargo", 'DEFAULT'), ("Assiniboine", 'CIVILIZATION_BARBARIAN')],
 'VARIETY_FARO'				:[("Faro", 'DEFAULT'), ("Uhsunubah", 'CIVILIZATION_ARABIA'), ("Uhsunubah", 'CIVILIZATION_BERBER'), ("Ossonoba", 'CIVILIZATION_CARTHAGE'), ("Ossonoba", 'CIVILIZATION_ROME'), ("Faro", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Faro", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_FERGANA'			:[("Fergana", 'DEFAULT'), ("Dayuan", 'CIVILIZATION_CHINA'), ("Dayuan", 'CIVILIZATION_SOUTH_CHINA')],
 'VARIETY_FLENSBURG'			:[("Flensburg", 'DEFAULT'), ("Flensborg", 'CIVILIZATION_VIKING')],
@@ -1588,7 +1593,7 @@ dVarietyNames = {
 'VARIETY_GOTHA'				:[("Gotha", 'DEFAULT'), ("Villa Gothaha", 'CIVILIZATION_ROME'), ("Gotha", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Gotha", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_GRANADA'			:[("Granada", 'DEFAULT'), ("Garnatah", 'CIVILIZATION_ARABIA'), ("Garnatah", 'CIVILIZATION_BERBER'), ("Ilturir", 'CIVILIZATION_CELT'), ("Grenade", 'CIVILIZATION_FRANCE'), ("Iliberitanum", 'CIVILIZATION_ROME'), ("Granata", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Granata", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_GRAZ'				:[("Graz", 'DEFAULT'), ("Grac", 'CIVILIZATION_HUNGARY'), ("Grodziec", 'CIVILIZATION_POLAND'), ("Gradce", 'CIVILIZATION_OTTOMAN'), ("Graecium", 'CIVILIZATION_ROME'), ("Graz", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Graz", 'LEADER_BENITO_MUSSOLINI')],
-'VARIETY_GREAT_FALLS'		:[("Great Falls", 'DEFAULT')],
+'VARIETY_GREAT_FALLS'		:[("Great Falls", 'DEFAULT'), ("Blackfoot", 'CIVILIZATION_BARBARIAN')],
 'VARIETY_GRENOBLE'			:[("Grenoble", 'DEFAULT'), ("Cularo", 'CIVILIZATION_CELT'), ("Gratianopolis", 'CIVILIZATION_ROME'), ("Grenoble", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Grenoble", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_GRODNO'			:[("Grodno", 'DEFAULT'), ("Garten", 'CIVILIZATION_GERMANY'), ("Garten", 'CIVILIZATION_AUSTRIA'), ("Gardinas", 'CIVILIZATION_HALYCH_VOLHYNIA')],
 'VARIETY_GRONINGEN'			:[("Groningen", 'DEFAULT'), ("Groningue", 'CIVILIZATION_FRANCE'), ("Groninga", 'CIVILIZATION_ROME'), ("Groninga", 'CIVILIZATION_SPAIN'), ("Groninga", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Groninga", 'LEADER_BENITO_MUSSOLINI')],
@@ -1656,7 +1661,7 @@ dVarietyNames = {
 'VARIETY_IOWA'				:[("Iowa City", 'DEFAULT')],
 'VARIETY_IPSWICH'			:[("Ipswich", 'DEFAULT'), ("Gippevicum", 'CIVILIZATION_ROME'), ("Ipswich", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Ipswich", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_IQUITOS'			:[("Iquitos", 'DEFAULT')],
-'VARIETY_ISFAHAN'			:[("Isfahan", 'DEFAULT'), ("Jay", 'CIVILIZATION_ARABIA'), ("Aspadana", 'CIVILIZATION_GREECE'), ("Aspadana", 'CIVILIZATION_ROME'), ("Gabae", 'LEADER_CYRUS'), ("Gabae", 'LEADER_DARIUS'), ("Gabae", 'LEADER_SELEUCUS_NICATOR'), ("Gabae", 'LEADER_MITHRIDATES_I_PARTHIA'), ("Esfahan", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Esfahan", 'LEADER_BENITO_MUSSOLINI')],
+'VARIETY_ISFAHAN'			:[("Isfahan", 'DEFAULT'), ("Isbahan", 'CIVILIZATION_ARABIA'), ("Aspadana", 'CIVILIZATION_GREECE'), ("Aspadana", 'CIVILIZATION_ROME'), ("Gabae", 'LEADER_CYRUS'), ("Gabae", 'LEADER_DARIUS'), ("Gabae", 'LEADER_SELEUCUS_NICATOR'), ("Gabae", 'LEADER_MITHRIDATES_I_PARTHIA'), ("Esfahan", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Esfahan", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_ITIL'				:[("Astrakhan", 'DEFAULT'), ("Itil", 'CIVILIZATION_HUN'), ("Itil", 'LEADER_BILGE_KHAGAN'), ("Sarai-Batu", 'CIVILIZATION_TARTAR')],
 'VARIETY_IVANOFRANKIVSK'	:[("Ivano-Frankivsk", 'DEFAULT'), ("Stanislau", 'CIVILIZATION_GERMANY'), ("Stanislau", 'CIVILIZATION_AUSTRIA'), ("Stanislawów", 'CIVILIZATION_POLAND'), ("Stanislavopolis", 'CIVILIZATION_ROME'), ("Stanislav", 'CIVILIZATION_RUSSIA'), ("Ivano-Frankivsk", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Ivano-Frankivsk", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_IVREA'				:[("Ivrea", 'DEFAULT'), ("Eporedia", 'CIVILIZATION_CELT'), ("Eporedia", 'CIVILIZATION_ROME'), ("Ivrea", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Ivrea", 'LEADER_BENITO_MUSSOLINI')],
@@ -1684,12 +1689,12 @@ dVarietyNames = {
 'VARIETY_KAIROUAN'			:[("Kairouan", 'DEFAULT'), ("Qayrawan", 'CIVILIZATION_ARABIA')],
 'VARIETY_KALISZ'			:[("Kalisz", 'DEFAULT'), ("Kalisch", 'CIVILIZATION_GERMANY'), ("Kalisch", 'CIVILIZATION_AUSTRIA'), ("Calisia", 'CIVILIZATION_ROME'), ("Kalisz", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Kalisz", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_KANGNUNG'			:[("Kangnung", 'DEFAULT'), ("Koryo", 'CIVILIZATION_JAPAN')],
-'VARIETY_KANO'				:[("Kano", 'DEFAULT'), ("Kwararafa", 'CIVILIZATION_BANTU')],
+'VARIETY_KANO'				:[("Kano", 'DEFAULT'), ("Kwararafa", 'CIVILIZATION_BARBARIAN')],
 'VARIETY_KARIN'				:[("Erzurum", 'DEFAULT'), ("Kalikala", 'CIVILIZATION_ARABIA'), ("Karin", 'CIVILIZATION_ARMENIA'), ("Theodosiopolis", 'CIVILIZATION_GREECE'), ("Theodosiopolis", 'CIVILIZATION_ROME'), ("Teodosiopoli", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Teodosiopoli", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_KALMAR'			:[("Kalmar", 'DEFAULT'), ("Calmaria", 'CIVILIZATION_ROME'), ("Kalmar", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Kalmar", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_KALOCSA'			:[("Kalocsa", 'DEFAULT'), ("Kollotschau", 'CIVILIZATION_GERMANY'), ("Kollotschau", 'CIVILIZATION_AUSTRIA'), ("Caloccia", 'CIVILIZATION_ROME'), ("Caloccia", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Kalocsa", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_KAMIANETS'			:[("Kamianets-Podilskyi", 'DEFAULT'), ("Kamenyeck-Podolszk", 'CIVILIZATION_HUNGARY'), ("Kamianice", 'CIVILIZATION_OTTOMAN'), ("Kamieniec Podolski", 'CIVILIZATION_POLAND'), ("Camenecium", 'CIVILIZATION_ROME'), ("Kamenets Podolsky", 'CIVILIZATION_RUSSIA'), ("Kamianets-Podilskyi", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Kamianets-Podilskyi", 'LEADER_BENITO_MUSSOLINI')],
-'VARIETY_KAMPALA'			:[("Kampala", 'DEFAULT'), ("Bunyoro-Kitara", 'CIVILIZATION_BANTU')],
+'VARIETY_KAMPALA'			:[("Kampala", 'DEFAULT'), ("Bunyoro-Kitara", 'CIVILIZATION_BARBARIAN')],
 'VARIETY_KANDAHAR'			:[("Kandahar", 'DEFAULT'), ("Alexandria in Arachosia", 'CIVILIZATION_GREECE'), ("Alexandria Arachosia", 'LEADER_SELEUCUS_NICATOR'), ("Alexandria Arachosia", 'LEADER_DEMETRIUS_OF_BACTRIA'), ("Alexandria Arachosia", 'LEADER_MITHRIDATES_I_PARTHIA')],
 'VARIETY_KANIV'				:[("Kaniv", 'DEFAULT'), ("Kaniow", 'CIVILIZATION_POLAND'), ("Kanev", 'CIVILIZATION_RUSSIA')],
 'VARIETY_KANPUR'			:[("Cawnpore", 'DEFAULT'), ("Kanpur", 'CIVILIZATION_DRAVIDIAN'), ("Kanpur", 'CIVILIZATION_INDIA')],
@@ -1753,7 +1758,7 @@ dVarietyNames = {
 'VARIETY_KREVA'				:[("Kreva", 'DEFAULT'), ("Krewo", 'CIVILIZATION_POLAND')],
 'VARIETY_KRUSZWICA'			:[("Kruszwica", 'DEFAULT'), ("Kruschwitz", 'CIVILIZATION_GERMANY'), ("Kruschwitz", 'CIVILIZATION_AUSTRIA')],
 'VARIETY_KUKLAK'			:[("Kuklak", 'DEFAULT'), ("Kawlak", 'CIVILIZATION_ARABIA'), ("Gulek", 'CIVILIZATION_OTTOMAN')],
-'VARIETY_KUMASI'			:[("Kumasi", 'DEFAULT'), ("Ashanti", 'CIVILIZATION_BANTU')],
+'VARIETY_KUMASI'			:[("Kumasi", 'DEFAULT'), ("Ashanti", 'CIVILIZATION_BARBARIAN')],
 'VARIETY_KUNOWICE'			:[("Kunowice", 'DEFAULT'), ("Kunersdorf", 'CIVILIZATION_GERMANY'), ("Kunersdorf", 'CIVILIZATION_AUSTRIA')],
 'VARIETY_KUNMING'			:[("Yunnan-Fu", 'DEFAULT'), ("Hmong", 'CIVILIZATION_BARBARIAN'), ("Kunming", 'CIVILIZATION_MONGOL'), ("Kunming", 'LEADER_CHIANG_KAI_SHEK'), ("Kunming", 'LEADER_SUN_YAT_SEN'), ("Kunming", 'LEADER_CHINESE_LEADER'), ("Kunzhou", 'LEADER_WEN_OF_SUI')],
 'VARIETY_KURSK'				:[("Kursk", 'DEFAULT'), ("Hursa", 'CIVILIZATION_OTTOMAN'), ("Kurscha", 'CIVILIZATION_ROME'), ("Kursk", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Kursk", 'LEADER_BENITO_MUSSOLINI')],
@@ -1762,7 +1767,7 @@ dVarietyNames = {
 'VARIETY_KYAKHTA'			:[("Kyakhta", 'DEFAULT'), ("Maimaicheng", 'CIVILIZATION_CHINA'), ("Altanbulag", 'CIVILIZATION_MONGOL'), ("Maimaicheng", 'CIVILIZATION_SOUTH_CHINA'), ("Khiagt", 'LEADER_MANDUKHAI_KHATUN')],
 'VARIETY_KYOTO'				:[("Kyoto", 'DEFAULT'), ("Ping-an", 'CIVILIZATION_CHINA'), ("Gyeongdo", 'CIVILIZATION_KOREA'), ("Ping-an", 'CIVILIZATION_SOUTH_CHINA'), ("Saikyo", 'LEADER_MUTSUHITO'), ("Heian-Kyo", 'LEADER_MINAMOTO_NO_YORITOMO')],
 'VARIETY_LADOGA'			:[("Ladoga", 'DEFAULT'), ("Vanha Laatokka", 'CIVILIZATION_FINLAND'), ("Aldeigjuborg", 'CIVILIZATION_VIKING')],
-'VARIETY_LAGOS'				:[("Lagos", 'DEFAULT'), ("Igbo", 'CIVILIZATION_BANTU'), ("Lacobriga", 'CIVILIZATION_CELT'), ("Lacobriga", 'CIVILIZATION_ROME'), ("Zawaia", 'CIVILIZATION_ARABIA'), ("Zawaia", 'CIVILIZATION_BERBER'), ("Lagos", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Lagos", 'LEADER_BENITO_MUSSOLINI')],
+'VARIETY_LAGOS'				:[("Lagos", 'DEFAULT'), ("Igbo", 'CIVILIZATION_BARBARIAN'), ("Lacobriga", 'CIVILIZATION_CELT'), ("Lacobriga", 'CIVILIZATION_ROME'), ("Zawaia", 'CIVILIZATION_ARABIA'), ("Zawaia", 'CIVILIZATION_BERBER'), ("Lagos", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Lagos", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_LAIBACH'			:[("Ljubljana", 'DEFAULT'), ("Laibach", 'CIVILIZATION_GERMANY'), ("Laibach", 'CIVILIZATION_AUSTRIA'), ("Laibach", 'CIVILIZATION_AUSTRIA'), ("Aemona", 'CIVILIZATION_ROME'), ("Lubiana", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Lubiana", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_LAMIA'				:[("Girton", 'DEFAULT'), ("Lamia", 'CIVILIZATION_GREECE'), ("Izdin", 'CIVILIZATION_OTTOMAN')],
 'VARIETY_LANARK'			:[("Lanark", 'DEFAULT'), ("Lannraig", 'LEADER_ROBERT_THE_BRUCE'), ("Lanrik", 'LEADER_JAMES_IV_SCOTLAND')],
@@ -1814,7 +1819,7 @@ dVarietyNames = {
 'VARIETY_LONDON'			:[("London", 'DEFAULT'), ("Lunnin", 'CIVILIZATION_CELT'), ("Londinium", 'CIVILIZATION_ROME'), ("Lundunir", 'CIVILIZATION_VIKING'), ("Lundenburh", 'LEADER_ALFRED_THE_GREAT'), ("Londra", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Londra", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_LONGREACH'			:[("Longreach", 'DEFAULT'), ("Kamilaroi", 'CIVILIZATION_ABORIGINES')],
 'VARIETY_LORCA'				:[("Lorca", 'DEFAULT'), ("Lurka", 'CIVILIZATION_ARABIA'), ("Lurka", 'CIVILIZATION_BERBER'), ("Eliocroca", 'CIVILIZATION_ROME'), ("Lorca", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Lorca", 'LEADER_BENITO_MUSSOLINI')],
-'VARIETY_LUANDA'			:[("Luanda", 'DEFAULT'), ("Kongo", 'CIVILIZATION_BANTU')],
+'VARIETY_LUANDA'			:[("Luanda", 'DEFAULT'), ("Kongo", 'CIVILIZATION_BARBARIAN')],
 'VARIETY_LUBLIN'			:[("Lublin", 'DEFAULT'), ("Reinhardtstadt", 'CIVILIZATION_GERMANY'), ("Reinhardtstadt", 'CIVILIZATION_AUSTRIA'), ("Lublinum", 'CIVILIZATION_ROME'), ("Lublino", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Lublino", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_LUGO'				:[("Lugo", 'DEFAULT'), ("Lugus", 'CIVILIZATION_CELT'), ("Lucus Augusti", 'CIVILIZATION_ROME'), ("Lucus", 'LEADER_ALARIC_II'), ("Lugo", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Lugo", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_LULE'				:[("Lule Burgas", 'DEFAULT'), ("Arcadiopolis", 'CIVILIZATION_GREECE'), ("Luleburgaz", 'CIVILIZATION_OTTOMAN')],
@@ -1845,7 +1850,7 @@ dVarietyNames = {
 'VARIETY_MARIDA'			:[("Marida", 'DEFAULT'), ("Mardin", 'CIVILIZATION_OTTOMAN')],
 'VARIETY_MARGIANA'			:[("Margiana", 'DEFAULT'), ("Alexandria in Margiana", 'CIVILIZATION_GREECE'), ("Alexandria Margiana", 'LEADER_DEMETRIUS_OF_BACTRIA')],
 'VARIETY_MARMARA'			:[("Marmara", 'DEFAULT'), ("Prokonnesos", 'CIVILIZATION_GREECE'), ("Proconnesus", 'CIVILIZATION_ROME'), ("Marmara", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Marmara", 'LEADER_BENITO_MUSSOLINI')],
-'VARIETY_MAPUTO'			:[("Maputo", 'DEFAULT'), ("Xhosa", 'CIVILIZATION_BANTU')],
+'VARIETY_MAPUTO'			:[("Maputo", 'DEFAULT'), ("Xhosa", 'CIVILIZATION_BARBARIAN')],
 'VARIETY_MARRAKESH'			:[("Marrakesh", 'DEFAULT'), ("Zenata", 'CIVILIZATION_BARBARIAN')],
 'VARIETY_MARSEILLE'			:[("Marseille", 'DEFAULT'), ("Cimbri", 'CIVILIZATION_BARBARIAN'), ("Massalia", 'CIVILIZATION_ROME'), ("Marsella", 'CIVILIZATION_SPAIN'), ("Massalia", 'LEADER_ALARIC_II'), ("Marsiglia", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Marsiglia", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_MARTIGNY'			:[("Martigny", 'DEFAULT'), ("Octodurus", 'CIVILIZATION_CELT'), ("Octodurum", 'CIVILIZATION_ROME'), ("Martigny", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Martigny", 'LEADER_BENITO_MUSSOLINI')],
@@ -1878,7 +1883,7 @@ dVarietyNames = {
 'VARIETY_MINSK'				:[("Minsk", 'DEFAULT'), ("Dregovichi", 'CIVILIZATION_BARBARIAN'), ("Mengau", 'CIVILIZATION_GERMANY'), ("Mengau", 'CIVILIZATION_AUSTRIA'), ("Minscum", 'CIVILIZATION_ROME'), ("Minskas", 'CIVILIZATION_HALYCH_VOLHYNIA'), ("Minsk", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Minsk", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_MISKOLC'			:[("Miskolc", 'DEFAULT'), ("Mischkolz", 'CIVILIZATION_GERMANY'), ("Mischkolz", 'CIVILIZATION_AUSTRIA')],
 'VARIETY_MODENA'			:[("Modena", 'DEFAULT'), ("Mutna", 'CIVILIZATION_CELT'), ("Muden", 'CIVILIZATION_GERMANY'), ("Muden", 'CIVILIZATION_AUSTRIA'), ("Mutina", 'CIVILIZATION_ROME'), ("Modena", 'LEADER_BENITO_MUSSOLINI'), ("Modena", 'LEADER_POPE_ALEXANDER_BORGIA')],
-'VARIETY_MOGADOR'			:[("Mogador", 'DEFAULT'), ("al-Suwayrah", 'CIVILIZATION_ARABIA'), ("Arambys", 'CIVILIZATION_CARTHAGE'), ("Essaouira", 'CIVILIZATION_ROME'), ("Essaouira", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Essaouira", 'LEADER_BENITO_MUSSOLINI')],
+'VARIETY_MOGADOR'			:[("Mogador", 'DEFAULT'), ("al-Suwayrah", 'CIVILIZATION_ARABIA'), ("Arambys", 'CIVILIZATION_CARTHAGE'), ("Arambys", 'CIVILIZATION_ROME'), ("Essaouira", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Essaouira", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_MOGILEV'			:[("Mahileu", 'DEFAULT'), ("Mohylew", 'CIVILIZATION_POLAND'), ("Mohilovia", 'CIVILIZATION_ROME'), ("Mogilev", 'CIVILIZATION_RUSSIA'), ("Mogilev", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Mogilev", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_MOHACS'			:[("Mohacs", 'DEFAULT'), ("Mohatsch", 'CIVILIZATION_GERMANY'), ("Mohatsch", 'CIVILIZATION_AUSTRIA'), ("Mohac", 'CIVILIZATION_OTTOMAN')],
 'VARIETY_MOHE'				:[("Heihe", 'DEFAULT'), ("Mohe", 'CIVILIZATION_BARBARIAN'), ("Hailan Boo", 'CIVILIZATION_MONGOL'), ("Blagoveshchensk", 'CIVILIZATION_RUSSIA')],
@@ -1916,13 +1921,13 @@ dVarietyNames = {
 'VARIETY_NASHVILLE'			:[("Nashville", 'DEFAULT'), ("Chickamauga", 'CIVILIZATION_CHEROKEE')],
 'VARIETY_NATALES'			:[("Puerto Natales", 'DEFAULT')],
 'VARIETY_NAVAJO'			:[("Albuquerque", 'DEFAULT'), ("Navajo", 'CIVILIZATION_BARBARIAN')],
-'VARIETY_NDJAMENA'			:[("N'Djamena", 'DEFAULT'), ("Kanem-Bornu", 'CIVILIZATION_BANTU')],
+'VARIETY_NDJAMENA'			:[("N'Djamena", 'DEFAULT'), ("Kanem-Bornu", 'CIVILIZATION_BARBARIAN')],
 'VARIETY_NEVERS'			:[("Nevers", 'DEFAULT'), ("Noviodunum", 'CIVILIZATION_CELT'), ("Nevirnum", 'CIVILIZATION_ROME'), ("Niversa", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Niversa", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_NEGROPONTE'		:[("Negroponte", 'DEFAULT'), ("Chalcis", 'CIVILIZATION_GREECE'), ("Karababa", 'CIVILIZATION_OTTOMAN')],
 'VARIETY_NEW_ORLEANS'		:[("New Orleans", 'DEFAULT'), ("Choctaw", 'CIVILIZATION_CHEROKEE')],
 'VARIETY_NEW_YORK'			:[("New York", 'DEFAULT'), ("Mohawk", 'CIVILIZATION_IROQUOIS'), ("New Amsterdam", 'CIVILIZATION_NETHERLANDS')],
 'VARIETY_NEWCASTLE'			:[("Newcastle", 'DEFAULT'), ("An Caislean Nua", 'CIVILIZATION_CELT'), ("Neufchatel", 'CIVILIZATION_FRANCE'), ("Pons Aelius", 'CIVILIZATION_ROME'), ("Novocastro", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Novocastro", 'LEADER_BENITO_MUSSOLINI')],
-'VARIETY_NEWFOUNDLAND'		:[("Newfoundland", 'DEFAULT'), ("Talamh an Éisc", 'CIVILIZATION_CELT'), ("Terre-Neuve", 'CIVILIZATION_FRANCE'), ("Terranova", 'CIVILIZATION_SPAIN'), ("Vinland", 'CIVILIZATION_VIKING')],
+'VARIETY_NEWFOUNDLAND'		:[("Newfoundland", 'DEFAULT'), ("Beothuk", 'CIVILIZATION_BARBARIAN'), ("Talamh an Éisc", 'CIVILIZATION_CELT'), ("Terre-Neuve", 'CIVILIZATION_FRANCE'), ("Terranova", 'CIVILIZATION_SPAIN'), ("Vinland", 'CIVILIZATION_VIKING')],
 'VARIETY_NICAEA'			:[("Nicaea", 'DEFAULT'), ("Iznik", 'CIVILIZATION_OTTOMAN')],
 'VARIETY_NICE'				:[("Nice", 'DEFAULT'), ("Nikaia", 'CIVILIZATION_GREECE'), ("Cemenelum", 'CIVILIZATION_ROME'), ("Niza", 'CIVILIZATION_SPAIN'), ("Nizza", 'LEADER_BENITO_MUSSOLINI'), ("Nizza", 'LEADER_POPE_ALEXANDER_BORGIA')],
 'VARIETY_NICOSIA'			:[("Nicosia", 'DEFAULT'), ("Lefcosiyyah", 'CIVILIZATION_ARABIA'), ("Lefkosia", 'CIVILIZATION_GREECE'), ("Lefkosa", 'CIVILIZATION_OTTOMAN'), ("Leucosia", 'CIVILIZATION_ROME'), ("Nicosia", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Nicosia", 'LEADER_BENITO_MUSSOLINI')],
@@ -1950,7 +1955,7 @@ dVarietyNames = {
 'VARIETY_NURNBERG'			:[("Nürnberg", 'DEFAULT'), ("Norymberga", 'CIVILIZATION_POLAND'), ("Norimberga", 'CIVILIZATION_ROME'), ("Norimberga", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Norimberga", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_NYKOPING'			:[("Nyköping", 'DEFAULT'), ("Nicopia", 'CIVILIZATION_ROME'), ("Nyköping", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Nyköping", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_NYSA'				:[("Nysa", 'DEFAULT'), ("Neisse", 'CIVILIZATION_GERMANY'), ("Neisse", 'CIVILIZATION_AUSTRIA')],
-'VARIETY_OKLAHOMA'			:[("Oklahoma City", 'DEFAULT')],
+'VARIETY_OKLAHOMA'			:[("Oklahoma City", 'DEFAULT'), ("Osage", 'CIVILIZATION_BARBARIAN')],
 'VARIETY_OLAWA'				:[("Olawa", 'DEFAULT'), ("Ohlau", 'CIVILIZATION_GERMANY'), ("Ohlau", 'CIVILIZATION_AUSTRIA'), ("Oloua", 'CIVILIZATION_ROME'), ("Olawa", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Olawa", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_OLMEC'				:[("Veracruz", 'DEFAULT'), ("Olmec", 'CIVILIZATION_BARBARIAN')],
 'VARIETY_OLOMOUC'			:[("Olomouc", 'DEFAULT'), ("Olmutz", 'CIVILIZATION_GERMANY'), ("Olmutz", 'CIVILIZATION_AUSTRIA'), ("Alamóc", 'CIVILIZATION_HUNGARY'), ("Olomuniec", 'CIVILIZATION_POLAND'), ("Iuliomontium", 'CIVILIZATION_ROME'), ("Olomouc", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Olomouc", 'LEADER_BENITO_MUSSOLINI')],
@@ -2000,7 +2005,7 @@ dVarietyNames = {
 'VARIETY_PEVENSEY'			:[("Pevensey", 'DEFAULT'), ("Anderitum", 'CIVILIZATION_ROME'), ("Haestingaceaster", 'LEADER_ALFRED_THE_GREAT'), ("Pevensey", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Pevensey", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_PHEONICIAN'		:[("Tyre", 'DEFAULT'), ("Phoenician", 'CIVILIZATION_BARBARIAN'), ("Tyros", 'LEADER_SELEUCUS_NICATOR')],
 'VARIETY_PHOCAEA'			:[("Phocaea", 'DEFAULT'), ("Foca", 'CIVILIZATION_OTTOMAN')],
-'VARIETY_PHOENIX'			:[("Phoenix", 'DEFAULT')],
+'VARIETY_PHOENIX'			:[("Phoenix", 'DEFAULT'), ("Zuni", 'CIVILIZATION_BARBARIAN')],
 'VARIETY_PIETASAARI'		:[("Pietarsaari", 'DEFAULT'), ("Jakobstad", 'CIVILIZATION_VIKING')],
 'VARIETY_PIETERMARITZBURG'	:[("Pietermaritzburg", 'DEFAULT'), ("uMgungundlovu", 'CIVILIZATION_ZULU'), ("Pietermaritzburg", 'LEADER_NELSON_MANDELA')],
 'VARIETY_PIOTRKOW'			:[("Piotrkow", 'DEFAULT'), ("Petrikau", 'CIVILIZATION_GERMANY'), ("Petrikau", 'CIVILIZATION_AUSTRIA')],
@@ -2069,8 +2074,8 @@ dVarietyNames = {
 'VARIETY_ROXBURGH'			:[("Roxburgh", 'DEFAULT'), ("Rosbrog", 'LEADER_ROBERT_THE_BRUCE')],
 'VARIETY_RUPPIN'			:[("Ruppin", 'DEFAULT'), ("Rupinum", 'CIVILIZATION_ROME'), ("Ruppin", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Ruppin", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_RUTHERGLEN'		:[("Rutherglen", 'DEFAULT'), ("An Ruadh-Ghleann", 'LEADER_ROBERT_THE_BRUCE'), ("Ruglen", 'LEADER_JAMES_IV_SCOTLAND')],
-'VARIETY_RYAZAN'			:[("Ryazan", 'DEFAULT'), ("Rjasan", 'CIVILIZATION_AUSTRIA'), ("Rjasan", 'CIVILIZATION_GERMANY'), ("Erzyan", 'CIVILIZATION_OTTOMAN'), ("Riazań", 'CIVILIZATION_POLAND'), ("Resania", 'CIVILIZATION_ROME'), ("Rjazan", 'CIVILIZATION_VIKING'), ("Ryazan", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Ryazan", 'LEADER_BENITO_MUSSOLINI')],
-'VARIETY_RZHEV'				:[("Rzhev", 'DEFAULT'), ("Rschew", 'CIVILIZATION_AUSTRIA'), ("Rschew", 'CIVILIZATION_GERMANY'), ("Rżew", 'CIVILIZATION_POLAND'), ("Rzjev", 'CIVILIZATION_VIKING')],
+'VARIETY_RYAZAN'			:[("Ryazan", 'DEFAULT'), ("Rjasan", 'CIVILIZATION_AUSTRIA'), ("Rjasan", 'CIVILIZATION_GERMANY'), ("Erzyan", 'CIVILIZATION_OTTOMAN'), ("Riazan", 'CIVILIZATION_POLAND'), ("Resania", 'CIVILIZATION_ROME'), ("Rjazan", 'CIVILIZATION_VIKING'), ("Ryazan", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Ryazan", 'LEADER_BENITO_MUSSOLINI')],
+'VARIETY_RZHEV'				:[("Rzhev", 'DEFAULT'), ("Rschew", 'CIVILIZATION_AUSTRIA'), ("Rschew", 'CIVILIZATION_GERMANY'), ("Rzew", 'CIVILIZATION_POLAND'), ("Rzjev", 'CIVILIZATION_VIKING')],
 'VARIETY_SAARBRUCKEN'		:[("Saarbrücken", 'DEFAULT'), ("Mediomatrici", 'CIVILIZATION_CELT'), ("Vicus Saravus", 'CIVILIZATION_ROME'), ("Saarbrücken", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Saarbrücken", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_SABADELL'			:[("Sabadell", 'DEFAULT'), ("Sabatellum", 'CIVILIZATION_ROME'), ("Sabadell", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Sabadell", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_SAINTJOHN'			:[("Saint John", 'DEFAULT')],
@@ -2094,7 +2099,7 @@ dVarietyNames = {
 'VARIETY_SAMARINDA'			:[("Samarinda", 'DEFAULT'), ("Kutai", 'CIVILIZATION_BARBARIAN')],
 'VARIETY_SAMARKAND'			:[("Samarkand", 'DEFAULT'), ("Maracanda", 'CIVILIZATION_GREECE'), ("Semerkant", 'LEADER_BILGE_KHAGAN'), ("Maracanda", 'LEADER_SELEUCUS_NICATOR'), ("Maracanda", 'LEADER_DEMETRIUS_OF_BACTRIA')],
 'VARIETY_SAMOSATA'			:[("Samosata", 'DEFAULT'), ("Shamushat", 'CIVILIZATION_ARMENIA'), ("Samsat", 'CIVILIZATION_OTTOMAN')],
-'VARIETY_SANANTONIO'		:[("San Antonio", 'DEFAULT')],
+'VARIETY_SANANTONIO'		:[("San Antonio", 'DEFAULT'), ("Comanche", 'CIVILIZATION_BARBARIAN')],
 'VARIETY_SANDOMIERZ'		:[("Sandomierz", 'DEFAULT'), ("Sandomir", 'CIVILIZATION_GERMANY'), ("Sandomir", 'CIVILIZATION_AUSTRIA'), ("Szandomir", 'CIVILIZATION_HUNGARY'), ("Sandomiria", 'CIVILIZATION_ROME'), ("Sandomiria", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Sandomiria", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_SANDWICH'			:[("Sandwich", 'DEFAULT'), ("Rutupiae", 'CIVILIZATION_ROME'), ("Sandwic", 'LEADER_ALFRED_THE_GREAT'), ("Sandwich", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Sandwich", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_SANGJU'			:[("Sangju", 'DEFAULT'), ("Shoshu", 'CIVILIZATION_JAPAN')],
@@ -2144,7 +2149,7 @@ dVarietyNames = {
 'VARIETY_SILISTRA'			:[("Silistra", 'DEFAULT'), ("Getae", 'CIVILIZATION_BARBARIAN'), ("Dorystolon", 'CIVILIZATION_GREECE'), ("Silistre", 'CIVILIZATION_OTTOMAN'), ("Durostorum", 'CIVILIZATION_ROME'), ("Silistria", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Silistria", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_SILVAN'			:[("Silvan", 'DEFAULT'), ("Mayyafariqin", 'CIVILIZATION_ARABIA'), ("Np'rkert", 'CIVILIZATION_ARMENIA'), ("Martyropolis", 'CIVILIZATION_GREECE')],
 'VARIETY_SILVES'			:[("Silves", 'DEFAULT'), ("Shilb", 'CIVILIZATION_ARABIA'), ("Shilb", 'CIVILIZATION_BERBER'), ("Cilpes", 'CIVILIZATION_ROME'), ("Silves", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Silves", 'LEADER_BENITO_MUSSOLINI')],
-'VARIETY_SIOUXFALLS'		:[("Sioux Falls", 'DEFAULT')],
+'VARIETY_SIOUXFALLS'		:[("Sioux Falls", 'DEFAULT'), ("Lakota Sioux", 'CIVILIZATION_BARBARIAN')],
 'VARIETY_SIWA'				:[("Siwa", 'DEFAULT'), ("Ammonia", 'CIVILIZATION_GREECE'), ("Ammonium", 'CIVILIZATION_ROME'), ("Ammonia", 'LEADER_PTOLEMY_SOTER'), ("Ammonia", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Ammonia", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_SKIKDA'			:[("Skikda", 'DEFAULT'), ("Rusicade", 'CIVILIZATION_CARTHAGE'), ("Philippeville", 'CIVILIZATION_FRANCE'), ("Rusicade", 'CIVILIZATION_ROME'), ("Skikda", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Skikda", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_SKOPJE'			:[("Skopje", 'DEFAULT'), ("Skoupoi", 'CIVILIZATION_GREECE'), ("Uskup", 'CIVILIZATION_OTTOMAN'), ("Scupi", 'CIVILIZATION_ROME'), ("Scupi", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Scupi", 'LEADER_BENITO_MUSSOLINI')],
@@ -2227,7 +2232,7 @@ dVarietyNames = {
 'VARIETY_TOKYO'				:[("Tokyo", 'DEFAULT'), ("Edo", 'CIVILIZATION_JAPAN'), ("Tokyo", 'LEADER_MUTSUHITO'), ("Tokyo", 'LEADER_HIROHITO')],
 'VARIETY_TOLEDO'			:[("Toledo", 'DEFAULT'), ("Tulaytullah", 'CIVILIZATION_ARABIA'), ("Tulaytullah", 'CIVILIZATION_BERBER'), ("Tolede", 'CIVILIZATION_FRANCE'), ("Toletum", 'CIVILIZATION_ROME'), ("Toletum", 'LEADER_ALARIC_II'), ("Toledo", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Toledo", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_TONGEREN'			:[("Tongeren", 'DEFAULT'), ("Atuatuca", 'CIVILIZATION_CELT'), ("Aduatuca Tungrorum", 'CIVILIZATION_ROME'), ("Tongeren", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Tongeren", 'LEADER_BENITO_MUSSOLINI')],
-'VARIETY_TORONTO'			:[("Toronto", 'DEFAULT')],
+'VARIETY_TORONTO'			:[("Toronto", 'DEFAULT'), ("Cree", 'CIVILIZATION_BARBARIAN')],
 'VARIETY_TORTOSA'			:[("Tortosa", 'DEFAULT'), ("Turtushah", 'CIVILIZATION_ARABIA'), ("Dertosa", 'CIVILIZATION_ROME'), ("Dertosa", 'LEADER_ALARIC_II'), ("Tortosa", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Tortosa", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_TORUN'				:[("Torun", 'DEFAULT'), ("Thorn", 'CIVILIZATION_GERMANY'), ("Thorn", 'CIVILIZATION_AUSTRIA'), ("Thorunium", 'CIVILIZATION_ROME'), ("Turonia", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Turonia", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_TOUL'				:[("Toul", 'DEFAULT'), ("Tull", 'CIVILIZATION_GERMANY'), ("Tull", 'CIVILIZATION_AUSTRIA'), ("Tullum Leucorum", 'CIVILIZATION_ROME'), ("Toul", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Toul", 'LEADER_BENITO_MUSSOLINI')],
@@ -2332,9 +2337,9 @@ dVarietyNames = {
 'VARIETY_WURZBURG'			:[("Würzburg", 'DEFAULT'), ("Herbipolis", 'CIVILIZATION_ROME'), ("Erbipoli", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Erbipoli", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_WUXI'				:[("Wuxi", 'DEFAULT'), ("Fuxi", 'LEADER_HONG_XIUQUAN')],
 'VARIETY_XANTHI'			:[("Xanthi", 'DEFAULT'), ("Iskece", 'CIVILIZATION_OTTOMAN')],
-'VARIETY_YAKUTAT'			:[("Yakutat", 'DEFAULT'), ("New Russia", 'CIVILIZATION_RUSSIA')],
+'VARIETY_YAKUTAT'			:[("Yakutat", 'DEFAULT'), ("Haida", 'CIVILIZATION_BARBARIAN'), ("New Russia", 'CIVILIZATION_RUSSIA')],
 'VARIETY_YAKUTSK'			:[("Yakutsk", 'DEFAULT'), ("Yakuts", 'CIVILIZATION_SIBERIA')],
-'VARIETY_YAMOUSSOUKRO'		:[("Yamoussoukro", 'DEFAULT'), ("Mande", 'CIVILIZATION_BANTU')],
+'VARIETY_YAMOUSSOUKRO'		:[("Yamoussoukro", 'DEFAULT'), ("Mande", 'CIVILIZATION_BARBARIAN')],
 'VARIETY_YANGSAN'			:[("Yangsan", 'DEFAULT'), ("Keizan", 'CIVILIZATION_JAPAN')],
 'VARIETY_YANGZHOU'			:[("Yangzhou", 'DEFAULT'), ("Hancheng", 'LEADER_CAO_CAO'), ("Hancheng", 'LEADER_QIN_SHI_HUANG'), ("Jiangdu", 'LEADER_WEN_OF_SUI'), ("Hancheng", 'LEADER_SUN_QUAN')],
 'VARIETY_YARMOUTH'			:[("Great Yarmouth", 'DEFAULT'), ("Gariannonum", 'CIVILIZATION_ROME'), ("Great Yarmouth", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Great Yarmouth", 'LEADER_BENITO_MUSSOLINI')],
@@ -2464,6 +2469,8 @@ def selectCityName(argsList):
 			sCityName, iPriority, sVariety = tCity
 			sCityName = unicode(sCityName, 'utf-8')
 			if (sCityName == sChosenCityName):
+				# RI - City Variety Record: remember which group (or none) this city's name belongs to
+				sd.setCityNameVariety(sChosenCityName, sVariety)
 				# if there are variety names, add all of them to the used list in StoredData
 				if (sVariety != "-1"):
 					if (sVariety in dVarietyNames.keys()):
@@ -2488,9 +2495,60 @@ def selectCityName(argsList):
 def renameVarietyCity(pCity, iNewOwner):
 	'Renames city to a variety name when owner changes'
 	oldname = pCity.getName()
-	newname = ""
 	NewOwnerCivName = gc.getCivilizationInfo(gc.getPlayer(iNewOwner).getCivilizationType()).getType()
 	NewOwnerLeaderName = gc.getLeaderHeadInfo(gc.getPlayer(iNewOwner).getLeaderType()).getType()
+
+	# RI - City Variety Record: a name picked from a leader list knows its own group; fall back to matching by name only when it doesn't
+	sRecorded = sd.getCityNameVariety(oldname)
+	if sRecorded == "-1":
+		newname = ""
+		sGroup = ""
+	elif sRecorded in dVarietyNames.keys():
+		sGroup = sRecorded
+		newname = getGroupNameForOwner(sGroup, NewOwnerLeaderName, NewOwnerCivName)
+		for tVarietyName in dVarietyNames[sGroup]:
+			sName, sKey = tVarietyName
+			addCityToUsedList(unicode(sName, 'utf-8'))
+	else:
+		newname, sGroup = findVarietyNameByName(oldname, NewOwnerLeaderName, NewOwnerCivName)
+
+	# add the old name to the used name list as well - just in case, maybe it was founded with the vanilla method
+	addCityToUsedList(oldname)
+
+	# if there is an actual variety name for the leader/civ, add that one
+	if newname != "" and oldname != newname:
+		# RI - City Variety Record: the new name stays in the same group for later captures
+		if sGroup != "":
+			sd.setCityNameVariety(newname, sGroup)
+		pCity.setName(newname, False)
+		# interface message for the human player
+		for iPlayer in range (gc.getMAX_PLAYERS()):
+			pPlayer = gc.getPlayer(iPlayer)
+			if pPlayer.isAlive() and pPlayer.isHuman():
+				if pCity.isRevealed(pPlayer.getTeam(), False):
+					CyInterface().addMessage(iPlayer, False, 15, CyTranslator().getText('TXT_KEY_MESSAGE_CITY_RENAMED', (oldname, newname)), '', 0, '', gc.getInfoTypeForString('COLOR_WHITE'), -1, -1, False, False)
+
+
+def getGroupNameForOwner(sGroup, sLeader, sCiv):
+	'RI - City Variety Record: the new owner form of one variety group: own list entry, leader form, civ form, DEFAULT'
+	if sLeader in dLeaderCities.keys():
+		for tCity in dLeaderCities[sLeader]:
+			sCityName, iPriority, sVariety = tCity
+			if sVariety == sGroup:
+				return unicode(sCityName, 'utf-8')
+	for sWanted in (sLeader, sCiv, 'DEFAULT'):
+		for tVarietyName in dVarietyNames[sGroup]:
+			sName, sKey = tVarietyName
+			if sKey == sWanted:
+				return unicode(sName, 'utf-8')
+	return ""
+
+
+def findVarietyNameByName(oldname, NewOwnerLeaderName, NewOwnerCivName):
+	'Finds the new owner name for a city by matching its current name against the variety groups; returns (new name, group)'
+	'RI - City Variety Record: used only for cities without a recorded group'
+	newname = ""
+	sGroup = ""
 
 	# first we check if the chosen name is in any of the cities' variety lists for the given leader
 	# this is much quicker than the other loop below, so we will probably save some time when most leader lists are ready
@@ -2508,6 +2566,7 @@ def renameVarietyCity(pCity, iNewOwner):
 							if sName == oldname:
 								# if the given variety list has an entry for the original city name, add the actually looped city name from the leader's list
 								newname = sCityName
+								sGroup = sVariety
 								# instead of breaking this small loop, we add all the variety names to the used name list here - needed somewhere, as the city might have been founded with the vanilla method
 								for tVarietyName in dVarietyNames[sVariety]:
 									sName, sKey = tVarietyName
@@ -2531,6 +2590,7 @@ def renameVarietyCity(pCity, iNewOwner):
 				sName = unicode(sName, 'utf-8')
 				# if one of the names in a variety list is the current name of the city
 				if sName == oldname:
+					sGroup = sVariety
 					# first check for a fitting leader
 					for tVarietyNameOk in dVarietyNames[sVariety]:
 						sName, sKey = tVarietyNameOk
@@ -2561,18 +2621,7 @@ def renameVarietyCity(pCity, iNewOwner):
 			if (newname != ""):
 				break
 
-	# add the old name to the used name list as well - just in case, maybe it was founded with the vanilla method
-	addCityToUsedList(oldname)
-
-	# if there is an actual variety name for the leader/civ, add that one
-	if newname != "" and oldname != newname:
-		pCity.setName(newname, False)
-		# interface message for the human player
-		for iPlayer in range (gc.getMAX_PLAYERS()):
-			pPlayer = gc.getPlayer(iPlayer)
-			if pPlayer.isAlive() and pPlayer.isHuman():
-				if pCity.isRevealed(pPlayer.getTeam(), False):
-					CyInterface().addMessage(iPlayer, False, 15, CyTranslator().getText('TXT_KEY_MESSAGE_CITY_RENAMED', (oldname, newname)), '', 0, '', gc.getInfoTypeForString('COLOR_WHITE'), -1, -1, False, False)
+	return (newname, sGroup)
 
 
 def nameAcquiredBarbarianCity(pCity, bOwnName):
@@ -2662,15 +2711,62 @@ def getOutputEncoding(string):
 		return string.encode('utf-8')
 
 
+# RI - City Variety Record: CityVariety keys read from a scenario file, by plot, until onGameStart records them
+# (the scenario is applied before onGameStart, whose sd.setup() would wipe a record made at that point)
+dPendingScenarioVarieties = {}
+
+def setScenarioCityVariety(iX, iY, sVariety):
+	'RI - City Variety Record: called by CvWBDesc for a city with a CityVariety line'
+	if sVariety == "NONE":
+		sVariety = "-1"
+	dPendingScenarioVarieties[(iX, iY)] = sVariety
+
+
+def getCityVarietyForSave(sCityName):
+	'RI - City Variety Record: the CityVariety value to export for a city, or "" if it has no record'
+	sVariety = sd.getCityNameVariety(sCityName)
+	if sVariety is None:
+		return ""
+	if sVariety == "-1":
+		return "NONE"
+	return sVariety
+
+
+def getOwnerListVariety(iOwner, sCityName):
+	'RI - City Variety Record: the tag of the owner list entry with this name, or None'
+	sLeader = gc.getLeaderHeadInfo(gc.getPlayer(iOwner).getLeaderType()).getType()
+	if sLeader in dLeaderCities.keys():
+		for tCity in dLeaderCities[sLeader]:
+			sName, iPriority, sVariety = tCity
+			if unicode(sName, 'utf-8') == sCityName:
+				return sVariety
+	return None
+
+
 def onGameStart():
 	'Add the name of the initally placed cities into the used city name list'
 	for iX in range(gc.getMap().getGridWidth()):
 		for iY in range(gc.getMap().getGridHeight()):
 			pPlot = gc.getMap().plot(iX, iY)
 			if pPlot.isCity():
-				sCityName = pPlot.getPlotCity().getName()
+				pCity = pPlot.getPlotCity()
+				sCityName = pCity.getName()
 				addCityToUsedList(sCityName)
-				# check if the name is in a variety list
+				# RI - City Variety Record: scenario key first, then the owner's own list entry
+				sGroup = dPendingScenarioVarieties.get((iX, iY))
+				if sGroup is not None and sGroup != "-1" and sGroup not in dVarietyNames.keys():
+					print ("DynamicCityNaming: unknown CityVariety %s at %d,%d ignored" % (sGroup, iX, iY))
+					sGroup = None
+				if sGroup is None:
+					sGroup = getOwnerListVariety(pCity.getOwner(), sCityName)
+				if sGroup is not None:
+					sd.setCityNameVariety(sCityName, sGroup)
+					if sGroup in dVarietyNames.keys():
+						for tVarietyName in dVarietyNames[sGroup]:
+							sName, sCiv = tVarietyName
+							addCityToUsedList(unicode(sName, 'utf-8'))
+					continue
+				# no record: check if the name is in a variety list
 				for sVariety in dVarietyNames.keys():
 					for tVarietyName in dVarietyNames[sVariety]:
 						sName, sCiv = tVarietyName
@@ -2684,5 +2780,6 @@ def onGameStart():
 								addCityToUsedList(sName)
 							# no need to loop the variety list multiple times if there are more entries with this name
 							break
+	dPendingScenarioVarieties.clear()
 
 

@@ -238,6 +238,7 @@ public:
 	int getSecularizationZealPercent();
 	// MOD - END - RI - Religion Rework
 	bool isReligionFounded(int /*ReligionTypes*/ eIndex);
+	int getFavoriteReligion(int /*LeaderHeadTypes*/ eLeader); // MOD - RI - Scenario-Only Religions
 	bool isReligionSlotTaken(int /*ReligionTypes*/ eIndex);
 	int getCorporationGameTurnFounded(int /*CorporationTypes*/ eIndex);
 	bool isCorporationFounded(int /*CorporationTypes*/ eIndex);

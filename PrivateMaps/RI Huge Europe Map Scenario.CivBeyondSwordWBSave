@@ -74583,14 +74583,14 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_INDIAN_ARCHER, UnitOwner=29, (Akbar I)
+		UnitType=UNIT_ARCHER_OTTOMAN, UnitOwner=29, (Akbar I)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_POOR_MORALE
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_HINDU_SETTLER, UnitOwner=29, (Akbar I)
+		UnitType=UNIT_MONGOL_SETTLER, UnitOwner=29, (Akbar I)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_SETTLE

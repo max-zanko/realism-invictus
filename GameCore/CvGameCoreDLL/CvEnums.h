@@ -883,6 +883,9 @@ enum GameOptionTypes				// Exposed to Python
 // MOD - START - RI - Civ Start Bias
 	GAMEOPTION_CIV_START_BIAS,
 // MOD - END - RI - Civ Start Bias
+// MOD - START - RI - Religion Limit
+	GAMEOPTION_LIMIT_RELIGIONS,
+// MOD - END - RI - Religion Limit
 #ifdef _USRDLL
 	NUM_GAMEOPTION_TYPES
 #endif

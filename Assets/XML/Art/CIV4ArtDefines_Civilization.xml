@@ -49,9 +49,9 @@
 			<bWhiteFlag>1</bWhiteFlag>
 		</CivilizationArtInfo>
 		<CivilizationArtInfo>
-			<Type>ART_DEF_CIVILIZATION_BANTU</Type>
+			<Type>ART_DEF_CIVILIZATION_BENIN</Type>
 			<Button>Art/Interface/Buttons/Civilizations/africa_minor.dds</Button>
-			<Path>Art/Interface/TeamColor/bantu_def.dds</Path>
+			<Path>Art/Interface/TeamColor/benin_def.dds</Path>
 			<bWhiteFlag>1</bWhiteFlag>
 		</CivilizationArtInfo>
 		<CivilizationArtInfo>

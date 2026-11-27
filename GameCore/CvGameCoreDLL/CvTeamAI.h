@@ -118,6 +118,13 @@ public:
 	int AI_startWarVal(TeamTypes eTarget, WarPlanTypes eWarPlan) const; // K-Mod
 	bool AI_isBlocWarTarget(TeamTypes eTarget) const; // MOD - RI - bloc/runaway total-war target test
 	int AI_endWarVal(TeamTypes eTeam) const;
+	// MOD - START - RI - War fatigue
+	int AI_endWarValRaw(TeamTypes eTeam) const; // AI_endWarVal before war fatigue
+	int AI_getRecentWarSuccess(TeamTypes eIndex) const; // fading memory of our war success against eIndex, x100
+	int AI_getStalemateTurns(TeamTypes eIndex) const; // turns at war with eIndex while neither side was winning
+	int AI_warFatiguePercent(TeamTypes eTeam) const; // 0-100: how far our end-war value is pulled toward theirs
+	void AI_doWarFatigue(TeamTypes eTeam); // per-turn decay of recent success and stalemate update
+	// MOD - END - RI - War fatigue
 
 	int CvTeamAI::AI_knownTechValModifier(TechTypes eTech) const; // K-Mod
 
@@ -297,6 +304,10 @@ protected:
 	// MOD - START - RI - Human Reputation
 	int* m_aiHumanReputation;
 	// MOD - END - RI - Human Reputation
+	// MOD - START - RI - War fatigue
+	int* m_aiRecentWarSuccess;
+	int* m_aiStalemateTurns;
+	// MOD - END - RI - War fatigue
 
 	WarPlanTypes* m_aeWarPlan;
 

@@ -667,6 +667,9 @@ void CyEnumsPythonInterface()
 // MOD - START - RI - Civ Start Bias
 		.value("GAMEOPTION_CIV_START_BIAS", GAMEOPTION_CIV_START_BIAS)
 // MOD - END - RI - Civ Start Bias
+// MOD - START - RI - Religion Limit
+		.value("GAMEOPTION_LIMIT_RELIGIONS", GAMEOPTION_LIMIT_RELIGIONS)
+// MOD - END - RI - Religion Limit
 		.value("NUM_GAMEOPTION_TYPES", NUM_GAMEOPTION_TYPES)
 		;
 

@@ -194,6 +194,13 @@
 					type="boolean" default="False"/>
 			<!-- MOD - END - RI - Promotion Glow -->
 
+			<!-- MOD - START - RI - Flag stack count -->
+			<!-- Read only by the DLL (SelfMod.cpp::refreshPlotHelp), like WASDScroll.
+			     No get= : value lives in the INI. -->
+			<option id="FlagStackCount" key="Flag Stack Count"
+					type="boolean" default="True"/>
+			<!-- MOD - END - RI - Flag stack count -->
+
 			<!-- MOD - START - RI - advc.004r - Report neutral resources -->
 			<option id="ReportNeutralResources" key="Report Neutral Resources"
 					type="boolean" default="True"

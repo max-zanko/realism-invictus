@@ -315,7 +315,7 @@ void CvGame::setInitialItems()
 	// K-Mod end
 
 	initFreeState();
-	limitReligionsToMapSize(); // MOD - RI - Religion Rework
+	limitReligionsToCivCount(); // MOD - RI - Religion Rework
 	initIsthmus();
 	assignStartingPlots();
 	normalizeStartingPlots();
@@ -336,18 +336,28 @@ void CvGame::setInitialItems()
 
 
 // MOD - START - RI - Religion Rework
-// At most one religion per default civ of this map size (a custom game may start fewer civs; the
-// limit follows the map). Surplus religions are disabled at random by marking their slot taken, so
-// nothing ever founds them; their techs stay researchable. Never picked: a favourite religion of a
-// leader in the game, or a scenario-only religion (its founding tech is disabled). Not in scenarios.
-void CvGame::limitReligionsToMapSize()
+// At most one religion per civ that starts the game (minor civs excluded), but never fewer than the
+// map size's default civ count, so a small custom game keeps the map's religions. Surplus religions
+// are disabled at random by marking their slot taken, so nothing ever founds them; their techs stay
+// researchable. Never picked: a favourite religion of a leader in the game, or a scenario-only
+// religion (its founding tech is disabled). Not in scenarios. Gated by GAMEOPTION_LIMIT_RELIGIONS.
+void CvGame::limitReligionsToCivCount()
 {
-	if (GC.getInitCore().getWBMapScript() || GC.getCachedINT(GD_RELIGION_LIMIT_BY_MAP_SIZE) <= 0)
+	if (GC.getInitCore().getWBMapScript() || !isOption(GAMEOPTION_LIMIT_RELIGIONS))
 	{
 		return;
 	}
 
-	int iMax = GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getDefaultPlayers();
+	int iStartingCivs = 0;
+	for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+		if (kPlayer.isAlive() && !kPlayer.isMinorCiv())
+		{
+			iStartingCivs++;
+		}
+	}
+	int iMax = std::max(iStartingCivs, GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getDefaultPlayers());
 	int iAvailable = 0;
 	std::vector<ReligionTypes> aeCandidates;
 	for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
@@ -366,7 +376,7 @@ void CvGame::limitReligionsToMapSize()
 			const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
 			if (kPlayer.isAlive() && kPlayer.getLeaderType() != NO_LEADER)
 			{
-				bFavourite = (GC.getLeaderHeadInfo(kPlayer.getLeaderType()).getFavoriteReligion() == iI);
+				bFavourite = (getFavoriteReligion(kPlayer.getLeaderType()) == iI); // MOD - RI - Scenario-Only Religions
 			}
 		}
 		if (!bFavourite)
@@ -385,6 +395,32 @@ void CvGame::limitReligionsToMapSize()
 	}
 }
 // MOD - END - RI - Religion Rework
+
+// MOD - START - RI - Scenario-Only Religions
+// A leader's favourite religion as it applies in this game. Orthodoxy exists only in scenarios that
+// found it (its Great Schism tech is disabled), so outside them its leaders favour Christianity.
+ReligionTypes CvGame::getFavoriteReligion(LeaderHeadTypes eLeader) const
+{
+	if (eLeader == NO_LEADER)
+	{
+		return NO_RELIGION;
+	}
+	ReligionTypes eFavorite = (ReligionTypes)GC.getLeaderHeadInfo(eLeader).getFavoriteReligion();
+	if (eFavorite == NO_RELIGION || isReligionFounded(eFavorite))
+	{
+		return eFavorite;
+	}
+	if (eFavorite == (ReligionTypes)GC.getInfoTypeForString("RELIGION_ORTHODOXY"))
+	{
+		ReligionTypes eFallback = (ReligionTypes)GC.getInfoTypeForString("RELIGION_CHRISTIANITY");
+		if (eFallback != NO_RELIGION)
+		{
+			return eFallback;
+		}
+	}
+	return eFavorite;
+}
+// MOD - END - RI - Scenario-Only Religions
 
 void CvGame::regenerateMap()
 {

@@ -230,6 +230,7 @@ void CyGamePythonInterface()
 		.def("getSecularizationZealPercent", &CyGame::getSecularizationZealPercent, "int () - percent of Zeal left after Secularization")
 		// MOD - END - RI - Religion Rework
 		.def("isReligionFounded", &CyGame::isReligionFounded, "bool (ReligionID) - is religion founded?")
+		.def("getFavoriteReligion", &CyGame::getFavoriteReligion, "int (LeaderHeadType) - favourite religion as it applies in this game") // MOD - RI - Scenario-Only Religions
 		.def("isReligionSlotTaken", &CyGame::isReligionSlotTaken, "bool (ReligionID) - is religion in that tech slot founded?")
 		.def("getCorporationGameTurnFounded", &CyGame::getCorporationGameTurnFounded)
 		.def("isCorporationFounded", &CyGame::isCorporationFounded, "bool (CorporationID) - is corporation founded?")

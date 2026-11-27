@@ -12000,7 +12000,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=30, (Pacal)
+		UnitType=UNIT_SETTLER_MAYA, UnitOwner=30, (Pacal)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_EXPANSIONIST
 		FacingDirection=4
@@ -24888,7 +24888,7 @@ BeginPlot
 	PlotType=2
 	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=25, (Massinissa)
+		UnitType=UNIT_BERBER_WARRIOR, UnitOwner=25, (Massinissa)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -24896,7 +24896,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=25, (Massinissa)
+		UnitType=UNIT_BERBER_WARRIOR, UnitOwner=25, (Massinissa)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -24904,7 +24904,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=25, (Massinissa)
+		UnitType=UNIT_SETTLER_BERBER, UnitOwner=25, (Massinissa)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_EXPANSIONIST
 		FacingDirection=4
@@ -29738,7 +29738,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_INDO_ARYAN_SETTLER, UnitOwner=7, (Frederick)
+		UnitType=UNIT_SETTLER, UnitOwner=7, (Frederick)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_SETTLE
@@ -35579,7 +35579,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=27, (Pacal)
+		UnitType=UNIT_SETTLER_ISRAEL, UnitOwner=27, (Pacal)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_EXPANSIONIST
 		FacingDirection=4
@@ -37575,7 +37575,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=35, (Pacal)
+		UnitType=UNIT_SETTLER_BABYLON, UnitOwner=35, (Pacal)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_EXPANSIONIST
 		FacingDirection=4
@@ -42422,7 +42422,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_FAREAST_SETTLER, UnitOwner=15, (Bilge Khagan)
+		UnitType=UNIT_MONGOL_SETTLER, UnitOwner=15, (Bilge Khagan)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_EXPANSIONIST
 		FacingDirection=4
@@ -48349,7 +48349,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_FAREAST_SETTLER, UnitOwner=8, (Genghis Khan)
+		UnitType=UNIT_MONGOL_SETTLER, UnitOwner=8, (Genghis Khan)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_SETTLE
@@ -49775,7 +49775,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=31, (Pacal)
+		UnitType=UNIT_SETTLER_KHMER, UnitOwner=31, (Pacal)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_EXPANSIONIST
 		FacingDirection=4
@@ -51432,7 +51432,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=34, (Sun Quan)
+		UnitType=UNIT_FAREAST_SETTLER, UnitOwner=34, (Sun Quan)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_EXPANSIONIST
 		FacingDirection=4

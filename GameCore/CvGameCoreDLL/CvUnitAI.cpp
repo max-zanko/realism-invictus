@@ -39,6 +39,7 @@
 static int countCapableCityAttackers(const CvSelectionGroup* pGroup);
 // Units that can actually TAKE a city: can attack, can capture, and aren't combat-limited.
 static int countCaptureCapable(const CvSelectionGroup* pGroup);
+
 // MOD - RI - Siege Allowance (defined next to countCapableCityAttackers)
 static void ca_addGroupUnits(const CvSelectionGroup* pGroup, std::vector<CvUnit*>& aUnits);
 static int ca_siegeNeutralComposition(const std::vector<CvUnit*>& aUnits, const CvPlayerAI& kOwner, int& iCapable, int& iTotal);
@@ -3405,6 +3406,7 @@ void CvUnitAI::AI_attackCityMove()
 		}
 	}
 
+
 	// MOD - START - Realism: a count-sized stack isn't truly "ready" if it can't realistically take a city.
 	// Judge readiness against the most TAKEABLE enemy city in our area, NOT the area's designated target city
 	// (AI_findTargetCity picks the highest AI_targetCityValue = population/wonders = almost always the enemy
@@ -3519,6 +3521,7 @@ void CvUnitAI::AI_attackCityMove()
 			pTargetCity = NULL; 
 		}
 	}
+
 	
 	if (getGroup()->AI_getMissionAIType() == MISSIONAI_PILLAGE)
 	{
@@ -6313,6 +6316,44 @@ void CvUnitAI::AI_generalMove()
 
 	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
 	int birthmark = AI_getBirthmark();
+
+	// MOD - START - RI - Griot AI
+	// A trained leader (e.g. the Malian Griot) exists only to join a unit: lead a fighting unit, else a defender.
+	// Born Great Generals (no production cost) keep the logic below.
+	if (m_pUnitInfo->getProductionCost() > 0 && m_pUnitInfo->getLeaderPromotion() != NO_PROMOTION)
+	{
+		aeUnitAITypes.clear();
+		aeUnitAITypes.push_back(UNITAI_ATTACK_CITY);
+		aeUnitAITypes.push_back(UNITAI_ATTACK);
+		aeUnitAITypes.push_back(UNITAI_COUNTER);
+		if (AI_lead(aeUnitAITypes))
+		{
+			return;
+		}
+		aeUnitAITypes.clear();
+		aeUnitAITypes.push_back(UNITAI_CITY_DEFENSE);
+		aeUnitAITypes.push_back(UNITAI_CITY_COUNTER);
+		aeUnitAITypes.push_back(UNITAI_RESERVE);
+		if (AI_lead(aeUnitAITypes))
+		{
+			return;
+		}
+		if (AI_retreatToCity())
+		{
+			return;
+		}
+		if (AI_handleStranded())
+		{
+			return;
+		}
+		if (AI_safety())
+		{
+			return;
+		}
+		getGroup()->pushMission(MISSION_SKIP);
+		return;
+	}
+	// MOD - END - RI - Griot AI
 
 	// Until ordinary units can earn a medic-type promotion, reserve half of our Great Generals to follow attack stacks as same-tile medics instead of being consumed as leaders. 
 	bool bUnitMedicsAvailable = kOwner.AI_areUnitMedicsAvailable();

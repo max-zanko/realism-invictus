@@ -198,6 +198,22 @@ def isHiddenUnitInGame(info):
 	Returns True if the unit <info> is tied to a scenario-only religion the ongoing game has not founded.
 	"""
 	return isHiddenInGame(info.getPrereqReligion()) or isHiddenInGame(info.getStateReligion()) or isHiddenInGame(info.getReligionType())
+
+def getFavoriteReligion(iLeader):
+	"""
+	Returns the favourite religion of leader <iLeader> as it applies here. In a game the DLL decides
+	(Orthodoxy only where the game founded it, else Christianity); outside a game no religion exists
+	yet, so Orthodoxy always shows as Christianity.
+	"""
+	game = gc.getGame()
+	if game.isFinalInitialized():
+		return game.getFavoriteReligion(iLeader)
+	iReligion = gc.getLeaderHeadInfo(iLeader).getFavoriteReligion()
+	if iReligion > -1 and iReligion == gc.getInfoTypeForString("RELIGION_ORTHODOXY"):
+		iFallback = gc.getInfoTypeForString("RELIGION_CHRISTIANITY")
+		if iFallback > -1:
+			return iFallback
+	return iReligion
 # MOD - END - RI - Scenario-Only Religions
 
 

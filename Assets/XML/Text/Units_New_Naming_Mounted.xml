@@ -75,9 +75,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CHARIOT_BANTU</Tag>
-		<English>Chariot (Luba)</English>
+		<English>Chariot (Edo)</English>
 		<German>
-			<Text>Luba-Streitwagen</Text>
+			<Text>Edo-Streitwagen</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -419,9 +419,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_HORSE_COMPANION_BANTU</Tag>
-		<English>Cataphract (Swahili Horseman)</English>
+		<English>Cataphract (Oyo Horseman)</English>
 		<German>
-			<Text>Swahili-Reiter</Text>
+			<Text>Gepanzerter Oyo-Reiter</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1104,6 +1104,15 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_KNIGHT_BENIN</Tag>
+		<English>Knight (Edo)</English>
+		<German>
+			<Text>Edo-Ritter</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_KNIGHT_OTTOMAN</Tag>
 		<English>Knight (Sipahi)</English>
 		<German>
@@ -1434,6 +1443,15 @@
 		<English>Cuirassier (Mandekalu)</English>
 		<German>
 			<Text>Mandekalu K&#252;rassier</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CUIRASSIER_BENIN</Tag>
+		<English>Cuirassier (Edo)</English>
+		<German>
+			<Text>Edo-K&#252;rassier</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

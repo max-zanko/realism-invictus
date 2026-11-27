@@ -930,7 +930,11 @@ public:
 	// MOD - START - RI - Slave welfare
 	bool isSlave() const;             // a slave is any unit flagged with iBuildKill > 0
 	int getWelfare() const;           // 0-100; slaves lose welfare per turn of labour and die when spent
-	void changeWelfare(int iChange);  // clamped to [0, SLAVE_WELFARE_START]
+	// MOD - START - RI - Slave welfare speed scaling
+	//void changeWelfare(int iChange);  // clamped to [0, SLAVE_WELFARE_START]
+	void changeWelfareTimes100(int iChange);  // hundredths of a percent, clamped to [0, SLAVE_WELFARE_START * 100]
+	static int getSlaveWelfareDecayTimes100(); // per labour turn, scaled by game speed
+	// MOD - END - RI - Slave welfare speed scaling
 	// MOD - END - RI - Slave welfare
 
 	// MOD - START - Advanced Automations

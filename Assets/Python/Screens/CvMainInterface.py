@@ -4053,6 +4053,12 @@ class CvMainInterface:
 						szActionButton = gc.getActionInfo(i).getButton()
 						if (gc.getActionInfo(i).getMissionType() == MissionTypes.MISSION_REMOVE_RELIGION and gc.getActionInfo(i).getMissionData() == -1 and gc.getUnitInfo(pHeadSelectedUnit.getUnitType()).getPrereqReligion() == -1):
 							szActionButton = "Art/Interface/Buttons/actions/agitate_religion.dds"
+						# MOD - START - RI - Griot: a trained leader's join button shows the promotion it grants, not the Great General's
+						if (gc.getActionInfo(i).getMissionType() == MissionTypes.MISSION_LEAD):
+							kLeaderInfo = gc.getUnitInfo(pHeadSelectedUnit.getUnitType())
+							if (kLeaderInfo.getProductionCost() > 0 and kLeaderInfo.getLeaderPromotion() != -1):
+								szActionButton = gc.getPromotionInfo(kLeaderInfo.getLeaderPromotion()).getButton()
+						# MOD - END - RI - Griot
 						screen.appendMultiListButton( self.MAIN_MULTILIST_ID, szActionButton, 0, WidgetTypes.WIDGET_ACTION, i, -1, False )
 						
 						if ( not CyInterface().canHandleAction(i, False) ):

@@ -743,6 +743,21 @@
 		<Tag>TXT_KEY_UNIT_NATIONAL_UNIT_ROLE_LEFT</Tag>
 		<English>National Unit: %d1_Num Left (including related units)</English>
 		<German>Nationale Einheit: %d1_Num &#252;brig</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_LEAD_AS_UNIT</Tag>
+		<English>Join the Unit as Its %s1</English>
+		<German>Der Einheit als %s1 beitreten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CHOOSE_UNIT_TO_JOIN</Tag>
+		<English>Choose a unit for the %s1 to join:</English>
+		<German>W&#228;hlen Sie eine Einheit, der sich der %s1 anschlie&#223;en soll:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_TRAINED_LEADER_KILLED</Tag>
+		<English>The %s1 %s2 has fallen in battle.</English>
+		<German>Der %s1 %s2 ist im Kampf gefallen.</German>
 	</TEXT>	
  <TEXT>
 		<Tag>TXT_KEY_UNIT_ROME_PRAETORIAN</Tag>

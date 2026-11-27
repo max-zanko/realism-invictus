@@ -17,6 +17,7 @@ class StoredData:
 	def load(self):
 		'Loads and unpickles script data'
 		#self.scriptDict = pickle.loads(gc.getGame().getScriptData())
+		self.setup()	# RI - City Variety Record: start from defaults so a key the save lacks doesn't keep the previous game's value
 		self.scriptDict.update(pickle.loads(gc.getPlayer(0).getScriptData()))
 		print ("AR scriptdata on load", self.scriptDict)
 
@@ -30,6 +31,7 @@ class StoredData:
 		'Initialise the global script data dictionary for usage'
 		self.scriptDict = {
 			'lUsedCityNames': [],
+			'dCityNameVarieties': {},	# RI - City Variety Record: city name -> variety key ("-1" = none) of the list entry it was picked from
 			}
 
 	### All read/write functions go here so that pickling is only done on load & preSave
@@ -40,6 +42,13 @@ class StoredData:
 
 	def getUsedCityNames( self ):
 		return self.scriptDict['lUsedCityNames']
+
+	# RI - City Variety Record
+	def setCityNameVariety( self, sName, sVariety ):
+		self.scriptDict['dCityNameVarieties'][sName] = sVariety
+
+	def getCityNameVariety( self, sName ):
+		return self.scriptDict['dCityNameVarieties'].get(sName)
 
 ### All modules import the following single instance, not the class
 sd = StoredData()

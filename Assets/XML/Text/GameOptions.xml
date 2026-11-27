@@ -236,5 +236,15 @@
 		<English>Civilizations are placed on starting positions that suit their terrain and resource preferences, and starting positions are evened out according to difficulty</English>
 		<German>Zivilisationen werden auf Startpositionen gesetzt, die ihren Gel&#228;nde- und Ressourcenvorlieben entsprechen, und die Startpositionen werden je nach Schwierigkeitsgrad angeglichen</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_LIMIT_RELIGIONS</Tag>
+		<English>Limit Religions by Number of Civilizations</English>
+		<German>Religionen nach Anzahl der Zivilisationen begrenzen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_LIMIT_RELIGIONS_HELP</Tag>
+		<English>At game start, random religions beyond one per starting civilization (or per default civilization of the map size, if that is more) are disabled and can never be founded. A religion favoured by a leader in the game is never disabled. Has no effect in scenarios</English>
+		<German>Zu Spielbeginn werden zuf&#228;llige Religionen, die die Zahl der startenden Zivilisationen (oder der Standard-Zivilisationen der Kartengr&#246;&#223;e, falls diese h&#246;her ist) &#252;bersteigen, deaktiviert und k&#246;nnen nie gegr&#252;ndet werden. Eine von einem Anf&#252;hrer im Spiel bevorzugte Religion wird nie deaktiviert. Keine Wirkung in Szenarien</German>
+	</TEXT>
 
 </Civ4GameText>

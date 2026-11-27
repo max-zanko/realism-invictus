@@ -41,6 +41,7 @@
 /* BETTER_BTS_AI_MOD                       END                                                  */
 /************************************************************************************************/
 
+
 // Public Functions...
 
 CvCity::CvCity()
@@ -17117,6 +17118,7 @@ void CvCity::pushOrder(OrderTypes eOrder, int iData1, int iData2, bool bSave, bo
 	bool bValid;
 	bool bBuildingUnit = false;
 	bool bBuildingBuilding = false;
+
 
 	if (bPop)
 	{

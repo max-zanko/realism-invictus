@@ -3182,6 +3182,7 @@ void CvGame::setScreenDimensions(int iWidth, int iHeight)
 			smc::BtS_EXE.patchAirMissionFigureOpacity();
 			smc::BtS_EXE.refreshPlotHelp(); // initial apply of plot-help width/max-units BUG options
 			smc::BtS_EXE.patchFlagArtKey();
+			smc::BtS_EXE.patchFlagLeaderBadge(); // MOD - RI - Griot flag badge
 			smc::BtS_EXE.patchBridgeRouteType();
 			smc::BtS_EXE.patchWASDScroll();
 			smc::BtS_EXE.patchTableRowHeight(); // MOD - RI - revive setTableRowHeight (row rescale)

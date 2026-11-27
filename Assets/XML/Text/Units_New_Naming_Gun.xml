@@ -272,6 +272,15 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_MUSKETMAN_BENIN</Tag>
+		<English>Arquebusier (Akan)</English>
+		<German>
+			<Text>Akan-Arkebusier</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_MUSKETMAN_KOREAN</Tag>
 		<English>Arquebusier (Choson)</English>
 		<German>

@@ -139,7 +139,8 @@ def init():
 	ACTIVE_MASTER_ICON = smallSymbol(FontSymbols.STAR_CHAR)
 	
 	global VASSAL_PREFIX, VASSAL_POSTFIX
-	VASSAL_PREFIX = smallSymbol(FontSymbols.BULLET_CHAR)
+	# MOD - RI - body-font bullet: space after the prefix bullet; the text bullet lacks the gamefont glyph's built-in padding
+	VASSAL_PREFIX = smallText(u"%s " % FontUtil.getChar(FontSymbols.BULLET_CHAR))
 	VASSAL_POSTFIX = smallText(u" %s" % FontUtil.getChar(FontSymbols.BULLET_CHAR))
 
 def smallText(text):

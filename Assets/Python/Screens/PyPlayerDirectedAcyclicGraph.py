@@ -56,5 +56,10 @@ class PyPlayerDirectedAcyclicGraph(PyDirectedAcyclicGraph):
 	
 	def redraw(self):
 		self.clear()   # MOD - RI - recreate the scroll panel too: a reused panel's scroll extent never shrinks
+		# MOD - RI - never draw onto the hidden pedia: a player-context change (e.g. game start) would
+		# otherwise create a fresh top-level scroll panel over whatever is on screen. pediaShow redraws
+		# the hierarchy when the screen comes back, so dropping the widgets here is enough.
+		if not self.getScreen().isActive():
+			return
 		self.calculateLayout()
 		self.draw()

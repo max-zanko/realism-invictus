@@ -31,6 +31,7 @@
 /* BETTER_BTS_AI_MOD                       END                                                  */
 /************************************************************************************************/
 
+
 // Public Functions...
 
 CvTeam::CvTeam()
@@ -1551,6 +1552,7 @@ void CvTeam::declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan, 
 
 	if (isAtWar(eTeam))
 		return;
+
 
 	// MOD - START - RI - War Tension
 	// A real war anywhere releases global tension. Only the primary declarer resets it (not defensive-pact or
@@ -6108,6 +6110,7 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 		ePlayer = getLeaderID();
 	}
 
+
 	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
 	FAssertMsg(eIndex < GC.getNumTechInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
 	FAssertMsg(ePlayer >= 0, "eIndex is expected to be non-negative (invalid Index)");
@@ -6359,7 +6362,7 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 
 			// MOD - START - RI - Religion Limit
 			// A religion slot taken before its tech's first discovery means the religion was disabled at
-			// game start (CvGame::limitReligionsToMapSize). Treat that tech as already discovered, so the
+			// game start (CvGame::limitReligionsToCivCount). Treat that tech as already discovered, so the
 			// first-discovery bonuses (the founding included) never fire for it.
 			bool bFirstDiscoveryVoided = false;
 			for (iI = 0; iI < GC.getNumReligionInfos(); iI++)

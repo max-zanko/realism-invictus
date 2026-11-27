@@ -1021,19 +1021,6 @@ The [COLOR_UNIT_TEXT]Bowman[COLOR_REVERT] is a Babylonian National Unit. This ea
 		<Spanish> Not translated. </Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_BANTU_UNIQUE_ARCHER_STRATEGY</Tag>
-		<English>[NEWLINE]Role: National Unit 
-Category: Recon Unit
-Strong Against: Animals, Melee
-Weak Against: Archers
-
-The [COLOR_UNIT_TEXT]Maasai Moran[COLOR_REVERT] is a quick and powerful raider. Able to strike deep into enemy territory, it receives the free promos "Raider" and "Commando".</English>
-		<French> Not translated. </French>
-		<German> Not translated. </German>
-		<Italian> Not translated. </Italian>
-		<Spanish> Not translated. </Spanish>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_BERBER_BARBARY_CORSAIR_STRATEGY</Tag>
 		<English>[NEWLINE]Role: National Unit
 Category: Sailing Ship Unit
@@ -2836,6 +2823,18 @@ Weak Against: Riflemen (slightly), Modern Cavalry
 Recommended Use: Fast and capable infantry which arrives earlier than proper Riflemen and requires no strategic resource, the Dahomey Amazons are excellent guerrilla fighters and particularly capable in jungle and swampy environments.
 
 The [COLOR_UNIT_TEXT]Dahomey Amazons[COLOR_REVERT] are a Malinese National Unit. It receives free promotions "Suppressive Fire" and "Hit and Run". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MALI_GRIOT_STRATEGY</Tag>
+		<English>[NEWLINE]Role: National Unit
+Category: Leader
+Recommended Use: Join the Griot to a land unit to give it the [LINK=PROMOTION_GRIOT]Glorious Traditions[\LINK] promotion, which inspires friendly units, and to share 7 experience points among the units on its tile.
+
+The [COLOR_UNIT_TEXT]Griot[COLOR_REVERT] is a Malinese National Unit. No more than 4 can be in service at once, counting Griots that have joined a unit; a new one can be trained when a unit led by a Griot is lost.</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>

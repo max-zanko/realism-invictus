@@ -88,6 +88,15 @@ def init():
 					info.getChar(), info.getType())
 
 def addBuiltinSymbol(key, symbol):
+	# MOD - START - RI - body-font bullet
+	# The bullet is the CP1252 text glyph 0x95 (BULLET_POINT in CvDefines.h), not the gamefont one.
+	# getSymbolID(BULLET_CHAR) only returns 0x95 after SelfMod's MessageBulletPatch has run, which
+	# normally happens after BUG init, so the cached char depended on timing (gamefont on a fresh
+	# launch, text bullet after a Python reload). Register 0x95 directly instead.
+	if symbol == FontSymbols.BULLET_CHAR:
+		registerSymbol(key, symbol, 0x95)
+		return
+	# MOD - END - RI - body-font bullet
 	registerSymbol(key, symbol, gc.getGame().getSymbolID(symbol))
 
 def addOffsetSymbol(key, symbolOrKey, offset, name=None):
