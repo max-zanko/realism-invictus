@@ -1069,8 +1069,14 @@ class CvMilitaryAdvisor:
 		eYellow = gc.getInfoTypeForString("COLOR_YELLOW")
 		eRed = gc.getInfoTypeForString("COLOR_RED")
 		eWhite = gc.getInfoTypeForString("COLOR_WHITE")
+		# MOD - START - RI - Obsolete unit types
+		eObsolete = gc.getInfoTypeForString("COLOR_LIGHT_GREY")
+		dObsolete = {}
+		# MOD - END - RI - Obsolete unit types
 		grouping1 = self.stats.getGrouping(self.groupingKeys[0])
 		grouping2 = self.stats.getGrouping(self.groupingKeys[1])
+		bType1 = (grouping1.grouping.key == "type")	# RI - Obsolete unit types
+		bType2 = (grouping2.grouping.key == "type")	# RI - Obsolete unit types
 		BugUtil.debug("Grouping 1 is %s" % grouping1.grouping.title)
 		BugUtil.debug("Grouping 2 is %s" % grouping2.grouping.title)
 		self.timer.start()
@@ -1089,6 +1095,8 @@ class CvMilitaryAdvisor:
 				szDescription = u"   " + szDescription
 			if (bGroup1Selected or bAllSelected):
 				szDescription = localText.changeTextColor(szDescription, eYellow)
+			elif bType1 and self.isObsoleteUnitGroup(units1, dObsolete):	# RI - Obsolete unit types
+				szDescription = localText.changeTextColor(szDescription, eObsolete)
 			if (bRedraw):
 				screen.appendListBoxString(self.UNIT_LIST_ID, szDescription, WidgetTypes.WIDGET_MINIMAP_HIGHLIGHT, 1, iGroupID, CvUtil.FONT_LEFT_JUSTIFY)
 			else:
@@ -1108,6 +1116,8 @@ class CvMilitaryAdvisor:
 					szDescription = u"      " + szDescription
 				if (bGroup2Selected or bGroup1Selected):
 					szDescription = localText.changeTextColor(szDescription, eYellow)
+				elif bType2 and self.isObsoleteUnitGroup(units2, dObsolete):	# RI - Obsolete unit types
+					szDescription = localText.changeTextColor(szDescription, eObsolete)
 				if (bRedraw):
 					screen.appendListBoxString(self.UNIT_LIST_ID, szDescription, WidgetTypes.WIDGET_MINIMAP_HIGHLIGHT, 1, iGroupID, CvUtil.FONT_LEFT_JUSTIFY)
 				else:
@@ -1157,6 +1167,36 @@ class CvMilitaryAdvisor:
 							iColor = eWhite
 						screen.minimapFlashPlot(loopUnit.getX(), loopUnit.getY(), iColor, -1)
 		self.timer.log("draw unit list")
+
+	# MOD - START - RI - Obsolete unit types
+	def isObsoleteUnitGroup(self, units, dCache):
+		"""True when every owner of these units can already train all upgrades of their unit type."""
+		bAny = False
+		for unit in units:
+			loopUnit = unit.unit
+			key = (loopUnit.getVisualOwner(), loopUnit.getUnitType())
+			if not dCache.has_key(key):
+				dCache[key] = self.isUnitTypeObsolete(gc.getPlayer(key[0]), key[1])
+			if not dCache[key]:
+				return False
+			bAny = True
+		return bAny
+
+	def isUnitTypeObsolete(self, player, eUnit):
+		"""Tech/civic level only: resource and building prereqs are not checked."""
+		info = gc.getUnitInfo(eUnit)
+		civInfo = gc.getCivilizationInfo(player.getCivilizationType())
+		bHasUpgrade = False
+		for iClass in range(gc.getNumUnitClassInfos()):
+			if info.getUpgradeUnitClass(iClass):
+				eUpgrade = civInfo.getCivilizationUnits(iClass)
+				if eUpgrade == -1:
+					continue
+				if not player.canTrain(eUpgrade, False, False):
+					return False
+				bHasUpgrade = True
+		return bHasUpgrade
+	# MOD - END - RI - Obsolete unit types
 
 	def refreshSelectedGroup(self, iSelected):
 		if (iSelected in self.selectedGroups):

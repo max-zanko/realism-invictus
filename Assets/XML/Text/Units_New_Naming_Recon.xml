@@ -191,15 +191,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_SCOUT_NATIVE_SOUTH</Tag>
-		<English>Scout (Native)</English>
-		<German>
-			<Text>Indigener Sp&#228;her</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_SCOUT_NORDIC</Tag>
 		<English>Scout (Nordic)</English>
 		<German>

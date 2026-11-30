@@ -1112,6 +1112,12 @@ enum FontSymbols					// Exposed to Python
 	// MOD - START - RI - Epidemic Billboard Severity
 	EPIDEMIC_YELLOW_CHAR,
 	// MOD - END - RI - Epidemic Billboard Severity
+	// MOD - START - RI - Religion Rework
+	DEVOTION_CHAR,
+	ZEAL_CHAR,
+	PAGANISM_CHAR,
+	SECULARIZATION_CHAR,
+	// MOD - END - RI - Religion Rework
 
 #ifdef _USRDLL
 	MAX_NUM_SYMBOLS

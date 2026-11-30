@@ -3979,7 +3979,7 @@
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_AFRICA</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_AFRICA</EarlyArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_MODERN_AFRICA</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
@@ -4591,7 +4591,7 @@
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_AFRICA</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_AFRICA</EarlyArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_MODERN_AFRICA</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
@@ -5812,7 +5812,7 @@
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_AFRICA</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_AFRICA</EarlyArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_MODERN_AFRICA</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>

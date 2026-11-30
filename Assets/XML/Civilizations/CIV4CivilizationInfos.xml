@@ -1915,7 +1915,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_IMPROVED_BOMBER</UnitClassType>
-					<UnitType>UNIT_IMPROVED_BOMBER_RUSSIA</UnitType>
+					<UnitType>UNIT_IMPROVED_BOMBER_EAST_BLOC</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_JETBOMBER_TACTICAL</UnitClassType>
@@ -2501,7 +2501,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_IMPROVED_BOMBER</UnitClassType>
-					<UnitType>UNIT_IMPROVED_BOMBER_RUSSIA</UnitType>
+					<UnitType>UNIT_IMPROVED_BOMBER_EAST_BLOC</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_JETBOMBER_TACTICAL</UnitClassType>

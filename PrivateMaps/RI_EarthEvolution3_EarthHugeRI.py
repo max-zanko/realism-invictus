@@ -103538,7 +103538,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR_NATIVE_SOUTH, UnitOwner=46, (Agueybana)
+		UnitType=UNIT_WARRIOR, UnitOwner=46, (Agueybana)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -108114,7 +108114,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginUnit
-		UnitType=UNIT_WARRIOR_NATIVE_SOUTH, UnitOwner=46, (Agueybana)
+		UnitType=UNIT_WARRIOR, UnitOwner=46, (Agueybana)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -112280,7 +112280,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR_NATIVE_SOUTH, UnitOwner=46, (Agueybana)
+		UnitType=UNIT_WARRIOR, UnitOwner=46, (Agueybana)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -113462,7 +113462,7 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR_NATIVE_SOUTH, UnitOwner=45, (Lautaro)
+		UnitType=UNIT_WARRIOR, UnitOwner=45, (Lautaro)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT3

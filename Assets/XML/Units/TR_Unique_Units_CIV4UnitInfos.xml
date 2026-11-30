@@ -9699,7 +9699,7 @@
 			<Strategy>TXT_KEY_UNIT_KNIGHT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
-			<bUniqueUnit>0</bUniqueUnit>
+			<bUniqueUnit>1</bUniqueUnit>
 			<bFood>0</bFood>
 			<bNoBadGoodies>0</bNoBadGoodies>
 			<bOnlyDefensive>0</bOnlyDefensive>
@@ -14448,7 +14448,7 @@
 			<Strategy>TXT_KEY_UNIT_MALI_GRIOT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
-			<bUniqueUnit>0</bUniqueUnit>
+			<bUniqueUnit>1</bUniqueUnit>
 			<bFood>0</bFood>
 			<bNoBadGoodies>0</bNoBadGoodies>
 			<bOnlyDefensive>0</bOnlyDefensive>

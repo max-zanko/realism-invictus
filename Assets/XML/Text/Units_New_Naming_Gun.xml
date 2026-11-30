@@ -4060,15 +4060,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_IRREGULARS_NATIVE_NORTH</Tag>
-		<English>Irregulars (Tribal Brave)</English>
-		<German>
-			<Text>Stammesheld</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_IRREGULARS_IROQUOIS</Tag>
 		<English>Irregulars (Seneca Brave)</English>
 		<German>
@@ -4269,15 +4260,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_CONSCRIPT_NATIVE_NORTH</Tag>
-		<English>Conscript (Tribal Warband)</English>
-		<German>
-			<Text>Stammeskriegsbandit</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_CONSCRIPT_IROQUOIS</Tag>
 		<English>Conscript (Tuscarora Warband)</English>
 		<German>
@@ -4365,15 +4347,6 @@
 		<English>Paramilitary (Tribal)</English>
 		<German>
 			<Text>Stammespartisan</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_PARAMILITARY_NATIVE_SOUTH</Tag>
-		<English>Paramilitary (Native)</English>
-		<German>
-			<Text>Indianischer Revulotion&#228;r</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

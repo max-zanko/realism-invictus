@@ -838,6 +838,12 @@ void CyEnumsPythonInterface()
 		// MOD - START - RI - Epidemic Billboard Severity
 		.value("EPIDEMIC_YELLOW_CHAR", EPIDEMIC_YELLOW_CHAR)
 		// MOD - END - RI - Epidemic Billboard Severity
+		// MOD - START - RI - Religion Rework
+		.value("DEVOTION_CHAR", DEVOTION_CHAR)
+		.value("ZEAL_CHAR", ZEAL_CHAR)
+		.value("PAGANISM_CHAR", PAGANISM_CHAR)
+		.value("SECULARIZATION_CHAR", SECULARIZATION_CHAR)
+		// MOD - END - RI - Religion Rework
 		.value("MAX_NUM_SYMBOLS", MAX_NUM_SYMBOLS)
 		;
 

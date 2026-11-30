@@ -107393,7 +107393,7 @@ BeginPlot
 	PlotType=2
 	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 	BeginUnit
-		UnitType=UNIT_WARRIOR_NATIVE_SOUTH, UnitOwner=77, (Barbarian)
+		UnitType=UNIT_WARRIOR_BARBARIAN, UnitOwner=77, (Barbarian)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -111458,7 +111458,7 @@ BeginPlot
 	PlotType=1
 	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 	BeginUnit
-		UnitType=UNIT_WARRIOR_NATIVE_SOUTH, UnitOwner=77, (Barbarian)
+		UnitType=UNIT_WARRIOR_BARBARIAN, UnitOwner=77, (Barbarian)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -115036,7 +115036,7 @@ BeginPlot
 	PlotType=2
 	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 	BeginUnit
-		UnitType=UNIT_WARRIOR_NATIVE_SOUTH, UnitOwner=77, (Barbarian)
+		UnitType=UNIT_WARRIOR_BARBARIAN, UnitOwner=77, (Barbarian)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -116058,7 +116058,7 @@ BeginPlot
 	PlotType=2
 	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 	BeginUnit
-		UnitType=UNIT_WARRIOR_NATIVE_SOUTH, UnitOwner=77, (Barbarian)
+		UnitType=UNIT_WARRIOR_BARBARIAN, UnitOwner=77, (Barbarian)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT3

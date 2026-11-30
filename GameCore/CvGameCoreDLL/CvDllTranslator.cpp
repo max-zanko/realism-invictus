@@ -1,6 +1,5 @@
 #include "CvGameCoreDLL.h"
 #include "CvDllTranslator.h"
-#include "SelfMod.h" // MOD - RI - Religion Rework: readActiveThemeFontIndex
 
 void CvDllTranslator::initializeTags(CvWString& szTagStartIcon, CvWString& szTagStartOur, CvWString& szTagStartCT, CvWString& szTagStartColor, CvWString& szTagStartLink, CvWString& szTagEndLink, CvWString& szEndLinkReplacement, std::map<std::wstring, CvWString>& aIconMap, std::map<std::wstring, CvWString>& aColorMap)
 {
@@ -48,16 +47,10 @@ void CvDllTranslator::initializeTags(CvWString& szTagStartIcon, CvWString& szTag
 	aIconMap[L"[ICON_SEPARATISM_YELLOW]"] = std::wstring(1, (wchar)gDLL->getSymbolID(SEPARATISM_YELLOW_CHAR));
 	aIconMap[L"[ICON_SEPARATISM_ORANGE]"] = std::wstring(1, (wchar)gDLL->getSymbolID(SEPARATISM_ORANGE_CHAR));
 	// MOD - START - RI - Religion Rework
-	// Inline images rather than gamefont glyphs (same art as INTERFACE_TECH_RELIGION_* in CIV4ArtDefines_Interface.xml),
-	// sized to the UI font: an <img> keeps its pixel size while text scales. The font only changes on restart.
-	{
-		static int const aiIconSize[4] = { 16, 20, 24, 28 }; // Small, Normal, Large, Extra Large: about gamefont glyph height (body pt + 2)
-		int iFont = readActiveThemeFontIndex();
-		int iSize = aiIconSize[(iFont >= 0 && iFont < 4) ? iFont : 1];
-		aIconMap[L"[ICON_ZEAL]"] = CvWString::format(L"<img=Art/Interface/Buttons/Religions/zeal.dds size=%d />", iSize);
-		aIconMap[L"[ICON_DEVOTION]"] = CvWString::format(L"<img=Art/Interface/Buttons/Religions/devotion.dds size=%d />", iSize);
-		aIconMap[L"[ICON_SECULARIZATION]"] = CvWString::format(L"<img=Art/Interface/Buttons/Religions/secularism.dds size=%d />", iSize);
-	}
+	// Gamefont glyphs, so they share the line metrics of the other inline symbols ([ICON_RELIGION] etc.).
+	aIconMap[L"[ICON_ZEAL]"] = std::wstring(1, (wchar)gDLL->getSymbolID(ZEAL_CHAR));
+	aIconMap[L"[ICON_DEVOTION]"] = std::wstring(1, (wchar)gDLL->getSymbolID(DEVOTION_CHAR));
+	aIconMap[L"[ICON_SECULARIZATION]"] = std::wstring(1, (wchar)gDLL->getSymbolID(SECULARIZATION_CHAR));
 	// MOD - END - RI - Religion Rework
 	// MOD - START - RI - Tech Transfer Help
 	// Same glyph as the scoreboard's tech transfer column (CvMainInterface.py: HAPPY_CHAR - 3)

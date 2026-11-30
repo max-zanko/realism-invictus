@@ -12162,6 +12162,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Salt_pit/saltpit.nif</Attribute>
+			<Scale>0.7</Scale>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_HORSE_BREEDER">
 			<Attribute Class="Improvement">IMPROVEMENT_QUARRY_SALT</Attribute>

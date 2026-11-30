@@ -206,7 +206,7 @@
 			<Description>Ballista Arrow</Description>
 			<fScale>1.0</fScale>
 			<fUpdateRate>1.0</fUpdateRate>
-			<Path>Art/Units/Unique/Roman/Ballista/ballista_arrow.nif</Path>
+			<Path>Art/Units/Unique/Roman/NU_Rome_Ballista/ballista_arrow.nif</Path>
 			<bIsProjectile>1</bIsProjectile>
 			<fSpeed>500.0</fSpeed>
 			<fArcValue>0.0</fArcValue>
@@ -326,7 +326,7 @@
 			<Description>Naphtha Pot</Description>
 			<fScale>1.0</fScale>
 			<fUpdateRate>1.0</fUpdateRate>
-			<Path>Art/Units/Unique/Mongol/Naffatun/GrenadierGrenade.kfm</Path>
+			<Path>Art/Units/Unique/mongol/NU_Mongol_Naffatun/GrenadierGrenade.kfm</Path>
 			<bIsProjectile>1</bIsProjectile>
 			<fSpeed>350.0</fSpeed>
 			<fArcValue>4.0</fArcValue>
@@ -336,7 +336,7 @@
 			<Description>Hornet-filled Pot</Description>
 			<fScale>1.0</fScale>
 			<fUpdateRate>1.0</fUpdateRate>
-			<Path>Art/Units/Unique/Maya/Hornet thrower/GrenadierGrenade.kfm</Path>
+			<Path>Art/Units/Unique/Maya/NU_Maya_Hornet_Throwers/GrenadierGrenade.kfm</Path>
 			<bIsProjectile>1</bIsProjectile>
 			<fSpeed>350.0</fSpeed>
 			<fArcValue>4.0</fArcValue>
@@ -356,7 +356,7 @@
 			<Description>Mysore Rocket fire</Description>
 			<fScale>1.0</fScale>
 			<fUpdateRate>1.0</fUpdateRate>
-			<Path>Art/Units/Unique/Dravidia/Mysore Rocket/Hwacha_Rocket.kfm</Path>
+			<Path>Art/Units/Unique/Dravidia/NU_Dravidia_Rocket/Hwacha_Rocket.kfm</Path>
 			<bIsProjectile>1</bIsProjectile>
 			<fSpeed>350.0</fSpeed>
 			<fArcValue>1.0</fArcValue>

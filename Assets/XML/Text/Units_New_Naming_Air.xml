@@ -1203,15 +1203,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_JET_FIGHTER_MIG21</Tag>
-		<English>Supersonic Fighter (MiG-21 Fishbed)</English>
-		<German>
-			<Text>Mikojan-Gurewitsch MiG-21</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_JET_FIGHTER_HUNGARY</Tag>
 		<English>Supersonic Fighter (Aero S-106)</English>
 		<German>
@@ -2595,6 +2586,15 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_BOMBER_RUSSIA</Tag>
+		<English>Strategic Jet Bomber (Tu-16K)</English>
+		<German>
+			<Text>Tu-16 Badger</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_IMPROVED_BOMBER_EAST_BLOC</Tag>
 		<English>Strategic Jet Bomber (Tu-16 Badger)</English>
 		<German>
 			<Text>Tu-16 Badger</Text>
@@ -3330,15 +3330,6 @@
 		<English>Attack Aircraft</English>
 		<German>
 			<Text>Erdkampfflugzeug</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_CLOSE_AIR_SUPPORT_EAST_BLOC</Tag>
-		<English>Attack Aircraft (Su-25 Frogfoot)</English>
-		<German>
-			<Text>Suchoi Su-25 Frogfoot</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

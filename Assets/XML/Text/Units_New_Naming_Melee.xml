@@ -200,15 +200,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_WARRIOR_NATIVE_SOUTH</Tag>
-		<English>Warrior (Native)</English>
-		<German>
-			<Text>Indigener Krieger</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_MAYA_WARRIOR</Tag>
 		<English>Warrior (Mayapan)</English>
 		<German>
@@ -967,24 +958,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_SPEARMAN_NATIVE_NORTH</Tag>
-		<English>Spearman (Tribal)</English>
-		<German>
-			<Text>Stammesspeerk&#228;mpfer</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_SPEARMAN_NATIVE_SOUTH</Tag>
-		<English>Spearman (Native)</English>
-		<German>
-			<Text>Indigener Speerk&#228;mpfer</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_SPEARMAN_NUBIA</Tag>
 		<English>Spearman (Kushite)</English>
 		<German>
@@ -1436,15 +1409,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_PIKEMAN_NATIVE_SOUTH</Tag>
-		<English>Heavy Spearman (Native)</English>
-		<German>
-			<Text>Indigener gepanzerter Speerk&#228;mpfer</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_PIKEMAN_NUBIA</Tag>
 		<English>Heavy Spearman (Makurian)</English>
 		<German>
@@ -1828,15 +1792,6 @@
 		<English>Warband (Tribal Champion)</English>
 		<German>
 			<Text>Stammes-Champion</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_HYAPIST_NATIVE_SOUTH</Tag>
-		<English>Warband (Native Champion)</English>
-		<German>
-			<Text>Indigener Champion</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2261,15 +2216,6 @@
 		<English>Axeman (Brave)</English>
 		<German>
 			<Text>Tomahawk-K&#228;mpfer</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_AXEMAN_NATIVE_SOUTH</Tag>
-		<English>Axeman (Native)</English>
-		<German>
-			<Text>Indigener Axtk&#228;mpfer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2757,24 +2703,6 @@
 		<English>Man-at-Arms (Mughal)</English>
 		<German>
 			<Text>Mughalischer Lakai</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_MACEMAN_NATIVE_NORTH</Tag>
-		<English>Man-at-Arms (Tribal Landkeeper)</English>
-		<German>
-			<Text>Stammes-Landw&#228;chter</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_MACEMAN_NATIVE_SOUTH</Tag>
-		<English>Man-at-Arms (Native)</English>
-		<German>
-			<Text>Indigener Lakai</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

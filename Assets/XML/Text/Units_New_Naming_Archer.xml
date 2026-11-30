@@ -906,15 +906,6 @@
     </German>
   </TEXT>
   <TEXT>
-    <Tag>TXT_KEY_UNIT_LONGBOWMAN_NATIVE_SOUTH</Tag>
-    <English>Longbowman (Native)</English>
-    <German>
-      <Text>Indigener Langbogensch&#252;tze</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </German>
-  </TEXT>
-  <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_NATIVE_NORTH</Tag>
     <English>Longbowman (Tribal)</English>
     <German>
