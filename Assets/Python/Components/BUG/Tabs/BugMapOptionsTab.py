@@ -44,15 +44,17 @@ class BugMapOptionsTab(BugOptionsTab.BugOptionsTab):
 		leftL, leftR = self.addTwoColumnLayout(screen, left, "MinimapCols")
 		self.addTextDropdown(screen, leftL, leftR, "MainInterface__MinimapWaterMode")
 
-		self.addLabel(screen, right, "Misc", "Misc:")
-		self.addCheckbox(screen, right, "MainInterface__FieldOfView")
-		self.addCheckbox(screen, right, "MainInterface__FieldOfView_Remember", True)
-		self.addCheckbox(screen, right, "EventSigns__Enabled")
-		#self.addCheckbox(screen, right, "Actions__IgnoreHarmlessBarbarians")
+		self.addLabel(screen, left, "Misc", "Misc:")
+		self.addCheckbox(screen, left, "MainInterface__FieldOfView")
+		self.addCheckbox(screen, left, "MainInterface__FieldOfView_Remember", True)
+		self.addCheckbox(screen, left, "EventSigns__Enabled")
+		#self.addCheckbox(screen, left, "Actions__IgnoreHarmlessBarbarians")
 
 		# MOD - START - RI - advc.004m - Start with resource icons
-		self.addCheckbox(screen, right, "MainInterface__StartWithResourceIcons")
+		self.addCheckbox(screen, left, "MainInterface__StartWithResourceIcons")
 		# MOD - END - RI - advc.004m - Start with resource icons
+
+		self.addLabel(screen, right, "Units", "Units:")
 
 		# MOD - START - RI - Promotion Glow
 		self.addCheckbox(screen, right, "MainInterface__PromotionGlowSelectedOnly")

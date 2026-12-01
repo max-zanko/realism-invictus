@@ -1266,7 +1266,7 @@
 	<Define>
 		<DefineName>FLAG_STACK_COUNT_PLATE_Y</DefineName>
 		<!-- Vertical shift of the plate relative to the digits, to centre them on it (negative = plate lower). Read once. -->
-		<fDefineFloatVal>-3.0</fDefineFloatVal>
+		<fDefineFloatVal>-4.0</fDefineFloatVal>
 	</Define>
 	<Define>
 		<DefineName>FLAG_STACK_COUNT_BORDER</DefineName>

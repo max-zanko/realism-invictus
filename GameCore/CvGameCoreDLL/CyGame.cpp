@@ -1552,11 +1552,6 @@ void CyGame::setUIFlagMode(bool bUI)
 // False by CvWBDesc.write()/read() once the dialog has committed.
 void CyGame::setInSaveLoadScreen(bool bInSaveLoad)
 {
-	// MOD - START - RI - TEMP WASDGate
-	char szWASDMsg[128];
-	sprintf(szWASDMsg, "setInSaveLoadScreen(%d), was %d", (int)bInSaveLoad, (int)smc::g_bInSaveLoad);
-	gDLL->logMsg("WASDGate.log", szWASDMsg);
-	// MOD - END - RI - TEMP WASDGate
 	smc::g_bInSaveLoad = bInSaveLoad;
 }
 // MOD - END - RI - WASD Scroll

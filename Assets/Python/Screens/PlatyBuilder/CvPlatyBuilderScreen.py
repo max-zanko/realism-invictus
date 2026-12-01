@@ -1830,6 +1830,10 @@ class CvWorldBuilderScreen:
 		global bPython
 		global bHideInactive
 
+		# RI - WASD Scroll: the EXE opens the native file dialog for these; suppress WASD so letters type into it
+		if inputClass.getNotifyCode() == NotifyCode.NOTIFY_CLICKED and inputClass.getFunctionName() in ("WorldBuilderSaveButton", "WorldBuilderLoadButton"):
+			CyGame().setInSaveLoadScreen(True)
+
 		if inputClass.getFunctionName() == "WorldBuilderEraseAll":
 			for i in xrange(CyMap().numPlots()):
 				self.m_pCurrentPlot = CyMap().plotByIndex(i)

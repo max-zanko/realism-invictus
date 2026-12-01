@@ -2117,12 +2117,12 @@ enum SmcFlagCountColor
 	FLAGCOUNT_COLOR_OFF,
 	NUM_FLAGCOUNT_COLORS
 };
-static float g_fFlagCountX = 1.0f;
-static float g_fFlagCountY = 89.0f;
-static float g_fFlagCountScale = 0.7f;
+static float g_fFlagCountX = 0.0f;
+static float g_fFlagCountY = 106.0f;
+static float g_fFlagCountScale = 1.2f;
 static int g_iFlagCountNumberColor = FLAGCOUNT_COLOR_SECONDARY;
 static int g_iFlagCountBackgroundColor = FLAGCOUNT_COLOR_PRIMARY;
-static int g_iFlagCountUnderlayColor = FLAGCOUNT_COLOR_SECONDARY;
+static int g_iFlagCountUnderlayColor = FLAGCOUNT_COLOR_BLACK;
 static int g_iFlagCountOptionsGen = 0;
 
 // The colour a part is drawn in; false = that part is off.
@@ -4531,18 +4531,18 @@ void Civ4BeyondSwordMods::refreshPlotHelp()
 	// MOD - START - RI - Flag stack count
 	{
 		bool const bEnabled = getBugOptionBOOL("MainInterface__FlagStackCount", true);
-		float const fX = parseFlagCountFloat(getBugOptionSTRING("MainInterface__FlagStackCountX", "1.0").c_str(),
-				1.0f, -200.0f, 200.0f);
-		float const fY = parseFlagCountFloat(getBugOptionSTRING("MainInterface__FlagStackCountY", "89.0").c_str(),
-				89.0f, -200.0f, 200.0f);
-		float const fScale = parseFlagCountFloat(getBugOptionSTRING("MainInterface__FlagStackCountScale", "0.7").c_str(),
-				0.7f, 0.1f, 3.0f);
+		float const fX = parseFlagCountFloat(getBugOptionSTRING("MainInterface__FlagStackCountX", "0.0").c_str(),
+				0.0f, -200.0f, 200.0f);
+		float const fY = parseFlagCountFloat(getBugOptionSTRING("MainInterface__FlagStackCountY", "106.0").c_str(),
+				106.0f, -200.0f, 200.0f);
+		float const fScale = parseFlagCountFloat(getBugOptionSTRING("MainInterface__FlagStackCountScale", "1.2").c_str(),
+				1.2f, 0.1f, 3.0f);
 		int const iNumber = parseFlagCountColor(getBugOptionINT("MainInterface__FlagStackCountNumberColor",
 				FLAGCOUNT_COLOR_SECONDARY), FLAGCOUNT_COLOR_SECONDARY);
 		int const iBackground = parseFlagCountColor(getBugOptionINT("MainInterface__FlagStackCountBackgroundColor",
 				FLAGCOUNT_COLOR_PRIMARY), FLAGCOUNT_COLOR_PRIMARY);
 		int const iUnderlay = parseFlagCountColor(getBugOptionINT("MainInterface__FlagStackCountUnderlayColor",
-				FLAGCOUNT_COLOR_SECONDARY), FLAGCOUNT_COLOR_SECONDARY);
+				FLAGCOUNT_COLOR_BLACK), FLAGCOUNT_COLOR_BLACK);
 		if (bEnabled != g_bFlagStackCountEnabled || fX != g_fFlagCountX || fY != g_fFlagCountY
 				|| fScale != g_fFlagCountScale || iNumber != g_iFlagCountNumberColor
 				|| iBackground != g_iFlagCountBackgroundColor || iUnderlay != g_iFlagCountUnderlayColor)
@@ -8503,23 +8503,9 @@ static LRESULT CALLBACK WASDWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM l
 	{
 		if (msg == WM_KEYDOWN && wParam == VK_ESCAPE)
 		{
-			if (smc::g_bInSaveLoad) gDLL->logMsg("WASDGate.log", "Esc -> clear"); // MOD - RI - TEMP WASDGate
 			smc::g_bInSaveLoad = false;	// Esc closes the save/load screen
 		}
 		int arrowVK = wasdToArrowVK((int)wParam);
-		// MOD - START - RI - TEMP WASDGate
-		if (msg == WM_KEYDOWN && arrowVK != 0 && gDLL != NULL)
-		{
-			CvDLLInterfaceIFaceBase* pWASDUI = gDLL->getInterfaceIFace();
-			char szWASDMsg[160];
-			sprintf(szWASDMsg, "WndProc key %c: inSaveLoad %d, focused %d, popupUp %d, enabled %d, modifier %d",
-					(char)wParam, (int)smc::g_bInSaveLoad,
-					(pWASDUI != NULL) ? (int)pWASDUI->isFocused() : -1,
-					(pWASDUI != NULL) ? (int)pWASDUI->isPopupUp() : -1,
-					(int)g_bWASDScrollEnabled, (int)anyModifierDown());
-			gDLL->logMsg("WASDGate.log", szWASDMsg);
-		}
-		// MOD - END - RI - TEMP WASDGate
 		if (g_bWASDScrollEnabled && arrowVK != 0 && !anyModifierDown() && !uiWantsKeys())
 		{
 			LPARAM lp = (lParam & 0x0000FFFF)

@@ -204,11 +204,11 @@
 			     falls back to the default on nonsense input. The plate offsets relative to
 			     the digits stay GlobalDefines (FLAG_STACK_COUNT_PLATE_*). -->
 			<option id="FlagStackCountX" key="Flag Stack Count X"
-					type="string" default="1.0"/>
+					type="string" default="0.0"/>
 			<option id="FlagStackCountY" key="Flag Stack Count Y"
-					type="string" default="89.0"/>
+					type="string" default="106.0"/>
 			<option id="FlagStackCountScale" key="Flag Stack Count Scale"
-					type="string" default="0.7"/>
+					type="string" default="1.2"/>
 			<!-- Colour of each part: 0 primary, 1 secondary, 2 white, 3 black, 4 off.
 			     Labels come from the _LIST text keys. -->
 			<list id="FlagStackCountNumberColor" key="Flag Stack Count Number Color"
@@ -219,7 +219,7 @@
 					values="Primary|Secondary|White|Black|Off" default="0"/>
 			<list id="FlagStackCountUnderlayColor" key="Flag Stack Count Underlay Color"
 					type="int" listType="string"
-					values="Primary|Secondary|White|Black|Off" default="1"/>
+					values="Primary|Secondary|White|Black|Off" default="3"/>
 			<!-- MOD - END - RI - Flag stack count -->
 
 			<!-- MOD - START - RI - advc.004r - Report neutral resources -->
