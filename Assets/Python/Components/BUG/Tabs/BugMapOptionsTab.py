@@ -60,6 +60,14 @@ class BugMapOptionsTab(BugOptionsTab.BugOptionsTab):
 
 		# MOD - START - RI - Flag stack count
 		self.addCheckbox(screen, right, "MainInterface__FlagStackCount")
+		# Position, scale and colours; read by the DLL (SelfMod.cpp::refreshPlotHelp)
+		rightL, rightR = self.addTwoColumnLayout(screen, right, "FlagStackCountCols")
+		self.addNarrowTextEdit(screen, rightL, rightR, "MainInterface__FlagStackCountX")
+		self.addNarrowTextEdit(screen, rightL, rightR, "MainInterface__FlagStackCountY")
+		self.addNarrowTextEdit(screen, rightL, rightR, "MainInterface__FlagStackCountScale")
+		self.addTextDropdown(screen, rightL, rightR, "MainInterface__FlagStackCountNumberColor")
+		self.addTextDropdown(screen, rightL, rightR, "MainInterface__FlagStackCountBackgroundColor")
+		self.addTextDropdown(screen, rightL, rightR, "MainInterface__FlagStackCountUnderlayColor")
 		# MOD - END - RI - Flag stack count
 
 		# MOD - START - RI - advc.011b - Partial build progress in tile hover

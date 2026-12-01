@@ -365,6 +365,9 @@ public:
 	int getSeparatismEra() const;
 	void setWarFlagMode(bool bWar);
 	void setUIFlagMode(bool bUI);
+	// MOD - START - RI - WASD Scroll
+	void setInSaveLoadScreen(bool bInSaveLoad);
+	// MOD - END - RI - WASD Scroll
 protected:
 	CvGame* m_pGame;
 };

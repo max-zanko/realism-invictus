@@ -2088,15 +2088,13 @@ struct SmcFlagCount
 	SmcTextLayer kBorder;   // the same digits, on a plate one border wider all round, set just behind
 	int iShown;             // count on display; 0 = hidden
 	PlayerTypes eShownOwner; // whose colours it is drawn in
+	int iOptionsGen;        // g_iFlagCountOptionsGen it was built under; rebuilt when that moves on
 };
 typedef std::map<void*, SmcFlagCount*> SmcFlagCountMap;
 static SmcFlagCountMap g_flagCounts;
 
 static bool g_bFlagCountDefinesRead = false;
-static float g_fFlagCountX = 0.0f;
-static float g_fFlagCountY = 0.0f;
 static float g_fFlagCountZ = 0.0f;
-static float g_fFlagCountScale = 0.0f;
 static float g_fFlagCountPlateWidth = 1.0f;
 static float g_fFlagCountPlateHeight = 1.0f;
 static float g_fFlagCountPlateX = 0.0f;
@@ -2104,6 +2102,41 @@ static float g_fFlagCountPlateY = 0.0f;
 static float g_fFlagCountBorder = 0.0f;
 // BUG option MainInterface__FlagStackCount (Map tab), refreshed live in refreshPlotHelp()
 static bool g_bFlagStackCountEnabled = true;
+/*	BUG options MainInterface__FlagStackCountX/Y/Scale/NumberColor/BackgroundColor/UnderlayColor
+	(Map tab), refreshed live in refreshPlotHelp(). X/Y place the text node, so the plates (offset
+	from the digits by the FLAG_STACK_COUNT_PLATE_* defines) move with it; the scale is the node's.
+	Initial values are the option defaults. When any of them changes, refreshPlotHelp() bumps
+	g_iFlagCountOptionsGen, so every readout is torn down and rebuilt at its flag's next update,
+	and marks all plot flags dirty so that update comes at once. */
+enum SmcFlagCountColor
+{
+	FLAGCOUNT_COLOR_PRIMARY,
+	FLAGCOUNT_COLOR_SECONDARY,
+	FLAGCOUNT_COLOR_WHITE,
+	FLAGCOUNT_COLOR_BLACK,
+	FLAGCOUNT_COLOR_OFF,
+	NUM_FLAGCOUNT_COLORS
+};
+static float g_fFlagCountX = 1.0f;
+static float g_fFlagCountY = 89.0f;
+static float g_fFlagCountScale = 0.7f;
+static int g_iFlagCountNumberColor = FLAGCOUNT_COLOR_SECONDARY;
+static int g_iFlagCountBackgroundColor = FLAGCOUNT_COLOR_PRIMARY;
+static int g_iFlagCountUnderlayColor = FLAGCOUNT_COLOR_SECONDARY;
+static int g_iFlagCountOptionsGen = 0;
+
+// The colour a part is drawn in; false = that part is off.
+static bool smcFlagCountColor(int iChoice, NiColorA const& kPrimary, NiColorA const& kSecondary, NiColorA& kOut)
+{
+	switch (iChoice)
+	{
+	case FLAGCOUNT_COLOR_PRIMARY:   kOut = kPrimary; return true;
+	case FLAGCOUNT_COLOR_SECONDARY: kOut = kSecondary; return true;
+	case FLAGCOUNT_COLOR_WHITE:     kOut = NiColorA(1.0f, 1.0f, 1.0f, 1.0f); return true;
+	case FLAGCOUNT_COLOR_BLACK:     kOut = NiColorA(0.0f, 0.0f, 0.0f, 1.0f); return true;
+	}
+	return false;
+}
 
 static void niAddRef(byte* p)
 {
@@ -2288,10 +2321,13 @@ static bool smcTextLayerCreate(SmcTextLayer& kLayer, DWORD uiFont, byte* pParent
 	return true;
 }
 
-static void smcTextLayerSet(SmcTextLayer& kLayer, wchar_t const* szText, NiColorA const& kPlate)
+/*	pPlate NULL = no plate: the engine plate is never built for this text object (T[2] stays 0),
+	so the reshape skips it too. Turning a plate on later goes through a rebuild of the entry. */
+static void smcTextLayerSet(SmcTextLayer& kLayer, wchar_t const* szText, NiColorA const* pPlate)
 {
 	smcTextSetString(kLayer.aText, szText);
-	reinterpret_cast<SmcTextPlateFn>(g_pfnFlagCountPlate)(kLayer.aText, kPlate.r, kPlate.g, kPlate.b, 1.0f);
+	if (pPlate != NULL)
+		reinterpret_cast<SmcTextPlateFn>(g_pfnFlagCountPlate)(kLayer.aText, pPlate->r, pPlate->g, pPlate->b, 1.0f);
 }
 
 static void smcTextLayerShow(SmcTextLayer& kLayer, float fScale)
@@ -2338,7 +2374,9 @@ static void __stdcall smcFlagStackCount(byte* pFlag, int iCount, CvUnit* const* 
 	byte* const pParent = reinterpret_cast<SmcFindNodeFn>(g_pfnFlagCountFindNode)(pRoot, "UpgradeMedallion01");
 	if (pParent == NULL)
 		return;
-	if (pEntry != NULL && pEntry->pParent != pParent) // medallion NIF rebuilt
+	// Medallion NIF rebuilt, or the readout options changed (position, scale and the plates
+	// are set up once per entry, so a fresh build is the simple way to apply them)
+	if (pEntry != NULL && (pEntry->pParent != pParent || pEntry->iOptionsGen != g_iFlagCountOptionsGen))
 	{
 		smcFlagCountRelease(pEntry);
 		g_flagCounts.erase(it);
@@ -2349,10 +2387,7 @@ static void __stdcall smcFlagStackCount(byte* pFlag, int iCount, CvUnit* const* 
 		if (!g_bFlagCountDefinesRead)
 		{
 			g_bFlagCountDefinesRead = true;
-			g_fFlagCountX = GC.getDefineFLOAT("FLAG_STACK_COUNT_X");
-			g_fFlagCountY = GC.getDefineFLOAT("FLAG_STACK_COUNT_Y");
 			g_fFlagCountZ = GC.getDefineFLOAT("FLAG_STACK_COUNT_Z");
-			g_fFlagCountScale = GC.getDefineFLOAT("FLAG_STACK_COUNT_SCALE");
 			g_fFlagCountPlateWidth = GC.getDefineFLOAT("FLAG_STACK_COUNT_PLATE_WIDTH");
 			g_fFlagCountPlateHeight = GC.getDefineFLOAT("FLAG_STACK_COUNT_PLATE_HEIGHT");
 			g_fFlagCountPlateX = GC.getDefineFLOAT("FLAG_STACK_COUNT_PLATE_X");
@@ -2364,6 +2399,7 @@ static void __stdcall smcFlagStackCount(byte* pFlag, int iCount, CvUnit* const* 
 		pEntry = new SmcFlagCount;
 		memset(pEntry, 0, sizeof(SmcFlagCount));
 		pEntry->eShownOwner = NO_PLAYER;
+		pEntry->iOptionsGen = g_iFlagCountOptionsGen;
 		pEntry->pParent = pParent;
 		niAddRef(pParent);
 		// Toward the camera is +z: the engine puts each plate 1 behind its text. Both layers sit
@@ -2385,18 +2421,26 @@ static void __stdcall smcFlagStackCount(byte* pFlag, int iCount, CvUnit* const* 
 		CvPlayerColorInfo& kPlayerColor = GC.getPlayerColorInfo(GET_PLAYER(eOwner).getPlayerColor());
 		NiColorA const& kPrimary = GC.getColorInfo((ColorTypes)kPlayerColor.getColorTypePrimary()).getColor();
 		NiColorA const& kSecondary = GC.getColorInfo((ColorTypes)kPlayerColor.getColorTypeSecondary()).getColor();
-		CvWString const szCount = CvWString::format(SETCOLR L"%d" ENDCOLR, (int)(kSecondary.r * 255.0f),
-				(int)(kSecondary.g * 255.0f), (int)(kSecondary.b * 255.0f), 255, iCount);
-		smcTextLayerSet(pEntry->kMain, szCount.GetCString(), kPrimary);
-		// Border: the same text, so the engine plate has the same base size, grown by the border
-		// width on each side and coloured like the digits.
+		// Each part's colour from its option; an Off number gets alpha 0 in the markup (both
+		// layers carry the digits), an Off background or underlay gets no plate.
+		NiColorA kNumber(0.0f, 0.0f, 0.0f, 0.0f);
+		NiColorA kBackground(0.0f, 0.0f, 0.0f, 0.0f);
+		NiColorA kUnderlay(0.0f, 0.0f, 0.0f, 0.0f);
+		bool const bNumber = smcFlagCountColor(g_iFlagCountNumberColor, kPrimary, kSecondary, kNumber);
+		bool const bBackground = smcFlagCountColor(g_iFlagCountBackgroundColor, kPrimary, kSecondary, kBackground);
+		bool const bUnderlay = smcFlagCountColor(g_iFlagCountUnderlayColor, kPrimary, kSecondary, kUnderlay);
+		CvWString const szCount = CvWString::format(SETCOLR L"%d" ENDCOLR, (int)(kNumber.r * 255.0f),
+				(int)(kNumber.g * 255.0f), (int)(kNumber.b * 255.0f), bNumber ? 255 : 0, iCount);
+		smcTextLayerSet(pEntry->kMain, szCount.GetCString(), bBackground ? &kBackground : NULL);
+		// Underlay: the same text, so the engine plate has the same base size, grown by the border
+		// width on each side. Its extents come from the main layer's text mesh, not its plate.
 		float fHalfWidth = 0.0f;
 		float fLineHeight = 0.0f;
-		bool const bBorder = (g_fFlagCountBorder > 0.0f
+		bool const bBorder = (bUnderlay && g_fFlagCountBorder > 0.0f
 				&& smcTextPlateExtents(pEntry->kMain.aText, fHalfWidth, fLineHeight));
 		if (bBorder)
 		{
-			smcTextLayerSet(pEntry->kBorder, szCount.GetCString(), kSecondary);
+			smcTextLayerSet(pEntry->kBorder, szCount.GetCString(), &kUnderlay);
 			float const fHalfHeight = 0.5f * fLineHeight;
 			smcTextLayerReshape(pEntry->kBorder,
 					(g_fFlagCountPlateWidth * fHalfWidth + g_fFlagCountBorder) / fHalfWidth,
@@ -4422,6 +4466,27 @@ static int parsePlotHelpInt(const char* s, int iEngineDefault)
 	return iVal;
 }
 
+// MOD - START - RI - Flag stack count
+// A float typed into a BUG text edit: nonsense (or a half-typed "-") gives the default.
+static float parseFlagCountFloat(const char* s, float fDefault, float fMin, float fMax)
+{
+	char* pEnd = NULL;
+	double const d = strtod(s, &pEnd);
+	if (pEnd == s)
+		return fDefault;
+	while (*pEnd == ' ' || *pEnd == '\t')
+		pEnd++;
+	if (*pEnd != '\0' || d != d) // trailing junk, NaN
+		return fDefault;
+	return (float)std::max((double)fMin, std::min((double)fMax, d));
+}
+
+static int parseFlagCountColor(int iChoice, int iDefault)
+{
+	return (iChoice >= 0 && iChoice < NUM_FLAGCOUNT_COLORS) ? iChoice : iDefault;
+}
+// MOD - END - RI - Flag stack count
+
 
 /*	Master on/off for WASD camera scroll (BUG option MainInterface__WASDScroll).
 	Refreshed in refreshPlotHelp() so the toggle applies live. When false the
@@ -4464,8 +4529,39 @@ void Civ4BeyondSwordMods::refreshPlotHelp()
 		setUIFlagKey(), so flipping the checkbox applies without a restart. */
 	g_bWASDScrollEnabled = getBugOptionBOOL("MainInterface__WASDScroll", true);
 	// MOD - START - RI - Flag stack count
-	// Off hides each flag's number at that flag's next medallion update (stack change or selection).
-	g_bFlagStackCountEnabled = getBugOptionBOOL("MainInterface__FlagStackCount", true);
+	{
+		bool const bEnabled = getBugOptionBOOL("MainInterface__FlagStackCount", true);
+		float const fX = parseFlagCountFloat(getBugOptionSTRING("MainInterface__FlagStackCountX", "1.0").c_str(),
+				1.0f, -200.0f, 200.0f);
+		float const fY = parseFlagCountFloat(getBugOptionSTRING("MainInterface__FlagStackCountY", "89.0").c_str(),
+				89.0f, -200.0f, 200.0f);
+		float const fScale = parseFlagCountFloat(getBugOptionSTRING("MainInterface__FlagStackCountScale", "0.7").c_str(),
+				0.7f, 0.1f, 3.0f);
+		int const iNumber = parseFlagCountColor(getBugOptionINT("MainInterface__FlagStackCountNumberColor",
+				FLAGCOUNT_COLOR_SECONDARY), FLAGCOUNT_COLOR_SECONDARY);
+		int const iBackground = parseFlagCountColor(getBugOptionINT("MainInterface__FlagStackCountBackgroundColor",
+				FLAGCOUNT_COLOR_PRIMARY), FLAGCOUNT_COLOR_PRIMARY);
+		int const iUnderlay = parseFlagCountColor(getBugOptionINT("MainInterface__FlagStackCountUnderlayColor",
+				FLAGCOUNT_COLOR_SECONDARY), FLAGCOUNT_COLOR_SECONDARY);
+		if (bEnabled != g_bFlagStackCountEnabled || fX != g_fFlagCountX || fY != g_fFlagCountY
+				|| fScale != g_fFlagCountScale || iNumber != g_iFlagCountNumberColor
+				|| iBackground != g_iFlagCountBackgroundColor || iUnderlay != g_iFlagCountUnderlayColor)
+		{
+			g_bFlagStackCountEnabled = bEnabled;
+			g_fFlagCountX = fX;
+			g_fFlagCountY = fY;
+			g_fFlagCountScale = fScale;
+			g_iFlagCountNumberColor = iNumber;
+			g_iFlagCountBackgroundColor = iBackground;
+			g_iFlagCountUnderlayColor = iUnderlay;
+			g_iFlagCountOptionsGen++; // existing readouts are rebuilt at their flag's next update
+			/*	Redraw now: a dirty plot flag makes the EXE call CvMap::updateFlagSymbols ->
+				CvPlot::updateFlagSymbol -> updateUnitInfo, whose medallion update runs our hook.
+				Without this, a flag only picks up the change on a stack change or selection. */
+			if (GC.IsGraphicsInitialized())
+				GC.getMapINLINE().setFlagsDirty();
+		}
+	}
 	// MOD - END - RI - Flag stack count
 
 	// MOD - RI - UI scaling: per-font popup right-margin. Widened button-popups (theme
@@ -8406,8 +8502,24 @@ static LRESULT CALLBACK WASDWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM l
 	if (msg == WM_KEYDOWN || msg == WM_KEYUP)
 	{
 		if (msg == WM_KEYDOWN && wParam == VK_ESCAPE)
+		{
+			if (smc::g_bInSaveLoad) gDLL->logMsg("WASDGate.log", "Esc -> clear"); // MOD - RI - TEMP WASDGate
 			smc::g_bInSaveLoad = false;	// Esc closes the save/load screen
+		}
 		int arrowVK = wasdToArrowVK((int)wParam);
+		// MOD - START - RI - TEMP WASDGate
+		if (msg == WM_KEYDOWN && arrowVK != 0 && gDLL != NULL)
+		{
+			CvDLLInterfaceIFaceBase* pWASDUI = gDLL->getInterfaceIFace();
+			char szWASDMsg[160];
+			sprintf(szWASDMsg, "WndProc key %c: inSaveLoad %d, focused %d, popupUp %d, enabled %d, modifier %d",
+					(char)wParam, (int)smc::g_bInSaveLoad,
+					(pWASDUI != NULL) ? (int)pWASDUI->isFocused() : -1,
+					(pWASDUI != NULL) ? (int)pWASDUI->isPopupUp() : -1,
+					(int)g_bWASDScrollEnabled, (int)anyModifierDown());
+			gDLL->logMsg("WASDGate.log", szWASDMsg);
+		}
+		// MOD - END - RI - TEMP WASDGate
 		if (g_bWASDScrollEnabled && arrowVK != 0 && !anyModifierDown() && !uiWantsKeys())
 		{
 			LPARAM lp = (lParam & 0x0000FFFF)

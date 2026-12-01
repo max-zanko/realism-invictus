@@ -4766,9 +4766,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_AT_INFANTRY_RUSSIA</Tag>
-		<English>Anti-Tank Missile (9M133 Kornet)</English>
+		<English>Anti-Tank Missile (RPG-29)</English>
 		<German>
-			<Text>9M133 Kornet-Panzerj&#228;ger</Text>
+			<Text>RPG-29-Panzerj&#228;ger</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -4784,9 +4784,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_AT_INFANTRY_TRANSOXIANA</Tag>
-		<English>Anti-Tank Missile (RPG-29)</English>
+		<English>Anti-Tank Missile (RPG-26)</English>
 		<German>
-			<Text>RPG-29-Panzerj&#228;ger</Text>
+			<Text>RPG-26-Panzerj&#228;ger</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

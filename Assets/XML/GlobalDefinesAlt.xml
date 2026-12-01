@@ -1241,25 +1241,12 @@
 	</Define>
 	<!-- MOD - END - RI - Farm growth offset -->
 	<!-- MOD - START - RI - Flag stack count -->
-	<Define>
-		<DefineName>FLAG_STACK_COUNT_X</DefineName>
-		<!-- Horizontal position of the unit-count number shown on a unit flag when the stack has more than 7 units, in the medallion billboard's units (the dots span -24.5 to 25). Measured in game: the plate centre lands about 1.2 right of this point at scale 0.7 with PLATE_X -1.5, so -1.2 puts it on the centre line through the middle dot of the upper row. Read once, the first time a number is shown. -->
-		<fDefineFloatVal>1.0</fDefineFloatVal>
-	</Define>
-	<Define>
-		<DefineName>FLAG_STACK_COUNT_Y</DefineName>
-		<!-- Vertical position of the stack-count number's origin. The engine hangs the text and its plate about 16.5 x SCALE below it, so 96.5 centres them on the dot rows (82 and 88) at scale 0.7. Read once. -->
-		<fDefineFloatVal>89.0</fDefineFloatVal>
-	</Define>
+	<!-- Position (X, Y), scale and colours of the stack-count readout are BUG options
+	     (Map tab, MainInterface__FlagStackCount*). -->
 	<Define>
 		<DefineName>FLAG_STACK_COUNT_Z</DefineName>
 		<!-- Depth of the stack-count number toward the camera (the dots sit at 0 and 1.1), so it draws over them. Read once. -->
 		<fDefineFloatVal>3.5</fDefineFloatVal>
-	</Define>
-	<Define>
-		<DefineName>FLAG_STACK_COUNT_SCALE</DefineName>
-		<!-- Size of the stack-count number: a scale on the billboard gamefont (map signs use 0.7 inside a 2.5-scaled plate). Read once. -->
-		<fDefineFloatVal>0.7</fDefineFloatVal>
 	</Define>
 	<Define>
 		<DefineName>FLAG_STACK_COUNT_PLATE_WIDTH</DefineName>

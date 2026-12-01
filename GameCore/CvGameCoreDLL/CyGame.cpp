@@ -1545,3 +1545,18 @@ void CyGame::setUIFlagMode(bool bUI)
 	GC.getGameINLINE().updatePromotionGlowOption();
 	// MOD - END - RI - Promotion Glow
 }
+
+// MOD - START - RI - WASD Scroll
+// WorldBuilder file dialog gate: set True by CvPlatyBuilderScreen.handleInput
+// on the WB Save/Load buttons (EXE-handled widgets that bypass the DLL), set
+// False by CvWBDesc.write()/read() once the dialog has committed.
+void CyGame::setInSaveLoadScreen(bool bInSaveLoad)
+{
+	// MOD - START - RI - TEMP WASDGate
+	char szWASDMsg[128];
+	sprintf(szWASDMsg, "setInSaveLoadScreen(%d), was %d", (int)bInSaveLoad, (int)smc::g_bInSaveLoad);
+	gDLL->logMsg("WASDGate.log", szWASDMsg);
+	// MOD - END - RI - TEMP WASDGate
+	smc::g_bInSaveLoad = bInSaveLoad;
+}
+// MOD - END - RI - WASD Scroll

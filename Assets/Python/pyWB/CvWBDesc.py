@@ -2004,6 +2004,7 @@ class CvWBDesc:
 
 	def write(self, fileName):
 		"Save out a high-level desc of the world, and height/terrainmaps"
+		CyGame().setInSaveLoadScreen(False)	# RI: WASD-scroll gate, the WB file dialog has closed
 		fileName = os.path.normpath(fileName)
 		fileName,ext = os.path.splitext(fileName)
 		CvUtil.pyPrint( 'saveDesc:%s, curDir:%s' %(fileName,os.getcwd()) )
@@ -2235,6 +2236,7 @@ class CvWBDesc:
 
 	def read(self, fileName):
 		"Load in a high-level desc of the world, and height/terrainmaps"
+		CyGame().setInSaveLoadScreen(False)	# RI: WASD-scroll gate, the WB file dialog has closed
 		fileName = os.path.normpath(fileName)
 		fileName,ext=os.path.splitext(fileName)
 		if len(ext) == 0:

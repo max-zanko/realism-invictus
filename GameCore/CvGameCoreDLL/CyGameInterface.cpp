@@ -354,6 +354,9 @@ void CyGamePythonInterface()
 		.def("getSeparatismEra", &CyGame::getSeparatismEra, "int ()")
 		.def("setWarFlagMode", &CyGame::setWarFlagMode, "void (bool)")
 		.def("setUIFlagMode", &CyGame::setUIFlagMode, "void (bool)")
+		// MOD - START - RI - WASD Scroll
+		.def("setInSaveLoadScreen", &CyGame::setInSaveLoadScreen, "void (bool)")
+		// MOD - END - RI - WASD Scroll
 		;
 
 	python::class_<CyDeal>("CyDeal")

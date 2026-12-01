@@ -3177,6 +3177,81 @@
 		<English>When checked, a unit flag over a stack of more than 7 units shows the number of units, since the flag's dots stop at 7.</English>
 		<German>Wenn diese Option aktiviert ist, zeigt die Flagge eines Stapels mit mehr als 7 Einheiten deren Anzahl an, da die Punkte der Flagge bei 7 enden.</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__FLAGSTACKCOUNTX_TEXT</Tag>
+		<English>Stack size: horizontal position</English>
+		<German>Stapelgr&#246;&#223;e: horizontale Position</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__FLAGSTACKCOUNTX_HOVER</Tag>
+		<English>Horizontal position of the stack size readout on the unit flag. The flag's dots span about -24.5 to 25; higher moves it right. Default 1.0.</English>
+		<German>Horizontale Position der Stapelgr&#246;&#223;e auf der Einheitenflagge. Die Punkte der Flagge reichen etwa von -24,5 bis 25; h&#246;here Werte verschieben sie nach rechts. Standard 1.0.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__FLAGSTACKCOUNTY_TEXT</Tag>
+		<English>Stack size: vertical position</English>
+		<German>Stapelgr&#246;&#223;e: vertikale Position</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__FLAGSTACKCOUNTY_HOVER</Tag>
+		<English>Vertical position of the stack size readout on the unit flag; higher moves it up. The readout hangs below this point, so 89 puts it over the flag's dots. Default 89.0.</English>
+		<German>Vertikale Position der Stapelgr&#246;&#223;e auf der Einheitenflagge; h&#246;here Werte verschieben sie nach oben. Die Anzeige h&#228;ngt unter diesem Punkt, 89 legt sie &#252;ber die Punkte der Flagge. Standard 89.0.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__FLAGSTACKCOUNTSCALE_TEXT</Tag>
+		<English>Stack size: scale</English>
+		<German>Stapelgr&#246;&#223;e: Skalierung</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__FLAGSTACKCOUNTSCALE_HOVER</Tag>
+		<English>Size of the stack size readout (number and plates together). Clamped to 0.1-3.0. Default 0.7.</English>
+		<German>Gr&#246;&#223;e der Stapelanzeige (Zahl und Hintergr&#252;nde zusammen). Begrenzt auf 0.1-3.0. Standard 0.7.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__FLAGSTACKCOUNTNUMBERCOLOR_TEXT</Tag>
+		<English>Stack size: number</English>
+		<German>Stapelgr&#246;&#223;e: Zahl</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__FLAGSTACKCOUNTNUMBERCOLOR_HOVER</Tag>
+		<English>Colour of the stack size digits: the flag owner's primary or secondary colour, white, black, or off.</English>
+		<German>Farbe der Ziffern der Stapelgr&#246;&#223;e: Prim&#228;r- oder Sekund&#228;rfarbe des Flaggenbesitzers, wei&#223;, schwarz oder aus.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__FLAGSTACKCOUNTNUMBERCOLOR_LIST</Tag>
+		<English>Primary colour|Secondary colour|White|Black|Off</English>
+		<German>Prim&#228;rfarbe|Sekund&#228;rfarbe|Wei&#223;|Schwarz|Aus</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__FLAGSTACKCOUNTBACKGROUNDCOLOR_TEXT</Tag>
+		<English>Stack size: background</English>
+		<German>Stapelgr&#246;&#223;e: Hintergrund</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__FLAGSTACKCOUNTBACKGROUNDCOLOR_HOVER</Tag>
+		<English>Colour of the plate directly behind the stack size digits: the flag owner's primary or secondary colour, white, black, or off.</English>
+		<German>Farbe der Fl&#228;che direkt hinter den Ziffern der Stapelgr&#246;&#223;e: Prim&#228;r- oder Sekund&#228;rfarbe des Flaggenbesitzers, wei&#223;, schwarz oder aus.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__FLAGSTACKCOUNTBACKGROUNDCOLOR_LIST</Tag>
+		<English>Primary colour|Secondary colour|White|Black|Off</English>
+		<German>Prim&#228;rfarbe|Sekund&#228;rfarbe|Wei&#223;|Schwarz|Aus</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__FLAGSTACKCOUNTUNDERLAYCOLOR_TEXT</Tag>
+		<English>Stack size: underlay</English>
+		<German>Stapelgr&#246;&#223;e: Unterlage</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__FLAGSTACKCOUNTUNDERLAYCOLOR_HOVER</Tag>
+		<English>Colour of the larger plate behind the background, which shows as a border around it: the flag owner's primary or secondary colour, white, black, or off.</English>
+		<German>Farbe der gr&#246;&#223;eren Fl&#228;che hinter dem Hintergrund, die als Rahmen um ihn erscheint: Prim&#228;r- oder Sekund&#228;rfarbe des Flaggenbesitzers, wei&#223;, schwarz oder aus.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__FLAGSTACKCOUNTUNDERLAYCOLOR_LIST</Tag>
+		<English>Primary colour|Secondary colour|White|Black|Off</English>
+		<German>Prim&#228;rfarbe|Sekund&#228;rfarbe|Wei&#223;|Schwarz|Aus</German>
+	</TEXT>
 	<!-- MOD - END - RI - Flag stack count -->
 	<!-- ============ BUG Options Screen ============ -->
 	<TEXT>
