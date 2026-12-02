@@ -192,12 +192,6 @@
 			<bWhiteFlag>1</bWhiteFlag>
 		</CivilizationArtInfo>
 		<CivilizationArtInfo>
-			<Type>ART_DEF_CIVILIZATION_HUN</Type>
-			<Button>Art/Interface/Buttons/Civilizations/Hun.dds</Button>
-			<Path>Art/Interface/TeamColor/Hun_def.dds</Path>
-			<bWhiteFlag>1</bWhiteFlag>
-		</CivilizationArtInfo>
-		<CivilizationArtInfo>
 			<Type>ART_DEF_CIVILIZATION_INCA</Type>
 			<Button>Art/Interface/Buttons/Civilizations/inca.dds</Button>
 			<Path>Art/Interface/TeamColor/inca_def.dds</Path>

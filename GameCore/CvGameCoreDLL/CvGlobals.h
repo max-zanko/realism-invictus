@@ -618,6 +618,11 @@ public:
 	inline ArtStyleTypes getBarbarianRegionNewWorldCityArtStyle() const { return m_eBarbarianRegionNewWorldCityArtStyle; }
 	inline UnitTypes getBarbarianRegionAfricanGreatGeneral() const { return m_eBarbarianRegionAfricanGreatGeneral; }
 	inline UnitTypes getBarbarianRegionNewWorldGreatGeneral() const { return m_eBarbarianRegionNewWorldGreatGeneral; }
+	inline int getBarbarianRegionAsianUnitArtStyle() const { return m_iBarbarianRegionAsianUnitArtStyle; }
+	inline ArtStyleTypes getBarbarianRegionAsianCityArtStyle() const { return m_eBarbarianRegionAsianCityArtStyle; }
+	inline UnitTypes getBarbarianRegionAsianGreatGeneral() const { return m_eBarbarianRegionAsianGreatGeneral; }
+	// Whether civs drawn in this unit art style make the land around their start Asian (BARBARIAN_REGION_ASIAN_CIV_UNIT_ARTSTYLES)
+	bool isBarbarianRegionAsianCivUnitArtStyle(int iUnitArtStyle) const;
 	// MOD - END - RI - Barbarian Regional Art Styles
 	// MOD - END - Attribute Caching
 
@@ -1377,6 +1382,10 @@ protected:
 	ArtStyleTypes m_eBarbarianRegionNewWorldCityArtStyle;
 	UnitTypes m_eBarbarianRegionAfricanGreatGeneral;
 	UnitTypes m_eBarbarianRegionNewWorldGreatGeneral;
+	int m_iBarbarianRegionAsianUnitArtStyle;
+	ArtStyleTypes m_eBarbarianRegionAsianCityArtStyle;
+	UnitTypes m_eBarbarianRegionAsianGreatGeneral;
+	std::vector<int> m_aiBarbarianRegionAsianCivUnitArtStyles;
 	// MOD - END - RI - Barbarian Regional Art Styles
 	// MOD - END - Attribute Caching
 

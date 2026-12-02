@@ -164,15 +164,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_CHARIOT_HUN</Tag>
-		<English>Chariot (Nomadic)</English>
-		<German>
-			<Text>Nomadischer Streitwagen</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_CHARIOT_HUNGARY</Tag>
 		<English>Chariot (Onogur)</English>
 		<German>
@@ -919,15 +910,6 @@
 		<English>Knight (Late Kataphraktoi)</English>
 		<German>
 			<Text>Kataphraktos</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_KNIGHT_HUN</Tag>
-		<English>Knight (Nomadic Noble Cavalry)</English>
-		<German>
-			<Text>Nomadischer Ritter</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2396,15 +2378,6 @@
 		<English>War Elephant (Epirote)</English>
 		<German>
 			<Text>Epirus-Kriegselefant</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_WAR_ELEPHANT_HUN</Tag>
-		<English>War Elephant (Nomadic)</English>
-		<German>
-			<Text>Nomadischer Kriegselefant</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

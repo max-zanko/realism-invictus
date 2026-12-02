@@ -225,13 +225,23 @@ class BarbCiv:
 			iStyle = CvUtil.findInfoTypeNum(gc.getUnitArtStyleTypeInfo, gc.getNumUnitArtStyleTypeInfos(), gc.getDefineSTRING(szDefine))
 			if iStyle >= 0:
 				lRegionStyles.append(iStyle)
+		# RI - Asian region: matched by the civ styles listed in BARBARIAN_REGION_ASIAN_CIV_UNIT_ARTSTYLES
+		iAsianStyle = CvUtil.findInfoTypeNum(gc.getUnitArtStyleTypeInfo, gc.getNumUnitArtStyleTypeInfos(), gc.getDefineSTRING("BARBARIAN_REGION_ASIAN_UNIT_ARTSTYLE"))
+		lAsianCivStyles = []
+		for szStyle in gc.getDefineSTRING("BARBARIAN_REGION_ASIAN_CIV_UNIT_ARTSTYLES").split(","):
+			iStyle = CvUtil.findInfoTypeNum(gc.getUnitArtStyleTypeInfo, gc.getNumUnitArtStyleTypeInfos(), szStyle.strip())
+			if iStyle >= 0:
+				lAsianCivStyles.append(iStyle)
 		lMatch = []
 		for iCiv in lCiv:
 			iCivStyle = gc.getCivilizationInfo(iCiv).getUnitArtStyleType()
 			if iRegionStyle in lRegionStyles:
 				if iCivStyle == iRegionStyle:
 					lMatch.append(iCiv)
-			elif not (iCivStyle in lRegionStyles):
+			elif iAsianStyle >= 0 and iRegionStyle == iAsianStyle:
+				if iCivStyle in lAsianCivStyles:
+					lMatch.append(iCiv)
+			elif not (iCivStyle in lRegionStyles) and not (iCivStyle in lAsianCivStyles):
 				lMatch.append(iCiv)
 		if len(lMatch) > 0:
 			return lMatch

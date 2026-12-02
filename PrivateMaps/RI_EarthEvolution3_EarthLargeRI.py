@@ -57,6 +57,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=0,y=10
@@ -108,6 +109,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=0,y=20
@@ -150,6 +152,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=0,y=28
@@ -315,22 +318,26 @@ BeginPlot
 	x=0,y=60
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=0,y=61
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=0,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=0,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=0,y=64
@@ -553,6 +560,7 @@ BeginPlot
 	x=1,y=38
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=1,y=39
@@ -675,6 +683,7 @@ BeginPlot
 	x=1,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=1,y=63
@@ -799,6 +808,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=2,y=19
@@ -989,6 +999,7 @@ BeginPlot
 	x=2,y=56
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=2,y=57
@@ -1149,6 +1160,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=3,y=19
@@ -1170,6 +1182,7 @@ BeginPlot
 	x=3,y=22
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=3,y=23
@@ -1246,6 +1259,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=3,y=38
@@ -1701,6 +1715,7 @@ BeginPlot
 	x=4,y=57
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=4,y=58
@@ -1939,12 +1954,14 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=5,y=36
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=5,y=37
@@ -2050,6 +2067,7 @@ BeginPlot
 	x=5,y=57
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=5,y=58
@@ -2060,6 +2078,7 @@ BeginPlot
 	x=5,y=59
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=5,y=60
@@ -2068,6 +2087,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=5,y=61
@@ -2079,6 +2099,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=5,y=63
@@ -2409,12 +2430,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=6,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=6,y=60
@@ -2424,18 +2447,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=6,y=61
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=6,y=62
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=6,y=63
@@ -2562,6 +2588,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=7,y=19
@@ -2768,6 +2795,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=7,y=60
@@ -2776,28 +2804,33 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=7,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=7,y=62
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=7,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=7,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=7,y=65
@@ -3112,12 +3145,14 @@ BeginPlot
 	x=8,y=58
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=8,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=8,y=60
@@ -3128,27 +3163,32 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=8,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=8,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=8,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=8,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=8,y=65
@@ -3471,12 +3511,14 @@ BeginPlot
 	x=9,y=59
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=9,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=9,y=61
@@ -3485,6 +3527,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=9,y=62
@@ -3492,17 +3535,20 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=9,y=63
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=9,y=64
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=9,y=65
@@ -3822,12 +3868,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=10,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=10,y=61
@@ -3837,23 +3885,27 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=10,y=62
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=10,y=63
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=10,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=10,y=65
@@ -4134,6 +4186,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=11,y=52
@@ -4161,6 +4214,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=11,y=57
@@ -4172,6 +4226,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=11,y=59
@@ -4180,6 +4235,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=11,y=60
@@ -4187,6 +4243,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=11,y=61
@@ -4194,23 +4251,27 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=11,y=62
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=11,y=63
 	BonusType=BONUS_OIL
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=11,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=11,y=65
@@ -4336,6 +4397,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=12,y=21
@@ -4470,6 +4532,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=12,y=47
@@ -4479,6 +4542,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=12,y=48
@@ -4487,12 +4551,14 @@ BeginPlot
 	BonusType=BONUS_CORN
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=12,y=49
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=12,y=50
@@ -4501,6 +4567,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=12,y=51
@@ -4513,12 +4580,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=12,y=53
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=12,y=54
@@ -4530,6 +4599,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=12,y=56
@@ -4541,12 +4611,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=12,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=12,y=59
@@ -4555,6 +4627,7 @@ BeginPlot
 	BonusType=BONUS_SILVER
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=12,y=60
@@ -4562,22 +4635,26 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=12,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=12,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=12,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=12,y=64
@@ -4706,6 +4783,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=13,y=21
@@ -4812,26 +4890,31 @@ BeginPlot
 	x=13,y=41
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=13,y=42
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=13,y=43
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=13,y=44
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=13,y=45
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=13,y=46
@@ -4840,12 +4923,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=13,y=47
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=13,y=48
@@ -4854,12 +4939,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=13,y=49
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=13,y=50
@@ -4868,12 +4955,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=13,y=51
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=13,y=52
@@ -4885,6 +4974,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=13,y=53
@@ -4893,30 +4983,35 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=13,y=54
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=13,y=55
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=13,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=13,y=57
 	BonusType=BONUS_SILVER
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=13,y=58
@@ -4924,34 +5019,40 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=13,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=13,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=13,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=13,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=13,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=13,y=64
@@ -5176,11 +5277,13 @@ BeginPlot
 	x=14,y=39
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=14,y=40
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=14,y=41
@@ -5204,29 +5307,34 @@ BeginPlot
 	FeatureType=FEATURE_SCRUB, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=14,y=45
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=14,y=46
 	BonusType=BONUS_SALTPETER
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=14,y=47
 	BonusType=BONUS_GOLD
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=14,y=48
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=14,y=49
@@ -5234,6 +5342,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=14,y=50
@@ -5241,11 +5350,13 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=14,y=51
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=14,y=52
@@ -5254,6 +5365,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=14,y=53
@@ -5263,6 +5375,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=14,y=54
@@ -5270,12 +5383,14 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=14,y=55
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=14,y=56
@@ -5283,12 +5398,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=14,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=14,y=58
@@ -5299,6 +5416,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=14,y=59
@@ -5307,6 +5425,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=14,y=60
@@ -5315,6 +5434,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=14,y=61
@@ -5322,6 +5442,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=14,y=62
@@ -5330,6 +5451,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=14,y=63
@@ -5556,6 +5678,7 @@ BeginPlot
 	x=15,y=38
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=15,y=39
@@ -5577,18 +5700,21 @@ BeginPlot
 	FeatureType=FEATURE_SCRUB, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=15,y=43
 	FeatureType=FEATURE_SCRUB, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=15,y=44
 	FeatureType=FEATURE_SCRUB, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=15,y=45
@@ -5599,22 +5725,26 @@ BeginPlot
 	BonusType=BONUS_DEER
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=15,y=46
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=15,y=47
 	BonusType=BONUS_ALUMINUM
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=15,y=48
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=15,y=49
@@ -5623,6 +5753,7 @@ BeginPlot
 	BonusType=BONUS_SALT
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=15,y=50
@@ -5633,6 +5764,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=15,y=51
@@ -5641,6 +5773,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=15,y=52
@@ -5648,18 +5781,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=15,y=53
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=15,y=54
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=15,y=55
@@ -5668,6 +5804,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=15,y=56
@@ -5678,18 +5815,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=15,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=15,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=15,y=59
@@ -5698,12 +5838,14 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=15,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=15,y=61
@@ -5712,12 +5854,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=15,y=62
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=15,y=63
@@ -5869,6 +6013,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=16,y=24
@@ -5957,33 +6102,39 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=16,y=41
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=16,y=42
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=16,y=43
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=16,y=44
 	FeatureType=FEATURE_SCRUB, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=16,y=45
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=16,y=46
@@ -5992,17 +6143,20 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=16,y=47
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=16,y=48
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=16,y=49
@@ -6011,24 +6165,28 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=16,y=50
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=16,y=51
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=16,y=52
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=16,y=53
@@ -6037,12 +6195,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=16,y=54
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=16,y=55
@@ -6051,12 +6211,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=16,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=16,y=57
@@ -6065,12 +6227,14 @@ BeginPlot
 	BonusType=BONUS_ALUMINUM
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=16,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=16,y=59
@@ -6079,12 +6243,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=16,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=16,y=61
@@ -6092,16 +6258,19 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=16,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=16,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=16,y=64
@@ -6319,6 +6488,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=17,y=38
@@ -6327,47 +6497,55 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=17,y=39
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=17,y=40
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=17,y=41
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=17,y=42
 	BonusType=BONUS_SILVER
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=17,y=43
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=17,y=44
 	BonusType=BONUS_URANIUM
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=17,y=45
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=17,y=46
@@ -6378,6 +6556,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=17,y=47
@@ -6386,6 +6565,7 @@ BeginPlot
 	BonusType=BONUS_STONE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=17,y=48
@@ -6394,30 +6574,35 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=17,y=49
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=17,y=50
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=17,y=51
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=17,y=52
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=17,y=53
@@ -6426,12 +6611,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=17,y=54
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=17,y=55
@@ -6442,6 +6629,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=17,y=56
@@ -6450,6 +6638,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=17,y=57
@@ -6459,12 +6648,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=17,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=17,y=59
@@ -6474,12 +6665,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=17,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=17,y=61
@@ -6487,11 +6680,13 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=17,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=17,y=63
@@ -6707,6 +6902,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=37
@@ -6715,11 +6911,13 @@ BeginPlot
 	BonusType=BONUS_GOLD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=38
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=39
@@ -6727,17 +6925,20 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=40
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=41
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=42
@@ -6746,6 +6947,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=43
@@ -6754,6 +6956,7 @@ BeginPlot
 	BonusType=BONUS_SALT
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=44
@@ -6762,42 +6965,49 @@ BeginPlot
 	BonusType=BONUS_COPPER
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=45
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=46
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=47
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=48
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=49
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=50
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=51
@@ -6806,12 +7016,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=52
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=53
@@ -6820,12 +7032,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=54
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=55
@@ -6833,12 +7047,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=57
@@ -6852,6 +7068,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=59
@@ -6860,12 +7077,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=61
@@ -6874,11 +7093,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=63
@@ -6889,11 +7110,13 @@ BeginPlot
 	x=18,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=18,y=66
@@ -6906,6 +7129,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=0
@@ -7090,12 +7314,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=36
 	BonusType=BONUS_DYE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=37
@@ -7105,6 +7331,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=38
@@ -7113,12 +7340,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=39
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=40
@@ -7127,6 +7356,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=41
@@ -7135,6 +7365,7 @@ BeginPlot
 	BonusType=BONUS_COTTON
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=42
@@ -7142,17 +7373,20 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=43
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=44
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=45
@@ -7160,6 +7394,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=46
@@ -7168,6 +7403,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=47
@@ -7175,23 +7411,27 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=48
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=49
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=50
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=51
@@ -7200,12 +7440,14 @@ BeginPlot
 	BonusType=BONUS_OIL
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=52
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=53
@@ -7216,24 +7458,28 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=54
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=55
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=57
@@ -7241,12 +7487,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=58
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=59
@@ -7254,12 +7502,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=61
@@ -7267,11 +7517,13 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=63
@@ -7287,6 +7539,7 @@ BeginPlot
 	x=19,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=19,y=66
@@ -7484,18 +7737,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=20,y=36
 	BonusType=BONUS_COTTON
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=20,y=37
 	BonusType=BONUS_OIL
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=20,y=38
@@ -7504,12 +7760,14 @@ BeginPlot
 	BonusType=BONUS_CORN
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=20,y=39
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=20,y=40
@@ -7517,28 +7775,33 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=20,y=41
 	BonusType=BONUS_SPICES
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=20,y=42
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=20,y=43
 	BonusType=BONUS_OIL
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=20,y=44
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=20,y=45
@@ -7547,18 +7810,21 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=20,y=46
 	BonusType=BONUS_COW
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=20,y=47
 	FeatureType=FEATURE_HOTSPRINGS, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=20,y=48
@@ -7567,6 +7833,7 @@ BeginPlot
 	BonusType=BONUS_CORN
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=20,y=49
@@ -7575,6 +7842,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=20,y=50
@@ -7583,6 +7851,7 @@ BeginPlot
 	BonusType=BONUS_CORN
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=20,y=51
@@ -7591,12 +7860,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=20,y=52
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=20,y=53
@@ -7611,12 +7882,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=20,y=55
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=20,y=56
@@ -7627,18 +7900,21 @@ BeginPlot
 	x=20,y=57
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=20,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=20,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=20,y=60
@@ -7649,6 +7925,7 @@ BeginPlot
 	x=20,y=61
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=20,y=62
@@ -7664,6 +7941,7 @@ BeginPlot
 	x=20,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=20,y=65
@@ -7682,6 +7960,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=0
@@ -7772,6 +8051,7 @@ BeginPlot
 	x=21,y=16
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=17
@@ -7864,18 +8144,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=35
 	BonusType=BONUS_DYE
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=36
 	BonusType=BONUS_STONE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=37
@@ -7902,16 +8185,19 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=42
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=43
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=44
@@ -7919,6 +8205,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=45
@@ -7927,6 +8214,7 @@ BeginPlot
 	BonusType=BONUS_CORN
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=46
@@ -7934,6 +8222,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=47
@@ -7941,6 +8230,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=48
@@ -7948,35 +8238,41 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=49
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=50
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=51
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=52
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=53
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=54
@@ -7986,6 +8282,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=55
@@ -7993,12 +8290,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=57
@@ -8006,27 +8305,32 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=59
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=60
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=61
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=62
@@ -8037,11 +8341,13 @@ BeginPlot
 	x=21,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=21,y=65
@@ -8060,6 +8366,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=22,y=0
@@ -8235,18 +8542,21 @@ BeginPlot
 	x=22,y=33
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=22,y=34
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=22,y=35
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=22,y=36
@@ -8254,6 +8564,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=22,y=37
@@ -8286,6 +8597,7 @@ BeginPlot
 	BonusType=BONUS_SALT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=22,y=43
@@ -8293,6 +8605,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=22,y=44
@@ -8302,12 +8615,14 @@ BeginPlot
 	BonusType=BONUS_ALUMINUM
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=22,y=45
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=22,y=46
@@ -8315,6 +8630,7 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=22,y=47
@@ -8322,6 +8638,7 @@ BeginPlot
 	BonusType=BONUS_COW
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=22,y=48
@@ -8329,6 +8646,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=22,y=49
@@ -8336,6 +8654,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=22,y=50
@@ -8344,6 +8663,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=22,y=51
@@ -8352,11 +8672,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=22,y=52
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=22,y=53
@@ -8373,39 +8695,46 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=22,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=22,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=22,y=58
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=22,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=22,y=60
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=22,y=61
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=22,y=62
@@ -8416,17 +8745,20 @@ BeginPlot
 	x=22,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=22,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=22,y=65
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=22,y=66
@@ -8439,6 +8771,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=0
@@ -8581,12 +8914,14 @@ BeginPlot
 	x=23,y=27
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=28
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=29
@@ -8613,12 +8948,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=34
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=35
@@ -8631,11 +8968,13 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=37
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=38
@@ -8664,6 +9003,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=43
@@ -8673,6 +9013,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=44
@@ -8683,6 +9024,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=45
@@ -8692,6 +9034,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=46
@@ -8701,6 +9044,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=47
@@ -8710,6 +9054,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=48
@@ -8718,6 +9063,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=49
@@ -8728,6 +9074,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=50
@@ -8735,18 +9082,21 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=51
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=52
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=53
@@ -8754,6 +9104,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=54
@@ -8762,6 +9113,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=55
@@ -8769,38 +9121,45 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=57
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=59
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=60
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=61
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=62
@@ -8811,6 +9170,7 @@ BeginPlot
 	x=23,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=23,y=64
@@ -8834,6 +9194,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=24,y=0
@@ -9003,12 +9364,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=24,y=33
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=24,y=34
@@ -9016,6 +9379,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=24,y=35
@@ -9060,6 +9424,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=24,y=43
@@ -9068,6 +9433,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=24,y=44
@@ -9077,6 +9443,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=24,y=45
@@ -9088,18 +9455,21 @@ BeginPlot
 	BonusType=BONUS_CORN
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=24,y=46
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=24,y=47
 	ScriptData=(dp1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=24,y=48
@@ -9107,6 +9477,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=24,y=49
@@ -9114,11 +9485,13 @@ BeginPlot
 	BonusType=BONUS_CORN
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=24,y=50
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=24,y=51
@@ -9130,12 +9503,14 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=24,y=53
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=24,y=54
@@ -9143,44 +9518,52 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=24,y=55
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=24,y=56
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=24,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=24,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=24,y=59
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=24,y=60
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=24,y=61
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=24,y=62
@@ -9201,6 +9584,7 @@ BeginPlot
 	x=24,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=24,y=66
@@ -9213,6 +9597,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=25,y=0
@@ -9381,6 +9766,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=25,y=33
@@ -9414,6 +9800,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=25,y=39
@@ -9437,6 +9824,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=25,y=43
@@ -9444,6 +9832,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=25,y=44
@@ -9455,6 +9844,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=25,y=45
@@ -9462,6 +9852,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=25,y=46
@@ -9472,6 +9863,7 @@ BeginPlot
 	BonusType=BONUS_MARBLE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=25,y=47
@@ -9479,6 +9871,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=25,y=48
@@ -9497,6 +9890,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=25,y=51
@@ -9509,12 +9903,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=25,y=53
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=25,y=54
@@ -9540,31 +9936,37 @@ BeginPlot
 	x=25,y=58
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=25,y=59
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=25,y=60
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=25,y=61
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=25,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=25,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=25,y=64
@@ -9582,6 +9984,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=25,y=67
@@ -9727,23 +10130,27 @@ BeginPlot
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=26,y=27
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=26,y=28
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=26,y=29
 	BonusType=BONUS_BANANA
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=26,y=30
@@ -9766,6 +10173,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=26,y=34
@@ -9791,6 +10199,7 @@ BeginPlot
 	x=26,y=38
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=26,y=39
@@ -9802,18 +10211,21 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=26,y=41
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=26,y=42
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=26,y=43
@@ -9822,6 +10234,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=26,y=44
@@ -9829,6 +10242,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=26,y=45
@@ -9840,11 +10254,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=26,y=46
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=26,y=47
@@ -9853,18 +10269,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=26,y=48
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=26,y=49
 	BonusType=BONUS_IRON
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=26,y=50
@@ -9876,18 +10295,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=26,y=52
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=26,y=53
 	BonusType=BONUS_NATURAL_GAS
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=26,y=54
@@ -9919,21 +10341,25 @@ BeginPlot
 	x=26,y=59
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=26,y=60
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=26,y=61
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=26,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=26,y=63
@@ -9949,6 +10375,7 @@ BeginPlot
 	x=26,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=26,y=66
@@ -9961,6 +10388,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=27,y=0
@@ -10089,33 +10517,39 @@ BeginPlot
 	BonusType=BONUS_SALTPETER
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=27,y=25
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=27,y=26
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=27,y=27
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=27,y=28
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=27,y=29
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=27,y=30
@@ -10123,11 +10557,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=27,y=31
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=27,y=32
@@ -10135,6 +10571,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=27,y=33
@@ -10154,6 +10591,7 @@ BeginPlot
 	BonusType=BONUS_ALUMINUM
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=27,y=36
@@ -10170,6 +10608,7 @@ BeginPlot
 	BonusType=BONUS_CORN
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=27,y=39
@@ -10202,12 +10641,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=27,y=45
 	BonusType=BONUS_IRON
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=27,y=46
@@ -10215,6 +10656,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=27,y=47
@@ -10223,12 +10665,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=27,y=48
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=27,y=49
@@ -10246,17 +10690,20 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=27,y=52
 	BonusType=BONUS_URANIUM
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=27,y=53
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=27,y=54
@@ -10292,11 +10739,13 @@ BeginPlot
 	x=27,y=60
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=27,y=61
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=27,y=62
@@ -10454,23 +10903,27 @@ BeginPlot
 	BonusType=BONUS_COTTON
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=28,y=24
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=28,y=25
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=28,y=26
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=28,y=27
@@ -10480,12 +10933,14 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=28,y=28
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=28,y=29
@@ -10494,6 +10949,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=28,y=30
@@ -10502,6 +10958,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=28,y=31
@@ -10510,6 +10967,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=28,y=32
@@ -10518,12 +10976,14 @@ BeginPlot
 	BonusType=BONUS_COTTON
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=28,y=33
 	BonusType=BONUS_COAL
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=28,y=34
@@ -10535,6 +10995,7 @@ BeginPlot
 	BonusType=BONUS_CANNABIS
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=28,y=36
@@ -10546,6 +11007,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=28,y=38
@@ -10561,6 +11023,7 @@ BeginPlot
 	x=28,y=40
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=28,y=41
@@ -10588,6 +11051,7 @@ BeginPlot
 	StartingPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=28,y=46
@@ -10595,6 +11059,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=28,y=47
@@ -10602,6 +11067,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=28,y=48
@@ -10612,28 +11078,33 @@ BeginPlot
 	x=28,y=49
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=28,y=50
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=28,y=51
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=28,y=52
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=28,y=53
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=28,y=54
@@ -10664,6 +11135,7 @@ BeginPlot
 	x=28,y=59
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=28,y=60
@@ -10674,6 +11146,7 @@ BeginPlot
 	x=28,y=61
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=28,y=62
@@ -10689,12 +11162,14 @@ BeginPlot
 	x=28,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=28,y=65
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=28,y=66
@@ -10707,6 +11182,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=29,y=0
@@ -10825,6 +11301,7 @@ BeginPlot
 	x=29,y=22
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=29,y=23
@@ -10832,23 +11309,27 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=29,y=24
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=29,y=25
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=29,y=26
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=29,y=27
@@ -10857,12 +11338,14 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=29,y=28
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=29,y=29
@@ -10871,24 +11354,28 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=29,y=30
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=29,y=31
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=29,y=32
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=29,y=33
@@ -10964,6 +11451,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=29,y=47
@@ -10972,6 +11460,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=29,y=48
@@ -10981,6 +11470,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=29,y=49
@@ -10992,16 +11482,19 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=29,y=51
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=29,y=52
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=29,y=53
@@ -11038,6 +11531,7 @@ BeginPlot
 	x=29,y=59
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=29,y=60
@@ -11048,11 +11542,13 @@ BeginPlot
 	x=29,y=61
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=29,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=29,y=63
@@ -11063,6 +11559,7 @@ BeginPlot
 	x=29,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=29,y=65
@@ -11081,6 +11578,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=30,y=0
@@ -11196,11 +11694,13 @@ BeginPlot
 	BonusType=BONUS_POTATO
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=30,y=22
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=30,y=23
@@ -11210,22 +11710,26 @@ BeginPlot
 	BonusType=BONUS_SILVER
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=30,y=24
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=30,y=25
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=30,y=26
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=30,y=27
@@ -11234,6 +11738,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=30,y=28
@@ -11241,6 +11746,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=30,y=29
@@ -11249,12 +11755,14 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=30,y=30
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=30,y=31
@@ -11263,17 +11771,20 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=30,y=32
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=30,y=33
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=30,y=34
@@ -11298,6 +11809,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=30,y=38
@@ -11349,12 +11861,14 @@ BeginPlot
 	x=30,y=47
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=30,y=48
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=30,y=49
@@ -11365,30 +11879,35 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=30,y=50
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=30,y=51
 	BonusType=BONUS_GEMS
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=30,y=52
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=30,y=53
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=30,y=54
@@ -11444,12 +11963,14 @@ BeginPlot
 	x=30,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=30,y=65
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=30,y=66
@@ -11462,6 +11983,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=0
@@ -11495,12 +12017,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=6
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=7
@@ -11514,12 +12038,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=9
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=10
@@ -11528,6 +12054,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=11
@@ -11535,12 +12062,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=12
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=13
@@ -11583,12 +12112,14 @@ BeginPlot
 	x=31,y=20
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=21
 	BonusType=BONUS_SPICES
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=22
@@ -11599,6 +12130,7 @@ BeginPlot
 	x=31,y=23
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=24
@@ -11606,12 +12138,14 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=25
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=26
@@ -11619,6 +12153,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=27
@@ -11627,12 +12162,14 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=28
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=29
@@ -11643,6 +12180,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=30
@@ -11651,6 +12189,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=31
@@ -11659,6 +12198,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=32
@@ -11666,12 +12206,14 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=33
 	BonusType=BONUS_OIL
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=34
@@ -11694,6 +12236,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=38
@@ -11745,17 +12288,20 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=48
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=49
 	BonusType=BONUS_STONE
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=50
@@ -11766,18 +12312,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=51
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=52
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=53
@@ -11785,6 +12334,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=54
@@ -11793,6 +12343,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=55
@@ -11800,22 +12351,26 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=57
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=58
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=59
@@ -11847,11 +12402,13 @@ BeginPlot
 	x=31,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=31,y=66
@@ -11864,6 +12421,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=0
@@ -11893,36 +12451,42 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=5
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=6
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=7
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=8
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=9
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=10
@@ -11931,27 +12495,32 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=11
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=12
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=13
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=14
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=15
@@ -11959,50 +12528,59 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=16
 	BonusType=BONUS_GOLD
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=17
 	BonusType=BONUS_SALT
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=18
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=19
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=20
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=21
 	BonusType=BONUS_STONE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=22
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=23
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=24
@@ -12013,18 +12591,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=25
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=26
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=27
@@ -12034,12 +12615,14 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=28
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=29
@@ -12048,12 +12631,14 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=30
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=31
@@ -12065,6 +12650,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=32
@@ -12072,6 +12658,7 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=33
@@ -12160,12 +12747,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=50
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=51
@@ -12176,18 +12765,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=52
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=53
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=54
@@ -12196,29 +12788,34 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=55
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=58
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=59
@@ -12229,6 +12826,7 @@ BeginPlot
 	x=32,y=60
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=61
@@ -12245,17 +12843,20 @@ BeginPlot
 	x=32,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=65
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=32,y=66
@@ -12268,6 +12869,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=0
@@ -12296,6 +12898,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=5
@@ -12303,21 +12906,25 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=6
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=7
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=8
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=9
@@ -12325,12 +12932,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=10
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=11
@@ -12339,21 +12948,25 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=12
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=13
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=14
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=15
@@ -12363,27 +12976,32 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=16
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=17
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=18
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=19
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=20
@@ -12391,28 +13009,33 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=21
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=22
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=23
 	BonusType=BONUS_POTATO
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=24
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=25
@@ -12423,12 +13046,14 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=26
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=27
@@ -12437,6 +13062,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=28
@@ -12445,6 +13071,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=29
@@ -12453,18 +13080,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=30
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=31
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=32
@@ -12473,6 +13103,7 @@ BeginPlot
 	BonusType=BONUS_OIL
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=33
@@ -12500,6 +13131,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=38
@@ -12566,6 +13198,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=51
@@ -12573,6 +13206,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=52
@@ -12583,12 +13217,14 @@ BeginPlot
 	x=33,y=53
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=54
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=55
@@ -12597,6 +13233,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=56
@@ -12604,6 +13241,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=57
@@ -12624,26 +13262,31 @@ BeginPlot
 	x=33,y=60
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=61
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=33,y=65
@@ -12685,6 +13328,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=4
@@ -12703,6 +13347,7 @@ BeginPlot
 	BonusType=BONUS_OIL
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=7
@@ -12713,12 +13358,14 @@ BeginPlot
 	x=34,y=8
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=9
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=10
@@ -12726,6 +13373,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=11
@@ -12734,23 +13382,27 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=12
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=13
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=14
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=15
@@ -12758,28 +13410,33 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=16
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=17
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=18
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=19
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=20
@@ -12787,12 +13444,14 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=21
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=22
@@ -12802,24 +13461,28 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=23
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=24
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=25
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=26
@@ -12828,6 +13491,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=27
@@ -12836,6 +13500,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=28
@@ -12845,12 +13510,14 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=29
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=30
@@ -12859,12 +13526,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=31
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=32
@@ -12874,6 +13543,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=33
@@ -12971,6 +13641,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=52
@@ -12978,6 +13649,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=53
@@ -12989,6 +13661,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=55
@@ -13000,11 +13673,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=57
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=58
@@ -13015,32 +13690,38 @@ BeginPlot
 	x=34,y=59
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=60
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=61
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=34,y=65
@@ -13082,6 +13763,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=4
@@ -13113,6 +13795,7 @@ BeginPlot
 	x=35,y=9
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=10
@@ -13120,12 +13803,14 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=11
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=12
@@ -13133,6 +13818,7 @@ BeginPlot
 	BonusType=BONUS_POTATO
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=13
@@ -13141,6 +13827,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=14
@@ -13149,6 +13836,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=15
@@ -13157,22 +13845,26 @@ BeginPlot
 	FeatureType=FEATURE_HOTSPRINGS, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=16
 	BonusType=BONUS_POTATO
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=17
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=18
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=19
@@ -13181,6 +13873,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=20
@@ -13188,18 +13881,21 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=21
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=22
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=23
@@ -13210,6 +13906,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=24
@@ -13218,12 +13915,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=25
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=26
@@ -13234,6 +13933,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=27
@@ -13244,6 +13944,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=28
@@ -13254,6 +13955,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=29
@@ -13263,6 +13965,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=30
@@ -13272,6 +13975,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=31
@@ -13279,11 +13983,13 @@ BeginPlot
 	BonusType=BONUS_TOBACCO
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=32
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=33
@@ -13295,6 +14001,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=35
@@ -13308,6 +14015,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=37
@@ -13380,6 +14088,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=51
@@ -13402,18 +14111,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=55
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=57
@@ -13439,11 +14151,13 @@ BeginPlot
 	x=35,y=61
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=35,y=63
@@ -13472,12 +14186,14 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=0
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=1
@@ -13530,18 +14246,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=11
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=12
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=13
@@ -13552,6 +14271,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=14
@@ -13560,24 +14280,28 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=15
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=16
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=17
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=18
@@ -13585,6 +14309,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=19
@@ -13594,6 +14319,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=20
@@ -13601,30 +14327,35 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=21
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=22
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=23
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=24
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=25
@@ -13635,6 +14366,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=26
@@ -13643,6 +14375,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=27
@@ -13651,12 +14384,14 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=28
 	BonusType=BONUS_POTATO
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=29
@@ -13665,6 +14400,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=30
@@ -13672,12 +14408,14 @@ BeginPlot
 	BonusType=BONUS_SPICES
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=31
 	ScriptData=(dp1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=32
@@ -13781,6 +14519,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=52
@@ -13802,11 +14541,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=56
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=57
@@ -13832,6 +14573,7 @@ BeginPlot
 	x=36,y=61
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=36,y=62
@@ -13866,17 +14608,20 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=37,y=0
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=37,y=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=37,y=2
@@ -13923,12 +14668,14 @@ BeginPlot
 	x=37,y=10
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=37,y=11
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=37,y=12
@@ -13942,12 +14689,14 @@ BeginPlot
 	ScriptData=(dp1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=37,y=14
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=37,y=15
@@ -13957,6 +14706,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=37,y=16
@@ -13965,6 +14715,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=37,y=17
@@ -13973,6 +14724,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=37,y=18
@@ -13983,6 +14735,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=37,y=19
@@ -13994,6 +14747,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=37,y=20
@@ -14003,6 +14757,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=37,y=21
@@ -14012,6 +14767,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=37,y=22
@@ -14021,12 +14777,14 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=37,y=23
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=37,y=24
@@ -14035,6 +14793,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=37,y=25
@@ -14043,6 +14802,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=37,y=26
@@ -14051,6 +14811,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=37,y=27
@@ -14061,12 +14822,14 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=37,y=28
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=37,y=29
@@ -14074,12 +14837,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=37,y=30
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=37,y=31
@@ -14196,12 +14961,14 @@ BeginPlot
 	x=37,y=53
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=37,y=54
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=37,y=55
@@ -14271,6 +15038,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=38,y=0
@@ -14304,6 +15072,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=38,y=6
@@ -14344,24 +15113,28 @@ BeginPlot
 	x=38,y=13
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=38,y=14
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=38,y=15
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=38,y=16
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=38,y=17
@@ -14371,6 +15144,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=38,y=18
@@ -14380,6 +15154,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=38,y=19
@@ -14387,6 +15162,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=38,y=20
@@ -14394,6 +15170,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=38,y=21
@@ -14401,6 +15178,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=38,y=22
@@ -14408,6 +15186,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=38,y=23
@@ -14415,30 +15194,35 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=38,y=24
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=38,y=25
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=38,y=26
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=38,y=27
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=38,y=28
@@ -14447,6 +15231,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=38,y=29
@@ -14454,12 +15239,14 @@ BeginPlot
 	BonusType=BONUS_ALUMINUM
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=38,y=30
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=38,y=31
@@ -14583,6 +15370,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=38,y=55
@@ -14646,12 +15434,14 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=38,y=67
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=39,y=0
@@ -14730,24 +15520,28 @@ BeginPlot
 	x=39,y=14
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=39,y=15
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=39,y=16
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=39,y=17
 	BonusType=BONUS_POTATO
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=39,y=18
@@ -14757,6 +15551,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=39,y=19
@@ -14768,6 +15563,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=39,y=20
@@ -14775,6 +15571,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=39,y=21
@@ -14782,6 +15579,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=39,y=22
@@ -14789,6 +15587,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=39,y=23
@@ -14800,6 +15599,7 @@ BeginPlot
 	BonusType=BONUS_BANANA
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=39,y=24
@@ -14808,18 +15608,21 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=39,y=25
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=39,y=26
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=39,y=27
@@ -14827,6 +15630,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=39,y=28
@@ -14835,11 +15639,13 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=39,y=29
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=39,y=30
@@ -15012,30 +15818,35 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=39,y=64
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=39,y=65
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=39,y=66
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=39,y=67
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=40,y=0
@@ -15125,12 +15936,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=40,y=17
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=40,y=18
@@ -15138,12 +15951,14 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=40,y=19
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=40,y=20
@@ -15152,6 +15967,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=40,y=21
@@ -15159,6 +15975,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=40,y=22
@@ -15166,6 +15983,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=40,y=23
@@ -15175,6 +15993,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=40,y=24
@@ -15183,6 +16002,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=40,y=25
@@ -15194,6 +16014,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=40,y=26
@@ -15202,6 +16023,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=40,y=27
@@ -15210,6 +16032,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=40,y=28
@@ -15380,41 +16203,48 @@ BeginPlot
 	x=40,y=61
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=40,y=62
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=40,y=63
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=40,y=64
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=40,y=65
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=40,y=66
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=40,y=67
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=41,y=0
@@ -15513,6 +16343,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=41,y=19
@@ -15520,6 +16351,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=41,y=20
@@ -15529,48 +16361,56 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=41,y=21
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=41,y=22
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=41,y=23
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=41,y=24
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=41,y=25
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=41,y=26
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=41,y=27
 	FeatureType=FEATURE_SCRUB, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=41,y=28
@@ -15737,46 +16577,54 @@ BeginPlot
 	x=41,y=60
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=41,y=61
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=41,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=41,y=63
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=41,y=64
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=41,y=65
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=41,y=66
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=41,y=67
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=42,y=0
@@ -15875,12 +16723,14 @@ BeginPlot
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=42,y=19
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=42,y=20
@@ -15889,6 +16739,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=42,y=21
@@ -15897,6 +16748,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=42,y=22
@@ -15905,6 +16757,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=42,y=23
@@ -15913,24 +16766,28 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=42,y=24
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=42,y=25
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=42,y=26
 	FeatureType=FEATURE_SCRUB, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=42,y=27
@@ -16103,46 +16960,54 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=42,y=61
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=42,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=42,y=63
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=42,y=64
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=42,y=65
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=42,y=66
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=42,y=67
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=43,y=0
@@ -16240,12 +17105,14 @@ BeginPlot
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=43,y=19
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=43,y=20
@@ -16255,24 +17122,28 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=43,y=21
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=43,y=22
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=43,y=23
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=43,y=24
@@ -16282,18 +17153,21 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=43,y=25
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=43,y=26
 	FeatureType=FEATURE_SCRUB, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=43,y=27
@@ -16475,36 +17349,42 @@ BeginPlot
 	x=43,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=43,y=63
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=43,y=64
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=43,y=65
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=43,y=66
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=43,y=67
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=44,y=0
@@ -16610,6 +17490,7 @@ BeginPlot
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=44,y=20
@@ -16618,16 +17499,19 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=44,y=21
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=44,y=22
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=44,y=23
@@ -16635,6 +17519,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=44,y=24
@@ -16643,18 +17528,21 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=44,y=25
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=44,y=26
 	FeatureType=FEATURE_SCRUB, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=44,y=27
@@ -16851,23 +17739,27 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=44,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=44,y=66
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=44,y=67
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=45,y=0
@@ -16986,6 +17878,7 @@ BeginPlot
 	x=45,y=22
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=45,y=23
@@ -16993,6 +17886,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=45,y=24
@@ -17001,17 +17895,20 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=45,y=25
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=45,y=26
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=45,y=27
@@ -17110,6 +18007,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=45,y=46
@@ -17212,18 +18110,21 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=45,y=66
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=45,y=67
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=46,y=0
@@ -17348,16 +18249,19 @@ BeginPlot
 	x=46,y=23
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=46,y=24
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=46,y=25
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=46,y=26
@@ -17566,12 +18470,14 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=46,y=67
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=47,y=0
@@ -17757,6 +18663,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=47,y=36
@@ -18128,6 +19035,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=48,y=40
@@ -18239,6 +19147,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=48,y=62
@@ -18278,6 +19187,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=49,y=1
@@ -18488,6 +19398,7 @@ BeginPlot
 	x=49,y=41
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=49,y=42
@@ -18589,6 +19500,7 @@ BeginPlot
 	x=49,y=61
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=49,y=62
@@ -18628,12 +19540,14 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=50,y=1
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=50,y=2
@@ -18792,6 +19706,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=50,y=33
@@ -18800,26 +19715,31 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=50,y=34
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=50,y=35
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=50,y=36
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=50,y=37
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=50,y=38
@@ -18914,6 +19834,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=50,y=56
@@ -18921,6 +19842,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=50,y=57
@@ -18985,23 +19907,27 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=51,y=1
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=51,y=2
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=51,y=3
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=51,y=4
@@ -19143,11 +20069,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=51,y=32
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=51,y=33
@@ -19156,27 +20084,32 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=51,y=34
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=51,y=35
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=51,y=36
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=51,y=37
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=51,y=38
@@ -19184,6 +20117,7 @@ BeginPlot
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=51,y=39
@@ -19213,6 +20147,7 @@ BeginPlot
 	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=51,y=44
@@ -19220,6 +20155,7 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=51,y=45
@@ -19229,6 +20165,7 @@ BeginPlot
 	BonusType=BONUS_WINE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=51,y=46
@@ -19238,6 +20175,7 @@ BeginPlot
 	BonusType=BONUS_COW
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=51,y=47
@@ -19286,18 +20224,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=51,y=56
 	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=51,y=57
 	BonusType=BONUS_COW
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=51,y=58
@@ -19356,28 +20297,33 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=52,y=1
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=52,y=2
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=52,y=3
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=52,y=4
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=52,y=5
@@ -19509,6 +20455,7 @@ BeginPlot
 	x=52,y=30
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=52,y=31
@@ -19516,6 +20463,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=52,y=32
@@ -19524,39 +20472,46 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=52,y=33
 	BonusType=BONUS_IRON
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=52,y=34
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=52,y=35
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=52,y=36
 	BonusType=BONUS_SALTPETER
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=52,y=37
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=52,y=38
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=52,y=39
@@ -19566,6 +20521,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=52,y=40
@@ -19585,11 +20541,13 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=52,y=43
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=52,y=44
@@ -19598,6 +20556,7 @@ BeginPlot
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=52,y=45
@@ -19605,6 +20564,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=52,y=46
@@ -19613,6 +20573,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=52,y=47
@@ -19641,6 +20602,7 @@ BeginPlot
 	BonusType=BONUS_STONE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=52,y=52
@@ -19652,6 +20614,7 @@ BeginPlot
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=52,y=54
@@ -19733,23 +20696,27 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=53,y=1
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=53,y=2
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=53,y=3
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=53,y=4
@@ -19882,6 +20849,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=53,y=30
@@ -19889,12 +20857,14 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=53,y=31
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=53,y=32
@@ -19906,37 +20876,44 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=53,y=33
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=53,y=34
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=53,y=35
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=53,y=36
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=53,y=37
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=53,y=38
 	ScriptData=(dp1
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=53,y=39
@@ -19946,12 +20923,14 @@ BeginPlot
 	BonusType=BONUS_CANNABIS
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=53,y=40
 	ScriptData=(dp1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=53,y=41
@@ -19963,6 +20942,7 @@ BeginPlot
 	x=53,y=42
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=53,y=43
@@ -19972,11 +20952,13 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=53,y=44
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=53,y=45
@@ -19986,6 +20968,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=53,y=46
@@ -19996,6 +20979,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=53,y=47
@@ -20018,6 +21002,7 @@ BeginPlot
 	x=53,y=50
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=53,y=51
@@ -20025,6 +21010,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=53,y=52
@@ -20037,6 +21023,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=53,y=54
@@ -20044,11 +21031,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=53,y=55
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=53,y=56
@@ -20060,12 +21049,14 @@ BeginPlot
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=53,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=53,y=59
@@ -20122,28 +21113,33 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=54,y=1
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=54,y=2
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=54,y=3
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=54,y=4
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=54,y=5
@@ -20272,6 +21268,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=54,y=30
@@ -20281,6 +21278,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=54,y=31
@@ -20288,11 +21286,13 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=54,y=32
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=54,y=33
@@ -20303,39 +21303,46 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=54,y=34
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=54,y=35
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=54,y=36
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=54,y=37
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=54,y=38
 	BonusType=BONUS_ALUMINUM
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=54,y=39
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=54,y=40
@@ -20345,6 +21352,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=54,y=41
@@ -20356,17 +21364,20 @@ BeginPlot
 	x=54,y=42
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=54,y=43
 	BonusType=BONUS_SALTPETER
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=54,y=44
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=54,y=45
@@ -20375,12 +21386,14 @@ BeginPlot
 	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=54,y=46
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=54,y=47
@@ -20388,6 +21401,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=54,y=48
@@ -20396,6 +21410,7 @@ BeginPlot
 	BonusType=BONUS_WINE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=54,y=49
@@ -20404,6 +21419,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=54,y=50
@@ -20412,6 +21428,7 @@ BeginPlot
 	BonusType=BONUS_CANNABIS
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=54,y=51
@@ -20420,6 +21437,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=54,y=52
@@ -20432,6 +21450,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=54,y=54
@@ -20440,12 +21459,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=54,y=55
 	BonusType=BONUS_IRON
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=54,y=56
@@ -20454,6 +21475,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=54,y=57
@@ -20461,6 +21483,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=54,y=58
@@ -20468,6 +21491,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=54,y=59
@@ -20476,6 +21500,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=54,y=60
@@ -20526,23 +21551,27 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=55,y=1
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=55,y=2
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=55,y=3
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=55,y=4
@@ -20624,6 +21653,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=55,y=20
@@ -20675,6 +21705,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=55,y=30
@@ -20682,23 +21713,27 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=55,y=31
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=55,y=32
 	BonusType=BONUS_COTTON
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=55,y=33
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=55,y=34
@@ -20708,38 +21743,45 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=55,y=35
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=55,y=36
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=55,y=37
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=55,y=38
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=55,y=39
 	BonusType=BONUS_IRON
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=55,y=40
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=55,y=41
@@ -20757,11 +21799,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=55,y=44
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=55,y=45
@@ -20770,6 +21814,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=55,y=46
@@ -20777,6 +21822,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=55,y=47
@@ -20785,6 +21831,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=55,y=48
@@ -20794,12 +21841,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=55,y=49
 	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=55,y=50
@@ -20807,6 +21856,7 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=55,y=51
@@ -20815,6 +21865,7 @@ BeginPlot
 	BonusType=BONUS_COW
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=55,y=52
@@ -20827,6 +21878,7 @@ BeginPlot
 	BonusType=BONUS_COW
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=55,y=54
@@ -20834,6 +21886,7 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=55,y=55
@@ -20908,6 +21961,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=56,y=1
@@ -20920,6 +21974,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=56,y=3
@@ -21061,6 +22116,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=56,y=31
@@ -21068,11 +22124,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=56,y=32
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=56,y=33
@@ -21081,6 +22139,7 @@ BeginPlot
 	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=56,y=34
@@ -21089,39 +22148,46 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=56,y=35
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=56,y=36
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=56,y=37
 	BonusType=BONUS_NATURAL_GAS
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=56,y=38
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=56,y=39
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=56,y=40
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=56,y=41
@@ -21155,11 +22221,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=56,y=47
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=56,y=48
@@ -21168,6 +22236,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=56,y=49
@@ -21177,6 +22246,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=56,y=50
@@ -21184,6 +22254,7 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=56,y=51
@@ -21192,6 +22263,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=56,y=52
@@ -21438,6 +22510,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=57,y=31
@@ -21446,6 +22519,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=57,y=32
@@ -21453,6 +22527,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=57,y=33
@@ -21461,37 +22536,44 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=57,y=34
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=57,y=35
 	BonusType=BONUS_SALT
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=57,y=36
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=57,y=37
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=57,y=38
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=57,y=39
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=57,y=40
@@ -21500,6 +22582,7 @@ BeginPlot
 	BonusType=BONUS_WINE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=57,y=41
@@ -21516,6 +22599,7 @@ BeginPlot
 	x=57,y=43
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=57,y=44
@@ -21540,6 +22624,7 @@ BeginPlot
 	BonusType=BONUS_WINE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=57,y=48
@@ -21548,6 +22633,7 @@ BeginPlot
 	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=57,y=49
@@ -21556,12 +22642,14 @@ BeginPlot
 	BonusType=BONUS_WINE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=57,y=50
 	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=57,y=51
@@ -21570,6 +22658,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=57,y=52
@@ -21577,12 +22666,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=57,y=53
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=57,y=54
@@ -21815,6 +22906,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=58,y=30
@@ -21823,6 +22915,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=58,y=31
@@ -21831,56 +22924,66 @@ BeginPlot
 	BonusType=BONUS_RICE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=58,y=32
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=58,y=33
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=58,y=34
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=58,y=35
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=58,y=36
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=58,y=37
 	BonusType=BONUS_OIL
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=58,y=38
 	BonusType=BONUS_INCENSE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=58,y=39
 	BonusType=BONUS_COPPER
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=58,y=40
 	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=58,y=41
@@ -21918,12 +23021,14 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=58,y=48
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=58,y=49
@@ -21931,6 +23036,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=58,y=50
@@ -21940,6 +23046,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=58,y=51
@@ -21950,6 +23057,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=58,y=52
@@ -21958,6 +23066,7 @@ BeginPlot
 	FeatureType=FEATURE_HOTSPRINGS, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=58,y=53
@@ -21966,6 +23075,7 @@ BeginPlot
 	BonusType=BONUS_PIG
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=58,y=54
@@ -21975,6 +23085,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=58,y=55
@@ -21997,6 +23108,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=58,y=59
@@ -22006,6 +23118,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=58,y=60
@@ -22013,6 +23126,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=58,y=61
@@ -22021,6 +23135,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=58,y=62
@@ -22209,12 +23324,14 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=59,y=30
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=59,y=31
@@ -22224,50 +23341,59 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=59,y=32
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=59,y=33
 	BonusType=BONUS_URANIUM
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=59,y=34
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=59,y=35
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=59,y=36
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=59,y=37
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=59,y=38
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=59,y=39
 	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=59,y=40
@@ -22275,6 +23401,7 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=59,y=41
@@ -22286,6 +23413,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=59,y=43
@@ -22293,6 +23421,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=59,y=44
@@ -22304,6 +23433,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=59,y=46
@@ -22316,16 +23446,19 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=59,y=48
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=59,y=49
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=59,y=50
@@ -22334,29 +23467,34 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=59,y=51
 	BonusType=BONUS_WINE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=59,y=52
 	BonusType=BONUS_COAL
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=59,y=53
 	BonusType=BONUS_COAL
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=59,y=54
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=59,y=55
@@ -22379,18 +23517,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=59,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=59,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=59,y=61
@@ -22398,6 +23539,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=59,y=62
@@ -22570,24 +23712,28 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=60,y=27
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=60,y=28
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=60,y=29
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=60,y=30
@@ -22595,6 +23741,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=60,y=31
@@ -22604,43 +23751,51 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=60,y=32
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=60,y=33
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=60,y=34
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=60,y=35
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=60,y=36
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=60,y=37
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=60,y=38
 	BonusType=BONUS_DYE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=60,y=39
@@ -22688,6 +23843,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=60,y=48
@@ -22696,17 +23852,20 @@ BeginPlot
 	BonusType=BONUS_COW
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=60,y=49
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=60,y=50
 	BonusType=BONUS_COW
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=60,y=51
@@ -22715,12 +23874,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=60,y=52
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=60,y=53
@@ -22729,6 +23890,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=60,y=54
@@ -22736,6 +23898,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=60,y=55
@@ -22744,6 +23907,7 @@ BeginPlot
 	BonusType=BONUS_COW
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=60,y=56
@@ -22752,6 +23916,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=60,y=57
@@ -22769,18 +23934,21 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=60,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=60,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=60,y=62
@@ -22910,18 +24078,21 @@ BeginPlot
 	x=61,y=18
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=61,y=19
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=61,y=20
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=61,y=21
@@ -22945,6 +24116,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=61,y=25
@@ -22954,6 +24126,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=61,y=26
@@ -22961,24 +24134,28 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=61,y=27
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=61,y=28
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=61,y=29
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=61,y=30
@@ -22987,6 +24164,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=61,y=31
@@ -22994,38 +24172,45 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=61,y=32
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=61,y=33
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=61,y=34
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=61,y=35
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=61,y=36
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=61,y=37
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=61,y=38
@@ -23033,6 +24218,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=61,y=39
@@ -23049,6 +24235,7 @@ BeginPlot
 	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=61,y=42
@@ -23071,6 +24258,7 @@ BeginPlot
 	BonusType=BONUS_PIG
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=61,y=46
@@ -23078,12 +24266,14 @@ BeginPlot
 	BonusType=BONUS_WINE
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=61,y=47
 	BonusType=BONUS_PIG
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=61,y=48
@@ -23091,11 +24281,13 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=61,y=49
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=61,y=50
@@ -23104,6 +24296,7 @@ BeginPlot
 	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=61,y=51
@@ -23113,12 +24306,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=61,y=52
 	BonusType=BONUS_PIG
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=61,y=53
@@ -23126,12 +24321,14 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=61,y=54
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=61,y=55
@@ -23156,6 +24353,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=61,y=59
@@ -23164,6 +24362,7 @@ BeginPlot
 	BonusType=BONUS_PIG
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=61,y=60
@@ -23172,12 +24371,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=61,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=61,y=62
@@ -23185,6 +24386,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=61,y=63
@@ -23296,21 +24498,25 @@ BeginPlot
 	BonusType=BONUS_SALTPETER
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=62,y=16
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=62,y=17
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=62,y=18
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=62,y=19
@@ -23319,6 +24525,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=62,y=20
@@ -23327,18 +24534,21 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=62,y=21
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=62,y=22
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=62,y=23
@@ -23346,6 +24556,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=62,y=24
@@ -23353,6 +24564,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=62,y=25
@@ -23364,6 +24576,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=62,y=26
@@ -23373,12 +24586,14 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=62,y=27
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=62,y=28
@@ -23386,23 +24601,27 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=62,y=29
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=62,y=30
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=62,y=31
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=62,y=32
@@ -23414,32 +24633,38 @@ BeginPlot
 	BonusType=BONUS_SALT
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=62,y=34
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=62,y=35
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=62,y=36
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=62,y=37
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=62,y=38
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=62,y=39
@@ -23462,6 +24687,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=62,y=42
@@ -23477,6 +24703,7 @@ BeginPlot
 	x=62,y=44
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=62,y=45
@@ -23485,12 +24712,14 @@ BeginPlot
 	BonusType=BONUS_IRON
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=62,y=46
 	BonusType=BONUS_WINE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=62,y=47
@@ -23504,11 +24733,13 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=62,y=49
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=62,y=50
@@ -23517,6 +24748,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=62,y=51
@@ -23527,6 +24759,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=62,y=52
@@ -23535,6 +24768,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=62,y=53
@@ -23544,12 +24778,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=62,y=54
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=62,y=55
@@ -23560,6 +24796,7 @@ BeginPlot
 	x=62,y=56
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=62,y=57
@@ -23568,6 +24805,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=62,y=58
@@ -23580,6 +24818,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=62,y=60
@@ -23587,18 +24826,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=62,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=62,y=62
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=62,y=63
@@ -23608,6 +24850,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=62,y=64
@@ -23697,12 +24940,14 @@ BeginPlot
 	x=63,y=12
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=63,y=13
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=63,y=14
@@ -23711,22 +24956,26 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=63,y=15
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=63,y=16
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=63,y=17
 	BonusType=BONUS_URANIUM
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=63,y=18
@@ -23735,6 +24984,7 @@ BeginPlot
 	BonusType=BONUS_GEMS
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=63,y=19
@@ -23743,6 +24993,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=63,y=20
@@ -23750,18 +25001,21 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=63,y=21
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=63,y=22
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=63,y=23
@@ -23770,6 +25024,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=63,y=24
@@ -23778,6 +25033,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=63,y=25
@@ -23788,12 +25044,14 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=63,y=26
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=63,y=27
@@ -23804,6 +25062,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=63,y=28
@@ -23812,55 +25071,65 @@ BeginPlot
 	BonusType=BONUS_RICE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=63,y=29
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=63,y=30
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=63,y=31
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=63,y=32
 	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=63,y=33
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=63,y=34
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=63,y=35
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=63,y=36
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=63,y=37
 	BonusType=BONUS_OIL
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=63,y=38
@@ -23888,6 +25157,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=63,y=43
@@ -23895,12 +25165,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=63,y=44
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=63,y=45
@@ -23921,12 +25193,14 @@ BeginPlot
 	x=63,y=48
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=63,y=49
 	BonusType=BONUS_SILVER
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=63,y=50
@@ -23934,6 +25208,7 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=63,y=51
@@ -23943,12 +25218,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=63,y=52
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=63,y=53
@@ -23956,12 +25233,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=63,y=54
 	BonusType=BONUS_COW
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=63,y=55
@@ -23979,18 +25258,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=63,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=63,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=63,y=60
@@ -24002,6 +25284,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=63,y=62
@@ -24010,12 +25293,14 @@ BeginPlot
 	BonusType=BONUS_IRON
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=63,y=63
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=63,y=64
@@ -24023,6 +25308,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=63,y=65
@@ -24039,6 +25325,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=64,y=0
@@ -24109,12 +25396,14 @@ BeginPlot
 	BonusType=BONUS_COAL
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=64,y=13
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=64,y=14
@@ -24124,12 +25413,14 @@ BeginPlot
 	BonusType=BONUS_COPPER
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=64,y=15
 	ScriptData=(dp1
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=64,y=16
@@ -24137,11 +25428,13 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=64,y=17
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=64,y=18
@@ -24150,12 +25443,14 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=64,y=19
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=64,y=20
@@ -24164,6 +25459,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=64,y=21
@@ -24171,6 +25467,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=64,y=22
@@ -24181,6 +25478,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=64,y=23
@@ -24189,6 +25487,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=64,y=24
@@ -24197,6 +25496,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=64,y=25
@@ -24206,18 +25506,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=64,y=26
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=64,y=27
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=64,y=28
@@ -24226,6 +25529,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=64,y=29
@@ -24234,50 +25538,59 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=64,y=30
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=64,y=31
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=64,y=32
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=64,y=33
 	BonusType=BONUS_SALTPETER
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=64,y=34
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=64,y=35
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=64,y=36
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=64,y=37
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=64,y=38
@@ -24310,6 +25623,7 @@ BeginPlot
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=64,y=44
@@ -24329,12 +25643,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=64,y=47
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=64,y=48
@@ -24342,6 +25658,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=64,y=49
@@ -24350,6 +25667,7 @@ BeginPlot
 	BonusType=BONUS_SALT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=64,y=50
@@ -24359,23 +25677,27 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=64,y=51
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=64,y=52
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=64,y=53
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=64,y=54
@@ -24384,6 +25706,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=64,y=55
@@ -24433,6 +25756,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=64,y=63
@@ -24441,12 +25765,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=64,y=64
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=64,y=65
@@ -24530,12 +25856,14 @@ BeginPlot
 	x=65,y=12
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=65,y=13
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=65,y=14
@@ -24544,29 +25872,34 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=65,y=15
 	ScriptData=(dp1
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=65,y=16
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=65,y=17
 	BonusType=BONUS_SALT
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=65,y=18
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=65,y=19
@@ -24575,6 +25908,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=65,y=20
@@ -24583,6 +25917,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=65,y=21
@@ -24591,6 +25926,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=65,y=22
@@ -24599,6 +25935,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=65,y=23
@@ -24607,6 +25944,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=65,y=24
@@ -24615,6 +25953,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=65,y=25
@@ -24623,6 +25962,7 @@ BeginPlot
 	BonusType=BONUS_RICE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=65,y=26
@@ -24631,6 +25971,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=65,y=27
@@ -24640,6 +25981,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=65,y=28
@@ -24648,6 +25990,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=65,y=29
@@ -24656,48 +25999,57 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=65,y=30
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=65,y=31
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=65,y=32
 	BonusType=BONUS_URANIUM
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=65,y=33
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=65,y=34
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=65,y=35
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=65,y=36
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=65,y=37
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=65,y=38
@@ -24739,11 +26091,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=65,y=46
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=65,y=47
@@ -24751,6 +26105,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=65,y=48
@@ -24758,18 +26113,21 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=65,y=49
 	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=65,y=50
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=65,y=51
@@ -24779,6 +26137,7 @@ BeginPlot
 	BonusType=BONUS_COAL
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=65,y=52
@@ -24786,6 +26145,7 @@ BeginPlot
 	BonusType=BONUS_COPPER
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=65,y=53
@@ -24795,6 +26155,7 @@ BeginPlot
 	BonusType=BONUS_CANNABIS
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=65,y=54
@@ -24804,6 +26165,7 @@ BeginPlot
 	BonusType=BONUS_PIG
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=65,y=55
@@ -24811,6 +26173,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=65,y=56
@@ -24820,6 +26183,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=65,y=57
@@ -24840,6 +26204,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=65,y=60
@@ -24847,6 +26212,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=65,y=61
@@ -24858,12 +26224,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=65,y=63
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=65,y=64
@@ -24871,6 +26239,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=65,y=65
@@ -24887,12 +26256,14 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=66,y=0
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=66,y=1
@@ -24956,6 +26327,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=66,y=13
@@ -24963,6 +26335,7 @@ BeginPlot
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=66,y=14
@@ -24973,29 +26346,34 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=66,y=15
 	ScriptData=(dp1
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=66,y=16
 	BonusType=BONUS_IRON
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=66,y=17
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=66,y=18
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=66,y=19
@@ -25005,6 +26383,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=66,y=20
@@ -25012,18 +26391,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=66,y=21
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=66,y=22
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=66,y=23
@@ -25033,6 +26415,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=66,y=24
@@ -25041,17 +26424,20 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=66,y=25
 	BonusType=BONUS_COFFEE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=66,y=26
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=66,y=27
@@ -25059,67 +26445,79 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=66,y=28
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=66,y=29
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=66,y=30
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=66,y=31
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=66,y=32
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=66,y=33
 	BonusType=BONUS_SALT
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=66,y=34
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=66,y=35
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=66,y=36
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=66,y=37
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=66,y=38
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=66,y=39
@@ -25141,6 +26539,7 @@ BeginPlot
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=66,y=43
@@ -25149,6 +26548,7 @@ BeginPlot
 	BonusType=BONUS_SILVER
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=66,y=44
@@ -25156,12 +26556,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=66,y=45
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=66,y=46
@@ -25170,6 +26572,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=66,y=47
@@ -25178,24 +26581,28 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=66,y=48
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=66,y=49
 	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=66,y=50
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=66,y=51
@@ -25207,6 +26614,7 @@ BeginPlot
 	BonusType=BONUS_IRON
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=66,y=52
@@ -25216,6 +26624,7 @@ BeginPlot
 	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=66,y=53
@@ -25224,12 +26633,14 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=66,y=54
 	ScriptData=(dp1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=66,y=55
@@ -25237,6 +26648,7 @@ BeginPlot
 	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=66,y=56
@@ -25246,12 +26658,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=66,y=57
 	ScriptData=(dp1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=66,y=58
@@ -25264,6 +26678,7 @@ BeginPlot
 	ScriptData=(dp1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=66,y=60
@@ -25272,6 +26687,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=66,y=61
@@ -25279,24 +26695,28 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=66,y=62
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=66,y=63
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=66,y=64
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=66,y=65
@@ -25319,6 +26739,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=67,y=1
@@ -25380,12 +26801,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=67,y=13
 	ScriptData=(dp1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=67,y=14
@@ -25393,6 +26816,7 @@ BeginPlot
 	BonusType=BONUS_GOLD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=67,y=15
@@ -25402,6 +26826,7 @@ BeginPlot
 	FeatureType=FEATURE_HOTSPRINGS, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=67,y=16
@@ -25409,18 +26834,21 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=67,y=17
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=67,y=18
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=67,y=19
@@ -25432,12 +26860,14 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=67,y=20
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=67,y=21
@@ -25445,6 +26875,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=67,y=22
@@ -25456,17 +26887,20 @@ BeginPlot
 	BonusType=BONUS_COFFEE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=67,y=24
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=67,y=25
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=67,y=26
@@ -25478,6 +26912,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=67,y=28
@@ -25491,55 +26926,65 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=67,y=30
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=67,y=31
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=67,y=32
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=67,y=33
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=67,y=34
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=67,y=35
 	BonusType=BONUS_INCENSE
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=67,y=36
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=67,y=37
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=67,y=38
 	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=67,y=39
@@ -25566,6 +27011,7 @@ BeginPlot
 	StartingPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=67,y=44
@@ -25577,6 +27023,7 @@ BeginPlot
 	BonusType=BONUS_WINE
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=67,y=46
@@ -25584,30 +27031,35 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=67,y=47
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=67,y=48
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=67,y=49
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=67,y=50
 	BonusType=BONUS_SALTPETER
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=67,y=51
@@ -25615,6 +27067,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=67,y=52
@@ -25622,6 +27075,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=67,y=53
@@ -25630,12 +27084,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=67,y=54
 	ScriptData=(dp1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=67,y=55
@@ -25643,6 +27099,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=67,y=56
@@ -25652,12 +27109,14 @@ BeginPlot
 	BonusType=BONUS_COW
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=67,y=57
 	ScriptData=(dp1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=67,y=58
@@ -25671,6 +27130,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=67,y=60
@@ -25684,6 +27144,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=67,y=62
@@ -25695,12 +27156,14 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=67,y=64
 	BonusType=BONUS_ALUMINUM
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=67,y=65
@@ -25723,11 +27186,13 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=68,y=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=68,y=2
@@ -25789,18 +27254,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=68,y=14
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=68,y=15
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=68,y=16
@@ -25810,24 +27278,28 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=68,y=17
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=68,y=18
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=68,y=19
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=68,y=20
@@ -25836,23 +27308,27 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=68,y=21
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=68,y=22
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=68,y=23
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=68,y=24
@@ -25870,12 +27346,14 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=68,y=27
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=68,y=28
@@ -25884,6 +27362,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=68,y=29
@@ -25892,6 +27371,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=68,y=30
@@ -25902,6 +27382,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=68,y=31
@@ -25911,6 +27392,7 @@ BeginPlot
 	BonusType=BONUS_COW
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=68,y=32
@@ -25919,24 +27401,28 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=68,y=33
 	ScriptData=(dp1
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=68,y=34
 	ScriptData=(dp1
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=68,y=35
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=68,y=36
@@ -25944,6 +27430,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=68,y=37
@@ -25953,6 +27440,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=68,y=38
@@ -25961,6 +27449,7 @@ BeginPlot
 	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=68,y=39
@@ -25977,6 +27466,7 @@ BeginPlot
 	BonusType=BONUS_WINE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=68,y=42
@@ -26000,6 +27490,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=68,y=46
@@ -26009,6 +27500,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=68,y=47
@@ -26016,12 +27508,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=68,y=48
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=68,y=49
@@ -26029,6 +27523,7 @@ BeginPlot
 	BonusType=BONUS_URANIUM
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=68,y=50
@@ -26036,30 +27531,35 @@ BeginPlot
 	BonusType=BONUS_SALT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=68,y=51
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=68,y=52
 	BonusType=BONUS_CANNABIS
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=68,y=53
 	BonusType=BONUS_COW
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=68,y=54
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=68,y=55
@@ -26068,6 +27568,7 @@ BeginPlot
 	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=68,y=56
@@ -26076,12 +27577,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=68,y=57
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=68,y=58
@@ -26090,35 +27593,41 @@ BeginPlot
 	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=68,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=68,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=68,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=68,y=62
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=68,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=68,y=64
@@ -26146,11 +27655,13 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=69,y=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=69,y=2
@@ -26222,6 +27733,7 @@ BeginPlot
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=69,y=16
@@ -26230,6 +27742,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=69,y=17
@@ -26237,6 +27750,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=69,y=18
@@ -26244,6 +27758,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=69,y=19
@@ -26252,6 +27767,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=69,y=20
@@ -26261,6 +27777,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=69,y=21
@@ -26268,29 +27785,34 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=69,y=22
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=69,y=23
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=69,y=24
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=69,y=25
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=69,y=26
@@ -26298,6 +27820,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=69,y=27
@@ -26309,18 +27832,21 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=69,y=29
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=69,y=30
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=69,y=31
@@ -26330,6 +27856,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=69,y=32
@@ -26338,6 +27865,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=69,y=33
@@ -26348,6 +27876,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=69,y=34
@@ -26357,6 +27886,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=69,y=35
@@ -26365,6 +27895,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=69,y=36
@@ -26373,6 +27904,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=69,y=37
@@ -26381,6 +27913,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=69,y=38
@@ -26392,6 +27925,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=69,y=39
@@ -26408,6 +27942,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=69,y=42
@@ -26430,12 +27965,14 @@ BeginPlot
 	BonusType=BONUS_MARBLE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=69,y=46
 	BonusType=BONUS_COW
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=69,y=47
@@ -26443,11 +27980,13 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=69,y=48
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=69,y=49
@@ -26455,12 +27994,14 @@ BeginPlot
 	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=69,y=50
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=69,y=51
@@ -26469,6 +28010,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=69,y=52
@@ -26477,6 +28019,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=69,y=53
@@ -26485,12 +28028,14 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=69,y=54
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=69,y=55
@@ -26501,6 +28046,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=69,y=56
@@ -26509,6 +28055,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=69,y=57
@@ -26517,6 +28064,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=69,y=58
@@ -26528,12 +28076,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=69,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=69,y=61
@@ -26545,11 +28095,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=69,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=69,y=64
@@ -26579,11 +28131,13 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=70,y=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=70,y=2
@@ -26659,6 +28213,7 @@ BeginPlot
 	x=70,y=16
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=70,y=17
@@ -26666,6 +28221,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=70,y=18
@@ -26673,6 +28229,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=70,y=19
@@ -26680,6 +28237,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=70,y=20
@@ -26691,6 +28249,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=70,y=21
@@ -26715,6 +28274,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=70,y=25
@@ -26724,6 +28284,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=70,y=26
@@ -26740,12 +28301,14 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=70,y=29
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=70,y=30
@@ -26753,6 +28316,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=70,y=31
@@ -26762,6 +28326,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=70,y=32
@@ -26769,6 +28334,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=70,y=33
@@ -26776,6 +28342,7 @@ BeginPlot
 	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=70,y=34
@@ -26783,30 +28350,35 @@ BeginPlot
 	BonusType=BONUS_IRON
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=70,y=35
 	BonusType=BONUS_STONE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=70,y=36
 	BonusType=BONUS_COPPER
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=70,y=37
 	BonusType=BONUS_STONE
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=70,y=38
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=70,y=39
@@ -26835,6 +28407,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=70,y=44
@@ -26851,6 +28424,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=70,y=47
@@ -26862,12 +28436,14 @@ BeginPlot
 	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=70,y=49
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=70,y=50
@@ -26875,6 +28451,7 @@ BeginPlot
 	BonusType=BONUS_COW
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=70,y=51
@@ -26884,12 +28461,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=70,y=52
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=70,y=53
@@ -26897,12 +28476,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=70,y=54
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=70,y=55
@@ -26911,23 +28492,27 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=70,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=70,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=70,y=58
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=70,y=59
@@ -26940,6 +28525,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=70,y=61
@@ -26951,11 +28537,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=70,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=70,y=64
@@ -26984,11 +28572,13 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=71,y=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=71,y=2
@@ -27090,6 +28680,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=71,y=21
@@ -27097,24 +28688,28 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=71,y=22
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=71,y=23
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=71,y=24
 	BonusType=BONUS_RICE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=71,y=25
@@ -27123,12 +28718,14 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=71,y=26
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=71,y=27
@@ -27136,12 +28733,14 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=71,y=28
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=71,y=29
@@ -27149,39 +28748,46 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=71,y=30
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=71,y=31
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=71,y=32
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=71,y=33
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=71,y=34
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=71,y=35
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=71,y=36
@@ -27197,6 +28803,7 @@ BeginPlot
 	x=71,y=38
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=71,y=39
@@ -27213,6 +28820,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=71,y=42
@@ -27225,6 +28833,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=71,y=44
@@ -27232,6 +28841,7 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=71,y=45
@@ -27241,6 +28851,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=71,y=46
@@ -27263,12 +28874,14 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=71,y=50
 	BonusType=BONUS_CANNABIS
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=71,y=51
@@ -27277,12 +28890,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=71,y=52
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=71,y=53
@@ -27290,6 +28905,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=71,y=54
@@ -27299,28 +28915,33 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=71,y=55
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=71,y=56
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=71,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=71,y=58
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=71,y=59
@@ -27329,6 +28950,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=71,y=60
@@ -27337,6 +28959,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=71,y=61
@@ -27380,12 +29003,14 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=72,y=1
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=72,y=2
@@ -27485,6 +29110,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=72,y=21
@@ -27492,22 +29118,26 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=72,y=22
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=72,y=23
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=72,y=24
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=72,y=25
@@ -27515,12 +29145,14 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=72,y=26
 	BonusType=BONUS_SALTPETER
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=72,y=27
@@ -27531,11 +29163,13 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=72,y=28
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=72,y=29
@@ -27544,6 +29178,7 @@ BeginPlot
 	BonusType=BONUS_COFFEE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=72,y=30
@@ -27552,6 +29187,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=72,y=31
@@ -27560,22 +29196,26 @@ BeginPlot
 	BonusType=BONUS_COW
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=72,y=32
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=72,y=33
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=72,y=34
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=72,y=35
@@ -27592,17 +29232,20 @@ BeginPlot
 	BonusType=BONUS_SALTPETER
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=72,y=38
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=72,y=39
 	BonusType=BONUS_LEMON
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=72,y=40
@@ -27625,12 +29268,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=72,y=44
 	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=72,y=45
@@ -27640,6 +29285,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=72,y=46
@@ -27656,12 +29302,14 @@ BeginPlot
 	BonusType=BONUS_WINE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=72,y=49
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=72,y=50
@@ -27672,6 +29320,7 @@ BeginPlot
 	BonusType=BONUS_IRON
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=72,y=51
@@ -27679,18 +29328,21 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=72,y=52
 	BonusType=BONUS_SALTPETER
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=72,y=53
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=72,y=54
@@ -27699,6 +29351,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=72,y=55
@@ -27706,12 +29359,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=72,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=72,y=57
@@ -27722,6 +29377,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=72,y=58
@@ -27730,6 +29386,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=72,y=59
@@ -27738,18 +29395,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=72,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=72,y=61
 	BonusType=BONUS_ALUMINUM
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=72,y=62
@@ -27788,6 +29448,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=73,y=1
@@ -27872,6 +29533,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=73,y=17
@@ -27879,6 +29541,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=73,y=18
@@ -27925,11 +29588,13 @@ BeginPlot
 	x=73,y=26
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=73,y=27
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=73,y=28
@@ -27938,6 +29603,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=73,y=29
@@ -27946,22 +29612,26 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=73,y=30
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=73,y=31
 	BonusType=BONUS_COFFEE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=73,y=32
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=73,y=33
@@ -27992,6 +29662,7 @@ BeginPlot
 	x=73,y=38
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=73,y=39
@@ -28000,6 +29671,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=73,y=40
@@ -28008,6 +29680,7 @@ BeginPlot
 	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=73,y=41
@@ -28015,11 +29688,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=73,y=42
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=73,y=43
@@ -28028,6 +29703,7 @@ BeginPlot
 	BonusType=BONUS_IRON
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=73,y=44
@@ -28036,12 +29712,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=73,y=45
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=73,y=46
@@ -28072,11 +29750,13 @@ BeginPlot
 	BonusType=BONUS_COAL
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=73,y=51
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=73,y=52
@@ -28085,12 +29765,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=73,y=53
 	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=73,y=54
@@ -28099,34 +29781,40 @@ BeginPlot
 	StartingPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=73,y=55
 	BonusType=BONUS_COW
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=73,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=73,y=57
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=73,y=58
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=73,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=73,y=60
@@ -28134,21 +29822,25 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=73,y=61
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=73,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=73,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=73,y=64
@@ -28177,6 +29869,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=74,y=1
@@ -28256,12 +29949,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=74,y=16
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=74,y=17
@@ -28269,6 +29964,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=74,y=18
@@ -28277,12 +29973,14 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=74,y=19
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=74,y=20
@@ -28324,6 +30022,7 @@ BeginPlot
 	x=74,y=27
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=74,y=28
@@ -28334,6 +30033,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=74,y=29
@@ -28342,11 +30042,13 @@ BeginPlot
 	BonusType=BONUS_INCENSE
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=74,y=30
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=74,y=31
@@ -28379,34 +30081,40 @@ BeginPlot
 	x=74,y=36
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=74,y=37
 	BonusType=BONUS_STONE
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=74,y=38
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=74,y=39
 	BonusType=BONUS_SALT
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=74,y=40
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=74,y=41
 	BonusType=BONUS_SILVER
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=74,y=42
@@ -28416,6 +30124,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=74,y=43
@@ -28423,12 +30132,14 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=74,y=44
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=74,y=45
@@ -28437,6 +30148,7 @@ BeginPlot
 	BonusType=BONUS_COPPER
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=74,y=46
@@ -28454,12 +30166,14 @@ BeginPlot
 	ScriptData=(dp1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=74,y=49
 	ScriptData=(dp1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=74,y=50
@@ -28468,6 +30182,7 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=74,y=51
@@ -28475,6 +30190,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=74,y=52
@@ -28483,12 +30199,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=74,y=53
 	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=74,y=54
@@ -28498,45 +30216,53 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=74,y=55
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=74,y=56
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=74,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=74,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=74,y=59
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=74,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=74,y=61
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=74,y=62
@@ -28574,6 +30300,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=75,y=1
@@ -28656,6 +30383,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=75,y=17
@@ -28663,23 +30391,27 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=75,y=18
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=75,y=19
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=75,y=20
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=75,y=21
@@ -28721,17 +30453,20 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=75,y=29
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=75,y=30
 	BonusType=BONUS_URANIUM
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=75,y=31
@@ -28754,40 +30489,47 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=75,y=35
 	StartingPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=75,y=36
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=75,y=37
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=75,y=38
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=75,y=39
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=75,y=40
 	BonusType=BONUS_INCENSE
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=75,y=41
@@ -28796,6 +30538,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=75,y=42
@@ -28803,6 +30546,7 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=75,y=43
@@ -28811,6 +30555,7 @@ BeginPlot
 	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=75,y=44
@@ -28819,24 +30564,28 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=75,y=45
 	BonusType=BONUS_WINE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=75,y=46
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=75,y=47
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=75,y=48
@@ -28844,12 +30593,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=75,y=49
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=75,y=50
@@ -28861,6 +30612,7 @@ BeginPlot
 	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=75,y=51
@@ -28868,23 +30620,27 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=75,y=52
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=75,y=53
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=75,y=54
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=75,y=55
@@ -28892,12 +30648,14 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=75,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=75,y=57
@@ -28905,32 +30663,38 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=75,y=58
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=75,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=75,y=60
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=75,y=61
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=75,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=75,y=63
@@ -28963,6 +30727,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=76,y=1
@@ -29055,6 +30820,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=76,y=19
@@ -29062,12 +30828,14 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=76,y=20
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=76,y=21
@@ -29075,6 +30843,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=76,y=22
@@ -29115,11 +30884,13 @@ BeginPlot
 	x=76,y=29
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=76,y=30
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=76,y=31
@@ -29133,12 +30904,14 @@ BeginPlot
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=76,y=33
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=76,y=34
@@ -29146,35 +30919,41 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=76,y=35
 	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=76,y=36
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=76,y=37
 	BonusType=BONUS_COPPER
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=76,y=38
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=76,y=39
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=76,y=40
@@ -29183,6 +30962,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=76,y=41
@@ -29191,12 +30971,14 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=76,y=42
 	BonusType=BONUS_OIL
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=76,y=43
@@ -29205,28 +30987,33 @@ BeginPlot
 	BonusType=BONUS_SALTPETER
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=76,y=44
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=76,y=45
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=76,y=46
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=76,y=47
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=76,y=48
@@ -29234,6 +31021,7 @@ BeginPlot
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=76,y=49
@@ -29241,6 +31029,7 @@ BeginPlot
 	BonusType=BONUS_OIL
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=76,y=50
@@ -29250,6 +31039,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=76,y=51
@@ -29258,23 +31048,27 @@ BeginPlot
 	BonusType=BONUS_COAL
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=76,y=52
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=76,y=53
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=76,y=54
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=76,y=55
@@ -29282,47 +31076,55 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=76,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=76,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=76,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=76,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=76,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=76,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=76,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=76,y=63
@@ -29333,11 +31135,13 @@ BeginPlot
 	x=76,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=76,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=76,y=66
@@ -29355,6 +31159,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=77,y=1
@@ -29505,6 +31310,7 @@ BeginPlot
 	x=77,y=30
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 EndPlot
 BeginPlot
 	x=77,y=31
@@ -29516,40 +31322,47 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=77,y=33
 	BonusType=BONUS_IRON
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=77,y=34
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=77,y=35
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=77,y=36
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=77,y=37
 	BonusType=BONUS_OIL
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=77,y=38
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=77,y=39
@@ -29557,6 +31370,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=77,y=40
@@ -29565,6 +31379,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=77,y=41
@@ -29573,6 +31388,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=77,y=42
@@ -29580,6 +31396,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=77,y=43
@@ -29588,41 +31405,48 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=77,y=44
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=77,y=45
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=77,y=46
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=77,y=47
 	BonusType=BONUS_URANIUM
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=77,y=48
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=77,y=49
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=77,y=50
@@ -29630,12 +31454,14 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=77,y=51
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=77,y=52
@@ -29646,6 +31472,7 @@ BeginPlot
 	BonusType=BONUS_SALTPETER
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=77,y=53
@@ -29653,6 +31480,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=77,y=54
@@ -29660,6 +31488,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=77,y=55
@@ -29670,45 +31499,53 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=77,y=56
 	BonusType=BONUS_COW
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=77,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=77,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=77,y=59
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=77,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=77,y=61
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=77,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=77,y=63
@@ -29724,11 +31561,13 @@ BeginPlot
 	x=77,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=77,y=66
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=77,y=67
@@ -29741,6 +31580,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=78,y=1
@@ -29909,40 +31749,47 @@ BeginPlot
 	x=78,y=33
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=78,y=34
 	BonusType=BONUS_SALTPETER
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=78,y=35
 	BonusType=BONUS_SALT
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=78,y=36
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=78,y=37
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=78,y=38
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=78,y=39
 	BonusType=BONUS_OIL
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=78,y=40
@@ -29951,6 +31798,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=78,y=41
@@ -29958,36 +31806,42 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=78,y=42
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=78,y=43
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=78,y=44
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=78,y=45
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=78,y=46
 	BonusType=BONUS_WINE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=78,y=47
@@ -30009,34 +31863,40 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=78,y=51
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=78,y=52
 	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=78,y=53
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=78,y=54
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=78,y=55
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=78,y=56
@@ -30045,23 +31905,27 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=78,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=78,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=78,y=59
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=78,y=60
@@ -30071,6 +31935,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=78,y=61
@@ -30079,6 +31944,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=78,y=62
@@ -30086,11 +31952,13 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=78,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=78,y=64
@@ -30113,12 +31981,14 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=79,y=0
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=79,y=1
@@ -30243,6 +32113,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=79,y=25
@@ -30290,30 +32161,35 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=79,y=34
 	BonusType=BONUS_NATURAL_GAS
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=79,y=35
 	BonusType=BONUS_OIL
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=79,y=36
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=79,y=37
 	BonusType=BONUS_OIL
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=79,y=38
@@ -30334,6 +32210,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=79,y=41
@@ -30341,23 +32218,27 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=79,y=42
 	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=79,y=43
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=79,y=44
 	BonusType=BONUS_DYE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=79,y=45
@@ -30393,6 +32274,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=79,y=51
@@ -30401,29 +32283,34 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=79,y=52
 	ScriptData=(dp1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=79,y=53
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=79,y=54
 	BonusType=BONUS_COPPER
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=79,y=55
 	BonusType=BONUS_OIL
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=79,y=56
@@ -30432,12 +32319,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=79,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=79,y=58
@@ -30447,12 +32336,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=79,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=79,y=60
@@ -30460,17 +32351,20 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=79,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=79,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=79,y=63
@@ -30498,12 +32392,14 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=80,y=0
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=80,y=1
@@ -30662,6 +32558,7 @@ BeginPlot
 	x=80,y=31
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=80,y=32
@@ -30678,17 +32575,20 @@ BeginPlot
 	BonusType=BONUS_INCENSE
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=80,y=35
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=80,y=36
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=80,y=37
@@ -30711,6 +32611,7 @@ BeginPlot
 	x=80,y=40
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=80,y=41
@@ -30718,21 +32619,25 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=80,y=42
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=80,y=43
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=80,y=44
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=80,y=45
@@ -30748,29 +32653,34 @@ BeginPlot
 	x=80,y=47
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=80,y=48
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=80,y=49
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=80,y=50
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=80,y=51
 	ScriptData=(dp1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=80,y=52
@@ -30779,22 +32689,26 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=80,y=53
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=80,y=54
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=80,y=55
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=80,y=56
@@ -30805,6 +32719,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=80,y=57
@@ -30813,6 +32728,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=80,y=58
@@ -30824,6 +32740,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=80,y=59
@@ -30832,6 +32749,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=80,y=60
@@ -30841,21 +32759,25 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=80,y=61
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=80,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=80,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=80,y=64
@@ -30879,6 +32801,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=0
@@ -31061,18 +32984,21 @@ BeginPlot
 	x=81,y=35
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=36
 	BonusType=BONUS_OIL
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=37
 	BonusType=BONUS_ALUMINUM
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=38
@@ -31084,68 +33010,80 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=40
 	BonusType=BONUS_WINE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=41
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=42
 	BonusType=BONUS_OIL
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=43
 	BonusType=BONUS_NATURAL_GAS
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=44
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=45
 	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=46
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=47
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=48
 	BonusType=BONUS_COPPER
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=49
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=50
 	ScriptData=(dp1
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=51
@@ -31153,6 +33091,7 @@ BeginPlot
 	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=52
@@ -31164,6 +33103,7 @@ BeginPlot
 	BonusType=BONUS_STONE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=53
@@ -31172,62 +33112,73 @@ BeginPlot
 	BonusType=BONUS_URANIUM
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=54
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=55
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=60
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=61
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=81,y=64
@@ -31250,6 +33201,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=82,y=0
@@ -31438,6 +33390,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=82,y=37
@@ -31454,6 +33407,7 @@ BeginPlot
 	x=82,y=39
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=82,y=40
@@ -31461,37 +33415,44 @@ BeginPlot
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=82,y=41
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=82,y=42
 	BonusType=BONUS_INCENSE
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=82,y=43
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=82,y=44
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=82,y=45
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=82,y=46
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=82,y=47
@@ -31500,6 +33461,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=82,y=48
@@ -31516,46 +33478,54 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=82,y=51
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=82,y=52
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=82,y=53
 	BonusType=BONUS_SALTPETER
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=82,y=54
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=82,y=55
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=82,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=82,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=82,y=58
@@ -31563,34 +33533,40 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=82,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=82,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=82,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=82,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=82,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=82,y=64
@@ -31713,6 +33689,7 @@ BeginPlot
 	x=83,y=18
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=83,y=19
@@ -31821,41 +33798,48 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=83,y=40
 	BonusType=BONUS_IRON
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=83,y=41
 	BonusType=BONUS_STONE
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=83,y=42
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=83,y=43
 	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=83,y=44
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=83,y=45
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=83,y=46
@@ -31865,6 +33849,7 @@ BeginPlot
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=83,y=47
@@ -31873,6 +33858,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=83,y=48
@@ -31889,17 +33875,20 @@ BeginPlot
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=83,y=51
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=83,y=52
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=83,y=53
@@ -31909,6 +33898,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=83,y=54
@@ -31916,12 +33906,14 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=83,y=55
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=83,y=56
@@ -31929,24 +33921,28 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=83,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=83,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=83,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=83,y=60
@@ -31955,6 +33951,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=83,y=61
@@ -31963,11 +33960,13 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=83,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=83,y=63
@@ -32001,6 +34000,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=84,y=1
@@ -32201,28 +34201,33 @@ BeginPlot
 	x=84,y=39
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=40
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=41
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=42
 	BonusType=BONUS_OIL
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=43
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=44
@@ -32230,6 +34235,7 @@ BeginPlot
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=45
@@ -32239,6 +34245,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=46
@@ -32247,12 +34254,14 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=47
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=48
@@ -32261,6 +34270,7 @@ BeginPlot
 	BonusType=BONUS_SALT
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=49
@@ -32269,33 +34279,39 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=50
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=51
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=52
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=53
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=54
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=55
@@ -32305,6 +34321,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=56
@@ -32314,6 +34331,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=57
@@ -32322,6 +34340,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=58
@@ -32331,6 +34350,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=59
@@ -32338,6 +34358,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=60
@@ -32347,12 +34368,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=62
@@ -32360,21 +34383,25 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=84,y=66
@@ -32392,6 +34419,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=85,y=1
@@ -32587,6 +34615,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=39
@@ -32594,6 +34623,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=40
@@ -32601,6 +34631,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=41
@@ -32609,24 +34640,28 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=42
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=43
 	BonusType=BONUS_COPPER
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=44
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=45
@@ -32635,12 +34670,14 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=46
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=47
@@ -32648,6 +34685,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=48
@@ -32655,28 +34693,33 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=49
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=50
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=51
 	BonusType=BONUS_URANIUM
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=52
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=53
@@ -32684,12 +34727,14 @@ BeginPlot
 	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=54
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=55
@@ -32697,6 +34742,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=56
@@ -32705,6 +34751,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=57
@@ -32712,6 +34759,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=58
@@ -32720,23 +34768,27 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=61
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=62
@@ -32746,6 +34798,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=63
@@ -32753,6 +34806,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=64
@@ -32760,6 +34814,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=65
@@ -32767,6 +34822,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=85,y=66
@@ -32784,6 +34840,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=86,y=1
@@ -32816,6 +34873,7 @@ BeginPlot
 	x=86,y=6
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=7
@@ -32972,11 +35030,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=38
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=39
@@ -32987,6 +35047,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=40
@@ -32995,17 +35056,20 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=41
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=42
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=43
@@ -33013,12 +35077,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=44
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=45
@@ -33027,6 +35093,7 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=46
@@ -33034,6 +35101,7 @@ BeginPlot
 	BonusType=BONUS_URANIUM
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=47
@@ -33041,12 +35109,14 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=48
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=49
@@ -33055,6 +35125,7 @@ BeginPlot
 	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=50
@@ -33066,12 +35137,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=52
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=53
@@ -33079,6 +35152,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=54
@@ -33088,6 +35162,7 @@ BeginPlot
 	BonusType=BONUS_COW
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=55
@@ -33096,6 +35171,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=56
@@ -33104,12 +35180,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=58
@@ -33118,43 +35196,51 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=61
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=86,y=66
@@ -33172,11 +35258,13 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=87,y=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=87,y=2
@@ -33368,18 +35456,21 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=39
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=40
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=41
@@ -33390,6 +35481,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=42
@@ -33397,6 +35489,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=43
@@ -33404,6 +35497,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=44
@@ -33411,16 +35505,19 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=45
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=46
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=47
@@ -33428,18 +35525,21 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=48
 	ScriptData=(dp1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=49
 	ScriptData=(dp1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=50
@@ -33451,12 +35551,14 @@ BeginPlot
 	x=87,y=51
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=52
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=53
@@ -33464,6 +35566,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=54
@@ -33472,12 +35575,14 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=55
 	ScriptData=(dp1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=56
@@ -33485,6 +35590,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=57
@@ -33494,6 +35600,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=58
@@ -33502,43 +35609,51 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=61
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=87,y=66
@@ -33557,11 +35672,13 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=88,y=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=88,y=2
@@ -33707,6 +35824,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=30
@@ -33741,6 +35859,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=36
@@ -33748,6 +35867,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=37
@@ -33756,6 +35876,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=38
@@ -33763,40 +35884,47 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=39
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=40
 	BonusType=BONUS_MARBLE
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=41
 	BonusType=BONUS_SUGAR
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=42
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=43
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=44
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=45
@@ -33805,16 +35933,19 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=46
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=47
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=48
@@ -33827,6 +35958,7 @@ BeginPlot
 	ScriptData=(dp1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=50
@@ -33839,17 +35971,20 @@ BeginPlot
 	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=52
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=53
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=54
@@ -33859,6 +35994,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=55
@@ -33866,12 +36002,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=57
@@ -33880,50 +36018,59 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=88,y=66
@@ -33941,11 +36088,13 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=89,y=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=89,y=2
@@ -34111,6 +36260,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=34
@@ -34118,12 +36268,14 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=35
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=36
@@ -34132,6 +36284,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=37
@@ -34140,6 +36293,7 @@ BeginPlot
 	BonusType=BONUS_COTTON
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=38
@@ -34147,39 +36301,46 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=39
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=40
 	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=41
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=42
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=43
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=44
 	BonusType=BONUS_CANNABIS
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=45
@@ -34187,6 +36348,7 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=46
@@ -34195,11 +36357,13 @@ BeginPlot
 	BonusType=BONUS_CANNABIS
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=47
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=48
@@ -34207,12 +36371,14 @@ BeginPlot
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=49
 	ScriptData=(dp1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=50
@@ -34220,16 +36386,19 @@ BeginPlot
 	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=51
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=52
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=53
@@ -34238,6 +36407,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=54
@@ -34246,6 +36416,7 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=55
@@ -34253,6 +36424,7 @@ BeginPlot
 	BonusType=BONUS_PIG
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=56
@@ -34261,6 +36433,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=57
@@ -34269,49 +36442,58 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=61
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=89,y=66
@@ -34330,11 +36512,13 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=90,y=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=90,y=2
@@ -34489,6 +36673,7 @@ BeginPlot
 	BonusType=BONUS_SPICES
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=32
@@ -34498,6 +36683,7 @@ BeginPlot
 	BonusType=BONUS_URANIUM
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=33
@@ -34505,12 +36691,14 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=34
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=35
@@ -34519,6 +36707,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=36
@@ -34527,6 +36716,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=37
@@ -34534,6 +36724,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=38
@@ -34542,6 +36733,7 @@ BeginPlot
 	BonusType=BONUS_ALUMINUM
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=39
@@ -34549,6 +36741,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=40
@@ -34558,6 +36751,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=41
@@ -34566,27 +36760,32 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=42
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=43
 	BonusType=BONUS_IRON
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=44
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=45
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=46
@@ -34597,31 +36796,37 @@ BeginPlot
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=47
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=48
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=49
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=50
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=51
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=52
@@ -34629,6 +36834,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=53
@@ -34636,17 +36842,20 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=54
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=55
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=56
@@ -34655,45 +36864,53 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=61
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=64
@@ -34701,6 +36918,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=90,y=65
@@ -34725,11 +36943,13 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=91,y=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=91,y=2
@@ -34877,6 +37097,7 @@ BeginPlot
 	BonusType=BONUS_BANANA
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=31
@@ -34884,6 +37105,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=32
@@ -34893,6 +37115,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=33
@@ -34900,6 +37123,7 @@ BeginPlot
 	BonusType=BONUS_COW
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=34
@@ -34907,6 +37131,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=35
@@ -34915,6 +37140,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=36
@@ -34924,6 +37150,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=37
@@ -34931,6 +37158,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=38
@@ -34939,12 +37167,14 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=39
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=40
@@ -34953,37 +37183,44 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=41
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=42
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=43
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=44
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=45
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=46
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=47
@@ -34992,26 +37229,31 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=48
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=49
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=50
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=51
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=52
@@ -35019,11 +37261,13 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=53
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=54
@@ -35031,6 +37275,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=55
@@ -35039,6 +37284,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=56
@@ -35047,36 +37293,42 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=62
@@ -35084,6 +37336,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=63
@@ -35091,6 +37344,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=64
@@ -35098,16 +37352,19 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=66
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=91,y=67
@@ -35120,11 +37377,13 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=92,y=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=92,y=2
@@ -35285,6 +37544,7 @@ BeginPlot
 	ScriptData=(dp1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=33
@@ -35292,12 +37552,14 @@ BeginPlot
 	BonusType=BONUS_GEMS
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=34
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=35
@@ -35306,6 +37568,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=36
@@ -35314,24 +37577,28 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=37
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=38
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=39
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=40
@@ -35340,37 +37607,44 @@ BeginPlot
 	BonusType=BONUS_RICE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=41
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=42
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=43
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=44
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=45
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=46
 	BonusType=BONUS_STONE
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=47
@@ -35381,28 +37655,33 @@ BeginPlot
 	BonusType=BONUS_COPPER
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=48
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=49
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=50
 	BonusType=BONUS_OIL
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=51
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=52
@@ -35410,12 +37689,14 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=53
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=54
@@ -35424,18 +37705,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=55
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=57
@@ -35444,6 +37728,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=58
@@ -35452,6 +37737,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=59
@@ -35460,6 +37746,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=60
@@ -35469,6 +37756,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=61
@@ -35477,6 +37765,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=62
@@ -35484,26 +37773,31 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=66
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=92,y=67
@@ -35516,11 +37810,13 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=93,y=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=93,y=2
@@ -35662,12 +37958,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=30
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=31
@@ -35695,6 +37993,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=36
@@ -35703,6 +38002,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=37
@@ -35712,6 +38012,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=38
@@ -35720,12 +38021,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=39
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=40
@@ -35735,41 +38038,49 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=41
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=42
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=43
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=44
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=45
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=46
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=47
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=48
@@ -35778,23 +38089,27 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=49
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=50
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=51
 	BonusType=BONUS_SALT
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=52
@@ -35802,6 +38117,7 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=53
@@ -35810,6 +38126,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=54
@@ -35817,18 +38134,21 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=55
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=57
@@ -35838,18 +38158,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=60
@@ -35859,6 +38182,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=61
@@ -35866,31 +38190,37 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=66
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=93,y=67
@@ -35903,6 +38233,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=94,y=1
@@ -36088,6 +38419,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=37
@@ -36097,6 +38429,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=38
@@ -36105,6 +38438,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=39
@@ -36113,6 +38447,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=40
@@ -36121,44 +38456,52 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=41
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=42
 	BonusType=BONUS_INCENSE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=43
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=44
 	BonusType=BONUS_SALT
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=45
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=46
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=47
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=48
@@ -36167,33 +38510,39 @@ BeginPlot
 	BonusType=BONUS_OIL
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=49
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=50
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=51
 	BonusType=BONUS_SALTPETER
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=52
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=53
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=54
@@ -36202,6 +38551,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=55
@@ -36210,6 +38560,7 @@ BeginPlot
 	BonusType=BONUS_PIG
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=56
@@ -36218,6 +38569,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=57
@@ -36226,18 +38578,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=60
@@ -36246,37 +38601,44 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=66
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=94,y=67
@@ -36289,6 +38651,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=95,y=1
@@ -36483,11 +38846,13 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=39
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=40
@@ -36497,11 +38862,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=41
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=42
@@ -36511,27 +38878,32 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=43
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=44
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=45
 	BonusType=BONUS_URANIUM
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=46
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=47
@@ -36539,27 +38911,32 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=48
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=49
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=50
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=51
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=52
@@ -36567,6 +38944,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=53
@@ -36574,23 +38952,27 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=54
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=55
 	BonusType=BONUS_DEER
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=57
@@ -36599,12 +38981,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=59
@@ -36612,6 +38996,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=60
@@ -36620,37 +39005,44 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=66
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=95,y=67
@@ -36663,6 +39055,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=96,y=1
@@ -36868,6 +39261,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=40
@@ -36878,11 +39272,13 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=41
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=42
@@ -36892,78 +39288,92 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=43
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=44
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=45
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=46
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=47
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=48
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=49
 	BonusType=BONUS_INCENSE
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=50
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=51
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=52
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=53
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=54
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=55
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=56
@@ -36972,6 +39382,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=57
@@ -36980,6 +39391,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=58
@@ -36987,12 +39399,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=59
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=60
@@ -37001,37 +39415,44 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=66
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=96,y=67
@@ -37044,6 +39465,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=97,y=1
@@ -37192,6 +39614,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=30
@@ -37240,18 +39663,21 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=39
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=40
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=41
@@ -37260,6 +39686,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=42
@@ -37268,6 +39695,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=43
@@ -37276,60 +39704,71 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=44
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=45
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=46
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=47
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=48
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=49
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=50
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=51
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=52
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=53
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=54
@@ -37337,6 +39776,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=55
@@ -37345,6 +39785,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=56
@@ -37353,24 +39794,28 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=60
@@ -37379,27 +39824,32 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=65
@@ -37410,6 +39860,7 @@ BeginPlot
 	x=97,y=66
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=97,y=67
@@ -37422,11 +39873,13 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=98,y=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=98,y=2
@@ -37565,12 +40018,14 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=29
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=30
@@ -37602,6 +40057,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=36
@@ -37610,6 +40066,7 @@ BeginPlot
 	BonusType=BONUS_RICE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=37
@@ -37619,6 +40076,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=38
@@ -37627,6 +40085,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=39
@@ -37635,6 +40094,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=40
@@ -37643,6 +40103,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=41
@@ -37653,6 +40114,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=42
@@ -37661,6 +40123,7 @@ BeginPlot
 	FeatureType=FEATURE_HOTSPRINGS, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=43
@@ -37669,17 +40132,20 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=44
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=45
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=46
@@ -37687,26 +40153,31 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=47
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=48
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=49
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=50
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=51
@@ -37714,12 +40185,14 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=52
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=53
@@ -37727,6 +40200,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=54
@@ -37736,6 +40210,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=55
@@ -37744,30 +40219,35 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=60
@@ -37776,27 +40256,32 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=98,y=65
@@ -37819,11 +40304,13 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=99,y=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=99,y=2
@@ -37959,6 +40446,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=28
@@ -37966,6 +40454,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=29
@@ -38009,29 +40498,34 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=37
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=38
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=39
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=40
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=41
@@ -38040,6 +40534,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=42
@@ -38048,6 +40543,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=43
@@ -38056,16 +40552,19 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=44
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=45
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=46
@@ -38075,6 +40574,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=47
@@ -38082,22 +40582,26 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=48
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=49
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=50
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=51
@@ -38109,6 +40613,7 @@ BeginPlot
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=52
@@ -38117,6 +40622,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=53
@@ -38128,18 +40634,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=55
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=57
@@ -38148,6 +40657,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=58
@@ -38158,6 +40668,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=59
@@ -38166,6 +40677,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=60
@@ -38175,6 +40687,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=61
@@ -38182,26 +40695,31 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=99,y=66
@@ -38219,11 +40737,13 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=100,y=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=100,y=2
@@ -38350,6 +40870,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=27
@@ -38357,6 +40878,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=28
@@ -38374,6 +40896,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=31
@@ -38381,12 +40904,14 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=32
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=33
@@ -38394,17 +40919,20 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=34
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=35
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=36
@@ -38413,6 +40941,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=37
@@ -38421,6 +40950,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=38
@@ -38429,6 +40959,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=39
@@ -38437,6 +40968,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=40
@@ -38444,6 +40976,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=41
@@ -38452,18 +40985,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=42
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=43
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=44
@@ -38471,6 +41007,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=45
@@ -38479,18 +41016,21 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=46
 	BonusType=BONUS_ALUMINUM
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=47
 	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=48
@@ -38498,29 +41038,34 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=49
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=50
 	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=51
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=52
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=53
@@ -38537,12 +41082,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=57
@@ -38553,51 +41100,60 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=59
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=62
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=100,y=66
@@ -38615,11 +41171,13 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=101,y=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=101,y=2
@@ -38764,12 +41322,14 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=30
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=31
@@ -38788,6 +41348,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=34
@@ -38796,6 +41357,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=35
@@ -38805,6 +41367,7 @@ BeginPlot
 	BonusType=BONUS_RICE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=36
@@ -38813,6 +41376,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=37
@@ -38820,11 +41384,13 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=38
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=39
@@ -38832,12 +41398,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=40
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=41
@@ -38848,6 +41416,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=42
@@ -38857,18 +41426,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=43
 	BonusType=BONUS_RICE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=44
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=45
@@ -38879,6 +41451,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=46
@@ -38887,6 +41460,7 @@ BeginPlot
 	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=47
@@ -38895,6 +41469,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=48
@@ -38902,34 +41477,40 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=49
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=50
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=51
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=52
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=53
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=54
@@ -38946,12 +41527,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=58
@@ -38962,12 +41545,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=59
 	BonusType=BONUS_GEMS
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=60
@@ -38975,18 +41560,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=62
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=63
@@ -38994,6 +41582,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=64
@@ -39001,11 +41590,13 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=101,y=66
@@ -39023,11 +41614,13 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=102,y=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=102,y=2
@@ -39151,6 +41744,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=26
@@ -39190,6 +41784,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=33
@@ -39197,6 +41792,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=34
@@ -39206,6 +41802,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=35
@@ -39216,24 +41813,28 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=36
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=37
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=38
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=39
@@ -39241,12 +41842,14 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=40
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=41
@@ -39254,12 +41857,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=42
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=43
@@ -39268,12 +41873,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=44
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=45
@@ -39283,11 +41890,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=46
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=47
@@ -39296,63 +41905,74 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=48
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=49
 	BonusType=BONUS_URANIUM
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=50
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=51
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=52
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=53
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=54
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=55
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=58
@@ -39361,6 +41981,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=59
@@ -39369,12 +41990,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=61
@@ -39383,6 +42006,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=62
@@ -39391,6 +42015,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=63
@@ -39398,11 +42023,13 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=102,y=65
@@ -39425,11 +42052,13 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=103,y=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=103,y=2
@@ -39490,6 +42119,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=103,y=13
@@ -39500,21 +42130,25 @@ BeginPlot
 	x=103,y=14
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=103,y=15
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=103,y=16
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=103,y=17
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=103,y=18
@@ -39552,6 +42186,7 @@ BeginPlot
 	BonusType=BONUS_RICE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=25
@@ -39559,6 +42194,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=26
@@ -39611,6 +42247,7 @@ BeginPlot
 	BonusType=BONUS_PIG
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=35
@@ -39618,6 +42255,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=36
@@ -39635,6 +42273,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=39
@@ -39644,12 +42283,14 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=40
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=41
@@ -39657,12 +42298,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=42
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=43
@@ -39671,6 +42314,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=44
@@ -39678,6 +42322,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=45
@@ -39688,6 +42333,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=46
@@ -39695,6 +42341,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=47
@@ -39703,28 +42350,33 @@ BeginPlot
 	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=48
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=49
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=50
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=51
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=52
@@ -39735,35 +42387,41 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=53
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=54
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=55
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=56
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=58
@@ -39772,18 +42430,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=61
@@ -39792,23 +42453,27 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=62
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=63
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=103,y=65
@@ -39832,11 +42497,13 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=104,y=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=104,y=2
@@ -39898,6 +42565,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=104,y=13
@@ -39905,27 +42573,32 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=104,y=14
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=104,y=15
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=104,y=16
 	BonusType=BONUS_IRON
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=104,y=17
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=104,y=18
@@ -39963,12 +42636,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=25
 	BonusType=BONUS_SUGAR
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=26
@@ -39981,12 +42656,14 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=28
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=29
@@ -40036,6 +42713,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=38
@@ -40043,6 +42721,7 @@ BeginPlot
 	BonusType=BONUS_DYE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=39
@@ -40053,24 +42732,28 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=40
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=41
 	BonusType=BONUS_PIG
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=42
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=43
@@ -40080,17 +42763,20 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=44
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=45
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=46
@@ -40098,16 +42784,19 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=47
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=48
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=49
@@ -40116,23 +42805,27 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=50
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=51
 	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=52
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=53
@@ -40141,6 +42834,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=54
@@ -40148,18 +42842,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=55
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=57
@@ -40167,6 +42864,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=58
@@ -40175,12 +42873,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=60
@@ -40190,6 +42890,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=61
@@ -40198,22 +42899,26 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=62
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=104,y=65
@@ -40231,17 +42936,20 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=0
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=105,y=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=105,y=2
@@ -40298,6 +43006,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=105,y=13
@@ -40305,33 +43014,39 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=105,y=14
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=105,y=15
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=105,y=16
 	BonusType=BONUS_GOLD
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=105,y=17
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=105,y=18
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=105,y=19
@@ -40363,6 +43078,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=25
@@ -40371,6 +43087,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=26
@@ -40383,12 +43100,14 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=28
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=29
@@ -40396,6 +43115,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=30
@@ -40446,6 +43166,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=39
@@ -40455,12 +43176,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=40
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=41
@@ -40469,6 +43192,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=42
@@ -40477,6 +43201,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=43
@@ -40487,17 +43212,20 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=44
 	BonusType=BONUS_PIG
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=45
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=46
@@ -40513,6 +43241,7 @@ BeginPlot
 	x=105,y=48
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=49
@@ -40521,6 +43250,7 @@ BeginPlot
 	BonusType=BONUS_COAL
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=50
@@ -40528,6 +43258,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=51
@@ -40535,6 +43266,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=52
@@ -40543,6 +43275,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=53
@@ -40553,30 +43286,35 @@ BeginPlot
 	BonusType=BONUS_PIG
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=54
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=55
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=58
@@ -40585,6 +43323,7 @@ BeginPlot
 	FeatureType=FEATURE_HOTSPRINGS, FeatureVariety=0
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=59
@@ -40593,6 +43332,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=60
@@ -40601,32 +43341,38 @@ BeginPlot
 	BonusType=BONUS_COAL
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=105,y=66
@@ -40638,17 +43384,20 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=0
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=106,y=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=106,y=2
@@ -40705,39 +43454,46 @@ BeginPlot
 	x=106,y=12
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=106,y=13
 	BonusType=BONUS_GOLD
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=106,y=14
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=106,y=15
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=106,y=16
 	FeatureType=FEATURE_SCRUB, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=106,y=17
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=106,y=18
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=106,y=19
@@ -40775,6 +43531,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=26
@@ -40786,12 +43543,14 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=28
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=29
@@ -40801,12 +43560,14 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=30
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=31
@@ -40818,12 +43579,14 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=33
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=34
@@ -40859,6 +43622,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=40
@@ -40866,6 +43630,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=41
@@ -40873,11 +43638,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=42
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=43
@@ -40885,6 +43652,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=44
@@ -40893,6 +43661,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=45
@@ -40900,11 +43669,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=46
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=47
@@ -40921,12 +43692,14 @@ BeginPlot
 	x=106,y=49
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=50
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=51
@@ -40934,6 +43707,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=52
@@ -40941,12 +43715,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=53
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=54
@@ -40955,24 +43731,28 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=55
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=58
@@ -40983,6 +43763,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=59
@@ -40991,38 +43772,45 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=106,y=66
@@ -41040,11 +43828,13 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=107,y=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=107,y=2
@@ -41102,46 +43892,54 @@ BeginPlot
 	x=107,y=12
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=107,y=13
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=107,y=14
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=107,y=15
 	BonusType=BONUS_DEER
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=107,y=16
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=107,y=17
 	FeatureType=FEATURE_SCRUB, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=107,y=18
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=107,y=19
 	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=107,y=20
@@ -41150,6 +43948,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=107,y=21
@@ -41173,6 +43972,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=107,y=25
@@ -41261,6 +44061,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=107,y=42
@@ -41268,6 +44069,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=107,y=43
@@ -41275,6 +44077,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=107,y=44
@@ -41283,6 +44086,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=107,y=45
@@ -41306,16 +44110,19 @@ BeginPlot
 	BonusType=BONUS_COAL
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=107,y=49
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=107,y=50
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=107,y=51
@@ -41324,17 +44131,20 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=107,y=52
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=107,y=53
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=107,y=54
@@ -41344,12 +44154,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=107,y=55
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=107,y=56
@@ -41358,17 +44170,20 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=107,y=57
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=107,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=107,y=59
@@ -41377,38 +44192,45 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=107,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=107,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=107,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=107,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=107,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=107,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=107,y=66
@@ -41420,12 +44242,14 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=0
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=108,y=1
@@ -41491,40 +44315,47 @@ BeginPlot
 	x=108,y=13
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=108,y=14
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=108,y=15
 	FeatureType=FEATURE_SCRUB, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=108,y=16
 	FeatureType=FEATURE_SCRUB, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=108,y=17
 	BonusType=BONUS_SALT
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=108,y=18
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=108,y=19
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=108,y=20
@@ -41532,12 +44363,14 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=108,y=21
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=108,y=22
@@ -41565,18 +44398,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=27
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=28
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=29
@@ -41589,6 +44425,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=31
@@ -41601,6 +44438,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=33
@@ -41608,6 +44446,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=34
@@ -41616,18 +44455,21 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=35
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=36
 	BonusType=BONUS_GOLD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=37
@@ -41638,11 +44480,13 @@ BeginPlot
 	x=108,y=38
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=39
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=40
@@ -41689,6 +44533,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=48
@@ -41696,12 +44541,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=49
 	BonusType=BONUS_CANNABIS
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=50
@@ -41709,6 +44556,7 @@ BeginPlot
 	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=51
@@ -41720,6 +44568,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=52
@@ -41727,6 +44576,7 @@ BeginPlot
 	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=53
@@ -41736,6 +44586,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=54
@@ -41744,18 +44595,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=55
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=57
@@ -41765,6 +44619,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=58
@@ -41774,6 +44629,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=59
@@ -41782,38 +44638,45 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=108,y=66
@@ -41831,6 +44694,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=109,y=1
@@ -41896,45 +44760,53 @@ BeginPlot
 	x=109,y=13
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=109,y=14
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=109,y=15
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=109,y=16
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=109,y=17
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=109,y=18
 	FeatureType=FEATURE_SCRUB, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=109,y=19
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=109,y=20
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=109,y=21
@@ -41956,6 +44828,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=109,y=25
@@ -41969,6 +44842,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=109,y=27
@@ -41980,6 +44854,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=109,y=29
@@ -41997,6 +44872,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=109,y=32
@@ -42010,6 +44886,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=109,y=34
@@ -42018,6 +44895,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=109,y=35
@@ -42075,6 +44953,7 @@ BeginPlot
 	ScriptData=(dp1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=109,y=46
@@ -42082,6 +44961,7 @@ BeginPlot
 	BonusType=BONUS_RICE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=109,y=47
@@ -42090,6 +44970,7 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=109,y=48
@@ -42097,6 +44978,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=109,y=49
@@ -42104,18 +44986,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=109,y=50
 	ScriptData=(dp1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=109,y=51
 	ScriptData=(dp1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=109,y=52
@@ -42127,6 +45012,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=109,y=53
@@ -42135,24 +45021,28 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=109,y=54
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=109,y=55
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=109,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=109,y=57
@@ -42163,6 +45053,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=109,y=58
@@ -42171,40 +45062,47 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=109,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=109,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=109,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=109,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=109,y=63
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=109,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=109,y=65
@@ -42227,6 +45125,7 @@ BeginPlot
 	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=NONE
 EndPlot
 BeginPlot
 	x=110,y=1
@@ -42294,18 +45193,21 @@ BeginPlot
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=110,y=14
 	FeatureType=FEATURE_HOTSPRINGS, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=110,y=15
 	ScriptData=(dp1
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=110,y=16
@@ -42313,6 +45215,7 @@ BeginPlot
 	BonusType=BONUS_DEER
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=110,y=17
@@ -42320,24 +45223,28 @@ BeginPlot
 	BonusType=BONUS_GOLD
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=110,y=18
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=110,y=19
 	FeatureType=FEATURE_SCRUB, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=110,y=20
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=110,y=21
@@ -42345,6 +45252,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=110,y=22
@@ -42352,6 +45260,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=110,y=23
@@ -42394,12 +45303,14 @@ BeginPlot
 	BonusType=BONUS_SILK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=110,y=31
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=110,y=32
@@ -42407,6 +45318,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=110,y=33
@@ -42445,6 +45357,7 @@ BeginPlot
 	x=110,y=39
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=110,y=40
@@ -42477,6 +45390,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=110,y=46
@@ -42484,6 +45398,7 @@ BeginPlot
 	BonusType=BONUS_DYE
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=110,y=47
@@ -42491,6 +45406,7 @@ BeginPlot
 	BonusType=BONUS_GOLD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=110,y=48
@@ -42508,6 +45424,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=110,y=51
@@ -42515,6 +45432,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=110,y=52
@@ -42522,6 +45440,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=110,y=53
@@ -42533,6 +45452,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=110,y=54
@@ -42540,42 +45460,49 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=110,y=55
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=110,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=110,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=110,y=58
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=110,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=110,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=110,y=61
@@ -42583,28 +45510,33 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=110,y=62
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=110,y=63
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=110,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=110,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=110,y=66
@@ -42683,16 +45615,19 @@ BeginPlot
 	x=111,y=12
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=111,y=13
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=111,y=14
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=111,y=15
@@ -42700,6 +45635,7 @@ BeginPlot
 	BonusType=BONUS_SALT
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=111,y=16
@@ -42707,18 +45643,21 @@ BeginPlot
 	FeatureType=FEATURE_SCRUB, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=111,y=17
 	ScriptData=(dp1
 	TerrainType=TERRAIN_DESERT
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=111,y=18
 	BonusType=BONUS_SILVER
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=111,y=19
@@ -42726,24 +45665,28 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=111,y=20
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=111,y=21
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=111,y=22
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=111,y=23
@@ -42765,6 +45708,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=111,y=27
@@ -42772,6 +45716,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=111,y=28
@@ -42854,6 +45799,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=111,y=43
@@ -42861,6 +45807,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=111,y=44
@@ -42903,18 +45850,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=111,y=52
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=111,y=53
 	BonusType=BONUS_PIG
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=111,y=54
@@ -42925,6 +45875,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=111,y=55
@@ -42933,6 +45884,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=111,y=56
@@ -42948,18 +45900,21 @@ BeginPlot
 	x=111,y=58
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=111,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=111,y=60
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=111,y=61
@@ -42967,28 +45922,33 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=111,y=62
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=111,y=63
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=111,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=111,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=111,y=66
@@ -43072,11 +46032,13 @@ BeginPlot
 	ScriptData=(dp1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=112,y=13
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=112,y=14
@@ -43089,6 +46051,7 @@ BeginPlot
 	FeatureType=FEATURE_SCRUB, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=112,y=16
@@ -43096,6 +46059,7 @@ BeginPlot
 	FeatureType=FEATURE_SCRUB, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=112,y=17
@@ -43103,24 +46067,28 @@ BeginPlot
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=112,y=18
 	FeatureType=FEATURE_SCRUB, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=112,y=19
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=112,y=20
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=112,y=21
@@ -43153,6 +46121,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=112,y=27
@@ -43230,6 +46199,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=112,y=42
@@ -43238,6 +46208,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=112,y=43
@@ -43249,6 +46220,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=112,y=45
@@ -43290,17 +46262,20 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=112,y=53
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=112,y=54
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=112,y=55
@@ -43308,6 +46283,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=112,y=56
@@ -43329,6 +46305,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=112,y=60
@@ -43337,33 +46314,39 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=112,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=112,y=62
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=112,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=112,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=112,y=65
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=112,y=66
@@ -43441,6 +46424,7 @@ BeginPlot
 	ScriptData=(dp1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=113,y=12
@@ -43452,47 +46436,55 @@ BeginPlot
 	BonusType=BONUS_SILVER
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=113,y=13
 	BonusType=BONUS_ALUMINUM
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=113,y=14
 	FeatureType=FEATURE_SCRUB, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=113,y=15
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=113,y=16
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=113,y=17
 	FeatureType=FEATURE_SCRUB, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=113,y=18
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=113,y=19
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=113,y=20
@@ -43520,18 +46512,21 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=113,y=25
 	BonusType=BONUS_SUGAR
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=113,y=26
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=113,y=27
@@ -43541,6 +46536,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=113,y=28
@@ -43623,6 +46619,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=113,y=44
@@ -43632,6 +46629,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=113,y=45
@@ -43712,6 +46710,7 @@ BeginPlot
 	x=113,y=59
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=113,y=60
@@ -43720,27 +46719,32 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=113,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=113,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=113,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=113,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=113,y=65
@@ -43806,6 +46810,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=114,y=9
@@ -43818,6 +46823,7 @@ BeginPlot
 	ScriptData=(dp1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=114,y=11
@@ -43825,6 +46831,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=114,y=12
@@ -43832,6 +46839,7 @@ BeginPlot
 	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=114,y=13
@@ -43839,27 +46847,32 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=114,y=14
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=114,y=15
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=114,y=16
 	BonusType=BONUS_STONE
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=114,y=17
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=114,y=18
@@ -43867,6 +46880,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=114,y=19
@@ -43876,6 +46890,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=114,y=20
@@ -43884,6 +46899,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=114,y=21
@@ -43892,6 +46908,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=114,y=22
@@ -43899,6 +46916,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=114,y=23
@@ -43910,24 +46928,28 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=114,y=25
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=114,y=26
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=114,y=27
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=114,y=28
@@ -44015,6 +47037,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=114,y=45
@@ -44024,6 +47047,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=114,y=46
@@ -44032,6 +47056,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=114,y=47
@@ -44039,6 +47064,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=114,y=48
@@ -44051,6 +47077,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=114,y=50
@@ -44058,6 +47085,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=114,y=51
@@ -44066,6 +47094,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=114,y=52
@@ -44079,24 +47108,28 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=114,y=54
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=114,y=55
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=114,y=56
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=114,y=57
@@ -44112,6 +47145,7 @@ BeginPlot
 	x=114,y=59
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=114,y=60
@@ -44122,6 +47156,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=114,y=61
@@ -44130,6 +47165,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=114,y=62
@@ -44138,6 +47174,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=114,y=63
@@ -44146,11 +47183,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=114,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=114,y=65
@@ -44210,12 +47249,14 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=115,y=8
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=115,y=9
@@ -44230,6 +47271,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=115,y=11
@@ -44237,6 +47279,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=115,y=12
@@ -44245,6 +47288,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=115,y=13
@@ -44254,27 +47298,32 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=115,y=14
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=115,y=15
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=115,y=16
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=115,y=17
 	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=115,y=18
@@ -44283,24 +47332,28 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=115,y=19
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=115,y=20
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=115,y=21
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=115,y=22
@@ -44323,12 +47376,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=115,y=26
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=115,y=27
@@ -44366,6 +47421,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=115,y=34
@@ -44424,6 +47480,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=115,y=45
@@ -44431,12 +47488,14 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=115,y=46
 	BonusType=BONUS_RICE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=115,y=47
@@ -44445,6 +47504,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=115,y=48
@@ -44453,6 +47513,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=115,y=49
@@ -44466,12 +47527,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=115,y=51
 	ScriptData=(dp1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=115,y=52
@@ -44490,6 +47553,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=115,y=55
@@ -44517,29 +47581,34 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=115,y=60
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=115,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=115,y=62
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=115,y=63
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=115,y=64
@@ -44549,6 +47618,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=115,y=65
@@ -44611,6 +47681,7 @@ BeginPlot
 	x=116,y=8
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=116,y=9
@@ -44622,12 +47693,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=116,y=11
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=116,y=12
@@ -44636,12 +47709,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=116,y=13
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=116,y=14
@@ -44650,18 +47725,21 @@ BeginPlot
 	BonusType=BONUS_SALTPETER
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=116,y=15
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=116,y=16
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=116,y=17
@@ -44670,18 +47748,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=116,y=18
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=116,y=19
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=116,y=20
@@ -44709,6 +47790,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=116,y=25
@@ -44716,6 +47798,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=116,y=26
@@ -44847,6 +47930,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=116,y=51
@@ -44854,6 +47938,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=116,y=52
@@ -44902,27 +47987,32 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=116,y=61
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=116,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=116,y=63
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=116,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=116,y=65
@@ -45004,35 +48094,41 @@ BeginPlot
 	BonusType=BONUS_COAL
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=117,y=12
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=117,y=13
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=117,y=14
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=117,y=15
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=117,y=16
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=117,y=17
@@ -45041,6 +48137,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=117,y=18
@@ -45048,6 +48145,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=117,y=19
@@ -45080,6 +48178,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=117,y=25
@@ -45262,28 +48361,33 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=117,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=117,y=62
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=117,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=117,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=117,y=65
@@ -45327,6 +48431,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=118,y=5
@@ -45373,24 +48478,28 @@ BeginPlot
 	x=118,y=13
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=118,y=14
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=118,y=15
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=118,y=16
 	BonusType=BONUS_SUGAR
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=118,y=17
@@ -45399,6 +48508,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=118,y=18
@@ -45592,6 +48702,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=118,y=56
@@ -45599,17 +48710,20 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=118,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=118,y=58
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=118,y=59
@@ -45631,16 +48745,19 @@ BeginPlot
 	x=118,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=118,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=118,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=118,y=65
@@ -45686,6 +48803,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=119,y=5
@@ -45693,6 +48811,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=119,y=6
@@ -45808,6 +48927,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=119,y=28
@@ -45943,24 +49063,28 @@ BeginPlot
 	x=119,y=54
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=119,y=55
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=119,y=56
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=119,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=119,y=58
@@ -45968,38 +49092,45 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=119,y=59
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=119,y=60
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=119,y=61
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=119,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=119,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=119,y=64
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=119,y=65
@@ -46044,6 +49175,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=120,y=5
@@ -46052,6 +49184,7 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=120,y=6
@@ -46059,6 +49192,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=120,y=7
@@ -46156,6 +49290,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=120,y=26
@@ -46167,6 +49302,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=120,y=28
@@ -46313,12 +49449,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=120,y=57
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=120,y=58
@@ -46330,26 +49468,31 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=120,y=60
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=120,y=61
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=120,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=120,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=120,y=64
@@ -46407,6 +49550,7 @@ BeginPlot
 	ScriptData=(dp1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=121,y=6
@@ -46414,6 +49558,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=121,y=7
@@ -46507,6 +49652,7 @@ BeginPlot
 	BonusType=BONUS_SUGAR
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=121,y=25
@@ -46692,22 +49838,26 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=121,y=61
 	ScriptData=(dp1
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=121,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=121,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=121,y=64
@@ -46778,6 +49928,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=122,y=9
@@ -46789,6 +49940,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=122,y=11
@@ -46826,6 +49978,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=122,y=18
@@ -46847,6 +50000,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=122,y=22
@@ -46903,6 +50057,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=122,y=33
@@ -47033,6 +50188,7 @@ BeginPlot
 	x=122,y=58
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=122,y=59
@@ -47046,22 +50202,26 @@ BeginPlot
 	ScriptData=(dp1
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=122,y=61
 	ScriptData=(dp1
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=122,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=122,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=122,y=64
@@ -47127,18 +50287,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=123,y=8
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=123,y=9
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=123,y=10
@@ -47176,6 +50339,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
 EndPlot
 BeginPlot
 	x=123,y=17
@@ -47400,22 +50564,26 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=123,y=61
 	ScriptData=(dp1
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=123,y=62
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=123,y=63
 	TerrainType=TERRAIN_SNOW
 	PlotType=1
+	ForcedUnitArtStyle=UNIT_ARTSTYLE_ASIAN
 EndPlot
 BeginPlot
 	x=123,y=64
@@ -47670,6 +50838,10 @@ def beforeGeneration():
 		elif inPlot and line.find("BonusType=") != -1:
 			filter = line.split("=")
 			plot['BonusType'] = filter[1][0:len(filter[1])-1]
+		# MOD - START - RI - Barbarian Regional Art Styles
+		elif inPlot and line.find("ForcedUnitArtStyle=") != -1:
+			plot['ForcedUnitArtStyle'] = line.split("=")[1].strip()
+		# MOD - END - RI - Barbarian Regional Art Styles
 		
 		elif inPlot and line.find("River") != -1:
 			#river plot has two attributes for each river on it
@@ -47998,6 +51170,30 @@ def addRivers():
 	riverGen = FixRiverGenerator()
 	riverGen.setRivers()
 
+# MOD - START - RI - Barbarian Regional Art Styles
+# Fixed barbarian art regions, stored per plot in the map data above (same tags as the
+# matching scenario). Plot overrides take precedence over the DLL's start-based regions.
+def applyForcedUnitArtStyles():
+	map = CyMap()
+	iW = map.getGridWidth()
+	iH = map.getGridHeight()
+	dStyles = {}
+	for (x, y) in plots.keys():
+		plotData = plots[(x, y)]
+		if not plotData.has_key('ForcedUnitArtStyle') or x >= iW or y >= iH:
+			continue
+		szStyle = plotData['ForcedUnitArtStyle']
+		if szStyle == "NONE":
+			iStyle = -1
+		else:
+			if not dStyles.has_key(szStyle):
+				dStyles[szStyle] = gc.getInfoTypeForString(szStyle)
+			iStyle = dStyles[szStyle]
+			if iStyle < 0:
+				continue
+		map.plot(x, y).setForcedUnitArtStyle(iStyle)
+# MOD - END - RI - Barbarian Regional Art Styles
+
 def afterGeneration():
 	#gc = CyGlobalContext()
 	#map = gc.getMap()
@@ -48019,6 +51215,9 @@ def afterGeneration():
 		 #                       pPlot.setPlotType(PlotTypes.PLOT_LAND,True,True)
 	#		elif int(plot["PlotType"]) == 3:
 		 #                       pPlot.setPlotType(PlotTypes.PLOT_OCEAN,True,True)
+	# MOD - START - RI - Barbarian Regional Art Styles
+	applyForcedUnitArtStyles()
+	# MOD - END - RI - Barbarian Regional Art Styles
 	return 0
 
 # MOD - START - RI - Civ Start Bias

@@ -3035,7 +3035,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>1.0</fScale>
 			<fInterfaceScale>0.4</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/TankFactory/TankFactory.nif</NIF>
+			<NIF>Art/Structures/Buildings/TankFactory/Munitions_Factory.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/TankFactory.dds</Button>
 		</BuildingArtInfo>

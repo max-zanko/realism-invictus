@@ -191,15 +191,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_MUSKETMAN_HUN</Tag>
-		<English>Arquebusier (Nomadic)</English>
-		<German>
-			<Text>Nomadischer Handkanonier</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_MUSKETMAN_KHMER</Tag>
 		<English>Arquebusier (Khmer)</English>
 		<German>

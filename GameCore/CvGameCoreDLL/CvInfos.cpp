@@ -33702,10 +33702,15 @@ bool CvUnitArtStyleTypeInfo::read(CvXMLLoadUtility* pXML)
 							}
 						}
 
-						if (!gDLL->getXMLIFace()->NextSibling(pXML->GetXML()))
+						// MOD - START - RI - Style unit comment skip
+						// A bare NextSibling() lands on comment nodes, and each one used up an
+						// iteration of the GetNumChildren-bounded loop (which counts elements only),
+						// so a list with N comments silently dropped its last N StyleUnits.
+						if (!gDLL->getXMLIFace()->NextSibling(pXML->GetXML()) || !pXML->SkipToNextVal())
 						{
 							break;
 						}
+						// MOD - END - RI - Style unit comment skip
 					}
 				}
 				gDLL->getXMLIFace()->SetToParent(pXML->GetXML());

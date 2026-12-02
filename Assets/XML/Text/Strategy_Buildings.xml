@@ -1648,11 +1648,6 @@ Trench War provides unique upgrades to gunpowder units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_BUILDING_STABLE_HUN_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Hunic Stable[COLOR_REVERT] replaces the [COLOR_BUILDING_TEXT]Stable[COLOR_REVERT]; it gives one free health and a large bonus to mounted light units.</English>
-		<German> Not translated. </German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_BUILDING_STABLE_NATIVE_NORTH_STRATEGY</Tag>
 		<English>The [COLOR_BUILDING_TEXT]Horse Pasture[COLOR_REVERT] is the native equivalent of the [COLOR_BUILDING_TEXT]Stable[COLOR_REVERT] and allows them to produce [COLOR_HIGHLIGHT_TEXT]Horses[COLOR_REVERT] in their cities. It can only be built by native civilizations. - adapted from Colonization.</English>
 		<German> Not translated. </German>

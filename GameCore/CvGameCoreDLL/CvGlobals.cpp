@@ -180,6 +180,9 @@ m_eBarbarianRegionAfricanCityArtStyle(NO_ARTSTYLE),
 m_eBarbarianRegionNewWorldCityArtStyle(NO_ARTSTYLE),
 m_eBarbarianRegionAfricanGreatGeneral(NO_UNIT),
 m_eBarbarianRegionNewWorldGreatGeneral(NO_UNIT),
+m_iBarbarianRegionAsianUnitArtStyle(NO_UNIT_ARTSTYLE),
+m_eBarbarianRegionAsianCityArtStyle(NO_ARTSTYLE),
+m_eBarbarianRegionAsianGreatGeneral(NO_UNIT),
 // MOD - END - RI - Barbarian Regional Art Styles
 // MOD - END - Advanced Building Prerequisites (Religion)
 // MOD - END - Attribute Caching
@@ -3282,6 +3285,11 @@ static UnitTypes getBarbarianRegionUnitDefine(const char* szDefine)
 	}
 	return (UnitTypes) GC.getInfoTypeForString(szUnit);
 }
+
+bool CvGlobals::isBarbarianRegionAsianCivUnitArtStyle(int iUnitArtStyle) const
+{
+	return iUnitArtStyle >= 0 && std::find(m_aiBarbarianRegionAsianCivUnitArtStyles.begin(), m_aiBarbarianRegionAsianCivUnitArtStyles.end(), iUnitArtStyle) != m_aiBarbarianRegionAsianCivUnitArtStyles.end();
+}
 // MOD - END - RI - Barbarian Regional Art Styles
 // MOD - START - Attribute Caching
 void CvGlobals::cacheAttributes()
@@ -3423,6 +3431,40 @@ void CvGlobals::cacheAttributes()
 	m_eBarbarianRegionNewWorldCityArtStyle = (ArtStyleTypes) getBarbarianRegionStyleDefine("BARBARIAN_REGION_NEW_WORLD_CITY_ARTSTYLE", true);
 	m_eBarbarianRegionAfricanGreatGeneral = getBarbarianRegionUnitDefine("BARBARIAN_REGION_AFRICAN_GREAT_GENERAL");
 	m_eBarbarianRegionNewWorldGreatGeneral = getBarbarianRegionUnitDefine("BARBARIAN_REGION_NEW_WORLD_GREAT_GENERAL");
+	m_iBarbarianRegionAsianUnitArtStyle = getBarbarianRegionStyleDefine("BARBARIAN_REGION_ASIAN_UNIT_ARTSTYLE", false);
+	m_eBarbarianRegionAsianCityArtStyle = (ArtStyleTypes) getBarbarianRegionStyleDefine("BARBARIAN_REGION_ASIAN_CITY_ARTSTYLE", true);
+	m_eBarbarianRegionAsianGreatGeneral = getBarbarianRegionUnitDefine("BARBARIAN_REGION_ASIAN_GREAT_GENERAL");
+
+	// Comma-separated unit art styles whose civs make the land around their starts Asian
+	m_aiBarbarianRegionAsianCivUnitArtStyles.clear();
+	const char* szAsianCivStyles = GC.getDefineSTRING("BARBARIAN_REGION_ASIAN_CIV_UNIT_ARTSTYLES");
+	if (szAsianCivStyles != NULL)
+	{
+		const std::string szList(szAsianCivStyles);
+		size_t iStart = 0;
+		while (iStart <= szList.size())
+		{
+			size_t iEnd = szList.find(',', iStart);
+			if (iEnd == std::string::npos)
+			{
+				iEnd = szList.size();
+			}
+
+			const std::string szItem = szList.substr(iStart, iEnd - iStart);
+			const size_t iFirst = szItem.find_first_not_of(" \t\r\n");
+			if (iFirst != std::string::npos)
+			{
+				const size_t iLast = szItem.find_last_not_of(" \t\r\n");
+				const int iStyle = GC.getInfoTypeForString(szItem.substr(iFirst, iLast - iFirst + 1).c_str());
+				if (iStyle >= 0)
+				{
+					m_aiBarbarianRegionAsianCivUnitArtStyles.push_back(iStyle);
+				}
+			}
+
+			iStart = iEnd + 1;
+		}
+	}
 	// MOD - END - RI - Barbarian Regional Art Styles
 
 }

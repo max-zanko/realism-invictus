@@ -205,16 +205,9 @@ class FavoriteCivic:
 		self.possibles = None
 
 	def initPossibles(self):
-		""" Initializes set of possible favorites and removes starter civics. """
+		""" Initializes set of possible favorites. """
+		# RI: starter civics (Rule of Fear, Paganism) can be favorites, so none are pre-excluded.
 		self.possibles = set(range(gc.getNumCivicInfos()))
-		pPlayer = gc.getPlayer(self.iPlayer)
-		if ( pPlayer and (not pPlayer.isNone()) and pPlayer.isAlive() and (not pPlayer.isHuman())
-				 and (not pPlayer.isBarbarian()) and (not pPlayer.isMinorCiv()) ):
-			# Initially rule out all "starter" civics
-			pCiv = gc.getCivilizationInfo(pPlayer.getCivilizationType())
-			for eCategory in range(gc.getNumCivicOptionInfos()):
-				if (pCiv.getCivilizationInitialCivics(eCategory) > -1):
-					self.possibles.remove(pCiv.getCivilizationInitialCivics(eCategory))
 
 	def isInitialState(self):
 		""" Returns True if this structure is unchanged from initialization. """
@@ -251,6 +244,9 @@ class FavoriteCivic:
 
 	def removePossible(self, eCivic):
 		""" Removes given civic from the possibilities for this player. """
+		# RI: once deduced, ignore further (possibly contradictory) evidence; possibles is None here.
+		if self.isKnown():
+			return
 		if self.isInitialState():
 			self.initPossibles()
 		if self.isPossible(eCivic):

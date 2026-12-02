@@ -5142,24 +5142,6 @@
 			<DetrimentTypes/>
 		</UnitClassInfo>
 		<UnitClassInfo>
-			<Type>UNITCLASS_HUN_ONLY</Type>
-			<Description>TXT_KEY_UNIT_HUN_TARKAN</Description>
-			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
-			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>6</iMaxPlayerInstances>
-			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>1000</iRoleCostModifier>
-			<bRoleLimited>1</bRoleLimited>
-			<DefaultUnit>NONE</DefaultUnit>
-			<Roles>
-				<Role>UNITROLE_NATIONAL_1</Role>
-			</Roles>
-			<AidTypes>
-				<AidType>AID_MOBILITY</AidType>
-			</AidTypes>
-			<DetrimentTypes/>
-		</UnitClassInfo>
-		<UnitClassInfo>
 			<Type>UNITCLASS_KHMER_ONLY</Type>
 			<Description>TXT_KEY_UNIT_KHMER_BALLISTA_ELEPHANT</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>

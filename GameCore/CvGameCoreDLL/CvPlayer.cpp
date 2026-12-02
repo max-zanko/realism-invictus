@@ -3771,6 +3771,10 @@ CvUnit* CvPlayer::initUnit(UnitTypes eUnit, int iX, int iY, UnitAITypes eUnitAI,
 				{
 					eRegionUnit = GC.getBarbarianRegionNewWorldGreatGeneral();
 				}
+				else if (GC.getBarbarianRegionAsianUnitArtStyle() >= 0 && iForcedUnitArtStyle == GC.getBarbarianRegionAsianUnitArtStyle())
+				{
+					eRegionUnit = GC.getBarbarianRegionAsianGreatGeneral();
+				}
 
 				if (eRegionUnit != NO_UNIT)
 				{

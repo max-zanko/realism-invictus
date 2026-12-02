@@ -751,15 +751,6 @@
     </German>
   </TEXT>
   <TEXT>
-    <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_HUN</Tag>
-    <English>Composite Bowman (Nomadic)</English>
-    <German>
-      <Text>Nomadischer Kompositbogensch&#252;tze</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </German>
-  </TEXT>
-  <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_HUNGARY</Tag>
     <English>Composite Bowman (Onogur)</English>
     <German>

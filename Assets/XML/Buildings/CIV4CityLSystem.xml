@@ -5017,6 +5017,11 @@
 			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Barracks/barracks_am.nif</Attribute>
 			<Scale>1.15</Scale>
 		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_BARRACKS">
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Barracks/Barracks_ind.nif</Attribute>
+			<Attribute Class="Era">ERA_INDUSTRIAL</Attribute>
+			<Scale>1.15</Scale>
+		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_BARBARIAN_BARRACKS">
 			<Scale>1.15</Scale>
 		</ArtRef>
@@ -5512,12 +5517,6 @@
 			<Scale>1.15</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_BARRACKS">
-			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Barracks/Barracks_ind.nif</Attribute>
-			<Attribute Class="Era">ERA_INDUSTRIAL</Attribute>
-			<Attribute Class="Rotation">0,180</Attribute>
-			<Scale>1.0</Scale>
-		</ArtRef>
-				<ArtRef Name="building:LSYSTEM_BARRACKS">
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
 			<Attribute Class="ArtStyle">ARTSTYLE_BARBARIAN</Attribute>
 			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Barracks/barracks_barb.nif</Attribute>
@@ -5887,7 +5886,7 @@
 			<Attribute Class="Rotation">0,180</Attribute>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_TANK_FACTORY">
-			<Scale>0.60</Scale>
+			<Scale>1.00</Scale>
 			<Attribute Class="Rotation">0,180</Attribute>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_ARC_DE_TRIOMPHE">

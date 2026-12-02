@@ -182,15 +182,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_WARRIOR_HUN</Tag>
-		<English>Warrior (Nomadic)</English>
-		<German>
-			<Text>Nomadischer Krieger</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_WARRIOR_BABYLON</Tag>
 		<English>Warrior (Old Babylonian)</English>
 		<German>
@@ -841,15 +832,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_SPEARMAN_HUN</Tag>
-		<English>Spearman (Nomadic)</English>
-		<German>
-			<Text>Nomadischer Speerk&#228;mpfer</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_SPEARMAN_HUNGARY</Tag>
 		<English>Spearman (Onogur)</English>
 		<German>
@@ -1287,15 +1269,6 @@
 		<English>Heavy Spearman (Menaulatoi)</English>
 		<German>
 			<Text>Menaulion-K&#228;mpfer</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_PIKEMAN_HUN</Tag>
-		<English>Heavy Spearman (Nomadic)</English>
-		<German>
-			<Text>Gepanzerter Nomadenspeerk&#228;mpfer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2582,15 +2555,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_MACEMAN_HUN</Tag>
-		<English>Man-at-Arms (Nomadic)</English>
-		<German>
-			<Text>Nomadischer Streitkolbentr&#228;ger</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_MACEMAN_HUNGARY</Tag>
 		<English>Man-at-Arms (Magyar)</English>
 		<German>
@@ -3750,15 +3714,6 @@
 		<English>Foot Knight (Klivanarioi)</English>
 		<German>
 			<Text>Klivanarioi</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_FOOT_KNIGHT_HUN</Tag>
-		<English>Foot Knight (Nomadic Noble)</English>
-		<German>
-			<Text>Nomadischer Adliger</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

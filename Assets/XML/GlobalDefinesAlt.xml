@@ -1377,6 +1377,26 @@
 		<!-- The great general spawned in New World regions. -->
 		<DefineTextVal>UNIT_GREAT_GENERAL_BARBARIAN_NEW_WORLD</DefineTextVal>
 	</Define>
+	<Define>
+		<DefineName>BARBARIAN_REGION_ASIAN_UNIT_ARTSTYLE</DefineName>
+		<!-- The unit art style barbarian units are drawn in in Asian regions (NONE = plain barbarian art). -->
+		<DefineTextVal>UNIT_ARTSTYLE_ASIAN</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>BARBARIAN_REGION_ASIAN_CIV_UNIT_ARTSTYLES</DefineName>
+		<!-- Comma-separated unit art styles of the civs whose starts make the land around them Asian. -->
+		<DefineTextVal>UNIT_ARTSTYLE_ASIAN,UNIT_ARTSTYLE_MIDDLE_EAST,UNIT_ARTSTYLE_INDIAN</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>BARBARIAN_REGION_ASIAN_CITY_ARTSTYLE</DefineName>
+		<!-- The city art style of barbarian cities in Asian regions (NONE = the barbarians' own). -->
+		<DefineTextVal>ARTSTYLE_MONGOLIA</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>BARBARIAN_REGION_ASIAN_GREAT_GENERAL</DefineName>
+		<!-- The great general spawned in Asian regions. -->
+		<DefineTextVal>UNIT_GREAT_GENERAL_BARBARIAN_ASIAN</DefineTextVal>
+	</Define>
 	<!-- MOD - END - RI - Barbarian Regional Art Styles -->
 	<!-- MOD - START - RI - Barbarian Prey First -->
 	<Define>

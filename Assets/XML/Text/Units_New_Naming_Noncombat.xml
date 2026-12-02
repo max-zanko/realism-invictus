@@ -209,15 +209,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_WORKER_HUN</Tag>
-		<English>Worker (Steppe)</English>
-		<German>
-			<Text>Nomadischer Arbeiter</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_WORKER_HUNGARY</Tag>
 		<English>Worker (Magyar)</English>
 		<German>
@@ -629,15 +620,6 @@
 		<English>Settler (European)</English>
 		<German>
 			<Text>Europ&#228;ischer Siedler</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_SETTLER_HUN</Tag>
-		<English>Settler (Nomadic)</English>
-		<German>
-			<Text>Nomadischer Siedler</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

@@ -501,17 +501,6 @@
 		</German>
 	</TEXT>
   <!-- END: UNITCLASS_HALYCH_ONLY -->
-  <!-- BEGIN: UNITCLASS_HUN_ONLY -->
-  <TEXT>
-		<Tag>TXT_KEY_UNIT_HUN_TARKAN</Tag>
-		<English>Tarkan</English>
-		<German>
-			<Text>Tarkhan</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-  <!-- END: UNITCLASS_HUN_ONLY -->
   <!-- BEGIN: UNITCLASS_HUNGARY_ONLY -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_HUNGARY_HUSZAR</Tag>

@@ -1245,19 +1245,6 @@ The most powerful mercenaries of their time. The [COLOR_UNIT_TEXT]Doppelsoldner[
 		<Spanish> Not translated. </Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_HUN_TARKAN_STRATEGY</Tag>
-		<English>[NEWLINE]Role: National Unit
-Category: Ranged Mounted
-Strong Against: Charge Mounted, Melee, Siege, Recon
-Weak Against: City defenders
-
-The [COLOR_UNIT_TEXT]Tarkan[COLOR_REVERT] is a powerful raider that can strike deep into enemy territories. It receives the free promos "Commando" and "Raider".</English>
-		<French> Not translated. </French>
-		<German> Not translated. </German>
-		<Italian> Not translated. </Italian>
-		<Spanish> Not translated. </Spanish>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_HUNGARY_HUSZAR_STRATEGY</Tag>
 		<English>[NEWLINE]Role: National Unit
 Category: Charge Mounted

@@ -492,15 +492,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_IMPROVED_HORSE_ARCHER_HUN</Tag>
-		<English>Late Horse Archer (Nomadic Raider)</English>
-		<German>
-			<Text>Nomadischer berittener Elite-Bogensch&#252;tze</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_HORSE_ARCHER_HUNGARY</Tag>
 		<English>Late Horse Archer (Lovas&#237;j&#225;sz)</English>
 		<German>

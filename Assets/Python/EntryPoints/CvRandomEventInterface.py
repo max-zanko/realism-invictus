@@ -1971,13 +1971,6 @@ def canTriggerTheHuns(argsList):
 	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_BARBARIANS):
 		return false
 
-#   If the Huns are in this game, this event will not occur.
-	iHunCivilizationType = gc.getInfoTypeForString("CIVILIZATION_HUN")
-	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
-		loopPlayer = gc.getPlayer(iPlayer)
-		if (loopPlayer.getCivilizationType() == iHunCivilizationType):
-			return false
-
 #   At least one civ on the board must know Horseback Riding.
 	bFoundValid = false
 	iTech = gc.getInfoTypeForString("TECH_STIRRUP")
@@ -2071,13 +2064,9 @@ def applyTheHuns1(argsList):
 	else: 
 		iNumUnits  = 6
 
-	iHunCivilizationType = gc.getInfoTypeForString("CIVILIZATION_HUN")
-
-	iHorseArcherUnitClass = gc.getInfoTypeForString("UNITCLASS_HORSE_ARCHER")
-	iHorseArcherUnitType = gc.getCivilizationInfo(iHunCivilizationType).getCivilizationUnits(iHorseArcherUnitClass)
-
-	iCataphractUnitClass = gc.getInfoTypeForString("UNITCLASS_HORSE_COMPANION")
-	iCataphractUnitType = gc.getCivilizationInfo(iHunCivilizationType).getCivilizationUnits(iCataphractUnitClass)
+	# RI: the Hun civilization was removed; its two event units remain (Hungary also fields them)
+	iHorseArcherUnitType = gc.getInfoTypeForString("UNIT_HORSE_ARCHER_HUN")
+	iCataphractUnitType = gc.getInfoTypeForString("UNIT_HORSE_COMPANION_HUN")
 
 	barbPlayer = gc.getPlayer(gc.getBARBARIAN_PLAYER())
 	for i in range(iNumUnits):

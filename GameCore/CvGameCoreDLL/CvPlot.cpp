@@ -4964,7 +4964,7 @@ void CvPlot::setBarbarianRegionStyle(int iNewValue)
 	m_iBarbarianRegionStyle = (char) iNewValue;
 }
 // The city art style barbarian cities here are built in: the one configured for this tile's barbarian region
-// (African or New World by its barbarian unit style, Eurasian otherwise). NO_ARTSTYLE means the barbarians' own.
+// (African, New World or Asian by its barbarian unit style, Eurasian otherwise). NO_ARTSTYLE means the barbarians' own.
 ArtStyleTypes CvPlot::getBarbarianCityArtStyle() const
 {
 	const int iUnitStyle = getBarbarianUnitArtStyle();
@@ -4977,6 +4977,11 @@ ArtStyleTypes CvPlot::getBarbarianCityArtStyle() const
 	if (GC.getBarbarianRegionNewWorldUnitArtStyle() >= 0 && iUnitStyle == GC.getBarbarianRegionNewWorldUnitArtStyle())
 	{
 		return GC.getBarbarianRegionNewWorldCityArtStyle();
+	}
+
+	if (GC.getBarbarianRegionAsianUnitArtStyle() >= 0 && iUnitStyle == GC.getBarbarianRegionAsianUnitArtStyle())
+	{
+		return GC.getBarbarianRegionAsianCityArtStyle();
 	}
 
 	return GC.getBarbarianRegionEurasianCityArtStyle();
