@@ -2091,7 +2091,17 @@ void CvUnit::updateCombat(bool bQuick)
 			gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, bSea ? "AS2D_OUR_SEA_WITHDRAWL" : "AS2D_OUR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 			if (bOdds)
 			{
-				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_UNIT_WITHDRAW_ODDS", getNameKey(), pDefender->getNameKey(), szOdds.c_str());
+				// MOD - START - RI - Withdrawal Odds in Combat Messages
+				// %s3 = attacker's victory odds, %s4 = attacker's withdrawal odds (same formula as the combat plot help)
+				int iWithdrawOdds = std::min(100, withdrawalProbability()) * (1000 - m_iAttackOdds);
+				if (combatLimit() < GC.getMAX_HIT_POINTS())
+				{
+					iWithdrawOdds += 100 * m_iAttackOdds;
+				}
+				CvWString szWithdrawOdds;
+				szWithdrawOdds.Format(L"%.1f", std::min(99900, iWithdrawOdds) / 1000.0f);
+				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_UNIT_WITHDRAW_ODDS", getNameKey(), pDefender->getNameKey(), szOdds.c_str(), szWithdrawOdds.c_str());
+				// MOD - END - RI - Withdrawal Odds in Combat Messages
 				gDLL->getInterfaceIFace()->addHumanMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, bSea ? "AS2D_THEIR_SEA_WITHDRAWL" : "AS2D_THEIR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 			}
 			else

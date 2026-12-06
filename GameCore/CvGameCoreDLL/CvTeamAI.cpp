@@ -5045,6 +5045,16 @@ DenialTypes CvTeamAI::AI_declareWarTrade(TeamTypes eWarTeam, TeamTypes eTeam, bo
 				return DENIAL_NO_GAIN;
 			}
 		}
+
+		// MOD - START - RI - Hired War Power
+		// The stock test counts the hirer's whole army on our side and halves a land target's defence, so a minor
+		// civ hired by a giant accepted wars on enemies 3-7x its size, fielded nothing and signed out or was crushed.
+		// Judged on our own strength alone, a hire must not send us against far more than we can fight.
+		if (getPower(true) * 100 < GET_TEAM(eWarTeam).getDefensivePower(getID()) * GC.getCachedINT(GD_HIRED_WAR_MIN_POWER_PERCENT))
+		{
+			return DENIAL_POWER_THEM;
+		}
+		// MOD - END - RI - Hired War Power
 	}
 
 	eAttitude = AI_getAttitude(eTeam);
@@ -5804,10 +5814,8 @@ void CvTeamAI::AI_doWarFatigue(TeamTypes eTeam)
 
 	const int iOurs = m_aiRecentWarSuccess[eTeam];
 	const int iTheirs = GET_TEAM(eTeam).AI_getRecentWarSuccess(getID());
-	const int iWinSuccess = GC.getCachedINT(GD_AI_WAR_FATIGUE_WIN_SUCCESS) * 100;
-	const int iWinRatio = GC.getCachedINT(GD_AI_WAR_FATIGUE_WIN_RATIO);
-	const bool bWeWin = iOurs >= iWinSuccess && 100 * iOurs >= iWinRatio * iTheirs;
-	const bool bTheyWin = iTheirs >= iWinSuccess && 100 * iTheirs >= iWinRatio * iOurs;
+	const bool bWeWin = AI_isWinningWar(eTeam);
+	const bool bTheyWin = GET_TEAM(eTeam).AI_isWinningWar(getID());
 	const int iOldStalemate = m_aiStalemateTurns[eTeam];
 	if (bWeWin || bTheyWin)
 	{
@@ -5817,6 +5825,15 @@ void CvTeamAI::AI_doWarFatigue(TeamTypes eTeam)
 	{
 		m_aiStalemateTurns[eTeam]++;
 	}
+}
+
+// True when our fading recent success against eTeam reaches AI_WAR_FATIGUE_WIN_SUCCESS and AI_WAR_FATIGUE_WIN_RATIO
+// percent of theirs: the test that resets the stalemate, also used to stop War Restock once a war is being won.
+bool CvTeamAI::AI_isWinningWar(TeamTypes eTeam) const
+{
+	const int iOurs = m_aiRecentWarSuccess[eTeam];
+	const int iTheirs = GET_TEAM(eTeam).AI_getRecentWarSuccess(getID());
+	return iOurs >= GC.getCachedINT(GD_AI_WAR_FATIGUE_WIN_SUCCESS) * 100 && 100 * iOurs >= GC.getCachedINT(GD_AI_WAR_FATIGUE_WIN_RATIO) * iTheirs;
 }
 
 // 0 for the first AI_WAR_FATIGUE_GRACE_TURNS of stalemate, rising to 100 over AI_WAR_FATIGUE_RAMP_TURNS more
@@ -6881,6 +6898,10 @@ void CvTeamAI::AI_doWar()
 			{
 				bool bAreaValid = false;
 				bool bShareValid = false;
+				// MOD - START - RI - Scaled War Muster
+				bool bAnyDefensive = false;
+				bool bMusterReady = false;
+				// MOD - END - RI - Scaled War Muster
 
 				int iLoop;
 				for(CvArea* pLoopArea = GC.getMapINLINE().firstArea(&iLoop); pLoopArea != NULL; pLoopArea = GC.getMapINLINE().nextArea(&iLoop))
@@ -6890,6 +6911,26 @@ void CvTeamAI::AI_doWar()
 						if (GET_TEAM(eLoopTeam).countNumCitiesByArea(pLoopArea) > 0)
 						{
 							bShareValid = true;
+
+							// MOD - START - RI - Scaled War Muster
+							// Has any member built the muster for this shared area?
+							for (PlayerIterator itM = m_aeLivingTeamMembers.begin(); itM != m_aeLivingTeamMembers.end(); ++itM)
+							{
+								const CvPlayerAI& kMember = GET_PLAYER(*itM);
+								if (kMember.getNumCities() <= 0 || pLoopArea->getCitiesPerPlayer(*itM) <= 0)
+								{
+									continue;
+								}
+								int iRevealedCities = 0;
+								const int iAttackers = kMember.AI_warMusterAttackers(pLoopArea, false);
+								const int iTarget = kMember.AI_warMusterTarget(pLoopArea, eLoopTeam, NULL, &iRevealedCities);
+								// Only a target scaled on cities we have actually seen counts; the bare floor of 8 is no readiness test.
+								if (iRevealedCities > 0 && iAttackers >= iTarget)
+								{
+									bMusterReady = true;
+								}
+							}
+							// MOD - END - RI - Scaled War Muster
 
 							AreaAITypes eAreaAI = AI_calculateAreaAIType(pLoopArea, true);
 
@@ -6910,6 +6951,7 @@ void CvTeamAI::AI_doWar()
 							else if (eAreaAI == AREAAI_DEFENSIVE)
 							{
 								bAreaValid = false;
+								bAnyDefensive = true; // MOD - RI - Scaled War Muster
 								break; // false if there are _any_ defence areas
 							}
 							// K-Mod end
@@ -6925,7 +6967,16 @@ void CvTeamAI::AI_doWar()
 				// already weighs our whole bloc via the symmetric commitment fix - is the real check; the
 				// "surroundings" are just the bloc we chose to fight. Ordinary total wars keep the full gate.
 				// MOD - START - RI - War economy: value kept in a variable for logging (still only computed past the gate)
-				bool bMatureGate = (AI_isBlocWarTarget(eLoopTeam) || (bAreaValid && iEnemyPowerPercent < 135) || (!bShareValid && iEnemyPowerPercent < 110) || GET_TEAM(eLoopTeam).AI_getLowestVictoryCountdown() >= 0);
+				// MOD - START - RI - Scaled War Muster
+				// A met muster stands in for the OFFENSIVE area posture. AI_calculateAreaAIType(bPreparingTotal)
+				// docks our strength 20% while preparing, so a shared area tends to read MASSING even at 3-4x
+				// power: Run 13 cancelled 17 of 22 prepared total wars here, 9 of them with the muster already
+				// built (America 38/38 attackers at 3.7x power). Having counted the target's defenders and built
+				// the stack is the stronger readiness test. Never while any primary area is DEFENSIVE, and the
+				// enemy power ceiling and AI_startWarVal > 0 still apply.
+				const bool bMusterGate = bMusterReady && !bAnyDefensive && iEnemyPowerPercent < 135;
+				bool bMatureGate = (AI_isBlocWarTarget(eLoopTeam) || (bAreaValid && iEnemyPowerPercent < 135) || bMusterGate || (!bShareValid && iEnemyPowerPercent < 110) || GET_TEAM(eLoopTeam).AI_getLowestVictoryCountdown() >= 0);
+				// MOD - END - RI - Scaled War Muster
 				int iStartWarVal = bMatureGate ? AI_startWarVal(eLoopTeam, WARPLAN_TOTAL) : 0;
 				if (bMatureGate && iStartWarVal > 0) // K-Mod. Last chance to change our mind if circumstances have changed
 				// MOD - END - RI - War economy

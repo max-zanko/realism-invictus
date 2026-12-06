@@ -583,19 +583,24 @@ int CvCityAI::AI_getPotentialSpecialistEstimate(SpecialistTypes eSpecialist) con
 // Heavily edited by K-Mod. (note, I've deleted a lot of the old code from BtS and from BBAI, and some of my changes are unmarked.)
 
 // MOD - START - RI - War Muster
-// True while the team is preparing, or poised to launch, a war it can reach by land.
-static bool warMusterHasPendingLandPlan(const CvTeamAI& kTeam)
+// MOD - START - RI - Scaled War Muster
+// The pre-war muster this player wants in pArea: the largest AI_warMusterTarget among the wars its team is preparing,
+// or poised to launch, by land. 0 when there is no such plan. (Was warMusterHasPendingLandPlan, a bare yes/no.)
+static int warMusterPendingTarget(const CvPlayerAI& kPlayer, const CvArea* pArea)
 {
+	const CvTeamAI& kTeam = GET_TEAM(kPlayer.getTeam());
+	int iTarget = 0;
 	for (int iTeam = 0; iTeam < MAX_CIV_TEAMS; iTeam++)
 	{
 		const TeamTypes eTeam = (TeamTypes)iTeam;
 		if ((kTeam.AI_isSneakAttackPreparing(eTeam) || kTeam.AI_isSneakAttackReady(eTeam)) && kTeam.AI_isLandTarget(eTeam))
 		{
-			return true;
+			iTarget = std::max(iTarget, kPlayer.AI_warMusterTarget(pArea, eTeam));
 		}
 	}
-	return false;
+	return iTarget;
 }
+// MOD - END - RI - Scaled War Muster
 
 // True while easy barbarian prey on this landmass is holding back a team with no war plan to compete for the army.
 static bool warMusterHasPreyHold(const CvTeamAI& kTeam, const CvArea* pArea)
@@ -610,6 +615,85 @@ static bool warMusterHasPreyHold(const CvTeamAI& kTeam, const CvArea* pArea)
 	return bEasy;
 }
 // MOD - END - RI - War Muster
+
+// MOD - START - RI - War Restock
+enum WarRestockState { WAR_RESTOCK_NO_WAR, WAR_RESTOCK_ON, WAR_RESTOCK_WON };
+
+// True if one of the owner's city attack stacks (3+ units) stands on eEnemy's land in pArea.
+static bool warRestockHasStackIn(const CvPlayerAI& kPlayer, TeamTypes eEnemy, const CvArea* pArea)
+{
+	int iLoop;
+	for (CvSelectionGroup* pGroup = kPlayer.firstSelectionGroup(&iLoop); pGroup != NULL; pGroup = kPlayer.nextSelectionGroup(&iLoop))
+	{
+		const CvUnit* pHead = pGroup->getHeadUnit();
+		const CvPlot* pPlot = pGroup->plot();
+		if (pHead != NULL && pHead->AI_getUnitAIType() == UNITAI_ATTACK_CITY && pGroup->getNumUnits() >= 3
+			&& pPlot != NULL && pPlot->area() == pArea && pPlot->getTeam() == eEnemy)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// Restock runs through every war against an enemy with cities on this landmass, chosen or not, and stops only once
+// each such war is being won decisively (the war-fatigue win test) with a stack already on the enemy's land.
+static WarRestockState warRestockState(const CvPlayerAI& kPlayer, CvArea* pArea)
+{
+	const CvTeamAI& kTeam = GET_TEAM(kPlayer.getTeam());
+	bool bAnyWar = false;
+	for (int iTeam = 0; iTeam < MAX_CIV_TEAMS; iTeam++)
+	{
+		const TeamTypes eTeam = (TeamTypes)iTeam;
+		if (!kTeam.isAtWar(eTeam) || GET_TEAM(eTeam).countNumCitiesByArea(pArea) == 0)
+		{
+			continue;
+		}
+		bAnyWar = true;
+		if (!kTeam.AI_isWinningWar(eTeam) || !warRestockHasStackIn(kPlayer, eTeam, pArea))
+		{
+			return WAR_RESTOCK_ON;
+		}
+	}
+	return bAnyWar ? WAR_RESTOCK_WON : WAR_RESTOCK_NO_WAR;
+}
+
+// Hammers per turn (x100) this city would put into eUnit: base production with every modifier that applies to that
+// unit (military production such as the Heroic Epic, domain, bonus resources, state religion, player-wide modifiers).
+static int warRestockOutput(const CvCity* pCity, UnitTypes eUnit)
+{
+	return pCity->getBaseYieldRate(YIELD_PRODUCTION) * pCity->getBaseYieldRateModifier(YIELD_PRODUCTION, pCity->getProductionModifier(eUnit));
+}
+
+// True if this city is among the owner's best producers of eUnit on its landmass. The quota is a share of the
+// owner's cities there with a floor, so a large late-game empire restocks from enough cities to matter.
+static bool warRestockIsFactory(const CvCity* pCity, UnitTypes eUnit)
+{
+	const PlayerTypes eOwner = pCity->getOwnerINLINE();
+	const CvArea* pArea = pCity->area();
+	const int iCities = pArea->getCitiesPerPlayer(eOwner);
+	const int iQuota = std::max(GC.getCachedINT(GD_WAR_MUSTER_RESTOCK_MIN_CITIES),
+		iCities * GC.getCachedINT(GD_WAR_MUSTER_RESTOCK_CITY_PERCENT) / 100);
+	if (iCities <= iQuota)
+	{
+		return true;
+	}
+	const int iOurs = warRestockOutput(pCity, eUnit);
+	int iBetter = 0;
+	int iLoop;
+	for (const CvCity* pLoopCity = GET_PLAYER(eOwner).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(eOwner).nextCity(&iLoop))
+	{
+		if (pLoopCity != pCity && pLoopCity->area() == pArea && warRestockOutput(pLoopCity, eUnit) > iOurs)
+		{
+			if (++iBetter >= iQuota)
+			{
+				return false;
+			}
+		}
+	}
+	return true;
+}
+// MOD - END - RI - War Restock
 
 void CvCityAI::AI_chooseProduction()
 {
@@ -1131,17 +1215,36 @@ void CvCityAI::AI_chooseProduction()
 	// A war plan used to change almost nothing about what cities build, so plans expired with no army. Ask for
 	// capture-capable attackers by name: left to itself the AI's pick for this role is usually a ram. Bounded to
 	// one launchable stack, so it sits outside the unit budget without being able to raise an open-ended army.
-	const bool bMusterEligible = !isBarbarian() && !kPlayer.isHuman() && !bDanger && !bFinancialTrouble && !bAssault && !bDefenseWar;
-	const bool bPlanMuster = bMusterEligible && warMusterHasPendingLandPlan(GET_TEAM(getTeam()));
-	if (bMusterEligible && (bPlanMuster || warMusterHasPreyHold(GET_TEAM(getTeam()), pArea)))
+	// MOD - START - RI - War Restock
+	// Restock serves defensive areas too (a counter-offensive needs attackers); the pre-war muster does not.
+	const bool bRestockEligible = !isBarbarian() && !kPlayer.isHuman() && !bDanger && !bFinancialTrouble && !bAssault;
+	const bool bMusterEligible = bRestockEligible && !bDefenseWar;
+	// MOD - END - RI - War Restock
+	// MOD - START - RI - Scaled War Muster
+	//const bool bPlanMuster = bMusterEligible && warMusterHasPendingLandPlan(GET_TEAM(getTeam()));
+	const int iPlanMusterTarget = (!isBarbarian() && !kPlayer.isHuman()) ? warMusterPendingTarget(kPlayer, pArea) : 0;
+	const bool bPlanMuster = bMusterEligible && iPlanMusterTarget > 0;
+	// MOD - END - RI - Scaled War Muster
+	// MOD - START - RI - War Restock
+	// Once the war is on, the muster used to switch off and the first stack was never replaced. Keep it running through
+	// any war against an enemy on this landmass until each is being won with a stack on its land (warRestockState),
+	// in the cities here that turn out the attacker fastest (warRestockIsFactory).
+	const WarRestockState eRestockState = (!isBarbarian() && !kPlayer.isHuman() && bLandWar) ? warRestockState(kPlayer, pArea) : WAR_RESTOCK_NO_WAR;
+	const bool bRestock = bRestockEligible && !bPlanMuster && eRestockState == WAR_RESTOCK_ON;
+	// MOD - END - RI - War Restock
+	if (bRestock || (bMusterEligible && (bPlanMuster || warMusterHasPreyHold(GET_TEAM(getTeam()), pArea))))
 	{
 		const int iSiege = kPlayer.AI_countBombardUnits(UNITAI_ATTACK_CITY) + kPlayer.AI_countBombardUnitsMaking();
-		if (kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_ATTACK_CITY) - iSiege < GC.getCachedINT(GD_WAR_MUSTER_ATTACKERS))
+		// MOD - RI - War Restock: restock is bounded by its stop condition, not by the pre-war muster's count
+		// MOD - RI - Scaled War Muster: a pending plan musters to its scaled target; the prey hold keeps the flat count
+		const int iMusterGoal = bPlanMuster ? iPlanMusterTarget : GC.getCachedINT(GD_WAR_MUSTER_ATTACKERS);
+		if (bRestock || kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_ATTACK_CITY) - iSiege < iMusterGoal)
 		{
 			UnitTypes eAttacker = NO_UNIT;
 			kPlayer.AI_bestCityUnitAIValue(UNITAI_ATTACK_CITY, this, &eAttacker, /*bAttackerOnly*/ true);
 			if (eAttacker != NO_UNIT
 				&& getProductionTurnsLeft(eAttacker, 0) <= GC.getCachedINT(GD_WAR_MUSTER_MAX_TURNS)
+				&& (!bRestock || warRestockIsFactory(this, eAttacker)) // MOD - RI - War Restock
 				&& GC.getGameINLINE().getSorenRandNum(100, "AI war muster") < GC.getCachedINT(GD_WAR_MUSTER_ODDS)
 				&& AI_chooseUnit(eAttacker, UNITAI_ATTACK_CITY))
 			{
@@ -9594,6 +9697,19 @@ int CvCityAI::AI_getImprovementValue(CvPlot* pPlot, ImprovementTypes eImprovemen
 		}
 	}
 	// MOD - END - RI - Fort Aid AI
+
+	// MOD - START - RI - Fort Spacing
+	// Don't propose a new fort within AI_FORT_MIN_SPACING of one we already own. An existing fort is
+	// exempt, so two old neighbouring forts don't each veto the other and both get replaced.
+	if (eImprovement != pPlot->getImprovementType() && kOwner.AI_isFortSpacingBlocked(pPlot, eImprovement))
+	{
+		if (peBestBuild != NULL)
+		{
+			*peBestBuild = NO_BUILD;
+		}
+		return 0;
+	}
+	// MOD - END - RI - Fort Spacing
 
 	// first check if the improvement is valid on this plot
 	// this also allows us work out whether or not the improvement will remove the plot feature...

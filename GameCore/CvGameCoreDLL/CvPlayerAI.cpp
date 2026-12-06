@@ -575,11 +575,120 @@ int CvPlayerAI::AI_estimateCityDefence(const CvCity* pCity) const
 	int iBestDef = kCityOwner.AI_getBestCityDefenderCombat();
 	if (iBestDef <= 0)
 		iBestDef = std::max(1, GC.getGameINLINE().getBestLandUnitCombat());
-	int iDefenders = std::min(11, 4 + 3 * (int)kCityOwner.getCurrentEra()); // 4,7,10,11,11... matches observed nDef
-	if (pCity->isCapital())
-		iDefenders *= 2; // capitals carry ~2x defenders
-	return iDefenders * 170 * iBestDef; // 170 = x100 internal strength scale x ~1.7 fortification/walls/promotions
+	// MOD - RI - Scaled War Muster: the defender count is split out so the pre-war muster can share it
+	return AI_estimateCityDefenders10(pCity) * 170 * iBestDef / 10; // 170 = x100 internal strength scale x ~1.7 fortification/walls/promotions
 }
+
+// MOD - START - RI - Scaled War Muster
+// Estimated defenders (tenths) of a city from its owner's era and capital status alone, so no hidden information.
+int CvPlayerAI::AI_estimateCityDefenders10(const CvCity* pCity) const
+{
+	const CvPlayerAI& kCityOwner = GET_PLAYER(pCity->getOwnerINLINE());
+// MOD - END - RI - Scaled War Muster
+	// MOD - START - RI - City Defence Estimate Refit
+	// Run 8 refit (best failed unseen city): true defenders ~7 at era 2, ~10 at era 3; capitals ~1.15x, not 2x.
+	//int iDefenders = std::min(11, 4 + 3 * (int)kCityOwner.getCurrentEra()); // 4,7,10,11,11... matches observed nDef
+	//if (pCity->isCapital())
+	//	iDefenders *= 2; // capitals carry ~2x defenders
+	//int iDefenders = std::min(11, std::max(3, 1 + 3 * (int)kCityOwner.getCurrentEra())); // 3,4,7,10,11...
+	//if (pCity->isCapital())
+	//	iDefenders = iDefenders * 3 / 2;
+	//return iDefenders * 170 * iBestDef; // 170 = x100 internal strength scale x ~1.7 fortification/walls/promotions
+	// Run 10 refit (all 8445 unseen cities checked): defenders in tenths, tuned so over (>125% of true) and
+	// under (<80%) estimates come out roughly equal per era: 27%/27% overall vs 44%/16% before.
+	// Run 11 refit (1912 era-4 cities): era 4 was 10%/50% at 8.5 defenders, capitals 13%/65% at x140%;
+	// 11 defenders and capitals x180% give 27%/31% and 38%/38%. Eras 5+ unsampled, use the era-4 values.
+	// Run 12 refit (Runs 11+12 pooled): era-4 capital garrisons range 3-25 defenders and nothing visible predicts
+	// them; x180% overestimated (81%/8%). 10 defenders and capitals x140% from era 3 balance both runs (~30-35% each way).
+	//static const int aiDefenders10[] = {30, 40, 70, 85}; // eras 0-3; era 4+ uses 85 (era 4 sample small, eras 5+ unsampled)
+	//static const int aiDefenders10[] = {30, 40, 70, 85, 110}; // eras 0-4; era 5+ uses 110
+	static const int aiDefenders10[] = {30, 40, 70, 85, 100}; // eras 0-4; era 5+ uses 100
+	const int iEra = std::max(0, (int)kCityOwner.getCurrentEra());
+	//int iDefenders10 = aiDefenders10[std::min(iEra, 3)];
+	int iDefenders10 = aiDefenders10[std::min(iEra, 4)];
+	if (pCity->isCapital())
+		//iDefenders10 = iDefenders10 * (iEra >= 4 ? 180 : (iEra >= 3 ? 140 : 110)) / 100;
+		iDefenders10 = iDefenders10 * (iEra >= 3 ? 140 : 110) / 100;
+	// MOD - END - RI - City Defence Estimate Refit
+	return iDefenders10; // MOD - RI - Scaled War Muster
+}
+
+// MOD - START - RI - Scaled War Muster
+// Attack-city units we want in pArea before launching a war on eTarget. A total war scales with the estimated
+// defenders of the target's cities there that we have revealed (WAR_MUSTER_DEFENDER_PERCENT, capped at
+// WAR_MUSTER_MAX_ATTACKERS); limited wars and dogpiles keep the flat WAR_MUSTER_ATTACKERS, which is also the floor.
+// The optional outputs (summed defenders in tenths, revealed cities counted, unrevealed cities skipped) are for logging.
+int CvPlayerAI::AI_warMusterTarget(const CvArea* pArea, TeamTypes eTarget, int* piDefenders10, int* piCities, int* piUnrevealed) const
+{
+	const int iFloor = GC.getCachedINT(GD_WAR_MUSTER_ATTACKERS);
+	int iDefenders10 = 0;
+	int iCities = 0;
+	int iUnrevealed = 0;
+	const WarPlanTypes ePlan = (eTarget != NO_TEAM) ? GET_TEAM(getTeam()).AI_getWarPlan(eTarget) : NO_WARPLAN;
+	const bool bScaled = (ePlan == WARPLAN_PREPARING_TOTAL || ePlan == WARPLAN_TOTAL);
+	if (bScaled && pArea != NULL)
+	{
+		for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+		{
+			const CvPlayerAI& kLoopPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+			if (!kLoopPlayer.isAlive() || kLoopPlayer.getTeam() != eTarget)
+			{
+				continue;
+			}
+			int iLoop;
+			for (const CvCity* pLoopCity = kLoopPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kLoopPlayer.nextCity(&iLoop))
+			{
+				if (pLoopCity->area() != pArea)
+				{
+					continue;
+				}
+				if (!pLoopCity->isRevealed(getTeam(), false))
+				{
+					iUnrevealed++;
+					continue;
+				}
+				iCities++;
+				iDefenders10 += AI_estimateCityDefenders10(pLoopCity);
+			}
+		}
+	}
+	if (piDefenders10 != NULL)
+	{
+		*piDefenders10 = iDefenders10;
+	}
+	if (piCities != NULL)
+	{
+		*piCities = iCities;
+	}
+	if (piUnrevealed != NULL)
+	{
+		*piUnrevealed = iUnrevealed;
+	}
+	if (!bScaled)
+	{
+		return iFloor;
+	}
+	const int iScaled = iDefenders10 * GC.getCachedINT(GD_WAR_MUSTER_DEFENDER_PERCENT) / 1000;
+	return std::max(iFloor, std::min(GC.getCachedINT(GD_WAR_MUSTER_MAX_ATTACKERS), iScaled));
+}
+
+// Capture-capable attack-city units we have in pArea: built ones, plus those in training if bTraining. Siege is
+// subtracted player-wide, as the original muster did.
+int CvPlayerAI::AI_warMusterAttackers(CvArea* pArea, bool bTraining) const
+{
+	if (pArea == NULL)
+	{
+		return 0;
+	}
+	int iUnits = bTraining ? AI_totalAreaUnitAIs(pArea, UNITAI_ATTACK_CITY) : pArea->getNumAIUnits(getID(), UNITAI_ATTACK_CITY);
+	iUnits -= AI_countBombardUnits(UNITAI_ATTACK_CITY);
+	if (bTraining)
+	{
+		iUnits -= AI_countBombardUnitsMaking();
+	}
+	return std::max(0, iUnits);
+}
+// MOD - END - RI - Scaled War Muster
 
 // Best base combat among non-limited land city-defence units we can currently build. Refreshed on tech (setHasTech), so
 // it tracks the defender's tech level without per-call unit iteration. Excludes limited-instance classes (resource exports
@@ -14273,7 +14382,13 @@ bool CvPlayerAI::AI_buildHirePayment(PlayerTypes eSeller, TradeableItems eItem, 
 	}
 	else if (iOurValue > iTheirValue)
 	{
-		int iGold = std::min(((iOurValue - iTheirValue) * 100) / iGoldValuePercent, AI_maxGoldTrade(eSeller));
+		// MOD - START - RI - Hire War Chest
+		// gold saved for a hire (AI_getExtraGoldTarget) may be spent on it beyond the usual trade allowance,
+		// which only counts gold above AI_goldTarget and so shrinks as the chest grows
+		//int iGold = std::min(((iOurValue - iTheirValue) * 100) / iGoldValuePercent, AI_maxGoldTrade(eSeller));
+		const int iGoldCap = std::max(AI_maxGoldTrade(eSeller), std::min(getGold(), AI_getExtraGoldTarget()));
+		int iGold = std::min(((iOurValue - iTheirValue) * 100) / iGoldValuePercent, iGoldCap);
+		// MOD - END - RI - Hire War Chest
 
 		if (iGold > 0)
 		{
@@ -16734,6 +16849,15 @@ int CvPlayerAI::AI_maxUnitCostPerMil(CvArea* pArea, int iBuildProb) const
 			}
 		}
 	}
+	// MOD - START - RI - War Unit Spending
+	// K-Mod's unit-cost scale was tuned for K-Mod upkeep. In RI a civ at war measured 2-5x over this budget while
+	// in financial trouble only ~5% of the time, so the invader branch stayed shut and a spent army was never
+	// replaced. Widen the budget while a real war is under way; financial trouble still shuts every unit branch.
+	if (GET_TEAM(getTeam()).getAtWarCount(true) > 0)
+	{
+		iMaxUnitSpending = iMaxUnitSpending * GC.getCachedINT(GD_WAR_UNIT_SPENDING_PERCENT) / 100;
+	}
+	// MOD - END - RI - War Unit Spending
 	return iMaxUnitSpending;
 }
 
@@ -22841,6 +22965,14 @@ void CvPlayerAI::AI_doDiplo()
 	AI_clearHireOffers();
 	// MOD - END - RI - Hired War Offers
 
+	// MOD - START - RI - Hire War Chest
+	// gold saved toward hiring an ally is only wanted while we are at war
+	if (AI_getExtraGoldTarget() > 0 && GET_TEAM(getTeam()).getAtWarCount(true) == 0)
+	{
+		AI_setExtraGoldTarget(0);
+	}
+	// MOD - END - RI - Hire War Chest
+
 	// allow python to handle it
 	if (GC.getUSE_AI_DO_DIPLO_CALLBACK()) // K-Mod. block unused python callbacks
 	{
@@ -24553,8 +24685,25 @@ void CvPlayerAI::AI_doDiplo()
 												// payment (techs / gold) moved to AI_buildHirePayment, shared with the offers to humans above
 												if (AI_buildHirePayment(((PlayerTypes)iI), TRADE_WAR, eBestTeam, ourList, theirList))
 												{
+													AI_setExtraGoldTarget(0); // MOD - RI - Hire War Chest: spent
 													GC.getGameINLINE().implementDeal(getID(), ((PlayerTypes)iI), &ourList, &theirList);
 												}
+												// MOD - START - RI - Hire War Chest
+												// A willing ally we can't pay: save toward its full price in gold, if the shortfall is within
+												// HIRE_WAR_CHEST_MAX_TURNS of our current gold income. An unreachable price leaves any chest as it is.
+												else
+												{
+													const int iChestTurns = GC.getCachedINT(GD_HIRE_WAR_CHEST_MAX_TURNS);
+													const int iPriceGold = GET_TEAM(getTeam()).AI_declareWarTradeVal(eBestTeam, GET_PLAYER((PlayerTypes)iI).getTeam()) * 100 / std::max(1, AI_goldTradeValuePercent());
+													const int iShortfall = iPriceGold - getGold();
+													const int iGoldRate = calculateGoldRate();
+													const bool bReachable = iChestTurns > 0 && (iShortfall <= 0 || (iGoldRate > 0 && iShortfall <= iGoldRate * iChestTurns));
+													if (bReachable)
+													{
+														AI_setExtraGoldTarget(iPriceGold);
+													}
+												}
+												// MOD - END - RI - Hire War Chest
 												// MOD - END - RI - Hired War Offers
 											}
 										}
@@ -27205,9 +27354,33 @@ void CvPlayerAI::AI_updateStrategyHash()
 	// what "too little left to mop up" means in practice.
 	
 	int iFrontierSites = AI_countUnclaimedOverseasSites(bWasColonial);
-	bool bFrontierOpen = bWasColonial
-		? (iFrontierSites > 0 || AI_hasPreyCampaignRunning())
-		: (iFrontierSites >= AI_COLONIAL_MIN_FRONTIER_SITES && AI_colonialAppetite() > 0);
+	// MOD - START - RI - Colonial Stall
+	//bool bFrontierOpen = bWasColonial
+	//	? (iFrontierSites > 0 || AI_hasPreyCampaignRunning())
+	//	: (iFrontierSites >= AI_COLONIAL_MIN_FRONTIER_SITES && AI_colonialAppetite() > 0);
+	//
+	// Retention on leftover sites alone is not enough. Measured: seven civs stayed colonial for 400-600
+	// turns after their last overseas city, held only by 1-5 small islands whose found value sat above the
+	// colonial floor but below what their own settlers would ever pick - and COLONIAL withholds every war
+	// roll, so the whole late game went quiet. Once the frontier is thinner than the adoption bar, the
+	// leftovers keep us committed only while the push is still producing: an overseas city founded or
+	// taken within the stall window. A prey campaign still holds the strategy on its own, as before.
+	bool bFrontierOpen;
+	if (bWasColonial)
+	{
+		bool bSitesHold = false;
+		if (iFrontierSites > 0)
+		{
+			bSitesHold = AI_countUnclaimedOverseasSites(false) >= AI_COLONIAL_MIN_FRONTIER_SITES
+				|| GC.getGameINLINE().getGameTurn() - AI_lastOverseasAcquiredTurn() <= AI_colonialStallTurns();
+		}
+		bFrontierOpen = bSitesHold || AI_hasPreyCampaignRunning();
+	}
+	else
+	{
+		bFrontierOpen = (iFrontierSites >= AI_COLONIAL_MIN_FRONTIER_SITES && AI_colonialAppetite() > 0);
+	}
+	// MOD - END - RI - Colonial Stall
 
 	if (bWarAllowsColonial && bFrontierOpen)
 	{
@@ -30496,6 +30669,29 @@ int CvPlayerAI::AI_neededFootholdDefenders(CvArea* pArea) const
 // count while its single "site" was a conquest-only continent no settler was allowed to sail to. Hulls fed
 // the settler cap, the settler queue fed the hull target, and the actual mission - invasion - starved.
 
+// MOD - START - RI - Colonial Stall
+// How long a thinned-out colonial push may go without a new overseas city before it is given up.
+int CvPlayerAI::AI_colonialStallTurns() const
+{
+	return AI_COLONIAL_STALL_TURNS * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getVictoryDelayPercent() / 100;
+}
+
+// Latest turn we founded or took a city on a colonial frontier landmass; -1 if we hold none there.
+int CvPlayerAI::AI_lastOverseasAcquiredTurn() const
+{
+	int iLatest = -1;
+	int iLoop;
+	for (const CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	{
+		if (AI_isColonialFrontierArea(pLoopCity->area()))
+		{
+			iLatest = std::max(iLatest, pLoopCity->getGameTurnAcquired());
+		}
+	}
+	return iLatest;
+}
+// MOD - END - RI - Colonial Stall
+
 int CvPlayerAI::AI_countUnclaimedOverseasSites(bool bLenient, bool bSettleableOnly) const
 {
 	// Counts LANDMASSES, and deliberately not entries in m_aiAICitySites. That list holds only the four
@@ -32012,6 +32208,44 @@ int CvPlayerAI::AI_getAttitudeWeight(PlayerTypes ePlayer) const
 	
 	return iAttitudeWeight;
 }
+
+// MOD - START - RI - Fort Spacing
+// True if eImprovement is a fort (defensive acts-as-city improvement) and we already own one within
+// AI_FORT_MIN_SPACING plots of pPlot. A held fort dominates the tiles around it, so a second fort next
+// to it adds little and hands an attacker a second staging tile.
+bool CvPlayerAI::AI_isFortSpacingBlocked(const CvPlot* pPlot, ImprovementTypes eImprovement) const
+{
+	if (eImprovement == NO_IMPROVEMENT)
+		return false;
+
+	const CvImprovementInfo& kImprovement = GC.getImprovementInfo(eImprovement);
+	if (!kImprovement.isActsAsCity() || kImprovement.getDefenseModifier() <= 0)
+		return false;
+
+	const int iRange = GC.getCachedINT(GD_AI_FORT_MIN_SPACING);
+	for (int iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for (int iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			if (iDX == 0 && iDY == 0)
+				continue;
+
+			const CvPlot* pLoopPlot = plotXY(pPlot->getX_INLINE(), pPlot->getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL || pLoopPlot->getOwnerINLINE() != getID())
+				continue;
+
+			const ImprovementTypes eLoopImprovement = pLoopPlot->getImprovementType();
+			if (eLoopImprovement == NO_IMPROVEMENT)
+				continue;
+
+			const CvImprovementInfo& kLoopImprovement = GC.getImprovementInfo(eLoopImprovement);
+			if (kLoopImprovement.isActsAsCity() && kLoopImprovement.getDefenseModifier() > 0)
+				return true;
+		}
+	}
+	return false;
+}
+// MOD - END - RI - Fort Spacing
 
 int CvPlayerAI::AI_getPlotAirbaseValue(CvPlot* pPlot) const
 {

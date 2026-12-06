@@ -51,6 +51,11 @@ public:
 	void AI_updateUnitMedicsAvailable();
 	// MOD - RI: deduced defence of an enemy city we can't see, so target/readiness logic doesn't read it as undefended
 	int AI_estimateCityDefence(const CvCity* pCity) const;
+	// MOD - START - RI - Scaled War Muster
+	int AI_estimateCityDefenders10(const CvCity* pCity) const;
+	int AI_warMusterTarget(const CvArea* pArea, TeamTypes eTarget, int* piDefenders10 = NULL, int* piCities = NULL, int* piUnrevealed = NULL) const;
+	int AI_warMusterAttackers(CvArea* pArea, bool bTraining) const;
+	// MOD - END - RI - Scaled War Muster
 	int AI_getBestCityDefenderCombat() const { return m_iBestCityDefenderCombat; }
 	void AI_updateBestCityDefenderCombat();
 	// MOD - RI: whether a unit type is a "real" city attacker in this area -- value-based (at least
@@ -599,6 +604,8 @@ public:
 	int AI_colonialUrgency() const;
 	int AI_colonialAppetite() const;
 	bool AI_hasPreyCampaignRunning() const;
+	int AI_colonialStallTurns() const; // MOD - RI - Colonial Stall
+	int AI_lastOverseasAcquiredTurn() const; // MOD - RI - Colonial Stall
 	bool AI_isColonialFrontierArea(const CvArea* pArea) const;
 	bool AI_isHunterGatherer() const;
 	bool AI_isColonialPrey(PlayerTypes ePlayer) const;
@@ -652,6 +659,9 @@ public:
 
 	int AI_getPlotAirbaseValue(CvPlot* pPlot) const;
 	int AI_getPlotCanalValue(CvPlot* pPlot) const;
+	// MOD - START - RI - Fort Spacing
+	bool AI_isFortSpacingBlocked(const CvPlot* pPlot, ImprovementTypes eImprovement) const;
+	// MOD - END - RI - Fort Spacing
 
 	int AI_getHappinessWeight(int iHappy, int iExtraPop, bool bPercent=false) const;
 	int AI_getHealthWeight(int iHealth, int iExtraPop, bool bPercent=false) const;

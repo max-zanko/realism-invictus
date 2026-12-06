@@ -995,6 +995,10 @@
 		<iDefineIntVal>300</iDefineIntVal> <!-- AI_compareStacks ratio at which a stack without gunpowder may still storm a fort-defended plot, once the owner could field gunpowder attackers at all; 0 disables the override -->
 	</Define>
 	<Define>
+		<DefineName>AI_FORT_MIN_SPACING</DefineName>
+		<iDefineIntVal>2</iDefineIntVal> <!-- the AI never builds a new fort (defensive acts-as-city improvement) within this many plots of another fort it owns; a held fort is meant to dominate the tiles around it. 0 disables the rule -->
+	</Define>
+	<Define>
 		<DefineName>AI_BONUS_UNIT_VALUE_PERCENT</DefineName>
 		<iDefineIntVal>150</iDefineIntVal> <!-- percent applied to the per-unit share of AI bonus value; 100 = K-Mod's original weight. Buildings, projects and routes are unaffected -->
 	</Define>
@@ -1107,7 +1111,57 @@
 		<!-- A city joins the muster only if it can finish the attacker within this many turns. -->
 		<iDefineIntVal>15</iDefineIntVal>
 	</Define>
+	<!-- MOD - START - RI - Scaled War Muster -->
+	<Define>
+		<DefineName>WAR_MUSTER_DEFENDER_PERCENT</DefineName>
+		<!-- Before a total war, muster attack-city units up to this percent of the estimated defenders in the target's revealed cities on the landmass (never below WAR_MUSTER_ATTACKERS). Limited wars and dogpiles keep WAR_MUSTER_ATTACKERS. -->
+		<iDefineIntVal>70</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WAR_MUSTER_MAX_ATTACKERS</DefineName>
+		<!-- Cap on the scaled pre-war muster, so peacetime build-up stays bounded. -->
+		<iDefineIntVal>40</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WAR_MUSTER_MAX_HOLD_TURNS</DefineName>
+		<!-- A total war is not declared by a land stack until the muster is met, for at most this many turns after the plan matures. 0 disables the hold. -->
+		<iDefineIntVal>15</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - Scaled War Muster -->
+	<!-- MOD - START - RI - War Restock -->
+	<Define>
+		<DefineName>WAR_MUSTER_RESTOCK_CITY_PERCENT</DefineName>
+		<!-- While a chosen land war is under way, the muster keeps running in this percent of the player's cities on the landmass: those that turn out the attacker fastest. -->
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WAR_MUSTER_RESTOCK_MIN_CITIES</DefineName>
+		<!-- Floor on the number of restocking cities, so a small empire still restocks from enough of them. -->
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - War Restock -->
 	<!-- MOD - END - RI - War Muster -->
+	<!-- MOD - START - RI - Hired War Power -->
+	<Define>
+		<DefineName>HIRED_WAR_MIN_POWER_PERCENT</DefineName>
+		<!-- An AI refuses to be hired into a war unless its own power is at least this percent of the target's defensive power (the hirer's army does not count). 0 disables this. -->
+		<iDefineIntVal>60</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - Hired War Power -->
+	<!-- MOD - START - RI - Hire War Chest -->
+	<Define>
+		<DefineName>HIRE_WAR_CHEST_MAX_TURNS</DefineName>
+		<!-- An AI at war that found an ally willing to be hired but could not pay saves gold toward the price, if the shortfall is at most this many turns of its current gold income. 0 disables saving. -->
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - Hire War Chest -->
+	<!-- MOD - START - RI - War Unit Spending -->
+	<Define>
+		<DefineName>WAR_UNIT_SPENDING_PERCENT</DefineName>
+		<!-- Percent applied to the AI unit-spending budget while its team is at war with a civ. 100 = no change. -->
+		<iDefineIntVal>350</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - War Unit Spending -->
 	<!-- MOD - START - RI - Peer-gated garrisons -->
 	<Define>
 		<DefineName>AI_MIN_DEFENDER_PEER_POWER_PERCENT</DefineName>

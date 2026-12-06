@@ -391,7 +391,7 @@ protected:
 	// MOD - START - Congestion (Realism): congestion-aware stack merging
 	bool AI_isStackRoleOffensive() const;
 	int  AI_congestionUnitCap(const CvPlot* pPlot, bool bOffensive) const;
-	bool AI_allowCongestionMerge(const CvPlot* pTargetPlot) const;
+	bool AI_allowCongestionMerge(const CvPlot* pTargetPlot, const CvSelectionGroup* pTargetGroup = NULL) const; // MOD - RI - Same-Plot Congestion Merge: pTargetGroup
 	// MOD - END - Congestion
 
 	// MOD - START - RI - Barbarian Stack Dispersal

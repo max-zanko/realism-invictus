@@ -494,9 +494,9 @@
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_MISC_ENEMY_UNIT_WITHDRAW_ODDS</Tag>
-		<English>A %s1_EnUName has withdrawn (odds: %s3_Odds%%) from combat with your %s2_UnitName.</English>
+		<English>A %s1_EnUName has withdrawn (withdrawal odds: %s4_Odds%%, victory odds: %s3_Odds%%) from combat with your %s2_UnitName.</English>
 		<French>L'unit&#233; de combat ennemie (%s1_EnUName) a fui le combat face &#224; votre %s2_UnitName; chances de survie &#233;taient: %s3_Odds%%.</French>
-		<German>Eine Einheit %s1_EnUName hat im Kampf gegen Eure Einheit %s2_UnitName den R&#252;ckzug angetreten (&#220;berlebenschance betrug %s3_Odds%%).</German>
+		<German>Eine Einheit %s1_EnUName hat im Kampf gegen Eure Einheit %s2_UnitName den R&#252;ckzug angetreten (R&#252;ckzugschance: %s4_Odds%%, Siegchance: %s3_Odds%%).</German>
 		<Italian>L'unit&#224; nemica %s1_EnUName si &#232; ritirata  (prob. di sopravvivenza: %s3_Odds%%) dal combattimento contro la tua unit&#224; %s2_UnitName.</Italian>
 		<Spanish>[NUM1:Un:Una:Unos:Unas] %s1_EnUName se [NUM1:ha:ha:han:han] retirado (prob de supervivencia: %s3_Odds%%) del combate contra [NUM2:vuestro:vuestra:vuestros:vuestras] %s2_UnitName.</Spanish>
 	</TEXT>

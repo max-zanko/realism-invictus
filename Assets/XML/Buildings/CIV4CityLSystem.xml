@@ -5019,8 +5019,15 @@
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_BARRACKS">
 			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Barracks/Barracks_ind.nif</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_ALL,!ARTSTYLE_AFRICAN,!ARTSTYLE_MIDDLE_EAST,!ARTSTYLE_EGYPT,!ARTSTYLE_INDIA</Attribute>
 			<Attribute Class="Era">ERA_INDUSTRIAL</Attribute>
-			<Scale>1.15</Scale>
+			<Scale>1.1</Scale>
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_BARRACKS">
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Barracks/Barracks_ind_mid.nif</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_AFRICAN,ARTSTYLE_MIDDLE_EAST,ARTSTYLE_EGYPT,ARTSTYLE_INDIA</Attribute>
+			<Attribute Class="Era">ERA_INDUSTRIAL</Attribute>
+			<Scale>1.1</Scale>
 		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_BARBARIAN_BARRACKS">
 			<Scale>1.15</Scale>

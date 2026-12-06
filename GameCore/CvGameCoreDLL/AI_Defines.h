@@ -103,6 +103,9 @@
 #define AI_COLONIAL_FRONTIER_BARB_UNITS			(30)
 #define AI_COLONIAL_PREY_WAR_VALUE_PERCENT		(300)	// spoils-only multiplier for wars on colonial prey
 #define AI_COLONIAL_MIN_FRONTIER_SITES			(3)
+// MOD - START - RI - Colonial Stall
+#define AI_COLONIAL_STALL_TURNS					(40)	// at 100% victory delay; scaled by game speed
+// MOD - END - RI - Colonial Stall
 #define AI_COLONIAL_HULL_TECH_VALUE				(60)
 // MOD - END - RI - Island Foothold AI tuning constants
 

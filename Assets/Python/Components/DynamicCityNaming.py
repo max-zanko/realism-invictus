@@ -2493,7 +2493,8 @@ def selectCityName(argsList):
 
 	# aborts if no cities are available for the leader, so the vanilla naming method will be used
 	if len(SelectionList) == 0:
-		return ""
+		# RI - Civ List Fallback: the DLL fallback only checks live/destroyed names, not the used list
+		return selectCivListCityName(pPlayer)
 
 	# otherwise choose a random city from the selection list
 	else:
@@ -2526,6 +2527,46 @@ def selectCityName(argsList):
 
 
 		return unicode(sChosenCityName, 'utf-8')
+
+
+def selectCivListCityName(pPlayer):
+	'RI - Civ List Fallback: a civ XML <Cities> name that no city, used name or variety group holds'
+	iOwnCiv = pPlayer.getCivilizationType()
+	iNumCivs = gc.getNumCivilizationInfos()
+	iCivOffset = CyGame().getSorenRandNum(iNumCivs, "City name civ offset")
+	# own civ first in list order (random start for barbarians/minors, as in the DLL), then the other civs
+	lCivs = [iOwnCiv]
+	for i in range(iNumCivs):
+		iCiv = (i + iCivOffset) % iNumCivs
+		if iCiv != iOwnCiv:
+			lCivs.append(iCiv)
+	for iCiv in lCivs:
+		kCiv = gc.getCivilizationInfo(iCiv)
+		iNum = kCiv.getNumCityNames()
+		if iNum == 0:
+			continue
+		iOffset = 0
+		if iCiv != iOwnCiv or pPlayer.isBarbarian() or pPlayer.isMinorCiv():
+			iOffset = CyGame().getSorenRandNum(iNum, "City name offset")
+		for i in range(iNum):
+			sName = CyTranslator().getText(kCiv.getCityNames((i + iOffset) % iNum), ())
+			if isCityNameValid(sName):
+				# claim the name's variety group, as a list pick does
+				sGroup = "-1"
+				for sVariety in dVarietyNames.keys():
+					for tVarietyName in dVarietyNames[sVariety]:
+						if unicode(tVarietyName[0], 'utf-8') == sName:
+							sGroup = sVariety
+							break
+					if sGroup != "-1":
+						break
+				sd.setCityNameVariety(sName, sGroup)
+				if sGroup != "-1":
+					for tVarietyName in dVarietyNames[sGroup]:
+						addCityToUsedList(unicode(tVarietyName[0], 'utf-8'))
+				addCityToUsedList(sName)
+				return sName
+	return ""
 
 
 def renameVarietyCity(pCity, iNewOwner):

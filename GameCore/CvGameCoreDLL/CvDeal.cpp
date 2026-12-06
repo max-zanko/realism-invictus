@@ -940,7 +940,18 @@ bool CvDeal::startTrade(TradeData trade, PlayerTypes eFromPlayer, PlayerTypes eT
 		{
 			logBBAI("    Team %d (%S) declares war on team %d due to TRADE_WAR with %d (%S)", GET_PLAYER(eFromPlayer).getTeam(), GET_PLAYER(eFromPlayer).getCivilizationDescription(0), trade.m_iData, eToPlayer, GET_PLAYER(eToPlayer).getCivilizationDescription(0) );
 		}
-		GET_TEAM(GET_PLAYER(eFromPlayer).getTeam()).declareWar(((TeamTypes)trade.m_iData), true, NO_WARPLAN);
+		// MOD - START - RI - Hired War Plan
+		// A hired joiner entered with NO_WARPLAN, which declareWar turns into DOGPILE: no preparation, no muster,
+		// no restock. Measured: none of 29 such wars made a single city attack. Enter with a real plan instead - TOTAL
+		// against a target we can reach by land, LIMITED otherwise - so the joiner raises an army like any war it chose.
+		{
+			CvTeamAI& kJoiner = GET_TEAM(GET_PLAYER(eFromPlayer).getTeam());
+			const TeamTypes eHireTarget = (TeamTypes)trade.m_iData;
+			const WarPlanTypes eHirePlan = kJoiner.isHuman() ? NO_WARPLAN
+				: (kJoiner.AI_isLandTarget(eHireTarget) ? WARPLAN_TOTAL : WARPLAN_LIMITED);
+			kJoiner.declareWar(eHireTarget, true, eHirePlan);
+		}
+		// MOD - END - RI - Hired War Plan
 
 		// MOD - START - RI - Hired War Offers
 		// The buyer remembers that we joined its war (formerly only when a human accepted an AI demand)

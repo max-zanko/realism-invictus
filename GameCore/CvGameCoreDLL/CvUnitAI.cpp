@@ -1522,6 +1522,24 @@ bool CvUnitAI::AI_considerDOW(CvPlot* pPlot)
 			if (kOurTeam.getPower(false) >= GET_TEAM(ePlotTeam).getPower(false) * iPowerRatioThreshold / 100)
 			// Let's not try sneak attacking someone who is stronger than us; this is likely suicidal - even if we're planning a war with them, let's actually carry out the plan!
 			{
+				// MOD - START - RI - Scaled War Muster
+				// Don't let the first ready stack start a total war while the rest of the army is still being raised: hold
+				// the declaration until our attack-city units on this landmass meet the muster target, for at most
+				// WAR_MUSTER_MAX_HOLD_TURNS after the plan matured. Naval landings are not held. Movement never declares war,
+				// so a held group still walks up to the border and the army gathers there.
+				if (AI_getUnitAIType() != UNITAI_ASSAULT_SEA && !getGroup()->isAmphibPlot(pPlot) && pPlot->area() == area()
+					&& kOurTeam.AI_getWarPlan(ePlotTeam) == WARPLAN_TOTAL
+					&& kOurTeam.AI_getWarPlanStateCounter(ePlotTeam) < GC.getCachedINT(GD_WAR_MUSTER_MAX_HOLD_TURNS))
+				{
+					const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+					const int iMusterAttackers = kOwner.AI_warMusterAttackers(area(), false);
+					const int iMusterTarget = kOwner.AI_warMusterTarget(area(), ePlotTeam);
+					if (iMusterAttackers < iMusterTarget)
+					{
+						return false;
+					}
+				}
+				// MOD - END - RI - Scaled War Muster
 				if (kOurTeam.canDeclareWar(ePlotTeam))
 				{
 					if (gUnitLogLevel > 0) logBBAI("    %S declares war on %S with AI_considerDOW (%S - %S).", kOurTeam.getName().GetCString(), GET_TEAM(ePlotTeam).getName().GetCString(), getName(0).GetCString(), GC.getUnitAIInfo(AI_getUnitAIType()).getDescription());
@@ -3442,8 +3460,17 @@ void CvUnitAI::AI_attackCityMove()
 				if (!pReadyCity->isVisible(getTeam(), false))
 				{
 					int iEstDef = kOwner.AI_estimateCityDefence(pReadyCity);
+					// MOD - START - RI - Estimate Bombard Rescale
+					// AI_estimateCityDefence assumes full walls, like the memory compare; give it the same bombard credit.
+					//if (iEstDef > 0)
+					//	iReadyCompare = std::min(iReadyCompare, 100 * getGroup()->AI_sumStrength(pReadyCity->plot()) / iEstDef);
 					if (iEstDef > 0)
-						iReadyCompare = std::min(iReadyCompare, 100 * getGroup()->AI_sumStrength(pReadyCity->plot()) / iEstDef);
+					{
+						int iEstCompare = 100 * getGroup()->AI_sumStrength(pReadyCity->plot()) / iEstDef;
+						iEstCompare = iEstCompare * iReadyBase / std::max(1, iReadyBase + iReadyReducedMod - iReadyDefMod);
+						iReadyCompare = std::min(iReadyCompare, iEstCompare);
+					}
+					// MOD - END - RI - Estimate Bombard Rescale
 				}
 				// MOD - RI - Collective Assault Appraisal: at the scene, readiness counts the whole force there too
 				if (stepDistance(getX_INLINE(), getY_INLINE(), pReadyCity->getX_INLINE(), pReadyCity->getY_INLINE()) <= 2)
@@ -3632,8 +3659,20 @@ void CvUnitAI::AI_attackCityMove()
 			if (!pTargetCity->isVisible(getTeam(), false))
 			{
 				int iEstDef = kOwner.AI_estimateCityDefence(pTargetCity);
+				// MOD - START - RI - Estimate Bombard Rescale
+				// Same bombard credit iComparePostBombard gets (AI_estimateCityDefence assumes full walls).
+				//if (iEstDef > 0)
+				//	iBarbCompare = std::min(iBarbCompare, 100 * getGroup()->AI_sumStrength(pTargetCity->plot()) / iEstDef);
 				if (iEstDef > 0)
-					iBarbCompare = std::min(iBarbCompare, 100 * getGroup()->AI_sumStrength(pTargetCity->plot()) / iEstDef);
+				{
+					const int iEstDefMod = pTargetCity->getDefenseModifier(false);
+					const int iEstReducedMod = iEstDefMod * std::min(20, iBombardTurns) / 20;
+					const int iEstBase = 210 + (pTargetCity->plot()->isHills() ? GC.getHILLS_EXTRA_DEFENSE() : 0);
+					int iEstCompare = 100 * getGroup()->AI_sumStrength(pTargetCity->plot()) / iEstDef;
+					iEstCompare = iEstCompare * iEstBase / std::max(1, iEstBase + iEstReducedMod - iEstDefMod);
+					iBarbCompare = std::min(iBarbCompare, iEstCompare);
+				}
+				// MOD - END - RI - Estimate Bombard Rescale
 			}
 			// MOD - START - RI - Island Foothold AI
 			// ...unless a siege train is standing right there and the walls are still up. This test
@@ -13246,7 +13285,7 @@ bool CvUnitAI::AI_omniGroup(UnitAITypes eUnitAI, int iMaxGroup, int iMaxOwnUnitA
 							&& (iMinUnitAI == -1 || pLoopGroup->countNumUnitAIType(eUnitAI) >= iMinUnitAI)
 							&& (iMaxOwnUnitAI == -1 || (bMergeGroups ? std::max(0, getGroup()->countNumUnitAIType(AI_getUnitAIType()) - 1) : 0) + pLoopGroup->countNumUnitAIType(AI_getUnitAIType()) <= iMaxOwnUnitAI + (bStackOfDoom ? AI_stackOfDoomExtra() : 0))
 							// MOD - START - Congestion (RI): weigh stack congestion when merging
-							&& AI_allowCongestionMerge(pPlot)
+							&& AI_allowCongestionMerge(pPlot, pLoopGroup) // MOD - RI - Same-Plot Congestion Merge: pass the group
 							// MOD - END - Congestion
 							&& (iMaxGroup == -1 || (bMergeGroups ? getGroup()->getNumUnits() - 1 : 0) + pLoopGroup->getNumUnits() + GET_PLAYER(getOwnerINLINE()).AI_unitTargetMissionAIs(pLoopUnit, MISSIONAI_GROUP, getGroup()) <= iMaxGroup + (bStackOfDoom ? AI_stackOfDoomExtra() : 0))
 							&& (pLoopGroup->AI_getMissionAIType() != MISSIONAI_GUARD_CITY || !pLoopGroup->plot()->isCity() || pLoopGroup->plot()->plotCount(PUF_isMissionAIType, MISSIONAI_GUARD_CITY, -1, getOwnerINLINE()) > pLoopGroup->plot()->getPlotCity()->AI_minDefenders())
@@ -18657,6 +18696,15 @@ bool CvUnitAI::AI_allowCityAttackStackJoin(const CvSelectionGroup* pTargetGroup,
 	{
 		return true;
 	}
+	// MOD - START - RI - Capable Joiner
+	// A joiner that itself meets the floor cannot worsen the target: the combined share lies between the two. If the
+	// target is below the floor the merge lifts it, and the home trim then sheds the rest. Run 7: a composition-OK
+	// SIZE group stood on the same plot as a bigger junk-heavy group, neither able to join the other (379 pairs).
+	if (iJoiningCapable > 0 && 100 * iJoiningCapable >= AI_CITY_ATTACK_STACK_MIN_CAPABLE_PERCENT * iJoiningTotal)
+	{
+		return true;
+	}
+	// MOD - END - RI - Capable Joiner
 	// MOD - END - RI - Siege Allowance
 
 	if (iTotal - iCapable <= 1)
@@ -24803,7 +24851,10 @@ bool CvUnitAI::AI_fortTerritory(bool bCanal, bool bAirbase)
 								{
 								    if (GC.getImprovementInfo((ImprovementTypes)(GC.getBuildInfo(eBuild).getImprovement())).getDefenseModifier() > 0)
 								    {
-                                        if (canBuild(pLoopPlot, eBuild))
+										// MOD - START - RI - Fort Spacing
+                                        //if (canBuild(pLoopPlot, eBuild))
+                                        if (canBuild(pLoopPlot, eBuild) && !kOwner.AI_isFortSpacingBlocked(pLoopPlot, (ImprovementTypes)GC.getBuildInfo(eBuild).getImprovement()))
+										// MOD - END - RI - Fort Spacing
                                         {
                                             iValue = 10000;
 
@@ -24978,7 +25029,13 @@ bool CvUnitAI::AI_improveBonus() // K-Mod. (all that junk wasn't being used anyw
 						//if (bDoImprove)
 						if (bDoImprove && eBestTempBuild == NO_BUILD) // K-Mod
 						{
-							int iBestTempBuildValue = MAX_INT; // K-Mod
+							// MOD - START - RI - Fort Spacing
+							// iValue below is 10000 / (build time + 1), so the fastest build has the HIGHEST value.
+							// The inherited code kept the lowest, i.e. the slowest build, which made a fort (600)
+							// beat the bonus's own pasture/plantation/mine (400-500) on every unworked resource.
+							//int iBestTempBuildValue = MAX_INT; // K-Mod
+							int iBestTempBuildValue = 0;
+							// MOD - END - RI - Fort Spacing
 							for (int iJ = 0; iJ < GC.getNumBuildInfos(); iJ++)
 							{
 								BuildTypes eBuild = ((BuildTypes)iJ);
@@ -24988,7 +25045,10 @@ bool CvUnitAI::AI_improveBonus() // K-Mod. (all that junk wasn't being used anyw
 									//if (GC.getImprovementInfo((ImprovementTypes) GC.getBuildInfo(eBuild).getImprovement()).isImprovementBonusTrade(eNonObsoleteBonus) || (!pLoopPlot->isCityRadius() && GC.getImprovementInfo((ImprovementTypes) GC.getBuildInfo(eBuild).getImprovement()).isActsAsCity()))
 									if (kOwner.doesImprovementConnectBonus((ImprovementTypes)GC.getBuildInfo(eBuild).getImprovement(), eNonObsoleteBonus)) // K-Mod
 									{
-										if (canBuild(pLoopPlot, eBuild))
+										// MOD - START - RI - Fort Spacing
+										//if (canBuild(pLoopPlot, eBuild))
+										if (canBuild(pLoopPlot, eBuild) && !kOwner.AI_isFortSpacingBlocked(pLoopPlot, (ImprovementTypes)GC.getBuildInfo(eBuild).getImprovement()))
+										// MOD - END - RI - Fort Spacing
 										{
 											if ((pLoopPlot->getFeatureType() == NO_FEATURE) || !GC.getBuildInfo(eBuild).isFeatureRemove(pLoopPlot->getFeatureType()) || !kOwner.isHumanOption(PLAYEROPTION_LEAVE_FORESTS)) // MOD - RI - Autoplay Ignores Player Options
 											{
@@ -24998,7 +25058,10 @@ bool CvUnitAI::AI_improveBonus() // K-Mod. (all that junk wasn't being used anyw
 
 												// XXX feature production???
 
-												if (iValue < iBestTempBuildValue)
+												// MOD - START - RI - Fort Spacing
+												//if (iValue < iBestTempBuildValue)
+												if (iValue > iBestTempBuildValue)
+												// MOD - END - RI - Fort Spacing
 												{
 													iBestTempBuildValue = iValue;
 													eBestTempBuild = eBuild;
@@ -30204,7 +30267,7 @@ int CvUnitAI::AI_congestionUnitCap(const CvPlot* pPlot, bool bOffensive) const
 	return iCap;
 }
 
-bool CvUnitAI::AI_allowCongestionMerge(const CvPlot* pTargetPlot) const
+bool CvUnitAI::AI_allowCongestionMerge(const CvPlot* pTargetPlot, const CvSelectionGroup* pTargetGroup) const
 {
 	if (getDomainType() != DOMAIN_LAND || pTargetPlot == NULL)
 		return true;
@@ -30224,6 +30287,23 @@ bool CvUnitAI::AI_allowCongestionMerge(const CvPlot* pTargetPlot) const
 		if (pLoopUnit->getDomainType() == DOMAIN_LAND && pLoopUnit->getUnitCombatType() != NO_UNITCOMBAT)
 			iOurs++;
 	}
+
+	// MOD - START - RI - Same-Plot Congestion Merge
+	// Joining a group on our own plot moves nobody: the plot's congestion is unchanged (iCurrent already counts us,
+	// so iCurrent + iOurs double-counted our group). What the merge changes is the size of the group that will march
+	// out, so cap that instead. Run 6: ~75% of held attack-city fragments shared a plot, blocked here.
+	if (pTargetGroup != NULL && atPlot(pTargetPlot))
+	{
+		int iTheirs = 0;
+		for (CLLNode<IDInfo>* pTheirNode = pTargetGroup->headUnitNode(); pTheirNode != NULL; pTheirNode = pTargetGroup->nextUnitNode(pTheirNode))
+		{
+			const CvUnit* pTheirUnit = ::getUnit(pTheirNode->m_data);
+			if (pTheirUnit != NULL && pTheirUnit->getDomainType() == DOMAIN_LAND && pTheirUnit->getUnitCombatType() != NO_UNITCOMBAT)
+				iTheirs++;
+		}
+		return iOurs + iTheirs <= iCap;
+	}
+	// MOD - END - RI - Same-Plot Congestion Merge
 
 	if (iCurrent + iOurs <= iCap)
 		return true; // stays within our acceptable congestion band

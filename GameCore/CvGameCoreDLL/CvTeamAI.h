@@ -124,6 +124,7 @@ public:
 	int AI_getStalemateTurns(TeamTypes eIndex) const; // turns at war with eIndex while neither side was winning
 	int AI_warFatiguePercent(TeamTypes eTeam) const; // 0-100: how far our end-war value is pulled toward theirs
 	void AI_doWarFatigue(TeamTypes eTeam); // per-turn decay of recent success and stalemate update
+	bool AI_isWinningWar(TeamTypes eTeam) const; // our recent success against eTeam passes the war-fatigue win test
 	// MOD - END - RI - War fatigue
 
 	int CvTeamAI::AI_knownTechValModifier(TechTypes eTech) const; // K-Mod
