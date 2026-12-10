@@ -142,6 +142,11 @@
 		<German>Askia Muhammad</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_LEADER_AUSTIN</Tag>
+		<English>Stephen F. Austin</English>
+		<German>Stephen F. Austin</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_LEADER_BAIBARS</Tag>
 		<English>Baibars</English>
 		<German>Baibars</German>
@@ -185,6 +190,11 @@
 		<Tag>TXT_KEY_LEADER_BENITO_MUSSOLINI</Tag>
 		<English>Benito Mussolini</English>
 		<German>Benito Mussolini</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_BEN_GURION</Tag>
+		<English>David Ben-Gurion</English>
+		<German>David Ben-Gurion</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_BILGE_KHAGAN</Tag>
@@ -528,9 +538,19 @@
 		<German>George II Rakoczy</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_LEADER_GHEZO</Tag>
+		<English>Ghezo</English>
+		<German>Ghezo</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_LEADER_GOJONG</Tag>
 		<English>Gojong</English>
 		<German>Gojong</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_GOMEZ</Tag>
+		<English>Juan Vicente Gomez</English>
+		<German>Juan Vicente Gomez</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_GONGMIN</Tag>
@@ -561,6 +581,11 @@
 		<Tag>TXT_KEY_LEADER_HAILE_SELASSIE</Tag>
 		<English>Haile Selassie I</English>
 		<German>Haile Selassie I</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_HAJJI_GIRAY</Tag>
+		<English>Hajji I Giray</English>
+		<German>Hajji I Giray</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_HANNIBAL</Tag>
@@ -681,6 +706,11 @@
 		<German>Jayavarman VII</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_LEADER_JINNAH</Tag>
+		<English>Muhammad Ali Jinnah</English>
+		<German>Muhammad Ali Jinnah</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_LEADER_JOHAN_DE_WITT</Tag>
 		<English>Johan de Witt</English>
 		<German>Johan de Witt</German>
@@ -750,6 +780,11 @@
 		<Tag>TXT_KEY_LEADER_KARL_X_GUSTAV</Tag>
 		<English>Karl X Gustav</English>
 		<German>Karl X Gustav</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_KEKKONEN</Tag>
+		<English>Urho Kekkonen</English>
+		<German>Urho Kekkonen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_KHORLOOGIIN</Tag>
@@ -850,9 +885,19 @@
 		<German>Louis IX, der Heilige</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_LEADER_LOREDAN</Tag>
+		<English>Leonardo Loredan</English>
+		<German>Leonardo Loredan</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_LEADER_LOUIS_I</Tag>
 		<English>Lajos I</English>
 		<German>Lajos I the Great</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_MAHDI</Tag>
+		<English>Muhammad Ahmad al-Mahdi</English>
+		<German>Muhammad Ahmad al-Mahdi</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_MAHMUD_GHAZNI</Tag>
@@ -1091,6 +1136,11 @@
 		<German>Peter I</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_LEADER_PETLIURA</Tag>
+		<English>Symon Petliura</English>
+		<German>Symon Petljura</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_LEADER_PHILIP_II_AUGUSTUS</Tag>
 		<English>Philip II Augustus</English>
 		<German>Philip II Augustus</German>
@@ -1116,6 +1166,11 @@
 		<German>Ptolemy I Soter</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_LEADER_QUEZON</Tag>
+		<English>Manuel L. Quezon</English>
+		<German>Manuel L. Quezon</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_LEADER_RANGATIRA</Tag>
 		<English>Kamehameha I</English>
 		<German>Kamehameha I</German>
@@ -1136,6 +1191,11 @@
 		<German>Roger II</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_LEADER_SALAZAR</Tag>
+		<English>Antonio de Oliveira Salazar</English>
+		<German>Antonio de Oliveira Salazar</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_LEADER_SAM_HOUSTON</Tag>
 		<English>Sam Houston</English>
 		<German>Sam Houston</German>
@@ -1144,6 +1204,16 @@
 		<Tag>TXT_KEY_LEADER_SANTA_ANNA</Tag>
 		<English>Sim&#243;n Bol&#237;var</English>
 		<German>Sim&#243;n Bol&#237;var</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_SARGON</Tag>
+		<English>Sargon of Akkad</English>
+		<German>Sargon von Akkad</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_SCHUSCHNIGG</Tag>
+		<English>Kurt Schuschnigg</English>
+		<German>Kurt Schuschnigg</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_SEJONG</Tag>
@@ -1197,6 +1267,16 @@
 		<Tag>TXT_KEY_LEADER_SIGURD_THE_CRUSADER</Tag>
 		<English>Sigurd the Crusader</English>
 		<German>Sigurd the Crusader</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_SIHANOUK</Tag>
+		<English>Norodom Sihanouk</English>
+		<German>Norodom Sihanouk</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_SMETONA</Tag>
+		<English>Antanas Smetona</English>
+		<German>Antanas Smetona</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_SONG_HUIZONG</Tag>
@@ -1398,6 +1478,11 @@
 		<German>Umar ibn al-Khattab</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_LEADER_VYTAUTAS</Tag>
+		<English>Vytautas</English>
+		<German>Vytautas</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_LEADER_WEN_OF_SUI</Tag>
 		<English>Wen of Sui</English>
 		<German>Wen of Sui</German>
@@ -1418,6 +1503,11 @@
 		<German>Total Realism Team</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_LEADER_VARGAS</Tag>
+		<English>Getulio Vargas</English>
+		<German>Getulio Vargas</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_LEADER_VASILE_LUPU</Tag>
 		<English>Vasile Lupu</English>
 		<German>Vasile Lupu</German>
@@ -1436,6 +1526,11 @@
 		<Tag>TXT_KEY_LEADER_WASHINGTON</Tag>
 		<English>George Washington</English>
 		<German>George Washington</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_WILHELMINA</Tag>
+		<English>Wilhelmina</English>
+		<German>Wilhelmina</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_WUDI</Tag>

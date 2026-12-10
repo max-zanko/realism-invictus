@@ -235,6 +235,11 @@
 		<German>%s1 ist zur&#252;ckgefallen. Der dynamische Kostenmodifikator wurde auf [COLOR_HIGHLIGHT_TEXT]%d2%%[COLOR_REVERT] gesenkt.</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MISC_CITIZEN_DISPLACED</Tag>
+		<English>An enemy %s2 has forced a citizen of %s1 off the tile it was working.</English>
+		<German>Ein feindliche(r) %s2 hat einen B&#252;rger von %s1 von seinem Feld vertrieben.</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_FLEXIBLE_DIFFICULTY_AI_EQUALIZATION</Tag>
 		<English>%s1 is performing near expectations. Its dynamic difficulty cost modifier has been adjusted back to [COLOR_HIGHLIGHT_TEXT]%d2%%[COLOR_REVERT].</English>
 		<German>%s1 entwickelt sich wie erwartet. Der dynamische Kostenmodifikator wurde wieder auf [COLOR_HIGHLIGHT_TEXT]%d2%%[COLOR_REVERT] angepasst.</German>

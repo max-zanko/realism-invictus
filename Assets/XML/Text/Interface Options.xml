@@ -5811,6 +5811,16 @@
 	</TEXT>
 	<!-- ============ MoreCiv4lerts Options ============ -->
 	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_MORECIV4LERTS__CITIZENDISPLACED_TEXT</Tag>
+		<English>Citizen Displaced by Enemy</English>
+		<German>B&#252;rger von Feind vertrieben</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_MORECIV4LERTS__CITIZENDISPLACED_HOVER</Tag>
+		<English>When checked, displays an alert when an enemy unit forces a citizen of one of your cities off the tile it was working.</English>
+		<German>L&#228;sst eine Warnung erscheinen, wenn eine feindliche Einheit einen B&#252;rger einer deiner St&#228;dte von dem Feld vertreibt, das er bewirtschaftet hat.</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_MORECIV4LERTS__CITYFOUNDED_TEXT</Tag>
 		<English>City Founded by Rival</English>
 		<French>City Founded by Rival</French>

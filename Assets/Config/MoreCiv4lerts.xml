@@ -70,6 +70,11 @@
 					type="boolean" default="True"
 					label="Dynamic Difficulty (AI) Changes"
 					help="When checked, displays an alert when an AI civilization's dynamic difficulty changes. Alerts about your own difficulty changes are always shown. Useful to turn off in games with many civilizations."/>
+			<!-- Read only by the DLL in CvUnit::setXY (same pattern as DynamicDifficulty above). -->
+			<option id="CitizenDisplaced" key="Citizen Displaced"
+					type="boolean" default="False"
+					label="Citizen Displaced by Enemy"
+					help="When checked, displays an alert when an enemy unit forces a citizen of one of your cities off the tile it was working."/>
 
 			<!-- Victory -->
 			<option id="DomPop" key="CheckForDomPopVictory"

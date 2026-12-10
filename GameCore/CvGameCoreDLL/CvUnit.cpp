@@ -33,6 +33,7 @@
 /* AI logging                                                                                   */
 /************************************************************************************************/
 #include "BetterBTSAI.h"
+#include "CvBugOptions.h" // MOD - RI - Citizen Displaced Alert
 
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                       END                                                  */
@@ -11989,7 +11990,20 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 		{
 			if (canSiege(pWorkingCity->getTeam()))
 			{
-				pWorkingCity->verifyWorkingPlot(pWorkingCity->getCityPlotIndex(pNewPlot));
+				// MOD - START - RI - Citizen Displaced Alert
+				int iPlotIndex = pWorkingCity->getCityPlotIndex(pNewPlot);
+				bool bWasWorked = pWorkingCity->isWorkingPlot(iPlotIndex);
+				pWorkingCity->verifyWorkingPlot(iPlotIndex);
+				// Message is UI-only, so reading a local BUG option is MP-safe. Cheap checks first:
+				// getBugOptionBOOL is a Python round-trip.
+				if (bWasWorked && !pWorkingCity->isWorkingPlot(iPlotIndex)
+					&& GET_PLAYER(pWorkingCity->getOwnerINLINE()).isHuman()
+					&& getBugOptionBOOL("MoreCiv4lerts__CitizenDisplaced", false))
+				{
+					CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_CITIZEN_DISPLACED", pWorkingCity->getNameKey(), getNameKey());
+					gDLL->getInterfaceIFace()->addHumanMessage(pWorkingCity->getOwnerINLINE(), false, GC.getCachedINT(GD_EVENT_MESSAGE_TIME), szBuffer, NULL, MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"), pNewPlot->getX_INLINE(), pNewPlot->getY_INLINE(), true, true);
+				}
+				// MOD - END - RI - Citizen Displaced Alert
 			}
 		}
 
