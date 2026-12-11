@@ -134,6 +134,10 @@ Civ4BeyondSwordMods::Civ4BeyondSwordMods()
 	, m_bTableRowHeightPatched(false)
 	, m_bCityBillboardWidthPatched(false) // MOD - RI - City Billboard Width
 	, m_pToolTipWidthOperand(NULL)
+	, m_pEventMessageWidthOperand(NULL) // MOD - RI - recent-events message width
+	, m_pEventMessageSetWrap(NULL) // MOD - RI - recent-events message width
+	, m_uiEventMessageCtrlVtable(0) // MOD - RI - recent-events message width
+	, m_bEventMessageLiveWarned(false) // MOD - RI - recent-events message width
 	, m_pPopupXMarginOperand(NULL)
 	, m_pPopupHeaderFontOperand(NULL)
 	, m_pPopupContentReserveOperand(NULL)
@@ -4524,6 +4528,12 @@ void Civ4BeyondSwordMods::refreshPlotHelp()
 	CvString sTipWidth = getBugOptionSTRING("MainInterface__ToolTipWidth", "400");
 	setToolTipWidth(parsePlotHelpInt(sTipWidth.c_str(), kToolTipWidthEngineDefault));
 
+	// MOD - START - RI - recent-events message width (char units, stock PUSH 0x3C = 60)
+	int const kEventMsgWidthEngineDefault = 60;
+	CvString sMsgWidth = getBugOptionSTRING("MainInterface__EventMessageWidth", "60");
+	setEventMessageWidth(parsePlotHelpInt(sMsgWidth.c_str(), kEventMsgWidthEngineDefault));
+	// MOD - END - RI - recent-events message width
+
 	/*	WASD camera scroll master toggle (cached; the WndProc reads the bool, never
 		the option directly). refreshPlotHelp() runs on the screen-dims hook and on
 		setUIFlagKey(), so flipping the checkbox applies without a restart. */
@@ -4897,6 +4907,97 @@ void Civ4BeyondSwordMods::setToolTipWidth(int iPixels)
 			iNewVal, m_pToolTipWidthOperand);
 }
 // MOD - END - RI
+
+// MOD - START - RI - recent-events message width
+/*	The on-screen recent-events message box (the stack of turn messages under the top bar)
+	is a text control at interface +0x108, built in FUN_00503760:
+	  MOV ECX,[EBP+0x108] ; PUSH 0x3C ; CALL FUN_007bc5d3   (V1 @ 0x00503F24)
+	FUN_007bc5d3 stores the char-unit wrap width at control +0x148 (same setter as plot help).
+	The redraw (Event_DIRTY_BIT -> FUN_00509730 -> FUN_00509520) sizes the backing panel at
+	+0x104 to the text extent and centres it, so this wrap width is the box's real cap.
+	Imm8 PUSH (sign-extended), hence the 1..127 clamp. The control is built once, when the
+	interface is created (FUN_00503760 is a virtual init), which is before any refreshPlotHelp(),
+	so the operand patch alone never reaches it; the live control is therefore also set directly
+	(see below) and the box picks the width up on the next message. Located once (V1 site, else a
+	pattern scan around it for other variants) + cached; re-applied via refreshPlotHelp(). */
+void Civ4BeyondSwordMods::setEventMessageWidth(int iCharUnits)
+{
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
+	byte const iNewVal = static_cast<byte>(std::max(1, std::min(iCharUnits, 127)));
+	if (m_pEventMessageWidthOperand == NULL)
+	{
+		// MOV ECX,[EBP+0x108] ; PUSH 0x3C  - matches the stock value, so only the right site binds.
+		static byte const aPattern[] = { 0x8B, 0x8D, 0x08, 0x01, 0x00, 0x00, 0x6A, 0x3C };
+		int const iOperandOffset = 7;
+		static DWORD const aSites[] = { 0x00503F24 }; // V1; V2 unknown -> pattern scan
+		char const* szHow = NULL;
+		byte* const pSite = smcLocate(aPattern, NULL, ARRAYSIZE(aPattern),
+				aSites, ARRAYSIZE(aSites), 64 * 1024, &szHow);
+		if (pSite == NULL)
+		{
+			smcLog("%s", "setEventMessageWidth: could not locate PUSH 0x3C near 0x00503F24; skipped");
+			return;
+		}
+		m_pEventMessageWidthOperand = pSite + iOperandOffset;
+		smcLog("setEventMessageWidth: %s at 0x%p", szHow, pSite);
+
+		/*	For the live set below, take two more facts from the same builder, so no
+			further hardcoded addresses are needed:
+			- the wrap-width setter (FUN_007bc5d3 on V1) from the CALL rel32 right after
+			  the PUSH (pSite + 8);
+			- the control's vtable from the ctor's MOV [ESI],imm32 (C7 06 imm32) at
+			  pSite - 0x69 (V1 0x00503EBB, vtable 0x00AE791C).
+			Either missing just disables the live set; the operand patch still applies. */
+		byte* const pCall = pSite + 8;
+		if (isReadableMem(pCall, 5) && pCall[0] == 0xE8)
+			m_pEventMessageSetWrap = pCall + 5 + *reinterpret_cast<INT32 const*>(pCall + 1);
+		byte* const pVtblMov = pSite - 0x69;
+		if (isReadableMem(pVtblMov, 6) && pVtblMov[0] == 0xC7 && pVtblMov[1] == 0x06)
+			m_uiEventMessageCtrlVtable = *reinterpret_cast<DWORD const*>(pVtblMov + 2);
+		smcLog("setEventMessageWidth: setter 0x%p, control vtable 0x%08X",
+				m_pEventMessageSetWrap, m_uiEventMessageCtrlVtable);
+	}
+	if (*m_pEventMessageWidthOperand != iNewVal)
+	{
+		if (smcWriteValue<byte>(m_pEventMessageWidthOperand, iNewVal))
+			smcLog("setEventMessageWidth: operand -> %d at 0x%p",
+					static_cast<int>(iNewVal), m_pEventMessageWidthOperand);
+	}
+
+	/*	Live control. The operand only affects a control built later, and the interface
+		builds this one once at creation (before any refreshPlotHelp), so set it directly
+		through the EXE's own setter. Guarded: the interface's +0x108 must hold an object
+		whose vtable is the one the builder installs, else skip. */
+	if (m_pEventMessageSetWrap == NULL || m_uiEventMessageCtrlVtable == 0)
+		return;
+	byte* const pIface = reinterpret_cast<byte*>(GC.getInterfacePtr());
+	if (pIface == NULL || !isReadableMem(pIface + 0x108, 4))
+		return;
+	byte* const pCtrl = *reinterpret_cast<byte* const*>(pIface + 0x108);
+	if (pCtrl == NULL || !isReadableMem(pCtrl, 4) || !isReadableMem(pCtrl + 0x148, 4))
+		return;
+	if (*reinterpret_cast<DWORD const*>(pCtrl) != m_uiEventMessageCtrlVtable)
+	{
+		if (!m_bEventMessageLiveWarned)
+		{
+			m_bEventMessageLiveWarned = true;
+			smcLog("setEventMessageWidth: iface 0x%p +0x108 = 0x%p has vtable 0x%08X, expected 0x%08X; live set skipped",
+					pIface, pCtrl, *reinterpret_cast<DWORD const*>(pCtrl), m_uiEventMessageCtrlVtable);
+		}
+		return;
+	}
+	int const iOld = *reinterpret_cast<int const*>(pCtrl + 0x148);
+	if (iOld == iNewVal)
+		return;
+	// FUN_007bc5d3 is __thiscall(int), RET 4: call it as __fastcall with a dummy EDX.
+	typedef void (__fastcall *FnSetWrapWidth)(void* pThis, void* pDummyEdx, int iWidth);
+	reinterpret_cast<FnSetWrapWidth>(m_pEventMessageSetWrap)(pCtrl, NULL, iNewVal);
+	smcLog("setEventMessageWidth: live control 0x%p (iface 0x%p) %d -> %d",
+			pCtrl, pIface, iOld, static_cast<int>(iNewVal));
+}
+// MOD - END - RI - recent-events message width
 
 
 void Civ4BeyondSwordMods::patchAirMissionFigureOpacity()

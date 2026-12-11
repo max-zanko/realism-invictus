@@ -132,6 +132,11 @@ private:
 	// it, re-applies idempotently. Driven by the MainInterface__ToolTipWidth BUG
 	// option via refreshPlotHelp(); applies to tooltips built after the change.
 	void setToolTipWidth(int iPixels);
+	// MOD - RI - recent-events message width: writes iCharUnits (clamped 1..127) into
+	// the PUSH 0x3C wrap width of the on-screen event-message text (FUN_00503760).
+	// Driven by MainInterface__EventMessageWidth via refreshPlotHelp(); also sets the
+	// live control (interface +0x108, vtable-checked) so it applies on the next message.
+	void setEventMessageWidth(int iCharUnits);
 
 	// MOD - RI - UI scaling: per-font popup right-margin so widened button-popups
 	// stay on-screen (see setPopupXMargin in SelfMod.cpp).
@@ -163,6 +168,10 @@ private:
 	bool m_bTableRowHeightPatched;
 	bool m_bCityBillboardWidthPatched; // MOD - RI - City Billboard Width
 	unsigned char* m_pToolTipWidthOperand; // cached tooltip-width push-imm32 operand (NULL until located)
+	unsigned char* m_pEventMessageWidthOperand; // MOD - RI - cached event-message PUSH 0x3C imm8 operand (NULL until located)
+	unsigned char* m_pEventMessageSetWrap; // MOD - RI - wrap-width setter (FUN_007bc5d3 on V1), from the CALL after the PUSH
+	DWORD m_uiEventMessageCtrlVtable; // MOD - RI - vtable the builder installs on the message text control (0 = unknown)
+	bool m_bEventMessageLiveWarned; // MOD - RI - vtable-mismatch logged once
 	unsigned char* m_pPopupXMarginOperand; // cached SUB EAX,0x14 popup right-margin operand (NULL until located)
 	unsigned char* m_pPopupHeaderFontOperand; // cached '4' byte in the "<font=4>%s</font>" popup-header template (NULL until located)
 	unsigned char* m_pPopupContentReserveOperand; // cached MOV EAX,0xC8 (+200) imm in FUN_007c4a73 (NULL until located)

@@ -12,9 +12,10 @@ class CvPediaViewLeaders(CvPediaView):
 
 	def __init__(self, section, eView, szTitle, filter = None):
 		modes = [
-			("TXT_KEY_PEDIA_MODE_ALL", CivilopediaModeTypes.CIVILOPEDIA_MODE_ALL),
+			# MOD - RI - Pedia trait leader modes: Playable first, matching Civilizations (the first mode is the default)
 			("TXT_KEY_PEDIA_MODE_PLAYABLE", CivilopediaModeTypes.CIVILOPEDIA_MODE_PLAYABLE),
 			("TXT_KEY_PEDIA_MODE_NONPLAYABLE", CivilopediaModeTypes.CIVILOPEDIA_MODE_NONPLAYABLE),
+			("TXT_KEY_PEDIA_MODE_ALL", CivilopediaModeTypes.CIVILOPEDIA_MODE_ALL),
 			("TXT_KEY_PEDIA_MODE_ACTIVE_GAME", CivilopediaModeTypes.CIVILOPEDIA_MODE_ACTIVE_GAME)
 		]
 		

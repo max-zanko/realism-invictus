@@ -706,7 +706,7 @@ A powerful coastal warship unmatched until frigates arrive.</English>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BIOLOGICAL_WARFARE_MISSILE_STRATEGY</Tag>
 		<English>[COLOR_UNIT_TEXT]Biological Warfare Missiles[COLOR_REVERT] can attack enemy units in the field, causing collateral damage.  They receive a bonus against any unit that has exposed personnel.</English>
-		<French>Les [COLOR_UNIT_TEXT]Missiles de guerre biologique[COLOR_REVERT] peuvent attaquer les unit&#233;s enemies sur le champ de bataille.</French>
+		<French>Les [COLOR_UNIT_TEXT]Missiles de guerre biologique[COLOR_REVERT] peuvent attaquer les unit&#233;s ennemies sur le champ de bataille.</French>
 		<German>[COLOR_UNIT_TEXT]Biologische Sprengk&#246;pfe[COLOR_REVERT] erm&#246;glichen Angriffe auf feindliche Einheiten auf offenem Gel&#228;nde.</German>
 		<Italian>I [COLOR_UNIT_TEXT]Missili biologici[COLOR_REVERT] possono attaccare le unit&#224; nemiche sul campo.</Italian>
 		<Spanish>Los [COLOR_UNIT_TEXT]misiles de guerra biol&#243;gica[COLOR_REVERT] pueden atacar unidades enemigas en el campo de batalla.</Spanish>
@@ -1105,6 +1105,20 @@ The [COLOR_UNIT_TEXT]Fianna[COLOR_REVERT] is the perfect forest fighter. It rece
 		<Spanish> Not translated. </Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_CELT_GAESATAE_STRATEGY</Tag>
+		<English>[NEWLINE]Role: National Unit
+Category: Melee Unit
+Strong Against: Melee, Archery (attack)
+Weak Against: Recon, Charge Mounted, Ranged Mounted
+Recommended Use: Early shock infantry, available with Weapon Smithing and either Bronze or Iron. It relies on its first strike and its attack bonuses against Melee and Archery units; it works best if covered by other units defensively.
+
+The [COLOR_UNIT_TEXT]Gaesatae[COLOR_REVERT] is a Celtic National Unit. It receives for free the promos "Guerilla I", "Shock" and "Fearsome Reputation".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_SOUTH_CHINA_FIRE_LANCER_STRATEGY</Tag>
 		<English>[NEWLINE]Role: National Unit
 Category: Gunpowder Unit
@@ -1281,6 +1295,20 @@ Weak Against: Archery, Charge Mounted (slightly)
 Recommended Use: Durable classical era scout unit which is also able to build a special building which boosts growth and productivity within cities.
 
 The [COLOR_UNIT_TEXT]Chasqui[COLOR_REVERT] is an Incan National Unit, great for both scouting and boosting productivity in cities. It receives for free the promos "Hit-and-run" and "March".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FILIPINO_KALINGA_STRATEGY</Tag>
+		<English>[NEWLINE]Role: National Unit
+Category: Recon Unit
+Strong Against: Recon (very), Melee
+Weak Against: Archery, Charge Mounted (slightly)
+Recommended Use: Overwhelmingly strong against recon units; use it to clear enemy scouts and raiders from your lands and to wage hit-and-run warfare in the hills.
+
+The [COLOR_UNIT_TEXT]Kalinga[COLOR_REVERT] is a Filipino National Unit. It receives for free the promos "Guerilla I", "Hit and Run" and "Fearsome Reputation".</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -2512,6 +2540,20 @@ The [COLOR_UNIT_TEXT]Cog[COLOR_REVERT] is a medium size transport vessel mostly 
 		<Spanish> Not translated. </Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_KOGGE_BARBARIAN_STRATEGY</Tag>
+		<English>[NEWLINE]Role: Naval Transport
+Category: Sailing Ship Unit
+Strong Against: Nothing (not intended for combat)
+Weak Against: All contemporary sailing ships
+Recommended Use: The pirate variant of the Cog carries the same number of units, but unlike the regular Cog it can cross Ocean tiles. It is slightly sturdier than the Cog, but ultimately is still a transport ship.
+
+The [COLOR_UNIT_TEXT]Pirate Cog[COLOR_REVERT] is a medium size transport vessel used by pirates and raiders during the middle age. It receives for free the promo "Sea Robber".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_KOGGE_DRAVIDIAN_STRATEGY</Tag>
 		<English>[NEWLINE]Role: Naval Transport
 Category: Sailing Ship Unit
@@ -2713,7 +2755,7 @@ Weak Against: Armored Cruiser (slightly), Escort (very slightly), all subsequent
 Recommended Use: Quickly obsoleted and relatively weak even among its peers, the Ironclad nevertheless makes a sudden and absolute end of the dominance of any kind of wooden ship and signals the beginning of a new era of naval warfare.
 
 The [COLOR_UNIT_TEXT]Ironclad[COLOR_REVERT] is very slow and comparatively cheap, but powerful. It can bombard enemy city fortifications but traverses ocean spaces very slowly.</English>
-		<French>Le [COLOR_UNIT_TEXT]cuirass&#233; &#224; vapeur[COLOR_REVERT] est tr&#232;s lent, mais puissant. Il peut bombarder les fortifications des villes enemies, mais ne peut pas naviguer en haute mer.</French>
+		<French>Le [COLOR_UNIT_TEXT]cuirass&#233; &#224; vapeur[COLOR_REVERT] est tr&#232;s lent, mais puissant. Il peut bombarder les fortifications des villes ennemies, mais ne peut pas naviguer en haute mer.</French>
 		<German>[COLOR_UNIT_TEXT]Panzerschiffe[COLOR_REVERT] sind langsam, aber &#228;u&#223;erst kampfstark. Sie nehmen K&#252;stenst&#228;dte unter Beschuss, k&#246;nnen aber nicht auf das offene Meer ausweichen.</German>
 		<Italian>La [COLOR_UNIT_TEXT]corazzata[COLOR_REVERT] &#232; una nave molto lenta, ma estremamente potente. Pu&#242; bombardare le fortificazioni delle citt&#224; nemiche ma non pu&#242; transitare sulle caselle oceaniche.</Italian>
 		<Spanish>El [COLOR_UNIT_TEXT]Buque blindado[COLOR_REVERT] es muy lento, aunque poderoso. Puede ca&#241;onear las fortificaciones de las ciudades enemigas, pero no puede entrar en las casillas de oc&#233;ano.</Spanish>
@@ -3077,6 +3119,20 @@ The [COLOR_BUILDING_TEXT]Ducal Retinue[COLOR_REVERT] is a Lithuanian National un
 		<Spanish> Not translated. </Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_NU_LIPKA_TATAR_STRATEGY</Tag>
+		<English>[NEWLINE]Role: National Unit
+Category: Charge Mounted Unit
+Strong Against: Late Horse Archers, Siege, Recon
+Weak Against: City defenders
+Recommended Use: Fast and strong medieval cavalry that does well against other light cavalry and siege units. Use it to pick out enemy siege engines from the sieging stacks, and to pillage enemy territory.
+
+The [COLOR_UNIT_TEXT]Lipka Tatar[COLOR_REVERT] is a Lithuanian National Unit. It receives for free the promos "Flanking I", "Mobility" and "Glorious Traditions".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_HUNGARY_FEKETE_SEREG_STRATEGY</Tag>
 		<English>[NEWLINE]Role: National Unit
 Category: Melee Unit
@@ -3276,7 +3332,7 @@ Weak Against: Charge Mounted, Ranged Mounted
 Recommended Use: A strong all-purpose unit with a special ability to counter other melee units, it remains vulnerable to cavalry in the field, and beware that skirmishers remain a viable (and cheaper) threat.
 
 Build this melee unit with high power to counter other melee units as it gets a bonus against them. Recommended promotions: shock, cover, combat.</English>
-		<French>Produisez cette puissante unit&#233; de combat rapproch&#233; dans les premi&#232;res phases de jeu lorsque vous voulez vous lancer &#224; l'attaque de villes enemies.</French>
+		<French>Produisez cette puissante unit&#233; de combat rapproch&#233; dans les premi&#232;res phases de jeu lorsque vous voulez vous lancer &#224; l'attaque de villes ennemies.</French>
 		<German>Bilden Sie diese effektive Nahkampfeinheit aus, wenn Sie St&#228;dte attackieren m&#246;chten.</German>
 		<Italian>Dovresti realizzare questa potente unit&#224; iniziale da combattimento corpo a corpo per attaccare le citt&#224;.</Italian>
 		<Spanish>Estas poderosas unidades tempranas de cuerpo a cuerpo son &#250;tiles cuando se desea atacar ciudades.</Spanish>
@@ -3332,7 +3388,7 @@ Weak Against: Arquebusier (very), Ranged Mounted, Heavy Infantry
 Recommended Use: The Pikemen is a strategically interesting all-purpose unit, in that its counter against Charge Mounted makes it approximately equal on the battlefield to the erstwhile more powerful heavy cavalry of its day, but otherwise on a relatively equal footing with most other units. It remains susceptible to Ranged Mounted and is still outclassed by proper heavy infantry in the field.
 
 Build this melee unit with high power to counter charge mounted units and to defend cities. Recommended promotions: formation, city garrison, shock.</English>
-		<French>Cette unit&#233; de combat rapproch&#233; b&#233;n&#233;ficie d'un important bonus face aux unit&#233;s mont&#233;es enemies. </French>
+		<French>Cette unit&#233; de combat rapproch&#233; b&#233;n&#233;ficie d'un important bonus face aux unit&#233;s mont&#233;es ennemies. </French>
 		<German>Diese Nahkampfeinheit hat im Kampf gegen berittene Truppen einen gro&#223;en Bonus.</German>
 		<Italian>Questa unit&#224; da combattimento corpo a corpo ottiene un grosso bonus quando affronta unit&#224; montate.</Italian>
 		<Spanish>Esta unidad de cuerpo a cuerpo recibe una gran bonificaci&#243;n cuando lucha contra unidades montadas enemigas. </Spanish>
@@ -3466,7 +3522,7 @@ Weak Against: Most contemporary units in direct combat
 Recommended Use: See description for Battering Ram, as this unit functions very similarly but is slightly more capable.
 
 Build this siege unit to help your troops attack cities. It cannot do much harm in direct combat, but can bring down city defenses and provide useful aid.</English>
-		<French>Les [COLOR_UNIT_TEXT]catapultes[COLOR_REVERT] peuvent bombarder les fortifications des villes enemies et ont la possibilit&#233; de rompre le combat. Lorsqu'elles attaquent une autre unit&#233;, elles peuvent provoquer des dommages collat&#233;raux aux unit&#233;s enemies partageant la case de la cible.</French>
+		<French>Les [COLOR_UNIT_TEXT]catapultes[COLOR_REVERT] peuvent bombarder les fortifications des villes ennemies et ont la possibilit&#233; de rompre le combat. Lorsqu'elles attaquent une autre unit&#233;, elles peuvent provoquer des dommages collat&#233;raux aux unit&#233;s ennemies partageant la case de la cible.</French>
 		<German>[COLOR_UNIT_TEXT]Katapulte[COLOR_REVERT] nehmen feindliche Festungen unter Beschuss und k&#246;nnen sich aus aussichtslosen Schlachten zur&#252;ckziehen. Beim Angriff eines Katapults werden alle Einheiten auf dem Gel&#228;ndefeld des Ziels besch&#228;digt.</German>
 		<Italian>Una [COLOR_UNIT_TEXT]catapulta[COLOR_REVERT] pu&#242; bombardare le fortificazioni delle citt&#224; nemiche e ha l'abilit&#224; di ritirarsi dal combattimento quando sta perdendo. Quando attacca le altre unit&#224;, la catapulta pu&#242; causare danno supplementare a tutte le unit&#224; poste sulla stessa casella del bersaglio.</Italian>
 		<Spanish>La [COLOR_UNIT_TEXT]Catapulta[COLOR_REVERT] puede ca&#241;onear fortificaciones de ciudades enemigas y tiene la posibilidad de retirarse cuando est&#225; perdiendo un combate. Cuando ataca, inflige da&#241;os colaterales a las dem&#225;s unidades enemigas que compartan casilla con el objetivo.</Spanish>
@@ -3685,7 +3741,13 @@ Higher mobility allows this unit to keep up with faster units in the field or qu
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_INFANTRY_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]This modern unit is best suited for defending cities and holding key positions.</English>
+		<English>[NEWLINE]Role: Ranged Support, Defense
+Category: Gunpowder Unit
+Strong Against: General all-purpose unit with no especial combat advantage
+Weak Against: Machine Guns, Armor
+Recommended Use: Use this relatively inexpensive standard-issue unit to form the backbone of your armies. With relatively few distinct weaknesses and multi-purpose utility, en masse they are decisively effective.
+
+This modern unit is best suited for defending cities and holding key positions.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -3758,6 +3820,20 @@ Higher mobility allows this unit to keep up with faster units in the field or qu
 		<English>[NEWLINE][TAB][COLOR_UNIT_TEXT]Advanced Gunships[COLOR_REVERT] are the best combat helicopters available, quick and exceptionally powerful against armored units.</English>
 		<German> Not translated. </German>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_EARLY_SAM_STRATEGY</Tag>
+		<English>[NEWLINE]Role: Air Defense
+Category: Armored Unit
+Strong Against: Air, Helicopters
+Weak Against: Infantry, Armor
+Recommended Use: Use this mobile missile launcher to shield your armies and cities from enemy aircraft and to shoot down Gunships. It requires Missiles and Fuel.
+
+The [COLOR_UNIT_TEXT]Mobile SAM[COLOR_REVERT] is a vehicle-mounted surface-to-air missile system. It upgrades to the [COLOR_UNIT_TEXT]Advanced SAM[COLOR_REVERT].</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_SAM_STRATEGY</Tag>
 		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Advanced SAM[COLOR_REVERT] is the most effective land-based anti-air unit in the game. Use it to intercept enemy planes or pluck those pesky [COLOR_UNIT_TEXT]Gunships[COLOR_REVERT] from the sky.</English>

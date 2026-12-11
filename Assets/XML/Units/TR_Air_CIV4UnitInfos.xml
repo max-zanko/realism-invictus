@@ -65473,7 +65473,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_IMPROVED_BOMBER_ENGLAND</Description>
 			<Civilopedia>TXT_KEY_UNIT_IMPROVED_BOMBER_ENGLAND_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_JETBOMBER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>

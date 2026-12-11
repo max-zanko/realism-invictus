@@ -85,6 +85,8 @@ class BugUIScalingOptionsTab(BugOptionsTab.BugOptionsTab):
 		self.addNarrowTextEdit(screen, a, b, "MainInterface__ToolTipWidth")
 		self.addNarrowTextEdit(screen, a, b, "MainInterface__PlotHelpWidth")
 		self.addNarrowTextEdit(screen, a, b, "MainInterface__PlotHelpMaxIndividualUnits")
+		# Recent-events message box wrap width (setEventMessageWidth, char units; reload).
+		self.addNarrowTextEdit(screen, a, b, "MainInterface__EventMessageWidth")
 
 		# ===== RIGHT: icon sizes =====
 		# Python-only int lists read in CvMainInterface (pixels 32/48/64). Baked when the

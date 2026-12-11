@@ -20,8 +20,6 @@ class CvPediaTrait(CvPediaPage.CvPediaPage):
 		
 		self.LEADERS_PANEL_ID = self.szWidget + "LeadersPanel"
 		self.LEADERS_LIST_ID = self.szWidget + "LeadersList"
-		self.LEADERS_PLAYABLE_LABEL_ID = self.szWidget + "LeadersPlayableLabel"
-		self.LEADERS_PLAYABLE_CHECKBOX_ID = self.szWidget + "LeadersPlayableCheckbox"
 	
 	def getData(self):
 		return (self.eTrait, -1)
@@ -31,9 +29,40 @@ class CvPediaTrait(CvPediaPage.CvPediaPage):
 			self.clear()
 			self.eTrait = eTrait
 	
-	def updatePlayableOnlyFilter(self, on):
-		screen = self.getScreen()
-		self.drawLeaders(screen)
+	# MOD - START - RI - Pedia trait leader modes
+	# The leader list follows the Traits view's mode dropdown, which the section shares with Civilizations and Leaders.
+	# section.setMode updates the views before the pages, so the view already holds the new mode here.
+	def setMode(self, eMode):
+		self.redrawLeaderList()
+	
+	def updatePlayerContext(self):
+		self.redrawLeaderList()
+	
+	def redrawLeaderList(self):
+		if (self.LEADERS_LIST_ID in self.widgets and self.getScreen().isActive()):
+			self.drawLeaderList(self.getScreen())
+	
+	def getLeaderMode(self):
+		for view in self.section.views:
+			if (view.eView == CivilopediaViewTypes.CIVILOPEDIA_VIEW_SOCIETY_TRAITS):
+				return view.eMode
+		return CivilopediaModeTypes.CIVILOPEDIA_MODE_ALL
+	
+	def isLeaderShown(self, eLeader, eMode, ePlayer):
+		if (eMode == CivilopediaModeTypes.CIVILOPEDIA_MODE_PLAYABLE):
+			return gc.getLeaderHeadInfo(eLeader).isPlayable()
+		if (eMode == CivilopediaModeTypes.CIVILOPEDIA_MODE_NONPLAYABLE):
+			return not gc.getLeaderHeadInfo(eLeader).isPlayable()
+		if (eMode == CivilopediaModeTypes.CIVILOPEDIA_MODE_ACTIVE_GAME and ePlayer > -1):
+			# Same test as the Leaders view's Current Game mode
+			pTeam = gc.getTeam(gc.getPlayer(ePlayer).getTeam())
+			for eLoopPlayer in range(gc.getMAX_PLAYERS()):
+				pLoopPlayer = gc.getPlayer(eLoopPlayer)
+				if (pLoopPlayer.isAlive() and pLoopPlayer.getLeaderType() == eLeader and (pTeam.isHasMet(eLoopPlayer) or pLoopPlayer.isBarbarian())):
+					return True
+			return False
+		return True
+	# MOD - END - RI - Pedia trait leader modes
 	
 	def getInfo(self):
 		return gc.getTraitInfo(self.eTrait)
@@ -49,15 +78,6 @@ class CvPediaTrait(CvPediaPage.CvPediaPage):
 		self.LEADERS_PANEL_H = self.SYNOPSIS_PANEL_H
 		
 		self.LEADER_ICON_SIZE = 46
-		
-		self.LEADERS_PLAYABLE_LABEL_W = RIUIScale.scaleUp(120)
-		self.LEADERS_PLAYABLE_LABEL_X = self.LEADERS_PANEL_X + self.LEADERS_PANEL_W - self.LEADERS_PLAYABLE_LABEL_W
-		self.LEADERS_PLAYABLE_LABEL_Y = self.LEADERS_PANEL_Y + 2
-		
-		self.LEADERS_PLAYABLE_CHECKBOX_W = 24
-		self.LEADERS_PLAYABLE_CHECKBOX_H = 24
-		self.LEADERS_PLAYABLE_CHECKBOX_X = self.LEADERS_PLAYABLE_LABEL_X - self.LEADERS_PLAYABLE_CHECKBOX_W
-		self.LEADERS_PLAYABLE_CHECKBOX_Y = self.LEADERS_PLAYABLE_LABEL_Y + 1 + RIUIScale.growUp(15)
 		
 		self.calculateTwoColumnLayout(0, 50, 0, 50)
 		
@@ -89,11 +109,16 @@ class CvPediaTrait(CvPediaPage.CvPediaPage):
 	def drawLeaders(self, screen):
 		screen.addPanel(self.record(self.LEADERS_PANEL_ID), localText.getText("TXT_KEY_CONCEPT_LEADERS", ()), "", True, True, self.LEADERS_PANEL_X, self.LEADERS_PANEL_Y, self.LEADERS_PANEL_W, self.LEADERS_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)
 		
-		screen.addCheckBoxGFC(self.record(self.LEADERS_PLAYABLE_CHECKBOX_ID), ArtFileMgr.getInterfaceArtInfo("INTERFACE_CHECKBOX_OFF").getPath(), ArtFileMgr.getInterfaceArtInfo("INTERFACE_CHECKBOX_ON").getPath(), self.LEADERS_PLAYABLE_CHECKBOX_X, self.LEADERS_PLAYABLE_CHECKBOX_Y, self.LEADERS_PLAYABLE_CHECKBOX_W, self.LEADERS_PLAYABLE_CHECKBOX_H,  WidgetTypes.WIDGET_PEDIA_TOGGLE_PLAYABLE_FILTER, -1, -1, ButtonStyles.BUTTON_STYLE_LABEL)
-		screen.setState(self.LEADERS_PLAYABLE_CHECKBOX_ID, self.section.bPlayableOnly)
+		self.drawLeaderList(screen)   # MOD - RI - Pedia trait leader modes
+	
+	# MOD - START - RI - Pedia trait leader modes
+	def drawLeaderList(self, screen):
+		if (self.LEADERS_LIST_ID in self.widgets):
+			screen.deleteWidget(self.LEADERS_LIST_ID)
 		
-		screen.setText(self.record(self.LEADERS_PLAYABLE_LABEL_ID), "",  u"<font=3>" + localText.getText("TXT_KEY_PEDIA_FILTER_PLAYABLE_ONLY", ()) + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, self.LEADERS_PLAYABLE_LABEL_X, self.LEADERS_PLAYABLE_LABEL_Y, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_PEDIA_TOGGLE_PLAYABLE_FILTER, -1, -1)
-		#screen.setStyle(self.LEADERS_PLAYABLE_LABEL_ID, "Panel_Black25_Style")
+		eMode = self.getLeaderMode()
+		ePlayer = gc.getGame().getActivePlayer()
+	# MOD - END - RI - Pedia trait leader modes
 		
 		#screen.addMultiListControlGFC(self.record(self.LEADERS_LIST_ID), "", self.LEADERS_PANEL_X+15, self.LEADERS_PANEL_Y+40, self.LEADERS_PANEL_W-20, self.LEADERS_PANEL_H-40, 1, self.LEADER_ICON_SIZE, self.LEADER_ICON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
 		screen.addMultiListControlGFC(self.record(self.LEADERS_LIST_ID), "", self.LEADERS_PANEL_X+10, self.LEADERS_PANEL_Y+40, self.LEADERS_PANEL_W-20, self.LEADERS_PANEL_H-50, 1, self.LEADER_ICON_SIZE, self.LEADER_ICON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
@@ -101,7 +126,7 @@ class CvPediaTrait(CvPediaPage.CvPediaPage):
 		for eLeader in range(gc.getNumLeaderHeadInfos()):
 			pLeader = gc.getLeaderHeadInfo(eLeader)
 			if pLeader.hasTrait(self.eTrait):
-				if (not self.section.bPlayableOnly or pLeader.isPlayable()):
+				if (self.isLeaderShown(eLeader, eMode, ePlayer)):   # MOD - RI - Pedia trait leader modes
 					screen.appendMultiListButton(self.LEADERS_LIST_ID, pLeader.getButton(), 0, WidgetTypes.WIDGET_PEDIA_JUMP_TO_LEADER, eLeader, -1, False)
 	
 	def drawStrategy(self, screen):

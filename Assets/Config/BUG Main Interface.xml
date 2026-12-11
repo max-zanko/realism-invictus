@@ -70,6 +70,20 @@
 					label="Tooltip width"
 					help="Maximum width of the mouseover help tooltip (the box that appears over items, buttons, tech tree, etc.), in pixels. Higher = wider box, fewer line wraps for long help text; short tooltips stay small. Clamped to 120-2000; non-numeric input reverts to the stock game value (260). The mod default is 400. NOTE: takes effect after you reload or restart the game (the width is baked in when each tooltip is built)."/>
 
+			<!-- Recent-events message box wrap width (character units). Read by the DLL
+			     via getBugOptionSTRING("MainInterface__EventMessageWidth") in
+			     SelfMod.cpp::refreshPlotHelp() -> setEventMessageWidth(), which rewrites
+			     the baked "push 0x3C" (=60) operand where FUN_00503760 builds the
+			     on-screen event-message text, and also sets the already-built control
+			     directly (vtable-checked), so it applies from the next message. The box
+			     auto-sizes to its text up to this wrap width. type="string" so a partial value while typing does not crash
+			     the setter; the DLL clamps to 1-127 and reverts non-numeric input to the
+			     stock value (60). Surfaced on the UI Scaling tab. -->
+			<option id="EventMessageWidth" key="Event Message Width"
+					type="string" default="60" dirtyBit="GameData"
+					label="Event message width"
+					help="Maximum width of the recent-events message box at the top of the screen (turn messages such as trade offers and alerts), in character units. Higher = wider box, fewer line wraps; short messages stay small. Clamped to 1-127; non-numeric input reverts to the stock game value (60). Applies from the next message after you close the options screen."/>
+
 			<!-- Great Person Progress Bar by Impaler[WrG], EmperorFool -->
 			<option id="GPBar" key="GP Progress Bar" 
 					type="boolean" default="True" 

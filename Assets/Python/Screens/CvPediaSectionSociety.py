@@ -29,7 +29,14 @@ class CvPediaSectionSociety(CvPediaSection):
 		self.views = [
 			CvPediaViewCivilizations(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_SOCIETY_CIVILIZATIONS, "TXT_KEY_PEDIA_VIEW_SOCIETY_CIVILIZATIONS"),
 			CvPediaViewLeaders(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_SOCIETY_LEADERS, "TXT_KEY_PEDIA_VIEW_SOCIETY_LEADERS"),
-			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_SOCIETY_TRAITS, "TXT_KEY_PEDIA_VIEW_SOCIETY_TRAITS", CivilopediaPageTypes.CIVILOPEDIA_PAGE_TRAIT, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TRAIT, lambda: self.getInfos(gc.getNumTraitInfos(), gc.getTraitInfo)),
+			# MOD - START - RI - Pedia trait leader modes: same modes as Civilizations/Leaders; they filter the trait page's leader list
+			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_SOCIETY_TRAITS, "TXT_KEY_PEDIA_VIEW_SOCIETY_TRAITS", CivilopediaPageTypes.CIVILOPEDIA_PAGE_TRAIT, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TRAIT, lambda: self.getInfos(gc.getNumTraitInfos(), gc.getTraitInfo), [
+				("TXT_KEY_PEDIA_MODE_PLAYABLE", CivilopediaModeTypes.CIVILOPEDIA_MODE_PLAYABLE),
+				("TXT_KEY_PEDIA_MODE_NONPLAYABLE", CivilopediaModeTypes.CIVILOPEDIA_MODE_NONPLAYABLE),
+				("TXT_KEY_PEDIA_MODE_ALL", CivilopediaModeTypes.CIVILOPEDIA_MODE_ALL),
+				("TXT_KEY_PEDIA_MODE_ACTIVE_GAME", CivilopediaModeTypes.CIVILOPEDIA_MODE_ACTIVE_GAME)
+			]),
+			# MOD - END - RI - Pedia trait leader modes
 			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_SOCIETY_CIVICS, "TXT_KEY_PEDIA_VIEW_SOCIETY_CIVICS", CivilopediaPageTypes.CIVILOPEDIA_PAGE_CIVIC, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, lambda: self.getInfos(gc.getNumCivicInfos(), gc.getCivicInfo, self.isNotAspect)),
 			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_SOCIETY_KOMINTERN, "TXT_KEY_PEDIA_VIEW_SOCIETY_KOMINTERN", CivilopediaPageTypes.CIVILOPEDIA_PAGE_CIVIC, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, lambda: self.getInfos(gc.getNumCivicInfos(), gc.getCivicInfo, self.isAspect)),
 			CvPediaViewReligions(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_SOCIETY_RELIGIONS, "TXT_KEY_PEDIA_VIEW_SOCIETY_RELIGIONS"),
