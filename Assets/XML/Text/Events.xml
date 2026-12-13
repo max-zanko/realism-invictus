@@ -2607,8 +2607,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_HORSE_WHISPERING_HELP</Tag>
-		<English>[PARAGRAPH:1]To complete this quest, you must build %d1 [COLOR_BUILDING_TEXT]Stables[COLOR_REVERT] in your various cities.[PARAGRAPH:1]You will fail this quest if a rival civilization completes it first, or if you reach the Renaissance Era without having met the conditions.</English>
-		<German>[PARAGRAPH:1]Um diese Quest abzuschlie&#223;en, m&#252;ssen Sie %d1 [COLOR_BUILDING_TEXT]Stallungen[COLOR_REVERT] in Ihren St&#228;dten bauen.[PARAGRAPH:1]Sie scheitern, wenn eine andere Zivilisation die Quest vor Ihnen abschlie&#223;t oder wenn Sie die Renaissance erreichen, ohne die Bedingungen erf&#252;llt zu haben.</German>
+		<English>[PARAGRAPH:1]To complete this quest, you must build %d1 [COLOR_BUILDING_TEXT]Stables[COLOR_REVERT] in your various cities.[PARAGRAPH:1]You will fail this quest if a rival civilization completes it first, or if you reach the Early Modern Era without having met the conditions.</English>
+		<German>[PARAGRAPH:1]Um diese Quest abzuschlie&#223;en, m&#252;ssen Sie %d1 [COLOR_BUILDING_TEXT]Stallungen[COLOR_REVERT] in Ihren St&#228;dten bauen.[PARAGRAPH:1]Sie scheitern, wenn eine andere Zivilisation die Quest vor Ihnen abschlie&#223;t oder wenn Sie die Fr&#252;he Neuzeit erreichen, ohne die Bedingungen erf&#252;llt zu haben.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_FAIL_HORSE_WHISPERING</Tag>
@@ -2712,8 +2712,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_CLASSIC_LITERATURE_HELP_1</Tag>
-		<English>[PARAGRAPH:1]To complete this quest, you must build %d1 [COLOR_BUILDING_TEXT]Libraries[COLOR_REVERT] in your various cities.[PARAGRAPH:1]An additional reward option will be available if you control the [COLOR_BUILDING_TEXT]Great Library[COLOR_REVERT] if and when this quest is successfully completed.[PARAGRAPH:1]You will fail this quest if a rival civilization completes it first, or if you reach the Renaissance Era without having met the conditions.</English>
-		<German>[PARAGRAPH:1]Um diese Quest abzuschlie&#223;en, m&#252;ssen Sie %d1 [COLOR_BUILDING_TEXT]Bibliotheken[COLOR_REVERT] in Ihren St&#228;dten bauen. [PARAGRAPH:1]Sie erhalten eine zus&#228;tzliche Belohnung, wenn Sie bei Erf&#252;llung der Quest die [COLOR_BUILDING_TEXT]Gro&#223;e Bibliothek[COLOR_REVERT] kontrollieren.[PARAGRAPH:1]Sie scheitern, wenn eine andere Zivilisation die Quest vor Ihnen abschlie&#223;t oder wenn Sie die Renaissance erreichen, ohne die Bedingungen erf&#252;llt zu haben.</German>
+		<English>[PARAGRAPH:1]To complete this quest, you must build %d1 [COLOR_BUILDING_TEXT]Libraries[COLOR_REVERT] in your various cities.[PARAGRAPH:1]An additional reward option will be available if you control the [COLOR_BUILDING_TEXT]Great Library[COLOR_REVERT] if and when this quest is successfully completed.[PARAGRAPH:1]You will fail this quest if a rival civilization completes it first, or if you reach the Early Modern Era without having met the conditions.</English>
+		<German>[PARAGRAPH:1]Um diese Quest abzuschlie&#223;en, m&#252;ssen Sie %d1 [COLOR_BUILDING_TEXT]Bibliotheken[COLOR_REVERT] in Ihren St&#228;dten bauen. [PARAGRAPH:1]Sie erhalten eine zus&#228;tzliche Belohnung, wenn Sie bei Erf&#252;llung der Quest die [COLOR_BUILDING_TEXT]Gro&#223;e Bibliothek[COLOR_REVERT] kontrollieren.[PARAGRAPH:1]Sie scheitern, wenn eine andere Zivilisation die Quest vor Ihnen abschlie&#223;t oder wenn Sie die Fr&#252;he Neuzeit erreichen, ohne die Bedingungen erf&#252;llt zu haben.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_FAIL_CLASSIC_LITERATURE</Tag>
@@ -2752,8 +2752,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MASTER_BLACKSMITH_HELP_1</Tag>
-		<English>[PARAGRAPH:1]To complete this quest, you must build a total of %d1 [COLOR_BUILDING_TEXT]Forges[COLOR_REVERT] and/or [COLOR_BUILDING_TEXT]Blast Furnaces[COLOR_REVERT] in your various cities. This may include Forges and Blast Furnaces already completed.[PARAGRAPH:1]The master smith is a religious man. An additional reward option will be available if your civilization has a state religion if and when the quest is completed successfully.[PARAGRAPH:1]You will fail this quest if a rival civilization completes it first, if you lose control over %s2_city and the master smith, or if you reach the Renaissance Era without having met the conditions.</English>
-		<German>[PARAGRAPH:1]Um diese Quest abzuschlie&#223;en, m&#252;ssen Sie insgesamt %d1 [COLOR_BUILDING_TEXT]Schmieden[COLOR_REVERT] und/oder [COLOR_BUILDING_TEXT]Hoch&#246;fen[COLOR_REVERT] in Ihren St&#228;dten bauen. Bereits fertige Schmieden werden mit einberechnet.[PARAGRAPH:1]Der Meisterschmied ist ein religi&#246;ser Mann. Sie erhalten eine zus&#228;tzliche Belohnung, wenn Sie bei Erf&#252;llung der Quest eine Staatsreligion haben.[PARAGRAPH:1]Sie scheitern, wenn eine andere Zivilisation die Quest vor Ihnen erf&#252;llt, wenn Sie die Kontrolle &#252;ber die Stadt %s2_city und den Meisterschmied verlieren oder wenn Sie die Renaissance erreichen, ohne die Bedingungen erf&#252;llt zu haben.</German>
+		<English>[PARAGRAPH:1]To complete this quest, you must build a total of %d1 [COLOR_BUILDING_TEXT]Forges[COLOR_REVERT] and/or [COLOR_BUILDING_TEXT]Blast Furnaces[COLOR_REVERT] in your various cities. This may include Forges and Blast Furnaces already completed.[PARAGRAPH:1]The master smith is a religious man. An additional reward option will be available if your civilization has a state religion if and when the quest is completed successfully.[PARAGRAPH:1]You will fail this quest if a rival civilization completes it first, if you lose control over %s2_city and the master smith, or if you reach the Early Modern Era without having met the conditions.</English>
+		<German>[PARAGRAPH:1]Um diese Quest abzuschlie&#223;en, m&#252;ssen Sie insgesamt %d1 [COLOR_BUILDING_TEXT]Schmieden[COLOR_REVERT] und/oder [COLOR_BUILDING_TEXT]Hoch&#246;fen[COLOR_REVERT] in Ihren St&#228;dten bauen. Bereits fertige Schmieden werden mit einberechnet.[PARAGRAPH:1]Der Meisterschmied ist ein religi&#246;ser Mann. Sie erhalten eine zus&#228;tzliche Belohnung, wenn Sie bei Erf&#252;llung der Quest eine Staatsreligion haben.[PARAGRAPH:1]Sie scheitern, wenn eine andere Zivilisation die Quest vor Ihnen erf&#252;llt, wenn Sie die Kontrolle &#252;ber die Stadt %s2_city und den Meisterschmied verlieren oder wenn Sie die Fr&#252;he Neuzeit erreichen, ohne die Bedingungen erf&#252;llt zu haben.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_MASTER_BLACKSMITH_DONE_1</Tag>
@@ -3467,8 +3467,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_WARSHIPS_HELP_1</Tag>
-		<English>[PARAGRAPH:1]To complete this quest, you must train %d1 [COLOR_UNIT_TEXT]Galley[COLOR_REVERT] and/or [COLOR_UNIT_TEXT]War Galley[COLOR_REVERT] [NUM1:unit:units].[PARAGRAPH:1]An additional reward option will be available if your civilization has built [COLOR_BUILDING_TEXT]%s2_building[COLOR_REVERT].[PARAGRAPH:1]You will fail this quest if a rival civilization completes it first, or if you arrive at the Renaissance without having met the conditions.</English>
-		<German>[PARAGRAPH:1]Um diese Quest abzuschlie&#223;en, m&#252;ssen Sie %d1 [COLOR_UNIT_TEXT]Galeeren[COLOR_REVERT] und/oder [COLOR_UNIT_TEXT]Kriegsgaleeren[COLOR_REVERT]-[NUM1:Einheit:Einheiten] ausbilden.[PARAGRAPH:1]Sie erhalten eine zus&#228;tzliche Belohnung, wenn Ihre Zivilisation das Geb&#228;ude [COLOR_BUILDING_TEXT]%s2_building[COLOR_REVERT] errichtet hat.[PARAGRAPH:1]Sie scheitern, wenn eine gegnerische Zivilisation die Quest vor Ihnen abschlie&#223;t oder wenn Sie die Renaissance erreichen, ohne die Bedingungen erf&#252;llt zu haben.</German>
+		<English>[PARAGRAPH:1]To complete this quest, you must train %d1 [COLOR_UNIT_TEXT]Galley[COLOR_REVERT] and/or [COLOR_UNIT_TEXT]War Galley[COLOR_REVERT] [NUM1:unit:units].[PARAGRAPH:1]An additional reward option will be available if your civilization has built [COLOR_BUILDING_TEXT]%s2_building[COLOR_REVERT].[PARAGRAPH:1]You will fail this quest if a rival civilization completes it first, or if you arrive at the Early Modern era without having met the conditions.</English>
+		<German>[PARAGRAPH:1]Um diese Quest abzuschlie&#223;en, m&#252;ssen Sie %d1 [COLOR_UNIT_TEXT]Galeeren[COLOR_REVERT] und/oder [COLOR_UNIT_TEXT]Kriegsgaleeren[COLOR_REVERT]-[NUM1:Einheit:Einheiten] ausbilden.[PARAGRAPH:1]Sie erhalten eine zus&#228;tzliche Belohnung, wenn Ihre Zivilisation das Geb&#228;ude [COLOR_BUILDING_TEXT]%s2_building[COLOR_REVERT] errichtet hat.[PARAGRAPH:1]Sie scheitern, wenn eine gegnerische Zivilisation die Quest vor Ihnen abschlie&#223;t oder wenn Sie die Fr&#252;he Neuzeit erreichen, ohne die Bedingungen erf&#252;llt zu haben.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_WARSHIPS_DONE_1</Tag>
@@ -4014,7 +4014,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_RABBI_2</Tag>
-		<English>The Rabbi certainly deserves state funding for his endeavours.</English>
+		<English>The Rabbi certainly deserves state funding for his endeavors.</English>
 		<German>Sorgt daf&#252;r, dass der Rabbi mit staatlicher F&#246;rderung an weiteren Werken arbeiten kann.</German>
 	</TEXT>
 	<TEXT>
@@ -4149,7 +4149,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_ROGUE_STATION_3</Tag>
-		<English>Wait for the station to get more listeners, then round them up along with the broadcasters and send them all to do labour at our factories.</English>
+		<English>Wait for the station to get more listeners, then round them up along with the broadcasters and send them all to do labor at our factories.</English>
 		<German>Stellt fest, wer mit dem Piratensender sympathisiert, dann verhaftet die Staatsfeinde und verurteilt sie zur Zwangsarbeit in den Fabriken.</German>
 	</TEXT>
 	<TEXT>

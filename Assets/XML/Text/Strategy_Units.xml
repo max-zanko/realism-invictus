@@ -43,7 +43,7 @@ Weak Against: Air Defense (SAM)
 Recommended Use: Attacking tanks and submarines
 
 
-[COLOR_UNIT_TEXT]KA50[COLOR_REVERT] helicopter units are the most powerful ones of their type. Very fast and lethal against armoured units and submarines. The limitation of only one pilot results in much less withdrawal capability.</English>
+[COLOR_UNIT_TEXT]KA50[COLOR_REVERT] helicopter units are the most powerful ones of their type. Very fast and lethal against armored units and submarines. The limitation of only one pilot results in much less withdrawal capability.</English>
 		<French>KA50 helicopter units are the most powerful ones of its type. Very fast and lethal against armoured units and submarines.  The limitation of only one pilot results in much less withdrawal capability.</French>
 		<German>KA50 Hubschrauber sind die st&#228;rksten dieses Typs. Sehr schnell und t&#246;dlich gegen gepanzerte Einheiten und Unterseeboote.  Tie Begrenzung auf nur einen Piloten f&#252;hrt zu einer niedrigeren R&#252;ckzugsm&#246;glichkeit.</German>
 		<Italian>KA50 helicopter units are the most powerful ones of its type. Very fast and lethal against armoured units and submarines.  The limitation of only one pilot results in much less withdrawal capability.</Italian>
@@ -57,7 +57,7 @@ Strong Against: Armor, Submarines
 Weak Against: Air Defense (SAM)
 Recommended Use: Attacking tanks and submarines
 
-This helicopter unit is very fast and quite lethal against armoured units and submarines. They are slower than default Gunships but have better combat stats and can carry up to two foot soldiers.</English>
+This helicopter unit is very fast and quite lethal against armored units and submarines. They are slower than default Gunships but have better combat stats and can carry up to two foot soldiers.</English>
 		<French>This helicopter units are very fast and quite lethal against armoured units and submarines.  They are slower than Gunship but have better combat stats and can carry up to two foot soldiers.</French>
 		<German>Diese Hubschrauber sind sehr schnell und t&#246;dlich gegen gepanzerte Einheiten und Unterseebooten. Sie sind langsamer als Kampfhubschrauber, haben aber bessere Kampfwerte und k&#246;nnen bis zu zwei Fu&#223;einheiten aufnehmen.</German>
 		<Italian>This helicopter units are very fast and quite lethal against armoured units and submarines.  They are slower than Gunship but have better combat stats and can carry up to two foot soldiers.</Italian>
@@ -191,7 +191,7 @@ Strong Against: Contemporary infantry (in the field)
 Weak Against: No contemporary counters! (Anti Tank, later)
 Recommended Use: Providing double stack aid bonuses and providing a backbone to your armies from its relatively high strength and lack of a contemporary counter.
 
-The [COLOR_UNIT_TEXT]Mark VIII Liberty[COLOR_REVERT] is the first armoured unit in the game. It is relatively strong against all contemporary opponents and has no immediate counter.</English>
+The [COLOR_UNIT_TEXT]Mark VIII Liberty[COLOR_REVERT] is the first armored unit in the game. It is relatively strong against all contemporary opponents and has no immediate counter.</English>
 		<French>Le [COLOR_UNIT_TEXT]T1 Cunningham[COLOR_REVERT] est la premiere unit&#233;s blind&#233; dans le jeu. Tr&#232;s puissante contre les unit&#233;s &#233;quip&#233; d'armes a feu mais moins utile contre la cavalerie.</French>
 		<German>Der [COLOR_UNIT_TEXT]T1 Cunningham[COLOR_REVERT] ist die erste gepanzerte Einheit im Spiel. Besonders effektiv gegen Schie&#223;pulver-Einheiten aber noch anf&#228;llig gegen&#252;ber der Kavallerie.</German>
 		<Italian>The [COLOR_UNIT_TEXT]T1 Cunningham[COLOR_REVERT] is the first armoured unit in the game. He is strong against gunpowder units but not a real match against the cavalry.</Italian>
@@ -204,7 +204,7 @@ Strong Against: Contemporary infantry (in the field)
 Weak Against: No contemporary counters! (Anti Tank, later)
 Recommended Use: Providing double stack aid bonuses and providing a backbone to your armies from its relatively high strength and lack of a contemporary counter.
 
-The [COLOR_UNIT_TEXT]Fiat 2000[COLOR_REVERT] is the first armoured unit in the game. It is relatively strong against all contemporary opponents and has no immediate counter.</English>
+The [COLOR_UNIT_TEXT]Fiat 2000[COLOR_REVERT] is the first armored unit in the game. It is relatively strong against all contemporary opponents and has no immediate counter.</English>
 		<French>Le [COLOR_UNIT_TEXT]Fiat 2000[COLOR_REVERT] est la premiere unit&#233;s blind&#233; dans le jeu. Tr&#232;s puissante contre les unit&#233;s &#233;quip&#233; d'armes a feu mais moins utile contre la cavalerie.</French>
 		<German>Der [COLOR_UNIT_TEXT]Fiat 2000[COLOR_REVERT] ist die erste gepanzerte Einheit im Spiel. Besonders effektiv gegen Schie&#223;pulver-Einheiten aber noch anf&#228;llig gegen&#252;ber der Kavallerie.</German>
 		<Italian>The [COLOR_UNIT_TEXT]Fiat 2000[COLOR_REVERT] is the first armoured unit in the game. He is strong against gunpowder units but not a real match against the cavalry.</Italian>
@@ -217,7 +217,7 @@ Strong Against: Contemporary infantry (in the field)
 Weak Against: No contemporary counters! (Anti Tank, later)
 Recommended Use: Providing double stack aid bonuses and providing a backbone to your armies from its relatively high strength and lack of a contemporary counter.
 
-The [COLOR_UNIT_TEXT]MarkV[COLOR_REVERT] is the first armoured unit in the game. It is relatively strong against all contemporary opponents and has no immediate counter.</English>
+The [COLOR_UNIT_TEXT]MarkV[COLOR_REVERT] is the first armored unit in the game. It is relatively strong against all contemporary opponents and has no immediate counter.</English>
 		<French>Le [COLOR_UNIT_TEXT]MarkV[COLOR_REVERT] est la premiere unit&#233;s blind&#233; dans le jeu. Tr&#232;s puissante contre les unit&#233;s &#233;quip&#233; d'armes a feu mais moins utile contre la cavalerie.</French>
 		<German>Der [COLOR_UNIT_TEXT]MarkV Panzer[COLOR_REVERT] ist die erste gepanzerte Einheit im Spiel. Besonders effektiv gegen Schie&#223;pulver-Einheiten aber noch anf&#228;llig gegen&#252;ber der Kavallerie.</German>
 		<Italian>The [COLOR_UNIT_TEXT]MarkV[COLOR_REVERT] is the first armoured unit in the game. He is strong against gunpowder units but not a real match against the cavalry.</Italian>
@@ -231,7 +231,7 @@ Strong Against: No direct combat advantages
 Weak Against: Machine Gun interception
 Recommended Use: Use this first available air unit to lift the fog of war and scout out enemy lands before committing your troops to the unknown!
 
-The [COLOR_UNIT_TEXT]Biplane[COLOR_REVERT] is the first aircraft in the game. Not very strong but useful for scouting missions (and yes, some flavour units are technically monoplanes or triplanes).</English>
+The [COLOR_UNIT_TEXT]Biplane[COLOR_REVERT] is the first aircraft in the game. Not very strong but useful for scouting missions (and yes, some flavor units are technically monoplanes or triplanes).</English>
 		<French>Le [COLOR_UNIT_TEXT]Biplan[COLOR_REVERT] est la premier avion dans le jeu. Pas vraimment fort, il est utile contre les Scouts.</French>
 		<German>Der [COLOR_UNIT_TEXT]Doppeldecker[COLOR_REVERT] ist das erste Flugzeug im Spiel. Nicht besonders stark aber gut f&#252;r Aufkl&#228;rungsmissionen.</German>
 		<Italian>The [COLOR_UNIT_TEXT]Biplane[COLOR_REVERT] is the first aircraft in the game. Not very strong but useful for scouting missions.</Italian>
@@ -273,7 +273,7 @@ Strong Against: Armor (very)
 Weak Against: Machine Guns (if attacking), contemporary infantry (slightly)
 Recommended Use: Tank-busting
 
-Build the [COLOR_UNIT_TEXT]Bazooka[COLOR_REVERT] to counter armoured units but give him a guard against infantry.</English>
+Build the [COLOR_UNIT_TEXT]Bazooka[COLOR_REVERT] to counter armored units but give him a guard against infantry.</English>
 		<French>Construisez un [COLOR_UNIT_TEXT]Bazooka[COLOR_REVERT] contre les attaques de blind&#233;s mais proteg&#233;s-les contre l'infanterie.</French>
 		<German>Bauen Sie den [COLOR_UNIT_TEXT]Panzerfaustsch&#252;tzen[COLOR_REVERT] um ihn gegen gepanzerte Einheiten einzusetzen. Gegen Infanterie ben&#246;tigt er jedoch einen Geleitschutz.</German>
 		<Italian>Build the [COLOR_UNIT_TEXT]Bazooka[COLOR_REVERT] to counter armoured units but give him a guard against infantry.</Italian>
@@ -431,7 +431,7 @@ The [COLOR_UNIT_TEXT]Zeppelin[COLOR_REVERT] is an airship that can bombard citie
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_GUNSHIP_AMERICA_STRATEGY</Tag>
-		<English>Modern, tandem-seat, armoured and damage-resistant combat helicopter; is required to continue flying for 30 minutes after being hit by 12.7 mm bullets coming from anywhere in the lower hemisphere plus 20o; also survives 23 mm hits in many parts.</English>
+		<English>Modern, tandem-seat, armored and damage-resistant combat helicopter; is required to continue flying for 30 minutes after being hit by 12.7 mm bullets coming from anywhere in the lower hemisphere plus 20o; also survives 23 mm hits in many parts.</English>
 		<French>Modern, tandem-seat, armoured and damage-resistant combat helicopter; is required to continue flying for 30 minutes after being hit by 12.7 mm bullets coming from anywhere in the lower hemisphere plus 20o; also survives 23 mm hits in many parts.</French>
 		<German>Moderner, zweisitziger, gepanzerter und Schadensresistenter Kampfhubschrauber.</German>
 		<Italian>Modern, tandem-seat, armoured and damage-resistant combat helicopter; is required to continue flying for 30 minutes after being hit by 12.7 mm bullets coming from anywhere in the lower hemisphere plus 20o; also survives 23 mm hits in many parts.</Italian>
@@ -445,7 +445,7 @@ Strong Against: Trench Infantry (slightly), Modern Cavalry (slightly)
 Weak Against: Early Tank, Anti-Tank Infantry (very), units in rough terrain, city defenders
 Recommended Use: Relatively strong and quite mobile, this successor to Napoleonic-style light cavalry performs effectively the same function, but is an armored unit and loses its former major advantage over extant cavalry, while also suffering from an even greater vulnerability within rough terrain. Unlike the old era cavalry, however, it has a notable edge against infantry in the field. 
 
-An [COLOR_UNIT_TEXT]armoured Car[COLOR_REVERT] is an early and mobile armoured unit, coming to replace light cavalry on the battlefield.</English>
+An [COLOR_UNIT_TEXT]armored Car[COLOR_REVERT] is an early and mobile armored unit, coming to replace light cavalry on the battlefield.</English>
 		<French>Le moteur comme moyen de transport militaire!</French>
 		<German>Das gepanzerte Fahrzeug ist eine Transporteinheit und bringt Einheiten schneller zu oder hinter feindlichen Linien.</German>
 		<Italian>armoured Car is a land unit transport to bring units fast to or behind enemy lines!</Italian>
@@ -834,7 +834,7 @@ Strong Against: Bombardment targets
 Weak Against: Armor
 Recommended Use: Use this wonder unit to inflict massive amounts of collateral damage via ranged attack, well above any otherwise existing threshold. It is relatively strong against nearly all contemporary opponents but it is still recommended to protect it.
 
-The [COLOR_UNIT_TEXT]Big Bertha[COLOR_REVERT] is a unique costly heavy howitzer. Despite a short range and a lack of manoeuvrability, Big Bertha is the perfect siege weapon: even the strongest fortifications will be doomed by the impressive shells.</English>
+The [COLOR_UNIT_TEXT]Big Bertha[COLOR_REVERT] is a unique costly heavy howitzer. Despite a short range and a lack of maneuverability, Big Bertha is the perfect siege weapon: even the strongest fortifications will be doomed by the impressive shells.</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -848,7 +848,7 @@ Strong Against: City defenders
 Weak Against: Nearly all potential attackers in the field
 Recommended: The Archers and Composite Bowmen which represent the prime city defenders of antiquity are strongly countered by the Helepolis. No city of its time is safely impregnable against it, but remember to guard it well in the field and also make sure that your path of conquest is clear of any wooded areas.
 
-The [COLOR_UNIT_TEXT]Helepolis[COLOR_REVERT] is a unique Siege Tower. It is extremely powerful when attacking cities directly but bring catapults to weaken cities' defences. Recommended promotions: city raider, combat.</English>
+The [COLOR_UNIT_TEXT]Helepolis[COLOR_REVERT] is a unique Siege Tower. It is extremely powerful when attacking cities directly but bring catapults to weaken cities' defenses. Recommended promotions: city raider, combat.</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -906,7 +906,7 @@ Strong Against: Privateers, naval combat on coasts, all earlier ships
 Weak Against: Heavy Privateer, Frigates, Ships of the Line
 Recommended Use: In coastal waters, this unit will dominate any opponent until the latest generation of sailing ship units, while remaining competent against its contemporaries in the high seas.
 
-The [COLOR_UNIT_TEXT]armoured carrack "Santa Anna"[COLOR_REVERT] is a unique carrack. An impressive firepower and terrific armor make her the perfect shallow water carrack as well as a privateer hunter and a ground support ship.</English>
+The [COLOR_UNIT_TEXT]armored carrack "Santa Anna"[COLOR_REVERT] is a unique carrack. An impressive firepower and terrific armor make her the perfect shallow water carrack as well as a privateer hunter and a ground support ship.</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -1979,7 +1979,7 @@ The [COLOR_UNIT_TEXT]Zhayedan[COLOR_REVERT] is an elite Persian offensive heavy 
 Category: Capital Ship Unit
 Strong Against: Sailing ships (overwhelmingly), Gunboats (very), Ironclads (slightly)
 Weak Against: Pre-Dreadnoughts, Cruisers (slightly), Coastal Submarines
-Recommended Use: Devastating against any wooden ships which remain, use the Armoured Cruiser to assert naval superiority and support ground units on coasts and during sieges. Dominant at sea when it arrives, beware its relatively short heyday, as it soon becomes outclassed by more modern vessels such as submarines and stronger capital ships.</English>
+Recommended Use: Devastating against any wooden ships which remain, use the Armored Cruiser to assert naval superiority and support ground units on coasts and during sieges. Dominant at sea when it arrives, beware its relatively short heyday, as it soon becomes outclassed by more modern vessels such as submarines and stronger capital ships.</English>
 </TEXT>
 <TEXT><Tag>TXT_KEY_UNIT_PREDREADNOUGHT_STRATEGY</Tag>
 		<English>[NEWLINE]Role: Naval Superiority
@@ -2035,7 +2035,7 @@ Recommended Use: Generally competent in combat with most of its peers, the prima
 <TEXT><Tag>TXT_KEY_UNIT_COASTAL_SUBMARINE_STRATEGY</Tag>
 <English>[NEWLINE]Role: Submarine
 Category: Submarine Unit
-Strong Against: Ironclads, Gunboats, Armoured Cruisers
+Strong Against: Ironclads, Gunboats, Armored Cruisers
 Weak Against: Dreadnoughts (slightly) 
 Recommended Use: Restricted to coasts and hence limited in mobility, the Coastal Submarine nevertheless introduces a novel branch of naval warfare. Hidden to all other units by the time of its arrival, use it to cost-effectively check enemy surface vessels, even if they temporarily retain the upper hand in battle.</English>
 </TEXT>
@@ -2175,7 +2175,7 @@ Strong Against: Contempory infantry
 Weak Against: Anti-Tank Infantry, superior Armor, city defenders
 Recommended Use: This unit is a solid core of strength for any army at the time of its arrival. Use it to defeat enemy infantry in the field and to inflict collateral damage. Beware its inability to enter jungles or swamps and general weakness outside of open terrain.
 
-The [COLOR_UNIT_TEXT]LK II (Strv m/21)[COLOR_REVERT] is the first Viking armoured unit in the game.</English>
+The [COLOR_UNIT_TEXT]LK II (Strv m/21)[COLOR_REVERT] is the first Viking armored unit in the game.</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -2189,7 +2189,7 @@ Strong Against: Contemporary infantry
 Weak Against: Anti-Tank Infantry, superior Armor, city defenders
 Recommended Use: This unit is a solid core of strength for any army at the time of its arrival. Use it to defeat enemy infantry in the field and to inflict collateral damage. Beware its inability to enter jungles or swamps and general weakness outside of open terrain.
 
-The [COLOR_UNIT_TEXT]Renault FT-17[COLOR_REVERT] is a French built armoured unit. Used by various countries, it is one of the most famous WW1 tanks.</English>
+The [COLOR_UNIT_TEXT]Renault FT-17[COLOR_REVERT] is a French built armored unit. Used by various countries, it is one of the most famous WW1 tanks.</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -2203,7 +2203,7 @@ Strong Against: Contemporary infantry
 Weak Against: Anti-Tank Infantry, superior Armor, city defenders
 Recommended Use: This unit is a solid core of strength for any army at the time of its arrival. Use it to defeat enemy infantry in the field and to inflict collateral damage. Beware its inability to enter jungles or swamps and general weakness outside of open terrain.
 
-The [COLOR_UNIT_TEXT]A7V[COLOR_REVERT] is the first German armoured unit in the game.</English>
+The [COLOR_UNIT_TEXT]A7V[COLOR_REVERT] is the first German armored unit in the game.</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -2372,7 +2372,7 @@ The [COLOR_UNIT_TEXT]Chivalric Knight[COLOR_REVERT] is a powerful European Natio
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FORTIFICATION_BOMBARD_STRATEGY</Tag>
-		<English>[NEWLINE]Role: Emplaced Defences
+		<English>[NEWLINE]Role: Emplaced Defenses
 Category: Siege Weapon
 Strong Against: City attackers
 Weak Against: No contemporary unit
@@ -2386,7 +2386,7 @@ The [COLOR_UNIT_TEXT]Fortress Mortar[COLOR_REVERT] provides a strong static city
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FORTIFICATION_CANNON_STRATEGY</Tag>
-		<English>[NEWLINE]Role: Emplaced Defences
+		<English>[NEWLINE]Role: Emplaced Defenses
 Category: Siege Weapon
 Strong Against: City attackers
 Weak Against: No contemporary Unit
@@ -2408,7 +2408,7 @@ The [COLOR_UNIT_TEXT]Fortress Battery[COLOR_REVERT] provides a strong static cit
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FORTIFICATION_HEAVY_ARTILLERY_STRATEGY</Tag>
-		<English>[NEWLINE]Role: Emplaced Defences
+		<English>[NEWLINE]Role: Emplaced Defenses
 Category: Siege Weapon
 Strong Against: City attackers
 Weak Against: Shock Troops
@@ -2766,7 +2766,7 @@ The [COLOR_UNIT_TEXT]Ironclad[COLOR_REVERT] is very slow and comparatively cheap
 Category: Sailing Ship Unit
 Strong Against: All pre-gunpowder Sailing Ship units, Privateer
 Weak Against: Galleas, Heavy Privateer, Sloop, Frigate, Ship of the Line
-Recommended Use: See description for Armoured Carrack
+Recommended Use: See description for Armored Carrack
 
 The [COLOR_UNIT_TEXT]Treasure Ship[COLOR_REVERT] is a Chinese National Unit. It receives free promotions "Sentry I" and "Flanking I". </English>
 		<French> Not translated. </French>
@@ -3851,7 +3851,7 @@ The [COLOR_UNIT_TEXT]Mobile SAM[COLOR_REVERT] is a vehicle-mounted surface-to-ai
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_AT_INFANTRY_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]Build the [COLOR_UNIT_TEXT]Anti-Tank Missile[COLOR_REVERT] to counter armoured units but give it a guard against infantry.</English>
+		<English>[NEWLINE][TAB]Build the [COLOR_UNIT_TEXT]Anti-Tank Missile[COLOR_REVERT] to counter armored units but give it a guard against infantry.</English>
 		<German> Not translated. </German>
 	</TEXT>
 </Civ4GameText>

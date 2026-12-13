@@ -408,7 +408,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_SCORES__ATTITUDEREASONS_HOVER</Tag>
-		<English>When checked, each line of a leader's attitude breakdown shows its actual cause in grey after the flavour text, including how long fading factors take to wear off.</English>
+		<English>When checked, each line of a leader's attitude breakdown shows its actual cause in gray after the flavor text, including how long fading factors take to wear off.</English>
 		<German>Zeigt in der Aufschl&#252;sselung der Haltung eines Anf&#252;hrers hinter jedem Flavourtext grau die tats&#228;chliche Ursache an, einschlie&#223;lich der Dauer, bis verblassende Faktoren verschwinden.</German>
 	</TEXT>
 	<!-- MOD - END - RI - Tooltip Reasons -->
@@ -2334,7 +2334,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_CITYSCREEN__TOOLTIPREASONS_HOVER</Tag>
-		<English>When checked, each line of the city happiness and health tooltips shows its actual cause in grey after the flavour text.</English>
+		<English>When checked, each line of the city happiness and health tooltips shows its actual cause in gray after the flavor text.</English>
 		<German>Zeigt in den Tooltips f&#252;r Zufriedenheit und Gesundheit hinter jedem Flavourtext grau die tats&#228;chliche Ursache an.</German>
 	</TEXT>
 	<!-- MOD - END - RI - Tooltip Reasons -->
@@ -2781,7 +2781,7 @@
 	<!-- ============ BUG Main Interface Options ============ -->
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__MINIMAPWATERMODE_LIST</Tag>
-		<English>Semi-transparent|Full colour|Off</English>
+		<English>Semi-transparent|Full color|Off</English>
 		<German>Halbtransparent|Vollfarbig|Aus</German>
 	</TEXT>
 	<TEXT>
@@ -3214,12 +3214,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__FLAGSTACKCOUNTNUMBERCOLOR_HOVER</Tag>
-		<English>Colour of the stack size digits: the flag owner's primary or secondary colour, white, black, or off.</English>
+		<English>Color of the stack size digits: the flag owner's primary or secondary color, white, black, or off.</English>
 		<German>Farbe der Ziffern der Stapelgr&#246;&#223;e: Prim&#228;r- oder Sekund&#228;rfarbe des Flaggenbesitzers, wei&#223;, schwarz oder aus.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__FLAGSTACKCOUNTNUMBERCOLOR_LIST</Tag>
-		<English>Primary colour|Secondary colour|White|Black|Off</English>
+		<English>Primary color|Secondary color|White|Black|Off</English>
 		<German>Prim&#228;rfarbe|Sekund&#228;rfarbe|Wei&#223;|Schwarz|Aus</German>
 	</TEXT>
 	<TEXT>
@@ -3229,12 +3229,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__FLAGSTACKCOUNTBACKGROUNDCOLOR_HOVER</Tag>
-		<English>Colour of the plate directly behind the stack size digits: the flag owner's primary or secondary colour, white, black, or off.</English>
+		<English>Color of the plate directly behind the stack size digits: the flag owner's primary or secondary color, white, black, or off.</English>
 		<German>Farbe der Fl&#228;che direkt hinter den Ziffern der Stapelgr&#246;&#223;e: Prim&#228;r- oder Sekund&#228;rfarbe des Flaggenbesitzers, wei&#223;, schwarz oder aus.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__FLAGSTACKCOUNTBACKGROUNDCOLOR_LIST</Tag>
-		<English>Primary colour|Secondary colour|White|Black|Off</English>
+		<English>Primary color|Secondary color|White|Black|Off</English>
 		<German>Prim&#228;rfarbe|Sekund&#228;rfarbe|Wei&#223;|Schwarz|Aus</German>
 	</TEXT>
 	<TEXT>
@@ -3244,12 +3244,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__FLAGSTACKCOUNTUNDERLAYCOLOR_HOVER</Tag>
-		<English>Colour of the larger plate behind the background, which shows as a border around it: the flag owner's primary or secondary colour, white, black, or off.</English>
+		<English>Color of the larger plate behind the background, which shows as a border around it: the flag owner's primary or secondary color, white, black, or off.</English>
 		<German>Farbe der gr&#246;&#223;eren Fl&#228;che hinter dem Hintergrund, die als Rahmen um ihn erscheint: Prim&#228;r- oder Sekund&#228;rfarbe des Flaggenbesitzers, wei&#223;, schwarz oder aus.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__FLAGSTACKCOUNTUNDERLAYCOLOR_LIST</Tag>
-		<English>Primary colour|Secondary colour|White|Black|Off</English>
+		<English>Primary color|Secondary color|White|Black|Off</English>
 		<German>Prim&#228;rfarbe|Sekund&#228;rfarbe|Wei&#223;|Schwarz|Aus</German>
 	</TEXT>
 	<!-- MOD - END - RI - Flag stack count -->
@@ -5464,7 +5464,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_RIRENDER__BORDERSTYLE_HOVER</Tag>
-		<English>Only used when Custom culture borders is on. How the secondary colour is added:[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Dots on line[COLOR_REVERT] - round dots evenly spaced along the border line; the interior stays primary.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Composite line[COLOR_REVERT] - a thin secondary stripe inlaid within the border line (primary / secondary / primary across the width).[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Diagonal stripes[COLOR_REVERT] - secondary stripes across the whole border.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Diagonal dashes[COLOR_REVERT] - short diagonal secondary dashes on the border line; the interior stays primary.</English>
+		<English>Only used when Custom culture borders is on. How the secondary color is added:[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Dots on line[COLOR_REVERT] - round dots evenly spaced along the border line; the interior stays primary.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Composite line[COLOR_REVERT] - a thin secondary stripe inlaid within the border line (primary / secondary / primary across the width).[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Diagonal stripes[COLOR_REVERT] - secondary stripes across the whole border.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Diagonal dashes[COLOR_REVERT] - short diagonal secondary dashes on the border line; the interior stays primary.</English>
 		<German>Nur wirksam, wenn die erweiterten Kulturgrenzen aktiviert sind. Wie die Sekund&#228;rfarbe hinzugef&#252;gt wird:[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Punkte auf Linie[COLOR_REVERT] - runde Punkte in gleichm&#228;&#223;igen Abst&#228;nden entlang der Grenzlinie; das Innere bleibt in der Prim&#228;rfarbe.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Durchgezogene Linie[COLOR_REVERT] - ein schmaler Streifen in der Sekund&#228;rfarbe innerhalb der Grenzlinie (prim&#228;r / sekund&#228;r / prim&#228;r &#252;ber die Breite).[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Diagonale Streifen[COLOR_REVERT] - Streifen in der Sekund&#228;rfarbe &#252;ber die gesamte Grenze.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Diagonale Striche[COLOR_REVERT] - kurze diagonale Striche in der Sekund&#228;rfarbe auf der Grenzlinie; das Innere bleibt in der Prim&#228;rfarbe.</German>
 	</TEXT>
 	<TEXT>
@@ -5474,7 +5474,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_RIRENDER__BORDERFRACTION_HOVER</Tag>
-		<English>Size of the secondary colour marks:[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Dots on line[COLOR_REVERT] - dot size (0.2 small, 0.3 medium, 0.45 large).[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Diagonal stripes, Diagonal dashes[COLOR_REVERT] - relative stripe or dash width; 0.5 = equal widths.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Composite line[COLOR_REVERT] - not used.</English>
+		<English>Size of the secondary color marks:[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Dots on line[COLOR_REVERT] - dot size (0.2 small, 0.3 medium, 0.45 large).[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Diagonal stripes, Diagonal dashes[COLOR_REVERT] - relative stripe or dash width; 0.5 = equal widths.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Composite line[COLOR_REVERT] - not used.</English>
 		<German>Gr&#246;&#223;e der Markierungen in der Sekund&#228;rfarbe:[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Punkte auf Linie[COLOR_REVERT] - Punktgr&#246;&#223;e (0.2 klein, 0.3 mittel, 0.45 gro&#223;).[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Diagonale Streifen, Diagonale Striche[COLOR_REVERT] - relative Breite der Streifen bzw. Striche; 0.5 = gleich breit.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Durchgezogene Linie[COLOR_REVERT] - nicht verwendet.</German>
 	</TEXT>
 	<TEXT>
@@ -5484,12 +5484,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_RIRENDER__BORDERTRANSITION_HOVER</Tag>
-		<English>Width of the smooth bleed zone between primary and secondary colour, for all styles:[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Small (e.g. 0.05)[COLOR_REVERT] - near-hard edges.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Larger (e.g. 0.4)[COLOR_REVERT] - the colours fade into each other over a wider band.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Dots on line[COLOR_REVERT] - softens the dot edges.</English>
+		<English>Width of the smooth bleed zone between primary and secondary color, for all styles:[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Small (e.g. 0.05)[COLOR_REVERT] - near-hard edges.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Larger (e.g. 0.4)[COLOR_REVERT] - the colors fade into each other over a wider band.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Dots on line[COLOR_REVERT] - softens the dot edges.</English>
 		<German>Breite des weichen &#220;bergangs zwischen Prim&#228;r- und Sekund&#228;rfarbe, f&#252;r alle Stile:[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Klein (z. B. 0.05)[COLOR_REVERT] - fast harte Kanten.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Gr&#246;&#223;er (z. B. 0.4)[COLOR_REVERT] - die Farben gehen &#252;ber ein breiteres Band ineinander &#252;ber.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Punkte auf Linie[COLOR_REVERT] - macht die Punktr&#228;nder weicher.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_RIRENDER__BORDERBLEND_HOVER</Tag>
-		<English>How much primary colour is blended into the secondary, for all styles:[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]1[COLOR_REVERT] - pure secondary colour.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]0.5[COLOR_REVERT] - half and half.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]0[COLOR_REVERT] - pure primary (pattern invisible).</English>
+		<English>How much primary color is blended into the secondary, for all styles:[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]1[COLOR_REVERT] - pure secondary color.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]0.5[COLOR_REVERT] - half and half.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]0[COLOR_REVERT] - pure primary (pattern invisible).</English>
 		<German>Wie viel Prim&#228;rfarbe in die Sekund&#228;rfarbe gemischt wird, f&#252;r alle Stile:[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]1[COLOR_REVERT] - reine Sekund&#228;rfarbe.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]0.5[COLOR_REVERT] - halb und halb.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]0[COLOR_REVERT] - reine Prim&#228;rfarbe (Muster unsichtbar).</German>
 	</TEXT>
 	<TEXT>
@@ -5627,6 +5627,41 @@
 		<Tag>TXT_KEY_BUG_RIUISCALE_BILLBOARD_APPLIED</Tag>
 		<English>The new city billboard size will take effect the next time you restart Beyond the Sword.</English>
 		<German>Die neue Gr&#246;&#223;e der St&#228;dtebanner wird beim n&#228;chsten Start von Beyond the Sword wirksam.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPTLABEL_RIRENDER_HDRCOLOUR</Tag>
+		<English>Color vision:</English>
+		<German>Farbsehen:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_RIRENDER__COLOURVISION_TEXT</Tag>
+		<English>Color vision mode</English>
+		<German>Farbsehmodus</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_RIRENDER__COLOURVISION_HOVER</Tag>
+		<English>Recolors interface colors (good/bad values, progress bars, name colors) and civilization banner colors for better contrast with common types of color blindness. Protanopia: red-weak. Deuteranopia: green-weak, the most common type. Tritanopia: blue-yellow. Takes effect after you restart Beyond the Sword.</English>
+		<German>F&#228;rbt Oberfl&#228;chenfarben (positive/negative Werte, Fortschrittsbalken, Namensfarben) und die Bannerfarben der Zivilisationen um, damit sie bei h&#228;ufigen Formen der Farbenblindheit besser unterscheidbar sind. Protanopie: Rotschw&#228;che. Deuteranopie: Gr&#252;nschw&#228;che, die h&#228;ufigste Form. Tritanopie: Blau-Gelb-Schw&#228;che. Wird nach einem Neustart von Beyond the Sword wirksam.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_RIRENDER__COLOURVISION_LIST</Tag>
+		<English>Off|Protanopia (red-weak)|Deuteranopia (green-weak)|Tritanopia (blue-yellow)</English>
+		<German>Aus|Protanopie (Rotschw&#228;che)|Deuteranopie (Gr&#252;nschw&#228;che)|Tritanopie (Blau-Gelb)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPTBUTTON_RIRENDER_APPLYCOLOUR</Tag>
+		<English>Apply color mode</English>
+		<German>Farbmodus anwenden</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPTBUTTON_RIRENDER_APPLYCOLOUR_HOVER</Tag>
+		<English>Saves the selected color vision mode and closes the Options screen. Restart Beyond the Sword to see the change take effect.</English>
+		<German>Speichert den gew&#228;hlten Farbsehmodus und schlie&#223;t die Optionen. Starte Beyond the Sword neu, damit die &#196;nderung wirksam wird.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_RIRENDER_COLOUR_APPLIED</Tag>
+		<English>The new color vision mode will take effect the next time you restart Beyond the Sword.</English>
+		<German>Der neue Farbsehmodus wird beim n&#228;chsten Start von Beyond the Sword wirksam.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_RIUISCALE_FONT_LOWRES</Tag>
@@ -6183,17 +6218,17 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_NJAGC__COLOR_ERA_RENAISSANCE_TEXT</Tag>
-		<English>Renaissance Era</English>
+		<English>Early Modern Era</English>
 		<French>Renaissance</French>
-		<German>Renaissance</German>
+		<German>Fr&#252;he Neuzeit</German>
 		<Italian>Era Rinascimentale</Italian>
 		<Spanish>Renacimiento</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_NJAGC__COLOR_ERA_RENAISSANCE_HOVER</Tag>
-		<English>Color to use for the Renaissance era.</English>
+		<English>Color to use for the Early Modern era.</English>
 		<French>Couleur pour la Renaissance.</French>
-		<German>Bestimmt die Farbe, in der die Epoche "Renaissance" erscheint</German>
+		<German>Bestimmt die Farbe, in der die Epoche "Fr&#252;he Neuzeit" erscheint</German>
 		<Italian>Colore da utilizzare per l'Era Rinascimentale.</Italian>
 		<Spanish>Color a emplear para el Renacimiento.</Spanish>
 	</TEXT>

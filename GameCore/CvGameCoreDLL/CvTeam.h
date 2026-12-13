@@ -240,6 +240,10 @@ public:
 	void setGlobalEpidemicModifier(int iNewValue);
 	void changeGlobalEpidemicModifier(int iChange);
 	// MOD - END - Epidemics
+	// MOD - START - RI - Antimalarial Drugs
+	bool isNoMalarialEpidemic() const;
+	void changeNoMalarialEpidemicCount(int iChange);
+	// MOD - END - RI - Antimalarial Drugs
 
 	bool isMapCentering() const;																							// Exposed to Python	
 	void setMapCentering(bool bNewValue);																					// Exposed to Python	
@@ -538,6 +542,9 @@ protected:
 	// Epidemic system by Mexico
 	int m_iGlobalEpidemicModifier; // Epidemic support for project
 	// MOD - END - Epidemics
+	// MOD - START - RI - Antimalarial Drugs
+	int m_iNoMalarialEpidemicCount;
+	// MOD - END - RI - Antimalarial Drugs
 	int m_iRiverTradeCount;
 	int m_iEspionagePointsEver;
 	// MOD - START - Congestion

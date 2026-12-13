@@ -116,6 +116,9 @@
 	<!-- MOD - START - Epidemics -->
 	<ElementType name="iEpidemicModifier" content="textOnly" dt:type="int"/>
 	<!-- MOD - END - Epidemics -->
+	<!-- MOD - START - RI - Antimalarial Drugs -->
+	<ElementType name="bMalarial" content="textOnly" dt:type="boolean"/>
+	<!-- MOD - END - RI - Antimalarial Drugs -->
 	<ElementType name="iAppearance" content="textOnly" dt:type="int"/>
 	<ElementType name="iDisappearance" content="textOnly" dt:type="int"/>
 	<ElementType name="iGrowth" content="textOnly" dt:type="int"/>
@@ -160,6 +163,9 @@
 		<!-- MOD - START - Epidemics -->
 		<element type="iEpidemicModifier"/>
 		<!-- MOD - END - Epidemics -->
+		<!-- MOD - START - RI - Antimalarial Drugs -->
+		<element type="bMalarial" minOccurs="0"/>
+		<!-- MOD - END - RI - Antimalarial Drugs -->
 		<element type="iDefense"/>
 		<element type="iAppearance"/>
 		<element type="iDisappearance"/>

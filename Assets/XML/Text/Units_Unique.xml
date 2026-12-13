@@ -504,7 +504,7 @@
   <!-- BEGIN: UNITCLASS_HUNGARY_ONLY -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_HUNGARY_HUSZAR</Tag>
-		<English>Armoured Huszar</English>
+		<English>Armored Huszar</English>
 		<German>
 			<Text>Gepanzerte Husz&#225;r</Text>
 			<Gender>Male</Gender>
@@ -544,7 +544,7 @@
   <!-- BEGIN: UNITCLASS_INDIA_ONLY -->
   <TEXT>
     <Tag>TXT_KEY_UNIT_INDIA_WAR_ELEPHANT</Tag>
-    <English>Armoured Howdah</English>
+    <English>Armored Howdah</English>
     <German>
       <Text>Kriegs-Howdah</Text>
       <Gender>Male</Gender>

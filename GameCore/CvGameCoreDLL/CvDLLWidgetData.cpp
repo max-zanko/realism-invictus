@@ -2178,7 +2178,10 @@ void CvDLLWidgetData::parseConscriptHelp(CvWidgetDataStruct &widgetDataStruct, C
 				szBuffer.append(gDLL->getText("TXT_KEY_MISC_MIN_CULTURE_PERCENT", iMinCulturePercent));
 			}
 
-			if (GET_PLAYER(pHeadSelectedCity->getOwnerINLINE()).getMaxConscript() == 0)
+			// MOD - START - RI - Unlimited Conscription
+			//if (GET_PLAYER(pHeadSelectedCity->getOwnerINLINE()).getMaxConscript() == 0)
+			if (GET_PLAYER(pHeadSelectedCity->getOwnerINLINE()).getMaxConscript() == 0 && !GET_PLAYER(pHeadSelectedCity->getOwnerINLINE()).isUnlimitedConscript())
+			// MOD - END - RI - Unlimited Conscription
 			{
 				bFirst = true;
 
@@ -6541,6 +6544,18 @@ void CvDLLWidgetData::parseWarStatusHelp(CvWidgetDataStruct &widgetDataStruct, C
 	}
 
 	// ---- Output ----
+
+	// MOD - START - RI - War Status Enemy Header
+	// Row 0: who the war is against, in the enemy's player colour
+	CvPlayer& kEnemyPlayer = GET_PLAYER(eEnemy);
+	CvWString szEnemyName;
+	szEnemyName.Format(SETCOLR L"%s" ENDCOLR,
+		kEnemyPlayer.getPlayerTextColorR(), kEnemyPlayer.getPlayerTextColorG(),
+		kEnemyPlayer.getPlayerTextColorB(), kEnemyPlayer.getPlayerTextColorA(),
+		kEnemyPlayer.getCivilizationShortDescription());
+	szBuffer.append(gDLL->getText("TXT_KEY_BUG_SCORE_WAR_ENEMY", szEnemyName.GetCString(), kEnemyPlayer.getName()));
+	szBuffer.append(NEWLINE);
+	// MOD - END - RI - War Status Enemy Header
 
 	// Row 1: Belligerence
 	szBuffer.append(gDLL->getText("TXT_KEY_BUG_SCORE_WAR_BELLIGERENCE", szBelligerence.GetCString()));

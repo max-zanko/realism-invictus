@@ -7176,23 +7176,35 @@ int CvGame::getReligionCanonDevotion(ReligionTypes eReligion) const
 	return std::max(GC.getCachedINT(GD_RELIGION_CANON_MIN), GC.getReligionInfo(eReligion).getBaseDevotion() + getReligionCanonDevotionChange(eReligion));
 }
 
-// Zeal % for a newly founded religion, fading linearly to 0.
-int CvGame::getNewReligionZealBonus(ReligionTypes eReligion) const
+// Turns over which a newly founded religion's Zeal bonus fades, scaled by game speed.
+int CvGame::getNewReligionZealFadeTurns() const
+{
+	return GC.getCachedINT(GD_RELIGION_NEW_ZEAL_TURNS) * GC.getGameSpeedInfo(getGameSpeedType()).getVictoryDelayPercent() / 100;
+}
+
+// Turns until a newly founded religion's Zeal bonus has faded to 0.
+int CvGame::getNewReligionZealTurnsLeft(ReligionTypes eReligion) const
 {
 	if (!isReligionFounded(eReligion))
 	{
 		return 0;
 	}
 
-	int iFadeTurns = GC.getCachedINT(GD_RELIGION_NEW_ZEAL_TURNS) * GC.getGameSpeedInfo(getGameSpeedType()).getVictoryDelayPercent() / 100;
+	// getGameTurn() is a non-const DllExport; read the same value it returns.
+	int iAge = GC.getInitCore().getGameTurn() - getReligionGameTurnFounded(eReligion);
+	return std::max(0, getNewReligionZealFadeTurns() - iAge);
+}
+
+// Zeal % for a newly founded religion, fading linearly to 0.
+int CvGame::getNewReligionZealBonus(ReligionTypes eReligion) const
+{
+	int iFadeTurns = getNewReligionZealFadeTurns();
 	if (iFadeTurns <= 0)
 	{
 		return 0;
 	}
 
-	// getGameTurn() is a non-const DllExport; read the same value it returns.
-	int iAge = GC.getInitCore().getGameTurn() - getReligionGameTurnFounded(eReligion);
-	return GC.getCachedINT(GD_RELIGION_NEW_ZEAL_BONUS) * std::max(0, iFadeTurns - iAge) / iFadeTurns;
+	return GC.getCachedINT(GD_RELIGION_NEW_ZEAL_BONUS) * getNewReligionZealTurnsLeft(eReligion) / iFadeTurns;
 }
 
 int CvGame::getReligionZealMultiplierPercent(ReligionTypes eReligion) const

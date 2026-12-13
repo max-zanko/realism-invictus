@@ -1534,7 +1534,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_TEXTILE_MILL1</Tag>
-		<English>Woollen Mill</English>
+		<English>Woolen Mill</English>
 		<German>
 			<Text>Wollm&#252;hle</Text>
 			<Gender>Female</Gender>
@@ -2465,7 +2465,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ANCESTRAL_GROUNDS_STRATEGY</Tag>
-		<English>Gives a long-settled barbarian city the culture to hold its own tile against the influence of its neighbours. Cannot be built; destroyed when the city is captured.</English>
+		<English>Gives a long-settled barbarian city the culture to hold its own tile against the influence of its neighbors. Cannot be built; destroyed when the city is captured.</English>
 		<German>Gibt einer lange besiedelten Barbarenstadt die Kultur, um ihr eigenes Feld gegen den Einfluss ihrer Nachbarn zu halten. Kann nicht gebaut werden; wird bei der Eroberung der Stadt zerst&#246;rt.</German>
 	</TEXT>
 	<!-- MOD - END - RI - Barbarian Culture -->
@@ -5361,7 +5361,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ANAESTHESIA</Tag>
-		<English>Anaesthesia</English>
+		<English>Anesthesia</English>
 		<German>
 			<Text>An&#228;sthesie</Text>
 			<Gender>Female</Gender>
@@ -7684,14 +7684,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SPECIALBUILDING_SCIENCE_RENAISSANCE</Tag>
-		<English>Great Work of Science (Renaissance)</English>
+		<English>Great Work of Science (Early Modern)</English>
 		<French>
 			<Text>Science Renaissance</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Gro&#223;es wissenschaftliches Werk (Renaissance)</Text>
+			<Text>Gro&#223;es wissenschaftliches Werk (Fr&#252;he Neuzeit)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

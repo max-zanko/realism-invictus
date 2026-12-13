@@ -7969,6 +7969,42 @@ int CvCityAI::AI_projectValue(ProjectTypes eProject)
 
 	iValue += -kProject.getGlobalEpidemicModifier() * kOwner.getNumCities() * (getEpidemicProbability() + 1) / 10;
 
+	// MOD - START - RI - Antimalarial Drugs
+	// Same scales as the global health and epidemic terms above, but per city:
+	// the unhealth and epidemic modifier its malarial features would stop contributing
+	if (kProject.isNoMalarialEpidemic() && !GET_TEAM(getTeam()).isNoMalarialEpidemic())
+	{
+		int iLoop;
+		for (CvCity* pLoopCity = kOwner.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoop))
+		{
+			int iMalarialModifier = 0;
+			int iMalarialUnhealthPercent = 0;
+			for (int iI = 0; iI < NUM_CITY_PLOTS; iI++)
+			{
+				CvPlot* pLoopPlot = pLoopCity->getCityIndexPlot(iI);
+				if (pLoopPlot != NULL && pLoopPlot->getFeatureType() != NO_FEATURE)
+				{
+					CvFeatureInfo& kFeature = GC.getFeatureInfo(pLoopPlot->getFeatureType());
+					if (kFeature.isMalarial())
+					{
+						iMalarialModifier += kFeature.getEpidemicModifier();
+						if (kFeature.getHealthPercent() < 0)
+						{
+							iMalarialUnhealthPercent -= kFeature.getHealthPercent();
+						}
+					}
+				}
+			}
+			if (iMalarialModifier > 0)
+			{
+				iValue += iMalarialModifier * (pLoopCity->getEpidemicProbability() + 1) / 10;
+			}
+			// unhealth is summed in percent and truncated to whole points, as in CvCity::updateFeatureHealth
+			iValue += (iMalarialUnhealthPercent / 100) * 4;
+		}
+	}
+	// MOD - END - RI - Antimalarial Drugs
+
 	return iValue;
 }
 
@@ -9232,7 +9268,11 @@ int CvCityAI::AI_clearFeatureValue(int iIndex)
 	// K-Mod end
 
 	int iHealthValue = 0;
-	if (kFeatureInfo.getHealthPercent() != 0)
+	// MOD - START - RI - Antimalarial Drugs
+	//if (kFeatureInfo.getHealthPercent() != 0)
+	if (kFeatureInfo.getHealthPercent() != 0
+		&& !(kFeatureInfo.getHealthPercent() < 0 && kFeatureInfo.isMalarial() && GET_TEAM(getTeam()).isNoMalarialEpidemic()))
+	// MOD - END - RI - Antimalarial Drugs
 	{
 		int iHealth = goodHealth() - badHealth();
 
@@ -10503,7 +10543,12 @@ void CvCityAI::AI_doDraft(bool bForce)
 		return;
 	}
 
-	if (canConscript())
+	// MOD - START - RI - Multiple drafts per city
+	// A city may now be drafted more than once per turn. Each pass re-evaluates every condition
+	// below against the city as the previous draft left it (population, anger timer, unit costs).
+	//if (canConscript())
+	while (canConscript())
+	// MOD - END - RI - Multiple drafts per city
 	{
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                      07/12/09                                jdog5000      */
@@ -10630,9 +10675,15 @@ void CvCityAI::AI_doDraft(bool bForce)
 				if (!bWait)
 				{
 					conscript();
+					// MOD - START - RI - Multiple drafts per city
+					continue;
+					// MOD - END - RI - Multiple drafts per city
 				}
 			}
 		}
+		// MOD - START - RI - Multiple drafts per city
+		break; // declined to draft: nothing has changed, so stop
+		// MOD - END - RI - Multiple drafts per city
 	}
 }
 

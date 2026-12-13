@@ -5312,7 +5312,7 @@
   <!-- BEGIN:   UNITCLASS_POINT_DEFENSE -->	
   	<TEXT>
 		<Tag>TXT_KEY_UNIT_COMBAT_ENGINEER</Tag>
-		<English>Point-Defence Infantry</English>
+		<English>Point-Defense Infantry</English>
 		<German>
 			<Text>Pionier</Text>
 			<Gender>Male</Gender>
@@ -5321,7 +5321,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COMBAT_ENGINEER_AFRICAN</Tag>
-		<English>Point-Defence Infantry (African)</English>
+		<English>Point-Defense Infantry (African)</English>
 		<German>
 			<Text>Afrikanischer Flugabwehrsoldat</Text>
 			<Gender>Male</Gender>
@@ -5330,7 +5330,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COMBAT_ENGINEER_AMERICA</Tag>
-		<English>Point-Defence Infantry (USA)</English>
+		<English>Point-Defense Infantry (USA)</English>
 		<German>
 			<Text>Flugabwehrsoldat (USA)</Text>
 			<Gender>Male</Gender>
@@ -5339,7 +5339,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COMBAT_ENGINEER_EAST_BLOC</Tag>
-		<English>Point-Defence Infantry (Eastern)</English>
+		<English>Point-Defense Infantry (Eastern)</English>
 		<German>
 			<Text>Ostblock-Flugabwehrsoldat</Text>
 			<Gender>Male</Gender>
@@ -5348,7 +5348,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COMBAT_ENGINEER_ENGLAND</Tag>
-		<English>Point-Defence Infantry (UK)</English>
+		<English>Point-Defense Infantry (UK)</English>
 		<German>
 			<Text>Flugabwehrsoldat (UK)</Text>
 			<Gender>Male</Gender>
@@ -5357,7 +5357,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COMBAT_ENGINEER_FRANCE</Tag>
-		<English>Point-Defence Infantry (French)</English>
+		<English>Point-Defense Infantry (French)</English>
 		<German>
 			<Text>Flugabwehrsoldat (Frankreich)</Text>
 			<Gender>Male</Gender>
@@ -5366,7 +5366,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COMBAT_ENGINEER_RUSSIA</Tag>
-		<English>Point-Defence Infantry (Russia)</English>
+		<English>Point-Defense Infantry (Russia)</English>
 		<German>
 			<Text>Flugabwehrsoldat (Russland)</Text>
 			<Gender>Male</Gender>
@@ -5375,7 +5375,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COMBAT_ENGINEER_WEST_BLOC</Tag>
-		<English>Point-Defence Infantry (Western)</English>
+		<English>Point-Defense Infantry (Western)</English>
 		<German>
 			<Text>Westblock-Flugabwehrsoldat</Text>
 			<Gender>Male</Gender>

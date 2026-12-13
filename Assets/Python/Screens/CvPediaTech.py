@@ -23,6 +23,7 @@ class CvPediaTech(CvPediaPage.CvPediaPage):
 		self.eCivilization = 0
 
 		self.COST_ID = self.szWidget + "Cost"
+		self.COST_BASE_ID = self.szWidget + "CostBase"  # MOD - RI - Pedia base values
 		self.QUOTE_PANEL_ID = self.szWidget + "QuotePanel"
 		self.QUOTE_TEXT_ID = self.szWidget + "QuoteText"
 		self.PREREQ_PANEL_ID = self.szWidget + "PrereqPanel"
@@ -172,9 +173,13 @@ class CvPediaTech(CvPediaPage.CvPediaPage):
 		iCost = iBaseCost
 		if (ePlayer != -1):
 			iCost = gc.getTeam(gc.getGame().getActiveTeam()).getResearchCost(self.eTech)
-		szCostText = localText.getText("TXT_KEY_PEDIA_COST", (iCost,)) + u"%c" % (gc.getCommerceInfo(CommerceTypes.COMMERCE_RESEARCH).getChar()) + self.getModifiedSuffix(iCost, iBaseCost)
-		# MOD - END - RI - Pedia base values
+		szCostText = localText.getText("TXT_KEY_PEDIA_COST", (iCost,)) + u"%c" % (gc.getCommerceInfo(CommerceTypes.COMMERCE_RESEARCH).getChar())
 		screen.setLabel(self.record(self.COST_ID), "Background", u"<font=4>" + szCostText.upper() + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, self.COST_X + 25, self.COST_Y, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		# Base value on its own line: appended to the cost it overflows the synopsis panel
+		szBaseText = self.getModifiedSuffix(iCost, iBaseCost).strip()
+		if (szBaseText):
+			screen.setLabel(self.record(self.COST_BASE_ID), "Background", u"<font=4>" + szBaseText + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, self.COST_X + 25, self.COST_Y + RIUIScale.scaleUp(30), 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		# MOD - END - RI - Pedia base values
 
 	def drawPrereqs(self, screen, info):
 		szRequires = localText.getText("TXT_KEY_PEDIA_REQUIRES", ())

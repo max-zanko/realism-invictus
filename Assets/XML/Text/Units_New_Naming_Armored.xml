@@ -3,7 +3,7 @@
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1</Tag>
-		<English>Armoured Car</English>
+		<English>Armored Car</English>
 		<German>
 			<Text>Sp&#228;hpanzer</Text>
 			<Gender>Male</Gender>
@@ -12,7 +12,7 @@
 	</TEXT>
 		<TEXT>
 		<Tag>TXT_KEY_UNIT_EHRHARDT</Tag>
-		<English>Armoured Car (Ehrhardt)</English>
+		<English>Armored Car (Ehrhardt)</English>
 		<German>
 			<Text>Panzerkraftwagen Ehrhardt</Text>
 			<Gender>Male</Gender>
@@ -21,7 +21,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EHRHARDT_LITHUANIA</Tag>
-		<English>Armoured Car (Ehrhardt E-V/4)</English>
+		<English>Armored Car (Ehrhardt E-V/4)</English>
 		<German>
 			<Text>Ehrhardt E-V/4</Text>
 			<Gender>Male</Gender>
@@ -30,7 +30,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_ARABIA</Tag>
-		<English>Armoured Car (Rolls-Royce Silver Ghost)</English>
+		<English>Armored Car (Rolls-Royce Silver Ghost)</English>
 		<German>
 			<Text>Gepanzerte Rolls-Royce Silver Ghost</Text>
 			<Gender>Male</Gender>
@@ -39,7 +39,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_ARMENIA</Tag>
-		<English>Armoured Car (Mgebrov-White)</English>
+		<English>Armored Car (Mgebrov-White)</English>
 		<German>
 			<Text>Mgebrov-White-Sp&#228;hpanzer</Text>
 			<Gender>Male</Gender>
@@ -48,7 +48,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_CELT</Tag>
-		<English>Armoured Car (Rolls-Royce)</English>
+		<English>Armored Car (Rolls-Royce)</English>
 		<German>
 			<Text>Rolls-Royce-Sp&#228;hpanzer</Text>
 			<Gender>Male</Gender>
@@ -57,7 +57,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_ENGLAND</Tag>
-		<English>Armoured Car (Rolls-Royce 1920 Pattern)</English>
+		<English>Armored Car (Rolls-Royce 1920 Pattern)</English>
 		<German>
 			<Text>Rolls-Royce 1920 Pattern</Text>
 			<Gender>Male</Gender>
@@ -66,7 +66,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_FRANCE</Tag>
-		<English>Armoured Car (Charron)</English>
+		<English>Armored Car (Charron)</English>
 		<German>
 			<Text>Charron</Text>
 			<Gender>Male</Gender>
@@ -75,7 +75,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_HUNGARY</Tag>
-		<English>Armoured Car (Lancia 1Z)</English>
+		<English>Armored Car (Lancia 1Z)</English>
 		<German>
 			<Text>Lancia 1Z</Text>
 			<Gender>Male</Gender>
@@ -84,7 +84,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_JAPAN</Tag>
-		<English>Armoured Car (Chiyoda Type 92 Au Gata)</English>
+		<English>Armored Car (Chiyoda Type 92 Au Gata)</English>
 		<German>
 			<Text>Chiyoda Type 92 Au Gata</Text>
 			<Gender>Male</Gender>
@@ -93,7 +93,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_MONGOL</Tag>
-		<English>Armoured Car (Austin)</English>
+		<English>Armored Car (Austin)</English>
 		<German>
 			<Text>Austin Sp&#228;hpanzer</Text>
 			<Gender>Male</Gender>
@@ -102,7 +102,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_POLAND</Tag>
-		<English>Armoured Car (Ford FT-B)</English>
+		<English>Armored Car (Ford FT-B)</English>
 		<German>
 			<Text>Ford FT-B</Text>
 			<Gender>Male</Gender>
@@ -111,7 +111,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_ROME</Tag>
-		<English>Armoured Car (Lancia 1Z/1ZM)</English>
+		<English>Armored Car (Lancia 1Z/1ZM)</English>
 		<German>
 			<Text>Lancia 1Z/1ZM</Text>
 			<Gender>Male</Gender>
@@ -120,7 +120,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_RUSSIA</Tag>
-		<English>Armoured Car (Russobalt)</English>
+		<English>Armored Car (Russobalt)</English>
 		<German>
 			<Text>Russo-Balt-Sp&#228;hpanzer</Text>
 			<Gender>Male</Gender>
@@ -129,7 +129,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_SPAIN</Tag>
-		<English>Armoured Car (Bilbao)</English>
+		<English>Armored Car (Bilbao)</English>
 		<German>
 			<Text>Bilbao Sp&#228;hpanzer</Text>
 			<Gender>Male</Gender>
@@ -138,7 +138,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_TRANSOXIANA</Tag>
-		<English>Armoured Car (Lancia 1ZM)</English>
+		<English>Armored Car (Lancia 1ZM)</English>
 		<German>
 			<Text>Lancia 1ZM Sp&#228;hpanzer</Text>
 			<Gender>Male</Gender>
@@ -147,7 +147,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_UKRAINE</Tag>
-		<English>Armoured Car (Austin-Putilov)</English>
+		<English>Armored Car (Austin-Putilov)</English>
 		<German>
 			<Text>Austin-Putilov Sp&#228;hpanzer</Text>
 			<Gender>Male</Gender>

@@ -587,13 +587,18 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 
 	// terrain features modifiers
 	iTemp = 0;
+	// MOD - START - RI - Antimalarial Drugs
+	bool bNoMalarialEpidemic = GET_TEAM(city.getTeam()).isNoMalarialEpidemic();
+	// MOD - END - RI - Antimalarial Drugs
 	for (iI = 0; iI < NUM_CITY_PLOTS; iI++)
 	{
 		pLoopPlot = city.getCityIndexPlot(iI);
 		if (pLoopPlot != NULL)
 		{
 			eFeature = pLoopPlot->getFeatureType();
-			if (eFeature != NO_FEATURE)
+			// MOD - START - RI - Antimalarial Drugs
+			if (eFeature != NO_FEATURE && !(bNoMalarialEpidemic && GC.getFeatureInfo(eFeature).isMalarial()))
+			// MOD - END - RI - Antimalarial Drugs
 			{
 				iTemp += GC.getFeatureInfo(eFeature).getEpidemicModifier();
 			}
@@ -6436,6 +6441,10 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 					{
 						CvCity* pCity = pPlot->getPlotCity();
 						int iPopulation = pCity->getPopulation();
+						// MOD - START - RI - IDW draft tooltip
+						// Mirror the checks in IDW.py checkCity: disorder first, then a draftable unit,
+						// then population of at least CONSCRIPT_MIN_CITY_POPULATION plus the draft cost
+						/*
 						if (iPopulation > (GC.getCachedINT(GD_CONSCRIPT_MIN_CITY_POPULATION) - 1))
 						{
 							int iCityLevel = pCity->getCultureLevel();
@@ -6457,6 +6466,29 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 							}
 							szString.append(NEWLINE);
 						}
+						*/
+						if (pCity->isDisorder())
+						{
+							szString.append(gDLL->getText("TXT_KEY_IDW_DISORDER"));
+							szString.append(NEWLINE);
+						}
+						else if (pCity->getConscriptUnit() != NO_UNIT)
+						{
+							if (iPopulation >= pCity->conscriptMinCityPopulation())
+							{
+								int iCityLevel = pCity->getCultureLevel();
+								int iPlotCulture = pPlot->calculateCulturePercent(eRevealOwner);
+								int iMaxRandom = (GC.getNumCultureLevelInfos() - 1) * 100;
+								int iIDWChance = std::min(iCityLevel * iPlotCulture * 100 / iMaxRandom,100);
+								szString.append(gDLL->getText("TXT_KEY_IDW_DRAFT_CHANCE", iIDWChance));
+							}
+							else
+							{
+								szString.append(gDLL->getText("TXT_KEY_IDW_NO_DRAFT", pCity->conscriptMinCityPopulation() - 1));
+							}
+							szString.append(NEWLINE);
+						}
+						// MOD - END - RI - IDW draft tooltip
 						
 					}
 				}
@@ -16242,6 +16274,29 @@ void CvGameTextMgr::setProjectHelp(CvWStringBuffer &szBuffer, ProjectTypes eProj
 	}
 	// MOD - END - Epidemics
 
+	// MOD - START - RI - Antimalarial Drugs
+	if (kProject.isNoMalarialEpidemic())
+	{
+		CvWStringBuffer szFeatures;
+		bool bFirst = true;
+		for (int iFeature = 0; iFeature < GC.getNumFeatureInfos(); iFeature++)
+		{
+			CvFeatureInfo& kFeature = GC.getFeatureInfo((FeatureTypes)iFeature);
+			if (kFeature.isMalarial())
+			{
+				szTempBuffer.Format(L"<link=literal>%s</link>", kFeature.getDescription());
+				setListHelp(szFeatures, L"", szTempBuffer.GetCString(), L", ", bFirst);
+				bFirst = false;
+			}
+		}
+		if (!bFirst)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_PROJECT_NO_MALARIAL_EPIDEMIC", szFeatures.getCString()));
+		}
+	}
+	// MOD - END - RI - Antimalarial Drugs
+
 	if (kProject.getGlobalHealth() != 0)
 	{
 		szBuffer.append(NEWLINE);
@@ -16546,7 +16601,11 @@ void CvGameTextMgr::setBadHealthHelp(CvWStringBuffer &szBuffer, CvCity& city)
 				{
 					if (pLoopPlot->getFeatureType() != NO_FEATURE)
 					{
-						if (GC.getFeatureInfo(pLoopPlot->getFeatureType()).getHealthPercent() < 0)
+						// MOD - START - RI - Antimalarial Drugs
+						//if (GC.getFeatureInfo(pLoopPlot->getFeatureType()).getHealthPercent() < 0)
+						if (GC.getFeatureInfo(pLoopPlot->getFeatureType()).getHealthPercent() < 0
+							&& !(GC.getFeatureInfo(pLoopPlot->getFeatureType()).isMalarial() && GET_TEAM(city.getTeam()).isNoMalarialEpidemic()))
+						// MOD - END - RI - Antimalarial Drugs
 						{
 							if (eFeature == NO_FEATURE)
 							{
@@ -18342,7 +18401,7 @@ void CvGameTextMgr::setReligionHelp(CvWStringBuffer &szBuffer, ReligionTypes eRe
 			if (kGame.getNewReligionZealBonus(eReligion) > 0)
 			{
 				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_HELP_NEW_BONUS", kGame.getNewReligionZealBonus(eReligion)));
+				szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_HELP_NEW_BONUS", kGame.getNewReligionZealBonus(eReligion), GC.getCachedINT(GD_RELIGION_NEW_ZEAL_BONUS), kGame.getNewReligionZealTurnsLeft(eReligion)));
 			}
 			if (kGame.getSecularization() > 0)
 			{
@@ -21959,6 +22018,29 @@ void CvGameTextMgr::setFeatureHelp(CvWStringBuffer &szBuffer, FeatureTypes eFeat
 		szBuffer.append(gDLL->getText("TXT_KEY_TERRAIN_MOVEMENT_COST", feature.getMovementCost()));
 	}
 
+	// MOD - START - RI - Antimalarial Drugs
+	// In an ongoing game, mark the feature's unhealth and epidemic as negated for the active team
+	// (as K-Mod's "(Obsolete)" bonus marker)
+	CvWString szMalarialNegated;
+	if (feature.isMalarial() && NO_PLAYER != GC.getGameINLINE().getActivePlayer())
+	{
+		CvTeam& kActiveTeam = GET_TEAM(GC.getGameINLINE().getActiveTeam());
+		if (kActiveTeam.isNoMalarialEpidemic())
+		{
+			for (int iProject = 0; iProject < GC.getNumProjectInfos(); iProject++)
+			{
+				if (GC.getProjectInfo((ProjectTypes)iProject).isNoMalarialEpidemic() && kActiveTeam.getProjectCount((ProjectTypes)iProject) > 0)
+				{
+					CvWString szProject;
+					szProject.Format(L"<link=literal>%s</link>", GC.getProjectInfo((ProjectTypes)iProject).getDescription());
+					szMalarialNegated = gDLL->getText("TXT_KEY_FEATURE_EFFECT_NEGATED", szProject.GetCString());
+					break;
+				}
+			}
+		}
+	}
+	// MOD - END - RI - Antimalarial Drugs
+
 	CvWString szHealth;
 	szHealth.Format(L"%.2f", 0.01f * abs(feature.getHealthPercent()));
 	if (feature.getHealthPercent() > 0)
@@ -21968,6 +22050,7 @@ void CvGameTextMgr::setFeatureHelp(CvWStringBuffer &szBuffer, FeatureTypes eFeat
 	else if (feature.getHealthPercent() < 0)
 	{
 		szBuffer.append(gDLL->getText("TXT_KEY_FEATURE_BAD_HEALTH", szHealth.GetCString()));
+		szBuffer.append(szMalarialNegated); // MOD - RI - Antimalarial Drugs
 	}
 
 	// MOD - START - Epidemics
@@ -21977,6 +22060,7 @@ void CvGameTextMgr::setFeatureHelp(CvWStringBuffer &szBuffer, FeatureTypes eFeat
 		CvWString szTempBuffer;
 		szTempBuffer.Format(L"%+d", (feature.getEpidemicModifier() * 100) / GC.getCachedINT(GD_EPIDEMIC_RAND_BASE));
 		szBuffer.append(gDLL->getText("TXT_KEY_FEATURE_EPIDEMIC", szTempBuffer.GetCString(), feature.getEpidemicModifier() < 0 ? L"[ICON_EPIDEMIC_END]" : L"[ICON_EPIDEMIC]"));
+		szBuffer.append(szMalarialNegated); // MOD - RI - Antimalarial Drugs
 	}
 	// MOD - END - Epidemics
 

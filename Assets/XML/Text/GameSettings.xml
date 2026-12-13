@@ -17,6 +17,11 @@
 		<German>Geeigneter Schwierigkeitsgrad f&#252;r beginnende Spieler.</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_ERA_RENAISSANCE</Tag>
+		<English>Early Modern</English>
+		<German>Fr&#252;he Neuzeit</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_ERA_ANGER</Tag>
 		<English>+%d1_Change[ICON_UNHAPPY]: "We have higher standards than our fathers!"</English>
 		<German>+%d1_Change[ICON_UNHAPPY]: "Unsere W&#252;nsche sind gr&#246;&#223;er als die unserer V&#228;ter!"</German>

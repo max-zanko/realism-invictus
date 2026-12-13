@@ -3812,7 +3812,11 @@ short CvPlayerAI::AI_foundValue_bulk(int iX, int iY, const CvFoundSettings& kSet
 					}
 				}
 
-				if (iI != CITY_HOME_PLOT && (!bRemoveableFeature || GC.getFeatureInfo(eFeature).getHealthPercent() > 0))
+				// MOD - START - RI - Antimalarial Drugs
+				//if (iI != CITY_HOME_PLOT && (!bRemoveableFeature || GC.getFeatureInfo(eFeature).getHealthPercent() > 0))
+				if (iI != CITY_HOME_PLOT && (!bRemoveableFeature || GC.getFeatureInfo(eFeature).getHealthPercent() > 0)
+					&& !(GC.getFeatureInfo(eFeature).getHealthPercent() < 0 && GC.getFeatureInfo(eFeature).isMalarial() && GET_TEAM(getTeam()).isNoMalarialEpidemic()))
+				// MOD - END - RI - Antimalarial Drugs
 					iHealth += GC.getFeatureInfo(eFeature).getHealthPercent(); // note, this will be reduced by some factor before being added to the total value.
 			}
 			// K-Mod end
@@ -6945,7 +6949,12 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bFreeTech, b
 		int iChopProduction = 0;
 		for (int iK = 0; iK < GC.getNumBuildInfos(); iK++)
 		{
-			if (GC.getBuildInfo((BuildTypes)iK).getFeatureTech(iJ) == eTech)
+			// MOD - START - RI - Feature Remove Tech Value
+			// Route and cultivation builds also carry a feature tech (it gates building ON the feature),
+			// but with bRemove=0 they leave the feature in place. Count only builds that clear it.
+			//if (GC.getBuildInfo((BuildTypes)iK).getFeatureTech(iJ) == eTech)
+			if (GC.getBuildInfo((BuildTypes)iK).getFeatureTech(iJ) == eTech && GC.getBuildInfo((BuildTypes)iK).isFeatureRemove(iJ))
+			// MOD - END - RI - Feature Remove Tech Value
 			{
 				bIsFeatureRemove = true;
 				iChopProduction = GC.getBuildInfo((BuildTypes)iK).getFeatureProduction(iJ); // I'll assume it's the same for all builds

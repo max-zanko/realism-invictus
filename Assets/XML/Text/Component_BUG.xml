@@ -1595,7 +1595,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GROUPER_ORDER_GROUP_AUTO_MECHANISE_FARMS</Tag>
-		<English>Auto Mechanise Farms</English>
+		<English>Auto Mechanize Farms</English>
 		<German>Farmen automatisch mechanisieren</German>
 	</TEXT>
 	<TEXT>
@@ -1657,6 +1657,11 @@
 		<Tag>TXT_KEY_BUG_SCORE_WAR_SUCCESS_CITIES</Tag>
 		<English>[ICON_BULLET]From cities: Ours: %s1  Theirs: %s2</English>
 		<German>[ICON_BULLET]Aus St&#228;dten: Unser: %s1  Ihrer: %s2</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_SCORE_WAR_ENEMY</Tag>
+		<English>[BOLD]War with %s1[\BOLD] (%s2)</English>
+		<German>[BOLD]Krieg mit %s1[\BOLD] (%s2)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_BELLIGERENCE</Tag>

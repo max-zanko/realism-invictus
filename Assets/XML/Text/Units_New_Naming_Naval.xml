@@ -1680,7 +1680,7 @@
   <!-- BEGIN: UNITCLASS_ARMORED_CRUISER -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_BATTLESHIP</Tag>
-		<English>Armoured Cruiser</English>
+		<English>Armored Cruiser</English>
 		<German>
 			<Text>Gepanzerter Kreuzer</Text>
 			<Gender>Male</Gender>
@@ -1689,7 +1689,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_BATTLESHIP_CHINA</Tag>
-		<English>Armoured Cruiser (Ting Yuan-class)</English>
+		<English>Armored Cruiser (Ting Yuan-class)</English>
 		<German>
 			<Text>Ting Yuan-Klasse Gepanzerter Kreuzer</Text>
 			<Gender>Male</Gender>
@@ -1698,7 +1698,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_BATTLESHIP_JAPAN</Tag>
-		<English>Armoured Cruiser (Chin'en-class)</English>
+		<English>Armored Cruiser (Chin'en-class)</English>
 		<German>
 			<Text>Chin'en-Klasse Gepanzerter Kreuzer</Text>
 			<Gender>Male</Gender>
@@ -1707,7 +1707,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_BATTLESHIP_SOUTH_CHINA</Tag>
-		<English>Armoured Cruiser (Dingyuan-class)</English>
+		<English>Armored Cruiser (Dingyuan-class)</English>
 		<German>
 			<Text>Dingyuan-Klasse Gepanzerter Kreuzer</Text>
 			<Gender>Male</Gender>

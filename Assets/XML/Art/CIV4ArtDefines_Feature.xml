@@ -767,6 +767,125 @@
 						<ModelFile>Art/Terrain/Features/Island/island3_se.nif</ModelFile>
 						<Connections>SE</Connections>
 					</FeatureArtPiece>
+					<!-- MOD - START - RI - Island half-tiling: multi-tile corner patterns -->
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Island/island1_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island1_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_ne.nif</ModelFile>
+						<Connections>NW NE</Connections>
+					</FeatureArtPiece>
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Island/island1_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island1_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_se.nif</ModelFile>
+						<Connections>NW SE</Connections>
+					</FeatureArtPiece>
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Island/island1_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island1_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_se.nif</ModelFile>
+						<Connections>NE SE</Connections>
+					</FeatureArtPiece>
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Island/island1_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island1_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island1_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_se.nif</ModelFile>
+						<Connections>NW NE SE</Connections>
+					</FeatureArtPiece>
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Island/island1_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island1_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_sw.nif</ModelFile>
+						<Connections>NW SW</Connections>
+					</FeatureArtPiece>
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Island/island1_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island1_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_sw.nif</ModelFile>
+						<Connections>NE SW</Connections>
+					</FeatureArtPiece>
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Island/island1_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island1_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island1_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_sw.nif</ModelFile>
+						<Connections>NW NE SW</Connections>
+					</FeatureArtPiece>
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Island/island1_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island1_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_sw.nif</ModelFile>
+						<Connections>SE SW</Connections>
+					</FeatureArtPiece>
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Island/island1_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island1_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island1_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_sw.nif</ModelFile>
+						<Connections>NW SE SW</Connections>
+					</FeatureArtPiece>
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Island/island1_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island1_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island1_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_sw.nif</ModelFile>
+						<Connections>NE SE SW</Connections>
+					</FeatureArtPiece>
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Island/island1_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island1_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island1_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island1_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island2_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island/island3_sw.nif</ModelFile>
+						<Connections>NW NE SE SW</Connections>
+					</FeatureArtPiece>
+					<!-- MOD - END - RI - Island half-tiling: multi-tile corner patterns -->
 				</FeatureArtPieces>
 				<FeatureDummyNodes/>
 				<bGenerateRotations>0</bGenerateRotations>
@@ -811,6 +930,125 @@
 						<ModelFile>Art/Terrain/Features/Island_north/island3_se.nif</ModelFile>
 						<Connections>SE</Connections>
 					</FeatureArtPiece>
+					<!-- MOD - START - RI - Island half-tiling: multi-tile corner patterns -->
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_ne.nif</ModelFile>
+						<Connections>NW NE</Connections>
+					</FeatureArtPiece>
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_se.nif</ModelFile>
+						<Connections>NW SE</Connections>
+					</FeatureArtPiece>
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_se.nif</ModelFile>
+						<Connections>NE SE</Connections>
+					</FeatureArtPiece>
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_se.nif</ModelFile>
+						<Connections>NW NE SE</Connections>
+					</FeatureArtPiece>
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_sw.nif</ModelFile>
+						<Connections>NW SW</Connections>
+					</FeatureArtPiece>
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_sw.nif</ModelFile>
+						<Connections>NE SW</Connections>
+					</FeatureArtPiece>
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_sw.nif</ModelFile>
+						<Connections>NW NE SW</Connections>
+					</FeatureArtPiece>
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_sw.nif</ModelFile>
+						<Connections>SE SW</Connections>
+					</FeatureArtPiece>
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_sw.nif</ModelFile>
+						<Connections>NW SE SW</Connections>
+					</FeatureArtPiece>
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_sw.nif</ModelFile>
+						<Connections>NE SE SW</Connections>
+					</FeatureArtPiece>
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island1_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island2_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Island_north/island3_sw.nif</ModelFile>
+						<Connections>NW NE SE SW</Connections>
+					</FeatureArtPiece>
+					<!-- MOD - END - RI - Island half-tiling: multi-tile corner patterns -->
 				</FeatureArtPieces>
 				<FeatureDummyNodes/>
 				<bGenerateRotations>0</bGenerateRotations>

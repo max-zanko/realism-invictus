@@ -75,6 +75,10 @@ def handleBugExitButtonInput(argsList):
 	if argsList and str(argsList[0]).startswith("RIUISCALE_ApplyBillboard"):
 		handleBugApplyBillboardSize(argsList)
 		return 1
+	# RI: likewise the Graphics tab's "Apply colour mode" button.
+	if argsList and str(argsList[0]).startswith("RIRENDER_ApplyColour"):
+		handleBugApplyColourVision(argsList)
+		return 1
 	# RI: likewise the System tab's "Open bug report folder" button.
 	if argsList and str(argsList[0]).startswith("RIBUGREPORT_Open"):
 		import RIBugReport
@@ -278,6 +282,22 @@ def handleBugApplyBillboardSize(argsList):
 		pass
 	szMsg = BugUtil.getPlainText("TXT_KEY_BUG_RIUISCALE_BILLBOARD_APPLIED",
 			"The new city billboard size will take effect the next time you restart Beyond the Sword.")
+	try:
+		CyInterface().addImmediateMessage(szMsg, "")
+	except Exception, e:
+		pass
+	return 1
+
+def handleBugApplyColourVision(argsList):
+	# RI: "Apply colour mode" on the Graphics tab (routed from handleBugExitButtonInput).
+	# Closing the screen writes the option to Realism Render Config.ini; the DLL reads it when the
+	# colour XML loads at startup (SelfMod.cpp readColourVisionMode), so the change needs a restart.
+	try:
+		getOptionsScreen().close()
+	except Exception, e:
+		pass
+	szMsg = BugUtil.getPlainText("TXT_KEY_BUG_RIRENDER_COLOUR_APPLIED",
+			"The new colour vision mode will take effect the next time you restart Beyond the Sword.")
 	try:
 		CyInterface().addImmediateMessage(szMsg, "")
 	except Exception, e:

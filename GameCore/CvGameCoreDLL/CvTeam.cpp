@@ -260,6 +260,9 @@ void CvTeam::reset(TeamTypes eID, bool bConstructorCall)
 	// Epidemic system by Mexico
 	m_iGlobalEpidemicModifier = 0;
 	// MOD - END - Epidemics
+	// MOD - START - RI - Antimalarial Drugs
+	m_iNoMalarialEpidemicCount = 0;
+	// MOD - END - RI - Antimalarial Drugs
 	m_iRiverTradeCount = 0;
 	m_iEspionagePointsEver = 0;
 	// MOD - START - Congestion
@@ -4051,6 +4054,43 @@ void CvTeam::changeGlobalEpidemicModifier(int iChange)
 }
 // MOD - END - Epidemics
 
+// MOD - START - RI - Antimalarial Drugs
+bool CvTeam::isNoMalarialEpidemic() const
+{
+	return (m_iNoMalarialEpidemicCount > 0);
+}
+
+void CvTeam::changeNoMalarialEpidemicCount(int iChange)
+{
+	if (iChange == 0)
+	{
+		return;
+	}
+
+	bool bOldValue = isNoMalarialEpidemic();
+	m_iNoMalarialEpidemicCount += iChange;
+	FAssert(m_iNoMalarialEpidemicCount >= 0);
+
+	if (bOldValue != isNoMalarialEpidemic())
+	{
+		// The malarial feature epidemic and unhealth of every team city change at once
+		for (int iI = 0; iI < MAX_PLAYERS; iI++)
+		{
+			CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+			if (kLoopPlayer.isAlive() && kLoopPlayer.getTeam() == getID())
+			{
+				int iLoop;
+				for (CvCity* pLoopCity = kLoopPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kLoopPlayer.nextCity(&iLoop))
+				{
+					pLoopCity->invalidateEpidemicStaticModifier();
+					pLoopCity->updateFeatureHealth();
+				}
+			}
+		}
+	}
+}
+// MOD - END - RI - Antimalarial Drugs
+
 bool CvTeam::isMapCentering() const
 {
 	return m_bMapCentering;
@@ -5211,6 +5251,12 @@ void CvTeam::changeProjectCount(ProjectTypes eIndex, int iChange)
 		// Epidemic system by Mexico
 		changeGlobalEpidemicModifier(kProject.getGlobalEpidemicModifier() * iChange);
 		// MOD - END - Epidemics
+		// MOD - START - RI - Antimalarial Drugs
+		if (kProject.isNoMalarialEpidemic())
+		{
+			changeNoMalarialEpidemicCount(iChange);
+		}
+		// MOD - END - RI - Antimalarial Drugs
 
 		for (iI = 0; iI < MAX_PLAYERS; iI++)
 		{
@@ -8132,6 +8178,9 @@ void CvTeam::read(FDataStreamBase* pStream)
 	// Epidemic system by Mexico
 	pStream->Read(&m_iGlobalEpidemicModifier);
 	// MOD - END - Epidemics
+	// MOD - START - RI - Antimalarial Drugs
+	pStream->Read(&m_iNoMalarialEpidemicCount);
+	// MOD - END - RI - Antimalarial Drugs
 	pStream->Read(&m_iRiverTradeCount);
 	pStream->Read(&m_iEspionagePointsEver);
 	// MOD - START - Congestion
@@ -8280,6 +8329,9 @@ void CvTeam::write(FDataStreamBase* pStream)
 	// Epidemic system by Mexico
 	pStream->Write(m_iGlobalEpidemicModifier);
 	// MOD - END - Epidemics
+	// MOD - START - RI - Antimalarial Drugs
+	pStream->Write(m_iNoMalarialEpidemicCount);
+	// MOD - END - RI - Antimalarial Drugs
 	pStream->Write(m_iRiverTradeCount);
 	pStream->Write(m_iEspionagePointsEver);
 	// MOD - START - Congestion

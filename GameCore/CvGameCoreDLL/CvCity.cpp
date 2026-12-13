@@ -4171,12 +4171,18 @@ bool CvCity::canConscript(bool bWarConscript) const
 	if (!bWarConscript)
 	{
 	// MOD - END - Wartime Conscription
-		if (isDrafted())
-		{
-			return false;
-		}
+		// MOD - START - RI - Multiple drafts per city
+		//if (isDrafted())
+		//{
+		//	return false;
+		//}
+		// MOD - END - RI - Multiple drafts per city
 
-		if (GET_PLAYER(getOwnerINLINE()).getConscriptCount() >= GET_PLAYER(getOwnerINLINE()).getMaxConscript())
+		// MOD - START - RI - Unlimited Conscription
+		// Unlimited conscription lifts the per-turn draft limit, and with it the need for a civic that grants one
+		//if (GET_PLAYER(getOwnerINLINE()).getConscriptCount() >= GET_PLAYER(getOwnerINLINE()).getMaxConscript())
+		if (!GET_PLAYER(getOwnerINLINE()).isUnlimitedConscript() && GET_PLAYER(getOwnerINLINE()).getConscriptCount() >= GET_PLAYER(getOwnerINLINE()).getMaxConscript())
+		// MOD - END - RI - Unlimited Conscription
 		{
 			return false;
 		}
@@ -7984,6 +7990,10 @@ void CvCity::updateFeatureHealth()
 	iNewGoodHealth = 0;
 	iNewBadHealth = 0;
 
+	// MOD - START - RI - Antimalarial Drugs
+	bool bNoMalarialUnhealth = GET_TEAM(getTeam()).isNoMalarialEpidemic();
+	// MOD - END - RI - Antimalarial Drugs
+
 	for (iI = 0; iI < NUM_CITY_PLOTS; iI++)
 	{
 		pLoopPlot = getCityIndexPlot(iI);
@@ -7998,7 +8008,10 @@ void CvCity::updateFeatureHealth()
 				{
 					iNewGoodHealth += GC.getFeatureInfo(eFeature).getHealthPercent();
 				}
-				else
+				// MOD - START - RI - Antimalarial Drugs
+				//else
+				else if (!(bNoMalarialUnhealth && GC.getFeatureInfo(eFeature).isMalarial()))
+				// MOD - END - RI - Antimalarial Drugs
 				{
 					iNewBadHealth += GC.getFeatureInfo(eFeature).getHealthPercent();
 				}
@@ -15161,6 +15174,10 @@ int CvCity::getEpidemicStaticModifier() const
 			}
 		}
 
+		// MOD - START - RI - Antimalarial Drugs
+		bool bNoMalarialEpidemic = GET_TEAM(getTeam()).isNoMalarialEpidemic();
+		// MOD - END - RI - Antimalarial Drugs
+
 		// Nearby features and improvements
 		for (int iI = 0; iI < NUM_CITY_PLOTS; iI++)
 		{
@@ -15169,7 +15186,9 @@ int CvCity::getEpidemicStaticModifier() const
 			if (pLoopPlot != NULL)
 			{
 				FeatureTypes eFeature = pLoopPlot->getFeatureType();
-				if (eFeature != NO_FEATURE)
+				// MOD - START - RI - Antimalarial Drugs
+				if (eFeature != NO_FEATURE && !(bNoMalarialEpidemic && GC.getFeatureInfo(eFeature).isMalarial()))
+				// MOD - END - RI - Antimalarial Drugs
 				{
 					iModifier += GC.getFeatureInfo(eFeature).getEpidemicModifier();
 				}

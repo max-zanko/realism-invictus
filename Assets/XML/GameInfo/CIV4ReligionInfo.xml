@@ -80,6 +80,7 @@
 			<Description>TXT_KEY_RELIGION_ISLAM</Description>
 			<Adjective>TXT_KEY_RELIGION_ISLAM_ADJECTIVE</Adjective>
 			<Civilopedia>TXT_KEY_RELIGION_ISLAM_PEDIA</Civilopedia>
+			<Help>TXT_KEY_RELIGION_HELP_SPREAD_BY_CONQUEST</Help>
 			<TechPrereq>TECH_THEOCRACY</TechPrereq>
 			<FreeUnitClass>UNITCLASS_MUJAHID</FreeUnitClass>
 			<iFreeUnits>5</iFreeUnits>

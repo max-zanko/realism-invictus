@@ -963,7 +963,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ARMORED_VEHICLES</Tag>
-		<English>Armoured Vehicles</English>
+		<English>Armored Vehicles</English>
 		<German>
 			<Text>Gepanzerte Fahrzeuge</Text>
 			<Gender>Neuter</Gender>
@@ -1053,7 +1053,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ROCKET_PROJECTILE</Tag>
-		<English>Liquid-Fuelled Rocket</English>
+		<English>Liquid-Fueled Rocket</English>
 		<German>
 			<Text>Fl&#252;ssig Betriebene Rakete</Text>
 			<Gender>Neuter</Gender>
@@ -1414,7 +1414,7 @@
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_TECH_GLOBALIZATION_HELP</Tag>
-		<English>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Rebel slaves and serfs will have 20[ICON_STRENGTH] (if Liquid-Fuelled Rocket is also known)[COLOR_REVERT]</English>
+		<English>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Rebel slaves and serfs will have 20[ICON_STRENGTH] (if Liquid-Fueled Rocket is also known)[COLOR_REVERT]</English>
 		<German>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Rebellensklaven und Leibeigene haben 20[ICON_STRENGTH] (sofern auch die Fl&#252;ssig Betriebene Rakete bekannt ist)[COLOR_REVERT]</German>
 	</TEXT>		
 	<TEXT>
@@ -1491,7 +1491,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_TECH_TRANSFER_PEDIA</Tag>
-		<English>[TAB]Ideas spread along with trade and travellers. While you research a technology that other civilizations already know, you receive a research bonus for it. Tech Transfer can be disabled with the "No Technology Transfer" game option. It is not meant to be combined with Tech Trading.[PARAGRAPH:2][BOLD]Who counts[\BOLD][NEWLINE][ICON_BULLET]A civilization counts toward Tech Transfer if it knows the tech, has an Open Borders agreement with you, and is connected to your trade network. Open Borders alone is not enough.[NEWLINE][ICON_BULLET]The first such civilization gives +20%[ICON_RESEARCH], and each additional one gives +10%[ICON_RESEARCH].[NEWLINE][ICON_BULLET]If you are a vassal and your master knows the tech, you receive an extra +30%[ICON_RESEARCH]. This does not need Open Borders.[PARAGRAPH:2][BOLD]Tech Transfer effectiveness[\BOLD][NEWLINE]Tech Transfer effectiveness multiplies the whole Tech Transfer bonus. It starts at &#215;1, and some technologies and wonders raise it, for example by +&#215;0.5 or +&#215;1. These increases add up: +&#215;0.5 and +&#215;1 together make &#215;2.5. With &#215;2 effectiveness, a +40% bonus becomes +80%.[PARAGRAPH:2][BOLD]Where to see it[\BOLD][NEWLINE][ICON_BULLET]Hover over a technology you don't have to see its Tech Transfer bonus, broken down by source, and which known civilizations aren't contributing and why.[NEWLINE][ICON_BULLET]The research bar turns blue while your current research benefits from Tech Transfer.[NEWLINE][ICON_BULLET]The "G" column of the scoreboard marks civilizations you currently have Tech Transfer with.[PARAGRAPH:2][BOLD]It works both ways[\BOLD][NEWLINE]Every civilization you get Tech Transfer from also gets it from you. Consider carefully whom you sign Open Borders with.</English>
+		<English>[TAB]Ideas spread along with trade and travelers. While you research a technology that other civilizations already know, you receive a research bonus for it. Tech Transfer can be disabled with the "No Technology Transfer" game option. It is not meant to be combined with Tech Trading.[PARAGRAPH:2][BOLD]Who counts[\BOLD][NEWLINE][ICON_BULLET]A civilization counts toward Tech Transfer if it knows the tech, has an Open Borders agreement with you, and is connected to your trade network. Open Borders alone is not enough.[NEWLINE][ICON_BULLET]The first such civilization gives +20%[ICON_RESEARCH], and each additional one gives +10%[ICON_RESEARCH].[NEWLINE][ICON_BULLET]If you are a vassal and your master knows the tech, you receive an extra +30%[ICON_RESEARCH]. This does not need Open Borders.[PARAGRAPH:2][BOLD]Tech Transfer effectiveness[\BOLD][NEWLINE]Tech Transfer effectiveness multiplies the whole Tech Transfer bonus. It starts at &#215;1, and some technologies and wonders raise it, for example by +&#215;0.5 or +&#215;1. These increases add up: +&#215;0.5 and +&#215;1 together make &#215;2.5. With &#215;2 effectiveness, a +40% bonus becomes +80%.[PARAGRAPH:2][BOLD]Where to see it[\BOLD][NEWLINE][ICON_BULLET]Hover over a technology you don't have to see its Tech Transfer bonus, broken down by source, and which known civilizations aren't contributing and why.[NEWLINE][ICON_BULLET]The research bar turns blue while your current research benefits from Tech Transfer.[NEWLINE][ICON_BULLET]The "G" column of the scoreboard marks civilizations you currently have Tech Transfer with.[PARAGRAPH:2][BOLD]It works both ways[\BOLD][NEWLINE]Every civilization you get Tech Transfer from also gets it from you. Consider carefully whom you sign Open Borders with.</English>
 		<German>[TAB]Ideen verbreiten sich mit Handel und Reisenden. Erforschen Sie eine Technologie, die andere Zivilisationen bereits kennen, erhalten Sie daf&#252;r einen Forschungsbonus. Der Technologietransfer kann mit der Spieloption "Kein Technologietransfer" abgeschaltet werden. Er ist nicht f&#252;r die Kombination mit Technologiehandel gedacht.[PARAGRAPH:2][BOLD]Wer z&#228;hlt[\BOLD][NEWLINE][ICON_BULLET]Eine Zivilisation z&#228;hlt f&#252;r den Technologietransfer, wenn sie die Technologie kennt, Offene Grenzen mit Ihnen hat und mit Ihrem Handelsnetz verbunden ist. Offene Grenzen allein gen&#252;gen nicht.[NEWLINE][ICON_BULLET]Die erste solche Zivilisation bringt +20%[ICON_RESEARCH], jede weitere +10%[ICON_RESEARCH].[NEWLINE][ICON_BULLET]Sind Sie ein Vasall und kennt Ihr Oberherr die Technologie, erhalten Sie zus&#228;tzlich +30%[ICON_RESEARCH]. Daf&#252;r sind keine Offenen Grenzen n&#246;tig.[PARAGRAPH:2][BOLD]Effektivit&#228;t des Technologietransfers[\BOLD][NEWLINE]Die Effektivit&#228;t des Technologietransfers vervielfacht den gesamten Bonus. Sie beginnt bei &#215;1, und manche Technologien und Wunder erh&#246;hen sie, z. B. um +&#215;0.5 oder +&#215;1. Diese Erh&#246;hungen addieren sich: +&#215;0.5 und +&#215;1 ergeben zusammen &#215;2.5. Bei &#215;2 Effektivit&#228;t werden aus +40% dann +80%.[PARAGRAPH:2][BOLD]Wo man es sieht[\BOLD][NEWLINE][ICON_BULLET]Fahren Sie mit der Maus &#252;ber eine Technologie, die Sie nicht besitzen, um den Bonus nach Quellen aufgeschl&#252;sselt zu sehen, sowie bekannte Zivilisationen, die nichts beitragen, und warum.[NEWLINE][ICON_BULLET]Der Forschungsbalken wird blau, solange Ihre aktuelle Forschung vom Technologietransfer profitiert.[NEWLINE][ICON_BULLET]Die Spalte "G" der Punkteanzeige markiert Zivilisationen, mit denen Sie aktuell Technologietransfer haben.[PARAGRAPH:2][BOLD]Es wirkt in beide Richtungen[\BOLD][NEWLINE]Jede Zivilisation, von der Sie Technologietransfer erhalten, erh&#228;lt ihn auch von Ihnen. &#220;berlegen Sie gut, mit wem Sie Offene Grenzen vereinbaren.</German>
 	</TEXT>
 	<TEXT>

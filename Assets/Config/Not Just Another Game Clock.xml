@@ -57,8 +57,8 @@
 			<list   id="Color_ERA_RENAISSANCE" key="ERA_RENAISSANCE" 
 					type="color" default="COLOR_CYAN" 
 					get="getRenaissanceEraColor" set="setRenaissanceEraColor" dirtyBit="GameData" 
-					label="Renaissance Era" 
-					help="Color to use for the Renaissance era."/>
+					label="Early Modern Era" 
+					help="Color to use for the Early Modern era."/>
 			<list   id="Color_ERA_INDUSTRIAL" key="ERA_INDUSTRIAL" 
 					type="color" default="COLOR_BLUE" 
 					get="getIndustrialEraColor" set="setIndustrialEraColor" dirtyBit="GameData" 

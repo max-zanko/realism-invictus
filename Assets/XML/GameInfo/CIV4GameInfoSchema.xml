@@ -560,6 +560,9 @@
 	<ElementType name="bSpaceship" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bAllowsNukes" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bGlobalCompletionMessage" content="textOnly" dt:type="boolean"/>
+	<!-- MOD - START - RI - Antimalarial Drugs -->
+	<ElementType name="bNoMalarialEpidemic" content="textOnly" dt:type="boolean"/>
+	<!-- MOD - END - RI - Antimalarial Drugs -->
 	<ElementType name="ProjectType" content="textOnly"/>
 	<ElementType name="iNeeded" content="textOnly" dt:type="int"/>
 	<ElementType name="PrereqProject" content="eltOnly">
@@ -618,6 +621,9 @@
 		<!-- MOD - START - Epidemics -->
 		<element type="iGlobalEpidemicModifier" minOccurs="0"/>
 		<!-- MOD - END - Epidemics -->
+		<!-- MOD - START - RI - Antimalarial Drugs -->
+		<element type="bNoMalarialEpidemic" minOccurs="0"/>
+		<!-- MOD - END - RI - Antimalarial Drugs -->
 		<element type="iGlobalHealth" minOccurs="0"/>
 		<element type="EveryoneSpecialUnit"/>
 		<element type="EveryoneSpecialBuilding"/>

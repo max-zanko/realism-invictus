@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<!-- Realism Invictus - colourblind player colours: Protanopia -->
+<!-- Override file: only the player colours whose primary/secondary pair (e.g. city population digits on the -->
+<!-- banner) lose contrast under this colour vision. Primary (borders, civ identity) is kept; only the -->
+<!-- secondary is swapped to the nearest existing colour that stays legible. Loaded after the stock file -->
+<!-- when the matching Colour vision option is selected; never picked up by flexible loading on its own. -->
+<Civ4PlayerColorInfos xmlns="x-schema:CIV4InterfaceSchema.xml">
+	<PlayerColorInfos>
+		<PlayerColorInfo>
+			<Type>PLAYERCOLOR_DARK_PINK</Type>
+			<ColorTypePrimary>COLOR_X_FIREBRICK</ColorTypePrimary>
+			<ColorTypeSecondary>COLOR_PLAYER_LIGHT_GRAY</ColorTypeSecondary>
+			<TextColorType>COLOR_PLAYER_DARK_PINK_TEXT</TextColorType>
+		</PlayerColorInfo>
+		<PlayerColorInfo>
+			<Type>PLAYERCOLOR_MIDDLE_GREEN</Type>
+			<ColorTypePrimary>COLOR_PLAYER_MIDDLE_GREEN</ColorTypePrimary>
+			<ColorTypeSecondary>COLOR_PLAYER_DARK_RED</ColorTypeSecondary>
+			<TextColorType>COLOR_PLAYER_MIDDLE_GREEN_TEXT</TextColorType>
+		</PlayerColorInfo>
+		<PlayerColorInfo>
+			<Type>PLAYERCOLOR_DARK_DARK_GREEN</Type>
+			<ColorTypePrimary>COLOR_PLAYER_DARK_DARK_GREEN</ColorTypePrimary>
+			<ColorTypeSecondary>COLOR_PLAYER_HUNGARY</ColorTypeSecondary>
+			<TextColorType>COLOR_PLAYER_DARK_DARK_GREEN_TEXT</TextColorType>
+		</PlayerColorInfo>
+		<PlayerColorInfo>
+			<Type>PLAYERCOLOR_RED_AND_GOLD</Type>
+			<ColorTypePrimary>COLOR_X_ORANGERED</ColorTypePrimary>
+			<ColorTypeSecondary>COLOR_PLAYER_YELLOW</ColorTypeSecondary>
+			<TextColorType>COLOR_PLAYER_RED_TEXT</TextColorType>
+		</PlayerColorInfo>
+		<PlayerColorInfo>
+			<Type>PLAYERCOLOR_ORANGE_AND_GREEN</Type>
+			<ColorTypePrimary>COLOR_PLAYER_ORANGE</ColorTypePrimary>
+			<ColorTypeSecondary>COLOR_PLAYER_DARK_DARK_GREEN</ColorTypeSecondary>
+			<TextColorType>COLOR_PLAYER_ORANGE_TEXT</TextColorType>
+		</PlayerColorInfo>
+		<PlayerColorInfo>
+			<Type>PLAYERCOLOR_OLIVE_AND_AUBURN</Type>
+			<ColorTypePrimary>COLOR_PLAYER_OLIVE</ColorTypePrimary>
+			<ColorTypeSecondary>COLOR_PLAYER_DARK_RED</ColorTypeSecondary>
+			<TextColorType>COLOR_PLAYER_OLIVE_TEXT</TextColorType>
+		</PlayerColorInfo>
+		<PlayerColorInfo>
+			<Type>PLAYERCOLOR_SALMON_AND_DARK_GREEN</Type>
+			<ColorTypePrimary>COLOR_PLAYER_SALMON</ColorTypePrimary>
+			<ColorTypeSecondary>COLOR_PLAYER_DARK_DARK_GREEN</ColorTypeSecondary>
+			<TextColorType>COLOR_PLAYER_SALMON_TEXT</TextColorType>
+		</PlayerColorInfo>
+		<PlayerColorInfo>
+			<Type>PLAYERCOLOR_POLYNESIA</Type>
+			<ColorTypePrimary>COLOR_PLAYER_SALMON</ColorTypePrimary>
+			<ColorTypeSecondary>COLOR_PLAYER_DARK_DARK_GREEN</ColorTypeSecondary>
+			<TextColorType>COLOR_PLAYER_SALMON_TEXT</TextColorType>
+		</PlayerColorInfo>
+		<PlayerColorInfo>
+			<Type>PLAYERCOLOR_BANTU</Type>
+			<ColorTypePrimary>COLOR_X_MAROON</ColorTypePrimary>
+			<ColorTypeSecondary>COLOR_PLAYER_GRAY</ColorTypeSecondary>
+			<TextColorType>COLOR_PLAYER_GOLDENROD</TextColorType>
+		</PlayerColorInfo>
+	</PlayerColorInfos>
+</Civ4PlayerColorInfos>

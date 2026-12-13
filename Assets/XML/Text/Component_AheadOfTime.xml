@@ -15,7 +15,7 @@
     <Tag>TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_CLAS_AT_100</Tag>
     <English>[ICON_BULLET]+100%% Classical tech
 [ICON_BULLET]+200%% Medieval tech
-[ICON_BULLET]+300%% Renaissance tech
+[ICON_BULLET]+300%% Early Modern tech
 [ICON_BULLET]+400%% Industrial tech
 [ICON_BULLET]+500%% Modern tech
 
@@ -23,7 +23,7 @@ Next change: 2500 BC
 [ICON_BULLET]+50%% Classical tech</English>
     <German>[ICON_BULLET]+100%% Klassische Technologie
 [ICON_BULLET]+200%% Mittelalterliche Technologie
-[ICON_BULLET]+300%% Renaissance-Technologie
+[ICON_BULLET]+300%% Technologie der Fr&#252;hen Neuzeit
 [ICON_BULLET]+400%% Industrietechnologie
 [ICON_BULLET]+500%% Moderne Technologie
 
@@ -34,7 +34,7 @@ N&#228;chste &#196;nderung: 2500 v. Chr
     <Tag>TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_CLAS_AT_50</Tag>
     <English>[ICON_BULLET]+50%% Classical tech
 [ICON_BULLET]+100%% Medieval tech
-[ICON_BULLET]+200%% Renaissance tech
+[ICON_BULLET]+200%% Early Modern tech
 [ICON_BULLET]+300%% Industrial tech
 [ICON_BULLET]+400%% Modern tech
 
@@ -42,7 +42,7 @@ Next change: 1200 BC
 [ICON_BULLET]+0%% Classical tech</English>
     <German>[ICON_BULLET]+50%% Klassische Technologie
 [ICON_BULLET]+100%% Mittelalterliche Technologie
-[ICON_BULLET]+200%% Renaissance-Technologie
+[ICON_BULLET]+200%% Technologie der Fr&#252;hen Neuzeit
 [ICON_BULLET]+300%% Industrietechnologie
 [ICON_BULLET]+400%% Moderne Technologie
 
@@ -53,7 +53,7 @@ N&#228;chste &#196;nderung: 1200 v. Chr
     <Tag>TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_MED_AT_100</Tag>
     <English>[ICON_BULLET]+0%% Classical tech
 [ICON_BULLET]+100%% Medieval tech
-[ICON_BULLET]+200%% Renaissance tech
+[ICON_BULLET]+200%% Early Modern tech
 [ICON_BULLET]+300%% Industrial tech
 [ICON_BULLET]+400%% Modern tech
 
@@ -61,7 +61,7 @@ Next change: 0 AD
 [ICON_BULLET]+50%% Medieval tech</English>
     <German>[ICON_BULLET]+0%% Klassische Technologie
 [ICON_BULLET]+100%% Mittelalterliche Technologie
-[ICON_BULLET]+200%% Renaissance-Technologie
+[ICON_BULLET]+200%% Technologie der Fr&#252;hen Neuzeit
 [ICON_BULLET]+300%% Industrietechnologie
 [ICON_BULLET]+400%% Moderne Technologie
 
@@ -72,7 +72,7 @@ N&#228;chste &#196;nderung: 0 n. Chr
     <Tag>TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_MED_AT_50</Tag>
     <English>[ICON_BULLET]+0%% Classical tech
 [ICON_BULLET]+50%% Medieval tech
-[ICON_BULLET]+100%% Renaissance tech
+[ICON_BULLET]+100%% Early Modern tech
 [ICON_BULLET]+200%% Industrial tech
 [ICON_BULLET]+300%% Modern tech
 
@@ -80,7 +80,7 @@ Next change: 400 AD
 [ICON_BULLET]+0%% Medieval tech</English>
     <German>[ICON_BULLET]+0%% Klassische Technologie
 [ICON_BULLET]+50%% Mittelalterliche Technologie
-[ICON_BULLET]+100%% Renaissance-Technologie
+[ICON_BULLET]+100%% Technologie der Fr&#252;hen Neuzeit
 [ICON_BULLET]+200%% Industrietechnologie
 [ICON_BULLET]+300%% Moderne Technologie
 
@@ -91,45 +91,45 @@ N&#228;chste &#196;nderung: 400 n. Chr
     <Tag>TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_REN_AT_100</Tag>
     <English>[ICON_BULLET]+0%% Classical tech
 [ICON_BULLET]+0%% Medieval tech
-[ICON_BULLET]+100%% Renaissance tech
+[ICON_BULLET]+100%% Early Modern tech
 [ICON_BULLET]+200%% Industrial tech
 [ICON_BULLET]+300%% Modern tech
 
 Next change: 1100 AD
-[ICON_BULLET]+50%% Renaissance tech</English>
+[ICON_BULLET]+50%% Early Modern tech</English>
     <German>[ICON_BULLET]+0%% Klassische Technologie
 [ICON_BULLET]+0%% Mittelalterliche Technologie
-[ICON_BULLET]+100%% Renaissance-Technologie
+[ICON_BULLET]+100%% Technologie der Fr&#252;hen Neuzeit
 [ICON_BULLET]+200%% Industrietechnologie
 [ICON_BULLET]+300%% Moderne Technologie
 
 N&#228;chste &#196;nderung: 1100 n. Chr
-[ICON_BULLET]+50%% Renaissance-Technologie</German>
+[ICON_BULLET]+50%% Technologie der Fr&#252;hen Neuzeit</German>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_REN_AT_50</Tag>
     <English>[ICON_BULLET]+0%% Classical tech
 [ICON_BULLET]+0%% Medieval tech
-[ICON_BULLET]+50%% Renaissance tech
+[ICON_BULLET]+50%% Early Modern tech
 [ICON_BULLET]+100%% Industrial tech
 [ICON_BULLET]+200%% Modern tech
 
 Next change: 1400 AD
-[ICON_BULLET]+0%% Renaissance tech</English>
+[ICON_BULLET]+0%% Early Modern tech</English>
     <German>[ICON_BULLET]+0%% Klassische Technologie
 [ICON_BULLET]+0%% Mittelalterliche Technologie
-[ICON_BULLET]+50%% Renaissance-Technologie
+[ICON_BULLET]+50%% Technologie der Fr&#252;hen Neuzeit
 [ICON_BULLET]+100%% Industrietechnologie
 [ICON_BULLET]+200%% Moderne Technologie
 
 N&#228;chste &#196;nderung: 1400 n. Chr
-[ICON_BULLET]+0%% Renaissance-Technologie</German>
+[ICON_BULLET]+0%% Technologie der Fr&#252;hen Neuzeit</German>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_IND_AT_100</Tag>
     <English>[ICON_BULLET]+0%% Classical tech
 [ICON_BULLET]+0%% Medieval tech
-[ICON_BULLET]+0%% Renaissance tech
+[ICON_BULLET]+0%% Early Modern tech
 [ICON_BULLET]+100%% Industrial tech
 [ICON_BULLET]+200%% Modern tech
 
@@ -137,7 +137,7 @@ Next change: 1600 AD
 [ICON_BULLET]+50%% Industrial tech</English>
     <German>[ICON_BULLET]+0%% Klassische Technologie
 [ICON_BULLET]+0%% Mittelalterliche Technologie
-[ICON_BULLET]+0%% Renaissance-Technologie
+[ICON_BULLET]+0%% Technologie der Fr&#252;hen Neuzeit
 [ICON_BULLET]+100%% Industrietechnologie
 [ICON_BULLET]+200%% Moderne Technologie
 
@@ -148,7 +148,7 @@ N&#228;chste &#196;nderung: 1600 n. Chr
     <Tag>TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_IND_AT_50</Tag>
     <English>[ICON_BULLET]+0%% Classical tech
 [ICON_BULLET]+0%% Medieval tech
-[ICON_BULLET]+0%% Renaissance tech
+[ICON_BULLET]+0%% Early Modern tech
 [ICON_BULLET]+50%% Industrial tech
 [ICON_BULLET]+100%% Modern tech
 
@@ -156,7 +156,7 @@ Next change: 1750 AD
 [ICON_BULLET]+0%% Industrial tech</English>
     <German>[ICON_BULLET]+0%% Klassische Technologie
 [ICON_BULLET]+0%% Mittelalterliche Technologie
-[ICON_BULLET]+0%% Renaissance-Technologie
+[ICON_BULLET]+0%% Technologie der Fr&#252;hen Neuzeit
 [ICON_BULLET]+50%% Industrietechnologie
 [ICON_BULLET]+100%% Moderne Technologie
 
@@ -167,7 +167,7 @@ N&#228;chste &#196;nderung: 1750 n. Chr
     <Tag>TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_MOD_AT_100</Tag>
     <English>[ICON_BULLET]+0%% Classical tech
 [ICON_BULLET]+0%% Medieval tech
-[ICON_BULLET]+0%% Renaissance tech
+[ICON_BULLET]+0%% Early Modern tech
 [ICON_BULLET]+0%% Industrial tech
 [ICON_BULLET]+100%% Modern tech
 
@@ -175,7 +175,7 @@ Next change: 1910 AD
 [ICON_BULLET]+50%% Modern tech</English>
     <German>[ICON_BULLET]+0%% Klassische Technologie
 [ICON_BULLET]+0%% Mittelalterliche Technologie
-[ICON_BULLET]+0%% Renaissance-Technologie
+[ICON_BULLET]+0%% Technologie der Fr&#252;hen Neuzeit
 [ICON_BULLET]+0%% Industrietechnologie
 [ICON_BULLET]+100%% Moderne Technologie
 
@@ -186,7 +186,7 @@ N&#228;chste &#196;nderung: 1910 n. Chr
     <Tag>TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_MOD_AT_50</Tag>
     <English>[ICON_BULLET]+0%% Classical tech
 [ICON_BULLET]+0%% Medieval tech
-[ICON_BULLET]+0%% Renaissance tech
+[ICON_BULLET]+0%% Early Modern tech
 [ICON_BULLET]+0%% Industrial tech
 [ICON_BULLET]+50%% Modern tech
 
@@ -194,7 +194,7 @@ Next change: 1945 AD
 [ICON_BULLET]+0%% Modern tech</English>
     <German>[ICON_BULLET]+0%% Klassische Technologie
 [ICON_BULLET]+0%% Mittelalterliche Technologie
-[ICON_BULLET]+0%% Renaissance-Technologie
+[ICON_BULLET]+0%% Technologie der Fr&#252;hen Neuzeit
 [ICON_BULLET]+0%% Industrietechnologie
 [ICON_BULLET]+50%% Moderne Technologie
 
@@ -233,13 +233,13 @@ N&#228;chste &#196;nderung: 1945 n. Chr
   </TEXT>
    <TEXT>
     <Tag>TXT_CRUS_ERA_AHEAD</Tag>
-    <English>Vast trade networks, spread of major religions and long-distance warfare at the height of post-classical era facilitate the global spread of knowledge, sowing seeds of further change (Renaissance techs ahead of time malus halved)</English>
-    <German>Riesige Handelsnetzwerke, die Verbreitung gro&#223;er Religionen und Fernkriege auf dem H&#246;hepunkt der postklassischen &#196;ra erleichtern die weltweite Verbreitung von Wissen und s&#228;en Samen f&#252;r weitere Ver&#228;nderungen (Renaissance-Techniker vor Malus halbiert)</German>
+    <English>Vast trade networks, spread of major religions and long-distance warfare at the height of post-classical era facilitate the global spread of knowledge, sowing seeds of further change (Early Modern techs ahead of time malus halved)</English>
+    <German>Riesige Handelsnetzwerke, die Verbreitung gro&#223;er Religionen und Fernkriege auf dem H&#246;hepunkt der postklassischen &#196;ra erleichtern die weltweite Verbreitung von Wissen und s&#228;en Samen f&#252;r weitere Ver&#228;nderungen (Malus f&#252;r Technologien der Fr&#252;hen Neuzeit vor ihrer Zeit halbiert)</German>
   </TEXT>
   <TEXT>
     <Tag>TXT_REN_ERA_AHEAD</Tag>
-    <English>As feudal structures gradually deteriorate, cities grow and the world stands on a precipice of new discoveries, the Early Modern era begins (Renaissance techs no longer ahead of time)</English>
-    <German>W&#228;hrend sich die feudalen Strukturen allm&#228;hlich verschlechtern, die St&#228;dte wachsen und die Welt auf einem Abgrund neuer Entdeckungen steht, beginnt die fr&#252;he Neuzeit (Renaissance-Techniker nicht mehr der Zeit voraus)</German>
+    <English>As feudal structures gradually deteriorate, cities grow and the world stands on a precipice of new discoveries, the Early Modern era begins (Early Modern techs no longer ahead of time)</English>
+    <German>W&#228;hrend sich die feudalen Strukturen allm&#228;hlich verschlechtern, die St&#228;dte wachsen und die Welt auf einem Abgrund neuer Entdeckungen steht, beginnt die fr&#252;he Neuzeit (Technologien der Fr&#252;hen Neuzeit nicht mehr der Zeit voraus)</German>
   </TEXT>
   <TEXT>
     <Tag>TXT_NAT_ERA_AHEAD</Tag>

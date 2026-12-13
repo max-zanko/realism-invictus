@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<!-- Realism Invictus - colourblind player colours: Tritanopia -->
+<!-- Override file: only the player colours whose primary/secondary pair (e.g. city population digits on the -->
+<!-- banner) lose contrast under this colour vision. Primary (borders, civ identity) is kept; only the -->
+<!-- secondary is swapped to the nearest existing colour that stays legible. Loaded after the stock file -->
+<!-- when the matching Colour vision option is selected; never picked up by flexible loading on its own. -->
+<Civ4PlayerColorInfos xmlns="x-schema:CIV4InterfaceSchema.xml">
+	<PlayerColorInfos>
+		<PlayerColorInfo>
+			<Type>PLAYERCOLOR_LIGHT_GRAY</Type>
+			<ColorTypePrimary>COLOR_X_OLIVEDRAB</ColorTypePrimary>
+			<ColorTypeSecondary>COLOR_PLAYER_DARK_PURPLE</ColorTypeSecondary>
+			<TextColorType>COLOR_X_OLIVEDRAB</TextColorType>
+		</PlayerColorInfo>
+		<PlayerColorInfo>
+			<Type>PLAYERCOLOR_MIDDLE_PURPLE</Type>
+			<ColorTypePrimary>COLOR_PLAYER_MIDDLE_PURPLE</ColorTypePrimary>
+			<ColorTypeSecondary>COLOR_PLAYER_BRAZIL_2</ColorTypeSecondary>
+			<TextColorType>COLOR_PLAYER_MIDDLE_PURPLE_TEXT</TextColorType>
+		</PlayerColorInfo>
+		<PlayerColorInfo>
+			<Type>PLAYERCOLOR_GREEN_AND_BLACK</Type>
+			<ColorTypePrimary>COLOR_PLAYER_DARK_GREEN</ColorTypePrimary>
+			<ColorTypeSecondary>COLOR_PLAYER_LIGHT_GRAY</ColorTypeSecondary>
+			<TextColorType>COLOR_PLAYER_DARK_GREEN_TEXT</TextColorType>
+		</PlayerColorInfo>
+		<PlayerColorInfo>
+			<Type>PLAYERCOLOR_ALGONQUIN</Type>
+			<ColorTypePrimary>COLOR_PLAYER_ALGONQUIN</ColorTypePrimary>
+			<ColorTypeSecondary>COLOR_PLAYER_DARK_GRAY</ColorTypeSecondary>
+			<TextColorType>COLOR_PLAYER_ALGONQUIN_TEXT</TextColorType>
+		</PlayerColorInfo>
+		<PlayerColorInfo>
+			<Type>PLAYERCOLOR_NUBIA</Type>
+			<ColorTypePrimary>COLOR_PLAYER_NUBIA</ColorTypePrimary>
+			<ColorTypeSecondary>COLOR_WHITE</ColorTypeSecondary>
+			<TextColorType>COLOR_PLAYER_NUBIA_TEXT</TextColorType>
+		</PlayerColorInfo>
+		<PlayerColorInfo>
+			<Type>PLAYERCOLOR_FINLAND</Type>
+			<ColorTypePrimary>COLOR_PLAYER_FINLAND</ColorTypePrimary>
+			<ColorTypeSecondary>COLOR_PLAYER_MIDDLE_BLUE</ColorTypeSecondary>
+			<TextColorType>COLOR_PLAYER_WHITE_TEXT</TextColorType>
+		</PlayerColorInfo>
+		<PlayerColorInfo>
+			<Type>PLAYERCOLOR_PONTUS</Type>
+			<ColorTypePrimary>COLOR_PLAYER_LIGHT_PURPLE_PONTUS</ColorTypePrimary>
+			<ColorTypeSecondary>COLOR_PLAYER_DARK_GREEN</ColorTypeSecondary>
+			<TextColorType>COLOR_PLAYER_LIGHT_PURPLE_PONTUS_TEXT</TextColorType>
+		</PlayerColorInfo>
+		<PlayerColorInfo>
+			<Type>PLAYERCOLOR_HAIDA_INUIT</Type>
+			<ColorTypePrimary>COLOR_PLAYER_TEAL</ColorTypePrimary>
+			<ColorTypeSecondary>COLOR_PLAYER_DARK_BROWN</ColorTypeSecondary>
+			<TextColorType>COLOR_PLAYER_TEAL</TextColorType>
+		</PlayerColorInfo>
+		<PlayerColorInfo>
+			<Type>PLAYERCOLOR_SOUTH_CHINA</Type>
+			<ColorTypePrimary>COLOR_SOUTH_CHINA</ColorTypePrimary>
+			<ColorTypeSecondary>COLOR_PLAYER_DARK_RED</ColorTypeSecondary>
+			<TextColorType>COLOR_SOUTH_CHINA</TextColorType>
+		</PlayerColorInfo>
+	</PlayerColorInfos>
+</Civ4PlayerColorInfos>

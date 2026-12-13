@@ -139,6 +139,7 @@
 			<iSeeThrough>1</iSeeThrough>
 			<iHealthPercent>-40</iHealthPercent>
 			<iEpidemicModifier>20</iEpidemicModifier>
+			<bMalarial>1</bMalarial>
 			<iDefense>50</iDefense>
 			<iAppearance>0</iAppearance>
 			<iDisappearance>0</iDisappearance>
@@ -373,6 +374,7 @@
 			<iSeeThrough>0</iSeeThrough>
 			<iHealthPercent>-50</iHealthPercent>
 			<iEpidemicModifier>30</iEpidemicModifier>
+			<bMalarial>1</bMalarial>
 			<iDefense>-25</iDefense>
 			<iAppearance>1000</iAppearance>
 			<iDisappearance>0</iDisappearance>
@@ -493,6 +495,7 @@
 			<iSeeThrough>0</iSeeThrough>
 			<iHealthPercent>-25</iHealthPercent>
 			<iEpidemicModifier>10</iEpidemicModifier>
+			<bMalarial>1</bMalarial>
 			<iDefense>0</iDefense>
 			<iAppearance>10000</iAppearance>
 			<iDisappearance>0</iDisappearance>
@@ -2040,6 +2043,7 @@
 			<iSeeThrough>0</iSeeThrough>
 			<iHealthPercent>-25</iHealthPercent>
 			<iEpidemicModifier>10</iEpidemicModifier>
+			<bMalarial>1</bMalarial>
 			<iDefense>0</iDefense>
 			<iAppearance>0</iAppearance>
 			<iDisappearance>0</iDisappearance>

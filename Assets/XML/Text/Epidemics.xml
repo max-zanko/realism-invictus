@@ -75,6 +75,11 @@
 		<German>[ICON_BULLET]%s1_change %s2 in allen St&#228;dten</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_PROJECT_NO_MALARIAL_EPIDEMIC</Tag>
+		<English>[ICON_BULLET]No [ICON_UNHEALTHY] or [ICON_EPIDEMIC] from %s1 in All Cities</English>
+		<German>[ICON_BULLET]Kein [ICON_UNHEALTHY] oder [ICON_EPIDEMIC] durch %s1 in allen St&#228;dten</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CITY_EPIDEMIC_MODIFIER</Tag>
 		<English>[ICON_BULLET]%s1_change %s2 in the city</English>
 		<German>[ICON_BULLET]%s1_change %s2 in der Stadt</German>
@@ -83,6 +88,11 @@
 		<Tag>TXT_KEY_FEATURE_EPIDEMIC</Tag>
 		<English>[NEWLINE][ICON_BULLET]%s1_change %s2 in nearby cities</English>
 		<German>[NEWLINE][ICON_BULLET]%s1_change %s2 in der n&#228;chsten Stadt</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FEATURE_EFFECT_NEGATED</Tag>
+		<English>[COLOR_LIGHT_GREY][SPACE](negated by %s1)[COLOR_REVERT]</English>
+		<German>[COLOR_LIGHT_GREY][SPACE](aufgehoben durch %s1)[COLOR_REVERT]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_EPIDEMIC_MODIFIER</Tag>

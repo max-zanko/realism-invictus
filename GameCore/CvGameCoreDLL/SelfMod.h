@@ -10,6 +10,10 @@
 // (0 Small, 1 Normal, 2 Large, 3 Extra Large; Normal if unreadable). Safe at startup.
 int readActiveThemeFontIndex();
 
+// MOD - RI - Colourblind Mode: the Colour Vision option from Realism Render Config.ini
+// (0 Off, 1 Protanopia, 2 Deuteranopia, 3 Tritanopia; Off if unreadable). Safe at startup.
+int readColourVisionMode();
+
 class Civ4BeyondSwordMods
 {
 public:

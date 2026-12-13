@@ -5014,6 +5014,9 @@ public:
 	// Epidemic system by Mexico
 	int getEpidemicModifier() const;			// Exposed to Python
 	// MOD - END - Epidemics
+	// MOD - START - RI - Antimalarial Drugs
+	bool isMalarial() const;
+	// MOD - END - RI - Antimalarial Drugs
 	int getAppearanceProbability() const;			// Exposed to Python
 	int getDisappearanceProbability() const;	// Exposed to Python
 	int getGrowthProbability() const;					// Exposed to Python
@@ -5077,6 +5080,9 @@ protected:
 	// Epidemic system by Mexico
 	int m_iEpidemicModifier;
 	// MOD - END - Epidemics
+	// MOD - START - RI - Antimalarial Drugs
+	bool m_bMalarial;
+	// MOD - END - RI - Antimalarial Drugs
 	int m_iAppearanceProbability;
 	int m_iDisappearanceProbability;
 	int m_iGrowthProbability;
@@ -5996,6 +6002,9 @@ public:
 	bool isSpaceship() const;											// Exposed to Python
 	bool isAllowsNukes() const;											// Exposed to Python
 	bool isGlobalCompletionMessage() const;								// NOT exposed to Python
+	// MOD - START - RI - Antimalarial Drugs
+	bool isNoMalarialEpidemic() const;
+	// MOD - END - RI - Antimalarial Drugs
 	const char* getMovieArtDef() const;						// Exposed to Python
 
 	const TCHAR* getCreateSound() const;					// Exposed to Python
@@ -6035,6 +6044,9 @@ protected:
 	bool m_bSpaceship;
 	bool m_bAllowsNukes;
 	bool m_bGlobalCompletionMessage;
+	// MOD - START - RI - Antimalarial Drugs
+	bool m_bNoMalarialEpidemic;
+	// MOD - END - RI - Antimalarial Drugs
 
 	CvString m_szCreateSound;
 	CvString m_szMovieArtDef;

@@ -4675,6 +4675,26 @@ static int cityBillboardModelPercent(int iFont)
 }
 // MOD - END - RI - City Billboard Size option
 
+// MOD - START - RI - Colourblind Mode
+/*	Colour vision mode from the Graphics tab's Colour Vision option (RIRENDER__ColourVision,
+	index 0 Off / 1 Protanopia / 2 Deuteranopia / 3 Tritanopia, default Off), read straight from
+	Realism Render Config.ini because BUG's option store is not up when the colour XML loads.
+	CvXMLLoadUtility::LoadPreMenuGlobals uses it to pick the override files; applies after a restart. */
+int readColourVisionMode()
+{
+	std::map<CvString, CvString> ini;
+	readBugSettingsIni("Realism Render Config.ini", ini);
+	int iMode = 0;
+	std::map<CvString, CvString>::const_iterator it = ini.find(CvString("Colour Vision"));
+	if (it != ini.end())
+		iMode = atoi(it->second.c_str());
+	if (iMode < 0 || iMode > 3)
+		iMode = 0;
+	smcLog("readColourVisionMode: Colour Vision option %d", iMode);
+	return iMode;
+}
+// MOD - END - RI - Colourblind Mode
+
 // MOD - START - RI - City Billboard font
 /*	Pixel size of theme font ".Size<iSize>_Bold" in the active theme (Civ4Theme_Common_Active.thm: the 3rd GFont
 	argument), or 0 if absent (e.g. the Small preset has no Size1_Bold). Commented-out definitions are skipped.

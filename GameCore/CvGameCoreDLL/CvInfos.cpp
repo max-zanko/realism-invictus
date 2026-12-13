@@ -21964,6 +21964,9 @@ m_iHealthPercent(0),
 // Epidemic system by Mexico
 m_iEpidemicModifier(0),
 // MOD - END - Epidemics
+// MOD - START - RI - Antimalarial Drugs
+m_bMalarial(false),
+// MOD - END - RI - Antimalarial Drugs
 m_iAppearanceProbability(0),
 m_iDisappearanceProbability(0),
 m_iGrowthProbability(0),
@@ -22037,6 +22040,13 @@ int CvFeatureInfo::getEpidemicModifier() const
 	return m_iEpidemicModifier;
 }
 // MOD - END - Epidemics
+
+// MOD - START - RI - Antimalarial Drugs
+bool CvFeatureInfo::isMalarial() const
+{
+	return m_bMalarial;
+}
+// MOD - END - RI - Antimalarial Drugs
 
 int CvFeatureInfo::getAppearanceProbability() const
 {
@@ -22286,6 +22296,9 @@ bool CvFeatureInfo::read(CvXMLLoadUtility* pXML)
 	// Epidemic system by Mexico
 	pXML->GetChildXmlValByName(&m_iEpidemicModifier, "iEpidemicModifier", 0);
 	// MOD - END - Epidemics
+	// MOD - START - RI - Antimalarial Drugs
+	pXML->GetChildXmlValByName(&m_bMalarial, "bMalarial", false);
+	// MOD - END - RI - Antimalarial Drugs
 	pXML->GetChildXmlValByName(&m_iDefenseModifier, "iDefense");
 	pXML->GetChildXmlValByName(&m_iAdvancedStartRemoveCost, "iAdvancedStartRemoveCost");
 	pXML->GetChildXmlValByName(&m_iTurnDamage, "iTurnDamage");
@@ -25062,6 +25075,9 @@ m_iSuccessRate(0),
 m_bSpaceship(false),
 m_bAllowsNukes(false),
 m_bGlobalCompletionMessage(true),
+// MOD - START - RI - Antimalarial Drugs
+m_bNoMalarialEpidemic(false),
+// MOD - END - RI - Antimalarial Drugs
 m_piBonusProductionModifier(NULL),
 m_piVictoryThreshold(NULL),
 m_piVictoryMinThreshold(NULL),
@@ -25177,6 +25193,13 @@ bool CvProjectInfo::isGlobalCompletionMessage() const
 	return m_bGlobalCompletionMessage;
 }
 
+// MOD - START - RI - Antimalarial Drugs
+bool CvProjectInfo::isNoMalarialEpidemic() const
+{
+	return m_bNoMalarialEpidemic;
+}
+// MOD - END - RI - Antimalarial Drugs
+
 const char* CvProjectInfo::getMovieArtDef() const
 {
 	return m_szMovieArtDef;
@@ -25262,6 +25285,9 @@ bool CvProjectInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bSpaceship, "bSpaceship");
 	pXML->GetChildXmlValByName(&m_bAllowsNukes, "bAllowsNukes");
 	pXML->GetChildXmlValByName(&m_bGlobalCompletionMessage, "bGlobalCompletionMessage", true);
+	// MOD - START - RI - Antimalarial Drugs
+	pXML->GetChildXmlValByName(&m_bNoMalarialEpidemic, "bNoMalarialEpidemic", false);
+	// MOD - END - RI - Antimalarial Drugs
 	pXML->GetChildXmlValByName(m_szMovieArtDef, "MovieDefineTag");
 
 	pXML->SetVariableListTagPair(&m_piBonusProductionModifier, "BonusProductionModifiers", sizeof(GC.getBonusInfo((BonusTypes)0)), GC.getNumBonusInfos());

@@ -13,7 +13,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_ARISTOCRACY_STRATEGY</Tag>
-		<English>Allows for specialisation of two non-capital cities (three with Heraldry) via noble families. The families may give economic or military benefits, with the possible options depending on the civilization. Furthermore, enables training of knights and foot knights and drafting of one unit per turn.</English>
+		<English>Allows for specialization of two non-capital cities (three with Heraldry) via noble families. The families may give economic or military benefits, with the possible options depending on the civilization. Furthermore, enables training of knights and foot knights and drafting of one unit per turn.</English>
 		<German>Erm&#246;glicht die Spezialisierung zweier St&#228;dte (au&#223;er der Hauptstadt; drei mit Heraldik) mittels Adelsfamilien. Die Adelsfamilien k&#246;nnen wirtschaftliche oder milit&#228;rische Vorteile bringen, wobei die m&#246;glichen Optionen von der Zivilisation abh&#228;ngen. Au&#223;erdem k&#246;nnen Ritter sowie abgesessene Ritter ausgebildet werden und eine Einheit pro Runde einberufen werden.</German>
 	</TEXT>
 	<TEXT>
@@ -48,7 +48,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_DEMOCRACY_STRATEGY</Tag>
-		<English>A government civic that focuses on maintaining a large empire and economic growth, providing happiness and health to all cities. Greater economic benefits than Monarchy, but war weariness is slightly higher. Later on allows a choice between a federal or a centralist constitution for further specialisation.</English>
+		<English>A government civic that focuses on maintaining a large empire and economic growth, providing happiness and health to all cities. Greater economic benefits than Monarchy, but war weariness is slightly higher. Later on allows a choice between a federal or a centralist constitution for further specialization.</English>
 		<German>Eine Regierungs-Staatsform, die auf die Aufrechterhaltung eines gro&#223;en Reiches und wirtschaftliches Wachstum ausgerichtet ist. Liefert zus&#228;tzliche Zufriedenheit und Gesundheit in allen St&#228;dten. Gr&#246;&#223;ere wirtschaftliche Vorteile als bei Monarchie, aber leicht h&#246;here Kriegsm&#252;digkeit. Sp&#228;ter kann mittels einer zentralen oder f&#246;deralen Verfassung eine weitere Spezialisierung gew&#228;hlt werden.</German>
 	</TEXT>
 	<TEXT>
@@ -58,7 +58,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_FORCED_LABOR_STRATEGY</Tag>
-		<English>These modern slaves boost your production in mines and quarries and increase the improvement construction rate. Labour Camps provide a reduction in war weariness and further increase the production of craftsmen. Population can be sacrificed to rush production instead of using cash and all cities suffer from extra unhealth.</English>
+		<English>These modern slaves boost your production in mines and quarries and increase the improvement construction rate. Labor Camps provide a reduction in war weariness and further increase the production of craftsmen. Population can be sacrificed to rush production instead of using cash and all cities suffer from extra unhealth.</English>
 		<German>Diese modernen Sklaven erh&#246;hen Ihre Produktion in Minen und Steinbr&#252;chen und der Gel&#228;ndeausbau ist beschleunigt. Arbeitslager reduzieren die Kriegsm&#252;digkeit und geben Handwerkern eine weitere Produktionssteigerung. Allerdings muss statt Geld f&#252;r die Produktionsbeschleunigung Bev&#246;lkerung geopfert werden und alle St&#228;dte leiden an erh&#246;hter Krankheit.</German>
 	</TEXT>
 	<TEXT>
@@ -118,7 +118,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PLANNED_ECONOMY_STRATEGY</Tag>
-		<English>Strong focus on production over commerce, with extra hammers from sawmills, watermills and for military units. Craftsmen can gain extra hammers and/or food production from special economic initiatives, which can also make rushing of production much cheaper. The Comintern can be formed to organise the world revolution and modify the effects of this civic for everyone.</English>
+		<English>Strong focus on production over commerce, with extra hammers from sawmills, watermills and for military units. Craftsmen can gain extra hammers and/or food production from special economic initiatives, which can also make rushing of production much cheaper. The Comintern can be formed to organize the world revolution and modify the effects of this civic for everyone.</English>
 		<German>Starker Fokus auf Produktion statt Geld, mit zus&#228;tzlichen H&#228;mmern von S&#228;gewerken, Wasserm&#252;hlen und f&#252;r Milit&#228;reinheiten. Handwerker k&#246;nnen zus&#228;tzliche H&#228;mmer und/oder Nahrungsproduktion mittels spezieller &#246;konomischer Initiativen erhalten, welche ebenfalls die Beschleunigung von Produktion deutlich billiger machen. Die Komintern kann etabliert werden, um die Weltrevolution zu organisieren und die Effekte dieser Staatsform f&#252;r jeden zu modifizieren.</German>
 	</TEXT>
 	<TEXT>
@@ -163,7 +163,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_SOCIAL_JUSTICE_STRATEGY</Tag>
-		<English>Emphasises culture with +100% culture output and unlimited artists, but suffers from high war weariness. Additionally increases commerce from towns.</English>
+		<English>Emphasizes culture with +100% culture output and unlimited artists, but suffers from high war weariness. Additionally increases commerce from towns.</English>
 		<German>Fokus auf Kultur, mit einem +100% bonus auf Kulturpunkte und unbegrenz vielen K&#252;nstlern, aber leidet an hoher Kriegsm&#252;digkeit. Au&#223;erdem geben Gemeinden zus&#228;tzliches Einkommen.</German>
 	</TEXT>
 	<TEXT>

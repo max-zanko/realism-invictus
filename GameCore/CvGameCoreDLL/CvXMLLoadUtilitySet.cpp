@@ -739,6 +739,20 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	LoadGlobalClassInfo(GC.getSeaLevelInfo(), "CIV4SeaLevelInfo", "GameInfo", "Civ4SeaLevelInfo/SeaLevelInfos/SeaLevelInfo", false);
 	// MOD - START - Advanced Yield and Commerce Effects
 	LoadGlobalClassInfo(GC.getColorInfo(), "CIV4ColorVals", "Interface", "Civ4ColorVals/ColorVals/ColorVal", false);
+	// MOD - START - RI - Colourblind Mode
+	/*	Colour Vision option (Graphics tab): after the stock colours, load the matching override file.
+		It holds only the changed entries; SetGlobalClassInfo replaces each stock entry of the same Type.
+		The override files are deliberately not named *_CIV4ColorVals.xml, so flexible loading skips them.
+		The player-colour override is applied after CIV4PlayerColorInfos below. */
+	static char const* const aszColourVisionMode[4] = { NULL, "Protanopia", "Deuteranopia", "Tritanopia" };
+	int const iColourVisionMode = readColourVisionMode();
+	if (iColourVisionMode > 0)
+	{
+		CvString szColourFile = CvString::format("xml\\Interface\\CIV4ColorVals_%s.xml", aszColourVisionMode[iColourVisionMode]);
+		if (LoadCivXml(m_pFXml, szColourFile))
+			SetGlobalClassInfo(GC.getColorInfo(), "Civ4ColorVals/ColorVals/ColorVal", false);
+	}
+	// MOD - END - RI - Colourblind Mode
 	LoadGlobalClassInfo(GC.getYieldInfo(), "CIV4YieldInfos", "Terrain", "Civ4YieldInfos/YieldInfos/YieldInfo", false);
 	LoadGlobalClassInfo(GC.getCommerceInfo(), "CIV4CommerceInfo", "GameInfo", "Civ4CommerceInfo/CommerceInfos/CommerceInfo", false);
 	// MOD - END - Advanced Yield and Commerce Effects
@@ -822,6 +836,15 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	//LoadGlobalClassInfo(GC.getColorInfo(), "CIV4ColorVals", "Interface", "Civ4ColorVals/ColorVals/ColorVal", false);
 	// MOD - END - Advanced Yield and Commerce Effects
 	LoadGlobalClassInfo(GC.getPlayerColorInfo(), "CIV4PlayerColorInfos", "Interface", "Civ4PlayerColorInfos/PlayerColorInfos/PlayerColorInfo", false);
+	// MOD - START - RI - Colourblind Mode
+	// Player colours whose primary/secondary pair loses contrast in this colour vision get a new secondary.
+	if (iColourVisionMode > 0)
+	{
+		CvString szPlayerColourFile = CvString::format("xml\\Interface\\CIV4PlayerColorInfos_%s.xml", aszColourVisionMode[iColourVisionMode]);
+		if (LoadCivXml(m_pFXml, szPlayerColourFile))
+			SetGlobalClassInfo(GC.getPlayerColorInfo(), "Civ4PlayerColorInfos/PlayerColorInfos/PlayerColorInfo", false);
+	}
+	// MOD - END - RI - Colourblind Mode
 	LoadGlobalClassInfo(GC.getEffectInfo(), "CIV4EffectInfos", "Misc", "Civ4EffectInfos/EffectInfos/EffectInfo", false);
 	LoadGlobalClassInfo(GC.getEntityEventInfo(), "CIV4EntityEventInfos", "Units", "Civ4EntityEventInfos/EntityEventInfos/EntityEventInfo", false);
 	LoadGlobalClassInfo(GC.getBuildInfo(), "CIV4BuildInfos", "Units", "Civ4BuildInfos/BuildInfos/BuildInfo", false);

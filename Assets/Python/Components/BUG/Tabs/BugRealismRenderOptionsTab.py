@@ -69,6 +69,22 @@ class BugRealismRenderOptionsTab(BugOptionsTab.BugOptionsTab):
 		screen.attachHSeparator(left, "RIRENDER_SepPaging")
 		self.addCheckbox(screen, left, "RIRENDER__GraphicalPaging")
 
+		# ===== LEFT: colour vision =====
+		# DLL-read from the INI at startup (SelfMod.cpp readColourVisionMode), which picks the
+		# CIV4ColorVals_<Mode>.xml / CIV4PlayerColorInfos_<Mode>.xml overrides, so it takes effect
+		# after a restart. Apply button routed like the others: handleBugExitButtonInput branches
+		# on "RIRENDER_ApplyColour..." and calls handleBugApplyColourVision.
+		screen.attachHSeparator(left, "RIRENDER_SepColour")
+		self.addLabel(screen, left, "RIRENDER_HdrColour", "Colour vision:")
+		ind = self.indentBlock(screen, left, "RIRENDER_Colour")
+		self.addTextDropdown(screen, ind, ind, "RIRENDER__ColourVision")
+		colourRow = "RIRENDER_ApplyColourRow"
+		screen.attachHBox(ind, colourRow)
+		screen.setLayoutFlag(colourRow, "LAYOUT_LEFT")
+		self.addButton(screen, colourRow, "RIRENDER_ApplyColour",
+				"handleBugExitButtonInput", "Apply colour mode",
+				"Saves the selected colour vision mode and closes the Options screen. Restart Beyond the Sword to see the change take effect.")
+
 		# ===== RIGHT: culture borders =====
 		# All border fields stack in ONE shared two-column so their labels and
 		# edits line up. (A paired left|right grid in here would make this column

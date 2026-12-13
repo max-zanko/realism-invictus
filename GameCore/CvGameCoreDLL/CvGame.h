@@ -491,6 +491,8 @@ public:
 	int getUnitClassMaxPlayerInstances(UnitClassTypes eUnitClass) const; // MOD - RI - Religion Rework: the XML limit, + Zeal for bZealScaledInstances
 	int getReligionCanonDevotion(ReligionTypes eReligion) const;
 	int getNewReligionZealBonus(ReligionTypes eReligion) const;
+	int getNewReligionZealFadeTurns() const;
+	int getNewReligionZealTurnsLeft(ReligionTypes eReligion) const;
 	int getReligionGlobalZeal(ReligionTypes eReligion) const;
 	int getReligionGlobalDevotion(ReligionTypes eReligion) const;
 	void doReligionShock(ReligionTypes eReligion, CvCity* pHolyCity);

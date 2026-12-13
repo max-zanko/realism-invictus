@@ -1763,4 +1763,11 @@
 		<iDefineIntVal>5</iDefineIntVal>
 	</Define>
 	<!-- MOD - END - RI - Distant discovery wording -->
+	<!-- MOD - START - RI - Standard Maximum Anarchy Length -->
+	<!-- Longest anarchy a revolution can cause; traits with iMaxAnarchy of 0 or more (Spiritual) lower it further. BtS default is 100. -->
+	<Define>
+		<DefineName>MAX_ANARCHY_TURNS</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - Standard Maximum Anarchy Length -->
 </Civ4Defines>

@@ -92,7 +92,7 @@
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SANTA_ANNA</Tag>
-		<English>Armoured Carrack</English>
+		<English>Armored Carrack</English>
 		<German>
 			<Text>Panzerkaracke</Text>
 			<Gender>Male</Gender>
@@ -110,7 +110,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SANTA_ANNA_JAPAN</Tag>
-		<English>Armoured O-atakebune</English>
+		<English>Armored O-atakebune</English>
 		<German>
 			<Text>Gro&#223;-Atakebune</Text>
 			<Gender>Male</Gender>

@@ -1293,7 +1293,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_PIKEMAN_INDIA</Tag>
-		<English>Heavy Spearman (Armoured)</English>
+		<English>Heavy Spearman (Armored)</English>
 		<German>
 			<Text>Indischer Pikenier</Text>
 			<Gender>Male</Gender>
@@ -2006,7 +2006,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_AXEMAN_EGYPT</Tag>
-		<English>Axeman (Armoured)</English>
+		<English>Axeman (Armored)</English>
 		<German>
 			<Text>Gepanzerter Axtk&#228;mpfer</Text>
 			<Gender>Male</Gender>

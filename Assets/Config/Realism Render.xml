@@ -162,6 +162,23 @@
 				<change module="RIGraphicalPaging" function="onChange"/>
 			</option>
 
+			<!-- ColourVision : int list, INDEX 0..3 (Off|Protanopia|Deuteranopia|Tritanopia). DLL-read at
+				startup straight from this INI (SelfMod.cpp readColourVisionMode; BUG's option store is not up
+				yet), so a change applies after a restart. When not Off, CvXMLLoadUtility::LoadPreMenuGlobals
+				loads Assets/XML/Interface/CIV4ColorVals_<Mode>.xml after the stock colours and
+				CIV4PlayerColorInfos_<Mode>.xml after the stock player colours; each holds only the entries it
+				changes. Labels come from TXT_KEY_BUG_OPT_RIRENDER__COLOURVISION_LIST. -->
+			<list id="ColourVision" key="Colour Vision"
+					type="int" listType="string"
+					values="Off|Protanopia|Deuteranopia|Tritanopia" default="0"
+					label="Colour vision mode"
+					help="Recolours interface colours (good/bad values, progress bars, name colours) and civilization banner colours for better contrast with common types of colour blindness. Takes effect after you restart Beyond the Sword.">
+				<choice id="Off"/>
+				<choice id="Protanopia"/>
+				<choice id="Deuteranopia"/>
+				<choice id="Tritanopia"/>
+			</list>
+
 		</section>
 	</options>
 

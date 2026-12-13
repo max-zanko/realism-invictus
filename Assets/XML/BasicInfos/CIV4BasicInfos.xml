@@ -7,11 +7,6 @@
 <Civ4BasicInfos xmlns="x-schema:CIV4BasicInfoSchema.xml">
 	<ConceptInfos>
 		<ConceptInfo>
-			<Type>CONCEPT_ANIMALS</Type>
-			<Description>TXT_KEY_CONCEPT_ANIMALS</Description>
-			<Civilopedia>TXT_KEY_CONCEPT_ANIMALS_PEDIA</Civilopedia>
-		</ConceptInfo>
-		<ConceptInfo>
 			<Type>CONCEPT_AIR_UNITS</Type>
 			<Description>TXT_KEY_CONCEPT_AIR_UNITS</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_AIR_UNITS_PEDIA</Civilopedia>
@@ -122,11 +117,6 @@
 			<Civilopedia>TXT_KEY_CONCEPT_MAINTENANCE_PEDIA</Civilopedia>
 		</ConceptInfo>
 		<ConceptInfo>
-			<Type>CONCEPT_MAPS</Type>
-			<Description>TXT_KEY_CONCEPT_MAPS</Description>
-			<Civilopedia>TXT_KEY_CONCEPT_MAPS_PEDIA</Civilopedia>
-		</ConceptInfo>
-		<ConceptInfo>
 			<Type>CONCEPT_MOVEMENT</Type>
 			<Description>TXT_KEY_CONCEPT_MOVEMENT</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_MOVEMENT_PEDIA</Civilopedia>
@@ -172,11 +162,6 @@
 			<Civilopedia>TXT_KEY_CONCEPT_REVOLUTION_PEDIA</Civilopedia>
 		</ConceptInfo>
 		<ConceptInfo>
-			<Type>CONCEPT_SPACESHIP</Type>
-			<Description>TXT_KEY_CONCEPT_SPACESHIP</Description>
-			<Civilopedia>TXT_KEY_CONCEPT_SPACESHIP_PEDIA</Civilopedia>
-		</ConceptInfo>
-		<ConceptInfo>
 			<Type>CONCEPT_SPECIALISTS</Type>
 			<Description>TXT_KEY_CONCEPT_SPECIALISTS</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_SPECIALISTS_PEDIA</Civilopedia>
@@ -200,11 +185,6 @@
 			<Type>CONCEPT_TRANSPORT</Type>
 			<Description>TXT_KEY_CONCEPT_TRANSPORT</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_TRANSPORT_PEDIA</Civilopedia>
-		</ConceptInfo>
-		<ConceptInfo>
-			<Type>CONCEPT_TREASURY</Type>
-			<Description>TXT_KEY_CONCEPT_TREASURY</Description>
-			<Civilopedia>TXT_KEY_CONCEPT_TREASURY_PEDIA</Civilopedia>
 		</ConceptInfo>
 		<ConceptInfo>
 			<Type>CONCEPT_UNITS</Type>

@@ -497,7 +497,7 @@ War of Attrition provides unique upgrades to mounted units.</English>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCTRINE_BLITZKRIEG_STRATEGY</Tag>
 		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by [COLOR_UNIT_TEXT]Great Generals[COLOR_REVERT]. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
-Blitzkrieg provides unique upgrades to armoured units.</English>
+Blitzkrieg provides unique upgrades to armored units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -556,7 +556,7 @@ Imperial Glory provides unique upgrades to melee units.</English>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCTRINE_MANOUEVER_STRATEGY</Tag>
 		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by [COLOR_UNIT_TEXT]Great Generals[COLOR_REVERT]. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
-Manoeuvre Warfare provides unique upgrades to gunpowder units.</English>
+Maneuver Warfare provides unique upgrades to gunpowder units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -769,7 +769,7 @@ Trench War provides unique upgrades to gunpowder units.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FEUDAL_TRIPLE_STRATEGY</Tag>
-		<English>Instead of [COLOR_BUILDING_TEXT]Noble Family Fiefs[COLOR_REVERT], Aztecs can designate two non-capital cities as [COLOR_BUILDING_TEXT]Triple Alliance Members[COLOR_REVERT] (the third one is always the capital). They get a variety of bonuses across the board, but don't get to specialise. </English>
+		<English>Instead of [COLOR_BUILDING_TEXT]Noble Family Fiefs[COLOR_REVERT], Aztecs can designate two non-capital cities as [COLOR_BUILDING_TEXT]Triple Alliance Members[COLOR_REVERT] (the third one is always the capital). They get a variety of bonuses across the board, but don't get to specialize. </English>
 		<German>Anstelle von [COLOR_BUILDING_TEXT]Lehen adliger Familien[COLOR_REVERT] k&#246;nnen Azteken zwei St&#228;dte, die keine Hauptst&#228;dte sind, als [COLOR_BUILDING_TEXT]Mitglieder des Dreibunds[COLOR_REVERT] bestimmen (die dritte wird als Hauptstadt angenommen). Sie erhalten verschiedene allgemeine Boni, k&#246;nnen sich aber nicht spezialisieren.</German>
 	</TEXT>	
 	<TEXT>
@@ -1129,7 +1129,7 @@ Trench War provides unique upgrades to gunpowder units.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_MALI_MINT_2_STRATEGY</Tag>
-		<English>Compared to the [COLOR_BUILDING_TEXT]Jeweller[COLOR_REVERT] it replaces, the [COLOR_BUILDING_TEXT]Mint[COLOR_REVERT] provides additional happiness with gold, additional health with salt, and further improves precious mines and salt pits.</English>
+		<English>Compared to the [COLOR_BUILDING_TEXT]Jeweler[COLOR_REVERT] it replaces, the [COLOR_BUILDING_TEXT]Mint[COLOR_REVERT] provides additional happiness with gold, additional health with salt, and further improves precious mines and salt pits.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1419,7 +1419,7 @@ Trench War provides unique upgrades to gunpowder units.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ROCKET_ASSEMBLY_PLANT_STRATEGY</Tag>
-		<English>With Aluminium and Iron, the [COLOR_BUILDING_TEXT]Rocket Assembly Plant[COLOR_REVERT] provides one [COLOR_HIGHLIGHT_TEXT]Rockets[COLOR_REVERT] resource and a small commerce bonus.</English>
+		<English>With Aluminum and Iron, the [COLOR_BUILDING_TEXT]Rocket Assembly Plant[COLOR_REVERT] provides one [COLOR_HIGHLIGHT_TEXT]Rockets[COLOR_REVERT] resource and a small commerce bonus.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1704,7 +1704,7 @@ Trench War provides unique upgrades to gunpowder units.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_TANK_FACTORY_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Armament industry[COLOR_REVERT] grants two free XP to siege and armoured units.</English>
+		<English>The [COLOR_BUILDING_TEXT]Armament industry[COLOR_REVERT] grants two free XP to siege and armored units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1869,7 +1869,7 @@ Trench War provides unique upgrades to gunpowder units.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ZOROASTRIAN_SHRINE_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Adur Burzen-Mihr[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Zoroastrian Shrine[COLOR_REVERT]) produces one gold each turn for every city in the world that practises [COLOR_HIGHLIGHT_TEXT]Zoroastrianism[COLOR_REVERT]. It also spreads [COLOR_HIGHLIGHT_TEXT]Zoroastrianism[COLOR_REVERT] throughout the world and increases its city's chances of generating a [COLOR_UNIT_TEXT]Great Prophet[COLOR_REVERT].</English>
+		<English>The [COLOR_BUILDING_TEXT]Adur Burzen-Mihr[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Zoroastrian Shrine[COLOR_REVERT]) produces one gold each turn for every city in the world that practices [COLOR_HIGHLIGHT_TEXT]Zoroastrianism[COLOR_REVERT]. It also spreads [COLOR_HIGHLIGHT_TEXT]Zoroastrianism[COLOR_REVERT] throughout the world and increases its city's chances of generating a [COLOR_UNIT_TEXT]Great Prophet[COLOR_REVERT].</English>
 		<German>Der [COLOR_BUILDING_TEXT]Adur Burzen-Mihr[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Zorostrianischer Schrein[COLOR_REVERT]) produziert in allen St&#228;dten, die den [COLOR_HIGHLIGHT_TEXT]Zoroastrismus[COLOR_REVERT] praktizieren, 1 Gold/Runde. Au&#223;erdem verbreitet er den [COLOR_HIGHLIGHT_TEXT]Zoroastrismus[COLOR_REVERT] in aller Welt und erh&#246;ht die Chancen einer Stadt, einen [COLOR_UNIT_TEXT]Gro&#223;en Propheten[COLOR_REVERT] hervorzubringen.</German>
 	</TEXT>
 	<TEXT>

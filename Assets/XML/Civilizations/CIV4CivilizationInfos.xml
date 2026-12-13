@@ -8241,6 +8241,11 @@
 					<MinEraType>ERA_ANCIENT</MinEraType>
 					<iWeight>100</iWeight>
 				</DerivativeCiv>
+				<DerivativeCiv>
+					<CivilizationType>CIVILIZATION_BENIN</CivilizationType>
+					<MinEraType>ERA_ANCIENT</MinEraType>
+					<iWeight>100</iWeight>
+				</DerivativeCiv>
 			</DerivativeCivs>
 			<CivilizationSelectionSound>AS3D_ETHIOPIA_SELECT</CivilizationSelectionSound>
 			<CivilizationActionSound>AS3D_ETHIOPIA_ORDER</CivilizationActionSound>
@@ -15329,7 +15334,7 @@
 				<DerivativeCiv>
 					<CivilizationType>CIVILIZATION_NUBIA</CivilizationType>
 					<MinEraType>ERA_ANCIENT</MinEraType>
-					<iWeight>200</iWeight>
+					<iWeight>100</iWeight>
 				</DerivativeCiv>
 				<DerivativeCiv>
 					<CivilizationType>CIVILIZATION_ETHIOPIA</CivilizationType>
@@ -19490,19 +19495,19 @@
 			<BonusStartBiases>
 				<BonusStartBias>
 					<BonusType>BONUS_RICE</BonusType>
-					<iBias>6</iBias>
+					<iBias>8</iBias>
 				</BonusStartBias>
 				<BonusStartBias>
 					<BonusType>BONUS_CORN</BonusType>
-					<iBias>4</iBias>
+					<iBias>2</iBias>
 				</BonusStartBias>
 				<BonusStartBias>
 					<BonusType>BONUS_WHEAT</BonusType>
-					<iBias>4</iBias>
+					<iBias>2</iBias>
 				</BonusStartBias>
 				<BonusStartBias>
 					<BonusType>BONUS_POTATO</BonusType>
-					<iBias>4</iBias>
+					<iBias>2</iBias>
 				</BonusStartBias>
 			</BonusStartBiases>
 			<iStartBiasRiver>1</iStartBiasRiver>

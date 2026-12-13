@@ -86,7 +86,7 @@
 	<!-- BEGIN ABRAHAM_LINCOLN/USA first contact from Actual Quotes-->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_ABRAHAM_LINCOLN_1</Tag>
-		<English>Ah, [CT_NAME]. I am honoured. I've always said, the best way to destroy an enemy is to make him a friend. What do you say -- friends?</English>
+		<English>Ah, [CT_NAME]. I am honored. I've always said, the best way to destroy an enemy is to make him a friend. What do you say -- friends?</English>
 		<German>Seid gegr&#252;&#223;t, [CT_NAME]. Mein Name ist [OUR_NAME]. Es ist mir eine Ehre, Eure Bekanntschaft zu machen.</German>
 	</TEXT>
 	<TEXT>
@@ -131,7 +131,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_DEMAND_TRIBUTE_POWER_EQUAL_ABRAHAM_LINCOLN_1</Tag>
-		<English>He has a right to criticise, who has a heart to help.</English>
+		<English>He has a right to criticize, who has a heart to help.</English>
 		<German>Helfen hei&#223;t br&#252;derlich teilen, [CT_NAME].</German>
 	</TEXT>
 	<TEXT>
@@ -167,7 +167,7 @@
 	<!-- BEGIN AFONSO_HENRIQUES/Portugal first contact adapted from Manifestis Probatum/Wikipedia (http://en.wikipedia.org/wiki/Manifestis_Probatum) -->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_AFONSO_HENRIQUES_1</Tag>
-		<English>I'm [OUR_NAME], Illustrious King of the [OUR_EMPIRE] - Granted and confirmed by apostolic authority of Holy Church to my excellent domain. Full honours of kingdom and the dignity which corresponds to kings to you, [CT_NAME].</English>
+		<English>I'm [OUR_NAME], Illustrious King of the [OUR_EMPIRE] - Granted and confirmed by apostolic authority of Holy Church to my excellent domain. Full honors of kingdom and the dignity which corresponds to kings to you, [CT_NAME].</English>
 		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
 	</TEXT>
 	<!-- END AFONSO_HENRIQUES-->
@@ -308,7 +308,7 @@
 	<!-- BEGIN ASHOKA/Hindi from Actual Quotes-->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_ASHOKA_1</Tag>
-		<English>May peace and happiness be with you always, [CT_NAME]. I am [OUR_NAME]. In [OUR_CIV_SHORT] it is forbidden to decry any sect; the true believer gives honour to whatever in them is worthy of honour.</English>
+		<English>May peace and happiness be with you always, [CT_NAME]. I am [OUR_NAME]. In [OUR_CIV_SHORT] it is forbidden to decry any sect; the true believer gives honor to whatever in them is worthy of honor.</English>
 		<German>M&#246;get Ihr stets mit Frieden und Gl&#252;ck gesegnet sein, [CT_NAME]. Ich bin [OUR_NAME] von [OUR_CIV_SHORT].</German>
 	</TEXT>
 	<TEXT>
@@ -324,7 +324,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_REFUSE_TO_TALK_LEADER_ASHOKA_1</Tag>
-		<English>The greatest progress of righteousness among men comes from the exhortation in favor of non-injury to life and abstention from killing living beings. Come back when you have realised this, [CT_NAME].</English>
+		<English>The greatest progress of righteousness among men comes from the exhortation in favor of non-injury to life and abstention from killing living beings. Come back when you have realized this, [CT_NAME].</English>
 		<German>Wir werden uns Eure L&#252;gen nicht anh&#246;ren, [CT_NAME]! Befreit uns von Eurer Anwesenheit!</German>
 	</TEXT>
 	<TEXT>
@@ -979,7 +979,7 @@
 	</TEXT>	
 	<TEXT>
 		<Tag>AI_DIPLO_NO_PEACE_LEADER_DARIUS_1</Tag>
-		<English>Your grovelling will not save your people from destruction.</English>
+		<English>Your groveling will not save your people from destruction.</English>
 		<German>Kriecht so viel vor mir herum, wie Ihr wollt, [CT_NAME], doch das wird Euer erb&#228;rmliches Volk auch nicht vor der Vernichtung bewahren!</German>
 	</TEXT>
 	<TEXT>
@@ -1107,7 +1107,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_DEMAND_TRIBUTE_POWER_STRONGER_DE_GAULLE_1</Tag>
-		<English>I have heard your views. They do not harmonise with mine. The decision is taken unanimously. Give.</English>
+		<English>I have heard your views. They do not harmonize with mine. The decision is taken unanimously. Give.</English>
 		<German>Es geb&#252;hrt der Ehre des Volkes von [OUR_CIV_SHORT], dass Ihr uns dies hier &#252;berlasst. Andernfalls werden wir Euch vernichten m&#252;ssen!</German>
 	</TEXT>
 	<!-- END DE GAULLE-->
@@ -1235,7 +1235,7 @@
 	</TEXT>	
 	<TEXT>
 		<Tag>AI_DIPLO_DEMAND_TRIBUTE_POWER_STRONGER_ELIZABETH_1</Tag>
-		<English>My mind was never to invade my neighbours, [CT_NAME]. But should you deny [OUR_CIV_SHORT] this, no [CT_CIV_ADJ] should feel certain he will live to see the morrow.</English>
+		<English>My mind was never to invade my neighbors, [CT_NAME]. But should you deny [OUR_CIV_SHORT] this, no [CT_CIV_ADJ] should feel certain he will live to see the morrow.</English>
 		<German>Seid nicht dumm und entrichtet einen Tribut an uns! Solltet Ihr Euch weigern, werden wir Euch wohl vernichten m&#252;ssen!</German>
 	</TEXT>
 	<!-- END ELIZABETH-->
@@ -1329,7 +1329,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_FRANKLIN_ROOSEVELT_2</Tag>
-		<English>I am [OUR_NAME] of the [OUR_EMPIRE]. I hope this will be the first meeting of many, [CT_NAME]. If civilisation is to survive, we must cultivate the science of human relationships -- the ability of all peoples, of all kinds, to live together in the same world at peace.</English>
+		<English>I am [OUR_NAME] of the [OUR_EMPIRE]. I hope this will be the first meeting of many, [CT_NAME]. If civilization is to survive, we must cultivate the science of human relationships -- the ability of all peoples, of all kinds, to live together in the same world at peace.</English>
 		<German>Seid gegr&#252;&#223;t! Ich bin [OUR_NAME], Staatsoberhaupt des [OUR_EMPIRE:3]es. Ich hoffe, unsere gro&#223;artigen V&#246;lker werden in Frieden zusammenleben.</German>
 	</TEXT>
 	<TEXT>
@@ -1354,12 +1354,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_GREETINGS_ATT_FUR_LEADER_FRANKLIN_ROOSEVELT_1</Tag>
-		<English>If civilisation is to survive, we must cultivate the science of human relationships -- the ability of all peoples, of all kinds, to live together, in the same world at peace. What do you want from me, [CT_NAME]?</English>
+		<English>If civilization is to survive, we must cultivate the science of human relationships -- the ability of all peoples, of all kinds, to live together, in the same world at peace. What do you want from me, [CT_NAME]?</English>
 		<German>Ihr wollt Euch unbedingt noch mehr &#196;rger einhandeln, oder? Also sch&#246;n, dann sprecht!</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>AI_DIPLO_DEMAND_TRIBUTE_POWER_WEAKER_FRANKLIN_ROOSEVELT_1</Tag>
-		<English>Confidence thrives on honesty, on honour, on the sacredness of obligations, on faithful protection and on unselfish performance, [CT_NAME]. You really should consider giving us this.</English>
+		<English>Confidence thrives on honesty, on honor, on the sacredness of obligations, on faithful protection and on unselfish performance, [CT_NAME]. You really should consider giving us this.</English>
 		<German>Das Einzige, was Ihr zu bef&#252;rchten habt, sind die schrecklichen Folgen, die Euch erwarten, wenn Ihr mir verweigert, was ich verlange!</German>
 	</TEXT>	
 	<TEXT>
@@ -1444,7 +1444,7 @@
 	<!-- BEGIN GANDHI/Hindi from ActualQuotes-->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_GANDHI_1</Tag>
-		<English>Welcome to my humble home, [CT_NAME]. [OUR_CIV_SHORT] desires peace with all of her neighbours. Remember: the only alternative to coexistence is codestruction.</English>
+		<English>Welcome to my humble home, [CT_NAME]. [OUR_CIV_SHORT] desires peace with all of her neighbors. Remember: the only alternative to coexistence is codestruction.</English>
 		<German>Willkommen in meinem bescheidenen Heim, [CT_NAME]. [OUR_CIV_SHORT] m&#246;chte mit seinen Nachbarn in Frieden leben - sogar mit wirklich l&#228;stigen V&#246;lkern wie dem Euren.</German>
 	</TEXT>
 	<TEXT>
@@ -1554,7 +1554,7 @@
 	<!-- BEGIN GUIDO MONTEFELTRO http://it.wikipedia.org/wiki/Guido_da_Montefeltro (Inferno - Dante Alighieri)-->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_GENOA_CITY_COUNCIL_1</Tag>
-		<English>Li accorgimenti e le coperte vie, io seppi tutte, e s&#236; menai lor arte, ch'al fine de la terra il suono uscie. (The machinations and the covert ways. I knew them all, and practised so their craft, That to the ends of earth the sound went forth). What is your craft, [CT_NAME]?</English>
+		<English>Li accorgimenti e le coperte vie, io seppi tutte, e s&#236; menai lor arte, ch'al fine de la terra il suono uscie. (The machinations and the covert ways. I knew them all, and practiced so their craft, That to the ends of earth the sound went forth). What is your craft, [CT_NAME]?</English>
 		<German>M&#246;ge der Himmel Euch segnen, [CT_NAME]! Ich, [OUR_NAME], Staatsoberhaupt des &#252;berragenden [OUR_CIV_ADJ:2] Volkes, hei&#223;e Euch in unserem prachtvollen Reich willkommen.</German>
 	</TEXT>
 	<!-- END GUIDO MONTEFELTRO-->
@@ -1715,7 +1715,7 @@
 	</TEXT>	
 	<TEXT>
 		<Tag>AI_DIPLO_GREETINGS_ATT_FR_LEADER_HATSHEPSUT_1</Tag>
-		<English>Greetings to you, [CT_NAME]. To look upon me is to behold greater beauty than anything; my splendour and my form are divine; I am a maiden, beautiful and blooming. You are very welcome in my palace.</English>
+		<English>Greetings to you, [CT_NAME]. To look upon me is to behold greater beauty than anything; my splendor and my form are divine; I am a maiden, beautiful and blooming. You are very welcome in my palace.</English>
 		<German>Abermals willkommen, [CT_NAME]. Ihr m&#252;sst Euch doch sehr geehrt f&#252;hlen, mich wiedersehen zu d&#252;rfen, oder?</German>
 	</TEXT>	
 	<TEXT>
@@ -2018,7 +2018,7 @@
 	<!-- BEGIN JULIUS CAESAR/Rome from ActualQuotes-->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_JULIUS_CAESAR_1</Tag>
-		<English>Senatus populusque Romani saluto vos, [CT_NAME]. I am [OUR_NAME]. I love the name of honour more than I fear death.</English>
+		<English>Senatus populusque Romani saluto vos, [CT_NAME]. I am [OUR_NAME]. I love the name of honor more than I fear death.</English>
 		<German>Willkommen in [OUR_CIV_SHORT], [CT_NAME]. M&#246;chtet Ihr etwas Salat? Er ist gut, ich habe ihn selbst zubereitet.</German>
 	</TEXT>
 	<TEXT>
@@ -2235,7 +2235,7 @@
 	<!-- BEGIN KUCHUM/Siberian Khanate first contact from (http://www.islamicity.com/forum/forum_posts.asp?TID=331) -->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_KUCHUM_1</Tag>
-		<English>Time is the hunter, we are its prey, As we pass each hour of everyday, we are not aware, until it's too late, What we take for granted, will seal our fate. Time gives no favour, hears no cry, Of the honest truth or the blatant lie, For in the end, what games we play, Time will have the final say. What time we have, is ours to keep, A gift on loan, while awake or asleep, To spend as we wish, our distance run, When our time is up, our time has come.</English>
+		<English>Time is the hunter, we are its prey, As we pass each hour of everyday, we are not aware, until it's too late, What we take for granted, will seal our fate. Time gives no favor, hears no cry, Of the honest truth or the blatant lie, For in the end, what games we play, Time will have the final say. What time we have, is ours to keep, A gift on loan, while awake or asleep, To spend as we wish, our distance run, When our time is up, our time has come.</English>
 		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
 	</TEXT>
 	<!-- END KUCHUM-->	
@@ -2331,7 +2331,7 @@
 	<!-- BEGIN MALIK SHAH/Seljuk Caliphate first contact from (http://en.wikipedia.org/wiki/Malik-Shah_I) -->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_MALIK_SHAH_1</Tag>
-		<English>May the blessings of Heaven be upon you, [CT_NAME]. For my part I implored the Lord of Hosts that he would take from me my life and crown, if my brother be more worthy than myself to reign over the Moslems. The favourable judgment of heaven brought me the sacred title of Commander of the Faithful.</English>
+		<English>May the blessings of Heaven be upon you, [CT_NAME]. For my part I implored the Lord of Hosts that he would take from me my life and crown, if my brother be more worthy than myself to reign over the Moslems. The favorable judgment of heaven brought me the sacred title of Commander of the Faithful.</English>
 		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
 	</TEXT>
 	<!-- END MALIK SHAH-->
@@ -2529,7 +2529,7 @@
 	<!-- BEGIN MONTEZUMA from Actual Quotes-->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_MONTEZUMA_1</Tag>
-		<English>[CT_NAME]. I know you have been told much evil of me; believe only what you see with your eyes, for those who speak ill of me are my enemies, and some were my vassals and have rebelled against me at your coming and said those things to gain favour with you. Please, let us have peace!</English>
+		<English>[CT_NAME]. I know you have been told much evil of me; believe only what you see with your eyes, for those who speak ill of me are my enemies, and some were my vassals and have rebelled against me at your coming and said those things to gain favor with you. Please, let us have peace!</English>
 		<German>Ich freue mich, Euch kennen zu lernen, [CT_NAME]! Lasst uns zur Feier dieses denkw&#252;rdigen Augenblicks je f&#252;nfzigtausend Sklaven opfern!</German>
 	</TEXT>	
 	<TEXT>
@@ -2787,7 +2787,7 @@
 	<!-- BEGIN LEADER PARAMESWARA adapted from http://en.wikipedia.org/wiki/Parameswara_%28sultan%29-->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_PARAMESWARA_1</Tag>
-		<English>I king Parameswara, travelled countless distance across the ocean to the capital, confidently and without anxiety, as your loyalty and sincerity assured you of the protection of the spirits. I have been glad to meet with you, and feel that you should stay. However, your people are longing for you and it is appropriate that you return to soothe them.</English>
+		<English>I king Parameswara, traveled countless distance across the ocean to the capital, confidently and without anxiety, as your loyalty and sincerity assured you of the protection of the spirits. I have been glad to meet with you, and feel that you should stay. However, your people are longing for you and it is appropriate that you return to soothe them.</English>
 		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
 	</TEXT>
 	<!-- END PARAMESWARA-->		
@@ -2838,7 +2838,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_GREETINGS_ATT_FUR_LEADER_PERICLES_2</Tag>
-		<English>Time is the wisest counsellor of all, and it will show me how to destroy you. Until then: what do you want?</English>
+		<English>Time is the wisest counselor of all, and it will show me how to destroy you. Until then: what do you want?</English>
 		<German>Nun? Raus damit!</German>
 	</TEXT>
 	<TEXT>
@@ -2943,7 +2943,7 @@
 	<!-- BEGIN QIN/China from ActualQuotes-->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_QIN_SHI_HUANG_1</Tag>
-		<English>Greetings, honourable [CT_NAME]. I am Emperor, my descendants will be numerous. From the second generation to the ten thousandth, my line will not end.</English>
+		<English>Greetings, honorable [CT_NAME]. I am Emperor, my descendants will be numerous. From the second generation to the ten thousandth, my line will not end.</English>
 		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
 	</TEXT>
 	<TEXT>
@@ -2968,7 +2968,7 @@
 	</TEXT>	
 	<TEXT>
 		<Tag>AI_DIPLO_DEMAND_TRIBUTE_POWER_WEAKER_QIN_SHI_HUANG_1</Tag>
-		<English>Greetings, [CT_NAME]. Would that your people continue to know peace, so they may lay aside their weapons and armour, and prosper.</English>
+		<English>Greetings, [CT_NAME]. Would that your people continue to know peace, so they may lay aside their weapons and armor, and prosper.</English>
 		<German>Ihr habt da eine nette kleine Zivilisation, [CT_NAME]. Es w&#228;re doch ein Jammer, wenn ihr irgendein Unheil zuteil werden w&#252;rde ... Wir verstehen uns?</German>
 	</TEXT>	
 	<TEXT>
@@ -3094,7 +3094,7 @@
 	<!-- BEGIN SALADIN/Arabia from ActualQuotes-->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_SALADIN_1</Tag>
-		<English>Greetings, [CT_NAME]! It is an honour to meet you. May your merchants supply us with all the weaponry we need to bring about your downfall. Inshallah.</English>
+		<English>Greetings, [CT_NAME]! It is an honor to meet you. May your merchants supply us with all the weaponry we need to bring about your downfall. Inshallah.</English>
 		<German>Seid gegr&#252;&#223;t, [CT_NAME]! Es ist mir eine Ehre, Eure Bekanntschaft zu machen! M&#246;gen die G&#246;tter Euch mit einem Reich segnen, das dem Ruhm und der Pracht des meinen nacheifert!</German>
 	</TEXT>	
 	<TEXT>
@@ -3114,7 +3114,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_GREETINGS_ATT_FUR_LEADER_SALADIN_1</Tag>
-		<English>I will deal with you according to our treaty, so that you may not accuse the believers of breaking the covenant. Instead, you will talk of the favours that I have bestowed upon you.</English>
+		<English>I will deal with you according to our treaty, so that you may not accuse the believers of breaking the covenant. Instead, you will talk of the favors that I have bestowed upon you.</English>
 		<German>Was f&#252;r eine &#220;berraschung! Niemand hat mir gesagt, dass schon wieder eine Heuschreckenplage bevorsteht!</German>
 	</TEXT>
 	<TEXT>
@@ -3575,7 +3575,7 @@
 	</TEXT>	
 	<TEXT>
 		<Tag>AI_DIPLO_REFUSE_TO_TALK_LEADER_TOKUGAWA_1</Tag>
-		<English>Forbearance is the root of quietness and assurance forever -- your behaviour, on the other hand, shall soon lead to your complete annihilation!</English>
+		<English>Forbearance is the root of quietness and assurance forever -- your behavior, on the other hand, shall soon lead to your complete annihilation!</English>
 		<German>Ich habe keine Zeit, Freundlichkeiten mit Euch auszutauschen, [CT_NAME]! Ich bin zu besch&#228;ftigt, Euren Untergang zu planen!</German>
 	</TEXT>	
 	<TEXT>
@@ -3704,7 +3704,7 @@
 	<!-- BEGIN VLADIMIR II MONOMAKH/Russian Principalities first contact from (http://www.shsu.edu/~his_ncp/Monomakh.html) -->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_VLADIMIR_II_MONOMAKH_1</Tag>
-		<English>Listen to me, and if you will not accept all, heed at least half, [CT_NAME]. Honour the elders as your father, and the younger ones as your brothers. Be not slack in your houses, but watch everything: Do not rely upon your thane, nor your servant.</English>
+		<English>Listen to me, and if you will not accept all, heed at least half, [CT_NAME]. Honor the elders as your father, and the younger ones as your brothers. Be not slack in your houses, but watch everything: Do not rely upon your thane, nor your servant.</English>
 		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
 	</TEXT>
 	<!-- END VLADIMIR II MONOMAKH-->
@@ -3718,7 +3718,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_WASHINGTON_2</Tag>
-		<English>Welcome, [CT_NAME]. I am [OUR_NAME], the leader of [OUR_CIV_SHORT]. I have no other view than to promote the public good, and am unambitious of honours not founded in the approbation of my country.</English>
+		<English>Welcome, [CT_NAME]. I am [OUR_NAME], the leader of [OUR_CIV_SHORT]. I have no other view than to promote the public good, and am unambitious of honors not founded in the approbation of my country.</English>
 		<German>Willkommen, [CT_NAME]! Ich kann es nicht leugnen: Ich bin mehr als erfreut, Euch kennen zu lernen!</German>
 	</TEXT>
 	<TEXT>
@@ -3774,7 +3774,7 @@
 	<!--BEGIN WILLEM from Actual Quotes-->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_WILLEM_VAN_ORANJE_1</Tag>
-		<English>I am honoured to meet you, [CT_NAME]. I am [OUR_NAME], though some call me 'the Silent'. I am not silent, I merely watch my tongue. I hope our nations will have peace.</English>
+		<English>I am honored to meet you, [CT_NAME]. I am [OUR_NAME], though some call me 'the Silent'. I am not silent, I merely watch my tongue. I hope our nations will have peace.</English>
 		<German>Es ist mir eine Ehre, [CT_NAME]. Ich hoffe, es wird Friede und Freundschaft zwischen unseren V&#246;lkern herrschen.</German>
 	</TEXT>
 	<TEXT>
@@ -3823,7 +3823,7 @@
 	<!-- BEGIN ZARA from Actual Quotes-->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_ZARA_YAQOB_1</Tag>
-		<English>Greetings, traveller. These are the lands of [OUR_CIV_SHORT]. In the future, when you appear before me, say: "I prostrate myself before God, who gave me as King, [OUR_NAME]."</English>
+		<English>Greetings, traveler. These are the lands of [OUR_CIV_SHORT]. In the future, when you appear before me, say: "I prostrate myself before God, who gave me as King, [OUR_NAME]."</English>
 		<German>Seid gegr&#252;&#223;t, [CT_NAME]. Ich bin [OUR_NAME], Staatsoberhaupt des gottesf&#252;rchtigen [OUR_CIV_ADJ:2] Volkes! M&#246;ge die Freundschaft zwischen unseren gro&#223;artigen Nationen andauern, bis wir Euch haushoch &#252;berlegen sind! </German>
 	</TEXT>
 	<TEXT>
@@ -3853,7 +3853,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_DEMAND_TRIBUTE_POWER_EQUAL_ZARA_YAQOB_1</Tag>
-		<English>Know you not these words of the prophet: "The King is not succoured by his numerous army, nor the hero by his personal valiance. I have put my confidence in the Lord. He will come to my aid in His mercy." If the [CT_CIV_ADJ] people show mercy toward [OUR_CIV_SHORT], the Lord will in time aid them in return.</English>
+		<English>Know you not these words of the prophet: "The King is not succored by his numerous army, nor the hero by his personal valiance. I have put my confidence in the Lord. He will come to my aid in His mercy." If the [CT_CIV_ADJ] people show mercy toward [OUR_CIV_SHORT], the Lord will in time aid them in return.</English>
 		<German>Die G&#246;tter verlangen, dass Ihr uns Tribut zollt, [CT_NAME]. Und wenn Ihr nicht vom Blitz erschlagen werden wollt, solltet Ihr ihnen Folge leisten!</German>
 	</TEXT>
 	<TEXT>
@@ -3979,7 +3979,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_PEACE_18</Tag>
-		<English>Peace with honour, [CT_NAME]: that's what it's all about.</English>
+		<English>Peace with honor, [CT_NAME]: that's what it's all about.</English>
 		<German>Friede und Ehre, [CT_NAME], das ist alles, was z&#228;hlt.</German>
 	</TEXT>
 	<TEXT>
@@ -4154,7 +4154,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_GREETINGS_ATT_FUR_11</Tag>
-		<English>Are you still around? I thought somebody wiped out your puny civilisation years ago.</English>
+		<English>Are you still around? I thought somebody wiped out your puny civilization years ago.</English>
 		<German>Ihr weilt noch unter den Lebenden? Oh, ich dachte eigentlich, Eure armselige Zivilisation w&#228;re schon vor Jahren ausgel&#246;scht worden!</German>
 	</TEXT>
 	<TEXT>
@@ -4819,7 +4819,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_FUR_OFFER_DEAL_5</Tag>
-		<English>[OUR_CIV_SHORT] offers your nasty civilisation the following deal.</English>
+		<English>[OUR_CIV_SHORT] offers your nasty civilization the following deal.</English>
 		<German>[OUR_CIV_SHORT] bietet Eurer j&#228;mmerlichen kleinen Zivilisation folgenden Handel an.</German>
 	</TEXT>
 	<TEXT>
@@ -4979,7 +4979,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_THANKS_19</Tag>
-		<English>I will erect a statue in your likeness in honour of our friendship.</English>
+		<English>I will erect a statue in your likeness in honor of our friendship.</English>
 		<German>Ich werde Eurer Freundschaft zu Ehren f&#252;nfzig Krieger opfern!</German>
 	</TEXT>
 	<TEXT>
@@ -5299,7 +5299,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_ACCEPT_DEMAND_5</Tag>
-		<English>Sure: kick a civilisation when it's down. I accept your terms.</English>
+		<English>Sure: kick a civilization when it's down. I accept your terms.</English>
 		<German>Sicher, tretet ruhig noch nach, wenn der andere am Boden liegt! Ich akzeptiere Eure Bedingungen!</German>
 	</TEXT>
 	<TEXT>
@@ -5589,7 +5589,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_DEMAND_TRIBUTE_POWER_EQUAL_1</Tag>
-		<English>The honour of [OUR_CIV_SHORT] requires that we ask you to give us a small donation.</English>
+		<English>The honor of [OUR_CIV_SHORT] requires that we ask you to give us a small donation.</English>
 		<German>Es geh&#246;rt sich einfach, [OUR_CIV_SHORT] zum Zeichen der Ehrerbietung eine kleine Spende zukommen zu lassen!</German>
 	</TEXT>
 	<TEXT>
@@ -5644,7 +5644,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_DEMAND_TRIBUTE_POWER_STRONGER_5</Tag>
-		<English>The superior [OUR_CIV_ADJ] civilisation is worthy of tribute. Dispense goods to us, and we'll refrain from sending our [OUR_BEST_UNIT]s to crush you.</English>
+		<English>The superior [OUR_CIV_ADJ] civilization is worthy of tribute. Dispense goods to us, and we'll refrain from sending our [OUR_BEST_UNIT]s to crush you.</English>
 		<German>Die &#252;berlegene [OUR_CIV_ADJ:3] Zivilisation muss mit einem Tribut belohnt werden! Wenn auch Ihr das einseht, werden wir davon absehen, unsere beste Angriffseinheit [OUR_BEST_UNIT] zu Eurer Vernichtung auszusenden!</German>
 	</TEXT>
 	<TEXT>
@@ -5654,7 +5654,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_DEMAND_TRIBUTE_POWER_STRONGER_7</Tag>
-		<English>I wonder if you would consider giving us a small gift, [CT_NAME], in honour of the timeless friendship between Mighty [OUR_CIV_SHORT] and your weak and defenseless people?</English>
+		<English>I wonder if you would consider giving us a small gift, [CT_NAME], in honor of the timeless friendship between Mighty [OUR_CIV_SHORT] and your weak and defenseless people?</English>
 		<German>Ich frage mich, ob Ihr wohl bereit w&#228;rt, uns ein kleines Geschenk zu machen, [CT_NAME]? In Anerkennung der freundschaftlichen Beziehungen zwischen dem m&#228;chtigen Volk von [OUR_CIV_SHORT] und Eurer schwachen, wehrlosen Zivilisation?</German>
 	</TEXT>
 	<TEXT>
@@ -5754,7 +5754,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_RELIGION_PRESSURE_WEAKER_1</Tag>
-		<English>The bonds between our civilisations would be greatly strengthened if you converted to [OUR_STATE_RELIGION].</English>
+		<English>The bonds between our civilizations would be greatly strengthened if you converted to [OUR_STATE_RELIGION].</English>
 		<German>Unsere V&#246;lker w&#252;rden sich noch mehr ann&#228;hern, wenn Ihr unsere Religion [OUR_STATE_RELIGION] annehmen w&#252;rdet.</German>
 	</TEXT>
 	<TEXT>
@@ -5849,17 +5849,17 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_CIVIC_PRESSURE_2</Tag>
-		<English>All the great civilisations of the world are adopting %s1, [CT_NAME]. How about you?</English>
+		<English>All the great civilizations of the world are adopting %s1, [CT_NAME]. How about you?</English>
 		<German>Alle Zivilisationen, die etwas auf sich halten, nehmen die Staatsform %s1 an, [CT_NAME]. Und wie steht es mit Euch?</German>
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_CIVIC_PRESSURE_3</Tag>
-		<English>Have you considered adopting %s1? It will bring our two civilisations even closer together.</English>
+		<English>Have you considered adopting %s1? It will bring our two civilizations even closer together.</English>
 		<German>Habt Ihr schon daran gedacht, die Staatsform %s1 anzunehmen? Das w&#252;rde unsere V&#246;lker enger zusammenschwei&#223;en.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_CIVIC_PRESSURE_4</Tag>
-		<English>I urge you to adopt %s1, [CT_NAME]. Your civilisation will be the better for it.</English>
+		<English>I urge you to adopt %s1, [CT_NAME]. Your civilization will be the better for it.</English>
 		<German>Ich bitte Euch eindringlich, die Staatsform %s1 anzunehmen, [CT_NAME]. Eure Zivilisation w&#252;rde ohne Zweifel davon profitieren.</German>
 	</TEXT>
 	<TEXT>
@@ -5924,7 +5924,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_JOIN_WAR_5</Tag>
-		<English>The treacherous %s1 must be punished for their offences against civilisation, [CT_NAME]! I assume we can count on your assistance?</English>
+		<English>The treacherous %s1 must be punished for their offenses against civilization, [CT_NAME]! I assume we can count on your assistance?</English>
 		<German>Das hinterh&#228;ltige %s1:3 Volk verdient es, f&#252;r seine Feinseligkeiten gegen andere Zivilisationen bestraft zu werden, [CT_NAME]! K&#246;nnen wir mit Eurer Unterst&#252;tzung rechnen?</German>
 	</TEXT>
 	<TEXT>
