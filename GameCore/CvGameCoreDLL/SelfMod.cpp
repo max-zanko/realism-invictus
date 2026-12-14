@@ -3608,9 +3608,42 @@ int readActiveThemeFontIndex()
 	return iBest;
 }
 
-/*	One-time front-end apply of the setup-screen size (called from the XML post-load
-	pass, before the main menu). Per-font width/height; identity at Small/Normal (stock
-	850x569), grown for Large/XL. Simple named arrays -- tune the two rows here. */
+// MOD - START - RI - UI scaling: setup-screen width follows resolution
+static BOOL CALLBACK findMainWindowProc(HWND hWnd, LPARAM lParam); // defined with WASD scroll
+
+/*	The screen size as the front end sees it. CvGame's screen dims come from
+	CvMainInterface.py, i.e. only once a game is up -- too late for the setup screens --
+	so read the game window's client area directly, falling back to the primary monitor
+	if the window isn't there yet (or only the splash is). False if neither is known. */
+static bool getFrontEndScreenSize(int& iWidth, int& iHeight)
+{
+	HWND hWnd = NULL;
+	EnumWindows(findMainWindowProc, (LPARAM)&hWnd);
+	RECT rc;
+	/*	At XML post-load the only visible window may be the 480x280 loading splash
+		(seen in SelfMod.log), so a client area below 1024x768 is not trusted. */
+	if (hWnd != NULL && GetClientRect(hWnd, &rc) && rc.right >= 1024 && rc.bottom >= 768)
+	{
+		iWidth = rc.right;
+		iHeight = rc.bottom;
+		return true;
+	}
+	iWidth = GetSystemMetrics(SM_CXSCREEN);
+	iHeight = GetSystemMetrics(SM_CYSCREEN);
+	return (iWidth > 0 && iHeight > 0);
+}
+/*	World-picker (globe) size numerators, /256, read live by the WorldPickerSizePatch cave:
+	X scales the width argument, Y the height. 256 = identity. Set by patchSetupScreenSize,
+	which is the one place that knows the final setup-window size. */
+static INT32 g_iWorldPickerNumX = 256;
+static INT32 g_iWorldPickerNumY = 256;
+// MOD - END - RI - UI scaling: setup-screen width follows resolution
+
+/*	Front-end apply of the setup-screen size (called from the XML post-load pass, before
+	the main menu, and again from CvGame::setScreenDimensions). Per-font width/height;
+	identity at Small/Normal (stock 850x569), grown for Large/XL. Both axes additionally
+	grow with the screen (the width as the diplo screen does). Also sizes the globe to
+	match. Simple named arrays -- tune the rows here. Idempotent. */
 void Civ4BeyondSwordMods::patchSetupScreenSize()
 {
 	// MOD - RI - kill switch: skip all runtime memory patches
@@ -3618,10 +3651,62 @@ void Civ4BeyondSwordMods::patchSetupScreenSize()
 		return;
 	static int const aSetupW[4] = { 850, 850, 1005, 1150 }; // Small, Normal, Large, XL
 	static int const aSetupH[4] = { 569, 569, 685, 800 };
+	static int const aSetupRowPx[4] = { 24, 31, 38, 45 }; // list row pitch: Small, Normal, Large, XL // MOD - RI - UI scaling: setup-screen width follows resolution
 	int iFont = readActiveThemeFontIndex();
 	if (iFont < 0 || iFont > 3)
 		iFont = 1;
-	setSetupScreenSize(aSetupW[iFont], aSetupH[iFont]);
+	// MOD - START - RI - UI scaling: setup-screen width follows resolution
+	/*	Aim for kSetupWidthFraction of the screen width, but never narrower than the font
+		width, never more than kSetupWidthMaxScale times it, and never wider than the
+		screen. Same constants as the diplo screen. The height works the same way with
+		its own, more modest pair. */
+	float const kSetupWidthFraction = 0.68f;
+	float const kSetupWidthMaxScale = 1.275f;
+	float const kSetupHeightFraction = 0.60f;
+	float const kSetupHeightMaxScale = 1.15f;
+	int iW = aSetupW[iFont];
+	int iH = aSetupH[iFont];
+	int iScreenW = 0;
+	int iScreenH = 0;
+	if (getFrontEndScreenSize(iScreenW, iScreenH))
+	{
+		int iWant = static_cast<int>(iScreenW * kSetupWidthFraction);
+		iWant = std::min(iWant, static_cast<int>(aSetupW[iFont] * kSetupWidthMaxScale));
+		iWant = std::min(iWant, iScreenW);
+		iW = std::max(iW, iWant);
+		int iWantH = static_cast<int>(iScreenH * kSetupHeightFraction);
+		iWantH = std::min(iWantH, static_cast<int>(aSetupH[iFont] * kSetupHeightMaxScale));
+		iWantH = std::min(iWantH, iScreenH);
+		iH = std::max(iH, iWantH);
+		/*	Grow the height in whole list rows, so the long selection lists (map, world
+			size ...) don't end on a half-cut row; the per-font stock heights show whole
+			rows. Rounds to the nearest row, dropping one if that overshoots the screen.
+			Normal measured (31px); the others estimated from the body-font size. */
+		int const iRow = aSetupRowPx[iFont];
+		int iRows = (iH - aSetupH[iFont] + iRow / 2) / iRow;
+		while (iRows > 0 && aSetupH[iFont] + iRows * iRow > iScreenH)
+			iRows--;
+		iH = aSetupH[iFont] + iRows * iRow;
+	}
+	/*	Globe: the per-font numerators fill the font-grown window (tuned; identity at
+		Small/Normal). On top of that, the window's extra size beyond the font size reaches
+		the globe's backdrop as pixels, not as a ratio: kGlobeGrowShareX/Y is the share of
+		it that lands there. Measured at Normal, 2560x1440: +233 window width -> +143
+		backdrop width (the rest widens the list column), +93 window height -> +92
+		backdrop height. 450x320 = the stock globe size. */
+	static int const aWorldPickerNum[4] = { 256, 256, 302, 345 }; // Small, Normal, Large(x1.18), XL(x1.35)
+	float const kGlobeGrowShareX = 0.61f;
+	float const kGlobeGrowShareY = 1.0f;
+	g_iWorldPickerNumX = aWorldPickerNum[iFont] + static_cast<INT32>(
+			256 * kGlobeGrowShareX * (iW - aSetupW[iFont]) / 450.0f + 0.5f);
+	g_iWorldPickerNumY = aWorldPickerNum[iFont] + static_cast<INT32>(
+			256 * kGlobeGrowShareY * (iH - aSetupH[iFont]) / 320.0f + 0.5f);
+	smcLog("patchSetupScreenSize: screen %dx%d, font %d -> %dx%d (row step %d), globe %d/%d per 256",
+			iScreenW, iScreenH, iFont, iW, iH, aSetupRowPx[iFont],
+			(int)g_iWorldPickerNumX, (int)g_iWorldPickerNumY);
+	setSetupScreenSize(iW, iH);
+	patchWorldPickerSize(); // installs the globe hook once, if the globe isn't at identity
+	// MOD - END - RI - UI scaling: setup-screen width follows resolution
 }
 // MOD - END - RI
 
@@ -4234,7 +4319,7 @@ void Civ4BeyondSwordMods::patchDiploScreenSize()
 	  ... resume at entry+7 (the MOV EAX,FS:[0])
 	Cave: MOV ECX,[g_num]; scale [ESP+8] & [ESP+0xC] via IMUL/SAR 8; replay the two PUSHes; JMP
 	entry+7. V1 entry 0x004D2B90, V2 entry 0x004D2FE0. Matches the BridgeRouteTypePatch cave idiom. */
-static INT32 g_iWorldPickerSizeNum = 256; // width/height numerator, /256; 256 = identity
+// MOD - RI - UI scaling: the width/height numerators are g_iWorldPickerNumX/Y (defined with patchSetupScreenSize)
 
 class WorldPickerSizePatch : RuntimePatch
 {
@@ -4266,12 +4351,16 @@ public:
 			return;
 		}
 		int ic = 0;
-		pCave[ic++] = 0x8B; pCave[ic++] = 0x0D;                                          // MOV ECX, [g_num]
-		*reinterpret_cast<DWORD*>(pCave + ic) = reinterpret_cast<DWORD>(&g_iWorldPickerSizeNum); ic += 4;
+		/*	MOD - RI - UI scaling: separate width/height numerators. Both callers push 320
+			then 450 (then the object), so [ESP+8] = 450 = width, [ESP+0xC] = 320 = height. */
+		pCave[ic++] = 0x8B; pCave[ic++] = 0x0D;                                          // MOV ECX, [g_numX]
+		*reinterpret_cast<DWORD*>(pCave + ic) = reinterpret_cast<DWORD>(&g_iWorldPickerNumX); ic += 4;
 		pCave[ic++] = 0x8B; pCave[ic++] = 0x44; pCave[ic++] = 0x24; pCave[ic++] = 0x08;  // MOV EAX, [ESP+8]  (width)
 		pCave[ic++] = 0x0F; pCave[ic++] = 0xAF; pCave[ic++] = 0xC1;                       // IMUL EAX, ECX
 		pCave[ic++] = 0xC1; pCave[ic++] = 0xF8; pCave[ic++] = 0x08;                       // SAR EAX, 8
 		pCave[ic++] = 0x89; pCave[ic++] = 0x44; pCave[ic++] = 0x24; pCave[ic++] = 0x08;  // MOV [ESP+8], EAX
+		pCave[ic++] = 0x8B; pCave[ic++] = 0x0D;                                          // MOV ECX, [g_numY]
+		*reinterpret_cast<DWORD*>(pCave + ic) = reinterpret_cast<DWORD>(&g_iWorldPickerNumY); ic += 4;
 		pCave[ic++] = 0x8B; pCave[ic++] = 0x44; pCave[ic++] = 0x24; pCave[ic++] = 0x0C;  // MOV EAX, [ESP+0xC] (height)
 		pCave[ic++] = 0x0F; pCave[ic++] = 0xAF; pCave[ic++] = 0xC1;                       // IMUL EAX, ECX
 		pCave[ic++] = 0xC1; pCave[ic++] = 0xF8; pCave[ic++] = 0x08;                       // SAR EAX, 8
@@ -4292,14 +4381,16 @@ public:
 			reinterpret_cast<DWORD>(pCave) - (uiEntry + 5));
 		pEntry[5] = 0x90; pEntry[6] = 0x90;                                              // NOP pad (7 - 5)
 		FlushInstructionCache(GetCurrentProcess(), pEntry, 7);
-		smcLog("WorldPickerSizePatch: hooked 0x%08X -> cave 0x%p (num=%d/256)",
-				uiEntry, pCave, (int)g_iWorldPickerSizeNum);
+		smcLog("WorldPickerSizePatch: hooked 0x%08X -> cave 0x%p (num=%d/%d per 256)",
+				uiEntry, pCave, (int)g_iWorldPickerNumX, (int)g_iWorldPickerNumY);
 	}
 };
 
-/*	One-time front-end install: at Large/XL, scale the shared world-picker (globe) so it fills the
-	enlarged setup window instead of letterboxing. Normal/Small leave the EXE untouched (no hook).
-	Tune the per-font numerators (/256) here; keep Small/Normal at 256 (identity). */
+/*	Front-end install: scale the shared world-picker (globe) so it fills the enlarged setup
+	window instead of letterboxing. The numerators are computed by patchSetupScreenSize (per
+	font and per resolution; tune them there). While both are identity the EXE stays stock
+	(no hook); the hook goes in once, the first time either is not, and afterwards the cave
+	just reads whatever patchSetupScreenSize last stored. */
 void Civ4BeyondSwordMods::patchWorldPickerSize()
 {
 	// MOD - RI - kill switch: skip all runtime memory patches
@@ -4307,14 +4398,9 @@ void Civ4BeyondSwordMods::patchWorldPickerSize()
 		return;
 	if (m_bWorldPickerPatched)
 		return;
+	if (g_iWorldPickerNumX == 256 && g_iWorldPickerNumY == 256)
+		return; // identity: leave the EXE stock (no hook); retried on the next call
 	m_bWorldPickerPatched = true;
-	static int const aWorldPickerNum[4] = { 256, 256, 302, 345 }; // Small, Normal, Large(x1.18), XL(x1.35)
-	int iFont = readActiveThemeFontIndex();
-	if (iFont < 0 || iFont > 3)
-		iFont = 1;
-	if (aWorldPickerNum[iFont] == 256)
-		return; // Normal/Small: identity, leave the EXE stock (no hook)
-	g_iWorldPickerSizeNum = aWorldPickerNum[iFont];
 	WorldPickerSizePatch patch;
 	patch.apply();
 }
