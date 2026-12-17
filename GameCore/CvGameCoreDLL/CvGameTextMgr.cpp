@@ -780,7 +780,10 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		} 
 		else if (y <= 1) 
 		{
-			iProb = (1 - (2 * y * y)) * 100;
+			// MOD - START - RI - Epidemic Probability Tooltip
+			//iProb = (1 - (2 * y * y)) * 100;
+			iProb = (1 - (2 * (1 - y) * (1 - y))) * 100;
+			// MOD - END - RI - Epidemic Probability Tooltip
 		} 
 		else 
 		{
@@ -21014,6 +21017,26 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 						iLastAdjacent = iChange;
 					}
 				}
+
+				if (kImprovement.getAdjacentCityYieldChange(eLoopYield) != 0)
+				{
+					szBuffer.append(NEWLINE);
+					szBuffer.append(gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM_ADJACENT_CITY", kImprovement.getAdjacentCityYieldChange(eLoopYield), GC.getYieldInfo(eLoopYield).getChar()));
+				}
+
+				CvWString szTotals;
+				bool bAnyTotal = false;
+				for (int iCount = 1; iCount <= NUM_CARDINALDIRECTION_TYPES; iCount++)
+				{
+					int iTotal = kImprovement.getAdjacentSameTypeYieldTotal(iCount, eLoopYield);
+					bAnyTotal = bAnyTotal || iTotal != 0;
+					szTotals += CvWString::format(iTotal == 0 ? L"%s%d" : L"%s%+d", iCount > 1 ? L"/" : L"", iTotal);
+				}
+				if (bAnyTotal)
+				{
+					szBuffer.append(NEWLINE);
+					szBuffer.append(gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM_ADJACENT_SAME_TYPE", szTotals.GetCString(), GC.getYieldInfo(eLoopYield).getChar(), getColoredImprovementName(eImprovement).GetCString()));
+				}
 			}
 			// MOD - END - RI - Improvement Adjacency Yields
 		}
@@ -21023,6 +21046,11 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 		{
 			szBuffer.append(NEWLINE);
 			szBuffer.append(gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM_ADJACENT_HELP"));
+			if (kImprovement.getAdjacencyPrereqBuildingClass() != NO_BUILDINGCLASS)
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_ADJACENT_YIELDS_REQUIRE_BUILDING", getColoredBuildingClassName((BuildingClassTypes)kImprovement.getAdjacencyPrereqBuildingClass()).GetCString()));
+			}
 		}
 		// MOD - END - RI - Improvement Adjacency Yields
 
@@ -22617,11 +22645,23 @@ static CvWString formatFinanceGoldTimes100(int iTimes100)
 	return CvWString::format(L"%d.%02d", iTimes100 / 100, abs(iTimes100) % 100);
 }
 
-static void appendFinanceInflationDetail(CvWString& szDetail, const CvPlayer& kPlayer)
+// Shows the inflated result of iPreInflationCost, rounded to nearest like the displayed costs
+static void appendFinanceInflationDetail(CvWString& szDetail, const CvPlayer& kPlayer, int iPreInflationCost)
 {
-	if (kPlayer.getInflationRate() != 0)
+	int iInflationRate = kPlayer.getInflationRate();
+	if (iInflationRate == 0 || iPreInflationCost == 0)
 	{
-		szDetail += gDLL->getText("TXT_KEY_FINANCE_ADVISOR_DETAIL_INFLATION", kPlayer.getInflationRate());
+		return;
+	}
+	int iExactCostTimes100 = iPreInflationCost * (100 + iInflationRate);
+	int iRoundedCost = ROUND_DIVIDE(iExactCostTimes100, 100);
+	if (iExactCostTimes100 % 100 != 0)
+	{
+		szDetail += gDLL->getText("TXT_KEY_FINANCE_ADVISOR_DETAIL_INFLATION_ROUNDED", iInflationRate, formatFinanceGoldTimes100(iExactCostTimes100).GetCString(), iRoundedCost);
+	}
+	else
+	{
+		szDetail += gDLL->getText("TXT_KEY_FINANCE_ADVISOR_DETAIL_INFLATION", iInflationRate, iRoundedCost);
 	}
 }
 
@@ -22701,10 +22741,29 @@ void CvGameTextMgr::buildFinanceUnitCostString(CvWStringBuffer& szBuffer, Player
 	int iCost = player.calculateUnitCost(iFreeUnits, iFreeMilitaryUnits, iPaidUnits, iPaidMilitaryUnits, iUnitCost, iMilitaryCost, iExtraCost);
 	int iHandicap = iCost-iUnitCost-iMilitaryCost-iExtraCost;
 
+	// MOD - START - RI - Finance Tooltip Detail
+	// No unit costs are charged during anarchy (see CvPlayer::calculateUnitCost)
+	if (player.isAnarchy())
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_UNIT_COST", iUnits, iFreeUnits, 0));
+		szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_UNIT_COST_4", 0));
+		return;
+	}
+	// MOD - END - RI - Finance Tooltip Detail
+
+	// MOD - START - RI - Finance Tooltip Detail
+	const int iPreInflationUnitCost = iUnitCost;
+	const int iPreInflationMilitaryCost = iMilitaryCost;
+	const int iPreInflationExtraCost = iExtraCost;
+	CvWString szInflation;
+	// MOD - END - RI - Finance Tooltip Detail
+
 	// K-Mod include inflation
 	iCost = ROUND_DIVIDE(iCost*(100+player.getInflationRate()), 100);
 	iUnitCost = ROUND_DIVIDE(iUnitCost*(100+player.getInflationRate()), 100);
 	iMilitaryCost = ROUND_DIVIDE(iMilitaryCost*(100+player.getInflationRate()), 100);
+	iExtraCost = ROUND_DIVIDE(iExtraCost*(100+player.getInflationRate()), 100); // MOD - RI - Finance Tooltip Detail
 	iHandicap = ROUND_DIVIDE(iHandicap*(100+player.getInflationRate()), 100);
 	// K-Mod end
 
@@ -22727,6 +22786,8 @@ void CvGameTextMgr::buildFinanceUnitCostString(CvWStringBuffer& szBuffer, Player
 	{
 		szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_DETAIL_ROUNDED_DOWN", formatFinanceGoldTimes100(iExactUnitCostTimes100).GetCString(), iExactUnitCostTimes100 / 100));
 	}
+	appendFinanceInflationDetail(szInflation, player, iPreInflationUnitCost);
+	szBuffer.append(szInflation);
 	// MOD - END - RI - Finance Tooltip Detail
 
 	//if (iPaidMilitaryUnits != 0)
@@ -22736,11 +22797,19 @@ void CvGameTextMgr::buildFinanceUnitCostString(CvWStringBuffer& szBuffer, Player
 		szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_UNIT_COST_2", iMilitaryUnits, iFreeMilitaryUnits, iMilitaryCost)); // K-Mod
 		// MOD - START - RI - Finance Tooltip Detail
 		szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_DETAIL_PAID_UNITS", iPaidMilitaryUnits, formatFinanceGoldTimes100(player.getGoldPerMilitaryUnit()).GetCString()));
+		szInflation.clear();
+		appendFinanceInflationDetail(szInflation, player, iPreInflationMilitaryCost);
+		szBuffer.append(szInflation);
 		// MOD - END - RI - Finance Tooltip Detail
 	}
 	if (iExtraCost != 0)
 	{
 		szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_UNIT_COST_3", iExtraCost));
+		// MOD - START - RI - Finance Tooltip Detail
+		szInflation.clear();
+		appendFinanceInflationDetail(szInflation, player, iPreInflationExtraCost);
+		szBuffer.append(szInflation);
+		// MOD - END - RI - Finance Tooltip Detail
 	}
 	if (iHandicap != 0)
 	{
@@ -22748,11 +22817,6 @@ void CvGameTextMgr::buildFinanceUnitCostString(CvWStringBuffer& szBuffer, Player
 		szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_HANDICAP_COST", iHandicap));
 		szBuffer.append(CvWString::format(L" (%+d%%)", GC.getHandicapInfo(player.getHandicapType()).getUnitCostPercent()-100)); // K-Mod
 	}
-	// MOD - START - RI - Finance Tooltip Detail
-	CvWString szInflation;
-	appendFinanceInflationDetail(szInflation, player);
-	szBuffer.append(szInflation);
-	// MOD - END - RI - Finance Tooltip Detail
 	szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_UNIT_COST_4", iCost));
 }
 
@@ -22768,6 +22832,18 @@ void CvGameTextMgr::buildFinanceAwaySupplyString(CvWStringBuffer& szBuffer, Play
 	int iBaseCost = 0;
 	int iCost = player.calculateUnitSupply(iPaidUnits, iBaseCost);
 	int iHandicap = iCost - iBaseCost;
+
+	// MOD - START - RI - Finance Tooltip Detail
+	// No supply costs are charged during anarchy (see CvPlayer::calculateUnitSupply)
+	if (player.isAnarchy())
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_SUPPLY_COST", player.getNumOutsideUnits(), player.getNumOutsideUnits() - iPaidUnits, 0, L"", 0));
+		return;
+	}
+	// MOD - END - RI - Finance Tooltip Detail
+
+	const int iPreInflationCost = iCost; // MOD - RI - Finance Tooltip Detail
 
 	// K-Mod include inflation
 	iCost = ROUND_DIVIDE(iCost*(100+player.getInflationRate()), 100);
@@ -22787,8 +22863,14 @@ void CvGameTextMgr::buildFinanceAwaySupplyString(CvWStringBuffer& szBuffer, Play
 	{
 		szHandicap += gDLL->getText("TXT_KEY_FINANCE_ADVISOR_DETAIL_PAID_UNITS", iPaidUnits,
 				formatFinanceGoldTimes100(GC.getCachedINT(GD_INITIAL_OUTSIDE_UNIT_GOLD_PERCENT)).GetCString());
+		// calculateUnitSupply truncates; show what was lost (e.g. 5 paid units at 0.50 = 2.50 -> 2)
+		int iExactSupplyCostTimes100 = iPaidUnits * GC.getCachedINT(GD_INITIAL_OUTSIDE_UNIT_GOLD_PERCENT);
+		if (iExactSupplyCostTimes100 % 100 != 0)
+		{
+			szHandicap += gDLL->getText("TXT_KEY_FINANCE_ADVISOR_DETAIL_ROUNDED_DOWN", formatFinanceGoldTimes100(iExactSupplyCostTimes100).GetCString(), iExactSupplyCostTimes100 / 100);
+		}
 	}
-	appendFinanceInflationDetail(szHandicap, player);
+	appendFinanceInflationDetail(szHandicap, player, iPreInflationCost);
 	// MOD - END - RI - Finance Tooltip Detail
 
 	szBuffer.append(NEWLINE);
@@ -22956,7 +23038,7 @@ void CvGameTextMgr::buildFinanceCivicUpkeepString(CvWStringBuffer& szBuffer, Pla
 	{
 		szCivicOptionCosts += gDLL->getText("TXT_KEY_FINANCE_ADVISOR_DETAIL_DIFFICULTY", GC.getHandicapInfo(player.getHandicapType()).getDescription(), iUpkeepPercent);
 	}
-	appendFinanceInflationDetail(szCivicOptionCosts, player);
+	appendFinanceInflationDetail(szCivicOptionCosts, player, player.getCivicUpkeep());
 	// MOD - END - RI - Finance Tooltip Detail
 
 	szBuffer.append(NEWLINE);
@@ -23249,6 +23331,19 @@ void CvGameTextMgr::setProductionHelp(CvWStringBuffer &szBuffer, CvCity& city)
 				szBuffer.append(NEWLINE);
 				iBaseModifier += iWonderMod;
 			}
+			// MOD - START - RI - Wonder production civic modifier
+			for (int i = 0; i < GC.getNumCivicOptionInfos(); i++)
+			{
+				CivicTypes eCivic = GET_PLAYER(city.getOwnerINLINE()).getCivics((CivicOptionTypes)i);
+				int iCivicMod = (eCivic != NO_CIVIC ? GC.getCivicInfo(eCivic).getWonderCostModifier() : 0);
+				if (0 != iCivicMod)
+				{
+					szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_PROD_WONDER_CIVIC", iCivicMod, getColoredCivicName(eCivic).GetCString()));
+					szBuffer.append(NEWLINE);
+					iBaseModifier += iCivicMod;
+				}
+			}
+			// MOD - END - RI - Wonder production civic modifier
 		}
 
 		// Team Wonder

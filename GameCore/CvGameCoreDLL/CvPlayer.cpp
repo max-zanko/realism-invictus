@@ -2902,6 +2902,10 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	CLinkList<IDInfo> oldUnits;
 	std::vector<int> aeFreeSpecialists;
 
+	// MOD - START - RI - City Transfer Flip Messages
+	// Tiles that follow the city are not lost to cultural pressure
+	CvPlotFlipMessageSuppressor kSuppressFlipMessages(GC.getGameINLINE());
+	// MOD - END - RI - City Transfer Flip Messages
 
 	pCityPlot = pOldCity->plot();
 
@@ -6269,6 +6273,13 @@ void CvPlayer::handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer
 		break;
 	}
 	// K-Mod end
+
+	// MOD - START - RI - Gift Truce
+	// A human accepted our gift; the treaty is signed here, as for tribute, since the trade screen drops treaty items in peacetime
+	case DIPLOEVENT_ACCEPT_GIFT:
+		forcePeace(ePlayer);
+		break;
+	// MOD - END - RI - Gift Truce
 
 	default:
 		FAssert(false);
@@ -9687,7 +9698,10 @@ int CvPlayer::calculateUnitCost(int& iFreeUnits, int& iFreeMilitaryUnits, int& i
 	// (iBaseUnitCost is no longer fed back to the caller. Only the modified cost is.)
 	iUnitCost = iPaidUnits * getGoldPerUnit() * getUnitCostMultiplier() / 10000;
 	iMilitaryCost = iPaidMilitaryUnits * getGoldPerMilitaryUnit() / 100;
-	iExtraCost = getExtraUnitCost() / 100;
+	// MOD - START - RI - Extra Unit Cost
+	// iExtraCost in the unit XML is whole gold, not percent like GoldPerUnit
+	iExtraCost = getExtraUnitCost();
+	// MOD - END - RI - Extra Unit Cost
 
 	int iSupport = iUnitCost + iMilitaryCost + iExtraCost;
 	// K-Mod end
@@ -26650,6 +26664,11 @@ bool CvPlayer::getSplitEmpireLeaders(CivLeaderArray& aLeaders) const
 bool CvPlayer::splitEmpire(int iAreaId)
 {
 	PROFILE_FUNC();
+
+	// MOD - START - RI - City Transfer Flip Messages
+	// Tiles granted to the new colony are not lost to cultural pressure
+	CvPlotFlipMessageSuppressor kSuppressFlipMessages(GC.getGameINLINE());
+	// MOD - END - RI - City Transfer Flip Messages
 
 	if (!canSplitEmpire())
 	{

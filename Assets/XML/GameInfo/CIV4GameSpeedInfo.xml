@@ -24,7 +24,7 @@
 			<iBarbPercent>200</iBarbPercent>
 			<iFeatureProductionPercent>150</iFeatureProductionPercent>
 			<iUnitDiscoverPercent>150</iUnitDiscoverPercent>
-			<iUnitHurryPercent>150</iUnitHurryPercent>
+			<iUnitHurryPercent>225</iUnitHurryPercent>
 			<iUnitTradePercent>150</iUnitTradePercent>
 			<iUnitGreatWorkPercent>150</iUnitGreatWorkPercent>
 			<iGoldenAgePercent>300</iGoldenAgePercent>
@@ -95,7 +95,7 @@
 			<iBarbPercent>260</iBarbPercent>
 			<iFeatureProductionPercent>225</iFeatureProductionPercent>
 			<iUnitDiscoverPercent>225</iUnitDiscoverPercent>
-			<iUnitHurryPercent>225</iUnitHurryPercent>
+			<iUnitHurryPercent>338</iUnitHurryPercent>
 			<iUnitTradePercent>225</iUnitTradePercent>
 			<iUnitGreatWorkPercent>225</iUnitGreatWorkPercent>
 			<iGoldenAgePercent>450</iGoldenAgePercent>
@@ -162,7 +162,7 @@
 			<iBarbPercent>150</iBarbPercent>
 			<iFeatureProductionPercent>115</iFeatureProductionPercent>
 			<iUnitDiscoverPercent>115</iUnitDiscoverPercent>
-			<iUnitHurryPercent>115</iUnitHurryPercent>
+			<iUnitHurryPercent>170</iUnitHurryPercent>
 			<iUnitTradePercent>115</iUnitTradePercent>
 			<iUnitGreatWorkPercent>115</iUnitGreatWorkPercent>
 			<iGoldenAgePercent>200</iGoldenAgePercent>
@@ -229,7 +229,7 @@
 			<iBarbPercent>100</iBarbPercent>
 			<iFeatureProductionPercent>75</iFeatureProductionPercent>
 			<iUnitDiscoverPercent>75</iUnitDiscoverPercent>
-			<iUnitHurryPercent>75</iUnitHurryPercent>
+			<iUnitHurryPercent>113</iUnitHurryPercent>
 			<iUnitTradePercent>75</iUnitTradePercent>
 			<iUnitGreatWorkPercent>75</iUnitGreatWorkPercent>
 			<iGoldenAgePercent>150</iGoldenAgePercent>
@@ -300,7 +300,7 @@
 			<iBarbPercent>40</iBarbPercent>
 			<iFeatureProductionPercent>30</iFeatureProductionPercent>
 			<iUnitDiscoverPercent>30</iUnitDiscoverPercent>
-			<iUnitHurryPercent>30</iUnitHurryPercent>
+			<iUnitHurryPercent>36</iUnitHurryPercent>
 			<iUnitTradePercent>30</iUnitTradePercent>
 			<iUnitGreatWorkPercent>30</iUnitGreatWorkPercent>
 			<iGoldenAgePercent>60</iGoldenAgePercent>

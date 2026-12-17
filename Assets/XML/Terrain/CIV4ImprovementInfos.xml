@@ -2751,32 +2751,7 @@
 			<FeatureMakesValids/>
 			<ImprovementPillage/>
 			<ImprovementUpgrade/>
-			<TechYieldChanges>
-				<TechYieldChange>
-					<PrereqTech>TECH_ADMINISTRATION</PrereqTech>
-					<TechYields>
-						<iYield>0</iYield>
-						<iYield>1</iYield>
-						<iYield>0</iYield>
-					</TechYields>
-				</TechYieldChange>
-				<TechYieldChange>
-					<PrereqTech>TECH_MILL_MACHINERY</PrereqTech>
-					<TechYields>
-						<iYield>1</iYield>
-						<iYield>0</iYield>
-						<iYield>0</iYield>
-					</TechYields>
-				</TechYieldChange>
-				<TechYieldChange>
-					<PrereqTech>TECH_STEAM_POWER</PrereqTech>
-					<TechYields>
-						<iYield>0</iYield>
-						<iYield>0</iYield>
-						<iYield>1</iYield>
-					</TechYields>
-				</TechYieldChange>
-			</TechYieldChanges>
+			<TechYieldChanges/>
 			<TechIrrigatedYieldChanges/>
 			<RouteYieldChanges>
 				<RouteYieldChange>
@@ -2877,15 +2852,35 @@
 						<iYield>1</iYield>
 					</AdjacentYields>
 				</AdjacentImprovementYieldChange>
-				<AdjacentImprovementYieldChange>
-					<ImprovementType>IMPROVEMENT_CHINESE_CANAL</ImprovementType>
-					<AdjacentYields>
-						<iYield>0</iYield>
-						<iYield>0</iYield>
-						<iYield>1</iYield>
-					</AdjacentYields>
-				</AdjacentImprovementYieldChange>
 			</AdjacentImprovementYieldChanges>
+			<AdjacentSameTypeYieldTotals>
+				<AdjacentYields>
+					<iYield>0</iYield>
+					<iYield>2</iYield>
+					<iYield>1</iYield>
+				</AdjacentYields>
+				<AdjacentYields>
+					<iYield>0</iYield>
+					<iYield>3</iYield>
+					<iYield>2</iYield>
+				</AdjacentYields>
+				<AdjacentYields>
+					<iYield>0</iYield>
+					<iYield>2</iYield>
+					<iYield>3</iYield>
+				</AdjacentYields>
+				<AdjacentYields>
+					<iYield>0</iYield>
+					<iYield>0</iYield>
+					<iYield>4</iYield>
+				</AdjacentYields>
+			</AdjacentSameTypeYieldTotals>
+			<AdjacentCityYieldChange>
+				<iYield>0</iYield>
+				<iYield>1</iYield>
+				<iYield>0</iYield>
+			</AdjacentCityYieldChange>
+			<AdjacencyPrereqBuildingClass>BUILDINGCLASS_CHINESE_PROVINCIAL_GOVERNMENT</AdjacencyPrereqBuildingClass>
 			<AidTypes/>
 			<DetrimentTypes/>
 			<bGraphicalOnly>0</bGraphicalOnly>

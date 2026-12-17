@@ -130,6 +130,78 @@
 		<German>Gesamtverschmutzung</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_ECON_NUM_UNITS_SUPPORTING</Tag>
+		<English>Number of units you are currently supporting</English>
+		<French>Nombre d'unit&#233;s actuellement &#224; votre charge</French>
+		<German>Anzahl der aktuell unterhaltenen Einheiten</German>
+		<Italian>Numero delle unit&#224; attualmente supportate</Italian>
+		<Spanish>N&#250;mero de unidades que se abastecen actualmente</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ECON_MONEY_SPENT_UPKEEP</Tag>
+		<English>The amount of money spent on unit upkeep</English>
+		<French>Somme d&#233;pens&#233;e pour l'entretien des unit&#233;s</French>
+		<German>Ausgaben f&#252;r Einheitenunterhalt</German>
+		<Italian>Il quantitativo di soldi spesi nel mantenimento delle unit&#224;</Italian>
+		<Spanish>Dinero gastado en el mantenimiento de unidades</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ECON_AMOUNT_MONEY_UNITS_ENEMY_TERRITORY</Tag>
+		<English>The amount of money spent on units in enemy territory</English>
+		<French>Somme d&#233;pens&#233;e pour les unit&#233;s en territoire ennemi</French>
+		<German>Ausgaben f&#252;r Einheiten auf feindlichem Territorium</German>
+		<Italian>Il quantitativo di soldi spesi nel mantenimento delle unit&#224; in territorio nemico</Italian>
+		<Spanish>Dinero gastado en unidades en territorio enemigo</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ECON_AMOUNT_MONEY_CITY_MAINT</Tag>
+		<English>The amount of money spent on city maintenance</English>
+		<French>Somme d&#233;pens&#233;e pour l'entretien de ville</French>
+		<German>Ausgaben f&#252;r Stadtunterhalt</German>
+		<Italian>Il quantitativo di soldi spesi nel mantenimento della citt&#224;</Italian>
+		<Spanish>Dinero gastado en el mantenimiento de ciudades</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ECON_AMOUNT_MONEY_CIVIC_UPKEEP</Tag>
+		<English>The amount of money spent on civics</English>
+		<French>Somme d&#233;pens&#233;e pour l'entretien doctrinal</French>
+		<German>Ausgaben f&#252;r Staatsformen</German>
+		<Italian>Il quantitativo di soldi spesi nel mantenimento delle forme di governo</Italian>
+		<Spanish>Dinero gastado en principios</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ECON_AMOUNT_MONEY_AFTER_INFLATION</Tag>
+		<English>Increase of expenses due to inflation</English>
+		<French>Augmentation des d&#233;penses due &#224; l'inflation</French>
+		<German>Ausgabenanstieg durch Inflation</German>
+		<Italian>Aumenta le spese a causa dell'inflazione</Italian>
+		<Spanish>Aumento de los gastos debido a la inflaci&#243;n</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ECON_GROSS_INCOME</Tag>
+		<English>Your gross income</English>
+		<French>Vos revenus bruts</French>
+		<German>Eure Bruttoeinnahmen</German>
+		<Italian>Entrate lorde</Italian>
+		<Spanish>Ingresos brutos</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ECON_NET_GOLD</Tag>
+		<English>Net gold per turn</English>
+		<French>Or (net) par tour</French>
+		<German>Netto-Goldbetrag pro Runde</German>
+		<Italian>Oro netto per turno</Italian>
+		<Spanish>Oro neto por turno</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ECON_GOLD_RESERVE</Tag>
+		<English>Amount of money in your gold reserves</English>
+		<French>Somme dans vos r&#233;serves d'or</French>
+		<German>Geldbetrag in Eurer Goldreserve</German>
+		<Italian>Quantitativo di denaro che si trova nelle tue riserve d'oro</Italian>
+		<Spanish>Cantidad de dinero en las reservas de oro</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_FINANCE_ADVISOR_UNIT_COST</Tag>
 		<English>[NEWLINE]%d3[ICON_GOLD]: Unit cost for %d1 [NUM1:unit:units] (free support for %d2)</English>
 		<German>[NEWLINE]%d3[ICON_GOLD]: Einheitenkosten f&#252;r %d1 [NUM1:Einheit:Einheiten] (freier Unterhalt f&#252;r %d2)</German>
@@ -166,8 +238,13 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FINANCE_ADVISOR_DETAIL_INFLATION</Tag>
-		<English>[NEWLINE][ICON_BULLET]Inflation: %D1%%</English>
-		<German>[NEWLINE][ICON_BULLET]Inflation: %D1%%</German>
+		<English>[NEWLINE][ICON_BULLET]Inflation: %D1%% = %d2[ICON_GOLD]</English>
+		<German>[NEWLINE][ICON_BULLET]Inflation: %D1%% = %d2[ICON_GOLD]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FINANCE_ADVISOR_DETAIL_INFLATION_ROUNDED</Tag>
+		<English>[NEWLINE][ICON_BULLET]Inflation: %D1%% = %s2[ICON_GOLD], rounded to %d3[ICON_GOLD]</English>
+		<German>[NEWLINE][ICON_BULLET]Inflation: %D1%% = %s2[ICON_GOLD], gerundet auf %d3[ICON_GOLD]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FINANCE_ADVISOR_FACTOR_DIFFICULTY</Tag>
@@ -1004,6 +1081,21 @@
 		<Tag>TXT_KEY_YIELD_CHANGE_FROM_ADJACENT</Tag>
 		<English>[ICON_BULLET]%D1_Change%F2_Icon per adjacent[SPACE]</English>
 		<German>[ICON_BULLET]%D1_Change%F2_Icon pro angrenzende(m)[SPACE]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_YIELD_CHANGE_FROM_ADJACENT_CITY</Tag>
+		<English>[ICON_BULLET]%D1_Change%F2_Icon per adjacent city</English>
+		<German>[ICON_BULLET]%D1_Change%F2_Icon pro angrenzender Stadt</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_YIELD_CHANGE_FROM_ADJACENT_SAME_TYPE</Tag>
+		<English>[ICON_BULLET]%s1_Totals%F2_Icon in total from 1/2/3/4 adjacent %s3_ImprovementName</English>
+		<German>[ICON_BULLET]%s1_Totals%F2_Icon insgesamt bei 1/2/3/4 angrenzenden: %s3_ImprovementName</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ADJACENT_YIELDS_REQUIRE_BUILDING</Tag>
+		<English>Bonuses from adjacent tiles require %s1_BuildingName in the city working this tile.</English>
+		<German>Boni durch angrenzende Felder erfordern %s1_BuildingName in der Stadt, die dieses Feld bewirtschaftet.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_YIELD_CHANGE_FROM_ADJACENT_HELP</Tag>

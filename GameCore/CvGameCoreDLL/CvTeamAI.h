@@ -117,6 +117,8 @@ public:
 	//int AI_startWarVal(TeamTypes eTeam) const;
 	int AI_startWarVal(TeamTypes eTarget, WarPlanTypes eWarPlan) const; // K-Mod
 	bool AI_isBlocWarTarget(TeamTypes eTarget) const; // MOD - RI - bloc/runaway total-war target test
+	bool AI_isStrongEnoughToLaunch(TeamTypes eTarget, bool bPlanReady) const; // MOD - RI - War Launch Ownership
+	bool AI_isWarMusterMet(TeamTypes eTarget) const; // MOD - RI - War Launch Ownership
 	int AI_endWarVal(TeamTypes eTeam) const;
 	// MOD - START - RI - War fatigue
 	int AI_endWarValRaw(TeamTypes eTeam) const; // AI_endWarVal before war fatigue

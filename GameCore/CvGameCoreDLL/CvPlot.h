@@ -456,7 +456,7 @@ public:
 	//int calculateImprovementYieldChange(ImprovementTypes eImprovement, YieldTypes eYield, PlayerTypes ePlayer, bool bOptimal = false, bool bBestRoute = false) const;	// Exposed to Python
 	int calculateImprovementYieldChange(ImprovementTypes eImprovement, YieldTypes eYield, PlayerTypes ePlayer, bool bOptimal = false, bool bBestRoute = false, const CvCity* pWorkingCity = NULL, bool bDisplay = false) const; // MOD - RI - Improvement Adjacency Yields: bDisplay	// Exposed to Python
 	// MOD - START - RI - Improvement Adjacency Yields
-	int calculateAdjacentImprovementYieldChange(ImprovementTypes eImprovement, YieldTypes eYield, PlayerTypes ePlayer, bool bDisplay = false) const;
+	int calculateAdjacentImprovementYieldChange(ImprovementTypes eImprovement, YieldTypes eYield, PlayerTypes ePlayer, const CvCity* pWorkingCity, bool bDisplay = false) const;
 	int calculateAdjacentImprovementYieldProvided(ImprovementTypes eSource, YieldTypes eYield, PlayerTypes ePlayer) const;
 	void updateAdjacentImprovementYields();
 	// MOD - END - RI - Improvement Adjacency Yields

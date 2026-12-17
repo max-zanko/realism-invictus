@@ -326,6 +326,11 @@
 	<!-- END: RELIGION_CIVIC -->
 	<!-- MOD - START - Wonder production cost modifier -->
 	<TEXT>
+		<Tag>TXT_KEY_MISC_HELP_PROD_WONDER_CIVIC</Tag>
+		<English>[ICON_BULLET]%D1%%[ICON_PRODUCTION] for building a World Wonder with %s2</English>
+		<German>[ICON_BULLET]%D1%%[ICON_PRODUCTION] f&#252;r den Bau eines Weltwunders mit %s2</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WONDER_PRODUCTION_MODIFIER</Tag>
 		<English>[ICON_BULLET]%D1%% production of World Wonders</English>
 		<German>[ICON_BULLET]%D1%% Produktion von Weltwundern</German>

@@ -19696,6 +19696,9 @@ m_ppiTechIrrigatedYieldChanges(NULL),
 m_ppiRouteYieldChanges(NULL),
 // MOD - START - RI - Improvement Adjacency Yields
 m_piAdjacentImprovementYieldChanges(NULL),
+m_piAdjacentSameTypeYieldTotals(NULL),
+m_piAdjacentCityYieldChange(NULL),
+m_iAdjacencyPrereqBuildingClass(NO_BUILDINGCLASS),
 m_bAdjacencyReceiver(false),
 m_bAdjacencySource(false),
 // MOD - END - RI - Improvement Adjacency Yields
@@ -19739,6 +19742,8 @@ CvImprovementInfo::~CvImprovementInfo()
 	SAFE_DELETE_ARRAY(m_pbFeatureMakesValid);
 	// MOD - START - RI - Improvement Adjacency Yields
 	SAFE_DELETE_ARRAY(m_piAdjacentImprovementYieldChanges);
+	SAFE_DELETE_ARRAY(m_piAdjacentSameTypeYieldTotals);
+	SAFE_DELETE_ARRAY(m_piAdjacentCityYieldChange);
 	// MOD - END - RI - Improvement Adjacency Yields
 
 	if (m_paImprovementBonus != NULL)
@@ -20165,6 +20170,33 @@ int CvImprovementInfo::getAdjacentImprovementYieldChange(int iImprovement, int i
 	return m_piAdjacentImprovementYieldChanges[iImprovement * NUM_YIELD_TYPES + iYield];
 }
 
+int CvImprovementInfo::getAdjacentSameTypeYieldTotal(int iCount, int iYield) const
+{
+	FASSERT_BOUNDS(0, NUM_CARDINALDIRECTION_TYPES + 1, iCount, "CvImprovementInfo::getAdjacentSameTypeYieldTotal");
+	FASSERT_BOUNDS(0, NUM_YIELD_TYPES, iYield, "CvImprovementInfo::getAdjacentSameTypeYieldTotal");
+	if (m_piAdjacentSameTypeYieldTotals == NULL || iCount <= 0)
+	{
+		return 0;
+	}
+	return m_piAdjacentSameTypeYieldTotals[(iCount - 1) * NUM_YIELD_TYPES + iYield];
+}
+
+bool CvImprovementInfo::hasAdjacentSameTypeYieldTotals() const
+{
+	return m_piAdjacentSameTypeYieldTotals != NULL;
+}
+
+int CvImprovementInfo::getAdjacentCityYieldChange(int iYield) const
+{
+	FASSERT_BOUNDS(0, NUM_YIELD_TYPES, iYield, "CvImprovementInfo::getAdjacentCityYieldChange");
+	return m_piAdjacentCityYieldChange ? m_piAdjacentCityYieldChange[iYield] : 0;
+}
+
+int CvImprovementInfo::getAdjacencyPrereqBuildingClass() const
+{
+	return m_iAdjacencyPrereqBuildingClass;
+}
+
 bool CvImprovementInfo::isAdjacencyReceiver() const
 {
 	return m_bAdjacencyReceiver;
@@ -20179,7 +20211,8 @@ bool CvImprovementInfo::isAdjacencySource() const
 void CvImprovementInfo::cacheAdjacencySource()
 {
 	ImprovementTypes eImprovement = (ImprovementTypes)GC.getInfoTypeForString(getType());
-	m_bAdjacencySource = false;
+	m_iAdjacencyPrereqBuildingClass = m_szAdjacencyPrereqBuildingClass.empty() ? (int)NO_BUILDINGCLASS : GC.getInfoTypeForString(m_szAdjacencyPrereqBuildingClass.c_str());
+	m_bAdjacencySource = hasAdjacentSameTypeYieldTotals();
 	for (int iI = 0; iI < GC.getNumImprovementInfos() && !m_bAdjacencySource; iI++)
 	{
 		const CvImprovementInfo& kReceiver = GC.getImprovementInfo((ImprovementTypes)iI);
@@ -21009,6 +21042,48 @@ bool CvImprovementInfo::readPass2(CvXMLLoadUtility* pXML)
 		}
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
+
+	// One AdjacentYields per number of same-type neighbours, 1 to 4: the total for that many, not the step.
+	SAFE_DELETE_ARRAY(m_piAdjacentSameTypeYieldTotals);
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "AdjacentSameTypeYieldTotals"))
+	{
+		int iNumSibs = gDLL->getXMLIFace()->GetNumChildren(pXML->GetXML());
+		if (iNumSibs > 0 && gDLL->getXMLIFace()->SetToChild(pXML->GetXML()))
+		{
+			FAssertMsg(iNumSibs == NUM_CARDINALDIRECTION_TYPES, "AdjacentSameTypeYieldTotals needs one entry per neighbour count");
+			pXML->InitList(&m_piAdjacentSameTypeYieldTotals, NUM_CARDINALDIRECTION_TYPES * NUM_YIELD_TYPES);
+			m_bAdjacencyReceiver = true;
+			for (int j = 0; j < std::min(iNumSibs, (int)NUM_CARDINALDIRECTION_TYPES); j++)
+			{
+				int* piYields = NULL;
+				pXML->SetYields(&piYields);
+				if (piYields != NULL)
+				{
+					for (int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+					{
+						m_piAdjacentSameTypeYieldTotals[j * NUM_YIELD_TYPES + iYield] = piYields[iYield];
+					}
+					SAFE_DELETE_ARRAY(piYields);
+				}
+				if (!gDLL->getXMLIFace()->NextSibling(pXML->GetXML()))
+				{
+					break;
+				}
+			}
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	SAFE_DELETE_ARRAY(m_piAdjacentCityYieldChange);
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "AdjacentCityYieldChange"))
+	{
+		pXML->SetYields(&m_piAdjacentCityYieldChange);
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		m_bAdjacencyReceiver = true;
+	}
+
+	pXML->GetChildXmlValByName(m_szAdjacencyPrereqBuildingClass, "AdjacencyPrereqBuildingClass");
 	// MOD - END - RI - Improvement Adjacency Yields
 
 	return true;

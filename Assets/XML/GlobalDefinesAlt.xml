@@ -1122,11 +1122,6 @@
 		<!-- Cap on the scaled pre-war muster, so peacetime build-up stays bounded. -->
 		<iDefineIntVal>40</iDefineIntVal>
 	</Define>
-	<Define>
-		<DefineName>WAR_MUSTER_MAX_HOLD_TURNS</DefineName>
-		<!-- A total war is not declared by a land stack until the muster is met, for at most this many turns after the plan matures. 0 disables the hold. -->
-		<iDefineIntVal>15</iDefineIntVal>
-	</Define>
 	<!-- MOD - END - RI - Scaled War Muster -->
 	<!-- MOD - START - RI - War Restock -->
 	<Define>

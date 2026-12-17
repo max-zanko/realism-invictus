@@ -72,7 +72,15 @@ class CvDiplomacy:
 					self.isComment(eComment, "AI_DIPLOCOMMENT_GIVE_HELP")):
 
 			# We can accept their offer
-			self.addUserComment("USER_DIPLOCOMMENT_ACCEPT_OFFER", -1, -1)
+			# RI - Gift Truce: accepting a gift also signs a peace treaty, where one is possible
+			pOurTeam = gc.getTeam(gc.getGame().getActiveTeam())
+			iTheirTeam = gc.getPlayer(self.diploScreen.getWhoTradingWith()).getTeam()
+			if (self.isComment(eComment, "AI_DIPLOCOMMENT_GIVE_HELP") and
+						pOurTeam.canChangeWarPeace(iTheirTeam) and
+						gc.getTeam(iTheirTeam).canChangeWarPeace(pOurTeam.getID())):
+				self.addUserComment("USER_DIPLOCOMMENT_ACCEPT_GIFT", -1, -1)
+			else:
+				self.addUserComment("USER_DIPLOCOMMENT_ACCEPT_OFFER", -1, -1)
 			# Or reject it...
 			self.addUserComment("USER_DIPLOCOMMENT_REJECT_OFFER", -1, -1)
 
@@ -637,6 +645,13 @@ class CvDiplomacy:
 
 		# If we accept the offer
 		elif (self.isComment(eComment, "USER_DIPLOCOMMENT_ACCEPT_OFFER")):
+			diploScreen.implementDeal()
+			diploScreen.setAIOffer(0)
+			self.setAIComment(self.getCommentID("AI_DIPLOCOMMENT_THANKS"))
+
+		# RI - Gift Truce: if we accept a gift and the peace treaty that comes with it
+		elif (self.isComment(eComment, "USER_DIPLOCOMMENT_ACCEPT_GIFT")):
+			diploScreen.diploEvent(DiploEventTypes.DIPLOEVENT_ACCEPT_GIFT, -1, -1)
 			diploScreen.implementDeal()
 			diploScreen.setAIOffer(0)
 			self.setAIComment(self.getCommentID("AI_DIPLOCOMMENT_THANKS"))

@@ -104,6 +104,7 @@ def addEvents(eventManager):
 	DiploEvent("AI_DIPLOCOMMENT_OFFER_DEAL", "DealOffered", onDealOffered, sendTrade=True)
 	DiploEvent("AI_DIPLOCOMMENT_CANCEL_DEAL", "DealCanceled", onDealCanceled, sendTrade=True)
 	DiploEvent("USER_DIPLOCOMMENT_ACCEPT_OFFER", "DealAccepted", onDealAccepted, sendTrade=True)
+	DiploEvent("USER_DIPLOCOMMENT_ACCEPT_GIFT", "DealAccepted", onDealAccepted, sendTrade=True) # RI - Gift Truce
 	DiploEvent("USER_DIPLOCOMMENT_REJECT_OFFER", "DealRejected", onDealRejected, sendTrade=True)
 	
 	# Free Stuff

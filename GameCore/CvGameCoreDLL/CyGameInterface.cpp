@@ -352,6 +352,9 @@ void CyGamePythonInterface()
 		.def("getNuclearWinterLevel", &CyGame::getNuclearWinterLevel, "int ()")
 		// MOD - END - Better Nukes
 		.def("getSeparatismEra", &CyGame::getSeparatismEra, "int ()")
+		// MOD - START - RI - City Transfer Flip Messages
+		.def("changePlotFlipMessageSuppression", &CyGame::changePlotFlipMessageSuppression, "void (int)")
+		// MOD - END - RI - City Transfer Flip Messages
 		.def("setWarFlagMode", &CyGame::setWarFlagMode, "void (bool)")
 		.def("setUIFlagMode", &CyGame::setUIFlagMode, "void (bool)")
 		// MOD - START - RI - WASD Scroll

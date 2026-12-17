@@ -5865,10 +5865,12 @@
 			<Scale>1.5</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_THERMALBAD_ATRIUM">
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/thermalbad_atrium/bad_hof.nif</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>2.0</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_THERMALBAD_GIEBEL">
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/thermalbad_giebel/bad_giebel.nif</Attribute>
 			<Attribute Class="Rotation">0,265</Attribute>
 			<Scale>0.8</Scale>
 		</ArtRef>

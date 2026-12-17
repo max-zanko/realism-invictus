@@ -3315,7 +3315,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>1.4</fScale>
 			<fInterfaceScale>1.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/thermalbad_atrium/bad_hof.nif</NIF>
+			<NIF>Art/Structures/Buildings/thermalbad_atrium/bad_hof_pedia.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/bt_bad_atrium.dds</Button>
 		</BuildingArtInfo>
@@ -3325,7 +3325,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.4</fScale>
 			<fInterfaceScale>0.7</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/thermalbad_giebel/bad_giebel.nif</NIF>
+			<NIF>Art/Structures/Buildings/thermalbad_giebel/bad_giebel_pedia.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/bt_bad_giebel.dds</Button>
 		</BuildingArtInfo>

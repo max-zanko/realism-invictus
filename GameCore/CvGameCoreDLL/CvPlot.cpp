@@ -5838,7 +5838,10 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 				
 				if (eNewValue != NO_PLAYER)
 				{
-					if ((GET_PLAYER(getOwnerINLINE()).isHuman() || GET_PLAYER(eNewValue).isHuman()) && !(bConquest))
+					// MOD - START - RI - City Transfer Flip Messages
+					//if ((GET_PLAYER(getOwnerINLINE()).isHuman() || GET_PLAYER(eNewValue).isHuman()) && !(bConquest))
+					if ((GET_PLAYER(getOwnerINLINE()).isHuman() || GET_PLAYER(eNewValue).isHuman()) && !(bConquest) && !GC.getGameINLINE().isPlotFlipMessageSuppressed())
+					// MOD - END - RI - City Transfer Flip Messages
 					{
 						bool bShow = false;
 						bool bShowLost = false;
@@ -5997,7 +6000,7 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 			updateIrrigated();
 			updateYield();
 			// MOD - START - RI - Improvement Adjacency Yields
-			if (getImprovementType() != NO_IMPROVEMENT && GC.getImprovementInfo(getImprovementType()).isAdjacencySource())
+			if (isCity() || (getImprovementType() != NO_IMPROVEMENT && GC.getImprovementInfo(getImprovementType()).isAdjacencySource()))
 			{
 				updateAdjacentImprovementYields();
 			}
@@ -6993,6 +6996,9 @@ void CvPlot::setPlotCity(CvCity* pNewValue)
 
 		updateIrrigated();
 		updateYield();
+		// MOD - START - RI - Improvement Adjacency Yields
+		updateAdjacentImprovementYields();
+		// MOD - END - RI - Improvement Adjacency Yields
 
 		updateMinimapColor();
 
@@ -7452,7 +7458,7 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 		}
 		// MOD - END - Advanced Yield and Commerce Effects
 		// MOD - START - RI - Improvement Adjacency Yields
-		iYield += calculateAdjacentImprovementYieldChange(eImprovement, eYield, ePlayer, bDisplay);
+		iYield += calculateAdjacentImprovementYieldChange(eImprovement, eYield, ePlayer, pWorkingCity, bDisplay);
 		// MOD - END - RI - Improvement Adjacency Yields
 	}
 
@@ -7474,11 +7480,28 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 
 
 // MOD - START - RI - Improvement Adjacency Yields
-// Yield eImprovement on this plot receives from same-owner improvements in the four cardinal neighbours.
-// bDisplay reads the active team's revealed state, as calculateYield does for this plot itself.
-int CvPlot::calculateAdjacentImprovementYieldChange(ImprovementTypes eImprovement, YieldTypes eYield, PlayerTypes ePlayer, bool bDisplay) const
+// Some improvements only use adjacency while the city working them has a certain building.
+static bool isAdjacencyUnlocked(const CvImprovementInfo& kImprovement, const CvCity* pWorkingCity)
 {
-	if (ePlayer == NO_PLAYER || !GC.getImprovementInfo(eImprovement).isAdjacencyReceiver())
+	BuildingClassTypes ePrereq = (BuildingClassTypes)kImprovement.getAdjacencyPrereqBuildingClass();
+	if (ePrereq == NO_BUILDINGCLASS)
+	{
+		return true;
+	}
+	if (pWorkingCity == NULL)
+	{
+		return false;
+	}
+	BuildingTypes eBuilding = (BuildingTypes)GC.getCivilizationInfo(pWorkingCity->getCivilizationType()).getCivilizationBuildings(ePrereq);
+	return eBuilding != NO_BUILDING && pWorkingCity->getNumActiveBuilding(eBuilding) > 0;
+}
+
+// Yield eImprovement on this plot receives from same-owner improvements and cities in the four cardinal neighbours.
+// bDisplay reads the active team's revealed state, as calculateYield does for this plot itself.
+int CvPlot::calculateAdjacentImprovementYieldChange(ImprovementTypes eImprovement, YieldTypes eYield, PlayerTypes ePlayer, const CvCity* pWorkingCity, bool bDisplay) const
+{
+	if (ePlayer == NO_PLAYER || !GC.getImprovementInfo(eImprovement).isAdjacencyReceiver()
+		|| !isAdjacencyUnlocked(GC.getImprovementInfo(eImprovement), pWorkingCity))
 	{
 		return 0;
 	}
@@ -7486,6 +7509,7 @@ int CvPlot::calculateAdjacentImprovementYieldChange(ImprovementTypes eImprovemen
 	const CvImprovementInfo& kImprovement = GC.getImprovementInfo(eImprovement);
 	TeamTypes eActiveTeam = GC.getGameINLINE().getActiveTeam();
 	int iYield = 0;
+	int iSameType = 0;
 
 	for (int iI = 0; iI < NUM_CARDINALDIRECTION_TYPES; ++iI)
 	{
@@ -7508,16 +7532,32 @@ int CvPlot::calculateAdjacentImprovementYieldChange(ImprovementTypes eImprovemen
 			eAdjacentOwner = pAdjacentPlot->getOwnerINLINE();
 		}
 
-		if (eAdjacent != NO_IMPROVEMENT && eAdjacentOwner == ePlayer)
+		if (eAdjacentOwner != ePlayer)
+		{
+			continue;
+		}
+		if (pAdjacentPlot->isCity())
+		{
+			if (!bDisplay || pAdjacentPlot->getPlotCity()->isRevealed(eActiveTeam, false))
+			{
+				iYield += kImprovement.getAdjacentCityYieldChange(eYield);
+			}
+		}
+		else if (eAdjacent != NO_IMPROVEMENT)
 		{
 			iYield += kImprovement.getAdjacentImprovementYieldChange(eAdjacent, eYield);
+			if (eAdjacent == eImprovement)
+			{
+				iSameType++;
+			}
 		}
 	}
 
-	return iYield;
+	return iYield + kImprovement.getAdjacentSameTypeYieldTotal(iSameType, eYield);
 }
 
 // Yield eSource on this plot gives to receivers in the four cardinal neighbours (AI valuation only).
+// With same-type totals this is what one more neighbour changes, so it can be negative.
 int CvPlot::calculateAdjacentImprovementYieldProvided(ImprovementTypes eSource, YieldTypes eYield, PlayerTypes ePlayer) const
 {
 	if (eSource == NO_IMPROVEMENT || ePlayer == NO_PLAYER || getOwnerINLINE() != ePlayer
@@ -7537,16 +7577,36 @@ int CvPlot::calculateAdjacentImprovementYieldProvided(ImprovementTypes eSource, 
 		}
 
 		ImprovementTypes eAdjacent = pAdjacentPlot->getImprovementType();
-		if (eAdjacent != NO_IMPROVEMENT && GC.getImprovementInfo(eAdjacent).isAdjacencyReceiver())
+		if (eAdjacent == NO_IMPROVEMENT || !GC.getImprovementInfo(eAdjacent).isAdjacencyReceiver())
 		{
-			iYield += GC.getImprovementInfo(eAdjacent).getAdjacentImprovementYieldChange(eSource, eYield);
+			continue;
+		}
+		const CvImprovementInfo& kReceiver = GC.getImprovementInfo(eAdjacent);
+		if (!isAdjacencyUnlocked(kReceiver, pAdjacentPlot->getWorkingCity()))
+		{
+			continue;
+		}
+		iYield += kReceiver.getAdjacentImprovementYieldChange(eSource, eYield);
+
+		if (eAdjacent == eSource && kReceiver.hasAdjacentSameTypeYieldTotals())
+		{
+			int iOthers = 0; // the receiver's same-type neighbours besides this plot
+			for (int iJ = 0; iJ < NUM_CARDINALDIRECTION_TYPES; ++iJ)
+			{
+				CvPlot* pLoopPlot = plotCardinalDirection(pAdjacentPlot->getX_INLINE(), pAdjacentPlot->getY_INLINE(), (CardinalDirectionTypes)iJ);
+				if (pLoopPlot != NULL && pLoopPlot != this && pLoopPlot->getOwnerINLINE() == ePlayer && pLoopPlot->getImprovementType() == eSource)
+				{
+					iOthers++;
+				}
+			}
+			iYield += kReceiver.getAdjacentSameTypeYieldTotal(iOthers + 1, eYield) - kReceiver.getAdjacentSameTypeYieldTotal(iOthers, eYield);
 		}
 	}
 
 	return iYield;
 }
 
-// Recompute yields of receivers next to this plot after its source improvement or owner changed.
+// Recompute yields of receivers next to this plot after its source improvement, city or owner changed.
 void CvPlot::updateAdjacentImprovementYields()
 {
 	for (int iI = 0; iI < NUM_CARDINALDIRECTION_TYPES; ++iI)
@@ -7608,16 +7668,6 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay) const
 	}
 
 	iYield = calculateNatureYield(eYield, ((ePlayer != NO_PLAYER) ? GET_PLAYER(ePlayer).getTeam() : NO_TEAM));
-
-	// MOD - START - Better Nukes
-	if (eYield == YIELD_FOOD)
-	{
-		if (iYield > 0)
-		{
-			iYield = std::max(0, iYield - GC.getGameINLINE().getNuclearWinterFoodYieldEffect(GC.getGameINLINE().getNuclearWinterLevel()));
-		}
-	}
-	// MOD - END - Better Nukes
 
 	if (eImprovement != NO_IMPROVEMENT)
 	{
@@ -7733,6 +7783,14 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay) const
 		}
 		// MOD - END - Trait City Yield Bonuses
 	}
+
+	// MOD - START - RI - Nuclear Winter Total Food
+	// Applied to the tile's final food, so that improvements and other bonuses (and the city tile) are affected too
+	if (eYield == YIELD_FOOD)
+	{
+		iYield -= GC.getGameINLINE().getNuclearWinterFoodYieldEffect(GC.getGameINLINE().getNuclearWinterLevel());
+	}
+	// MOD - END - RI - Nuclear Winter Total Food
 
 	return std::max(0, iYield);
 }
@@ -11872,6 +11930,14 @@ int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUp
 	if (iThreshold > 0 && iYield >= iThreshold)
 		iYield += GC.getEXTRA_YIELD();
 	// K-Mod end
+
+	// MOD - START - RI - Nuclear Winter Total Food
+	// Same as in calculateYield()
+	if (eYield == YIELD_FOOD)
+	{
+		iYield -= GC.getGameINLINE().getNuclearWinterFoodYieldEffect(GC.getGameINLINE().getNuclearWinterLevel());
+	}
+	// MOD - END - RI - Nuclear Winter Total Food
 
 	//return iYield;
 	return std::max(0, iYield); // K-Mod - so that it matches calculateYield()

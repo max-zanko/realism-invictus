@@ -411,6 +411,13 @@
 	<ElementType name="AdjacentImprovementYieldChanges" content="eltOnly">
 		<element type="AdjacentImprovementYieldChange" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="AdjacentSameTypeYieldTotals" content="eltOnly">
+		<element type="AdjacentYields" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="AdjacentCityYieldChange" content="eltOnly">
+		<element type="iYield" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="AdjacencyPrereqBuildingClass" content="textOnly"/>
 	<!-- MOD - END - RI - Improvement Adjacency Yields -->
 	<ElementType name="PrereqTech" content="textOnly"/>
 	<ElementType name="TechYields" content="eltOnly">
@@ -585,6 +592,9 @@
 		<element type="RouteYieldChanges"/>
 		<!-- MOD - START - RI - Improvement Adjacency Yields -->
 		<element type="AdjacentImprovementYieldChanges" minOccurs="0"/>
+		<element type="AdjacentSameTypeYieldTotals" minOccurs="0"/>
+		<element type="AdjacentCityYieldChange" minOccurs="0"/>
+		<element type="AdjacencyPrereqBuildingClass" minOccurs="0"/>
 		<!-- MOD - END - RI - Improvement Adjacency Yields -->
 		<element type="WorldSoundscapeAudioScript" minOccurs="0"/>
 		<!-- MOD - START - Aid -->

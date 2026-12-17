@@ -6653,6 +6653,11 @@
 		<German>Ihre Kriegsvorbereitungen sind nicht mehr erforderlich.</German>
 	</TEXT>
 	<TEXT>
+		<Tag>USER_DIPLO_ACCEPT_GIFT_1</Tag>
+		<English>We accept your gift, and the peace treaty that comes with it.</English>
+		<German>Wir nehmen Euer Geschenk an, und damit auch den Friedensvertrag.</German>
+	</TEXT>
+	<TEXT>
 		<Tag>USER_DIPLO_WARPLAN_TARGET_1</Tag>
 		<English>%s1.</English>
 		<German>%s1.</German>

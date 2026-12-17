@@ -584,6 +584,7 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_iNuclearWinterLevel = 0;
 	// MOD - END - Better Nukes		
 	m_iSeparatismEra = 0;
+	m_iPlotFlipMessageSuppression = 0; // MOD - RI - City Transfer Flip Messages
 	m_iMaxPopulation = 0;
 	m_iMaxLand = 0;
 	m_iMaxTech = 0;

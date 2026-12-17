@@ -1234,11 +1234,10 @@ void CvCityAI::AI_chooseProduction()
 	// MOD - END - RI - War Restock
 	if (bRestock || (bMusterEligible && (bPlanMuster || warMusterHasPreyHold(GET_TEAM(getTeam()), pArea))))
 	{
-		const int iSiege = kPlayer.AI_countBombardUnits(UNITAI_ATTACK_CITY) + kPlayer.AI_countBombardUnitsMaking();
 		// MOD - RI - War Restock: restock is bounded by its stop condition, not by the pre-war muster's count
 		// MOD - RI - Scaled War Muster: a pending plan musters to its scaled target; the prey hold keeps the flat count
 		const int iMusterGoal = bPlanMuster ? iPlanMusterTarget : GC.getCachedINT(GD_WAR_MUSTER_ATTACKERS);
-		if (bRestock || kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_ATTACK_CITY) - iSiege < iMusterGoal)
+		if (bRestock || kPlayer.AI_warMusterAttackers(pArea, true) < iMusterGoal) // MOD - RI - War Launch Ownership: same count as readiness
 		{
 			UnitTypes eAttacker = NO_UNIT;
 			kPlayer.AI_bestCityUnitAIValue(UNITAI_ATTACK_CITY, this, &eAttacker, /*bAttackerOnly*/ true);
@@ -9725,9 +9724,10 @@ int CvCityAI::AI_getImprovementValue(CvPlot* pPlot, ImprovementTypes eImprovemen
 	// Team-agnostic fort aid makes an acts-as-city defensive improvement next to one of our cities a
 	// ready-made staging tile for an assault on it; never propose one there. Note this also means
 	// existing ring-1 Celtic fortified monasteries get replaced by ordinary economic improvements.
+	// Feature-bound ones (the Ksar) are exempt: their oasis would only get a plain Settlement instead.
 	{
 		const CvImprovementInfo& kImprovementInfo = GC.getImprovementInfo(eImprovement);
-		if (kImprovementInfo.isActsAsCity() && kImprovementInfo.getDefenseModifier() > 0 && pPlot->isAdjacentTeamCity(getTeam()))
+		if (kImprovementInfo.isActsAsCity() && kImprovementInfo.getDefenseModifier() > 0 && !kImprovementInfo.isRequiresFeature() && pPlot->isAdjacentTeamCity(getTeam()))
 		{
 			if (peBestBuild != NULL)
 			{
@@ -13513,7 +13513,14 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 				}
 			}
 		}	
-		if (iValue > iBestValue)
+		// MOD - START - RI - Unique Improvement Ties
+		// On equal value our unique improvement beats the generic one (Ksar over Settlement). Only our own civ's uniques
+		// count: one that only a captured worker can build would leave the tile waiting for that worker.
+		const bool bUniqueTie = (iValue == iBestValue && eBestBuild != NO_BUILD && eBestTempBuild != NO_BUILD
+			&& GC.getImprovementInfo(eImprovement).isUniqueImprovement()
+			&& GC.getCivilizationInfo(kOwner.getCivilizationType()).canProduceImprovement(eImprovement));
+		if (iValue > iBestValue || bUniqueTie)
+		// MOD - END - RI - Unique Improvement Ties
 		{
 			iBestValue = iValue;
 			eBestBuild = eBestTempBuild;

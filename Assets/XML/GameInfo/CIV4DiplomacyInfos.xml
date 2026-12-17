@@ -12466,5 +12466,19 @@
 			</Responses>
 		</DiplomacyInfo>
 		<!-- K-Mod end -->
+		<DiplomacyInfo>
+			<Type>USER_DIPLOCOMMENT_ACCEPT_GIFT</Type>
+			<Responses>
+				<Response>
+					<Civilizations/>
+					<Leaders/>
+					<Attitudes/>
+					<DiplomacyPowers/>
+					<DiplomacyText>
+						<Text>USER_DIPLO_ACCEPT_GIFT_1</Text>
+					</DiplomacyText>
+				</Response>
+			</Responses>
+		</DiplomacyInfo>
 	</DiplomacyInfos>
 </Civ4DiplomacyInfos>

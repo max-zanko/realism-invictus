@@ -4637,6 +4637,10 @@ public:
 	int* getRouteYieldChangesArray(int i);				// For Moose - CvWidgetData XXX
 	// MOD - START - RI - Improvement Adjacency Yields
 	int getAdjacentImprovementYieldChange(int iImprovement, int iYield) const;
+	int getAdjacentSameTypeYieldTotal(int iCount, int iYield) const; // iCount same-type neighbours, 0..4
+	bool hasAdjacentSameTypeYieldTotals() const;
+	int getAdjacentCityYieldChange(int iYield) const;
+	int getAdjacencyPrereqBuildingClass() const;
 	bool isAdjacencyReceiver() const;
 	bool isAdjacencySource() const;
 	void cacheAdjacencySource();
@@ -4788,7 +4792,11 @@ protected:
 	int** m_ppiRouteYieldChanges;
 	// MOD - START - RI - Improvement Adjacency Yields
 	int* m_piAdjacentImprovementYieldChanges; // [improvement * NUM_YIELD_TYPES + yield]; NULL unless the tag is present
-	bool m_bAdjacencyReceiver; // any non-zero entry above
+	int* m_piAdjacentSameTypeYieldTotals; // [(same-type neighbours - 1) * NUM_YIELD_TYPES + yield]; NULL unless the tag is present
+	int* m_piAdjacentCityYieldChange; // NULL unless the tag is present
+	CvString m_szAdjacencyPrereqBuildingClass; // resolved in cacheAdjacencySource: building classes load after improvements
+	int m_iAdjacencyPrereqBuildingClass;
+	bool m_bAdjacencyReceiver; // any adjacency yields at all
 	bool m_bAdjacencySource; // some receiver lists this improvement (cacheAdjacencySource)
 	// MOD - END - RI - Improvement Adjacency Yields
 

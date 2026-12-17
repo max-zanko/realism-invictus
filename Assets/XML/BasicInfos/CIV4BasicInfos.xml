@@ -67,6 +67,16 @@
 			<Civilopedia>TXT_KEY_CONCEPT_DRAFT_PEDIA</Civilopedia>
 		</ConceptInfo>
 		<ConceptInfo>
+			<Type>CONCEPT_EPIDEMICS</Type>
+			<Description>TXT_KEY_CONCEPT_EPIDEMICS</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_EPIDEMICS_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_ESPIONAGE</Type>
+			<Description>TXT_KEY_ESPIONAGE_CULTURE</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_ESPIONAGE_PEDIA_SR</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
 			<Type>CONCEPT_EXPLORATION</Type>
 			<Description>TXT_KEY_CONCEPT_EXPLORATION</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_EXPLORATION_PEDIA</Civilopedia>
@@ -177,11 +187,6 @@
 			<Civilopedia>TXT_KEY_CONCEPT_TERRAIN_PEDIA</Civilopedia>
 		</ConceptInfo>
 		<ConceptInfo>
-			<Type>CONCEPT_TRADE</Type>
-			<Description>TXT_KEY_CONCEPT_TRADE</Description>
-			<Civilopedia>TXT_KEY_CONCEPT_TRADE_PEDIA</Civilopedia>
-		</ConceptInfo>
-		<ConceptInfo>
 			<Type>CONCEPT_TRANSPORT</Type>
 			<Description>TXT_KEY_CONCEPT_TRANSPORT</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_TRANSPORT_PEDIA</Civilopedia>
@@ -235,6 +240,11 @@
 			<Type>CONCEPT_IRRIGATION</Type>
 			<Description>TXT_KEY_CONCEPT_IRRIGATION</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_IRRIGATION_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_TECH_TRANSFER</Type>
+			<Description>TXT_KEY_CONCEPT_TECH_TRANSFER</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_TECH_TRANSFER_PEDIA</Civilopedia>
 		</ConceptInfo>
 		<!-- MOD - START - RI - Religion Rework -->
 		<ConceptInfo>

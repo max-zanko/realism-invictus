@@ -614,7 +614,19 @@ int CvPlayerAI::AI_estimateCityDefenders10(const CvCity* pCity) const
 }
 
 // MOD - START - RI - Scaled War Muster
-// Attack-city units we want in pArea before launching a war on eTarget. A total war scales with the estimated
+// MOD - START - RI - War Launch Ownership
+// Defenders (tenths) we expect in an enemy city: what we see if the city is visible, else the era estimate.
+int CvPlayerAI::AI_expectedCityDefenders10(const CvCity* pCity) const
+{
+	if (pCity->isVisible(getTeam(), false))
+	{
+		return 10 * pCity->plot()->getNumDefenders(pCity->getOwnerINLINE());
+	}
+	return AI_estimateCityDefenders10(pCity);
+}
+// MOD - END - RI - War Launch Ownership
+
+// Attack-city units we want in pArea before launching a war on eTarget. A total war scales with the expected
 // defenders of the target's cities there that we have revealed (WAR_MUSTER_DEFENDER_PERCENT, capped at
 // WAR_MUSTER_MAX_ATTACKERS); limited wars and dogpiles keep the flat WAR_MUSTER_ATTACKERS, which is also the floor.
 // The optional outputs (summed defenders in tenths, revealed cities counted, unrevealed cities skipped) are for logging.
@@ -648,7 +660,7 @@ int CvPlayerAI::AI_warMusterTarget(const CvArea* pArea, TeamTypes eTarget, int* 
 					continue;
 				}
 				iCities++;
-				iDefenders10 += AI_estimateCityDefenders10(pLoopCity);
+				iDefenders10 += AI_expectedCityDefenders10(pLoopCity); // MOD - RI - War Launch Ownership
 			}
 		}
 	}
@@ -672,22 +684,61 @@ int CvPlayerAI::AI_warMusterTarget(const CvArea* pArea, TeamTypes eTarget, int* 
 	return std::max(iFloor, std::min(GC.getCachedINT(GD_WAR_MUSTER_MAX_ATTACKERS), iScaled));
 }
 
-// Capture-capable attack-city units we have in pArea: built ones, plus those in training if bTraining. Siege is
-// subtracted player-wide, as the original muster did.
+// MOD - START - RI - War Launch Ownership
+// City attackers we have in pArea: built ones, plus those being trained there if bTraining. A unit counts if it is a
+// capable city attacker (the rule that decides who may join and stay in a city attack stack) and has the attack-city
+// role or marches in a stack led by one. Siege never counts.
 int CvPlayerAI::AI_warMusterAttackers(CvArea* pArea, bool bTraining) const
 {
 	if (pArea == NULL)
 	{
 		return 0;
 	}
-	int iUnits = bTraining ? AI_totalAreaUnitAIs(pArea, UNITAI_ATTACK_CITY) : pArea->getNumAIUnits(getID(), UNITAI_ATTACK_CITY);
-	iUnits -= AI_countBombardUnits(UNITAI_ATTACK_CITY);
+	int iUnits = 0;
+	int iLoop;
+	for (const CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+	{
+		if (pLoopUnit->area() == pArea && pLoopUnit->getDomainType() == DOMAIN_LAND && pLoopUnit->bombardRate() <= 0
+			&& (pLoopUnit->AI_getUnitAIType() == UNITAI_ATTACK_CITY || pLoopUnit->getGroup()->getHeadUnitAI() == UNITAI_ATTACK_CITY)
+			&& AI_isCapableCityAttacker(pLoopUnit->getUnitType(), pArea))
+		{
+			iUnits++;
+		}
+	}
 	if (bTraining)
 	{
-		iUnits -= AI_countBombardUnitsMaking();
+		for (const CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+		{
+			if (pLoopCity->area() != pArea || pLoopCity->getProductionUnitAI() != UNITAI_ATTACK_CITY)
+			{
+				continue;
+			}
+			const UnitTypes eUnit = pLoopCity->getProductionUnit();
+			if (eUnit != NO_UNIT && GC.getUnitInfo(eUnit).getBombardRate() <= 0 && AI_isCapableCityAttacker(eUnit, pArea))
+			{
+				iUnits++;
+			}
+		}
 	}
-	return std::max(0, iUnits);
+	return iUnits;
 }
+
+// Is the army for a planned war on eTarget raised in pArea? AI_warMusterTarget is what cities build towards, and its
+// floor is a build order, not a judgement of this enemy: never wait for more attackers than it is expected to have
+// defenders. False if we have revealed none of its cities there.
+bool CvPlayerAI::AI_isWarMusterMet(CvArea* pArea, TeamTypes eTarget) const
+{
+	int iDefenders10 = 0;
+	int iCities = 0;
+	const int iGoal = AI_warMusterTarget(pArea, eTarget, &iDefenders10, &iCities);
+	if (iCities <= 0)
+	{
+		return false;
+	}
+	const int iNeeded = std::max(1, std::min(iGoal, (iDefenders10 + 9) / 10));
+	return AI_warMusterAttackers(pArea, false) >= iNeeded;
+}
+// MOD - END - RI - War Launch Ownership
 // MOD - END - RI - Scaled War Muster
 
 // Best base combat among non-limited land city-defence units we can currently build. Refreshed on tech (setHasTech), so
@@ -22907,6 +22958,7 @@ void CvPlayerAI::AI_doReligion()
 
 // MOD - START - RI - Gift Truce
 // Like accepted tribute, an accepted gift binds both sides to a peace treaty; returns false where no treaty can be signed.
+// Only for AI recipients: humans sign through DIPLOEVENT_ACCEPT_GIFT, because the trade screen drops treaty items in peacetime.
 bool CvPlayerAI::AI_addGiftTruce(PlayerTypes eRecipient, CLinkList<TradeData>& ourList, CLinkList<TradeData>& theirList) const
 {
 	const TeamTypes eTeam = GET_PLAYER(eRecipient).getTeam();
@@ -23753,7 +23805,7 @@ void CvPlayerAI::AI_doDiplo()
 													ourList.insertAtEnd(item);
 													// MOD - START - RI - Gift Truce
 													// gifts can buy safety, and turning one down keeps the recipient free to attack; an AI recipient refuses while it plans war on us
-													const bool bTruce = AI_addGiftTruce((PlayerTypes)iI, ourList, theirList);
+													const bool bTruce = !GET_PLAYER((PlayerTypes)iI).isHuman() && AI_addGiftTruce((PlayerTypes)iI, ourList, theirList);
 													// MOD - END - RI - Gift Truce
 
 													AI_changeContactTimer(((PlayerTypes)iI), CONTACT_GIVE_HELP, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_GIVE_HELP));
@@ -23764,7 +23816,6 @@ void CvPlayerAI::AI_doDiplo()
 														FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
 														pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_GIVE_HELP"));
 														pDiplo->setAIContact(true);
-														pDiplo->setOurOfferList(theirList); // MOD - RI - Gift Truce: the recipient's side of the treaty
 														pDiplo->setTheirOfferList(ourList);
 														gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
 														abContacted[eGiftTeam] = true;
@@ -23818,11 +23869,9 @@ void CvPlayerAI::AI_doDiplo()
 														if (eBestGiveTech != NO_TECH)
 														{
 															ourList.clear();
-															theirList.clear(); // MOD - RI - Gift Truce
 
 															setTradeItem(&item, TRADE_TECHNOLOGIES, eBestGiveTech);
 															ourList.insertAtEnd(item);
-															AI_addGiftTruce((PlayerTypes)iI, ourList, theirList); // MOD - RI - Gift Truce
 
 															if (!(abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()]))
 															{
@@ -23831,7 +23880,6 @@ void CvPlayerAI::AI_doDiplo()
 																FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
 																pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_GIVE_HELP"));
 																pDiplo->setAIContact(true);
-																pDiplo->setOurOfferList(theirList); // MOD - RI - Gift Truce: the recipient's side of the treaty
 																pDiplo->setTheirOfferList(ourList);
 																gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
 																abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
@@ -32222,13 +32270,14 @@ int CvPlayerAI::AI_getAttitudeWeight(PlayerTypes ePlayer) const
 // True if eImprovement is a fort (defensive acts-as-city improvement) and we already own one within
 // AI_FORT_MIN_SPACING plots of pPlot. A held fort dominates the tiles around it, so a second fort next
 // to it adds little and hands an attacker a second staging tile.
+// Feature-bound ones (the Ksar) are never blocked: their oasis would only get a plain Settlement instead.
 bool CvPlayerAI::AI_isFortSpacingBlocked(const CvPlot* pPlot, ImprovementTypes eImprovement) const
 {
 	if (eImprovement == NO_IMPROVEMENT)
 		return false;
 
 	const CvImprovementInfo& kImprovement = GC.getImprovementInfo(eImprovement);
-	if (!kImprovement.isActsAsCity() || kImprovement.getDefenseModifier() <= 0)
+	if (!kImprovement.isActsAsCity() || kImprovement.getDefenseModifier() <= 0 || kImprovement.isRequiresFeature())
 		return false;
 
 	const int iRange = GC.getCachedINT(GD_AI_FORT_MIN_SPACING);

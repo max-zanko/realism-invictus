@@ -673,6 +673,11 @@ public:
 	// MOD - END - Better Nukes
 	
 	int getSeparatismEra() const; 																		// Exposed to Python
+	// MOD - START - RI - City Transfer Flip Messages
+	// While > 0, CvPlot::setOwner shows no "cultural pressure" messages. Use CvPlotFlipMessageSuppressor in C++.
+	void changePlotFlipMessageSuppression(int iChange) { m_iPlotFlipMessageSuppression += iChange; }	// Exposed to Python
+	bool isPlotFlipMessageSuppressed() const { return (m_iPlotFlipMessageSuppression > 0); }
+	// MOD - END - RI - City Transfer Flip Messages
 	void updateSeparatsimEra(int iNewValue);
 	void randomizeLeaders();	
 
@@ -963,6 +968,21 @@ protected:
 	bool m_bPromotionGlowSynced;
 	std::vector<IDInfo> m_aPromotionGlowUnits;
 	// MOD - END - RI - Promotion Glow
+	// MOD - START - RI - City Transfer Flip Messages
+	int m_iPlotFlipMessageSuppression; // transient, not serialized
+	// MOD - END - RI - City Transfer Flip Messages
 };
+
+// MOD - START - RI - City Transfer Flip Messages
+// Scope guard: released on every exit path, and safe to nest
+class CvPlotFlipMessageSuppressor
+{
+public:
+	explicit CvPlotFlipMessageSuppressor(CvGame& kGame) : m_kGame(kGame) { m_kGame.changePlotFlipMessageSuppression(1); }
+	~CvPlotFlipMessageSuppressor() { m_kGame.changePlotFlipMessageSuppression(-1); }
+private:
+	CvGame& m_kGame;
+};
+// MOD - END - RI - City Transfer Flip Messages
 
 #endif

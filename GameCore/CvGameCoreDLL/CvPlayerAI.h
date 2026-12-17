@@ -55,6 +55,10 @@ public:
 	int AI_estimateCityDefenders10(const CvCity* pCity) const;
 	int AI_warMusterTarget(const CvArea* pArea, TeamTypes eTarget, int* piDefenders10 = NULL, int* piCities = NULL, int* piUnrevealed = NULL) const;
 	int AI_warMusterAttackers(CvArea* pArea, bool bTraining) const;
+	// MOD - START - RI - War Launch Ownership
+	int AI_expectedCityDefenders10(const CvCity* pCity) const;
+	bool AI_isWarMusterMet(CvArea* pArea, TeamTypes eTarget) const;
+	// MOD - END - RI - War Launch Ownership
 	// MOD - END - RI - Scaled War Muster
 	int AI_getBestCityDefenderCombat() const { return m_iBestCityDefenderCombat; }
 	void AI_updateBestCityDefenderCombat();

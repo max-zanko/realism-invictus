@@ -577,7 +577,7 @@
 			<iCost>1200</iCost>
 			<iNukeInterception>0</iNukeInterception>
 			<iTechShare>0</iTechShare>
-			<iGlobalEpidemicModifier>0</iGlobalEpidemicModifier>
+			<iGlobalEpidemicModifier>-10</iGlobalEpidemicModifier>
 			<bNoMalarialEpidemic>1</bNoMalarialEpidemic>
 			<iGlobalHealth>1</iGlobalHealth>
 			<EveryoneSpecialUnit>NONE</EveryoneSpecialUnit>
@@ -788,8 +788,8 @@
 			<iCost>1500</iCost>
 			<iNukeInterception>0</iNukeInterception>
 			<iTechShare>0</iTechShare>
-			<iGlobalEpidemicModifier>-30</iGlobalEpidemicModifier>
-			<iGlobalHealth>1</iGlobalHealth>
+			<iGlobalEpidemicModifier>-10</iGlobalEpidemicModifier>
+			<iGlobalHealth>2</iGlobalHealth>
 			<EveryoneSpecialUnit>NONE</EveryoneSpecialUnit>
 			<EveryoneSpecialBuilding>NONE</EveryoneSpecialBuilding>
 			<bSpaceship>0</bSpaceship>

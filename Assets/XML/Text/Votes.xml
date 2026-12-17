@@ -257,4 +257,9 @@
 		<German>Kommunistisches Dogma durchsetzen: Weltrevolution</German>
 	</TEXT>
 
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_DEFENSIVE_PACT</Tag>
+		<English>Sign an Alliance</English>
+		<German>Ein B&#252;ndnis schlie&#223;en</German>
+	</TEXT>
 </Civ4GameText>

@@ -8869,7 +8869,15 @@
 			<TriggerTexts>
 				<TriggerText>
 					<Text>TXT_KEY_EVENT_TRIGGER_CIGARETTE_SMOKER_1</Text>
-					<Era>NONE</Era>
+					<Era>ERA_INDUSTRIAL</Era>
+				</TriggerText>
+				<TriggerText>
+					<Text>TXT_KEY_EVENT_TRIGGER_CIGARETTE_SMOKER_1</Text>
+					<Era>ERA_MODERN</Era>
+				</TriggerText>
+				<TriggerText>
+					<Text>TXT_KEY_EVENT_TRIGGER_CIGARETTE_SMOKER_1</Text>
+					<Era>ERA_FUTURE</Era>
 				</TriggerText>
 				<TriggerText>
 					<Text>TXT_KEY_EVENT_TRIGGER_CIGARETTE_SMOKER_2</Text>

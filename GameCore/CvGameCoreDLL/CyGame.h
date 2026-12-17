@@ -363,6 +363,9 @@ public:
 	int getNuclearWinterLevel() const;
 	// MOD - END - Better Nukes
 	int getSeparatismEra() const;
+	// MOD - START - RI - City Transfer Flip Messages
+	void changePlotFlipMessageSuppression(int iChange);
+	// MOD - END - RI - City Transfer Flip Messages
 	void setWarFlagMode(bool bWar);
 	void setUIFlagMode(bool bUI);
 	// MOD - START - RI - WASD Scroll

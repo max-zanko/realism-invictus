@@ -1532,6 +1532,14 @@ int CyGame::getSeparatismEra() const
 	return (NULL != m_pGame ? m_pGame->getSeparatismEra() : -1);
 }
 
+// MOD - START - RI - City Transfer Flip Messages
+void CyGame::changePlotFlipMessageSuppression(int iChange)
+{
+	if (m_pGame)
+		m_pGame->changePlotFlipMessageSuppression(iChange);
+}
+// MOD - END - RI - City Transfer Flip Messages
+
 void CyGame::setWarFlagMode(bool bWar)
 {
 	smc::BtS_EXE.setWarFlagKey(bWar);

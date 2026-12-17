@@ -1509,9 +1509,6 @@ bool CvUnitAI::AI_considerDOW(CvPlot* pPlot)
 	CvTeamAI& kOurTeam = GET_TEAM(getTeam());
 	TeamTypes ePlotTeam = pPlot->getTeam();
 
-		// If we went to the trouble of preparing an actual naval invasion, we might as well go ahead and risk it unless the odds got too drastic in the meantime
-		int iPowerRatioThreshold = (AI_getUnitAIType() == UNITAI_ASSAULT_SEA) ? 80 : 100;
-
 	// Note: We might be a transport ship which ignores borders, but with escorts and cargo who don't ignore borders.
 	// So, we should check that the whole group can enter the borders. (There are be faster ways to check, but this is good enough.)
 	// If it's an amphibious landing, lets just assume that our cargo will need a DoW!
@@ -1519,40 +1516,18 @@ bool CvUnitAI::AI_considerDOW(CvPlot* pPlot)
 	{
 		if (ePlotTeam != NO_TEAM && kOurTeam.AI_isSneakAttackReady(ePlotTeam))
 		{
-			if (kOurTeam.getPower(false) >= GET_TEAM(ePlotTeam).getPower(false) * iPowerRatioThreshold / 100)
-			// Let's not try sneak attacking someone who is stronger than us; this is likely suicidal - even if we're planning a war with them, let's actually carry out the plan!
+			// MOD - START - RI - War Launch Ownership
+			// A ready plan is the permission to declare: CvTeamAI::AI_doWar has already checked power and the muster, and takes
+			// the plan back if that changes. Don't add conditions here: targeting and pathfinding can't see them, so the group
+			// would keep ordering a move it can't make.
+			if (kOurTeam.canDeclareWar(ePlotTeam))
 			{
-				// MOD - START - RI - Scaled War Muster
-				// Don't let the first ready stack start a total war while the rest of the army is still being raised: hold
-				// the declaration until our attack-city units on this landmass meet the muster target, for at most
-				// WAR_MUSTER_MAX_HOLD_TURNS after the plan matured. Naval landings are not held. Movement never declares war,
-				// so a held group still walks up to the border and the army gathers there.
-				if (AI_getUnitAIType() != UNITAI_ASSAULT_SEA && !getGroup()->isAmphibPlot(pPlot) && pPlot->area() == area()
-					&& kOurTeam.AI_getWarPlan(ePlotTeam) == WARPLAN_TOTAL
-					&& kOurTeam.AI_getWarPlanStateCounter(ePlotTeam) < GC.getCachedINT(GD_WAR_MUSTER_MAX_HOLD_TURNS))
-				{
-					const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
-					const int iMusterAttackers = kOwner.AI_warMusterAttackers(area(), false);
-					const int iMusterTarget = kOwner.AI_warMusterTarget(area(), ePlotTeam);
-					if (iMusterAttackers < iMusterTarget)
-					{
-						return false;
-					}
-				}
-				// MOD - END - RI - Scaled War Muster
-				if (kOurTeam.canDeclareWar(ePlotTeam))
-				{
-					if (gUnitLogLevel > 0) logBBAI("    %S declares war on %S with AI_considerDOW (%S - %S).", kOurTeam.getName().GetCString(), GET_TEAM(ePlotTeam).getName().GetCString(), getName(0).GetCString(), GC.getUnitAIInfo(AI_getUnitAIType()).getDescription());
-					kOurTeam.declareWar(ePlotTeam, true, NO_WARPLAN);
-					getPathFinder().Reset();
-					return true;
-				}
+				if (gUnitLogLevel > 0) logBBAI("    %S declares war on %S with AI_considerDOW (%S - %S).", kOurTeam.getName().GetCString(), GET_TEAM(ePlotTeam).getName().GetCString(), getName(0).GetCString(), GC.getUnitAIInfo(AI_getUnitAIType()).getDescription());
+				kOurTeam.declareWar(ePlotTeam, true, NO_WARPLAN);
+				getPathFinder().Reset();
+				return true;
 			}
-			else
-			{
-				// The party is over, let's all pack up and go home
-				getGroup()->AI_setMissionAI(NO_MISSIONAI, 0, 0);
-			}
+			// MOD - END - RI - War Launch Ownership
 		}
 	}
 	return false;
@@ -3533,46 +3508,6 @@ void CvUnitAI::AI_attackCityMove()
 			pTargetCity = AI_pickTargetCity(iMoveFlags, MAX_INT, bHuntBarbs);
 	}
 	
-	if (pTargetCity != NULL && !isEnemy(pTargetCity->getTeam()))
-	{
-		CvTeamAI& kOurTeam = GET_TEAM(getTeam());
-		TeamTypes eTargetTeam = pTargetCity->getTeam();
-		
-		if (kOurTeam.AI_isSneakAttackReady(eTargetTeam) && kOurTeam.canDeclareWar(eTargetTeam) && kOurTeam.getPower(false) < GET_TEAM(eTargetTeam).getPower(false))
-		{
-			// We made an honest effort at a sneak attack here, but realized our enemy is too strong; don't stand there salivating at the border, pack up and go home
-			if (getGroup()->AI_getMissionAIType() == MISSIONAI_ASSAULT)
-			{
-				getGroup()->AI_setMissionAI(NO_MISSIONAI, 0, 0);
-			}
-			pTargetCity = NULL; 
-		}
-	}
-
-	
-	if (getGroup()->AI_getMissionAIType() == MISSIONAI_PILLAGE)
-	{
-		CvPlot* pMissionPlot = getGroup()->AI_getMissionAIPlot();
-
-		// MOD - START - RI - Pillage Mission Unowned Plot
-		// an unowned plot has no team to sneak-attack (NO_TEAM would index the war arrays at -1)
-		if (pMissionPlot != NULL && pMissionPlot->getTeam() != NO_TEAM && !isEnemy(pMissionPlot->getTeam()))
-		// MOD - END - RI - Pillage Mission Unowned Plot
-		{
-			
-			CvTeamAI& kOurTeam = GET_TEAM(getTeam());
-			TeamTypes eTargetTeam = pMissionPlot->getTeam();
-			
-			if (kOurTeam.AI_isSneakAttackReady(eTargetTeam) && 
-				kOurTeam.canDeclareWar(eTargetTeam) &&
-				kOurTeam.getPower(false) < GET_TEAM(eTargetTeam).getPower(false))
-			{
-				// While we could stand at the ready waiting to pillage once (if) we reach the required power ratio, the unit could probably be better used elsewhere 
-				getGroup()->AI_setMissionAI(NO_MISSIONAI, 0, 0);
-			}
-		}
-	}
-
 	// RI: Decide whether sitting in enemy territory is justified, or whether we should pull back. Camping is only worthwhile while we actually wait for nearby actual reinforcements (not abstract "when we build some"), and only with a healthy stack.
 	int iInboundReinforcements;
 	{
@@ -9196,8 +9131,11 @@ void CvUnitAI::AI_exploreSeaMove()
 		if ((plot()->getFeatureType() == NO_FEATURE) || (GC.getFeatureInfo(plot()->getFeatureType()).getTurnDamage() == 0) || getGroup()->isImmuneToDamageFromFeature(plot()->getFeatureType()))
 		// MOD - END - Feature Damage Immunity
 		{
-			getGroup()->pushMission(MISSION_HEAL);
-			return;
+			if (canHeal(plot())) // MOD - RI - Heal Mission Check
+			{
+				getGroup()->pushMission(MISSION_HEAL);
+				return;
+			}
 		}
 	}
 
@@ -15179,8 +15117,22 @@ bool CvUnitAI::AI_heal(int iDamagePercent, int iMaxPath)
             {
                 if (!(isAlwaysHeal()))
                 {
-                    getGroup()->pushMission(MISSION_HEAL, -1, -1, 0, false, false, MISSIONAI_HEAL);
-                    return true;
+                    // MOD - START - RI - Heal Mission Check
+                    // A heal order that can't start here is dropped without using our moves, and we would be asked again at
+                    // once. An epidemic stops healing in a city but passes, so we wait it out here instead of leaving the
+                    // garrison. Any other reason we can't heal here falls through to the rest of our orders.
+                    if (canHeal(plot()))
+                    {
+                        getGroup()->pushMission(MISSION_HEAL, -1, -1, 0, false, false, MISSIONAI_HEAL);
+                        return true;
+                    }
+                    const CvCity* pCity = plot()->getPlotCity();
+                    if (pCity != NULL && pCity->isEpidemic() && !isMechUnit())
+                    {
+                        getGroup()->pushMission(MISSION_SKIP, -1, -1, 0, false, false, MISSIONAI_HEAL);
+                        return true;
+                    }
+                    // MOD - END - RI - Heal Mission Check
                 }
             }
         }
@@ -15268,7 +15220,8 @@ bool CvUnitAI::AI_heal(int iDamagePercent, int iMaxPath)
 		{
 			return true;
 		}
-		else if (healRate(plot()) > 10)
+		// MOD - RI - Heal Mission Check: the head unit's heal rate doesn't mean any hurt unit here can heal
+		else if (healRate(plot()) > 10 && pGroup->canStartMission(MISSION_HEAL, -1, -1, 0, plot()))
 	    {
             pGroup->pushMission(MISSION_HEAL, -1, -1, 0, false, false, MISSIONAI_HEAL);
             return true;
@@ -18438,7 +18391,7 @@ CvCity* CvUnitAI::AI_pickTargetCity(int iFlags, int iMaxPathTurns, bool bHuntBar
 								// capital unless our force can crush the capital outright (then it wins on base value, as it should).
 								{
 									int iDef = iEnemyDefence;
-									if (iDef <= 0) // fogged: don't let an unscouted fortress read as a soft touch
+									if (iDef < 0) // fogged: don't let an unscouted fortress read as a soft touch (0 = we can see it is empty)
 										iDef = kOwner.AI_estimateCityDefence(pLoopCity);
 									if (iDef > 0)
 									{
@@ -19228,18 +19181,6 @@ bool CvUnitAI::AI_pillageAroundCity(CvCity* pTargetCity, int iBonusValueThreshol
 		// K-Mod
 		FAssert(getGroup()->AI_isDeclareWar());
 		
-		if (!isEnemy(pBestPillagePlot->getTeam()))
-		{
-			CvTeamAI& kOurTeam = GET_TEAM(getTeam());
-			TeamTypes eTargetTeam = pBestPillagePlot->getTeam();
-			
-			if (kOurTeam.AI_isSneakAttackReady(eTargetTeam) && kOurTeam.canDeclareWar(eTargetTeam) && kOurTeam.getPower(false) < GET_TEAM(eTargetTeam).getPower(false))
-			// Do NOT poke the bear just to do some pillaging
-			{
-				return false;
-			}
-		}
-		
 		if (AI_considerPathDOW(pBestPlot, iFlags))
 		{
 			if (!generatePath(pBestPillagePlot, iFlags, true, &iPathTurns))
@@ -19501,22 +19442,6 @@ bool CvUnitAI::AI_anyAttack(int iRange, int iOddsThreshold, int iFlags, int iMin
 	if (pBestPlot != NULL)
 	{
 		FAssert(!atPlot(pBestPlot));
-		
-		if (bDeclareWar && !isEnemy(pBestPlot->getTeam()))
-		{
-			CvTeamAI& kOurTeam = GET_TEAM(getTeam());
-			TeamTypes eTargetTeam = pBestPlot->getTeam();
-			
-			if (eTargetTeam != NO_TEAM)
-			{
-				if (kOurTeam.AI_isSneakAttackReady(eTargetTeam) && kOurTeam.canDeclareWar(eTargetTeam) && kOurTeam.getPower(false) < GET_TEAM(eTargetTeam).getPower(false))
-				{
-					// I know this worker looks very tempting, but let's not anger someone stronger than us just because of that
-					return false;
-				}	
-			}
-
-		}		
 		
 		// K-Mod
 		if (AI_considerPathDOW(pBestPlot, iFlags))

@@ -2634,6 +2634,43 @@ bool CvTeamAI::AI_isBlocWarTarget(TeamTypes eTarget) const
 }
 // MOD - END - RI - bloc/runaway total-war target test
 
+// MOD - START - RI - War Launch Ownership
+// Is our own power enough to attack eTarget? We don't start a war on someone stronger than us, allies or not. A ready
+// plan against an overseas target may slip to 80%: a prepared naval invasion is worth some risk.
+// Only AI_doWar and plan creation ask this. A ready plan IS the permission to declare, so units never re-check it.
+bool CvTeamAI::AI_isStrongEnoughToLaunch(TeamTypes eTarget, bool bPlanReady) const
+{
+	const int iOurPower = getPower(false);
+	const int iTheirPower = GET_TEAM(eTarget).getPower(false);
+	if (iOurPower >= iTheirPower)
+	{
+		return true;
+	}
+	return bPlanReady && iOurPower >= iTheirPower * 80 / 100 && !AI_isLandTarget(eTarget);
+}
+
+// Has any member raised the army for a planned war on eTarget, on a primary landmass we share? Never true overseas.
+bool CvTeamAI::AI_isWarMusterMet(TeamTypes eTarget) const
+{
+	int iLoop;
+	for (CvArea* pLoopArea = GC.getMapINLINE().firstArea(&iLoop); pLoopArea != NULL; pLoopArea = GC.getMapINLINE().nextArea(&iLoop))
+	{
+		if (!AI_isPrimaryArea(pLoopArea) || GET_TEAM(eTarget).countNumCitiesByArea(pLoopArea) <= 0)
+		{
+			continue;
+		}
+		for (PlayerIterator itM = m_aeLivingTeamMembers.begin(); itM != m_aeLivingTeamMembers.end(); ++itM)
+		{
+			if (pLoopArea->getCitiesPerPlayer(*itM) > 0 && GET_PLAYER(*itM).AI_isWarMusterMet(pLoopArea, eTarget))
+			{
+				return true;
+			}
+		}
+	}
+	return false;
+}
+// MOD - END - RI - War Launch Ownership
+
 int CvTeamAI::AI_startWarVal(TeamTypes eTarget, WarPlanTypes eWarPlan) const
 {
 	TeamTypes eTargetMaster = GET_TEAM(eTarget).getMasterTeam(); // we need this for checking defensive pacts.
@@ -6785,6 +6822,29 @@ void CvTeamAI::AI_doWar()
 			iTimeModifier /= 150;
 
 			FAssert(iTimeModifier >= 0);
+
+			// MOD - START - RI - War Launch Ownership
+			// If they have outgrown us, a ready plan goes back to preparing, so posture, targeting and pathfinding all stop
+			// treating the war as launchable at once. A total plan keeps its preparation time and can be ready again next
+			// turn. A dogpile has no preparing stage and is dropped.
+			if (AI_isSneakAttackReady(eLoopTeam) && !AI_isStrongEnoughToLaunch(eLoopTeam, true))
+			{
+				switch (AI_getWarPlan(eLoopTeam))
+				{
+				case WARPLAN_TOTAL:
+					AI_setWarPlan(eLoopTeam, WARPLAN_PREPARING_TOTAL);
+					AI_setWarPlanStateCounter(eLoopTeam, 10 * iTimeModifier / 100);
+					break;
+				case WARPLAN_LIMITED:
+					AI_setWarPlan(eLoopTeam, WARPLAN_PREPARING_LIMITED);
+					break;
+				default:
+					AI_setWarPlan(eLoopTeam, NO_WARPLAN);
+					break;
+				}
+				continue;
+			}
+			// MOD - END - RI - War Launch Ownership
 		}
 
 		bool bEnemyVictoryLevel4 = GET_TEAM(eLoopTeam).AI_isAnyMemberDoVictoryStrategyLevel4();
@@ -6810,7 +6870,10 @@ void CvTeamAI::AI_doWar()
 				int iStartWarVal = AI_startWarVal(eLoopTeam, WARPLAN_LIMITED);
 
 
-				if (iStartWarVal > 0 || bColonialPrey) // K-Mod. Last chance to change our mind if circumstances have changed
+				// MOD - START - RI - War Launch Ownership
+				const bool bStrongEnough = AI_isStrongEnoughToLaunch(eLoopTeam, false);
+				if (bStrongEnough && (iStartWarVal > 0 || bColonialPrey)) // K-Mod. Last chance to change our mind if circumstances have changed
+				// MOD - END - RI - War Launch Ownership
 				// MOD - END - RI - Colonial Prey
 				{
 					if( gTeamLogLevel >= 1 )
@@ -6820,7 +6883,7 @@ void CvTeamAI::AI_doWar()
 					AI_setWarPlan(eLoopTeam, WARPLAN_LIMITED);
 				}
 				// K-Mod
-				else
+				else if (!bColonialPrey) // MOD - RI - War Launch Ownership: a colonial plan we are too weak for stays in preparation
 				{
 					if (gTeamLogLevel >= 1)
 					{
@@ -6900,7 +6963,7 @@ void CvTeamAI::AI_doWar()
 				bool bShareValid = false;
 				// MOD - START - RI - Scaled War Muster
 				bool bAnyDefensive = false;
-				bool bMusterReady = false;
+				const bool bMusterReady = AI_isWarMusterMet(eLoopTeam); // MOD - RI - War Launch Ownership
 				// MOD - END - RI - Scaled War Muster
 
 				int iLoop;
@@ -6911,26 +6974,6 @@ void CvTeamAI::AI_doWar()
 						if (GET_TEAM(eLoopTeam).countNumCitiesByArea(pLoopArea) > 0)
 						{
 							bShareValid = true;
-
-							// MOD - START - RI - Scaled War Muster
-							// Has any member built the muster for this shared area?
-							for (PlayerIterator itM = m_aeLivingTeamMembers.begin(); itM != m_aeLivingTeamMembers.end(); ++itM)
-							{
-								const CvPlayerAI& kMember = GET_PLAYER(*itM);
-								if (kMember.getNumCities() <= 0 || pLoopArea->getCitiesPerPlayer(*itM) <= 0)
-								{
-									continue;
-								}
-								int iRevealedCities = 0;
-								const int iAttackers = kMember.AI_warMusterAttackers(pLoopArea, false);
-								const int iTarget = kMember.AI_warMusterTarget(pLoopArea, eLoopTeam, NULL, &iRevealedCities);
-								// Only a target scaled on cities we have actually seen counts; the bare floor of 8 is no readiness test.
-								if (iRevealedCities > 0 && iAttackers >= iTarget)
-								{
-									bMusterReady = true;
-								}
-							}
-							// MOD - END - RI - Scaled War Muster
 
 							AreaAITypes eAreaAI = AI_calculateAreaAIType(pLoopArea, true);
 
@@ -6977,6 +7020,16 @@ void CvTeamAI::AI_doWar()
 				const bool bMusterGate = bMusterReady && !bAnyDefensive && iEnemyPowerPercent < 135;
 				bool bMatureGate = (AI_isBlocWarTarget(eLoopTeam) || (bAreaValid && iEnemyPowerPercent < 135) || bMusterGate || (!bShareValid && iEnemyPowerPercent < 110) || GET_TEAM(eLoopTeam).AI_getLowestVictoryCountdown() >= 0);
 				// MOD - END - RI - Scaled War Muster
+				// MOD - START - RI - War Launch Ownership
+				// The wait for the army belongs here, while everything still treats the war as being prepared; it used to be
+				// refused at the border by AI_considerDOW after the plan was already ready. It ends when the muster is met or
+				// at the plan's own deadline, where we go with what we have or call it off. Overseas wars and races against an
+				// enemy victory don't wait.
+				const bool bDeadline = AI_getWarPlanStateCounter(eLoopTeam) > ((20 * iAbandonTimeModifier) / 100);
+				const bool bUrgent = bEnemyVictoryLevel4 || GET_TEAM(eLoopTeam).AI_getLowestVictoryCountdown() >= 0;
+				const bool bAwaitMuster = bShareValid && !bMusterReady && !bDeadline && !bUrgent;
+				bMatureGate = bMatureGate && !bAwaitMuster && AI_isStrongEnoughToLaunch(eLoopTeam, false);
+				// MOD - END - RI - War Launch Ownership
 				int iStartWarVal = bMatureGate ? AI_startWarVal(eLoopTeam, WARPLAN_TOTAL) : 0;
 				if (bMatureGate && iStartWarVal > 0) // K-Mod. Last chance to change our mind if circumstances have changed
 				// MOD - END - RI - War economy
@@ -6987,7 +7040,7 @@ void CvTeamAI::AI_doWar()
 					}
 					AI_setWarPlan(eLoopTeam, WARPLAN_TOTAL);
 				}
-				else if (AI_getWarPlanStateCounter(eLoopTeam) > ((20 * iAbandonTimeModifier) / 100))
+				else if (bDeadline) // MOD - RI - War Launch Ownership
 				{
 					if( gTeamLogLevel >= 1 )
 					{
@@ -7539,7 +7592,15 @@ void CvTeamAI::AI_doWar()
 							logBBAI("    Team %d (%S) starting TOTAL warplan preparations against team %d on pass %d", getID(), GET_PLAYER(getLeaderID()).getCivilizationDescription(0), eBestTeam, iPass );
 						}
 
-						AI_setWarPlan(eBestTeam, (iDaggerCount > 0) ? WARPLAN_TOTAL : WARPLAN_PREPARING_TOTAL);
+						// MOD - START - RI - War Launch Ownership
+						// A dagger rush skips preparation only if it could be launched now: strong enough and with its army raised.
+						// The muster depends on the plan type, so the plan is set to preparing first.
+						AI_setWarPlan(eBestTeam, WARPLAN_PREPARING_TOTAL);
+						if (iDaggerCount > 0 && AI_isStrongEnoughToLaunch(eBestTeam, false) && AI_isWarMusterMet(eBestTeam))
+						{
+							AI_setWarPlan(eBestTeam, WARPLAN_TOTAL);
+						}
+						// MOD - END - RI - War Launch Ownership
 						break;
 					}
 				}
@@ -7621,10 +7682,17 @@ void CvTeamAI::AI_doWar()
 					// blocs on purpose: the early game has no such web and no peace problem (warlike-leader vs
 					// lone evenly-matched rival is a separate, later lever).
 					bool bBlocTarget = AI_isBlocWarTarget(eBestTeam);
+					const bool bRush = iDaggerCount > 0 && AI_isStrongEnoughToLaunch(eBestTeam, false); // MOD - RI - War Launch Ownership
 					WarPlanTypes eBlocPlan = bBlocTarget
-						? ((iDaggerCount > 0) ? WARPLAN_TOTAL : WARPLAN_PREPARING_TOTAL)
-						: ((iDaggerCount > 0) ? WARPLAN_LIMITED : WARPLAN_PREPARING_LIMITED);
+						? WARPLAN_PREPARING_TOTAL
+						: (bRush ? WARPLAN_LIMITED : WARPLAN_PREPARING_LIMITED);
 					AI_setWarPlan(eBestTeam, eBlocPlan);
+					// MOD - START - RI - War Launch Ownership
+					if (bBlocTarget && bRush && AI_isWarMusterMet(eBestTeam))
+					{
+						AI_setWarPlan(eBestTeam, WARPLAN_TOTAL);
+					}
+					// MOD - END - RI - War Launch Ownership
 					// MOD - END - RI - Bloc war -> total
 				}
 			}
@@ -7671,7 +7739,9 @@ void CvTeamAI::AI_doWar()
 
 									FAssert(GET_TEAM((TeamTypes)iI).getPower(true) == GET_TEAM((TeamTypes)iI).getDefensivePower(getID()) || GET_TEAM((TeamTypes)iI).isAVassal());
 
-									if (((GET_TEAM((TeamTypes)iI).getDefensivePower(getID()) * 3) / 2) < iDogpilePower)
+									// MOD - RI - War Launch Ownership: a dogpile is ready at once, so it must be launchable at once
+									if (((GET_TEAM((TeamTypes)iI).getDefensivePower(getID()) * 3) / 2) < iDogpilePower
+										&& AI_isStrongEnoughToLaunch((TeamTypes)iI, false))
 									{
 										// MOD - START - RI - War Plan Land Route
 										// Sharing a landmass does not make a neighbour reachable: closed third-party borders can stand between us.

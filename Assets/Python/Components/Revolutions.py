@@ -261,6 +261,14 @@ class Revolutions:
 				loopCity1.setNumRealBuilding(self.iEnthusiasm, 1)
 
 	def doRevolutions(self, pCity, iOldPlayer, iNewPlayer):
+		# Tiles that leave with a seceding city are not reported as lost to cultural pressure
+		CyGame().changePlotFlipMessageSuppression(1)
+		try:
+			self.transferRevoltingCity(pCity, iOldPlayer, iNewPlayer)
+		finally:
+			CyGame().changePlotFlipMessageSuppression(-1)
+
+	def transferRevoltingCity(self, pCity, iOldPlayer, iNewPlayer):
 		pPlayer = gc.getPlayer(iNewPlayer)
 		pOldPlayer = gc.getPlayer(iOldPlayer)
 		pNewTeam = gc.getTeam(pPlayer.getTeam())
