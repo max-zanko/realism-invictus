@@ -7480,10 +7480,10 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 
 
 // MOD - START - RI - Improvement Adjacency Yields
-// Some improvements only use adjacency while the city working them has a certain building.
-static bool isAdjacencyUnlocked(const CvImprovementInfo& kImprovement, const CvCity* pWorkingCity)
+// Some improvements only get their same-type yields while the city working them has a certain building.
+static bool isSameTypeAdjacencyUnlocked(const CvImprovementInfo& kImprovement, const CvCity* pWorkingCity)
 {
-	BuildingClassTypes ePrereq = (BuildingClassTypes)kImprovement.getAdjacencyPrereqBuildingClass();
+	BuildingClassTypes ePrereq = (BuildingClassTypes)kImprovement.getAdjacentSameTypePrereqBuildingClass();
 	if (ePrereq == NO_BUILDINGCLASS)
 	{
 		return true;
@@ -7500,8 +7500,7 @@ static bool isAdjacencyUnlocked(const CvImprovementInfo& kImprovement, const CvC
 // bDisplay reads the active team's revealed state, as calculateYield does for this plot itself.
 int CvPlot::calculateAdjacentImprovementYieldChange(ImprovementTypes eImprovement, YieldTypes eYield, PlayerTypes ePlayer, const CvCity* pWorkingCity, bool bDisplay) const
 {
-	if (ePlayer == NO_PLAYER || !GC.getImprovementInfo(eImprovement).isAdjacencyReceiver()
-		|| !isAdjacencyUnlocked(GC.getImprovementInfo(eImprovement), pWorkingCity))
+	if (ePlayer == NO_PLAYER || !GC.getImprovementInfo(eImprovement).isAdjacencyReceiver())
 	{
 		return 0;
 	}
@@ -7553,7 +7552,11 @@ int CvPlot::calculateAdjacentImprovementYieldChange(ImprovementTypes eImprovemen
 		}
 	}
 
-	return iYield + kImprovement.getAdjacentSameTypeYieldTotal(iSameType, eYield);
+	if (iSameType > 0 && isSameTypeAdjacencyUnlocked(kImprovement, pWorkingCity))
+	{
+		iYield += kImprovement.getAdjacentSameTypeYieldTotal(iSameType, eYield);
+	}
+	return iYield;
 }
 
 // Yield eSource on this plot gives to receivers in the four cardinal neighbours (AI valuation only).
@@ -7582,13 +7585,10 @@ int CvPlot::calculateAdjacentImprovementYieldProvided(ImprovementTypes eSource, 
 			continue;
 		}
 		const CvImprovementInfo& kReceiver = GC.getImprovementInfo(eAdjacent);
-		if (!isAdjacencyUnlocked(kReceiver, pAdjacentPlot->getWorkingCity()))
-		{
-			continue;
-		}
 		iYield += kReceiver.getAdjacentImprovementYieldChange(eSource, eYield);
 
-		if (eAdjacent == eSource && kReceiver.hasAdjacentSameTypeYieldTotals())
+		if (eAdjacent == eSource && kReceiver.hasAdjacentSameTypeYieldTotals()
+			&& isSameTypeAdjacencyUnlocked(kReceiver, pAdjacentPlot->getWorkingCity()))
 		{
 			int iOthers = 0; // the receiver's same-type neighbours besides this plot
 			for (int iJ = 0; iJ < NUM_CARDINALDIRECTION_TYPES; ++iJ)

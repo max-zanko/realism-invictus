@@ -8225,6 +8225,22 @@ void CvGameTextMgr::parseCivInfos(CvWStringBuffer &szInfoText, CivilizationTypes
 }
 
 
+// MOD - START - RI - Improvement Adjacency Yields
+// "+2[P]/+1[P]/-1[P]/-2[P]": what the 1st to 4th same-type neighbour adds. Empty when every step is zero.
+static CvWString getAdjacentSameTypeStepsString(const CvImprovementInfo& kImprovement, YieldTypes eYield)
+{
+	CvWString szSteps;
+	bool bAny = false;
+	for (int iCount = 1; iCount <= NUM_CARDINALDIRECTION_TYPES; iCount++)
+	{
+		int iStep = kImprovement.getAdjacentSameTypeYieldTotal(iCount, eYield) - kImprovement.getAdjacentSameTypeYieldTotal(iCount - 1, eYield);
+		bAny = bAny || iStep != 0;
+		szSteps += CvWString::format(iStep == 0 ? L"%s%d%c" : L"%s%+d%c", iCount > 1 ? L"/" : L"", iStep, GC.getYieldInfo(eYield).getChar());
+	}
+	return bAny ? szSteps : CvWString();
+}
+// MOD - END - RI - Improvement Adjacency Yields
+
 // MOD - START - RI - Potential-effects hover segregation
 // The improvement/specialist hovers list every conditional yield/commerce source
 // (trait/civic/building/tech) regardless of whether the active player actually has it,
@@ -14644,6 +14660,32 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 		}
 	}
 
+	// MOD - START - RI - Improvement Adjacency Yields
+	// Same-type adjacency yields this building enables on the improvements its city works.
+	for (ImprovementTypes eLoopImprovement = (ImprovementTypes)0; eLoopImprovement < GC.getNumImprovementInfos(); eLoopImprovement = (ImprovementTypes)(eLoopImprovement+1))
+	{
+		const CvImprovementInfo& kLoopImprovement = GC.getImprovementInfo(eLoopImprovement);
+		if (kLoopImprovement.getAdjacentSameTypePrereqBuildingClass() != kBuilding.getBuildingClassType())
+		{
+			continue;
+		}
+		if (ePlayer != NO_PLAYER && !GC.getCivilizationInfo(GET_PLAYER(ePlayer).getCivilizationType()).canProduceImprovement(eLoopImprovement))
+		{
+			continue;
+		}
+		CvWString szImprovement = getColoredImprovementName(eLoopImprovement);
+		for (YieldTypes eLoopYield = (YieldTypes)0; eLoopYield < NUM_YIELD_TYPES; eLoopYield = (YieldTypes)(eLoopYield+1))
+		{
+			CvWString szSteps = getAdjacentSameTypeStepsString(kLoopImprovement, eLoopYield);
+			if (!szSteps.empty())
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_ENABLES_ADJACENT_SAME_TYPE", szSteps.GetCString(), szImprovement.GetCString(), szImprovement.GetCString()));
+			}
+		}
+	}
+	// MOD - END - RI - Improvement Adjacency Yields
+
 	for (int iRel = 0; iRel < kBuilding.getNumRelatedBonuses(); iRel++)
 	{
 		BonusTypes eLoopBonus = (BonusTypes)kBuilding.getRelatedBonuses(iRel);
@@ -21024,18 +21066,19 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 					szBuffer.append(gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM_ADJACENT_CITY", kImprovement.getAdjacentCityYieldChange(eLoopYield), GC.getYieldInfo(eLoopYield).getChar()));
 				}
 
-				CvWString szTotals;
-				bool bAnyTotal = false;
-				for (int iCount = 1; iCount <= NUM_CARDINALDIRECTION_TYPES; iCount++)
-				{
-					int iTotal = kImprovement.getAdjacentSameTypeYieldTotal(iCount, eLoopYield);
-					bAnyTotal = bAnyTotal || iTotal != 0;
-					szTotals += CvWString::format(iTotal == 0 ? L"%s%d" : L"%s%+d", iCount > 1 ? L"/" : L"", iTotal);
-				}
-				if (bAnyTotal)
+				CvWString szSteps = getAdjacentSameTypeStepsString(kImprovement, eLoopYield);
+				if (!szSteps.empty())
 				{
 					szBuffer.append(NEWLINE);
-					szBuffer.append(gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM_ADJACENT_SAME_TYPE", szTotals.GetCString(), GC.getYieldInfo(eLoopYield).getChar(), getColoredImprovementName(eImprovement).GetCString()));
+					BuildingClassTypes eSameTypePrereq = (BuildingClassTypes)kImprovement.getAdjacentSameTypePrereqBuildingClass();
+					if (eSameTypePrereq != NO_BUILDINGCLASS)
+					{
+						szBuffer.append(gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM_ADJACENT_SAME_TYPE_REQUIRES", szSteps.GetCString(), getColoredImprovementName(eImprovement).GetCString(), getColoredBuildingClassName(eSameTypePrereq).GetCString()));
+					}
+					else
+					{
+						szBuffer.append(gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM_ADJACENT_SAME_TYPE", szSteps.GetCString(), getColoredImprovementName(eImprovement).GetCString()));
+					}
 				}
 			}
 			// MOD - END - RI - Improvement Adjacency Yields
@@ -21046,11 +21089,6 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 		{
 			szBuffer.append(NEWLINE);
 			szBuffer.append(gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM_ADJACENT_HELP"));
-			if (kImprovement.getAdjacencyPrereqBuildingClass() != NO_BUILDINGCLASS)
-			{
-				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_ADJACENT_YIELDS_REQUIRE_BUILDING", getColoredBuildingClassName((BuildingClassTypes)kImprovement.getAdjacencyPrereqBuildingClass()).GetCString()));
-			}
 		}
 		// MOD - END - RI - Improvement Adjacency Yields
 

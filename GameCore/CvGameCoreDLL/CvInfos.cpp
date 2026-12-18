@@ -19698,7 +19698,7 @@ m_ppiRouteYieldChanges(NULL),
 m_piAdjacentImprovementYieldChanges(NULL),
 m_piAdjacentSameTypeYieldTotals(NULL),
 m_piAdjacentCityYieldChange(NULL),
-m_iAdjacencyPrereqBuildingClass(NO_BUILDINGCLASS),
+m_iAdjacentSameTypePrereqBuildingClass(NO_BUILDINGCLASS),
 m_bAdjacencyReceiver(false),
 m_bAdjacencySource(false),
 // MOD - END - RI - Improvement Adjacency Yields
@@ -20192,9 +20192,9 @@ int CvImprovementInfo::getAdjacentCityYieldChange(int iYield) const
 	return m_piAdjacentCityYieldChange ? m_piAdjacentCityYieldChange[iYield] : 0;
 }
 
-int CvImprovementInfo::getAdjacencyPrereqBuildingClass() const
+int CvImprovementInfo::getAdjacentSameTypePrereqBuildingClass() const
 {
-	return m_iAdjacencyPrereqBuildingClass;
+	return m_iAdjacentSameTypePrereqBuildingClass;
 }
 
 bool CvImprovementInfo::isAdjacencyReceiver() const
@@ -20211,7 +20211,7 @@ bool CvImprovementInfo::isAdjacencySource() const
 void CvImprovementInfo::cacheAdjacencySource()
 {
 	ImprovementTypes eImprovement = (ImprovementTypes)GC.getInfoTypeForString(getType());
-	m_iAdjacencyPrereqBuildingClass = m_szAdjacencyPrereqBuildingClass.empty() ? (int)NO_BUILDINGCLASS : GC.getInfoTypeForString(m_szAdjacencyPrereqBuildingClass.c_str());
+	m_iAdjacentSameTypePrereqBuildingClass = m_szAdjacentSameTypePrereqBuildingClass.empty() ? (int)NO_BUILDINGCLASS : GC.getInfoTypeForString(m_szAdjacentSameTypePrereqBuildingClass.c_str());
 	m_bAdjacencySource = hasAdjacentSameTypeYieldTotals();
 	for (int iI = 0; iI < GC.getNumImprovementInfos() && !m_bAdjacencySource; iI++)
 	{
@@ -21043,14 +21043,14 @@ bool CvImprovementInfo::readPass2(CvXMLLoadUtility* pXML)
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 
-	// One AdjacentYields per number of same-type neighbours, 1 to 4: the total for that many, not the step.
+	// One AdjacentYields per same-type neighbour, 1st to 4th: what that neighbour adds. Stored as running totals.
 	SAFE_DELETE_ARRAY(m_piAdjacentSameTypeYieldTotals);
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "AdjacentSameTypeYieldTotals"))
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "AdjacentSameTypeYieldSteps"))
 	{
 		int iNumSibs = gDLL->getXMLIFace()->GetNumChildren(pXML->GetXML());
 		if (iNumSibs > 0 && gDLL->getXMLIFace()->SetToChild(pXML->GetXML()))
 		{
-			FAssertMsg(iNumSibs == NUM_CARDINALDIRECTION_TYPES, "AdjacentSameTypeYieldTotals needs one entry per neighbour count");
+			FAssertMsg(iNumSibs == NUM_CARDINALDIRECTION_TYPES, "AdjacentSameTypeYieldSteps needs one entry per neighbour");
 			pXML->InitList(&m_piAdjacentSameTypeYieldTotals, NUM_CARDINALDIRECTION_TYPES * NUM_YIELD_TYPES);
 			m_bAdjacencyReceiver = true;
 			for (int j = 0; j < std::min(iNumSibs, (int)NUM_CARDINALDIRECTION_TYPES); j++)
@@ -21071,6 +21071,13 @@ bool CvImprovementInfo::readPass2(CvXMLLoadUtility* pXML)
 				}
 			}
 			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+			for (int j = 1; j < NUM_CARDINALDIRECTION_TYPES; j++)
+			{
+				for (int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+				{
+					m_piAdjacentSameTypeYieldTotals[j * NUM_YIELD_TYPES + iYield] += m_piAdjacentSameTypeYieldTotals[(j - 1) * NUM_YIELD_TYPES + iYield];
+				}
+			}
 		}
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
@@ -21083,7 +21090,7 @@ bool CvImprovementInfo::readPass2(CvXMLLoadUtility* pXML)
 		m_bAdjacencyReceiver = true;
 	}
 
-	pXML->GetChildXmlValByName(m_szAdjacencyPrereqBuildingClass, "AdjacencyPrereqBuildingClass");
+	pXML->GetChildXmlValByName(m_szAdjacentSameTypePrereqBuildingClass, "AdjacentSameTypePrereqBuildingClass");
 	// MOD - END - RI - Improvement Adjacency Yields
 
 	return true;

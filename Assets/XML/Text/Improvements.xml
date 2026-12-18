@@ -213,8 +213,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILD_OLIVES</Tag>
-		<English>Plant an [LINK=IMPROVEMENT_WATERMILL_GREECE]Olive Grove[\LINK]</English>
-		<German>[LINK=IMPROVEMENT_WATERMILL_GREECE]Olivenhain[\LINK] pflanzen</German>
+		<English>Plant an [LINK=IMPROVEMENT_OLIVES]Olive Grove[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_OLIVES]Olivenhain[\LINK] pflanzen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILD_PANNING_SITE_LARGE</Tag>

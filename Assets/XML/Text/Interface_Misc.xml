@@ -1089,13 +1089,18 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_YIELD_CHANGE_FROM_ADJACENT_SAME_TYPE</Tag>
-		<English>[ICON_BULLET]%s1_Totals%F2_Icon in total from 1/2/3/4 adjacent %s3_ImprovementName</English>
-		<German>[ICON_BULLET]%s1_Totals%F2_Icon insgesamt bei 1/2/3/4 angrenzenden: %s3_ImprovementName</German>
+		<English>[ICON_BULLET]%s1_Steps from the 1st/2nd/3rd/4th adjacent %s2_ImprovementName</English>
+		<German>[ICON_BULLET]%s1_Steps durch den 1./2./3./4. angrenzenden: %s2_ImprovementName</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_ADJACENT_YIELDS_REQUIRE_BUILDING</Tag>
-		<English>Bonuses from adjacent tiles require %s1_BuildingName in the city working this tile.</English>
-		<German>Boni durch angrenzende Felder erfordern %s1_BuildingName in der Stadt, die dieses Feld bewirtschaftet.</German>
+		<Tag>TXT_KEY_YIELD_CHANGE_FROM_ADJACENT_SAME_TYPE_REQUIRES</Tag>
+		<English>[ICON_BULLET]%s1_Steps from the 1st/2nd/3rd/4th adjacent %s2_ImprovementName, with %s3_BuildingName in the working city</English>
+		<German>[ICON_BULLET]%s1_Steps durch den 1./2./3./4. angrenzenden: %s2_ImprovementName, mit %s3_BuildingName in der bewirtschaftenden Stadt</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_ENABLES_ADJACENT_SAME_TYPE</Tag>
+		<English>[ICON_BULLET]%s1_Steps from the 1st/2nd/3rd/4th adjacent %s2_ImprovementName, for each %s3_ImprovementName worked by this city</English>
+		<German>[ICON_BULLET]%s1_Steps durch den 1./2./3./4. angrenzenden: %s2_ImprovementName, f&#252;r jedes von dieser Stadt bewirtschaftete Feld mit %s3_ImprovementName</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_YIELD_CHANGE_FROM_ADJACENT_HELP</Tag>

@@ -348,7 +348,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_CHINESE_PROVINCIAL_GOVERNMENT_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Provincial Government[COLOR_REVERT] reduces city maintenance and improves every Canal belonging to the city by +1 food, production and commerce. It also lets those Canals gain yields from adjacent tiles; without it, Canals are a poor choice. Lines of Canals are the most productive, while dense clusters waste land. The number that can be built depends on how many [COLOR_BUILDING_TEXT]Courthouses[COLOR_REVERT] the empire has.</English>
+		<English>The [COLOR_BUILDING_TEXT]Provincial Government[COLOR_REVERT] reduces city maintenance and improves every Canal belonging to the city by +1 food, production and commerce. It also lets those Canals gain production from adjacent Canals: +2 from the first, +1 from the second, then -1 and -2, so lines of Canals are the most productive, while dense clusters waste land. Without it, Canals still gain from adjacent farms, mines, towns and cities, and +1 commerce from each adjacent Canal. The number that can be built depends on how many [COLOR_BUILDING_TEXT]Courthouses[COLOR_REVERT] the empire has.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>

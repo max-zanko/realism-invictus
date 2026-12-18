@@ -526,7 +526,7 @@
 		<ImprovementInfo>
 			<Type>IMPROVEMENT_FARM_KOREA</Type>
 			<Description>TXT_KEY_IMPROVEMENT_FARM_KOREA</Description>
-			<Civilopedia>TXT_KEY_IMPROVEMENT_FARM_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_IMPROVEMENT_FARM_KOREA_PEDIA</Civilopedia>
 			<Help>TXT_KEY_IMPROVEMENT_FARM_HELP</Help>
 			<ImprovementClassType>IMPROVEMENTCLASS_FARM</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_FARM_KOREA</ArtDefineTag>
@@ -969,7 +969,7 @@
 		<ImprovementInfo>
 			<Type>IMPROVEMENT_FARM_EGYPT</Type>
 			<Description>TXT_KEY_IMPROVEMENT_FARM_EGYPT</Description>
-			<Civilopedia>TXT_KEY_IMPROVEMENT_FARM_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_IMPROVEMENT_FARM_EGYPT_PEDIA</Civilopedia>
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_FARM_EGYPT</ArtDefineTag>
 			<PrereqNatureYields>
@@ -1618,7 +1618,7 @@
 		<ImprovementInfo>
 			<Type>IMPROVEMENT_FISHING_BOATS_VIKING</Type>
 			<Description>TXT_KEY_IMPROVEMENT_FISHING_BOATS_VIKING</Description>
-			<Civilopedia>TXT_KEY_IMPROVEMENT_FISHING_BOATS_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_IMPROVEMENT_FISHING_BOATS_VIKING_PEDIA</Civilopedia>
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_FISHING_BOATS_VIKING</ArtDefineTag>
 			<bUniqueImprovement>1</bUniqueImprovement>
@@ -1744,7 +1744,7 @@
 		<ImprovementInfo>
 			<Type>IMPROVEMENT_FISHING_FLOTILLA_VIKING</Type>
 			<Description>TXT_KEY_IMPROVEMENT_FISHING_FLOTILLA_VIKING</Description>
-			<Civilopedia>TXT_KEY_IMPROVEMENT_FISHING_BOATS_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_IMPROVEMENT_FISHING_BOATS_VIKING_PEDIA</Civilopedia>
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_FISHING_FLOTILLA_VIKING</ArtDefineTag>
 			<bUniqueImprovement>1</bUniqueImprovement>
@@ -1870,7 +1870,7 @@
 		<ImprovementInfo>
 			<Type>IMPROVEMENT_FISHING_FLEET_VIKING</Type>
 			<Description>TXT_KEY_IMPROVEMENT_FISHING_FLEET_VIKING</Description>
-			<Civilopedia>TXT_KEY_IMPROVEMENT_FISHING_BOATS_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_IMPROVEMENT_FISHING_BOATS_VIKING_PEDIA</Civilopedia>
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_FISHING_FLEET_VIKING</ArtDefineTag>
 			<bUniqueImprovement>1</bUniqueImprovement>
@@ -2062,7 +2062,7 @@
 		<ImprovementInfo>
 			<Type>IMPROVEMENT_WHALING_BOATS_VIKING</Type>
 			<Description>TXT_KEY_IMPROVEMENT_WHALING_BOATS_VIKING</Description>
-			<Civilopedia>TXT_KEY_WHALING_BOATS_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_IMPROVEMENT_WHALING_BOATS_VIKING_PEDIA</Civilopedia>
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_WHALING_BOATS_VIKING</ArtDefineTag>
 			<bUniqueImprovement>1</bUniqueImprovement>
@@ -2465,7 +2465,7 @@
 		<ImprovementInfo>
 			<Type>IMPROVEMENT_MINE_SPAIN</Type>
 			<Description>TXT_KEY_IMPROVEMENT_MINE_SPAIN</Description>
-			<Civilopedia>TXT_KEY_IMPROVEMENT_MINE_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_IMPROVEMENT_MINE_SPAIN_PEDIA</Civilopedia>
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_MINE_SPAIN</ArtDefineTag>
 			<bUniqueImprovement>1</bUniqueImprovement>
@@ -2852,35 +2852,43 @@
 						<iYield>1</iYield>
 					</AdjacentYields>
 				</AdjacentImprovementYieldChange>
+				<AdjacentImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_CHINESE_CANAL</ImprovementType>
+					<AdjacentYields>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+					</AdjacentYields>
+				</AdjacentImprovementYieldChange>
 			</AdjacentImprovementYieldChanges>
-			<AdjacentSameTypeYieldTotals>
+			<AdjacentSameTypeYieldSteps>
 				<AdjacentYields>
 					<iYield>0</iYield>
 					<iYield>2</iYield>
+					<iYield>0</iYield>
+				</AdjacentYields>
+				<AdjacentYields>
+					<iYield>0</iYield>
 					<iYield>1</iYield>
+					<iYield>0</iYield>
 				</AdjacentYields>
 				<AdjacentYields>
 					<iYield>0</iYield>
-					<iYield>3</iYield>
-					<iYield>2</iYield>
+					<iYield>-1</iYield>
+					<iYield>0</iYield>
 				</AdjacentYields>
 				<AdjacentYields>
 					<iYield>0</iYield>
-					<iYield>2</iYield>
-					<iYield>3</iYield>
-				</AdjacentYields>
-				<AdjacentYields>
+					<iYield>-2</iYield>
 					<iYield>0</iYield>
-					<iYield>0</iYield>
-					<iYield>4</iYield>
 				</AdjacentYields>
-			</AdjacentSameTypeYieldTotals>
+			</AdjacentSameTypeYieldSteps>
 			<AdjacentCityYieldChange>
 				<iYield>0</iYield>
 				<iYield>1</iYield>
 				<iYield>0</iYield>
 			</AdjacentCityYieldChange>
-			<AdjacencyPrereqBuildingClass>BUILDINGCLASS_CHINESE_PROVINCIAL_GOVERNMENT</AdjacencyPrereqBuildingClass>
+			<AdjacentSameTypePrereqBuildingClass>BUILDINGCLASS_CHINESE_PROVINCIAL_GOVERNMENT</AdjacentSameTypePrereqBuildingClass>
 			<AidTypes/>
 			<DetrimentTypes/>
 			<bGraphicalOnly>0</bGraphicalOnly>
@@ -3707,7 +3715,7 @@
 		<ImprovementInfo>
 			<Type>IMPROVEMENT_PLANTATION_PERSIA</Type>
 			<Description>TXT_KEY_IMPROVEMENT_PLANTATION_PERSIA</Description>
-			<Civilopedia>TXT_KEY_IMPROVEMENT_PLANTATION_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_IMPROVEMENT_PLANTATION_PERSIA_PEDIA</Civilopedia>
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_PLANTATION_PERSIA</ArtDefineTag>
 			<bUniqueImprovement>1</bUniqueImprovement>
@@ -7273,7 +7281,7 @@
 		<ImprovementInfo>
 			<Type>IMPROVEMENT_SLASH_AND_FIRE</Type>
 			<Description>TXT_KEY_IMPROVEMENT_SLASH_AND_FIRE</Description>
-			<Civilopedia>TXT_KEY_IMPROVEMENT_CAMP_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_IMPROVEMENT_SLASH_AND_FIRE_PEDIA</Civilopedia>
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_SLASH_AND_FIRE</ArtDefineTag>
 			<YieldChanges>
@@ -8611,7 +8619,7 @@
 		<ImprovementInfo>
 			<Type>IMPROVEMENT_PASTURE_ARMENIA</Type>
 			<Description>TXT_KEY_IMPROVEMENT_PASTURE_ARMENIA</Description>
-			<Civilopedia>TXT_KEY_IMPROVEMENT_PASTURE_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_IMPROVEMENT_PASTURE_ARMENIA_PEDIA</Civilopedia>
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_PASTURE_ARMENIA</ArtDefineTag>
 			<PrereqNatureYields/>
