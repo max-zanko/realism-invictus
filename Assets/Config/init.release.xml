@@ -126,6 +126,9 @@
 	<event type="OnLoad" module="CvTechChooser" function="resetTechPrefs"/>
 	<event type="GameStart" module="CvTechChooser" function="resetTechPrefs"/>
 
+	<event type="GameStart" module="RIMapOptions" function="onGameStart"/>
+	<event type="OnLoad"    module="RIMapOptions" function="onLoad"/>
+
 	<event type="GameStart"             module="RIBugReport" function="onGameStart"/>
 	<event type="OnLoad"                module="RIBugReport" function="onLoad"/>
 	<event type="BeginActivePlayerTurn" module="RIBugReport" function="onBeginActivePlayerTurn"/>
@@ -163,7 +166,6 @@
 	<load mod="Tech Conquest"/>
 	<load mod="Religion Conquest"/>
 	<!--<load mod="Enhanced Cultural Decay"/>-->
-	<load mod="Slavery Rebellion"/>
 	<load mod="Great Person Naming"/>
 
 	<!-- Development -->
@@ -187,6 +189,12 @@
 	<!-- BUFFY -->
 	
 	<load mod="BUFFY"/>
+
+	<!-- Realism Invictus render tuning (LOD bias / anisotropy) -->
+	<load mod="Realism Render"/>
+
+	<!-- Realism Invictus UI scaling (interface font size) -->
+	<load mod="UI Scaling"/>
 	
 	
 	<!-- Options Screen -->
@@ -194,6 +202,8 @@
 	<screen id="BUGFull">
 		<tab module="BugGeneralOptionsTab"/>
 		<tab module="BugMapOptionsTab"/>
+		<tab module="BugRealismRenderOptionsTab"/>
+		<tab module="BugUIScalingOptionsTab"/>
 		<tab module="BugCityScreenOptionsTab"/>
 		
 		<tab module="BugAdvisorOptionsTab"/>

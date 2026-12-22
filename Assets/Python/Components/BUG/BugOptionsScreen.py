@@ -19,6 +19,7 @@ import BugErrorOptionsTab
 import BugHelp
 import BugOptions
 import BugUtil
+import CvModName
 import RIUIScale
 
 
@@ -168,7 +169,7 @@ def handleBugResetBorderDefaults(argsList):
 ## restart. The preset source files themselves are never modified. The preset
 ## file of each size comes from the size registry in RIUIScale.py (_SIZES), whose
 ## row order matches the RIUISCALE__FontSize list in Assets/Config/UI Scaling.xml.
-RIUISCALE_THEME_SUBDIR = ("Resource", "Themes", "Realism")
+RIUISCALE_THEME_SUBDIR = ("Resource", "Themes", CvModName.modName)
 RIUISCALE_ACTIVE_THEME = "Civ4Theme_Common_Active.thm"
 
 def handleBugApplyFontSize(argsList):

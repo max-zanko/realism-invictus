@@ -61,14 +61,64 @@ namespace {
 }
 // MOD - END - RI - Runtime-patch kill switches
 
+// MOD - START - RI - Dynamic mod name
+/*	The mod name as Python knows it: modName in Assets\Python\Components\CvModName.py. BUG names the
+	user settings folder after it, and the installer renames Resource\Themes\<name> to match, so the DLL
+	must use the same value (release installs are "Realism Invictus" by default, SVN is "Realism").
+	Read from the file because callers run before Python is up. Falls back to "Realism". */
+static std::string const& getPythonModName()
+{
+	static std::string s_sName;
+	if (!s_sName.empty())
+		return s_sName;
+	static std::string const s_sDefault = "Realism";
+	char const* pszMod = gDLL->getModName(true);
+	if (pszMod == NULL || pszMod[0] == '\0')
+		return s_sDefault; // too early; not cached, so a later call retries
+	std::string sPath = pszMod;
+	char const cLast = sPath[sPath.size() - 1];
+	if (cLast != '\\' && cLast != '/')
+		sPath += '\\';
+	sPath += "Assets\\Python\\Components\\CvModName.py";
+	FILE* f = fopen(sPath.c_str(), "r");
+	if (f != NULL)
+	{
+		char szLine[512];
+		while (fgets(szLine, sizeof(szLine), f) != NULL)
+		{
+			// modName = "<name>" at the start of a line
+			if (strncmp(szLine, "modName", 7) != 0)
+				continue;
+			char const* pStart = strchr(szLine, '"');
+			char const* pEnd = (pStart != NULL ? strchr(pStart + 1, '"') : NULL);
+			if (pEnd != NULL)
+				s_sName.assign(pStart + 1, pEnd);
+			break;
+		}
+		fclose(f);
+	}
+	if (s_sName.empty())
+		s_sName = s_sDefault;
+	return s_sName;
+}
+
+/*	Appends the active theme file's path below the mod root to sPath (which ends in a slash). */
+static void appendActiveThemePath(std::string& sPath)
+{
+	sPath += "Resource\\Themes\\";
+	sPath += getPythonModName();
+	sPath += "\\Civ4Theme_Common_Active.thm";
+}
+// MOD - END - RI - Dynamic mod name
+
 // MOD - START - RI - BUG settings INI reader (shared)
-/*	Reads a BUG settings INI (<My Documents>\My Games\Beyond the Sword\Realism\Settings\<szFile>) into a
+/*	Reads a BUG settings INI (<My Documents>\My Games\Beyond the Sword\<modName>\Settings\<szFile>) into a
 	key->value map, for settings the DLL needs before BUG's Python option store is up (front-end, startup
-	patches). Sections and comments are ignored. Same caveats as before: app folder and mod name hardcoded,
+	patches). Sections and comments are ignored. Same caveats as before: app folder hardcoded,
 	CvAltRoot not honoured; a missing file leaves the map empty so callers use their defaults.
 	Factored out of readRenderIni (render tuning), which now calls it. */
 // MOD - START - RI - Turn Log Placement
-/*	Builds <My Documents>\My Games\Beyond the Sword\Realism\Settings\<szFile> into szPath (cap
+/*	Builds <My Documents>\My Games\Beyond the Sword\<modName>\Settings\<szFile> into szPath (cap
 	chars). False if My Documents can't be resolved. Shared by readBugSettingsIni and the
 	DLL-owned Realism Window Placement.ini (see TurnLogPlacement). */
 static bool getRealismSettingsPath(const char* szFile, char* szPath, int iCap)
@@ -85,7 +135,8 @@ static bool getRealismSettingsPath(const char* szFile, char* szPath, int iCap)
 	if (!bGot) return false;
 
 	_snprintf(szPath, iCap - 1,
-		"%s\\My Games\\Beyond the Sword\\Realism\\Settings\\%s", docs, szFile);
+		"%s\\My Games\\Beyond the Sword\\%s\\Settings\\%s", docs,
+		getPythonModName().c_str(), szFile); // MOD - RI - Dynamic mod name
 	szPath[iCap - 1] = 0;
 	return true;
 }
@@ -3555,7 +3606,7 @@ int readActiveThemeFontIndex()
 	char const cLast = sPath[sPath.size() - 1];
 	if (cLast != '\\' && cLast != '/')
 		sPath += '\\';
-	sPath += "Resource\\Themes\\Realism\\Civ4Theme_Common_Active.thm";
+	appendActiveThemePath(sPath); // MOD - RI - Dynamic mod name
 	FILE* f = fopen(sPath.c_str(), "rb");
 	if (f == NULL)
 		return iNormal;
@@ -4795,7 +4846,7 @@ static int activeThemeBoldPx(int iSize)
 	char const cLast = sPath[sPath.size() - 1];
 	if (cLast != '\\' && cLast != '/')
 		sPath += '\\';
-	sPath += "Resource\\Themes\\Realism\\Civ4Theme_Common_Active.thm";
+	appendActiveThemePath(sPath); // MOD - RI - Dynamic mod name
 	FILE* f = fopen(sPath.c_str(), "rb");
 	if (f == NULL)
 		return 0;
@@ -9973,9 +10024,9 @@ namespace
 		Path mirrors BugPath: <My Documents>\My Games\Beyond the Sword\<modName>\
 		Settings\Realism Render Config.ini. SHGetFolderPathA is loaded
 		dynamically from shell32 (same style as the d3dx9 calls) to avoid adding
-		a link dependency. Caveats: the "Beyond the Sword" app-folder and the
-		"Realism" mod name are hardcoded (match BugPath's own defaults / the
-		mod's CvModName), and CvAltRoot root-redirection is not honoured — if the
+		a link dependency. Caveats: the "Beyond the Sword" app-folder is
+		hardcoded (matches BugPath's own default; the mod name comes from
+		CvModName.py, see getPythonModName), and CvAltRoot root-redirection is not honoured — if the
 		INI isn't found, callers fall back to the hardcoded shipping defaults. */
 	static void readRenderIni(std::map<CvString, CvString>& out)
 	{
@@ -10261,7 +10312,7 @@ void Civ4BeyondSwordMods::setUIFlagKey(bool bUI)
 /*	The event/turn log (EXE class CvGTurnLog, Ctrl+Tab) is resizable and movable, and keeps its
 	rect for the rest of the session, but the EXE never persists it: every restart brings back the
 	stock 400x300-ish window. The DLL now stores the rect itself in
-	<My Games>\Beyond the Sword\Realism\Settings\Realism Window Placement.ini ([TurnLog]).
+	<My Games>\Beyond the Sword\<modName>\Settings\Realism Window Placement.ini ([TurnLog]).
 
 	EXE facts (V1, from Ghidra + a TurnLogProbe memory dump 2026-10-17):
 	  - CvInterface (the DLL's own GC.getInterfacePtr()) holds the main log control at +0x218 and a

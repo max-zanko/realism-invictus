@@ -38,6 +38,7 @@ import os
 import re
 import BugOptions
 import BugUtil
+import CvModName
 
 ## ------ Size registry ------------------------------------------------------
 ## THE one place that lists the font sizes. One row per size, in the order of the
@@ -77,7 +78,8 @@ _bThemeLogged = False   # one-time diagnostic: log the resolved theme path once
 # the "body pt" column of _SIZES - IS the on-screen body font. Reading it is
 # authoritative and, unlike the BUG option, works from the main menu too (where
 # BUG options are not loaded), so the layout matches the real font everywhere.
-_THEME_SUBDIR = ("Resource", "Themes", "Realism")
+# The theme folder is named after the mod: the installer renames it along with modName.
+_THEME_SUBDIR = ("Resource", "Themes", CvModName.modName)
 _ACTIVE_THEME = "Civ4Theme_Common_Active.thm"
 _SIZE3_RE = re.compile(r'\.Size3_Normal\b.*?GFont\(\s*"[^"]*"\s*,\s*"[^"]*"\s*,\s*(\d+)')
 
@@ -106,8 +108,8 @@ def _findActiveTheme():
 					folders.append(folder)
 	except:
 		pass
-	if "Realism" not in folders:
-		folders.append("Realism")
+	if CvModName.modName not in folders:
+		folders.append(CvModName.modName)
 	# getModDir() (in-game) + getRootDir()/Mods/<folder> (works at the main menu).
 	try:
 		import BugPath
