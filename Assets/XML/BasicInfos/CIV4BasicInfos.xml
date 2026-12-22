@@ -8,7 +8,7 @@
 	<ConceptInfos>
 		<ConceptInfo>
 			<Type>CONCEPT_AIR_UNITS</Type>
-			<Description>TXT_KEY_CONCEPT_AIR_UNITS</Description>
+			<Description>TXT_KEY_CONCEPT_AIR_UNITS_TITLE</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_AIR_UNITS_PEDIA</Civilopedia>
 		</ConceptInfo>
 		<ConceptInfo>
@@ -33,7 +33,7 @@
 		</ConceptInfo>
 		<ConceptInfo>
 			<Type>CONCEPT_CITY_NETWORK</Type>
-			<Description>TXT_KEY_CONCEPT_CITY_NETWORK</Description>
+			<Description>TXT_KEY_CONCEPT_CITY_NETWORK_TITLE</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_CITY_NETWORK_PEDIA</Civilopedia>
 		</ConceptInfo>
 		<ConceptInfo>
@@ -42,14 +42,34 @@
 			<Civilopedia>TXT_KEY_CONCEPT_CIVICS_PEDIA</Civilopedia>
 		</ConceptInfo>
 		<ConceptInfo>
+			<Type>CONCEPT_SEPARATISM</Type>
+			<Description>TXT_KEY_CONCEPT_SEPARATISM</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_SEPARATISM_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_SLAVERY</Type>
+			<Description>TXT_KEY_CONCEPT_SLAVERY</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_SLAVERY_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
 			<Type>CONCEPT_COMBAT</Type>
 			<Description>TXT_KEY_CONCEPT_COMBAT</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_COMBAT_PEDIA</Civilopedia>
 		</ConceptInfo>
 		<ConceptInfo>
-			<Type>CONCEPT_COMMERCE</Type>
-			<Description>TXT_KEY_CONCEPT_COMMERCE</Description>
-			<Civilopedia>TXT_KEY_CONCEPT_COMMERCE_PEDIA</Civilopedia>
+			<Type>CONCEPT_RANGED_SIEGE</Type>
+			<Description>TXT_KEY_CONCEPT_RANGED_SIEGE</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_RANGED_SIEGE_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_AIDS_DETRIMENTS</Type>
+			<Description>TXT_KEY_CONCEPT_AIDS_DETRIMENTS</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_AIDS_DETRIMENTS_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_LOGISTICS</Type>
+			<Description>TXT_KEY_CONCEPT_LOGISTICS</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_LOGISTICS_PEDIA</Civilopedia>
 		</ConceptInfo>
 		<ConceptInfo>
 			<Type>CONCEPT_CULTURE</Type>
@@ -107,14 +127,29 @@
 			<Civilopedia>TXT_KEY_CONCEPT_HEALTH_PEDIA</Civilopedia>
 		</ConceptInfo>
 		<ConceptInfo>
-			<Type>CONCEPT_HURRY_PRODUCTION</Type>
-			<Description>TXT_KEY_CONCEPT_HURRY_PRODUCTION</Description>
-			<Civilopedia>TXT_KEY_CONCEPT_HURRY_PRODUCTION_PEDIA</Civilopedia>
-		</ConceptInfo>
-		<ConceptInfo>
 			<Type>CONCEPT_IMPROVEMENTS</Type>
 			<Description>TXT_KEY_CONCEPT_IMPROVEMENTS</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_IMPROVEMENTS_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_FORTS</Type>
+			<Description>TXT_KEY_CONCEPT_FORTS</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_FORTS_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_GAME_OPTIONS</Type>
+			<Description>TXT_KEY_CONCEPT_GAME_OPTIONS</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_GAME_OPTIONS_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_INFLUENCE_DRIVEN_WAR</Type>
+			<Description>TXT_KEY_CONCEPT_INFLUENCE_DRIVEN_WAR</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_INFLUENCE_DRIVEN_WAR_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_SHORTCUTS</Type>
+			<Description>TXT_KEY_CONCEPT_SHORTCUTS</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_SHORTCUTS_PEDIA</Civilopedia>
 		</ConceptInfo>
 		<ConceptInfo>
 			<Type>CONCEPT_LEADERS</Type>
@@ -123,17 +158,22 @@
 		</ConceptInfo>
 		<ConceptInfo>
 			<Type>CONCEPT_MAINTENANCE</Type>
-			<Description>TXT_KEY_CONCEPT_MAINTENANCE</Description>
+			<Description>TXT_KEY_CONCEPT_MAINTENANCE_TITLE</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_MAINTENANCE_PEDIA</Civilopedia>
 		</ConceptInfo>
 		<ConceptInfo>
+			<Type>CONCEPT_POWER</Type>
+			<Description>TXT_KEY_CONCEPT_POWER</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_POWER_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
 			<Type>CONCEPT_MOVEMENT</Type>
-			<Description>TXT_KEY_CONCEPT_MOVEMENT</Description>
+			<Description>TXT_KEY_CONCEPT_MOVEMENT_TITLE</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_MOVEMENT_PEDIA</Civilopedia>
 		</ConceptInfo>
 		<ConceptInfo>
 			<Type>CONCEPT_NUKES</Type>
-			<Description>TXT_KEY_CONCEPT_NUKES</Description>
+			<Description>TXT_KEY_CONCEPT_NUKES_TITLE</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_NUKES_PEDIA</Civilopedia>
 		</ConceptInfo>
 		<ConceptInfo>
@@ -143,8 +183,13 @@
 		</ConceptInfo>
 		<ConceptInfo>
 			<Type>CONCEPT_PROMOTIONS</Type>
-			<Description>TXT_KEY_CONCEPT_PROMOTIONS</Description>
+			<Description>TXT_KEY_CONCEPT_PROMOTIONS_TITLE</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_PROMOTIONS_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_TRADITIONS_DOCTRINES</Type>
+			<Description>TXT_KEY_CONCEPT_TRADITIONS_DOCTRINES</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_TRADITIONS_DOCTRINES_PEDIA</Civilopedia>
 		</ConceptInfo>
 		<ConceptInfo>
 			<Type>CONCEPT_RELIGION</Type>
@@ -152,13 +197,18 @@
 			<Civilopedia>TXT_KEY_CONCEPT_RELIGION_PEDIA</Civilopedia>
 		</ConceptInfo>
 		<ConceptInfo>
-			<Type>CONCEPT_RESEARCH</Type>
-			<Description>TXT_KEY_CONCEPT_RESEARCH</Description>
-			<Civilopedia>TXT_KEY_CONCEPT_RESEARCH_PEDIA</Civilopedia>
+			<Type>CONCEPT_HOLY_CITY_MIGRATION</Type>
+			<Description>TXT_KEY_CONCEPT_HOLY_CITY_MIGRATION</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_HOLY_CITY_MIGRATION_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_INQUISITION</Type>
+			<Description>TXT_KEY_CONCEPT_INQUISITION</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_INQUISITION_PEDIA</Civilopedia>
 		</ConceptInfo>
 		<ConceptInfo>
 			<Type>CONCEPT_RESISTANCE</Type>
-			<Description>TXT_KEY_CONCEPT_RESISTANCE</Description>
+			<Description>TXT_KEY_CONCEPT_RESISTANCE_TITLE</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_RESISTANCE_PEDIA</Civilopedia>
 		</ConceptInfo>
 		<ConceptInfo>
@@ -188,13 +238,18 @@
 		</ConceptInfo>
 		<ConceptInfo>
 			<Type>CONCEPT_TRANSPORT</Type>
-			<Description>TXT_KEY_CONCEPT_TRANSPORT</Description>
+			<Description>TXT_KEY_CONCEPT_TRANSPORT_TITLE</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_TRANSPORT_PEDIA</Civilopedia>
 		</ConceptInfo>
 		<ConceptInfo>
 			<Type>CONCEPT_UNITS</Type>
 			<Description>TXT_KEY_CONCEPT_UNITS</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_UNITS_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_UNIT_UPGRADES</Type>
+			<Description>TXT_KEY_CONCEPT_UNIT_UPGRADES</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_UNIT_UPGRADES_PEDIA</Civilopedia>
 		</ConceptInfo>
 		<ConceptInfo>
 			<Type>CONCEPT_UNITED_NATIONS</Type>
@@ -228,17 +283,17 @@
 		</ConceptInfo>
 		<ConceptInfo>
 			<Type>CONCEPT_GREAT_GENERALS</Type>
-			<Description>TXT_KEY_CONCEPT_GREAT_GENERALS</Description>
+			<Description>TXT_KEY_CONCEPT_GREAT_GENERALS_TITLE</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_GREAT_GENERALS_PEDIA</Civilopedia>
 		</ConceptInfo>
 		<ConceptInfo>
 			<Type>CONCEPT_VASSAL_STATES</Type>
-			<Description>TXT_KEY_CONCEPT_VASSAL_STATES</Description>
+			<Description>TXT_KEY_CONCEPT_VASSAL_STATES_TITLE</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_VASSAL_STATES_PEDIA</Civilopedia>
 		</ConceptInfo>
 		<ConceptInfo>
 			<Type>CONCEPT_IRRIGATION</Type>
-			<Description>TXT_KEY_CONCEPT_IRRIGATION</Description>
+			<Description>TXT_KEY_CONCEPT_IRRIGATION_TITLE</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_IRRIGATION_PEDIA</Civilopedia>
 		</ConceptInfo>
 		<ConceptInfo>

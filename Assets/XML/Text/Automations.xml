@@ -4,7 +4,7 @@
 		<Tag>TXT_KEY_PLAYER_OPTION_ADVANCED_AUTOMATIONS</Tag>
 		<English>Advanced Automations</English>
 		<French>Pilleurs Automatis&#239;&#191;&#189;s ignorent les dangers</French>
-		<German>Automatisiertes Pl&#239;&#191;&#189;ndern ignoriert Gefahren</German>
+		<German>Erweiterte Automatisierungen</German>
 		<Italian>Automated Pillaging Ignores Danger</Italian>
 		<Spanish>Automated Pillaging Ignores Danger</Spanish>
 	</TEXT>
@@ -33,7 +33,7 @@
 		<Tag>TXT_KEY_ACTION_AUTOMATE_PILLAGE</Tag>
 		<English>Automate Pillage</English>
 		<French>Pillage Automatis&#239;&#191;&#189;</French>
-		<German>Pl&#239;&#191;&#189;nderung (automatisch)</German>
+		<German>Pl&#252;nderung (automatisch)</German>
 		<Italian>Automate Pillage</Italian>
 		<Spanish>Automate Pillage</Spanish>
 	</TEXT>
@@ -41,7 +41,7 @@
 		<Tag>TXT_KEY_ACTION_AUTOMATE_PILLAGE_HELP</Tag>
 		<English>Send the unit to search and destroy enemy improvements</English>
 		<French>Envoie l'unit&#239;&#191;&#189; pour rechercher et d&#239;&#191;&#189;truire les am&#239;&#191;&#189;nagements de terrain ennemis.</French>
-		<German>Erteilen Sie einer Einheit diesen Befehl, sucht diese nach Modernisierungen des Gegners um sie zu zerst&#239;&#191;&#189;ren.</German>
+		<German>Erteilen Sie einer Einheit diesen Befehl, sucht diese nach Modernisierungen des Gegners um sie zu zerst&#246;ren.</German>
 		<Italian>Send the unit to search and destroy enemy's improvements</Italian>
 		<Spanish>Send the unit to search and destroy enemy's improvements</Spanish>
 	</TEXT>
@@ -73,7 +73,7 @@
 		<Tag>TXT_KEY_ACTION_AUTOMATE_CITY_DEFENSE_HELP</Tag>
 		<English>Will protect the city from nearby attackers.</English>
 		<French>L'unit&#239;&#191;&#189; prot&#239;&#191;&#189;ge la Ville des attaquants &#239;&#191;&#189; proximit&#239;&#191;&#189;.</French>
-		<German>Erteilen Sie einer Einheit diesen Befehl, sch&#239;&#191;&#189;tzt diese die Stadt vor Angreifern in der N&#239;&#191;&#189;he.</German>
+		<German>Erteilen Sie einer Einheit diesen Befehl, sch&#252;tzt diese die Stadt vor Angreifern in der N&#228;he.</German>
 		<Italian>Will protect the city from nearby attackers.</Italian>
 		<Spanish>Will protect the city from nearby attackers.</Spanish>
 	</TEXT>
@@ -89,7 +89,7 @@
 		<Tag>TXT_KEY_ACTION_AUTOMATE_HUNT_HELP</Tag>
 		<English>Send the unit to hunt down and kill any enemy units it can find.</English>
 		<French>Envoi l'unit&#239;&#191;&#189; pour traquer et tuer toutes les unit&#239;&#191;&#189;s ennemies.</French>
-		<German>Erteilen Sie einer Einheit diesen Befehl, jagd und t&#239;&#191;&#189;tet diese alle feindlichen Einheiten, die sie finden kann.</German>
+		<German>Erteilen Sie einer Einheit diesen Befehl, jagt und t&#246;tet diese alle feindlichen Einheiten, die sie finden kann.</German>
 		<Italian>Send the unit to hunt down and kill any enemy units it can find.</Italian>
 		<Spanish>Send the unit to hunt down and kill any enemy units it can find.</Spanish>
 	</TEXT>
@@ -105,7 +105,7 @@
 		<Tag>TXT_KEY_ACTION_AUTOMATE_HURRY_HELP</Tag>
 		<English>Send the unit to hurry the construction of a building in a nearby city.</English>
 		<French>Envoi l'unit&#239;&#191;&#189; pour acc&#239;&#191;&#189;l&#239;&#191;&#189;rer la construction d'un b&#239;&#191;&#189;timent dans la ville la plus proche.</French>
-		<German>Erteilen Sie einer Einheit diesen Befehl, wird diese den Bau eines Geb&#239;&#191;&#189;udes in einer nahe gelegenen Stadt beschleunigen.</German>
+		<German>Erteilen Sie einer Einheit diesen Befehl, wird diese den Bau eines Geb&#228;udes in einer nahe gelegenen Stadt beschleunigen.</German>
 		<Italian>Send the unit to hurry the construction of a building in a nearby city.</Italian>
 		<Spanish>Send the unit to hurry the construction of a building in a nearby city.</Spanish>
 	</TEXT>
@@ -121,7 +121,7 @@
 		<Tag>TXT_KEY_ACTION_AUTOMATE_PIRATE_HELP</Tag>
 		<English>Send the unit to plunder and raid nearby settlements, and sink weak or unprotected transports.</English>
 		<French>Envoi l'unit&#239;&#191;&#189; pour piller et couller les transports sans protections et les installations maritimes.</French>
-		<German>Erteilen Sie einer Einheit diesen Befehl, wird diese nahe gelegene Siedlungen pl&#239;&#191;&#189;ndern und &#239;&#191;&#189;berfallen sowie schwache oder ungesch&#239;&#191;&#189;tzte Transporter versenken.</German>
+		<German>Erteilen Sie einer Einheit diesen Befehl, wird diese nahe gelegene Siedlungen pl&#252;ndern und &#252;berfallen sowie schwache oder ungesch&#252;tzte Transporter versenken.</German>
 		<Italian>Send the unit to plunder and raid nearby settlements, and sink weak or unprotected transports.</Italian>
 		<Spanish>Send the unit to plunder and raid nearby settlements, and sink weak or unprotected transports.</Spanish>
 	</TEXT>
@@ -137,7 +137,7 @@
 		<Tag>TXT_KEY_ACTION_AUTOMATE_AIRSTRIKE_HELP</Tag>
 		<English>Send the unit to attack enemy units wherever possible.</English>
 		<French>Envoi l'unit&#239;&#191;&#189; attaquer les unit&#239;&#191;&#189;s ennemies d&#239;&#191;&#189;s que possible.</French>
-		<German>Erteilen Sie einer Einheit diesen Befehl, greift diese gegnerische Einheiten an, wo immer es m&#239;&#191;&#189;glich ist.</German>
+		<German>Erteilen Sie einer Einheit diesen Befehl, greift diese gegnerische Einheiten an, wo immer es m&#246;glich ist.</German>
 		<Italian>Send the unit to attack enemy units wherever possible.</Italian>
 		<Spanish>Send the unit to attack enemy units wherever possible.</Spanish>
 	</TEXT>
@@ -153,7 +153,7 @@
 		<Tag>TXT_KEY_ACTION_AUTOMATE_AIRBOMB_HELP</Tag>
 		<English>Send the unit to attack enemy fortifications, improvements, and cities wherever possible.</English>
 		<French>Envoi l'unit&#239;&#191;&#189; attaquer les fortifications ennemies, les am&#239;&#191;&#189;nagement et les Villes d&#239;&#191;&#189;s que possible.</French>
-		<German>Erteilen Sie einer Einheit diesen Befehl, greift diese gegnerische Befestigungen, Verbesserungen und St&#239;&#191;&#189;dte an, wo immer es m&#239;&#191;&#189;glich ist.</German>
+		<German>Erteilen Sie einer Einheit diesen Befehl, greift diese gegnerische Befestigungen, Verbesserungen und St&#228;dte an, wo immer es m&#246;glich ist.</German>
 		<Italian>Send the unit to attack enemy fortifications, improvements, and cities wherever possible.</Italian>
 		<Spanish>Send the unit to attack enemy fortifications, improvements, and cities wherever possible.</Spanish>
 	</TEXT>
@@ -177,7 +177,7 @@
 		<Tag>TXT_KEY_ACTION_AUTOMATE_AIR_RECON</Tag>
 		<English>Automate Air Recon</English>
 		<French>Reconnaissance a&#239;&#191;&#189;rienne Automatis&#239;&#191;&#189;e</French>
-		<German>Luftaufkl&#239;&#191;&#189;rung (automatisch)</German>
+		<German>Luftaufkl&#228;rung (automatisch)</German>
 		<Italian>Automate Air Recon</Italian>
 		<Spanish>Automate Air Recon</Spanish>
 	</TEXT>
@@ -185,7 +185,7 @@
 		<Tag>TXT_KEY_ACTION_AUTOMATEAIR_RECON_HELP</Tag>
 		<English>Will recon nearby enemy emplacements.</English>
 		<French>Effectue automatiquement des op&#239;&#191;&#189;rations de reconnaissance</French>
-		<German>Erteilen Sie einer Einheit diesen Befehl, kundschaftet diese in der N&#239;&#191;&#189;he befindliche feindliche Stellungen aus.</German>
+		<German>Erteilen Sie einer Einheit diesen Befehl, kundschaftet diese in der N&#228;he befindliche feindliche Stellungen aus.</German>
 		<Italian>Will recon nearby enemy emplacements.</Italian>
 		<Spanish>Will recon nearby enemy emplacements.</Spanish>
 	</TEXT>
@@ -201,7 +201,7 @@
 		<Tag>TXT_KEY_ACTION_AUTOMATE_UPGRADING_HELP</Tag>
 		<English>Will upgrade to new units whenever possible.</English>
 		<French>Am&#239;&#191;&#189;liore automatiquement les Unit&#239;&#191;&#189;s lorsque c'est possible.</French>
-		<German>Erteilen Sie einer Einheit diesen Befehl, modernisiert diese sich wann immer es m&#239;&#191;&#189;glich ist zu einer neuen Einheit.</German>
+		<German>Erteilen Sie einer Einheit diesen Befehl, modernisiert diese sich wann immer es m&#246;glich ist zu einer neuen Einheit.</German>
 		<Italian>Will Upgrade to New Units whenever possible.</Italian>
 		<Spanish>Will Upgrade to New Units whenever possible.</Spanish>
 	</TEXT>
@@ -225,7 +225,7 @@
 		<Tag>TXT_KEY_ACTION_AUTOMATE_PROMOTIONS</Tag>
 		<English>Automate Promote</English>
 		<French>Promotions Automatis&#239;&#191;&#189;es</French>
-		<German>Bef&#239;&#191;&#189;rdern (automatisch)</German>
+		<German>Bef&#246;rdern (automatisch)</German>
 		<Italian>Automate Promote</Italian>
 		<Spanish>Automate Promote</Spanish>
 	</TEXT>
@@ -233,7 +233,7 @@
 		<Tag>TXT_KEY_ACTION_AUTOMATE_PROMOTIONS_HELP</Tag>
 		<English>Will auto-promote whenever the unit can gain a promotion</English>
 		<French>Attribue automaiquement une promotion lorsque l'unit&#239;&#191;&#189; peut en gagner</French>
-		<German>Erteilen Sie einer Einheit diesen Befehl, w&#239;&#191;&#189;hlt diese selbst eine Bef&#239;&#191;&#189;rderung aus, wann immer es m&#239;&#191;&#189;glich ist.</German>
+		<German>Erteilen Sie einer Einheit diesen Befehl, w&#228;hlt diese selbst eine Bef&#246;rderung aus, wann immer es m&#246;glich ist.</German>
 		<Italian>Will auto-promote whenever the unit can gain a promotion</Italian>
 		<Spanish>Will auto-promote whenever the unit can gain a promotion</Spanish>
 	</TEXT>
@@ -241,7 +241,7 @@
 		<Tag>TXT_KEY_ACTION_AUTOMATE_CANCEL_PROMOTIONS</Tag>
 		<English>Cancel Automate Promote</English>
 		<French>Annuler Promotions Automatis&#239;&#191;&#189;es</French>
-		<German>Abbrechen von Bef&#239;&#191;&#189;rdern (automatisch)</German>
+		<German>Abbrechen von Bef&#246;rdern (automatisch)</German>
 		<Italian>Cancel Automate Promote</Italian>
 		<Spanish>Cancel Automate Promote</Spanish>
 	</TEXT>
@@ -249,7 +249,7 @@
 		<Tag>TXT_KEY_ACTION_AUTOMATE_CANCEL_PROMOTIONS_HELP</Tag>
 		<English>Cancels the Automate Promote Order</English>
 		<French>Annule les ordres de Promotions Automatis&#239;&#191;&#189;es</French>
-		<German>Bricht den Automatisierten Bef&#239;&#191;&#189;rderungs-Auftrag ab.</German>
+		<German>Bricht den Automatisierten Bef&#246;rderungs-Auftrag ab.</German>
 		<Italian>Cancels the Automate Promote Order</Italian>
 		<Spanish>Cancels the Automate Promote Order</Spanish>
 	</TEXT>
@@ -257,7 +257,7 @@
 		<Tag>TXT_KEY_ACTION_AUTOMATE_PROTECT</Tag>
 		<English>Automate Protect</English>
 		<French>Automate Protect</French>
-		<German>Besch&#239;&#191;&#189;tzen (automatisch)</German>
+		<German>Besch&#252;tzen (automatisch)</German>
 		<Italian>Automate Protect</Italian>
 		<Spanish>Automate Protect</Spanish>
 	</TEXT>
@@ -265,7 +265,7 @@
 		<Tag>TXT_KEY_ACTION_AUTOMATE_PROTECT_HELP</Tag>
 		<English>Allows selection of a unit to protect and escort.</English>
 		<French>Allows selection of a unit to protect and escort.</French>
-		<German>Erteilen Sie einer Einheit diesen Befehl, begleitet und sch&#239;&#191;&#189;tzt diese eine von Ihnen ausgew&#239;&#191;&#189;hlte Einheit.</German>
+		<German>Erteilen Sie einer Einheit diesen Befehl, begleitet und sch&#252;tzt diese eine von Ihnen ausgew&#228;hlte Einheit.</German>
 		<Italian>Allows selection of a unit to protect and escort.</Italian>
 		<Spanish>Allows selection of a unit to protect and escort.</Spanish>
 	</TEXT>
@@ -273,7 +273,7 @@
 		<Tag>TXT_KEY_CAN_NOT_AUTOMATE_PROTECT_NOT_FAST_ENOUGH</Tag>
 		<English>[COLOR_WARNING_TEXT]The %s1 is faster than your %s2. Only units with %d3 or more moves can protect a %s4.[COLOR_REVERT]</English>
 		<French>[COLOR_WARNING_TEXT]The %s1 is faster than your %s2. Only units with %d3 or more moves can protect a %s4.[COLOR_REVERT]</French>
-		<German>[COLOR_WARNING_TEXT]% s1 ist schneller als % s2. Nur Einheiten mit % d3 oder mehr Fortbewegungspunkte k&#239;&#191;&#189;nnen % s4 sch&#239;&#191;&#189;tzen.[COLOR_REVERT]</German>
+		<German>[COLOR_WARNING_TEXT]%s1 ist schneller als %s2. Nur Einheiten mit %d3 oder mehr Fortbewegungspunkten k&#246;nnen %s4 sch&#252;tzen.[COLOR_REVERT]</German>
 		<Italian>[COLOR_WARNING_TEXT]The %s1 is faster than your %s2. Only units with %d3 or more moves can protect a %s4.[COLOR_REVERT]</Italian>
 		<Spanish>[COLOR_WARNING_TEXT]The %s1 is faster than your %s2. Only units with %d3 or more moves can protect a %s4.[COLOR_REVERT]</Spanish>
 	</TEXT>
@@ -281,7 +281,7 @@
 		<Tag>TXT_KEY_CAN_NOT_AUTOMATE_PROTECT_DIFFERENT_TEAM</Tag>
 		<English>[COLOR_WARNING_TEXT]The %s1 is not on your team![COLOR_REVERT]</English>
 		<French>[COLOR_WARNING_TEXT]The %s1 is not on your team![COLOR_REVERT]</French>
-		<German>[COLOR_WARNING_TEXT]The %s1 ist nicht in Ihrem Team![COLOR_REVERT]</German>
+		<German>[COLOR_WARNING_TEXT]%s1 ist nicht in Ihrem Team![COLOR_REVERT]</German>
 		<Italian>[COLOR_WARNING_TEXT]The %s1 is not on your team![COLOR_REVERT]</Italian>
 		<Spanish>[COLOR_WARNING_TEXT]The %s1 is not on your team![COLOR_REVERT]</Spanish>
 	</TEXT>
@@ -289,7 +289,7 @@
 		<Tag>TXT_KEY_CAN_NOT_AUTOMATE_PROTECT_YOURSELF</Tag>
 		<English>[COLOR_WARNING_TEXT]You cannot protect yourself![COLOR_REVERT]</English>
 		<French>[COLOR_WARNING_TEXT]You can not protect yourself![COLOR_REVERT]</French>
-		<German>[COLOR_WARNING_TEXT]Sie k&#239;&#191;&#189;nnen sich nicht sebst besch&#239;&#191;&#189;tzen![COLOR_REVERT]</German>
+		<German>[COLOR_WARNING_TEXT]Sie k&#246;nnen sich nicht selbst besch&#252;tzen![COLOR_REVERT]</German>
 		<Italian>[COLOR_WARNING_TEXT]You can not protect yourself![COLOR_REVERT]</Italian>
 		<Spanish>[COLOR_WARNING_TEXT]You can not protect yourself![COLOR_REVERT]</Spanish>
 	</TEXT>
@@ -297,7 +297,7 @@
 		<Tag>TXT_KEY_CHOOSE_UNIT_TO_SHADOW</Tag>
 		<English>Select a unit to protect:</English>
 		<French>Select a unit to protect :</French>
-		<German>W&#239;&#191;&#189;hlen Sie eine zu sch&#239;&#191;&#189;tzende Einheit :</German>
+		<German>W&#228;hlen Sie eine zu sch&#252;tzende Einheit:</German>
 		<Italian>Select a unit to protect :</Italian>
 		<Spanish>Select a unit to protect :</Spanish>
 	</TEXT>
@@ -305,7 +305,7 @@
 		<Tag>TXT_KEY_MISSION_WAIT_FOR_TECH</Tag>
 		<English>Choose Desired Discovery Tech</English>
 		<French>Choose Desired Discovery Tech</French>
-		<German>W&#239;&#191;&#189;hlen Sie die Technoogie aus, die Sie entdecken m&#239;&#191;&#189;chten</German>
+		<German>W&#228;hlen Sie die Technologie aus, die Sie entdecken m&#246;chten</German>
 		<Italian>Choose Desired Discovery Tech</Italian>
 		<Spanish>Choose Desired Discovery Tech</Spanish>
 	</TEXT>
@@ -313,7 +313,7 @@
 		<Tag>TXT_KEY_MISSION_WAIT_FOR_TECH_HELP</Tag>
 		<English>Allows selection of the desired discovery tech. The unit will sleep until that tech becomes available to research, and then will be consumed in researching it.</English>
 		<French>Allows selection of a of the desired discovery tech. The unit will sleep until that tech becomes available to research, and then will be consumed in researching it.</French>
-		<German>Erm&#239;&#191;&#189;glicht die Auswahl einer Technologie. Die Einheit wird schlafen, bis diese Technologie der Forschung zur Verf&#239;&#191;&#189;gung steht, und dann wird sie verbraucht, um sie zu erforschen.</German>
+		<German>Erm&#246;glicht die Auswahl einer Technologie. Die Einheit wird schlafen, bis diese Technologie der Forschung zur Verf&#252;gung steht, und dann wird sie verbraucht, um sie zu erforschen.</German>
 		<Italian>Allows selection of a of the desired discovery tech. The unit will sleep until that tech becomes available to research, and then will be consumed in researching it.</Italian>
 		<Spanish>Allows selection of a of the desired discovery tech. The unit will sleep until that tech becomes available to research, and then will be consumed in researching it.</Spanish>
 	</TEXT>
@@ -321,7 +321,7 @@
 		<Tag>TXT_KEY_CHOOSE_TECH_TO_WAIT_FOR</Tag>
 		<English>Choose Your Desired Discovery:</English>
 		<French>Choose Your Desired Discovery :</French>
-		<German>W&#239;&#191;&#189;hlen Sie Ihre Technoogie aus, die Sie entdecken m&#239;&#191;&#189;chten :</German>
+		<German>W&#228;hlen Sie Ihre Technologie aus, die Sie entdecken m&#246;chten:</German>
 		<Italian>Choose Your Desired Discovery :</Italian>
 		<Spanish>Choose Your Desired Discovery :</Spanish>
 	</TEXT>
@@ -333,7 +333,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_ACTION_AUTOMATE_UPGRADE_FARMS_HELP</Tag>
 		<English>Builds better (or equally good but current civic-independent) farms over existing ones if a better option is available.</English>
-		<German>Errichtet bessere (oder gleichwertige, aber derzeit staatsunabh&#239;&#191;&#189;ngige) Bauernh&#239;&#191;&#189;fe anstelle der bestehenden, falls eine bessere Option verf&#239;&#191;&#189;gbar ist.</German>
+		<German>Errichtet bessere (oder gleichwertige, aber von der aktuellen Staatsform unabh&#228;ngige) Bauernh&#246;fe anstelle der bestehenden, falls eine bessere Option verf&#252;gbar ist.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACTION_AUTOMATE_MECHANISE_FARMS</Tag>
@@ -343,6 +343,6 @@
 	<TEXT>
 		<Tag>TXT_KEY_ACTION_AUTOMATE_MECHANISE_FARMS_HELP</Tag>
 		<English>Replaces every farm with a mechanized farm, regardless of yields or civics.</English>
-		<German>Ersetzt jeden Bauernhof durch einen mechanisierten Bauernhof, unabh&#239;&#191;&#189;ngig von Ertr&#239;&#191;&#189;gen oder Staatsformen.</German>
+		<German>Ersetzt jeden Bauernhof durch einen mechanisierten Bauernhof, unabh&#228;ngig von Ertr&#228;gen oder Staatsformen.</German>
 	</TEXT>	
 </Civ4GameText>

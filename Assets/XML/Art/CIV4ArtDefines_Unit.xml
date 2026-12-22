@@ -4269,7 +4269,7 @@
 			<Type>ART_DEF_UNIT_CROSSBOWMAN_POLAND</Type>
 			<Button>Art/Interface/Buttons/Units/Crossbowman_kettle.dds</Button>
 			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>1.1</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Poland/LA_Crossbow_Poland/hungariancrossbowman.nif</NIF>
@@ -28785,7 +28785,7 @@
 			<Type>ART_DEF_UNIT_HORSE_COMPANION_CELT_V1</Type>
 			<Button>Art/Interface/Buttons/Units/horse_companion_nordic.dds</Button>
 			<fScale>0.41</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Celt/LC_Cata_Celt/Horseman_2.nif</NIF>
@@ -28809,7 +28809,7 @@
 			<Type>ART_DEF_UNIT_HORSE_COMPANION_CELT_V2</Type>
 			<Button>Art/Interface/Buttons/Units/horse_companion_nordic.dds</Button>
 			<fScale>0.41</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Celt/LC_Cata_Celt/Horseman_3.nif</NIF>
@@ -29934,54 +29934,6 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_HORSE_COMPANION_UKRAINE_VOLHYNIA_V1</Type>
-			<Button>Art/Interface/Buttons/Units/horse_companion_slavic.dds</Button>
-			<fScale>0.42</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Ukraine/LC_Cata_Ukraine1/companion_cavalry.nif</NIF>
-			<KFM>Art/Units/Charlemagne_HeavyCavalry/HeavyCavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Ukraine/LC_Cata_Ukraine1/companion_cavalry.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>0</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIQUE_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_HORSE_COMPANION_UKRAINE_VOLHYNIA_V2</Type>
-			<Button>Art/Interface/Buttons/Units/horse_companion_slavic.dds</Button>
-			<fScale>0.42</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Ukraine/LC_Cata_Ukraine2/companion_cavalry.nif</NIF>
-			<KFM>Art/Units/Charlemagne_HeavyCavalry/HeavyCavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Ukraine/LC_Cata_Ukraine2/companion_cavalry.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>0</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIQUE_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HORSE_COMPANION_NUBIA</Type>
 			<Button>Art/Interface/Buttons/Units/horse_companion_africa.dds</Button>
 			<fScale>0.42</fScale>
@@ -30297,7 +30249,7 @@
 			<Type>ART_DEF_UNIT_IMPROVED_HORSEMAN_ENGLAND</Type>
 			<Button>Art/Interface/Buttons/Units/improved_horseman.dds</Button>
 			<fScale>0.42</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/England/LC_Horseman_Late_England/MountedInfantry.nif</NIF>
@@ -75515,7 +75467,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Barbarian/NS_Wargalley_Barb/wargalley.nif</NIF>
 			<KFM>Art/Units/Galley/Galley.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Barbarian/NS_Wargalley_Barb/wargalley_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Barbarian/NS_Wargalley_Barb/wargalley.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/GalleyShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -77030,7 +76982,7 @@
 			<Type>ART_DEF_UNIT_HEAVY_CRUISER_GERMAN</Type>
 			<Button>Art/Interface/Buttons/Units/cruiser_heavy_german.dds</Button>
 			<fScale>0.9</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/German/NM_CR_WW2_Germany/Graf_Spee.nif</NIF>
@@ -80443,6 +80395,30 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_SETTLER_MALE_MIDEAST_MED</Type>
+			<Button>Art/Interface/Buttons/Units/settler_middle_east.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Artstyle_Mideast/LN_Settler_Med_Mideast/arabian_settler_male.nif</NIF>
+			<KFM>Art/Units/Settler/Settler_Male.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Artstyle_Mideast/LN_Settler_Med_Mideast/arabian_settler_male.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SETTLER_MALE_INDIA</Type>
 			<Button>Art/Interface/Buttons/Units/settler_indian.dds</Button>
 			<fScale>0.44</fScale>
@@ -83525,6 +83501,30 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_AFRICAN_MOD</Type>
+			<Button>Art/Interface/Buttons/Units/official_african.dds</Button>
+			<fScale>0.46</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Artstyle_African/LN_Official_Mod_Africa/Elder_Statesman.nif</NIF>
+			<KFM>Art/Units/Unique/Default/LN_Official/Elder_Statesman.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Artstyle_African/LN_Official_Mod_Africa/Elder_Statesman.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_CEO_1</Type>
 			<Button>,Art/Interface/Buttons/Units/ICBM.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,1,13</Button>
 			<fScale>0.46</fScale>
@@ -86337,7 +86337,7 @@
 			<Type>ART_DEF_UNIT_FRANCE_GENDARME</Type>
 			<Button>Art/Interface/Buttons/Units/NU_france_gendarme.dds</Button>
 			<fScale>0.46</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/French/NU_France_Gendarme/HeavyCavalry.nif</NIF>
@@ -107253,7 +107253,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_INCA</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_inca.dds</Button>
-			<fScale>0.5</fScale>
+			<fScale>0.42</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -107877,8 +107877,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_renaissance.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Default/LN_Gen_Ren/Great_General.nif</NIF>
@@ -107901,8 +107901,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_AFRICAN</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_renaissance_african.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_African/LN_Gen_Ren_Africa/Great_General.nif</NIF>
@@ -107925,8 +107925,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_LATAM</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_renaissance.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_LatinAmerica/LN_Gen_Ren_LatAm/Great_General.nif</NIF>
@@ -107949,8 +107949,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_MIDEAST</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_renaissance_mideast.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Mideast/LN_Gen_Ren_Mideast/Great_General.nif</NIF>
@@ -107973,8 +107973,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_AMERICA</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_renaissance.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/America/LN_Gen_Ren_America/Great_General.nif</NIF>
@@ -107997,8 +107997,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_AZTEC</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_renaissance.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/LN_Gen_Ren_Aztec/Great_General.nif</NIF>
@@ -108021,8 +108021,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_CENTRAL</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_renaissance_central.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Shared/LN_Gen_Ren_CentralAsia/Great_General.nif</NIF>
@@ -108045,8 +108045,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_INDIA</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_renaissance_central.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Shared/LN_Gen_Ren_India/Great_General.nif</NIF>
@@ -108069,8 +108069,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_STEPPE</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_renaissance_central.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Shared/LN_Gen_Ren_Steppe/Great_General.nif</NIF>
@@ -108093,8 +108093,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_CHINA</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_renaissance_asian.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Orient/LN_Gen_Ren_Orient/Great_General.nif</NIF>
@@ -108117,8 +108117,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_CELT</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_renaissance.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Celt/LN_Gen_Ren_Celt/Great_General.nif</NIF>
@@ -108141,8 +108141,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_DUTCH</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_renaissance.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Dutch/LN_Gen_Ren_Dutch/Great_General.nif</NIF>
@@ -108165,8 +108165,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_ENGLAND</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_renaissance.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/England/LN_Gen_Ren_England/Great_General.nif</NIF>
@@ -108189,8 +108189,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_ETHIOPIA</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_renaissance_african.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Shared/LN_Gen_Ren_EastAfrica/Great_General.nif</NIF>
@@ -108213,8 +108213,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_FRANCE</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_renaissance.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/French/LN_Gen_Ren_France/Great_General.nif</NIF>
@@ -108237,8 +108237,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_GERMAN</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_renaissance.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/German/LN_Gen_Ren_Germany/Great_General.nif</NIF>
@@ -108261,8 +108261,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_HUNGARY</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_renaissance.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Hungary/LN_Gen_Ren_Hungary/Great_General.nif</NIF>
@@ -108285,8 +108285,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_POLAND</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_renaissance.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Poland/LN_Gen_Ren_Poland/Great_General.nif</NIF>
@@ -108309,8 +108309,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_PORTUGAL</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_renaissance.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Portugal/LN_Gen_Ren_Portugal/Great_General.nif</NIF>
@@ -108333,8 +108333,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_RUSSIA</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_renaissance.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Russia/LN_Gen_Ren_Russia/Great_General.nif</NIF>
@@ -108357,8 +108357,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_SPAIN</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_renaissance.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Spain/LN_Gen_Ren_Spain/Great_General.nif</NIF>
@@ -108381,8 +108381,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_TURK</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_muslim.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Ottoman/LN_Gen_Ren_Turk/Great_General.nif</NIF>
@@ -108405,8 +108405,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_UKRAINE</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_renaissance.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Ukraine/LN_Gen_Ren_Ukraine/Great_General.nif</NIF>
@@ -108429,8 +108429,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_VIKING</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_renaissance.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Viking/LN_Gen_Ren_Viking/Great_General.nif</NIF>
@@ -108453,8 +108453,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_VENICE</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_renaissance.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Venice/LN_Gen_Ren_Venice/Great_General.nif</NIF>
@@ -108477,8 +108477,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_ZULU</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_renaissance_african.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Zulu/LN_Gen_Ren_Zulu/Great_General.nif</NIF>
@@ -108501,8 +108501,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_INDUSTRIAL</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_industrial.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Default/LN_Gen_Ind/union_warlord.nif</NIF>
@@ -108525,8 +108525,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_INDUSTRIAL_AFRICA</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_industrial_african.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_African/LN_Gen_Ind_Africa/union_warlord.nif</NIF>
@@ -108549,8 +108549,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_INDUSTRIAL_MIDEAST</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_industrial_mideast.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Mideast/LN_Gen_Ind_Mideast/union_warlord.nif</NIF>
@@ -108573,8 +108573,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_INDUSTRIAL_LATAM</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_industrial.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_LatinAmerica/LN_Gen_Ind_LatAm/union_warlord.nif</NIF>
@@ -108597,8 +108597,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_INDUSTRIAL_ORIENT</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_industrial_alt.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Orient/LN_Gen_Ind_Orient/union_warlord.nif</NIF>
@@ -108621,8 +108621,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_INDUSTRIAL_INDIA</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_industrial_india.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Shared/LN_Gen_Ind_India/union_warlord.nif</NIF>
@@ -108645,8 +108645,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_INDUSTRIAL_AMERICA</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_industrial_alt.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/America/LN_Gen_Ind_America/union_warlord.nif</NIF>
@@ -108669,8 +108669,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_INDUSTRIAL_TEXAS</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_industrial_alt.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Texas/LN_Gen_Ind_Texas/union_warlord.nif</NIF>
@@ -108693,8 +108693,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_INDUSTRIAL_ARMENIA</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_industrial_alt.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/LN_Gen_Ind_Armenia/union_warlord.nif</NIF>
@@ -108717,8 +108717,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_INDUSTRIAL_AUSTRIA</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_industrial.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austria/LN_Gen_Ind_Austria/union_warlord.nif</NIF>
@@ -108741,8 +108741,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_INDUSTRIAL_ENGLAND</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_industrial.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/England/LN_Gen_Ind_England/union_warlord.nif</NIF>
@@ -108765,8 +108765,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_INDUSTRIAL_ROME</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_industrial.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Roman/LN_Gen_Ind_Rome/union_warlord.nif</NIF>
@@ -108789,8 +108789,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_INDUSTRIAL_VIKING</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_industrial.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Viking/LN_Gen_Ind_Viking/union_warlord.nif</NIF>
@@ -108813,8 +108813,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_INDUSTRIAL_SPAIN</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_industrial.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Spain/LN_Gen_Ind_Spain/union_warlord.nif</NIF>
@@ -108837,8 +108837,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_INDUSTRIAL_RUSSIA</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_industrial.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Russia/LN_Gen_Ind_Russia/union_warlord.nif</NIF>
@@ -108861,8 +108861,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_INDUSTRIAL_GERMAN</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_industrial_alt.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/German/LN_Gen_Ind_Germany/union_warlord.nif</NIF>
@@ -108885,8 +108885,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_INDUSTRIAL_POLAND</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_industrial.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Poland/LN_Gen_Ind_Poland/union_warlord.nif</NIF>
@@ -108909,8 +108909,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_INDUSTRIAL_FRANCE</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_industrial.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/French/LN_Gen_Ind_France/union_warlord.nif</NIF>
@@ -108933,8 +108933,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_INDUSTRIAL_ETHIOPIA</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_industrial_ethiopia.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Ethiopia/LN_Gen_Ind_Ethiopia/union_warlord.nif</NIF>
@@ -108957,8 +108957,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_INDUSTRIAL_STEPPE</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_industrial_mideast.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Shared/LN_Gen_Ind_Steppe/union_warlord.nif</NIF>
@@ -108981,8 +108981,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_INDUSTRIAL_TURK</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_industrial_mideast.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Ottoman/LN_Gen_Ind_Turk/union_warlord.nif</NIF>
@@ -109053,8 +109053,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_MODERN</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_modern.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Warlord_Modern/Warlord_Modern.nif</NIF>
@@ -109077,8 +109077,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_MODERN_AMERICA</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_modern.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/America/LN_Gen_Mod_America/usa_warlord_modern.nif</NIF>
@@ -109101,8 +109101,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_MODERN_ARAB</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_modern.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Shared/LN_Gen_Mod_Arab/Warlord_Modern.nif</NIF>
@@ -109125,8 +109125,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_MODERN_RUSSIA</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_modern.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Shared/LN_Gen_Mod_Soviet/Warlord_Modern.nif</NIF>
@@ -109149,8 +109149,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_MODERN_AZTEC</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_modern.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Shared/LN_Gen_Mod_Mexican/Warlord_Modern.nif</NIF>
@@ -109173,8 +109173,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_MODERN_ENGLAND</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_modern.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/England/LN_Gen_Mod_England/Montgomery.nif</NIF>
@@ -109197,8 +109197,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_MODERN_AFRICAN</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_african_modern.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_African/LN_Gen_Mod_Africa/Warlord_Modern.nif</NIF>
@@ -109245,8 +109245,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_MODERN_FRANCE</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_modern.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/French/LN_Gen_Mod_France/Warlord_Modern.nif</NIF>
@@ -109269,8 +109269,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_MODERN_GERMAN</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_modern.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/German/LN_Gen_Mod_Germany/Warlord_Modern.nif</NIF>
@@ -109293,8 +109293,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_MODERN_JAPAN</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_modern.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Japan/LN_Gen_Mod_Japan/Warlord_Modern.nif</NIF>
@@ -109317,8 +109317,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_MODERN_MONGOL</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_modern.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/mongol/LN_Gen_Mod_Mongol/Ataturk.nif</NIF>
@@ -109341,8 +109341,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_MODERN_OTTOMAN</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_modern.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Ottoman/LN_Gen_Mod_Turk/Ataturk.nif</NIF>
@@ -109365,8 +109365,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_MODERN_PERSIA</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_modern.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Persia/LN_Gen_Mod_Persia/warlord_modern.nif</NIF>
@@ -109389,8 +109389,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_MODERN_POLAND</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_modern.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Poland/LN_Gen_Mod_Poland/Warlord_Modern.nif</NIF>
@@ -109413,8 +109413,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_MODERN_ROME</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_modern.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Roman/LN_Gen_Mod_Rome/Mannerheim.nif</NIF>
@@ -109437,8 +109437,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_MODERN_TRANSOXIANA</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_modern.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Transoxiana/LN_Gen_Mod_Transoxiana/Warlord_Modern.nif</NIF>
@@ -109461,8 +109461,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_MODERN_VIKING</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_modern.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Viking/LN_Gen_Mod_Viking/Mannerheim.nif</NIF>
@@ -109485,8 +109485,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_MODERN_UKRAINE</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_modern.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Ukraine/LN_Gen_Mod_Ukraine/Warlord_Modern.nif</NIF>
@@ -109509,8 +109509,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_MODERN_HUNGARY</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_modern.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Hungary/LN_Gen_Mod_Hungary/warlord_modern.nif</NIF>
@@ -109850,7 +109850,7 @@
 		<!-- MOD - START - RI - Barbarian Regional Art Styles: African and New World copies of the barbarian units' art, still identical to the originals -->
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_ANCIENT_BARBARIAN_AFRICAN</Type>
-			<Button>Art/Interface/Buttons/Units/great_general.dds</Button>
+			<Button>Art/Interface/Buttons/Units/great_general_african.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -109898,7 +109898,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_MEDIEVAL_BARBARIAN_AFRICAN</Type>
-			<Button>Art/Interface/Buttons/Units/great_general_medieval.dds</Button>
+			<Button>Art/Interface/Buttons/Units/great_general_african_medieval.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -109946,14 +109946,14 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_BARBARIAN_AFRICAN</Type>
-			<Button>Art/Interface/Buttons/Units/great_general_renaissance.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<Button>Art/Interface/Buttons/Units/great_general_renaissance_african.dds</Button>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Default/LN_Gen_Ren/Great_General.nif</NIF>
+			<NIF>Art/Units/Unique/Artstyle_African/LN_Gen_Ren_Africa/Great_General.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/General_Ren/Great_General.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Default/LN_Gen_Ren/Great_General.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_African/LN_Gen_Ren_Africa/Great_General.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>Bip01 Pelvis</ShadowAttachNode>
@@ -109970,23 +109970,23 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_RENAISSANCE_BARBARIAN_NEW_WORLD</Type>
-			<Button>Art/Interface/Buttons/Units/great_general_renaissance.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<Button>Art/Interface/Buttons/Units/great_general_inca.dds</Button>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Default/LN_Gen_Ren/Great_General.nif</NIF>
-			<KFM>Art/Units/Unique/Animations/General_Ren/Great_General.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Default/LN_Gen_Ren/Great_General.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/inca/LN_Gen_Ren_Inca/warlord_ancient.nif</NIF>
+			<KFM>Art/Units/Unique/Animations/Native_General/warlord_ancient.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/inca/LN_Gen_Ren_Inca/warlord_ancient.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>Bip01 Pelvis</ShadowAttachNode>
-				<fShadowScale>0.9</fShadowScale>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
 			</ShadowDef>
 			<fBattleDistance>0.35</fBattleDistance>
 			<fRangedDeathTime>0.31</fRangedDeathTime>
 			<bActAsRanged>0</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<TrainSound>AS2D_UNIT_BUILD_UNIQUE_UNIT</TrainSound>
 			<AudioRunSounds>
 				<AudioRunTypeLoop/>
 				<AudioRunTypeEnd/>
@@ -109994,14 +109994,14 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_INDUSTRIAL_BARBARIAN_AFRICAN</Type>
-			<Button>Art/Interface/Buttons/Units/great_general_industrial.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<Button>Art/Interface/Buttons/Units/great_general_industrial_african.dds</Button>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Default/LN_Gen_Ind/union_warlord.nif</NIF>
+			<NIF>Art/Units/Unique/Artstyle_African/LN_Gen_Ind_Africa/union_warlord.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Warlord_Modern/Warlord_Modern.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Default/LN_Gen_Ind/union_warlord.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_African/LN_Gen_Ind_Africa/union_warlord.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>Bip01 Pelvis</ShadowAttachNode>
@@ -110019,13 +110019,13 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_INDUSTRIAL_BARBARIAN_NEW_WORLD</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_industrial.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Default/LN_Gen_Ind/union_warlord.nif</NIF>
+			<NIF>Art/Units/Unique/Artstyle_LatinAmerica/LN_Gen_Ind_LatAm/union_warlord.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Warlord_Modern/Warlord_Modern.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Default/LN_Gen_Ind/union_warlord.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_LatinAmerica/LN_Gen_Ind_LatAm/union_warlord.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>Bip01 Pelvis</ShadowAttachNode>
@@ -110042,14 +110042,14 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_MODERN_BARBARIAN_AFRICAN</Type>
-			<Button>Art/Interface/Buttons/Units/great_general_modern.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<Button>Art/Interface/Buttons/Units/great_general_african_modern.dds</Button>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Warlord_Modern/Warlord_Modern.nif</NIF>
+			<NIF>Art/Units/Unique/Artstyle_African/LN_Gen_Mod_Africa/Warlord_Modern.nif</NIF>
 			<KFM>Art/Units/Warlord_Modern/Warlord_Modern.kfm</KFM>
-			<SHADERNIF>Art/Units/Warlord_Modern/Warlord_Modern_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_African/LN_Gen_Mod_Africa/Warlord_Modern.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>Bip01 Pelvis</ShadowAttachNode>
@@ -110067,13 +110067,13 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WARLORD_MODERN_BARBARIAN_NEW_WORLD</Type>
 			<Button>Art/Interface/Buttons/Units/great_general_modern.dds</Button>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Warlord_Modern/Warlord_Modern.nif</NIF>
+			<NIF>Art/Units/Unique/Shared/LN_Gen_Mod_Mexican/Warlord_Modern.nif</NIF>
 			<KFM>Art/Units/Warlord_Modern/Warlord_Modern.kfm</KFM>
-			<SHADERNIF>Art/Units/Warlord_Modern/Warlord_Modern_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Shared/LN_Gen_Mod_Mexican/Warlord_Modern.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>Bip01 Pelvis</ShadowAttachNode>

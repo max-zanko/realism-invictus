@@ -8502,7 +8502,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MERCHANTMAN_SPAIN</Description>
 			<Civilopedia>TXT_KEY_UNIT_GALLEON_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GALLEON_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MERCHANTMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -8706,7 +8706,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MERCHANTMAN_PORTUGAL</Description>
 			<Civilopedia>TXT_KEY_UNIT_GALLEON_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GALLEON_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MERCHANTMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>

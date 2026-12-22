@@ -368,6 +368,9 @@ public:
 	// MOD - END - RI - City Transfer Flip Messages
 	void setWarFlagMode(bool bWar);
 	void setUIFlagMode(bool bUI);
+	// MOD - START - RI - Plot Indicator Bounds
+	void setPlotIndicatorBounds(int iTop, int iBottom, int iLeftZoneRight, int iLeftZoneHeight, int iRightZoneLeft, int iRightZoneHeight);
+	// MOD - END - RI - Plot Indicator Bounds
 	// MOD - START - RI - WASD Scroll
 	void setInSaveLoadScreen(bool bInSaveLoad);
 	// MOD - END - RI - WASD Scroll

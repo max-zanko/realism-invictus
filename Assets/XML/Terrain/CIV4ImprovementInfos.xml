@@ -6795,7 +6795,9 @@
 					</RouteYields>
 				</RouteYieldChange>
 			</RouteYieldChanges>
-			<AidTypes/>
+			<AidTypes>
+				<AidType>AID_FORT</AidType>
+			</AidTypes>
 			<DetrimentTypes/>
 			<bGraphicalOnly>0</bGraphicalOnly>
 		</ImprovementInfo>
@@ -8394,6 +8396,14 @@
 					<AdjacentYields>
 						<iYield>1</iYield>
 						<iYield>0</iYield>
+						<iYield>0</iYield>
+					</AdjacentYields>
+				</AdjacentImprovementYieldChange>
+				<AdjacentImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_PASTURE</ImprovementType>
+					<AdjacentYields>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
 						<iYield>0</iYield>
 					</AdjacentYields>
 				</AdjacentImprovementYieldChange>

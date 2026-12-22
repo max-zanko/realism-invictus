@@ -155,6 +155,7 @@ Civ4BeyondSwordMods::Civ4BeyondSwordMods()
 	, m_bLSystemPlotJitterPatched(false) // MOD - RI - Farm growth jitter
 	, m_bLSystemCropAreaOffsetPatched(false) // MOD - RI - Farm growth offset
 	, m_bFlagLeaderBadgePatched(false) // MOD - RI - Griot flag badge
+	, m_bPlotIndicatorBoundsPatched(false) // MOD - RI - Plot Indicator Bounds
 {
 }
 
@@ -8603,6 +8604,170 @@ void Civ4BeyondSwordMods::patchLSystemCropAreaOffset()
 	patch.apply();
 }
 // MOD - END - RI - Farm growth offset
+
+// MOD - START - RI - Plot Indicator Bounds
+/*	Off-screen plot indicators (enemy units, the selected unit) are placed by the engine's
+	world-to-screen projector, vtable slot +0x50 of the engine object (V1 0x0045B320, V2 +0x800).
+	It clamps the point to [0, W] x [165, H - 50], with screen y counting up from the bottom
+	(the 165 is skipped in globe view), and only reports a point inside that box as on-screen.
+	Those margins fit the vanilla HUD; RI's taller minimap and lower-left block hide arrows.
+	1. The FADD [165.0f] / FSUB [50.0f] operands are repointed at our floats (the constants are
+	   shared .rdata, so they stay untouched):
+	     D9 44 24 48        FLD  [ESP+0x48]      ; low y bound, 0 here
+	     D8 05 <abs32>      FADD [165.0f]        <- operand at +6
+	     D9 5C 24 48        FSTP [ESP+0x48]
+	     8B 44 24 54        MOV  EAX,[ESP+0x54]
+	     D9 44 24 44        FLD  [ESP+0x44]      ; high y bound, H here
+	     8B 08              MOV  ECX,[EAX]
+	     D8 25 <abs32>      FSUB [50.0f]         <- operand at +26
+	2. A cave at the start of the on-screen test raises the low bound inside two corner zones,
+	   chosen by the unclamped x: x <= left zone's right edge, x >= right zone's left edge.
+	   At the site x is in [ESP+0x24], the FPU stack is empty and EAX is free (the FNSTSW at
+	   the return overwrites it). The on-screen test and the clamp after it both read
+	   [ESP+0x48], so a plot behind a zone counts as off-screen and its arrow clamps above it.
+	   Zones are skipped while the bound is 0 (globe view), which is why the DLL keeps
+	   g_fPlotIndBottom >= 1.
+	     D9 44 24 24        FLD   [ESP+0x24]     <- site, 8 bytes displaced
+	     D8 5C 24 3C        FCOMP [ESP+0x3C]
+	     DF E0              FNSTSW AX            <- return
+	Values come from CvMainInterface via CyGame::setPlotIndicatorBounds; defaults are vanilla. */
+static float g_fPlotIndTop = 50.0f;
+static float g_fPlotIndBottom = 165.0f;
+static float g_fPlotIndLeftZoneRight = -FLT_MAX;	// no x is <= this: zone off
+static float g_fPlotIndLeftZoneBottom = 0.0f;
+static float g_fPlotIndRightZoneLeft = FLT_MAX;	// no x is >= this: zone off
+static float g_fPlotIndRightZoneBottom = 0.0f;
+
+namespace
+{
+class PlotIndicatorBoundsPatch : RuntimePatch
+{
+public:
+	void apply() // override
+	{
+		static const byte aBounds[] = {
+			0xD9, 0x44, 0x24, 0x48,             //  0 FLD  [ESP+0x48]
+			0xD8, 0x05, 0x00, 0x00, 0x00, 0x00, //  4 FADD [165.0f]
+			0xD9, 0x5C, 0x24, 0x48,             // 10 FSTP [ESP+0x48]
+			0x8B, 0x44, 0x24, 0x54,             // 14 MOV  EAX,[ESP+0x54]
+			0xD9, 0x44, 0x24, 0x44,             // 18 FLD  [ESP+0x44]
+			0x8B, 0x08,                         // 22 MOV  ECX,[EAX]
+			0xD8, 0x25, 0x00, 0x00, 0x00, 0x00, // 24 FSUB [50.0f]
+			0x8B, 0x50, 0x04                    // 30 MOV  EDX,[EAX+4]
+		};
+		static const byte aBoundsMask[] = {
+			0xFF, 0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF,
+			0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF
+		};
+		static const byte aTest[] = {
+			0xD9, 0x44, 0x24, 0x24, //  0 FLD   [ESP+0x24]   <- site
+			0xD8, 0x5C, 0x24, 0x3C, //  4 FCOMP [ESP+0x3C]
+			0xDF, 0xE0,             //  8 FNSTSW AX          <- return
+			0xF6, 0xC4, 0x01,       // 10 TEST AH,0x01
+			0x75, 0x2D,             // 13 JNZ
+			0xD9, 0x44, 0x24, 0x24, // 15 FLD   [ESP+0x24]
+			0xD8, 0x5C, 0x24, 0x40, // 19 FCOMP [ESP+0x40]
+			0xDF, 0xE0,             // 23 FNSTSW AX
+			0xF6, 0xC4, 0x41,       // 25 TEST AH,0x41
+			0x7A, 0x1E,             // 28 JP
+			0xD9, 0x44, 0x24, 0x28, // 30 FLD   [ESP+0x28]
+			0xD8, 0x5C, 0x24, 0x48  // 34 FCOMP [ESP+0x48]
+		};
+		DWORD const aBoundsKnown[] = { 0x0045B3B5, 0x0045BBB5 };	// V1, V2
+		DWORD const aTestKnown[] = { 0x0045B488, 0x0045BC88 };
+		char const* szHow = "";
+		byte* const pBounds = smcLocate(aBounds, aBoundsMask, ARRAYSIZE(aBounds),
+				aBoundsKnown, ARRAYSIZE(aBoundsKnown), 0x4000, &szHow);
+		byte* const pTest = smcLocate(aTest, NULL, ARRAYSIZE(aTest),
+				aTestKnown, ARRAYSIZE(aTestKnown), 0x4000);
+		if (pBounds == NULL || pTest == NULL || pTest - pBounds != 0xD3)
+		{
+			smcLog("PlotIndicatorBoundsPatch: sites not found (bounds 0x%p, test 0x%p); skipped", pBounds, pTest);
+			return;
+		}
+		float const* const pBottomConst = *reinterpret_cast<float const* const*>(pBounds + 6);
+		float const* const pTopConst = *reinterpret_cast<float const* const*>(pBounds + 26);
+		if (!isReadableMem(pBottomConst, sizeof(float)) || *pBottomConst != 165.0f ||
+			!isReadableMem(pTopConst, sizeof(float)) || *pTopConst != 50.0f)
+		{
+			smcLog("PlotIndicatorBoundsPatch: margin constants not 165/50; skipped");
+			return;
+		}
+		SmcCave cave(128);
+		cave.op(0xD9, 0x44, 0x24, 0x48)	// FLD  [ESP+0x48]
+			.op(0xD9, 0xE4)	// FTST
+			.op(0xDF, 0xE0)	// FNSTSW AX
+			.op(0xDD, 0xD8)	// FSTP ST0
+			.op(0xF6, 0xC4, 0x40)	// TEST AH,0x40 (C3: bound == 0, globe view)
+			.op(0x75, 0x58);	// JNZ +88 -> past both zones
+		emitZone(cave, &g_fPlotIndLeftZoneRight, 0x41, 0x74, &g_fPlotIndLeftZoneBottom);	// x <= edge
+		emitZone(cave, &g_fPlotIndRightZoneLeft, 0x01, 0x75, &g_fPlotIndRightZoneBottom);	// x >= edge
+		cave.op(0xD9, 0x44, 0x24, 0x24)	// FLD   [ESP+0x24] (displaced)
+			.op(0xD8, 0x5C, 0x24, 0x3C)	// FCOMP [ESP+0x3C] (displaced)
+			.jmp(pTest + 8);
+		if (!cave.install(pTest, 8))
+		{
+			smcLog("PlotIndicatorBoundsPatch: cave install FAILED");
+			return;
+		}
+		float* const pTop = &g_fPlotIndTop;
+		float* const pBottom = &g_fPlotIndBottom;
+		if (!smcWriteValue(pBounds + 6, pBottom) || !smcWriteValue(pBounds + 26, pTop))
+		{
+			smcLog("PlotIndicatorBoundsPatch: margin operand write FAILED (zones only)");
+			return;
+		}
+		smcLog("PlotIndicatorBoundsPatch: %s, bounds 0x%p, test 0x%p -> cave 0x%p", szHow, pBounds, pTest, cave.base());
+	}
+
+private:
+	/*	44 bytes. If x passes the edge test, low bound = max(low bound, *pHeight).
+		bMask/bSkip: 0x41/JZ skips unless x <= edge; 0x01/JNZ skips when x < edge. */
+	static void emitZone(SmcCave& cave, float const* pEdge, byte bMask, byte bSkip, float const* pHeight)
+	{
+		cave.op(0xD9, 0x44, 0x24, 0x24)	// FLD   [ESP+0x24] (x)
+			.op(0xD8, 0x1D).imm32(reinterpret_cast<DWORD>(pEdge))	// FCOMP [edge]
+			.op(0xDF, 0xE0)	// FNSTSW AX
+			.op(0xF6, 0xC4, bMask)	// TEST AH,mask
+			.op(bSkip, 0x1B)	// Jcc +27 -> past this zone
+			.op(0xD9, 0x05).imm32(reinterpret_cast<DWORD>(pHeight))	// FLD   [height]
+			.op(0xD8, 0x5C, 0x24, 0x48)	// FCOMP [ESP+0x48]
+			.op(0xDF, 0xE0)	// FNSTSW AX
+			.op(0xF6, 0xC4, 0x41)	// TEST AH,0x41 (height <= bound, or NaN)
+			.op(0x75, 0x0A)	// JNZ +10
+			.op(0xD9, 0x05).imm32(reinterpret_cast<DWORD>(pHeight))	// FLD  [height]
+			.op(0xD9, 0x5C, 0x24, 0x48);	// FSTP [ESP+0x48]
+	}
+};
+} // (end of unnamed namespace)
+
+void Civ4BeyondSwordMods::setPlotIndicatorBounds(int iTop, int iBottom, int iLeftZoneRight,
+		int iLeftZoneHeight, int iRightZoneLeft, int iRightZoneHeight)
+{
+	// The engine reads these on every projection, so updates apply on the next frame.
+	g_fPlotIndTop = static_cast<float>(std::max(0, iTop));
+	// >= 1: the cave takes a 0 low bound for globe view and skips the zones
+	g_fPlotIndBottom = static_cast<float>(std::max(1, iBottom));
+	g_fPlotIndLeftZoneRight = (iLeftZoneHeight > 0 ? static_cast<float>(iLeftZoneRight) : -FLT_MAX);
+	g_fPlotIndLeftZoneBottom = static_cast<float>(std::max(0, iLeftZoneHeight));
+	g_fPlotIndRightZoneLeft = (iRightZoneHeight > 0 ? static_cast<float>(iRightZoneLeft) : FLT_MAX);
+	g_fPlotIndRightZoneBottom = static_cast<float>(std::max(0, iRightZoneHeight));
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
+	if (m_bPlotIndicatorBoundsPatched)
+		return;
+	m_bPlotIndicatorBoundsPatched = true;
+	PlotIndicatorBoundsPatch patch;
+	patch.apply();
+}
+// MOD - END - RI - Plot Indicator Bounds
 
 
 void Civ4BeyondSwordMods::patchFlagArtKey()

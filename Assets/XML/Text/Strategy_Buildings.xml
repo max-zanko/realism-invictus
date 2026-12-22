@@ -719,7 +719,7 @@ Trench War provides unique upgrades to gunpowder units.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ENTHUSIASM_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Solidarity[COLOR_REVERT] means that a city of a newly settled barbarian civilization experiences no separatism for 50 turns and a large bonus to its yields.</English>
+		<English>[COLOR_BUILDING_TEXT]Solidarity[COLOR_REVERT] means that a city of a newly settled barbarian civilization has much lower separatism for 250 turns and a large bonus to its yields.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -819,7 +819,7 @@ Trench War provides unique upgrades to gunpowder units.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FUSIONPLANT_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]ITER[COLOR_REVERT] provides power in all your cities.</English>
+		<English>[COLOR_BUILDING_TEXT]ITER[COLOR_REVERT] provides clean power to all your cities on its landmass.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -829,7 +829,7 @@ Trench War provides unique upgrades to gunpowder units.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_GAS_PLANT_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Gas Plant[COLOR_REVERT] provides clean power to the city and allow the built of the [COLOR_BUILDING_TEXT]GazProm[COLOR_REVERT] wonder.</English>
+		<English>The [COLOR_BUILDING_TEXT]Gas Plant[COLOR_REVERT] provides power to the city with less unhealthiness than a [COLOR_BUILDING_TEXT]Coal Plant[COLOR_REVERT], and allows you to build the [COLOR_BUILDING_TEXT]GazProm[COLOR_REVERT] wonder.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1409,7 +1409,7 @@ Trench War provides unique upgrades to gunpowder units.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_RIOTS_STRATEGY</Tag>
-		<English>When [COLOR_BUILDING_TEXT]Riots[COLOR_REVERT] are happening in a city, it has a higher separatism and lower production levels. Riots will only go away if you manage to drop separatism to 0%.</English>
+		<English>When [COLOR_BUILDING_TEXT]Riots[COLOR_REVERT] are happening in a city, it has a higher separatism. Riots will only go away if you manage to drop separatism to 0%.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1684,7 +1684,7 @@ Trench War provides unique upgrades to gunpowder units.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SUBJUGATION_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Provisional Government[COLOR_REVERT] means that a city experiences no separatism for 25 turns after it is conquered or acquired by any other means.</English>
+		<English>[COLOR_BUILDING_TEXT]Provisional Government[COLOR_REVERT] means that a city experiences no separatism for 50 turns after it is conquered or acquired by any other means.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>

@@ -82,8 +82,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -305,8 +305,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -581,8 +581,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -837,8 +837,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -1064,8 +1064,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -1098,7 +1098,7 @@
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
 			<iHealRateChange>0</iHealRateChange>
-			<iSeparatism>0</iSeparatism>
+			<iSeparatism>-25</iSeparatism>
 			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
@@ -1295,8 +1295,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -1505,8 +1505,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -1734,8 +1734,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -1967,8 +1967,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -2326,8 +2326,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -2537,8 +2537,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -2747,8 +2747,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -3023,8 +3023,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -3250,8 +3250,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -3609,8 +3609,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -3822,8 +3822,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -4037,8 +4037,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -4252,8 +4252,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -4467,8 +4467,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -4759,8 +4759,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -4992,8 +4992,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -5215,8 +5215,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -5452,8 +5452,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -5486,7 +5486,7 @@
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
 			<iHealRateChange>0</iHealRateChange>
-			<iSeparatism>0</iSeparatism>
+			<iSeparatism>-25</iSeparatism>
 			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
@@ -5692,8 +5692,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -5962,8 +5962,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -6321,8 +6321,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -6550,8 +6550,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -6909,8 +6909,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -7132,8 +7132,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -7166,7 +7166,7 @@
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
 			<iHealRateChange>0</iHealRateChange>
-			<iSeparatism>0</iSeparatism>
+			<iSeparatism>-25</iSeparatism>
 			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
@@ -7372,8 +7372,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -7628,8 +7628,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -7851,8 +7851,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -8084,8 +8084,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -8294,8 +8294,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -8504,8 +8504,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -8538,7 +8538,7 @@
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
 			<iHealRateChange>0</iHealRateChange>
-			<iSeparatism>0</iSeparatism>
+			<iSeparatism>-25</iSeparatism>
 			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
@@ -8744,8 +8744,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -8778,7 +8778,7 @@
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
 			<iHealRateChange>0</iHealRateChange>
-			<iSeparatism>0</iSeparatism>
+			<iSeparatism>-25</iSeparatism>
 			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
@@ -8975,8 +8975,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -9206,8 +9206,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -9482,8 +9482,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -9766,8 +9766,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -10022,8 +10022,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -10260,8 +10260,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -10480,8 +10480,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -10716,8 +10716,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -10936,8 +10936,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -11295,8 +11295,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -11571,8 +11571,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -11783,8 +11783,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -12040,8 +12040,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -12267,8 +12267,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -12587,8 +12587,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -12845,8 +12845,8 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>150</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iCost>75</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>

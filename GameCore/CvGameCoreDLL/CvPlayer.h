@@ -633,6 +633,9 @@ public:
 	int getSlaveCaptureChance() const;
 	int getSlaveRebellionChance() const;
 	bool isPeasantRebellion() const;
+	// MOD - START - RI - Rebellions without barbarians
+	bool isRebellionPossible() const;	// a current civic lets slaves or peasants rebel, and rebellions are on
+	// MOD - END - RI - Rebellions without barbarians
 	// From active buildings
 	int getSlaveCaptureModifier() const;
 	void changeSlaveCaptureModifier(int iChange);

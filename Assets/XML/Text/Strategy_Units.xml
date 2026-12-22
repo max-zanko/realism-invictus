@@ -110,17 +110,17 @@ Recommended Use: Achieving air superiority to prevent enemy bombing raids or fac
 		<Tag>TXT_KEY_UNIT_DIASPORA_MERCHANT_STRATEGY</Tag>
 		<English>Build [COLOR_UNIT_TEXT]Diaspora Merchants[COLOR_REVERT] to earn extra profit.</English>
 		<French>Construit un [COLOR_UNIT_TEXT]Espion Aman[COLOR_REVERT], peut explorer en territoire ennemi. Ils peuvent vol&#233;s des plans qui r&#233;v&#232;le toutes les villes.</French>
-		<German>Bilden Sie [COLOR_UNIT_TEXT]Spione[COLOR_REVERT] aus, um feindliche Gebiete zu erkunden. Sie k&#239;&#191;&#189;nen weiterhin Pl&#239;&#191;&#189;e stehlen und damit alle St&#239;&#191;&#189;te aufdecken.</German>
+		<German>Bilden Sie Einheiten vom Typ [COLOR_UNIT_TEXT]Diaspora-H&#228;ndler[COLOR_REVERT] aus, um zus&#228;tzlichen Gewinn zu erzielen.</German>
 		<Italian>Build [COLOR_UNIT_TEXT]Aman Spies[COLOR_REVERT] to explore anywhere even in enemy territory. They can also steal plans to reveal all cities.</Italian>
 		<Spanish>Build [COLOR_UNIT_TEXT]Aman Spies[COLOR_REVERT] to explore anywhere even in enemy territory. They can also steal plans to reveal all cities.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_DASTUR_STRATEGY</Tag>
-		<English>Sacrifice the [COLOR_UNIT_TEXT]Dastur[COLOR_REVERT] to increase the culture (+150 points) of the city.</English>
-		<French>Sacrifiez le [COLOR_UNIT_TEXT]Dastur[COLOR_REVERT] augmente la culture (+80 points) de la ville.</French>
-		<German>Opfere den [COLOR_UNIT_TEXT]Dastur[COLOR_REVERT], um die Kultur einer Stadt (+80 Punkte) zu erh&#239;&#191;&#189;en.</German>
-		<Italian>Sacrifice the [COLOR_UNIT_TEXT]Dastur[COLOR_REVERT] to increase the culture (+80 points) of the city.</Italian>
-		<Spanish>Sacrifice the [COLOR_UNIT_TEXT]Dastur[COLOR_REVERT] to increase the culture (+80 points) of the city.</Spanish>
+		<English>Sacrifice the [COLOR_UNIT_TEXT]Dastur[COLOR_REVERT] to add culture to a city (+25 per era, scaled by game speed) and end any resistance there.</English>
+		<French>Sacrifiez le [COLOR_UNIT_TEXT]Dastur[COLOR_REVERT] pour ajouter de la culture &#224; une ville (+25 par &#232;re, selon la vitesse de jeu) et y mettre fin &#224; toute r&#233;sistance.</French>
+		<German>Opfere den [COLOR_UNIT_TEXT]Dastur[COLOR_REVERT], um einer Stadt Kultur hinzuzuf&#252;gen (+25 pro Zeitalter, je nach Spielgeschwindigkeit) und dort jeden Widerstand zu beenden.</German>
+		<Italian>Sacrifice the [COLOR_UNIT_TEXT]Dastur[COLOR_REVERT] to add culture to a city (+25 per era, scaled by game speed) and end any resistance there.</Italian>
+		<Spanish>Sacrifice the [COLOR_UNIT_TEXT]Dastur[COLOR_REVERT] to add culture to a city (+25 per era, scaled by game speed) and end any resistance there.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CHI_STRATEGY</Tag>
@@ -134,7 +134,7 @@ Recommended Use: Achieving air superiority to prevent enemy bombing raids or fac
 		<Tag>TXT_KEY_UNIT_GURU_STRATEGY</Tag>
 		<English>The [COLOR_UNIT_TEXT]Guru[COLOR_REVERT] can hurry the production in a city by half of his production cost. Use him on small cities for faster production.</English>
 		<French>Le [COLOR_UNIT_TEXT]Gouru[COLOR_REVERT] peut accelerer la production dans une ville pour la moiti&#233; de son cout de production. Utilisez le sur de petites villes pour booster la production.</French>
-		<German>Der [COLOR_UNIT_TEXT]Guru[COLOR_REVERT] beschleunigt die Produktionn mit der H&#239;&#191;&#189;fte seiner Produktionskosten. Benutze ihn in kleinen St&#239;&#191;&#189;ten um dort die Produktion zu beschleunigen.</German>
+		<German>Der [COLOR_UNIT_TEXT]Guru[COLOR_REVERT] beschleunigt die Produktion mit der H&#228;lfte seiner Produktionskosten. Benutze ihn in kleinen St&#228;dten, um dort die Produktion zu beschleunigen.</German>
 		<Italian>The [COLOR_UNIT_TEXT]Guru[COLOR_REVERT] can hurry the production in a city by half of his production cost. Use him on small cities for faster production.</Italian>
 		<Spanish>The [COLOR_UNIT_TEXT]Guru[COLOR_REVERT] can hurry the production in a city by half of his production cost. Use him on small cities for faster production.</Spanish>
 	</TEXT>
@@ -636,12 +636,10 @@ The ultimate in destroyer line, this ship has formidable anti-submarine and anti
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_STEALTH_CORVETTE_STRATEGY</Tag>
 		<English>[NEWLINE]Role: Naval Scouting
-Category: Patrol Boat Unit 
-Strong Against: Air Units 
-Weak Against: Most contemporary naval units
-Recommended Use: Use this unit to scout for enemy submarines and intercept their air units. It is quite fast and capable of avoiding direct battle with careful use.
-
-The ultimate small ship. The most nimble vessel out there, but at a high price.</English>
+Category: Patrol Boat Unit
+Strong Against: Obsolescent submarines, most aircraft
+Weak Against: Missile Cruisers, Battleships; in open ocean also Stealth Destroyers, Attack Submarines and Ballistic Submarines
+Recommended Use: Available without access to any resources, though built faster with Fuel and Microchips, the Stealth Corvette is adept at finding enemy submarines, but fares poorly against the modern ones in open ocean. Likewise with aircraft, it can reliably shoot down the majority of enemy air units (especially bombers), but struggles to intercept the most advanced ones. Use it to greatest effect on coasts, where it fights far better than in the ocean and can stand up to most of its peers, and as a screen for your fleet to identify enemy submarines, which are otherwise hidden to most units. Note that it only intercepts aircraft attacking its own tile, so keep it stacked with the ships it is meant to protect.</English>
 		<French>The top of the small ships. Very efficient but costly !</French>
 		<German>The top of the small ships. Very efficient but costly !</German>
 		<Italian>The top of the small ships. Very efficient but costly !</Italian>
@@ -1759,7 +1757,11 @@ Build this ranged mounted unit to slaughter enemy armies without archery or gunp
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_CAVALRY_STRATEGY</Tag>
-		<English>Build this charge mounted unit to strengthen your army in the field, counter enemy light cavalry and to give your troops powerful mobility aid. Recommended promotions: flanking, combat.</English>
+		<English>[NEWLINE]Role: Mounted, Breakthrough, Flanking
+Category: Charge Mounted Unit
+Strong Against: Melee, Siege
+Weak Against: City defenders, Ranged Mounted
+Recommended Use: Only available to some civs, Medium Cavalry occupies an interesting niche in possessing most of the strength of the Knight, but becomes available earlier and also lacks the prerequisite of either Feudal Aristocracy or the Conqueror trait. Its use case is similar, and it remains a powerful force in the field despite slightly lighter arming.</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -2708,11 +2710,11 @@ The [COLOR_UNIT_TEXT]Hypaspistai[COLOR_REVERT] are a Greek National Unit. It rec
 		<Tag>TXT_KEY_UNIT_GREEK_PHALANX_2_STRATEGY</Tag>
 		<English>[NEWLINE]Role: National Unit
 Category: Melee Unit
-Strong Against: Spearmen (overwhelmingly), Melee (very), Charge Mounted, Elephants 
+Strong Against: Spearmen (overwhelmingly), Melee (very), Charge Mounted, Elephants
 Weak Against: Ranged Mounted, Recon (slightly)
-Recommended Use: Very solid early heavy infantry unit which is well-rounded and strong in many roles, it nevertheless remains vulnerable to Ranged Mounted and Recon and suffers from the fact that it cannot upgrade into a later unit, so the utility of experience points invested in it will eventually expire, so make sure to put them to good use while they are competent.
+Recommended Use: Very solid early heavy infantry unit which is well-rounded and strong in many roles. It has few direct counters, so its primary advantage is its versatility. Use it for any sort of heavy lifting in a campaign. It later upgrades to the [COLOR_UNIT_TEXT]Vasilika Tagmata[COLOR_REVERT], another Greek National Unit, so experience invested in it is not lost.
 
-The [COLOR_UNIT_TEXT]Homoioi[COLOR_REVERT] are a Greek National Unit. It receives free promotion "Land Tactics". </English>
+The [COLOR_UNIT_TEXT]Homoioi[COLOR_REVERT] are a Greek National Unit. It receives free promotion "Land Tactics".</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -3465,7 +3467,13 @@ Build this archery unit to defend cities, to protect your army against mounted u
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CHARIOT_STRATEGY</Tag>
-		<English>Build this early charge mounted unit to weaken enemy troops with collateral damage and to give your troops powerful mobility aid. Recommended promotions: flanking, combat.</English>
+		<English>[NEWLINE]Role: Mounted, Breakthrough
+Category: Charge Mounted Unit
+Strong Against: Melee (except Spearmen), Siege (very)
+Weak Against: Mounted Savage (very), Spearmen, city defenders
+Recommended Use: The first horse unit in the game, the Chariot offers both power and mobility to an early army. Take note that it performs ideally in open terrain, which is often rarer in the early game, and enemy defense bonuses can often nullify its strength advantage and blunt its mobility; however, in the field it deals a powerful punch against almost all adversaries. When not fighting directly, including the Chariot in a stack also provides a hefty bonus to other units via Mobility Aid, which can justify prioritizing it.
+
+Build this early charge mounted unit to weaken enemy troops with collateral damage and to give your troops powerful mobility aid. Recommended promotions: flanking, combat.</English>
 		<French>Produisez cette unit&#233; mont&#233;e primitive lorsque le temps vous fait d&#233;faut, mais utilisez-la en attaque uniquement car elle ne dispose pas de bonus en d&#233;fense.</French>
 		<German>Bilden Sie diese primitiven berittenen Einheiten aus, wenn Sie schnell zuschlagen m&#246;chten. Angesichts der fehlenden Defensivboni sollten Sie allerdings immer in der Offensive bleiben.</German>
 		<Italian>L'unit&#224; montata pi&#249; primitiva; si muove pi&#249; velocemente dei soldati a piedi e ha la possibilit&#224; di ritirarsi dai combattimenti quando sta perdendo, ma non riceve bonus dal terreno durante la difesa.</Italian>
@@ -3505,7 +3513,7 @@ Build this charge mounted unit to strengthen your army in the field and to give 
 Category: Charge Mounted Unit
 Strong Against: Melee (very), Charge Mounted, Siege
 Weak Against: City defenders, Longbowmen, Crossbowmen
-Recommended Use: Only available to some civs, the War Elephant is a truly powerful (albeit slow) mounted unit until the arrival of gunpowder.
+Recommended Use: A unique form of cavalry, the War Elephant is a truly powerful (albeit slow) mounted unit until the arrival of gunpowder. While it generally fares poorly when attacking cities, its exceptional strength sometimes offsets this, and it can even hold its own against Spearmen, the usual counter to mounted units. Limited in number and gated by both a unique resource and its own technology, it nevertheless rewards one as a "tank of the ancient world."
 
 Build this unique charge mounted unit to counter other charge mounted units, to strengthen your army in the field and to give your troops powerful mobility aid. Protect them against foot archers and horse archers. Recommended promotions: flanking, combat.</English>
 		<French>Cette puissante unit&#233; mont&#233;e est lente mais s'av&#232;re un adversaire redoutable pour les unit&#233;s telles que l'archer mont&#233;.</French>
@@ -3782,7 +3790,7 @@ This modern unit is best suited for defending cities and holding key positions.<
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CARAVEL_SPAIN_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]This small and fast ship can explore oceans and rival territory. Unlike [COLOR_UNIT_TEXT]Carracks[COLOR_REVERT], [COLOR_UNIT_TEXT]Caravels[COLOR_REVERT] can transport one regular unit.</English>
+		<English>[NEWLINE][TAB]This small and fast ship can explore oceans and rival territory. Unlike [COLOR_UNIT_TEXT]Carracks[COLOR_REVERT], [COLOR_UNIT_TEXT]Caravels[COLOR_REVERT] can transport two regular units.</English>
 		<German> Not translated. </German>
 	</TEXT>	
 	<TEXT>
@@ -3792,12 +3800,20 @@ This modern unit is best suited for defending cities and holding key positions.<
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CARRIER_STRATEGY</Tag>
-		<English>[NEWLINE][TAB][COLOR_UNIT_TEXT]Carriers[COLOR_REVERT] are moderately-powerful naval units in themselves, but their primary ability is to carry up to three [COLOR_UNIT_TEXT]Fighters[COLOR_REVERT]. These fighters can defend the stack against enemy aircraft, they can scout terrain, and they can attack enemy units and cities.</English>
+		<English>[NEWLINE]Role: Power Projection
+Category: Aircraft Carrier Unit
+Strong Against: Obsolescent light surface vessels, but not intended for direct naval engagement
+Weak Against: Nearly all contemporary naval units, and even older capital ships
+Recommended Use: The Carrier introduces the unique ability to station fighter aircraft aboard, enabling you to project air power overseas. While somewhat capable of its own defense against weakened opponents, the vessel itself is not intended for direct engagement, so make sure to bring escorts for protection.</English>
 		<German> Not translated. </German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CAVALRY_STRATEGY</Tag>
-		<English>[NEWLINE][TAB][COLOR_UNIT_TEXT]Cavalry[COLOR_REVERT] is particularly effective in open terrain and can withdraw from combat. It receives a bonus when attacking and is particularly effective against siege units but receives no terrain bonuses when defending.</English>
+		<English>[NEWLINE]Role: Mounted, Breakthrough
+Category: Charge Mounted Unit
+Strong Against: Siege, contemporary units in open terrain (slightly)
+Weak Against: City defenders
+Recommended Use: The Cavalry unit occupies an interesting niche in its day of warfare. While possessing almost identical strength to the infantry of its day, it nevertheless offers mobility and a powerful means of inflicting collateral damage from direct attacks. Coupled with bombardment from ranged attacks, it remains a potent source of shock for armies of its day.</English>
 		<German> Not translated. </German>
 	</TEXT>	
 	<TEXT>
@@ -3824,11 +3840,9 @@ This modern unit is best suited for defending cities and holding key positions.<
 		<Tag>TXT_KEY_UNIT_EARLY_SAM_STRATEGY</Tag>
 		<English>[NEWLINE]Role: Air Defense
 Category: Armored Unit
-Strong Against: Air, Helicopters
-Weak Against: Infantry, Armor
-Recommended Use: Use this mobile missile launcher to shield your armies and cities from enemy aircraft and to shoot down Gunships. It requires Missiles and Fuel.
-
-The [COLOR_UNIT_TEXT]Mobile SAM[COLOR_REVERT] is a vehicle-mounted surface-to-air missile system. It upgrades to the [COLOR_UNIT_TEXT]Advanced SAM[COLOR_REVERT].</English>
+Strong Against: Helicopters (very), Air Units
+Weak Against: Armor (decisively), Infantry (very)
+Recommended Use: Use this mobile missile launcher to shield your armies and cities from enemy aircraft and to shoot down enemy helicopters. While adept at countering the fixed-wing aircraft of its day, it is very effective against enemy helicopter units, which it targets first, but remains exceptionally vulnerable to any other kind of direct attack, so guard it carefully when enemy units are near. Station it in or next to cities and armies which are under threat of air strike or bombing: only its distance from the target counts for interception, so it cannot block the route an aircraft takes.</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -3853,5 +3867,207 @@ The [COLOR_UNIT_TEXT]Mobile SAM[COLOR_REVERT] is a vehicle-mounted surface-to-ai
 		<Tag>TXT_KEY_UNIT_AT_INFANTRY_STRATEGY</Tag>
 		<English>[NEWLINE][TAB]Build the [COLOR_UNIT_TEXT]Anti-Tank Missile[COLOR_REVERT] to counter armored units but give it a guard against infantry.</English>
 		<German> Not translated. </German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_JET_FIGHTER_STRATEGY</Tag>
+		<English>[NEWLINE]Role: Air Superiority
+Category: Air Unit
+Strong Against: Jet Fighter (very), Strategic Jet Bomber (very), Tactical Jet Bomber (very), contemporary surface fleet targets
+Weak Against: Modern Destroyer (very), Stealth Corvette (very), Mobile SAM, Multirole Combat Aircraft, Air Superiority Fighter
+Recommended Use: Faster and more capable than the proof-of-concept Jet Fighter which it replaces, the Supersonic Fighter is far less vulnerable to surface interception than its predecessor. It outclasses the other early jets, but is itself outmatched by the Multirole Combat Aircraft and Air Superiority Fighter which follow it. Use its reconnaissance abilities to scout through the fog of war, conduct air strikes with it, and clear the enemy skies while defending your own.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CANNON_STRATEGY</Tag>
+		<English>[NEWLINE]Role: Artillery
+Category: Siege Weapon
+Strong Against: Ranged attack targets
+Weak Against: Charge Mounted, Ranged Mounted, Line Infantry, Light Infantry
+Recommended Use: The first conventional artillery piece which inflicts collateral damage on its targets, the Cannon is a potent addition to a nascent gunpowder military. It is more capable across the board than the Bombard which it replaces, but remains vulnerable to direct attacks by most peers of its day. Use it to reduce city defenses and soften enemy stacks before following through with a regular attack.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FRIGATE_STRATEGY</Tag>
+		<English>[NEWLINE]Role: Blue Water Navy
+Category: Sailing Unit
+Strong Against: Sloop, Galleass, Merchantman (very)
+Weak Against: Ship of the Line, any metal ship
+Recommended Use: A formidable vessel, the Frigate provides respectable firepower which is neither decisively outclassed nor overwhelming against both stronger and weaker enemies of its day. Therefore, it is competent in all naval roles. Beware the emergence of steam-powered vessels, as once they arrive, sailing ships become instantly obsolete.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MODERN_CAVALRY_STRATEGY</Tag>
+		<English>[NEWLINE]Role: Mounted, Breakthrough
+Category: Charge Mounted Unit
+Strong Against: Siege, contemporary units in open terrain (slightly)
+Weak Against: Early Tank (very), Machine Gun (very), city defenders
+Recommended Use: The last mounted unit available, Modern Cavalry (much like its predecessor) conjoins shock power and mobility to a base of strength which is comparable to most of its adversaries. However, this upgrade is very marginal, and faces the onset of far more powerful enemies, so its primary utility is in providing this quality more cheaply and when technology and resources are lacking for more advanced units.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AZTEC_JAGUAR_STRATEGY</Tag>
+		<English>[NEWLINE]Role: National Unit
+Category: Melee Unit
+Strong Against: City defenders, Melee (very)
+Weak Against: Skirmisher, Charge Mounted, Ranged Mounted
+Recommended Use: Available at an early technology removed from the conventional military branch of the tree, the Jaguar also lacks the requirement for a strategic resource, making it consistently available and easily acquired. It also starts with Captive Taking, which opens a promotion line exclusive to Aztec units: each rank adds to its overall strength, gives a further bonus against barbarians and raises the limit on experience gained from fighting them, so blooding it on barbarians early pays off well into its career. Use its strong bonuses against melee and in wooded terrain to control the field, or lead the vanguard of a city assault with its separate bonus for this.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_OTTOMAN_JANISSARY_STRATEGY</Tag>
+		<English>[NEWLINE]Role: National Unit
+Category: Gunpowder Unit
+Strong Against: Melee (very), Longbowmen (in the field), Charge Mounted (offensively, slightly)
+Weak Against: Line Infantry, Light Infantry (slightly), garrisoned Longbowmen
+Recommended Use: Significantly stronger than the standard Arquebusier which is its technological peer, the Janissary represents an abrupt surge of power at the arrival of gunpowder. Holistically capable with a high base strength, it also receives extra first strikes. Use it to attack mounted units in the field, as they do not receive defensive bonuses, and to take cities. Its key advantage is the timing of its arrival, performing somewhat like Line Infantry albeit significantly earlier, so make sure to capitalize accordingly.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MARINE_STRATEGY</Tag>
+		<English>[NEWLINE]Role: Shock
+Category: Gunpowder Unit
+Strong Against: Infantry (mechanized and standard, offensively), city defenders, Artillery, Point-Defense Infantry, Mobile SAM (very)
+Weak Against: Heavy Machine Gun, Armor
+Recommended Use: A key offensive unit of the late industrial era, the Marine starts with the Amphibious promotion, and as such incurs no penalty for attacking from ships or across rivers. It additionally receives a hefty bonus when attacking cities and infantry. Beware its vulnerability to armor, and account for combined arms counterattacks when staging amphibious assaults overseas, as enemies are able to rally quickly in their own territory.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MOBILE_ARTILLERY_STRATEGY</Tag>
+		<English>[NEWLINE]Role: Artillery
+Category: Siege Weapon
+Strong Against: Ranged attack targets
+Weak Against: Infantry, Armor
+Recommended Use: The final field artillery unit available in the game, Mobile Artillery packs an extremely heavy punch against targets of its ranged attacks, and applies considerable collateral damage to other units on the tile it hits. While somewhat capable of its own defense, its strength is considerably poorer relative to the adversaries it faces than that of previous artillery units, so bring other units to protect it, and use it from a distance and to bring city defenses down.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_STRATEGY</Tag>
+		<English>[NEWLINE]Role: Armored, Breakthrough, Flanking
+Category: Armored Unit
+Strong Against: Nearly all ground units
+Weak Against: Advanced Gunship (very), Anti-Tank Missile (slightly)
+Recommended Use: The final rendition of the tank available, the Modern MBT is a potent force to be reckoned with. Combining both high mobility and intense punching power, the unit fares well against nearly all adversaries. Beware of the threat from enemy helicopters, which still present a strong counter, whereas conventional anti-tank weaponry only somewhat checks it. Use this elite weapon to dominate the modern battlefield!</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ARTILLERY_STRATEGY</Tag>
+		<English>[NEWLINE]Role: Artillery
+Category: Siege Weapon
+Strong Against: Ranged attack targets
+Weak Against: Cavalry
+Recommended Use: Representing a substantial leap in firepower over the preceding smoothbore Grand Battery, the Rifled Cannon is also unique among artillery units for being notably defensible against direct attacks from the units of its day, being only particularly vulnerable to Cavalry. Use it to demolish city defenses and barrage enemy units. Take note that it additionally requires the manufactured Artillery resource in order to construct, so you will need not only manufactured steel but also a separate supply of Sulfur.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_RIFLEMAN_STRATEGY</Tag>
+		<English>[NEWLINE]Role: Ranged Support, Defense
+Category: Gunpowder Unit
+Strong Against: Line Infantry, city attackers (slightly)
+Weak Against: No distinct vulnerabilities
+Recommended Use: A significant upgrade from the Line Infantry which it replaces, the Rifleman likewise functions as a standard, multi-purpose unit, but unlike Line Infantry, its distinction on the battlefield is primarily defined by technological pace, as it fares very comparably against almost all opponents of its own day. Acquire it early to capitalize on its sharp advantage against obsolescent units, but bear in mind that, unlike Line Infantry, it requires manufactured Firearms in order to train.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BOMBER_STRATEGY</Tag>
+		<English>[NEWLINE]Role: Bombing, Strategic Bombardment
+Category: Air Unit
+Strong Against: Bombing targets
+Weak Against: Jet Fighters (very), Fighters, Mobile AA, naval units (offensively)
+Recommended Use: Wage strategic warfare with the Strategic Bomber by bombing enemy cities to reduce their population and eliminate their buildings and to destroy tile improvements, but it also functions powerfully in conventional attacks on ground units and in reducing city defenses. It fares poorly in direct bombing of naval units, however, and is vulnerable to interception from both enemy Fighters and Mobile AA, so take caution when operating it over contested airspace.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_IMPROVED_BOMBER_STRATEGY</Tag>
+		<English>[NEWLINE]Role: Bombing, Strategic Bombardment
+Category: Air Unit
+Strong Against: Bombing targets
+Weak Against: Supersonic Fighter (very), Jet Fighter, Mobile SAM, Point-Defense Infantry
+Recommended Use: Like its predecessor, the Strategic Jet Bomber functions almost identically in its dual capacity for strategic warfare and conventional bombing; however, this upgrade faces steeper interception threats from units of its own day, in exchange for a much longer range and a modest increase in strength.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WARRIOR_STRATEGY</Tag>
+		<English>[NEWLINE]Role: Primitive Military (No Formal Role)
+Category: Melee Unit
+Strong Against: Scout (in open terrain), some animals
+Weak Against: Chariot (very), Spearmen (very), Militia, city defenders
+Recommended Use: The first available melee unit, the neolithic Warrior provides some early military utility for protecting your Settler and Worker units and can hold its own against early barbarian threats if well-positioned in favorable terrain. As you begin the game with one, use it to explore your immediate surroundings, but it is only situationally worth training more, as Warriors are outclassed by almost everything else enabled by technology. They can be useful as a cheap means of preventing barbarian spawning and in providing immediate city defense, but they occupy a very short window of viability for any kind of combat purpose.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GRENADIER_STRATEGY</Tag>
+		<English>[NEWLINE]Role: Shock
+Category: Gunpowder Unit
+Strong Against: Light Infantry, Line Infantry, city defenders
+Weak Against: Cavalry, Riflemen (defensively)
+Recommended Use: A powerful shock unit, the Grenadier boasts impressive and unique attacking potential in an era defined by standardized fighting. Its considerable bonus when attacking other gunpowder units and when assaulting cities makes it a key vanguard of its day, but it has no such advantage when defending. Also noteworthy is its lengthy window of viability, arriving shortly after Line Infantry but remaining capable until well into the industrial era.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_PARATROOPER_STRATEGY</Tag>
+		<English>[NEWLINE]Role: Shock
+Category: Gunpowder Unit
+Strong Against: Infantry, Semi-Modern Infantry (slightly), artillery units
+Weak Against: Interception threats, Armor, Machine Guns
+Recommended Use: Otherwise functioning similarly to the standard infantry of its day, the Paratrooper also has the unique ability to paradrop a short distance behind enemy lines, and otherwise bears a slight advantage in quality to its peers. It must start its turn in a friendly city, and can only be dropped on a visible tile free of enemy units and cities. Use its ranged deployment to advance quickly, cut off enemy resources or reinforcements, and capture strategic chokepoints. Take note, however, that while it has a reasonable ability to evade, it nevertheless remains somewhat vulnerable to most interception threats of its era, so deploy it cautiously when not in control of the airspace.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MACHINE_GUN_EARLY_STRATEGY</Tag>
+		<English>[NEWLINE]Role: Point Defense
+Category: Gunpowder Unit
+Strong Against: Infantry (very), Cavalry, Artillery
+Weak Against: Armor (very), Recon (slightly)
+Recommended Use: Introducing a pivotal paradigm shift in the dynamic of warfare, the Machine Gun offers particularly stark defensive capabilities, but is unable to initiate any attacks itself. It is only decisively countered in its day by the emergence of armor, and retains a strong advantage as a garrison in cities, where tanks perform more poorly. While contemporary Shock Troops are almost equal to it in most cases when attacking, direct assaults against Machine Guns will still often require a costly weight of numbers and ample artillery support, and bear in mind that they are immune to collateral damage from artillery and only suffer from direct hits!</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Tag>
+		<English>[NEWLINE]Role: Point Defense
+Category: Gunpowder Unit
+Strong Against: Infantry, Artillery
+Weak Against: Armor (very), Recon (slightly), aerial attack
+Recommended Use: Like its predecessor, the Heavy Machine Gun cannot attack, but retains a significant edge in defending against enemy infantry and excels at defending cities and other key positions. It differs in the context of its lineup, being only marginally stronger but up against several more potent threats, with various new forms of armor offering it great challenge, as well as the expanded scope of bombardment from aerial attack.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_COMBAT_ENGINEER_STRATEGY</Tag>
+		<English>[NEWLINE]Role: Point Defense
+Category: Gunpowder Unit
+Strong Against: Helicopters (very), Infantry (defensively), Air Units (slightly), Paratroopers (interception)
+Weak Against: Armor (very), Recon (slightly)
+Recommended Use: While retaining some ability to intercept less evasive aircraft and Paratroopers, Point-Defense Infantry excels at repelling enemy helicopters, while performing modestly in defense against enemy infantry. It cannot attack, so include some with your armored units to protect these against choppers, which otherwise hunt tanks with ease.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MECHANIZED_INFANTRY_STRATEGY</Tag>
+		<English>[NEWLINE]Role: Ranged Support, Defense
+Category: Gunpowder Unit
+Strong Against: Obsolescent armor and infantry, artillery
+Weak Against: Contemporary armor
+Recommended Use: Combining both a high level of mobility with the all-purpose tenacity of infantry, the IFV stands as the latest and most advanced conventional gunpowder unit of the game. While it remains vulnerable to armor in the open field, do not let its quick mobility deceive you, as it also receives defensive bonuses in rough terrain! Use it for any battlefield role as the backbone of a modern military. Take note of the fact that it requires the Rockets resource instead of Motor Vehicles, and as such is harder to acquire.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GUNSHIP_STRATEGY</Tag>
+		<English>[NEWLINE]Role: Helicopter
+Category: Helicopter Unit
+Strong Against: Armor (very), Submarines (very), Artillery
+Weak Against: Point-Defense Infantry (very), Mobile SAM (very)
+Recommended Use: Belonging to a unique class of units, the Gunship excels at striking enemy armor and hunting submarines. It also uniquely ignores terrain movement cost and may safely end its movement over both water and impassable terrain. Able to hold its own adequately against most other adversaries it faces, it nevertheless remains extremely vulnerable to enemy Point-Defense Infantry, as well as to anti-air vehicles such as the Mobile SAM, which are also able to single it out as a target!</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GUIDED_MISSILE_STRATEGY</Tag>
+		<English>[NEWLINE]Reach out and crush someone with the [COLOR_UNIT_TEXT]Guided Missile[COLOR_REVERT], which provides a high-powered punch to any single tile within its range.
+
+Guided Missiles function as single-use, disposable forms of bombardment. They require Rockets, and are significantly cheaper to build with Microchips. They function much like conventional artillery does in that they may be used to reduce city defenses or soften tough defenders in enemy armies, but at a considerably greater range. Unlike artillery, each strike only damages a single unit, but it is able to destroy it outright. They can be launched from cities or from ships that carry missiles. While theoretically able to be intercepted, in practice this remains unlikely even for the most capable interception units, such as the Modern Destroyer, Missile Cruiser, Advanced Fighter and Advanced SAM, unless these are heavily promoted in Interception.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TACTICAL_NUKE_STRATEGY</Tag>
+		<English>[NEWLINE]These short-range Nukes can evade enemy [COLOR_PROJECT_TEXT]SDIs[COLOR_REVERT] more easily than longer range [COLOR_UNIT_TEXT]ICBMs[COLOR_REVERT].
+
+In Realism Invictus, acquiring nuclear weapons is a multi-tiered process. The First Nuclear Test must have been built by someone in the game, and in addition to the technology requirements, Rockets and Nuclear Fuel must be separately acquired. Producing your own Nuclear Fuel requires Nuclear Expertise (via a Great Scientist or Great Engineer). Unlike the ICBM, the Tactical Nuke does not need a Nuclear Silo. Nuclear weapons are by far the most powerful in the game, able to decimate cities and nearly annihilate armies with a single hit.
+
+Beware if you use them, as each use comes with a steep price in diplomatic relations, creates Fallout, which causes epidemics and is hard to remove, and contributes to nuclear winter, which harms health and reduces the amount of food available worldwide! The Tactical Nuke is just as destructive as the ICBM and much cheaper, but has a much shorter range, so launch it from cities near the front or from ships that carry missiles. It evades interception much more reliably, with SDI stopping only 45%% of them. Consider as well that enemy cities with a Fallout Shelter are less vulnerable to destruction. See [LINK=CONCEPT_NUKES]Combat - Nukes[\LINK] for details.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ICBM_STRATEGY</Tag>
+		<English>[NEWLINE][COLOR_UNIT_TEXT]ICBMs[COLOR_REVERT] can nuke enemy cities, causing a great deal of damage to buildings, units, and nearby terrain.
+
+In Realism Invictus, acquiring nuclear weapons is a multi-tiered process. One must first achieve Nuclear Expertise (via a Great Scientist or Great Engineer), the First Nuclear Test must have been built by someone in the game, and in addition to the technology requirements, a Nuclear Silo, Rockets and Nuclear Fuel must all be separately acquired. However, nuclear weapons are by far the most powerful in the game, able to decimate cities and nearly annihilate armies with a single hit. The ICBM is no more destructive than the Tactical Nuke, but can strike anywhere in the world.
+
+Beware if you use them, as each use comes with a steep price in diplomatic relations, creates Fallout, which causes epidemics and is hard to remove, and contributes to nuclear winter, which harms health and reduces the amount of food available worldwide! Consider whether a target has built [COLOR_PROJECT_TEXT]SDI[COLOR_REVERT], which intercepts 76%% of ICBMs, and that enemy cities with a Fallout Shelter are less vulnerable to destruction. See [LINK=CONCEPT_NUKES]Combat - Nukes[\LINK] for details.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_EGYPT_WARCHARIOT_STRATEGY</Tag>
+		<English>[NEWLINE]Role: National Unit
+Category: Charge Mounted Unit
+Strong Against: Archers (very), Melee (except Spearmen), Chariot, Siege (very)
+Weak Against: Spearmen, Mounted Savage, city defenders (except Archers)
+Recommended Use: One of the earliest National Units in Realism Invictus, the War Chariot shares the advantage against melee units and the mobility of the regular Chariot, but additionally receives a powerful edge in both mobility and power in the desert, as well as an offensive bonus against both other Chariots and archery units, giving it strong offensive potential in the opening phase of the game. Note in particular that its increased strength attacking archery units nullifies its inherent penalty against attacking cities, making it a viable unit for assaulting cities held by Archers.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_PORTUGAL_CARRACK_STRATEGY</Tag>
+		<English>[NEWLINE][TAB]This small and fast ship can explore oceans and rival territory. Unlike other [COLOR_UNIT_TEXT]Carracks[COLOR_REVERT], the Portuguese [COLOR_UNIT_TEXT]Nau[COLOR_REVERT] can transport two regular units. It also has a first strike and, unlike its peers, fights without a penalty in the open ocean.</English>
 	</TEXT>
 </Civ4GameText>

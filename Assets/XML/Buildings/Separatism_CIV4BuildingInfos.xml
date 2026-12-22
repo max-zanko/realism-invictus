@@ -82,7 +82,7 @@
 			<iAIWeight>0</iAIWeight>
 			<iCost>-1</iCost>
 			<iTimer>50</iTimer>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -286,7 +286,7 @@
 			<iAIWeight>0</iAIWeight>
 			<iCost>-1</iCost>
 			<iTimer>250</iTimer>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -493,7 +493,7 @@
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
 			<iCost>-1</iCost>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -688,7 +688,7 @@
 			<iAIWeight>0</iAIWeight>
 			<iCost>-1</iCost>
 			<iTimer>50</iTimer>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -883,7 +883,7 @@
 			<iAIWeight>0</iAIWeight>
 			<iCost>-1</iCost>
 			<iTimer>50</iTimer>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -1082,7 +1082,7 @@
 			<iAIWeight>0</iAIWeight>
 			<iCost>-1</iCost>
 			<iTimer>50</iTimer>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -1286,7 +1286,7 @@
 			<iAIWeight>0</iAIWeight>
 			<iCost>-1</iCost>
 			<iTimer>50</iTimer>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -1490,7 +1490,7 @@
 			<iAIWeight>0</iAIWeight>
 			<iCost>-1</iCost>
 			<iTimer>50</iTimer>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -1694,7 +1694,7 @@
 			<iAIWeight>0</iAIWeight>
 			<iCost>-1</iCost>
 			<iTimer>50</iTimer>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -1898,7 +1898,7 @@
 			<iAIWeight>0</iAIWeight>
 			<iCost>-1</iCost>
 			<iTimer>50</iTimer>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -2102,7 +2102,7 @@
 			<iAIWeight>0</iAIWeight>
 			<iCost>-1</iCost>
 			<iTimer>50</iTimer>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -2306,7 +2306,7 @@
 			<iAIWeight>0</iAIWeight>
 			<iCost>-1</iCost>
 			<iTimer>50</iTimer>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -2510,7 +2510,7 @@
 			<iAIWeight>0</iAIWeight>
 			<iCost>-1</iCost>
 			<iTimer>50</iTimer>
-			<iHurryCostModifier>50</iHurryCostModifier>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>

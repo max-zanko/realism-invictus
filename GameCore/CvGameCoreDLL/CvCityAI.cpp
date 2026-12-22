@@ -4411,7 +4411,9 @@ int CvCityAI::AI_promotionValue(PromotionTypes ePromotion) const
 	// MOD - START - Barbarian Threat Modifier
 	// TODO: Move to centralized unit function?
 	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
-	const bool bRebels = false; // TODO: Consider slavery and serfdom after rebel spawning is moved into the game core
+	// MOD - START - RI - Rebellions without barbarians
+	const bool bRebels = (getRebellionChance() > 0); // This city's slaves or peasants may rise up as barbarians
+	// MOD - END - RI - Rebellions without barbarians
 	int iBarbarianThreatModifier = 0;
 
 	if (bRebels || !GC.getGameINLINE().isOption(GAMEOPTION_NO_BARBARIANS))

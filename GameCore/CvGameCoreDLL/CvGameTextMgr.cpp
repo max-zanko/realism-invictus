@@ -20208,7 +20208,11 @@ void CvGameTextMgr::buildPermanentAllianceString(CvWStringBuffer &szBuffer, Tech
 
 void CvGameTextMgr::buildVassalStateString(CvWStringBuffer &szBuffer, TechTypes eTech, bool bList, bool bPlayerContext)
 {
-	if (GC.getTechInfo(eTech).isVassalStateTrading() && (!bPlayerContext || (!(GET_TEAM(GC.getGameINLINE().getActiveTeam()).isVassalStateTrading()) && GC.getGameINLINE().isOption(GAMEOPTION_NO_VASSAL_STATES))))
+	// MOD - START - RI - Vassal State Tooltip Fix
+	// The option test was inverted (the line only showed with No Vassal States on). Match the
+	// building version: never show it with the option on, in or out of player context.
+	if (GC.getTechInfo(eTech).isVassalStateTrading() && !GC.getGameINLINE().isOption(GAMEOPTION_NO_VASSAL_STATES) && (!bPlayerContext || !(GET_TEAM(GC.getGameINLINE().getActiveTeam()).isVassalStateTrading())))
+	// MOD - END - RI - Vassal State Tooltip Fix
 	{
 		if (bList)
 		{
@@ -24342,10 +24346,15 @@ void CvGameTextMgr::setVassalRevoltHelp(CvWStringBuffer& szBuffer, TeamTypes eMa
 	}
 	// MOD - END - RI - Vassal commitment
 
+	// MOD - START - RI - Colony vassal tooltip
+	// A colony gets the same commitment counter as any other voluntary vassal, so show its status too
+	/*
 	if (GET_TEAM(eMaster).isParent(eVassal))
 	{
 		return;
 	}
+	*/
+	// MOD - END - RI - Colony vassal tooltip
 
 	CvTeam& kMaster = GET_TEAM(eMaster);
 	CvTeam& kVassal = GET_TEAM(eVassal);

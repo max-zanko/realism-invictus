@@ -1440,6 +1440,13 @@ int CvTechInfo::getResearchCost() const
 	return iResearchCost;
 }
 
+// MOD - START - RI - Religion Hold-Back Release
+int CvTechInfo::getBaseResearchCost() const
+{
+	return m_iResearchCost;
+}
+// MOD - END - RI - Religion Hold-Back Release
+
 int CvTechInfo::getAheadOfTime() const
 {
 	return m_iAheadOfTime;

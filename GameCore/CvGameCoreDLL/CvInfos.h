@@ -392,6 +392,7 @@ public:
 	int getAIWeight() const;							// Exposed to Python
 	int getAITradeModifier() const;				// Exposed to Python
 	int getResearchCost() const;					// Exposed to Python
+	int getBaseResearchCost() const; // MOD - RI - Religion Hold-Back Release: raw XML iCost, no modifiers
 	int getAheadOfTime() const;					// Exposed to Python
 	void setAheadOfTime( const int newAheadOfTime );	// Exposed to Python
 	int getAheadOfTimeEra() const;					// Exposed to Python

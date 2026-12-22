@@ -15203,7 +15203,7 @@
 			<iMovesChange>0</iMovesChange>
 			<iMoveDiscountChange>0</iMoveDiscountChange>
 			<iAirRangeChange>0</iAirRangeChange>
-			<iInterceptChange>20</iInterceptChange>
+			<iInterceptChange>0</iInterceptChange>
 			<iEvasionChange>0</iEvasionChange>
 			<iWithdrawalChange>0</iWithdrawalChange>
 			<iCargoChange>0</iCargoChange>
@@ -21509,8 +21509,8 @@
 			<iPillageChange>0</iPillageChange>
 			<iUpgradeDiscount>0</iUpgradeDiscount>
 			<iExperiencePercent>0</iExperiencePercent>
-			<iExtraBarbarianMaxXPValue>0</iExtraBarbarianMaxXPValue>
-			<iExtraBarbarianCombatModifier>10</iExtraBarbarianCombatModifier>
+			<iExtraBarbarianMaxXPValue>25</iExtraBarbarianMaxXPValue>
+			<iExtraBarbarianCombatModifier>15</iExtraBarbarianCombatModifier>
 			<TerrainAttacks/>
 			<TerrainDefenses/>
 			<FeatureAttacks/>
@@ -21590,8 +21590,8 @@
 			<iPillageChange>0</iPillageChange>
 			<iUpgradeDiscount>0</iUpgradeDiscount>
 			<iExperiencePercent>0</iExperiencePercent>
-			<iExtraBarbarianMaxXPValue>0</iExtraBarbarianMaxXPValue>
-			<iExtraBarbarianCombatModifier>15</iExtraBarbarianCombatModifier>
+			<iExtraBarbarianMaxXPValue>25</iExtraBarbarianMaxXPValue>
+			<iExtraBarbarianCombatModifier>20</iExtraBarbarianCombatModifier>
 			<TerrainAttacks/>
 			<TerrainDefenses/>
 			<FeatureAttacks/>
@@ -21671,8 +21671,8 @@
 			<iPillageChange>0</iPillageChange>
 			<iUpgradeDiscount>0</iUpgradeDiscount>
 			<iExperiencePercent>50</iExperiencePercent>
-			<iExtraBarbarianMaxXPValue>0</iExtraBarbarianMaxXPValue>
-			<iExtraBarbarianCombatModifier>0</iExtraBarbarianCombatModifier>
+			<iExtraBarbarianMaxXPValue>25</iExtraBarbarianMaxXPValue>
+			<iExtraBarbarianCombatModifier>25</iExtraBarbarianCombatModifier>
 			<TerrainAttacks/>
 			<TerrainDefenses/>
 			<FeatureAttacks/>

@@ -357,6 +357,9 @@ void CyGamePythonInterface()
 		// MOD - END - RI - City Transfer Flip Messages
 		.def("setWarFlagMode", &CyGame::setWarFlagMode, "void (bool)")
 		.def("setUIFlagMode", &CyGame::setUIFlagMode, "void (bool)")
+		// MOD - START - RI - Plot Indicator Bounds
+		.def("setPlotIndicatorBounds", &CyGame::setPlotIndicatorBounds, "void (int iTop, int iBottom, int iLeftZoneRight, int iLeftZoneHeight, int iRightZoneLeft, int iRightZoneHeight)")
+		// MOD - END - RI - Plot Indicator Bounds
 		// MOD - START - RI - WASD Scroll
 		.def("setInSaveLoadScreen", &CyGame::setInSaveLoadScreen, "void (bool)")
 		// MOD - END - RI - WASD Scroll

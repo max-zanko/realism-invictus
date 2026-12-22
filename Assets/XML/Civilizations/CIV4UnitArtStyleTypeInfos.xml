@@ -1107,7 +1107,7 @@
 					<UnitType>UNIT_GOVERNEMENT_OFFICIAL</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_AFRICAN</EarlyArtDefineTag>
-						<IndustrialArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_AFRICAN</IndustrialArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_AFRICAN_MOD</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>

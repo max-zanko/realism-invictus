@@ -2392,11 +2392,41 @@ class CvMainInterface:
 		return 0
 
 	# Update the miscellaneous buttons
+	# MOD - START - RI - Plot Indicator Bounds
+	# Off-screen unit/selection arrows clamp to a screen box the EXE sized for the vanilla HUD
+	# (50px top, 165px bottom). Hand it the current RI HUD edges, plus the lower-left block and
+	# the minimap as taller corner zones (SelfMod.cpp). Pixels from the respective screen edge.
+	PLOT_INDICATOR_GAP = 23	# vanilla's 165 bottom margin over its 142px bottom-centre bar
+	def updatePlotIndicatorBounds(self):
+		eShow = CyInterface().getShowInterface()
+		if eShow == InterfaceVisibility.INTERFACE_HIDE_ALL:
+			gc.getGame().setPlotIndicatorBounds(0, 0, 0, 0, 0, 0)
+			return
+		iGap = self.PLOT_INDICATOR_GAP
+		iRightZoneLeft = self.MINI_MAP_PANEL_X
+		iRightZoneHeight = max(self.MINI_MAP_PANEL_H, self.MAIN_BOTTOM_RIGHT_BG_H) + iGap
+		if eShow == InterfaceVisibility.INTERFACE_MINIMAP_ONLY:
+			gc.getGame().setPlotIndicatorBounds(0, 0, 0, 0, iRightZoneLeft, iRightZoneHeight)
+			return
+		iTop = 50 + self.iTopGrow
+		if CityScreenOpt.isLargerIcons():
+			iBottom = self.MAIN_BOTTOM_CENTER_BG_LARGE_H + iGap
+		else:
+			iBottom = self.MAIN_BOTTOM_CENTER_BG_H + iGap
+		iLeftZoneRight = self.MAIN_BOTTOM_LEFT_BG_X + self.MAIN_BOTTOM_LEFT_BG_W
+		if MainOpt.isBiggerLowerRight():
+			iLeftZoneHeight = self.MAIN_BOTTOM_LEFT_BG_LARGE_H + iGap
+		else:
+			iLeftZoneHeight = self.MAIN_BOTTOM_LEFT_BG_H + iGap
+		gc.getGame().setPlotIndicatorBounds(iTop, iBottom, iLeftZoneRight, iLeftZoneHeight, iRightZoneLeft, iRightZoneHeight)
+	# MOD - END - RI - Plot Indicator Bounds
+
 	def updateMiscButtons( self ):
 	
 		screen = CyGInterfaceScreen( "MainInterface", CvScreenEnums.MAIN_INTERFACE )
 		
 		xResolution = screen.getXResolution()
+		self.updatePlotIndicatorBounds()	# MOD - RI - Plot Indicator Bounds
 
 # BUG - Great Person Bar - start
 		if ( CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_HIDE_ALL and CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_MINIMAP_ONLY  and CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_ADVANCED_START):

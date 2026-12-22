@@ -171,6 +171,7 @@ public:
 
 	TechTypes AI_bestTech(int iMaxPathLength = 1, bool bFreeTech = false, bool bAsync = false, TechTypes eIgnoreTech = NO_TECH, AdvisorTypes eIgnoreAdvisor = NO_ADVISOR) const;
 	bool AI_isUnwantedReligionTech(TechTypes eTech) const; // MOD - RI - Religion Rework
+	int AI_religionTechReleasePercent(TechTypes eTech) const; // MOD - RI - Religion Hold-Back Release
 	ReligionTypes AI_getFoundingFavourite() const; // MOD - RI - Religion Rework: our favourite, whose holy city we hold, while its founding Zeal lasts
 	bool AI_isAwaitingFavouriteReligion() const; // MOD - RI - Religion Rework: we hold a holy city, but still hope to found our favourite
 	bool AI_isFavouriteReligionWithinReach() const; // MOD - RI - Religion Rework: ...and its founding tech is one we can research now

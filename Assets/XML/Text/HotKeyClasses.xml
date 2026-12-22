@@ -93,4 +93,29 @@
 		<Italian>Tutte</Italian>
 		<Spanish>Todas</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_NEXT_PLOT_UNIT</Tag>
+		<English>Next Unit on Tile</English>
+		<German>N&#228;chste Einheit auf dem Gel&#228;ndefeld</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_PREVIOUS_PLOT_UNIT</Tag>
+		<English>Previous Unit on Tile</English>
+		<German>Vorherige Einheit auf dem Gel&#228;ndefeld</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SELECT_HEALTHY</Tag>
+		<English>Select Wounded Units on Tile</English>
+		<German>Verwundete Einheiten auf dem Gel&#228;ndefeld ausw&#228;hlen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_CUSTOM_OPTIONS_SCREEN</Tag>
+		<English>Interface Options</English>
+		<German>Oberfl&#228;chenoptionen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_RANGE_ATTACK</Tag>
+		<English>Ranged Attack</English>
+		<German>Fernangriff</German>
+	</TEXT>
 </Civ4GameText>

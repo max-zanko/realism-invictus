@@ -72,6 +72,11 @@
 		<element type="bShiftDown"/>
 		<element type="bCtrlDown"/>
 		<element type="iHotKeyPriority"/>
+		<element type="HotKeyAlt" minOccurs="0"/>
+		<element type="bAltDownAlt" minOccurs="0"/>
+		<element type="bShiftDownAlt" minOccurs="0"/>
+		<element type="bCtrlDownAlt" minOccurs="0"/>
+		<element type="iHotKeyPriorityAlt" minOccurs="0"/>
 		<element type="Button" maxOccurs="*"/>
 		<element type="iOrderPriority" minOccurs="0"/>
 	</ElementType>

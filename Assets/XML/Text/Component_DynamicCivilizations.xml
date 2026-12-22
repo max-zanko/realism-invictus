@@ -3358,6 +3358,21 @@
 		<German>Yoruba</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_CIV_BENIN_FON_DESC</Tag>
+		<English>Fon Tribes</English>
+		<German>Fon St&#228;mme</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BENIN_FON_SHORT</Tag>
+		<English>Fon</English>
+		<German>Fon</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BENIN_FON_ADJ</Tag>
+		<English>Fon</English>
+		<German>Fon</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CIV_BENIN_COM_DESC</Tag>
 		<English>People's Republic of Benin</English>
 		<German>Volksrepublik Benin</German>

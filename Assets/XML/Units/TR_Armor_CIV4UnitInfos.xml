@@ -14248,7 +14248,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_LIGHT_TANK_ROME</Description>
 			<Civilopedia>TXT_KEY_UNIT_LIGHT_TANK_ROME_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_TANK_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_LIGHT_TANK_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>

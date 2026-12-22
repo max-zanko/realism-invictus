@@ -2759,6 +2759,11 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>1</iHotKeyPriority>
+			<HotKeyAlt>KB_C</HotKeyAlt>
+			<bAltDownAlt>1</bAltDownAlt>
+			<bShiftDownAlt>0</bShiftDownAlt>
+			<bCtrlDownAlt>0</bCtrlDownAlt>
+			<iHotKeyPriorityAlt>1</iHotKeyPriorityAlt>
 			<Button>,Art/Interface/Buttons/Builds/BuildScrubFallout.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,2,8</Button>
 		</BuildInfo>
 		<BuildInfo>
@@ -2855,6 +2860,11 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>1</iHotKeyPriority>
+			<HotKeyAlt>KB_C</HotKeyAlt>
+			<bAltDownAlt>1</bAltDownAlt>
+			<bShiftDownAlt>0</bShiftDownAlt>
+			<bCtrlDownAlt>0</bCtrlDownAlt>
+			<iHotKeyPriorityAlt>1</iHotKeyPriorityAlt>
 			<Button>Art/Interface/Buttons/TerrainFeatures/Ice.dds</Button>
 		</BuildInfo>
 		<BuildInfo>

@@ -81147,7 +81147,7 @@
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT</EarlyArtDefineTag>
 					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_MIDEAST</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_PERSIA</LateArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL</MiddleArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_MONGOL</MiddleArtDefineTag>
 					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_CENTRAL</RennArtDefineTag>					
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -87148,11 +87148,11 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_SPAIN</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_GREECE</EarlyArtDefineTag>
 					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_SPAIN</MiddleArtDefineTag>
-					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_PORTUGAL</RennArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -87459,11 +87459,11 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_SPAIN</EarlyArtDefineTag>
-					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL</IndustrialArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_INDIA</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_INDIA</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_SPAIN</MiddleArtDefineTag>
-					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_PORTUGAL</RennArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_INDIA</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_INDIA</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -87770,11 +87770,11 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_SPAIN</EarlyArtDefineTag>
-					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL</IndustrialArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_SPAIN</MiddleArtDefineTag>
-					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_PORTUGAL</RennArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_AFRICAN</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_AFRICA</IndustrialArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_AFRICAN</LateArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_AFRICAN</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_AFRICAN</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -90083,7 +90083,6 @@
 				<UniqueName>Ziebel</UniqueName>
 				<UniqueName>Bori Shad</UniqueName>
 				<UniqueName>Pier Gerlofs Donia</UniqueName>
-				<UniqueName>Vo Nguyen Giap</UniqueName>
 			</UniqueNames>
 			<Special>SPECIALUNIT_PEOPLE</Special>
 			<Capture>NONE</Capture>
@@ -90686,6 +90685,7 @@
 				<UniqueName>Ernakh</UniqueName>
 				<UniqueName>Edeko</UniqueName>
 				<UniqueName>Onegesius</UniqueName>
+				<UniqueName>Vo Nguyen Giap</UniqueName>
 			</UniqueNames>
 			<Special>SPECIALUNIT_PEOPLE</Special>
 			<Capture>NONE</Capture>
@@ -90848,11 +90848,11 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_BARBARIAN</EarlyArtDefineTag>
-					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL</IndustrialArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL</MiddleArtDefineTag>
-					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE</RennArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_MONGOL</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_STEPPE</IndustrialArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_MONGOL</LateArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_MONGOL</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_STEPPE</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>

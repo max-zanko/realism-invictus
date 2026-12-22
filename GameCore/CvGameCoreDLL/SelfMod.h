@@ -127,6 +127,12 @@ public:
 	// instead of the Great General's 96 when a stack's only leaders are trained ones (see
 	// SelfMod.cpp). Call once after gDLL is valid.
 	void patchFlagLeaderBadge();
+	// MOD - RI - Plot Indicator Bounds: off-screen unit/selection arrows clamp to the current RI HUD
+	// instead of the EXE's vanilla 50/165 px margins, with taller corner zones for the lower-left block
+	// and the minimap (see SelfMod.cpp). Pixels from the screen edge; a zone with height 0 is off.
+	// Installs the patch on the first call; later calls only update the values (read live).
+	void setPlotIndicatorBounds(int iTop, int iBottom, int iLeftZoneRight, int iLeftZoneHeight,
+			int iRightZoneLeft, int iRightZoneHeight);
 private:
 	// Writes iCharUnits (clamped 1..127) into the EXE plot-help width push.
 	// Locates the operand once, caches its address, then re-applies idempotently.
@@ -193,6 +199,7 @@ private:
 	bool m_bLSystemPlotJitterPatched; // MOD - RI - Farm growth jitter: priority jitter operand repointed (one-shot)
 	bool m_bLSystemCropAreaOffsetPatched; // MOD - RI - Farm growth offset: crop budget cave installed (one-shot)
 	bool m_bFlagLeaderBadgePatched; // MOD - RI - Griot flag badge: leader test + badge id patched (one-shot)
+	bool m_bPlotIndicatorBoundsPatched; // MOD - RI - Plot Indicator Bounds: install attempted (one-shot)
 };
 
 namespace smc

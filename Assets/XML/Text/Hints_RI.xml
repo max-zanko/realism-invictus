@@ -654,8 +654,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_58</Tag>
-		<English>A separatist revolt can bring back a conquered civilization if its culture still accounts for at least 20% of the revolting cities' culture.</English>
-		<German>Ein separatistischer Aufstand kann eine eroberte Zivilisation zur&#252;ckbringen, wenn deren Kultur noch mindestens 20% der Kultur der aufst&#228;ndischen St&#228;dte ausmacht.</German>
+		<English>A separatist revolt can bring back a conquered civilization if its culture in the revolting city exceeds the owner's or accounts for more than 25%.</English>
+		<German>Ein separatistischer Aufstand kann eine eroberte Zivilisation zur&#252;ckbringen, wenn deren Kultur in der aufst&#228;ndischen Stadt die des Besitzers &#252;bertrifft oder mehr als 25% ausmacht.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_59</Tag>

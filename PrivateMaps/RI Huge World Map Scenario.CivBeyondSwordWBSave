@@ -257,7 +257,7 @@ BeginTeam
 	RevealMap=0
 EndTeam
 BeginTeam
-	TeamID=44, ()
+	TeamID=44, (Ghezo)
 	AtWar=77, (Barbarian)
 	RevealMap=0
 EndTeam
@@ -467,6 +467,7 @@ BeginTeam
 	ContactWithTeam=41, (Kulothunga Chola I)
 	ContactWithTeam=42, (Hayam Wuruk)
 	ContactWithTeam=43, (Demetrius I Aniketos)
+	ContactWithTeam=44, (Ghezo)
 	AtWar=0, (Ramesses II)
 	AtWar=1, (Ashoka)
 	AtWar=2, (Cao Cao)
@@ -511,6 +512,7 @@ BeginTeam
 	AtWar=41, (Kulothunga Chola I)
 	AtWar=42, (Hayam Wuruk)
 	AtWar=43, (Demetrius I Aniketos)
+	AtWar=44, (Ghezo)
 	RevealMap=0
 EndTeam
 BeginPlayer
@@ -2535,6 +2537,28 @@ BeginPlayer
 EndPlayer
 BeginPlayer
 	Team=44
+	LeaderType=LEADER_GHEZO
+	LeaderName=TXT_KEY_LEADER_GHEZO
+	CivDesc=Fon Tribes
+	CivShortDesc=Fon
+	CivAdjective=Fon
+	FlagDecal=Art/Interface/TeamColor/benin_tri.dds
+	WhiteFlag=1
+	CivType=CIVILIZATION_BENIN
+	Color=PLAYERCOLOR_LIGHT_PURPLE
+	ArtStyle=ARTSTYLE_AFRICAN
+	PlayableCiv=1
+	MinorNationStatus=0
+	StartingGold=0
+	StartingX=20, StartingY=35
+	StartingEra=ERA_ANCIENT
+	RandomStartLocation=false
+	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
+	CivicOption=CIVICOPTION_LEGAL, Civic=CIVIC_RULEOFFEAR
+	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
+	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
+	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -12943,6 +12967,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
+	TeamReveal=44,
 EndPlot
 BeginPlot
 	x=19,y=35
@@ -12950,6 +12975,7 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
+	TeamReveal=44,
 EndPlot
 BeginPlot
 	x=19,y=36
@@ -12960,6 +12986,7 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
+	TeamReveal=44,
 EndPlot
 BeginPlot
 	x=19,y=37
@@ -13469,6 +13496,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
+	TeamReveal=44,
 EndPlot
 BeginPlot
 	x=20,y=35
@@ -13479,43 +13507,28 @@ BeginPlot
 	PlotType=2
 	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
 	BeginUnit
-		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=77, (Barbarian)
-		Level=1, Experience=0
-		PromotionType=PROMOTION_MEDIC1
-		PromotionType=PROMOTION_SENTRY
-		PromotionType=PROMOTION_SENTRY2
-		PromotionType=PROMOTION_SENTRY3
-		PromotionType=PROMOTION_CITY_GARRISON1
-		PromotionType=PROMOTION_DRILL1
-		PromotionType=PROMOTION_LEADERSHIP
-		PromotionType=PROMOTION_IRREGULAR_1
+		UnitType=UNIT_ZULU_WARRIOR, UnitOwner=44, (Ghezo)
+		Level=1, Experience=3
 		PromotionType=PROMOTION_AID_ASSAULT1
-		PromotionType=PROMOTION_AID_MORALE
+		PromotionType=PROMOTION_AID_RANGED1
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=77, (Barbarian)
-		Level=1, Experience=0
-		PromotionType=PROMOTION_MEDIC1
-		PromotionType=PROMOTION_SENTRY
-		PromotionType=PROMOTION_SENTRY2
-		PromotionType=PROMOTION_SENTRY3
-		PromotionType=PROMOTION_CITY_GARRISON1
-		PromotionType=PROMOTION_DRILL1
-		PromotionType=PROMOTION_LEADERSHIP
-		PromotionType=PROMOTION_IRREGULAR_1
+		UnitType=UNIT_ZULU_WARRIOR, UnitOwner=44, (Ghezo)
+		Level=1, Experience=3
 		PromotionType=PROMOTION_AID_ASSAULT1
-		PromotionType=PROMOTION_AID_MORALE
+		PromotionType=PROMOTION_AID_RANGED1
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
-	BeginCity
-		CityOwner=77, (Barbarian)
-		CityName=Dahomey
-		CityPopulation=1
-		BuildingType=BUILDING_ANCESTRAL_GROUNDS
-	EndCity
+	BeginUnit
+		UnitType=UNIT_AFRICAN_SETTLER, UnitOwner=44, (Ghezo)
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_SETTLE
+	EndUnit
+	TeamReveal=44,
 EndPlot
 BeginPlot
 	x=20,y=36
@@ -13525,6 +13538,7 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
+	TeamReveal=44,
 EndPlot
 BeginPlot
 	x=20,y=37
@@ -14036,6 +14050,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
+	TeamReveal=44,
 EndPlot
 BeginPlot
 	x=21,y=35
@@ -14045,6 +14060,7 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
+	TeamReveal=44,
 EndPlot
 BeginPlot
 	x=21,y=36
@@ -14052,6 +14068,7 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 	ForcedUnitArtStyle=UNIT_ARTSTYLE_AFRICAN
+	TeamReveal=44,
 EndPlot
 BeginPlot
 	x=21,y=37

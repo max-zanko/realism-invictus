@@ -20,7 +20,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MACHINE_GUN_EARLY</Description>
 			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_EARLY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_EARLY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -241,7 +241,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MACHINE_GUN_EARLY_USA</Description>
 			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_EARLY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -462,7 +462,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MACHINE_GUN_EARLY_CHINA</Description>
 			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_EARLY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_EARLY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -683,7 +683,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MACHINE_GUN_EARLY_DRAVIDA</Description>
 			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_EARLY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_EARLY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -904,7 +904,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MACHINE_GUN_EARLY_INDIA</Description>
 			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_EARLY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_EARLY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -1125,7 +1125,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MACHINE_GUN_EARLY_MONGOL</Description>
 			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_EARLY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_EARLY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -1346,7 +1346,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MACHINE_GUN_EARLY_POLAND</Description>
 			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_EARLY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_EARLY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -1567,7 +1567,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MACHINE_GUN_EARLY_UKRAINE</Description>
 			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_EARLY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_EARLY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -1788,7 +1788,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MACHINE_GUN_EARLY_MIDDLE_EAST</Description>
 			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_EARLY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_EARLY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -2009,7 +2009,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MACHINE_GUN_EARLY_ARMENIA</Description>
 			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_EARLY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_EARLY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -2230,7 +2230,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MACHINE_GUN_EARLY_CARTHAGE</Description>
 			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_EARLY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_EARLY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -2451,7 +2451,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MACHINE_GUN_EARLY_EUROPEAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_EARLY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_EARLY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -2672,7 +2672,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MACHINE_GUN_EARLY_ENGLAND</Description>
 			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_EARLY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_EARLY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -2893,7 +2893,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MACHINE_GUN_EARLY_FRANCE</Description>
 			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_EARLY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_EARLY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -3114,7 +3114,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MACHINE_GUN_EARLY_GERMANY</Description>
 			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_EARLY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_EARLY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -3335,7 +3335,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MACHINE_GUN_EARLY_GREECE</Description>
 			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_EARLY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_EARLY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -3556,7 +3556,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MACHINE_GUN_EARLY_JAPAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_EARLY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_EARLY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -3777,7 +3777,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MACHINE_GUN_EARLY_MALI</Description>
 			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_EARLY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_EARLY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -3998,7 +3998,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MACHINE_GUN_EARLY_OTTOMAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_EARLY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_EARLY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -4219,7 +4219,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MACHINE_GUN_EARLY_ROME</Description>
 			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_EARLY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_EARLY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -4440,7 +4440,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MACHINE_GUN_EARLY_RUSSIA</Description>
 			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_EARLY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_EARLY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -4662,7 +4662,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MACHINE_GUN_EARLY_AUSTRIA</Description>
 			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_EARLY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_EARLY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -11782,7 +11782,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_COMBAT_ENGINEER</Description>
 			<Civilopedia>TXT_KEY_UNIT_SAM_INFANTRY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_SAM_INFANTRY_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_COMBAT_ENGINEER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -12014,7 +12014,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_COMBAT_ENGINEER_EAST_BLOC</Description>
 			<Civilopedia>TXT_KEY_UNIT_SAM_INFANTRY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_SAM_INFANTRY_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_COMBAT_ENGINEER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -12246,7 +12246,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_COMBAT_ENGINEER_WEST_BLOC</Description>
 			<Civilopedia>TXT_KEY_UNIT_SAM_INFANTRY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_SAM_INFANTRY_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_COMBAT_ENGINEER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -12478,7 +12478,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_COMBAT_ENGINEER_AFRICAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_SAM_INFANTRY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_SAM_INFANTRY_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_COMBAT_ENGINEER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -12710,7 +12710,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_COMBAT_ENGINEER_AMERICA</Description>
 			<Civilopedia>TXT_KEY_UNIT_SAM_INFANTRY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_SAM_INFANTRY_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_COMBAT_ENGINEER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -12942,7 +12942,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_COMBAT_ENGINEER_ENGLAND</Description>
 			<Civilopedia>TXT_KEY_UNIT_SAM_INFANTRY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_SAM_INFANTRY_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_COMBAT_ENGINEER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -13174,7 +13174,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_COMBAT_ENGINEER_FRANCE</Description>
 			<Civilopedia>TXT_KEY_UNIT_SAM_INFANTRY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_SAM_INFANTRY_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_COMBAT_ENGINEER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -13406,7 +13406,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_COMBAT_ENGINEER_RUSSIA</Description>
 			<Civilopedia>TXT_KEY_UNIT_SAM_INFANTRY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_SAM_INFANTRY_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_COMBAT_ENGINEER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>

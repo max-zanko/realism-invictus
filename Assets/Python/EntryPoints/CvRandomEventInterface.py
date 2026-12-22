@@ -4509,7 +4509,7 @@ def canApplyRevoltArrest(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iKGB = gc.getInfoTypeForString("BUILDINGCLASS_KGB")
+	iKGB = gc.getInfoTypeForString("BUILDING_KGB")
 
 	(loopCity, iter) = player.firstCity(false)
 	while(loopCity):

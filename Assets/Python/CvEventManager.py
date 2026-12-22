@@ -1582,32 +1582,16 @@ class CvEventManager:
 								iPlotCultureTransfer = 75 * iIterPlotCulture / 100
 								pIterPlot.changeCulture(iNewOwner, iPlotCultureTransfer, True)
 								pIterPlot.changeCulture(iPlayerX, -iPlotCultureTransfer, True)
-				for x in range(-1,2):
-					if CyMap().isPlot(pCity.getX() + x, pCity.getY() + 2):
-						pIterPlot = CyMap().plot(pCity.getX() + x, pCity.getY() + y)
-						iIterPlotCulture = pIterPlot.getCulture(iPlayerX)
-						iPlotCultureTransfer = 75 * iIterPlotCulture / 200
-						pIterPlot.changeCulture(iNewOwner, iPlotCultureTransfer, True)
-						pIterPlot.changeCulture(iPlayerX, -iPlotCultureTransfer, True)			
-					if CyMap().isPlot(pCity.getX() + x, pCity.getY() - 2):
-						pIterPlot = CyMap().plot(pCity.getX() + x, pCity.getY() + y)
-						iIterPlotCulture = pIterPlot.getCulture(iPlayerX)
-						iPlotCultureTransfer = 75 * iIterPlotCulture / 200
-						pIterPlot.changeCulture(iNewOwner, iPlotCultureTransfer, True)
-						pIterPlot.changeCulture(iPlayerX, -iPlotCultureTransfer, True)
-				for y in range(-1,2):
-					if CyMap().isPlot(pCity.getX() + 2, pCity.getY() + y):
-						pIterPlot = CyMap().plot(pCity.getX() + x, pCity.getY() + y)
-						iIterPlotCulture = pIterPlot.getCulture(iPlayerX)
-						iPlotCultureTransfer = 75 * iIterPlotCulture / 200
-						pIterPlot.changeCulture(iNewOwner, iPlotCultureTransfer, True)
-						pIterPlot.changeCulture(iPlayerX, -iPlotCultureTransfer, True)			
-					if CyMap().isPlot(pCity.getX() - 2, pCity.getY() + y):
-						pIterPlot = CyMap().plot(pCity.getX() + x, pCity.getY() + y)
-						iIterPlotCulture = pIterPlot.getCulture(iPlayerX)
-						iPlotCultureTransfer = 75 * iIterPlotCulture / 200
-						pIterPlot.changeCulture(iNewOwner, iPlotCultureTransfer, True)
-						pIterPlot.changeCulture(iPlayerX, -iPlotCultureTransfer, True)
+				# tiles two away from the city, corners excluded, get half the transfer
+				for x in range(-2,3):
+					for y in range(-2,3):
+						if (abs(x) == 2) != (abs(y) == 2):
+							if CyMap().isPlot(pCity.getX() + x, pCity.getY() + y):
+								pIterPlot = CyMap().plot(pCity.getX() + x, pCity.getY() + y)
+								iIterPlotCulture = pIterPlot.getCulture(iPlayerX)
+								iPlotCultureTransfer = 75 * iIterPlotCulture / 200
+								pIterPlot.changeCulture(iNewOwner, iPlotCultureTransfer, True)
+								pIterPlot.changeCulture(iPlayerX, -iPlotCultureTransfer, True)
 
 		pCityPlot = pCity.plot()
 		for iPlayer in xrange(gc.getMAX_PLAYERS()):

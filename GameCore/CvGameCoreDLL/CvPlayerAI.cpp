@@ -5868,6 +5868,40 @@ bool CvPlayerAI::AI_isUnwantedReligionTech(TechTypes eTech) const
 }
 // MOD - END - RI - Religion Rework
 
+// MOD - START - RI - Religion Hold-Back Release
+// For an unwanted religion tech (AI_isUnwantedReligionTech): 0 while a civ we have met could still
+// found the religion (an AI whose leader favours it, or a human holding no holy city); otherwise the
+// hold-back eases with the founding tech's base cost, so only the latest religions are released.
+int CvPlayerAI::AI_religionTechReleasePercent(TechTypes eTech) const
+{
+	for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
+	{
+		ReligionTypes eReligion = (ReligionTypes)iI;
+		if (GC.getReligionInfo(eReligion).getTechPrereq() != eTech || GC.getGameINLINE().isReligionSlotTaken(eReligion))
+		{
+			continue;
+		}
+		for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+		{
+			const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+			if (iPlayer == getID() || !kLoopPlayer.isAlive() || kLoopPlayer.isMinorCiv() ||
+				!GET_TEAM(getTeam()).isHasMet(kLoopPlayer.getTeam()))
+			{
+				continue;
+			}
+			if (kLoopPlayer.isHuman() ? (kLoopPlayer.countHolyCities() <= 0) :
+				(GC.getGameINLINE().getFavoriteReligion(kLoopPlayer.getLeaderType()) == eReligion)) // MOD - RI - Scenario-Only Religions
+			{
+				return 0;
+			}
+		}
+	}
+	const int iMin = GC.getCachedINT(GD_RELIGION_AI_HOLDBACK_RELEASE_COST_MIN);
+	const int iMax = std::max(iMin + 1, GC.getCachedINT(GD_RELIGION_AI_HOLDBACK_RELEASE_COST_MAX));
+	return range((GC.getTechInfo(eTech).getBaseResearchCost() - iMin) * 100 / (iMax - iMin), 0, 100);
+}
+// MOD - END - RI - Religion Hold-Back Release
+
 // MOD - START - RI - Religion Rework
 // A leader who founds their favourite religion converts to it at once and sets out to establish it properly - even if
 // they founded another before - while its founding Zeal lasts.
@@ -5974,7 +6008,7 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bFreeTech, bool bAsyn
 	{
 		for (TechTypes eTech = (TechTypes)0; eTech < GC.getNumTechInfos(); eTech = (TechTypes)(eTech + 1))
 		{
-			if (eTech != eIgnoreTech && canResearch(eTech) && !AI_isUnwantedReligionTech(eTech))
+			if (eTech != eIgnoreTech && canResearch(eTech) && (!AI_isUnwantedReligionTech(eTech) || AI_religionTechReleasePercent(eTech) > 0)) // MOD - RI - Religion Hold-Back Release
 			{
 				bAvoidUnwantedReligionTechs = true;
 				break;
@@ -6001,8 +6035,15 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bFreeTech, bool bAsyn
 				continue;
 			if (kTeam.isHasTech(eTech))
 				continue;
+			// MOD - START - RI - Religion Hold-Back Release
+			int iReleasePercent = 100;
 			if (bAvoidUnwantedReligionTechs && AI_isUnwantedReligionTech(eTech))
-				continue; // MOD - RI - Religion Rework
+			{
+				iReleasePercent = AI_religionTechReleasePercent(eTech);
+				if (iReleasePercent <= 0)
+					continue;
+			}
+			// MOD - END - RI - Religion Hold-Back Release
 
 			if (GC.getTechInfo(eTech).getEra() > (getCurrentEra() + 1))
 				continue; // too far in the future to consider. (This condition is only for efficiency.)
@@ -6048,6 +6089,7 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bFreeTech, bool bAsyn
 			// Otherwise, all the prereqs are either researched, or on our list from lower depths.
 			// We're ready to evaluate this tech and add it to the list.
 			int iValue = AI_techValue(eTech, iDepth+1, iDepth == 0 && bFreeTech, bAsync, viBonusClassRevealed, viBonusClassUnrevealed, viBonusClassHave);
+			iValue = iValue * iReleasePercent / 100; // MOD - RI - Religion Hold-Back Release
 			int iValueBase = iValue;
 
 			// Prioritize techs benefitting from open border tech boost, especially if we are many techs behind
@@ -7578,7 +7620,18 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bFreeTech, b
 				// unwanted, whatever our state religion. Our favourite religion stays the exception.
 				if (countHolyCities() > 0)
 				{
-					iReligionValue = -8 * iReligionValue;
+					// MOD - START - RI - Religion Hold-Back Release
+					// Released (no civ we know of could still found it): founding it is worth nothing to us
+					// either way - the tech is valued on its other merits.
+					if (AI_isUnwantedReligionTech(eTech) && AI_religionTechReleasePercent(eTech) > 0)
+					{
+						iReligionValue = 0;
+					}
+					else
+					{
+						iReligionValue = -8 * iReligionValue;
+					}
+					// MOD - END - RI - Religion Hold-Back Release
 				}
 				/* Previously the penalty needed our favourite's holy city (x-8), or our state religion's (x-4):
 				// Do we own the holy city of our favourite religion? If so, our top
@@ -17232,9 +17285,14 @@ int CvPlayerAI::AI_religionStatChangeValue(const int* aiZeal, const int* aiDevot
 	{
 		iPriestPart += aiPriestCommerce[iCommerce] * 4 * AI_commerceWeight((CommerceTypes)iCommerce) / 100;
 	}
-	// Military-minded leaders value Zeal (the faith on the offensive), cultural ones Devotion (the faith held)
-	int iZealPart = (iHappyPart + iGoldPart + iSpreadPart) * (100 + GC.getCachedINT(GD_RELIGION_AI_FLAVOR_PERCENT) * AI_getFlavorValue(FLAVOR_MILITARY)) / 100;
-	int iDevotionPart = (iCulturePart + iDefencePart + iPriestPart) * (100 + GC.getCachedINT(GD_RELIGION_AI_FLAVOR_PERCENT) * AI_getFlavorValue(FLAVOR_CULTURE)) / 100;
+	// MOD - START - RI - Religion Rework
+	// Military-minded leaders value Zeal (the faith on the offensive), cultural ones Devotion (the faith held);
+	// gold-minded ones Zeal too (shrine income), growth-minded ones Devotion too (they favour specialists, priests' pay)
+	int iZealPart = (iHappyPart + iGoldPart + iSpreadPart) * (100 + GC.getCachedINT(GD_RELIGION_AI_FLAVOR_PERCENT)
+		* (AI_getFlavorValue(FLAVOR_MILITARY) + AI_getFlavorValue(FLAVOR_GOLD))) / 100;
+	int iDevotionPart = (iCulturePart + iDefencePart + iPriestPart) * (100 + GC.getCachedINT(GD_RELIGION_AI_FLAVOR_PERCENT)
+		* (AI_getFlavorValue(FLAVOR_CULTURE) + AI_getFlavorValue(FLAVOR_GROWTH))) / 100;
+	// MOD - END - RI - Religion Rework
 	int iValue = iZealPart + iDevotionPart;
 
 	return iValue;
@@ -30121,6 +30179,15 @@ int CvPlayerAI::AI_getMinFoundValue() const
 
 	//iNumCitiesPercent *= std::max(0, getNumCitiesMaintenanceModifier() + 100);
 	//iNumCitiesPercent /= 100;
+
+	// MOD - START - RI - No Barbarian Expansion Brake
+	// Without barbarians nothing checks early expansion militarily, so each further city is priced higher
+	if (GC.getGameINLINE().isOption(GAMEOPTION_NO_BARBARIANS))
+	{
+		iNumCitiesPercent *= GC.getCachedINT(GD_AI_FOUND_NO_BARBARIANS_CITY_COST_PERCENT);
+		iNumCitiesPercent /= 100;
+	}
+	// MOD - END - RI - No Barbarian Expansion Brake
 
 	// The marginal cost increase is roughly equal to double the cost of a current city...
 	// But we're really going to have to fudge it anyway, because the city value is in arbitrary units

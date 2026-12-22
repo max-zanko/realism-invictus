@@ -29522,6 +29522,20 @@ bool CvPlayer::isPeasantRebellion() const
 	return false;
 }
 
+// MOD - START - RI - Rebellions without barbarians
+// Civic-level counterpart of CvCity::getRebellionChance, for callers not tied to one city. It can overstate the
+// threat: a slavery civic with no rebellion chance of its own counts even where no building adds one.
+bool CvPlayer::isRebellionPossible() const
+{
+	if (GC.getGameINLINE().isOption(GAMEOPTION_NO_REBELLIONS) || isBarbarian())
+	{
+		return false;
+	}
+
+	return (isSlavery() || isPeasantRebellion());
+}
+// MOD - END - RI - Rebellions without barbarians
+
 int CvPlayer::getSlaveCaptureModifier() const
 {
 	return m_iSlaveCaptureModifier;
@@ -29641,6 +29655,13 @@ void CvPlayer::doSlaveCapture(CvUnit* pWinner, CvUnit* pLoser)
 	{
 		return;
 	}
+
+	// MOD - START - RI - No slaves from animals
+	if (pLoser->isAnimal())
+	{
+		return;
+	}
+	// MOD - END - RI - No slaves from animals
 
 	if (pLoser->getDomainType() != DOMAIN_LAND || pLoser->isNoCapture() || pLoser->getCaptureUnitType(getCivilizationType()) != NO_UNIT)
 	{

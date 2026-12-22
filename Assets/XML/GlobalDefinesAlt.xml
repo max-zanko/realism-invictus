@@ -289,7 +289,7 @@
 		<iDefineIntVal>100</iDefineIntVal>
 	</Define>
 	<Define>
-		<!-- AI religion valuation: +this % per point of leader flavour - FLAVOR_MILITARY on Zeal effects, FLAVOR_CULTURE on Devotion effects -->
+		<!-- AI religion valuation: +this % per point of leader flavour - FLAVOR_MILITARY + FLAVOR_GOLD on Zeal effects, FLAVOR_CULTURE + FLAVOR_GROWTH on Devotion effects -->
 		<DefineName>RELIGION_AI_FLAVOR_PERCENT</DefineName>
 		<iDefineIntVal>10</iDefineIntVal>
 	</Define>
@@ -410,6 +410,15 @@
 		<!-- AI builds, counts as needed and sends missionaries only where its chance is at least this percent -->
 		<DefineName>RELIGION_AI_MISSIONARY_MIN_CHANCE</DefineName>
 		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- AI holding a holy city stops holding back a tech that founds an unwanted religion no civ it has met could still found, in proportion to the tech's base cost: none at or below MIN, fully at MAX. -->
+		<DefineName>RELIGION_AI_HOLDBACK_RELEASE_COST_MIN</DefineName>
+		<iDefineIntVal>450</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>RELIGION_AI_HOLDBACK_RELEASE_COST_MAX</DefineName>
+		<iDefineIntVal>850</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>RELIGION_TEMP_DECAY_PERCENT</DefineName>
@@ -1531,6 +1540,13 @@
 		<iDefineIntVal>75</iDefineIntVal>
 	</Define>
 	<!-- MOD - END - RI - Settling Distance Penalty -->
+	<!-- MOD - START - RI - No Barbarian Expansion Brake -->
+	<!-- With the No Barbarians option there is no early military check on AI expansion, so the maintenance cost each further city adds to the AI minimum found value is scaled by this percent. 100 = unchanged. -->
+	<Define>
+		<DefineName>AI_FOUND_NO_BARBARIANS_CITY_COST_PERCENT</DefineName>
+		<iDefineIntVal>150</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - No Barbarian Expansion Brake -->
 	<!-- MOD - START - RI - Settler Barbarian Danger -->
 	<!-- When an AI settler weighs the enemy attack strength around a plot (to flee, or to avoid stepping there), barbarian units inside a barbarian city count this percent of their strength if the city is adjacent to the plot, and nothing if it is further away. A barbarian garrison guards its city and only sorties against adjacent targets. 100 = count them in full (K-Mod). -->
 	<Define>

@@ -2354,6 +2354,7 @@
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE</EarlyArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MED</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
@@ -2542,6 +2543,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_ARABIA</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MIDEAST_MED</MiddleArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MIDEAST_MOD</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
@@ -2556,7 +2558,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MIDEAST_ANC</EarlyArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MED</MiddleArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MIDEAST_MED</MiddleArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MIDEAST_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
@@ -2967,10 +2969,12 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_NATIVE</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_ASIA_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_NATIVE</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_MODERN</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -3148,9 +3152,9 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE</EarlyArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MED</MiddleArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MOD</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_ARABIA</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MIDEAST_MED</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MIDEAST_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
@@ -3161,7 +3165,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MIDEAST_ANC</EarlyArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MED</MiddleArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MIDEAST_MED</MiddleArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MIDEAST_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
@@ -4798,10 +4802,12 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_NATIVE</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_ASIA_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_NATIVE</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_MODERN</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -5184,8 +5190,8 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE</EarlyArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MED</MiddleArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MOD</LateArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MIDEAST_MED</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MIDEAST_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
@@ -5199,19 +5205,19 @@
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE</EarlyArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MED</MiddleArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MOD</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_STEPPE</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MIDEAST_MED</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MIDEAST_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_BOY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_MODERN</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_ASIA_MODERN</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_GIRL</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY2_MODERN</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V2</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY2_ASIA_MODERN</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -5391,6 +5397,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_ARABIA</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MIDEAST_MED</MiddleArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MIDEAST_MOD</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
@@ -6004,6 +6011,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_ARABIA</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MIDEAST_MED</MiddleArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MIDEAST_MOD</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>

@@ -142,7 +142,7 @@
 		</ControlInfo>
 		<ControlInfo>
 			<Type>CONTROL_NEXTUNIT</Type>
-			<Description>TXT_KEY_ACTION_PREVIOUS_PLOT_UNIT_HELP</Description>
+			<Description>TXT_KEY_ACTION_NEXT_PLOT_UNIT</Description>
 			<Help>TXT_KEY_ACTION_NEXT_UNIT_HELP</Help>
 			<HotKeyClasses>
 				<HotKeyClass>HOTKEYCLASS_UNIT</HotKeyClass>
@@ -161,7 +161,7 @@
 		</ControlInfo>
 		<ControlInfo>
 			<Type>CONTROL_PREVUNIT</Type>
-			<Description>TXT_KEY_ACTION_PREVIOUS_PLOT_UNIT_HELP</Description>
+			<Description>TXT_KEY_ACTION_PREVIOUS_PLOT_UNIT</Description>
 			<Help>TXT_KEY_ACTION_PREVIOUS_UNIT_HELP</Help>
 			<HotKeyClasses>
 				<HotKeyClass>HOTKEYCLASS_UNIT</HotKeyClass>

@@ -1554,6 +1554,13 @@ void CyGame::setUIFlagMode(bool bUI)
 	// MOD - END - RI - Promotion Glow
 }
 
+// MOD - START - RI - Plot Indicator Bounds
+void CyGame::setPlotIndicatorBounds(int iTop, int iBottom, int iLeftZoneRight, int iLeftZoneHeight, int iRightZoneLeft, int iRightZoneHeight)
+{
+	smc::BtS_EXE.setPlotIndicatorBounds(iTop, iBottom, iLeftZoneRight, iLeftZoneHeight, iRightZoneLeft, iRightZoneHeight);
+}
+// MOD - END - RI - Plot Indicator Bounds
+
 // MOD - START - RI - WASD Scroll
 // WorldBuilder file dialog gate: set True by CvPlatyBuilderScreen.handleInput
 // on the WB Save/Load buttons (EXE-handled widgets that bypass the DLL), set

@@ -491,6 +491,7 @@ public:
 	// MOD - END - Advanced Building Prerequisites (Power)
 
 	// MOD - START - RI - Exclusive power plants
+	int getNumFueledConverters(BuildingTypes eBuilding, int iNumBuilding) const;
 	bool isPowerPlantSupplying(BuildingTypes eBuilding) const;					// Exposed to Python
 	int getPowerPlantUnhealth(BuildingTypes eBuilding) const;					// Exposed to Python
 	BuildingTypes getActivePowerPlant() const;									// Exposed to Python
@@ -678,6 +679,9 @@ public:
 	int getPeasantRebellionChance() const;
 	void changePeasantRebellionChance(int iChange);
 	// MOD - END - RI - Slavery in DLL
+	// MOD - START - RI - Rebellions without barbarians
+	int getRebellionChance() const;	// what doSlaveRebellion rolls against; 0 when rebellions can't happen
+	// MOD - END - RI - Rebellions without barbarians
 
 	int getCurrAirlift() const;													// Exposed to Python
 	void setCurrAirlift(int iNewValue);

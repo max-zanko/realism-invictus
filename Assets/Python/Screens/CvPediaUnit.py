@@ -592,12 +592,32 @@ class CvPediaUnit(CvPediaPage.CvPediaPage):
 		if (info.getNumPrereqOrBuildingClasses() > 1):
 			screen.attachLabel(self.REQUIRES_PANEL_ID, "", " ) ")
 	
+	# MOD - START - RI - Pedia national unit upgrades
+	def getUpgradeOwner(self, info, eUpgradeClass, eViewCiv):
+		"""National unit classes have no default unit, so an upgrade into one resolves only for
+		the civ that owns it. Returns a civ that has both this unit and the upgrade, or -1.
+		If the viewing civ trains this unit itself, its own (lack of an) upgrade stands."""
+		if (gc.getUnitClassInfo(eUpgradeClass).getDefaultUnitIndex() != -1):
+			return -1
+		eUnitClass = info.getUnitClassType()
+		if (eViewCiv != -1 and gc.getCivilizationInfo(eViewCiv).getCivilizationUnits(eUnitClass) == self.eUnit):
+			return -1
+		for eLoopCiv in range(gc.getNumCivilizationInfos()):
+			kLoopCiv = gc.getCivilizationInfo(eLoopCiv)
+			if (kLoopCiv.getCivilizationUnits(eUnitClass) == self.eUnit and kLoopCiv.getCivilizationUnits(eUpgradeClass) != -1):
+				return eLoopCiv
+		return -1
+	# MOD - END - RI - Pedia national unit upgrades
+
 	def drawUpgradesTo(self, screen, info, ePlayer):
 		screen.addPanel(self.record(self.UPGRADES_TO_PANEL_ID), localText.getText("TXT_KEY_PEDIA_UPGRADES_TO", ()), "", False, True, self.UPGRADES_TO_PANEL_X, self.UPGRADES_TO_PANEL_Y, self.UPGRADES_TO_PANEL_W, self.UPGRADES_TO_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)
 		
 		screen.attachLabel(self.UPGRADES_TO_PANEL_ID, "", "  ")
 		
 		for eLoopUnitClass in range(gc.getNumUnitClassInfos()):
+			if (not info.getUpgradeUnitClass(eLoopUnitClass)):
+				continue
+			eUpgradeOwner = -1
 			if (self.eCivilization != -1):
 				eLoopUnit = gc.getCivilizationInfo(self.eCivilization).getCivilizationUnits(eLoopUnitClass)
 			elif ePlayer == -1:
@@ -605,8 +625,17 @@ class CvPediaUnit(CvPediaPage.CvPediaPage):
 			else:
 				eLoopUnit = gc.getCivilizationInfo(gc.getPlayer(ePlayer).getCivilizationType()).getCivilizationUnits(eLoopUnitClass)
 			
-			if (eLoopUnit >= 0 and info.getUpgradeUnitClass(eLoopUnitClass)):
-				if (self.eCivilization != -1):
+			# MOD - START - RI - Pedia national unit upgrades
+			if (eLoopUnit < 0):
+				eUpgradeOwner = self.getUpgradeOwner(info, eLoopUnitClass, self.getModelCivilization())
+				if (eUpgradeOwner != -1):
+					eLoopUnit = gc.getCivilizationInfo(eUpgradeOwner).getCivilizationUnits(eLoopUnitClass)
+			# MOD - END - RI - Pedia national unit upgrades
+			
+			if (eLoopUnit >= 0):
+				if (eUpgradeOwner != -1):
+					szButton = gc.getUnitInfo(eLoopUnit).getStyledButton(eUpgradeOwner)
+				elif (self.eCivilization != -1):
 					szButton = gc.getUnitInfo(eLoopUnit).getStyledButton(self.eCivilization)
 				elif ePlayer != -1:
 					szButton = gc.getPlayer(ePlayer).getUnitButton(eLoopUnit)

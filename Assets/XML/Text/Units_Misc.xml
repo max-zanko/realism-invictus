@@ -731,8 +731,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GREAT_WORK</Tag>
-		<English>[ICON_BULLET]Can Create a Great Work (%D1_Change[ICON_CULTURE] per era)</English>
-		<German>[ICON_BULLET]Kann ein Gro&#223;es Bauwerk errichten (%D1_Change[ICON_CULTURE] pro zeitalter)</German>
+		<English>[ICON_BULLET]Can be sacrificed in a city for %D1_Change[ICON_CULTURE] per era, which also ends resistance</English>
+		<German>[ICON_BULLET]Kann in einer Stadt f&#252;r %D1_Change[ICON_CULTURE] pro Zeitalter geopfert werden, was auch den Widerstand beendet</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_NATIONAL_UNIT_LEFT</Tag>
@@ -987,5 +987,23 @@
 		<Tag>TXT_KEY_UNIT_ROLE_COST_MOD</Tag>
 		<English>Each Unit in Play Increases Role Costs by %d1%%</English>
     <German>Jede Einheit im Spiel erh&#246;ht die Rollenkosten um %d1%%</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FLANKING_STRIKES</Tag>
+		<English>[ICON_BULLET][LINK=CONCEPT_COMBAT]Flank attack[\LINK] against %s1_unitlist</English>
+		<French>[ICON_BULLET][LINK=CONCEPT_COMBAT]Attaque de flanc[\LINK] contre %s1_unitlist</French>
+		<German>[ICON_BULLET][LINK=CONCEPT_COMBAT]Flankenangriff[\LINK] auf Einheit(en) %s1_unitlist</German>
+		<Italian>[ICON_BULLET][LINK=CONCEPT_COMBAT]Attacco ai fianchi[\LINK] contro %s1_unitlist</Italian>
+		<Spanish>[ICON_BULLET][LINK=CONCEPT_COMBAT]Flanqueo[\LINK] contra %s1_unitlist</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_CREATE_GREAT_WORK</Tag>
+		<English>Sacrifice for Culture</English>
+		<German>F&#252;r Kultur opfern</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_CREATE_GREAT_WORK_HELP</Tag>
+		<English>Consumes the unit to add culture to the city it is in and end any resistance there.</English>
+		<German>Verbraucht die Einheit, um der Stadt, in der sie sich befindet, Kultur hinzuzuf&#252;gen und dort jeden Widerstand zu beenden.</German>
 	</TEXT>
 </Civ4GameText>

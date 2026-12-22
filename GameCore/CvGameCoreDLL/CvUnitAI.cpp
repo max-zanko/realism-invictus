@@ -12643,18 +12643,23 @@ int CvUnitAI::AI_promotionValue(PromotionTypes ePromotion)
 	// MOD - START - Barbarian Threat Modifier
 	// TODO: Move to centralized unit function?
 	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
-	const bool bRebels = false; // TODO: Consider slavery and serfdom after rebel spawning is moved into the game core
+	// MOD - START - RI - Rebellions without barbarians
+	const bool bRebels = kOwner.isRebellionPossible(); // Our slaves or peasants may rise up as barbarians
+	// MOD - END - RI - Rebellions without barbarians
 	int iBarbarianThreatModifier = 0;
 
 	if (bRebels || !GC.getGameINLINE().isOption(GAMEOPTION_NO_BARBARIANS))
 	{
 		EraTypes eEra = kOwner.getCurrentEra();
 		const CvEraInfo& kEra = GC.getEraInfo(eEra);
-		
+
 		if (bRebels || !(kEra.isNoBarbCities() && kEra.isNoBarbUnits()))
 		{
 			CvPlot* pPlot = plot();
 			bool bWithinTerritory = pPlot != NULL && pPlot->getTeam() == kOwner.getTeam();
+			// MOD - START - RI - Rebellions without barbarians
+			const bool bBarbarians = !GC.getGameINLINE().isOption(GAMEOPTION_NO_BARBARIANS) && !(kEra.isNoBarbCities() && kEra.isNoBarbUnits());
+			// MOD - END - RI - Rebellions without barbarians
 
 			// Scale threat by era
 			iBarbarianThreatModifier = 100 / std::max(1, (int)eEra - 1);
@@ -12664,6 +12669,13 @@ int CvUnitAI::AI_promotionValue(PromotionTypes ePromotion)
 				// We're under threat of local rebels
 				iBarbarianThreatModifier = std::max(75, iBarbarianThreatModifier);
 			}
+			// MOD - START - RI - Rebellions without barbarians
+			else if (!bBarbarians)
+			{
+				// Rebels only threaten us at home, and there are no ordinary barbarians
+				iBarbarianThreatModifier = 0;
+			}
+			// MOD - END - RI - Rebellions without barbarians
 			else
 			{
 				if (bWithinTerritory && pPlot != NULL && pPlot->area()->isBorderObstacle(kOwner.getTeam()))

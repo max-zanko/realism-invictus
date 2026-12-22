@@ -1205,6 +1205,11 @@ void CvCity::doTurn()
 	}
 	// MOD - END - RI - City Route Prereqs
 
+	// MOD - START - RI - Exclusive power plants
+	// A copy of fuel released by a plant in another city doesn't notify this one
+	updatePowerPlantBuildings();
+	// MOD - END - RI - Exclusive power plants
+
 	AI_doTurn();
 
 	bool bAllowNoProduction = !doCheckProduction();
@@ -6549,54 +6554,10 @@ int CvCity::calculateNumActiveBuilding(BuildingTypes eBuilding, bool bIgnorePowe
 
 	if (kBuilding.isBonusConverter())
 	{
-		if (plot()->isPlotGroupBonusDisabled())
-		{
-			// Converters shut off when the plot's bonuses have been removed
-			return 0;
-		}
-
-		CvPlotGroup* pPlotGroup = plot()->getOwnerPlotGroup();
-
-		if (pPlotGroup != NULL)
-		{
-			int iOldNumActiveBuilding = getNumActiveBuilding(eBuilding);
-			int iNumAvailableBonus;
-			int iNewNumActiveBuilding = 0;
-
-			for (int iI = 0; iI < iNumBuilding; iI++)
-			{
-				for (int iConsumedBonusIndex = 0; iConsumedBonusIndex < kBuilding.getNumConsumedBonuses(); iConsumedBonusIndex++)
-				{
-					BonusTypes eConsumedBonus = (BonusTypes)kBuilding.getConsumedBonusType(iConsumedBonusIndex);
-					int iConsumedAmount = kBuilding.getConsumedBonusAmount(iConsumedBonusIndex);
-
-					// Calculate the number of bonuses available by starting with the number in this city
-					iNumAvailableBonus = getNumBonuses(eConsumedBonus);	// This will be zero if the city has a NoBonus
-
-					// Subtract the number of bonsues already consumed by any instances of this
-					// building anywhere in the entire plot group
-					iNumAvailableBonus -= pPlotGroup->getNumBonusConverterConsumedBonusesByIndex(eBuilding, iConsumedBonusIndex);
-
-					// Some of those bonuses may have been consumed by this city;
-					// to compensate for this we add them back in so that our count reflects
-					// all of the bonuses available for this city.
-					iNumAvailableBonus += iConsumedAmount * iOldNumActiveBuilding;
-
-					if ((iConsumedAmount * (iI + 1)) > iNumAvailableBonus)
-					{
-						return iNewNumActiveBuilding;
-					}
-				}
-
-				iNewNumActiveBuilding++;
-			}
-
-			return iNewNumActiveBuilding;
-		}
-		else
-		{
-			return 0;
-		}
+		// MOD - START - RI - Exclusive power plants
+		// Moved to getNumFueledConverters
+		return getNumFueledConverters(eBuilding, iNumBuilding);
+		// MOD - END - RI - Exclusive power plants
 	}
 	else
 	{
@@ -6604,6 +6565,67 @@ int CvCity::calculateNumActiveBuilding(BuildingTypes eBuilding, bool bIgnorePowe
 	}
 	// MOD - END - Bonus Converters
 }
+
+
+// MOD - START - RI - Exclusive power plants
+// How many of iNumBuilding copies of this converter could run here right now, given what the
+// converters of the same type elsewhere in the plot group have already claimed. Shared by
+// calculateNumActiveBuilding() and isPowerPlantSupplying(), so that a power plant is never
+// chosen as the active one when it can't actually get its fuel.
+int CvCity::getNumFueledConverters(BuildingTypes eBuilding, int iNumBuilding) const
+{
+	const CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
+
+	if (plot()->isPlotGroupBonusDisabled())
+	{
+		// Converters shut off when the plot's bonuses have been removed
+		return 0;
+	}
+
+	CvPlotGroup* pPlotGroup = plot()->getOwnerPlotGroup();
+
+	if (pPlotGroup != NULL)
+	{
+		int iOldNumActiveBuilding = getNumActiveBuilding(eBuilding);
+		int iNumAvailableBonus;
+		int iNewNumActiveBuilding = 0;
+
+		for (int iI = 0; iI < iNumBuilding; iI++)
+		{
+			for (int iConsumedBonusIndex = 0; iConsumedBonusIndex < kBuilding.getNumConsumedBonuses(); iConsumedBonusIndex++)
+			{
+				BonusTypes eConsumedBonus = (BonusTypes)kBuilding.getConsumedBonusType(iConsumedBonusIndex);
+				int iConsumedAmount = kBuilding.getConsumedBonusAmount(iConsumedBonusIndex);
+
+				// Calculate the number of bonuses available by starting with the number in this city
+				iNumAvailableBonus = getNumBonuses(eConsumedBonus);	// This will be zero if the city has a NoBonus
+
+				// Subtract the number of bonsues already consumed by any instances of this
+				// building anywhere in the entire plot group
+				iNumAvailableBonus -= pPlotGroup->getNumBonusConverterConsumedBonusesByIndex(eBuilding, iConsumedBonusIndex);
+
+				// Some of those bonuses may have been consumed by this city;
+				// to compensate for this we add them back in so that our count reflects
+				// all of the bonuses available for this city.
+				iNumAvailableBonus += iConsumedAmount * iOldNumActiveBuilding;
+
+				if ((iConsumedAmount * (iI + 1)) > iNumAvailableBonus)
+				{
+					return iNewNumActiveBuilding;
+				}
+			}
+
+			iNewNumActiveBuilding++;
+		}
+
+		return iNewNumActiveBuilding;
+	}
+	else
+	{
+		return 0;
+	}
+}
+// MOD - END - RI - Exclusive power plants
 
 
 void CvCity::changeNumActiveBuilding(BuildingTypes eBuilding, int iChange)
@@ -8326,13 +8348,20 @@ void CvCity::updatePowerBuildings()
 
 // MOD - START - RI - Exclusive power plants
 // True if this plant would actually supply power to this city right now. A plant
-// gated on a PowerBonus supplies nothing while that bonus is disconnected.
+// gated on a PowerBonus supplies nothing while that bonus is disconnected, or while
+// every copy it could consume is claimed by plants in other cities.
 bool CvCity::isPowerPlantSupplying(BuildingTypes eBuilding) const
 {
 	FAssertMsg(eBuilding >= 0, "eBuilding expected to be >= 0");
 	FAssertMsg(eBuilding < GC.getNumBuildingInfos(), "eBuilding expected to be < GC.getNumBuildingInfos()");
 
 	const CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
+
+	// A plant that consumes its fuel needs an unclaimed copy, not just a connection
+	if (kBuilding.isBonusConverter() && getNumFueledConverters(eBuilding, 1) < 1)
+	{
+		return false;
+	}
 
 	if (kBuilding.getPowerBonus() != NO_BONUS)
 	{
@@ -8501,6 +8530,14 @@ void CvCity::updatePowerPlantBuildings()
 						updateNumActiveBuilding(eLoopBuilding);
 					}
 				}
+			}
+
+			// Switching a plant on rippled back here and may have changed which plant should run.
+			// Decide again before switching anything off: the plant now preferred may not be on
+			// yet, and dropping the old one first would cut the power that feeds it.
+			if (iSign == 1 && m_bPowerPlantsDirty)
+			{
+				break;
 			}
 		}
 
@@ -15706,9 +15743,28 @@ void CvCity::updateBonusConverters()
 {
 	CLLNode<BuildingTypes>* pBonusConverterNode = headBonusConverterNode();
 
+	// MOD - START - RI - Exclusive power plants
+	// Plants are only ever switched together, by updatePowerPlantBuildings: switching one here
+	// on its own could cut the city's power before its replacement is on
+	bool bPowerPlantsUpdated = false;
+	// MOD - END - RI - Exclusive power plants
+
 	while (pBonusConverterNode != NULL)
 	{
-		updateNumActiveBuilding(pBonusConverterNode->m_data);
+		// MOD - START - RI - Exclusive power plants
+		//updateNumActiveBuilding(pBonusConverterNode->m_data);
+		BuildingTypes eBuilding = pBonusConverterNode->m_data;
+
+		if (!GC.getBuildingInfo(eBuilding).isPowerPlant())
+		{
+			updateNumActiveBuilding(eBuilding);
+		}
+		else if (!bPowerPlantsUpdated)
+		{
+			updatePowerPlantBuildings();
+			bPowerPlantsUpdated = true;
+		}
+		// MOD - END - RI - Exclusive power plants
 
 		pBonusConverterNode = nextBonusConverterNode(pBonusConverterNode);
 	}
@@ -15718,13 +15774,28 @@ void CvCity::updateBonusConvertersConsumingBonus(BonusTypes eBonus)
 {
 	CLLNode<BuildingTypes>* pBonusConverterNode = headBonusConverterNode();
 
+	// MOD - START - RI - Exclusive power plants
+	bool bPowerPlantsUpdated = false;	// See updateBonusConverters
+	// MOD - END - RI - Exclusive power plants
+
 	while (pBonusConverterNode != NULL)
 	{
 		BuildingTypes eBuilding = pBonusConverterNode->m_data;
 
 		if (GC.getBuildingInfo(eBuilding).isConsumerOfBonus(eBonus))
 		{
-			updateNumActiveBuilding(eBuilding);
+			// MOD - START - RI - Exclusive power plants
+			//updateNumActiveBuilding(eBuilding);
+			if (!GC.getBuildingInfo(eBuilding).isPowerPlant())
+			{
+				updateNumActiveBuilding(eBuilding);
+			}
+			else if (!bPowerPlantsUpdated)
+			{
+				updatePowerPlantBuildings();
+				bPowerPlantsUpdated = true;
+			}
+			// MOD - END - RI - Exclusive power plants
 		}
 
 		pBonusConverterNode = nextBonusConverterNode(pBonusConverterNode);
@@ -18846,6 +18917,32 @@ void CvCity::doMeltdown()
 	}
 }
 
+// MOD - START - RI - Rebellions without barbarians
+// The chance doSlaveRebellion rolls against each turn, out of 10000; 0 when rebellions can't happen here.
+int CvCity::getRebellionChance() const
+{
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+
+	// Rebels are barbarian units, and barbarians don't rebel against barbarians. The No Barbarians option doesn't
+	// stop rebellions: they have their own toggle (No Rebellions), and the barbarian player exists either way.
+	if (GC.getGameINLINE().isOption(GAMEOPTION_NO_REBELLIONS) || kOwner.isBarbarian())
+	{
+		return 0;
+	}
+
+	if (kOwner.isSlavery())
+	{
+		return (kOwner.getSlaveRebellionChance() + getSlaveRebellionChance()) * std::max(0, 100 + getSlaveRebellionModifier()) / 100;
+	}
+	else if (kOwner.isPeasantRebellion())
+	{
+		return getPeasantRebellionChance();
+	}
+
+	return 0;
+}
+// MOD - END - RI - Rebellions without barbarians
+
 // MOD - START - RI - Slavery in DLL
 // Formerly SlaveryRebellion.py (onCityDoTurn). Under a slavery civic the city's slaves may rise up, and under a
 // civic allowing peasant rebellions its peasants may, as barbarian units two to three tiles away. The chances
@@ -18856,28 +18953,16 @@ void CvCity::doSlaveRebellion()
 	CvGame& kGame = GC.getGameINLINE();
 	CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
 
-	// Rebels are barbarian units, and barbarians don't rebel against barbarians
-	if (kGame.isOption(GAMEOPTION_NO_REBELLIONS) || kGame.isOption(GAMEOPTION_NO_BARBARIANS) || kOwner.isBarbarian())
-	{
-		return;
-	}
-
-	bool bSlavery = kOwner.isSlavery();
-	int iChance = 0;	// out of 10000
-
-	if (bSlavery)
-	{
-		iChance = (kOwner.getSlaveRebellionChance() + getSlaveRebellionChance()) * std::max(0, 100 + getSlaveRebellionModifier()) / 100;
-	}
-	else if (kOwner.isPeasantRebellion())
-	{
-		iChance = getPeasantRebellionChance();
-	}
+	// MOD - START - RI - Rebellions without barbarians
+	int iChance = getRebellionChance();	// out of 10000
+	// MOD - END - RI - Rebellions without barbarians
 
 	if (iChance <= 0 || kGame.getSorenRandNum(10000, "Rebellion possibility") >= iChance)
 	{
 		return;
 	}
+
+	bool bSlavery = kOwner.isSlavery();
 
 	// Spawn ring: distance 2-3 by the original component's metric, int(sqrt(dx^2 + dy^2) + sqrt(0.5)),
 	// with the 3x3 core counting as 1.

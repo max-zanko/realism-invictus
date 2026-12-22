@@ -27,7 +27,8 @@ class IDW:
 		iWinPercent += gc.getPlayer(iWinPlayer).getCurrentEra() * self.iEraBonus
 		if pWinner.getLeaderUnitType() > -1:
 			iWinPercent += self.iLeaderBonus
-		iWinCulture = iWinPercent * self.iBase * iGameSpeedMod / 25000	
+		## RI - in 1/100ths of a percent, so that small bonuses and faster speeds aren't rounded away
+		iWinCulture = iWinPercent * self.iBase * iGameSpeedMod / 250
 
 		iLosePlayer = pLoser.getOwner()
 		iLosePercent = 90
@@ -35,7 +36,7 @@ class IDW:
 		iLosePercent += gc.getPlayer(iLosePlayer).getCurrentEra() * self.iEraBonus
 		if pLoser.getLeaderUnitType() > -1:
 			iLosePercent += self.iLeaderBonus
-		iLoseCulture = iLosePercent * self.iBase * iGameSpeedMod / 25000
+		iLoseCulture = iLosePercent * self.iBase * iGameSpeedMod / 250
 
 		self.changeCulture(pWinner.plot(), iWinCulture, iWinPlayer, iLosePlayer)
 		self.changeCulture(pLoser.plot(), iLoseCulture, iWinPlayer, iLosePlayer)
@@ -74,7 +75,7 @@ class IDW:
 				if iDistanceX == 2 and iDistanceY == 2: continue
 				iLoserCulture = pLoopPlot.getCulture(iLosePlayer)
 				if iLoserCulture == 0: continue
-				iNewCulture = iCulture * iLoserCulture / 100
+				iNewCulture = iCulture * iLoserCulture / 10000
 				iRadius = max(iDistanceX, iDistanceY)
 				if iRadius == 0:
 					iChange = min(iNewCulture, iLoserCulture)

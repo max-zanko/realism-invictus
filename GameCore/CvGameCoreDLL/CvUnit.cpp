@@ -1553,7 +1553,10 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, bool bVisible)
 					// MOD - END - RI - Free Win Combat Log
 					changeDamage(GC.getMAX_HIT_POINTS());
 					setMiracleWon(true);
-					pDefender->changeExperience(1, maxXPValue(this), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), isAnimal());
+					// MOD - START - RI - Free Win Experience
+					// same rules as ordinary combat: the XP cap and home territory are the defender's, and everything except animals counts toward Great Generals
+					pDefender->changeExperience(1, maxXPValue(pDefender), true, pPlot->getOwnerINLINE() == pDefender->getOwnerINLINE(), !isAnimal());
+					// MOD - END - RI - Free Win Experience
 					// MOD - START - RI - Free Win Combat Log
 					combat_log.push_back(-(getDamage() - iFreeWinDamageBefore));
 					// MOD - END - RI - Free Win Combat Log
@@ -14495,19 +14498,19 @@ void CvUnit::updateAidEffects(AidTypes eAid, bool bUpdateSuperseded)
 				iAidThreshold *= 2;
 			}
 
-			if (iAidThreshold > iUnitThreshold)
+			// MOD - START - RI - Aid Level Fallback
+			// A level the unit is strong enough for but cannot take (e.g. its tech is missing) now
+			// falls back to the next lower level instead of leaving the unit with no aid at all
+			if (iAidThreshold > iUnitThreshold && (isHasPromotion(eAidPromotion) || canAcquirePromotion(eAidPromotion, false, true)))
 			{
 				bPromotionFound = true;
-
-				if (canAcquirePromotion(eAidPromotion, false, true))
-				{
-					setHasPromotion(eAidPromotion, true);
-				}
+				setHasPromotion(eAidPromotion, true);
 			}
 			else
 			{
 				setHasPromotion(eAidPromotion, false);
 			}
+			// MOD - END - RI - Aid Level Fallback
 		}
 	}
 

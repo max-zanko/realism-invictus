@@ -18,11 +18,6 @@
 			<Civilopedia>TXT_KEY_CONCEPT_SEA_TRADE_PEDIA_TR</Civilopedia>
 		</NewConceptInfo>
 		<NewConceptInfo>
-			<Type>CONCEPT_FLANK_ATTACK</Type>
-			<Description>TXT_KEY_CONCEPT_FLANK_ATTACK</Description>
-			<Civilopedia>TXT_KEY_CONCEPT_FLANK_ATTACK_PEDIA</Civilopedia>
-		</NewConceptInfo>
-		<NewConceptInfo>
 			<Type>CONCEPT_LATE_START</Type>
 			<Description>TXT_KEY_CONCEPT_LATE_START</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_LATE_START_PEDIA</Civilopedia>
@@ -31,16 +26,6 @@
 			<Type>CONCEPT_EVENTS</Type>
 			<Description>TXT_KEY_CONCEPT_EVENTS</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_EVENTS_PEDIA</Civilopedia>
-		</NewConceptInfo>
-		<NewConceptInfo>
-			<Type>CONCEPT_AIR_COMBAT</Type>
-			<Description>TXT_KEY_CONCEPT_AIR_COMBAT</Description>
-			<Civilopedia>TXT_KEY_CONCEPT_AIR_COMBAT_PEDIA_SR</Civilopedia>
-		</NewConceptInfo>
-		<NewConceptInfo>
-			<Type>CONCEPT_AIR_PROMOTIONS</Type>
-			<Description>TXT_KEY_CONCEPT_AIR_PROMOTIONS</Description>
-			<Civilopedia>TXT_KEY_CONCEPT_AIR_PROMOTIONS_PEDIA</Civilopedia>
 		</NewConceptInfo>
 		<NewConceptInfo>
 			<Type>CONCEPT_BTS_FOREST_PRESERVE</Type>

@@ -91399,7 +91399,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_JAPAN_SAMURAI</Description>
 			<Civilopedia>TXT_KEY_UNIT_JAPAN_SAMURAI_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_JAPAN_SAMURAI_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_FOOT_KNIGHT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -95949,7 +95949,7 @@
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
 			<iCost>70</iCost>
-			<iHurryCostModifier>100</iHurryCostModifier>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -97819,7 +97819,7 @@
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
 			<iCost>80</iCost>
-			<iHurryCostModifier>100</iHurryCostModifier>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -98018,7 +98018,7 @@
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
 			<iCost>80</iCost>
-			<iHurryCostModifier>100</iHurryCostModifier>
+			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>

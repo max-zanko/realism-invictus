@@ -64709,7 +64709,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_IMPROVED_BOMBER</Description>
 			<Civilopedia>TXT_KEY_UNIT_IMPROVED_BOMBER_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_IMPROVED_BOMBER_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -64900,7 +64900,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_IMPROVED_BOMBER_AMERICA</Description>
 			<Civilopedia>TXT_KEY_UNIT_IMPROVED_BOMBER_AMERICA_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_IMPROVED_BOMBER_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -65091,7 +65091,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_IMPROVED_BOMBER_CHINA</Description>
 			<Civilopedia>TXT_KEY_UNIT_IMPROVED_BOMBER_CHINA_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_IMPROVED_BOMBER_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -65282,7 +65282,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_IMPROVED_BOMBER_EGYPT</Description>
 			<Civilopedia>TXT_KEY_UNIT_IMPROVED_BOMBER_TU16_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_IMPROVED_BOMBER_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -65473,7 +65473,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_IMPROVED_BOMBER_ENGLAND</Description>
 			<Civilopedia>TXT_KEY_UNIT_IMPROVED_BOMBER_ENGLAND_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_IMPROVED_BOMBER_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -65664,7 +65664,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_IMPROVED_BOMBER_FRANCE</Description>
 			<Civilopedia>TXT_KEY_UNIT_IMPROVED_BOMBER_FRANCE_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_IMPROVED_BOMBER_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -65855,7 +65855,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_IMPROVED_BOMBER_RUSSIA</Description>
 			<Civilopedia>TXT_KEY_UNIT_IMPROVED_BOMBER_TU16_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_IMPROVED_BOMBER_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -66046,7 +66046,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_IMPROVED_BOMBER_EAST_BLOC</Description>
 			<Civilopedia>TXT_KEY_UNIT_IMPROVED_BOMBER_TU16_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_IMPROVED_BOMBER_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>

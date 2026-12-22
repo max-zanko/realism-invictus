@@ -713,6 +713,88 @@
 			<Path>Art/Interface/Buttons/Religions/paganism_effect.dds</Path>
 		</InterfaceArtInfo>
 		<!-- MOD - END - RI - Religion Rework -->			
+		<!-- MOD - START - RI - Concept Icons -->
+		<InterfaceArtInfo>
+			<Type>INTERFACE_CONCEPT_EPIDEMICS</Type>
+			<Path>Art/Interface/Buttons/General/epidemic.dds</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>INTERFACE_CONCEPT_SEPARATISM</Type>
+			<Path>Art/Interface/Buttons/General/revolt.dds</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>INTERFACE_CONCEPT_DIPLOMACY</Type>
+			<Path>Art/Interface/Buttons/General/alliance.dds</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>INTERFACE_CONCEPT_TECH_TRANSFER</Type>
+			<Path>Art/Interface/Buttons/General/techtransfer.dds</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>INTERFACE_CONCEPT_BARBARIANS</Type>
+			<Path>,Art/Interface/Buttons/Civilizations/Barbarian.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,4,5</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>INTERFACE_CONCEPT_AIDS_DETRIMENTS</Type>
+			<Path>Art/Interface/Buttons/Promotions/morale_aid.dds</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>INTERFACE_CONCEPT_GREAT_GENERALS</Type>
+			<Path>,Art/Interface/Buttons/Units/GreatEngineer.dds,Art/Interface/Buttons/Warlords_Atlas_1.dds,5,10</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>INTERFACE_CONCEPT_LOGISTICS</Type>
+			<Path>Art/Interface/Buttons/Congestion/urban_borderless.dds</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>INTERFACE_CONCEPT_NUKES</Type>
+			<Path>Art/Interface/Buttons/TechTree/warhead.dds</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>INTERFACE_CONCEPT_PROMOTIONS</Type>
+			<Path>,Art/Interface/Buttons/Promotions/Combat1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,8,2</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>INTERFACE_CONCEPT_RANGED_SIEGE</Type>
+			<Path>Art/Interface/Buttons/Promotions/sapping1.dds</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>INTERFACE_CONCEPT_TRADITIONS_DOCTRINES</Type>
+			<Path>Art/Interface/Buttons/Promotions/doctrine.dds</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>INTERFACE_CONCEPT_CULTURE</Type>
+			<Path>Art/Interface/Buttons/Process/ProcessCulture.dds</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>INTERFACE_CONCEPT_DRAFT</Type>
+			<Path>Art/Interface/Buttons/TechTree/conscription.dds</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>INTERFACE_CONCEPT_EXPLORATION</Type>
+			<Path>Art/Interface/Buttons/TechTree/sextant.dds</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>INTERFACE_CONCEPT_GOLDEN_AGE</Type>
+			<Path>,Art/Interface/Buttons/Actions/GoldenAge.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,3,4</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>INTERFACE_CONCEPT_INQUISITION</Type>
+			<Path>Art/Interface/Buttons/Actions/RemoveReligion.dds</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>INTERFACE_CONCEPT_SLAVERY</Type>
+			<Path>,Art/Interface/Buttons/Civics/Slavery.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,8,2</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>INTERFACE_CONCEPT_TECHNOLOGY</Type>
+			<Path>Art/Interface/Buttons/Process/ProcessResearch.dds</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>INTERFACE_CONCEPT_WEALTH</Type>
+			<Path>Art/Interface/Buttons/Process/ProcessWealth.dds</Path>
+		</InterfaceArtInfo>
+		<!-- MOD - END - RI - Concept Icons -->
 		<InterfaceArtInfo>
 			<Type>INTERFACE_TECH_TRADE_ROUTES</Type>
 			<Path>Art/Interface/Screens/TechTree/TradeRoute_Per_City.dds</Path>

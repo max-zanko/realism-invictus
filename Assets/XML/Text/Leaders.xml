@@ -513,6 +513,11 @@
 		<German>Frederick II Hohenstaufen</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_LEADER_GAGIK_I</Tag>
+		<English>Gagik I</English>
+		<German>Gagik I</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_LEADER_GAMAL_ABDEL_NASSER</Tag>
 		<English>Gamal Abdel Nasser</English>
 		<German>Gamal Abdel Nasser</German>
@@ -1014,6 +1019,11 @@
 		<Tag>TXT_KEY_LEADER_MONTEZUMA_II</Tag>
 		<English>Moctezuma II</English>
 		<German>Moctezuma II</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_MODIBO_KEITA</Tag>
+		<English>Modibo Keita</English>
+		<German>Modibo Keita</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_MOSHOESHOE_I</Tag>
