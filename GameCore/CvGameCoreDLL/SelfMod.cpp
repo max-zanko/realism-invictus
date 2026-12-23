@@ -1456,12 +1456,12 @@ public:
 		byte* pQuad = findBytes(pBase - iRange, pBase + iRange, aQuadPattern, aQuadMask, ARRAYSIZE(aQuadPattern));
 		byte* pTarget = findBytes(pBase - iRange, pBase + iRange, aTargetPattern, aTargetMask, ARRAYSIZE(aTargetPattern));
 		byte* pModel = findBytes(pBase - iRange, pBase + iRange, aModelPattern, aModelMask, ARRAYSIZE(aModelPattern));
-		// Billboard text font: PUSH <theme font key> in FUN_004353d0 (V1 0x00435834: 57 68 <abs32> 8D 4C 24 18 E8).
+		// Billboard text font: PUSH <theme font key> in FUN_004353d0 (V1 0x00435834, V2 0x00435C14: 57 68 <abs32> 8D 4C 24 18 E8).
 		// The key string is shared by 12 EXE sites, so only this operand is repointed at our own buffer.
 		static const byte aFontPattern[] = { 0x57, 0x68, 0x00, 0x00, 0x00, 0x00, 0x8D, 0x4C, 0x24, 0x18, 0xE8 };
 		static const byte aFontMask[]    = { 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF };
-		byte* pFont = findBytes(reinterpret_cast<byte*>(0x004353D0), reinterpret_cast<byte*>(0x00435A00),
-				aFontPattern, aFontMask, ARRAYSIZE(aFontPattern));
+		static DWORD const aFontSites[] = { 0x00435834, 0x00435C14 }; // { V1, V2 }
+		byte* pFont = smcLocate(aFontPattern, aFontMask, ARRAYSIZE(aFontPattern), aFontSites, 2, 0);
 		if (pTex == NULL || pQuad == NULL || pTarget == NULL || pModel == NULL)
 		{
 			smcLog("CityBillboardWidthPatch: could not locate texture-size, quad, render-target or model-scale block near 0x00435000");
@@ -1513,8 +1513,9 @@ private:
 	object by FUN_007f4bca (+0x0C point size, +0x18/+0x1C/+0x28/+0x2C ints):
 	  V1 0x006132FE (FONTS_GAMEFONT):  16.0f, 25, 22, 17, 5
 	  V1 0x00613328 (FONTS_SMALLFONT): 14.0f, 22, 18, 14, 4
+	  V2 (Steam) 0x006130EE and 0x00613118, same bytes (Ghidra-verified)
 	Each block is C7 44 24 28 <f32> C7 44 24 34 <i32> C7 44 24 38 <i32> C7 44 24 44 <i32> C7 44 24 48 <i32>;
-	values wildcarded, the big block comes first. With the per-size gamefont files these fixed metrics leave
+	values wildcarded. With the per-size gamefont files these fixed metrics leave
 	larger glyphs hanging below the baseline, so they are scaled by the same factor as the files. */
 class GameFontMetricsPatch : RuntimePatch
 {
@@ -1537,11 +1538,10 @@ public:
 			0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00 };
 		static const float afPt[2] = { 16.0f, 14.0f };                         // big, small (vanilla)
 		static const int aaiMetric[2][4] = { { 25, 22, 17, 5 }, { 22, 18, 14, 4 } };
-		byte* const pBase = reinterpret_cast<byte*>(0x00613260);
-		byte* p = pBase;
+		static DWORD const aaSites[2][2] = { { 0x006132FE, 0x006130EE }, { 0x00613328, 0x00613118 } }; // big, small: { V1, V2 }
 		for (int iFont = 0; iFont < 2; iFont++)
 		{
-			p = findBytes(p, pBase + 0x200, aPattern, aMask, ARRAYSIZE(aPattern));
+			byte* const p = smcLocate(aPattern, aMask, ARRAYSIZE(aPattern), aaSites[iFont], 2, 0);
 			if (p == NULL || !unprotectPage(p, ARRAYSIZE(aPattern)))
 			{
 				smcLog("GameFontMetricsPatch: metric block not found or unprotect failed");
@@ -1556,7 +1556,6 @@ public:
 					iFont == 0 ? "big" : "small", p, m_iScalePercent, *reinterpret_cast<float*>(p + 4),
 					*reinterpret_cast<int*>(p + 12), *reinterpret_cast<int*>(p + 20),
 					*reinterpret_cast<int*>(p + 28), *reinterpret_cast<int*>(p + 36));
-			p += ARRAYSIZE(aPattern);
 		}
 	}
 
@@ -1696,6 +1695,7 @@ private:
 	  0x00608452: D8 1D <abs32 -> 180.0f>     caption fit width, measured in the FONTS_GAMEFONT billboard font
 	  0x006085CC: DD 05 <abs32 -> 0.7> 8B 85 A0 00 00 00 D9 E1       -> FSTP text node +0x60
 	  0x00608613: DD 05 <abs32 -> 2.5> 8B 54 24 60 D9 E1 D9 5A 60    -> FSTP plate +0x60
+	V2 (Steam) is 0x1F0 lower: fit pattern 0x0060825E, text 0x006083DC, plate 0x00608423 (Ghidra-verified).
 	With a per-size gamefont (scale g) and the billboard scale (b), signs get plate 2.5*b, text 0.7/g (the text node is a
 	child of the plate: cancel the gamefont enlargement and inherit the plate's b, like the city icon row) and fit width 180*g (same characters fit).
 	The operands are repointed at our own values; the constants are shared. */
@@ -1717,14 +1717,17 @@ public:
 		static const byte aTextMask[]  = { 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,  0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  0xFF, 0xFF };
 		static const byte aPlate[]     = { 0xDD, 0x05, 0x00, 0x00, 0x00, 0x00,  0x8B, 0x54, 0x24, 0x60,  0xD9, 0xE1,  0xD9, 0x5A, 0x60 };
 		static const byte aPlateMask[] = { 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,  0xFF, 0xFF, 0xFF, 0xFF,  0xFF, 0xFF,  0xFF, 0xFF, 0xFF };
-		byte* const pFunc = reinterpret_cast<byte*>(0x00608330);    // FUN_00608330 (fit compare is generic EXE-wide)
-		byte* pFit   = findBytes(pFunc, pFunc + 0x200, aFit,   aFitMask,   ARRAYSIZE(aFit));
-		byte* pText  = findBytes(pFunc, pFunc + 0x400, aText,  aTextMask,  ARRAYSIZE(aText));
-		byte* pPlate = findBytes(pFunc, pFunc + 0x400, aPlate, aPlateMask, ARRAYSIZE(aPlate));
+		// { V1, V2 }; exact sites only, since the fit compare is generic EXE-wide
+		static DWORD const aFitSites[]   = { 0x0060844E, 0x0060825E };
+		static DWORD const aTextSites[]  = { 0x006085CC, 0x006083DC };
+		static DWORD const aPlateSites[] = { 0x00608613, 0x00608423 };
+		byte* pFit   = smcLocate(aFit,   aFitMask,   ARRAYSIZE(aFit),   aFitSites,   2, 0);
+		byte* pText  = smcLocate(aText,  aTextMask,  ARRAYSIZE(aText),  aTextSites,  2, 0);
+		byte* pPlate = smcLocate(aPlate, aPlateMask, ARRAYSIZE(aPlate), aPlateSites, 2, 0);
 		if (pFit == NULL || pText == NULL || pPlate == NULL
 				|| !unprotectPage(pFit + 6, 4) || !unprotectPage(pText + 2, 4) || !unprotectPage(pPlate + 2, 4))
 		{
-			smcLog("SignScalePatch: a sign site was not found or unprotect failed");
+			smcLog("SignScalePatch: a sign site was not found or unprotect failed (fit 0x%p, text 0x%p, plate 0x%p)", pFit, pText, pPlate);
 			return;
 		}
 		double const b = m_iBillboardPercent / 100.0;
@@ -3360,9 +3363,9 @@ void Civ4BeyondSwordMods::setPopupHeaderFont(int iAsciiDigit)
 			0x25,0x00, 0x73,0x00, 0x3C,0x00, 0x2F,0x00, 0x66,0x00, 0x6F,0x00, 0x6E,0x00, 0x74,0x00,
 			0x3E,0x00 };
 		int const iDigitOffset = 12;
-		/*	Only the V1 address is known. .rdata UI strings shift by build-specific amounts,
-			so another variant is found by scanning a window around it for the exact template. */
-		static DWORD const aSites[] = { 0x00CA3054 };
+		/*	V1, V2 (Steam). .rdata UI strings shift by build-specific amounts, so any other
+			variant is found by scanning a window around V1 for the exact template. */
+		static DWORD const aSites[] = { 0x00CA3054, 0x00C460B4 };
 		byte* const pStr = smcLocate(aPattern, NULL, ARRAYSIZE(aPattern),
 				aSites, ARRAYSIZE(aSites), 256 * 1024); // MOD - RI - SelfMod shared primitives
 		if (pStr == NULL)
