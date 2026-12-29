@@ -3694,6 +3694,53 @@ static INT32 g_iWorldPickerNumX = 256;
 static INT32 g_iWorldPickerNumY = 256;
 // MOD - END - RI - UI scaling: setup-screen width follows resolution
 
+// MOD - START - RI - UI scaling: front-end bottom bar height
+/*	The front-end bottom bar (EXIT GAME / GO BACK / OK) is built by FUN_0059bc40 with a
+	hardcoded height of 0x34 (52), written twice: for the bar panel, and for the button
+	row inside it (margins 14 top + 8 bottom, leaving 30px for a <font=4> label).
+	  outer: 50  89 5C 24 30  C7 44 24 34 [34 00 00 00]  E8
+	  inner: 89 54 24 20  C7 44 24 24 [34 00 00 00]  FF 50 38
+	V1 = GoG 0x0059BDB9 / 0x0059BE94, V2 = Steam 0x0059C869 / 0x0059C944. */
+static void setFrontEndBottomBarHeight(int iFont)
+{
+	static int const aBarH[4] = { 52, 52, 60, 67 }; // Small, Normal, Large, XL
+	static byte* s_pOuter = NULL; // imm32 operands, cached once located
+	static byte* s_pInner = NULL;
+	if (s_pOuter == NULL)
+	{
+		static byte const aOuter[] = { 0x50, 0x89, 0x5C, 0x24, 0x30,
+				0xC7, 0x44, 0x24, 0x34, 0x34, 0x00, 0x00, 0x00, 0xE8 };
+		static byte const aInner[] = { 0x89, 0x54, 0x24, 0x20,
+				0xC7, 0x44, 0x24, 0x24, 0x34, 0x00, 0x00, 0x00, 0xFF, 0x50, 0x38 };
+		uint const aOuterAddresses[] = { 0x0059BDB9, 0x0059C869 }; // V1 (GoG), V2 (Steam)
+		for (int i = 0; i < ARRAYSIZE(aOuterAddresses); i++)
+		{
+			byte* pOuter = reinterpret_cast<byte*>(aOuterAddresses[i]);
+			byte* pInner = pOuter + 0xDB; // same distance in both variants
+			if (isReadableMem(pOuter, 0xDB + sizeof(aInner)) &&
+				matchBytes(pOuter, aOuter, NULL, sizeof(aOuter)) &&
+				matchBytes(pInner, aInner, NULL, sizeof(aInner)))
+			{
+				s_pOuter = pOuter + 9;
+				s_pInner = pInner + 8;
+				break;
+			}
+		}
+		if (s_pOuter == NULL)
+		{
+			smcLog("setFrontEndBottomBarHeight: sites not found (unknown EXE?); skipped");
+			return;
+		}
+	}
+	INT32 const iH = aBarH[iFont];
+	if (*reinterpret_cast<INT32*>(s_pOuter) != iH)
+		smcWriteValue<INT32>(s_pOuter, iH);
+	if (*reinterpret_cast<INT32*>(s_pInner) != iH)
+		smcWriteValue<INT32>(s_pInner, iH);
+	smcLog("setFrontEndBottomBarHeight: %d at 0x%p / 0x%p", (int)iH, s_pOuter, s_pInner);
+}
+// MOD - END - RI - UI scaling: front-end bottom bar height
+
 /*	Front-end apply of the setup-screen size (called from the XML post-load pass, before
 	the main menu, and again from CvGame::setScreenDimensions). Per-font width/height;
 	identity at Small/Normal (stock 850x569), grown for Large/XL. Both axes additionally
@@ -3760,6 +3807,7 @@ void Civ4BeyondSwordMods::patchSetupScreenSize()
 			iScreenW, iScreenH, iFont, iW, iH, aSetupRowPx[iFont],
 			(int)g_iWorldPickerNumX, (int)g_iWorldPickerNumY);
 	setSetupScreenSize(iW, iH);
+	setFrontEndBottomBarHeight(iFont); // MOD - RI - UI scaling: front-end bottom bar height
 	patchWorldPickerSize(); // installs the globe hook once, if the globe isn't at identity
 	// MOD - END - RI - UI scaling: setup-screen width follows resolution
 }
