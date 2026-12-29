@@ -23,6 +23,7 @@ void CyGameTextMgrInterface()
 		.def("getTechHelp", &CyGameTextMgr::getTechHelp, "wstring (int iTech, bool bCivilopediaText, bool bPlayerContext, bool bStrategyText, bool bTreeInfo, int iFromTech)")
 		.def("getTechHelpCiv", &CyGameTextMgr::getTechHelpCiv, "wstring (int iTech, bool bCivilopediaText, bool bStrategyText, bool bTreeInfo, int iFromTech, int iCivilization)")
 		.def("getUnitHelp", &CyGameTextMgr::getUnitHelp, "wstring (int iUnit, bool bCivilopediaText, bool bStrategyText, bool bTechChooserText, CyCity* pCity)")
+		.def("getUnitHelpCiv", &CyGameTextMgr::getUnitHelpCiv, "wstring (int iUnit, bool bCivilopediaText, bool bStrategyText, bool bTechChooserText, CyCity* pCity, int iCivilization)") // MOD - RI - Pedia Unit Civilization Context
 		.def("getSpecificUnitHelp", &CyGameTextMgr::getSpecificUnitHelp, "wstring (CyUnit* pUnit, bool bOneLine, bool bShort)")
 		.def("getBuildingHelp", &CyGameTextMgr::getBuildingHelp, "wstring (int iBuilding, bool bCivilopediaText, bool bStrategyText, bool bTechChooserText, CyCity* pCity)")
 		.def("getProjectHelp", &CyGameTextMgr::getProjectHelp, "wstring (int iProject, bool bCivilopediaText, CyCity* pCity)")

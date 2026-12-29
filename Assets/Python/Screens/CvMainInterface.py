@@ -1007,12 +1007,13 @@ class CvMainInterface:
 		self.CITY_BUILDING_LIST_TABLE_ICON_W = RIUIScale.tableRowHeight()   # MOD - RI - UI scaling: icons track the table row height (20/24/32/40); identity 24 at Normal
 		self.CITY_BUILDING_LIST_TABLE_ICON_H = RIUIScale.tableRowHeight()
 		
+		self.CITY_RIGHT_LOW_RES_DROP = 412 - 260   # MOD - RI - how much lower the specialist column (CITY_CITIZEN_BUTTON_Y) sits when SCREEN_W <= 1440
 		self.CITY_FREE_SPECIALIST_ID = "CityFreeSpecialist"
 		self.CITY_FREE_SPECIALIST_X = self.SCREEN_W - 74
 		if self.SCREEN_W > 1440:
 			self.CITY_FREE_SPECIALIST_Y = self.SCREEN_H - 384 # Was 234
 		else:
-			self.CITY_FREE_SPECIALIST_Y = self.SCREEN_H - 254 # Was 234
+			self.CITY_FREE_SPECIALIST_Y = self.SCREEN_H - 232 # Was 234
 		self.CITY_FREE_SPECIALIST_W = 24
 		self.CITY_FREE_SPECIALIST_H = 24
 		self.CITY_FREE_SPECIALIST_STRIDE_X = 26
@@ -1029,7 +1030,7 @@ class CvMainInterface:
 		if self.SCREEN_W > 1440:
 			self.CITY_ANGRY_CITIZEN_Y = self.SCREEN_H - 384 # Was 238
 		else:
-			self.CITY_ANGRY_CITIZEN_Y = self.SCREEN_H - 258 # Was 238
+			self.CITY_ANGRY_CITIZEN_Y = self.SCREEN_H - 232 # Was 238
 		self.CITY_ANGRY_CITIZEN_W = 24
 		self.CITY_ANGRY_CITIZEN_H = 24
 		self.CITY_ANGRY_CITIZEN_STRIDE_X = self.CITY_ANGRY_CITIZEN_W + 2
@@ -1043,7 +1044,7 @@ class CvMainInterface:
 		if self.SCREEN_W > 1440:
 			self.CITY_CITIZEN_BUTTON_Y = self.SCREEN_H - 412 # Was 272
 		else:
-			self.CITY_CITIZEN_BUTTON_Y = self.SCREEN_H - 292 # Was 272
+			self.CITY_CITIZEN_BUTTON_Y = self.SCREEN_H - 260 # Was 272
 		self.CITY_CITIZEN_BUTTON_W = 24
 		self.CITY_CITIZEN_BUTTON_H = 24
 		self.CITY_CITIZEN_BUTTON_STRIDE_X = 26
@@ -1062,7 +1063,7 @@ class CvMainInterface:
 		if self.SCREEN_W > 1440:
 			self.CITY_INCREASE_SPECIALIST_BUTTON_Y = self.SCREEN_H - 410 # Was 270
 		else:
-			self.CITY_INCREASE_SPECIALIST_BUTTON_Y = self.SCREEN_H - 290 # Was 270
+			self.CITY_INCREASE_SPECIALIST_BUTTON_Y = self.SCREEN_H - 258 # Was 270
 		self.CITY_INCREASE_SPECIALIST_BUTTON_W = 20
 		self.CITY_INCREASE_SPECIALIST_BUTTON_H = 20
 		self.CITY_INCREASE_SPECIALIST_BUTTON_STRIDE_Y = 26
@@ -1072,7 +1073,7 @@ class CvMainInterface:
 		if self.SCREEN_W > 1440:
 			self.CITY_DECREASE_SPECIALIST_BUTTON_Y = self.SCREEN_H - 410 # Was 270
 		else:
-			self.CITY_DECREASE_SPECIALIST_BUTTON_Y = self.SCREEN_H - 290 # Was 270
+			self.CITY_DECREASE_SPECIALIST_BUTTON_Y = self.SCREEN_H - 258 # Was 270
 		self.CITY_DECREASE_SPECIALIST_BUTTON_W = 20
 		self.CITY_DECREASE_SPECIALIST_BUTTON_H = 20
 		self.CITY_DECREASE_SPECIALIST_BUTTON_STRIDE_Y = 26
@@ -4514,7 +4515,7 @@ class CvMainInterface:
 				screen.addCheckBoxGFC( szName, gc.getSpecialistInfo(i).getTexture(), "", self.CITY_CITIZEN_BUTTON_X - (self.CITY_CITIZEN_BUTTON_STRIDE_X * j), self.CITY_CITIZEN_BUTTON_Y - (self.CITY_CITIZEN_BUTTON_STRIDE_Y * i), self.CITY_CITIZEN_BUTTON_W, self.CITY_CITIZEN_BUTTON_H, WidgetTypes.WIDGET_CITIZEN, i, j, ButtonStyles.BUTTON_STYLE_LABEL )
 				screen.show( szName )
 				szName = self.CITY_CITIZEN_BUTTON_HIGHLIGHT_ID + str((i * 100) + j)
-				screen.addDDSGFC( szName, ArtFileMgr.getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(), xResolution - 74 - (26 * j), (yResolution - 292 - (26 * i)), 24, 24, WidgetTypes.WIDGET_CITIZEN, i, j )
+				screen.addDDSGFC( szName, ArtFileMgr.getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(), xResolution - 74 - (26 * j), (self.CITY_CITIZEN_BUTTON_Y - (self.CITY_CITIZEN_BUTTON_STRIDE_Y * i)), 24, 24, WidgetTypes.WIDGET_CITIZEN, i, j )
 				if ( pHeadSelectedCity.getForceSpecialistCount(i) > j ):
 					screen.show( szName )
 				else:
@@ -4748,7 +4749,7 @@ class CvMainInterface:
 					if self.SCREEN_W > 1440:
 						iY = yResolution - 386 + 50 * (i / 8)
 					else:
-						iY = yResolution - 226 + 50 * (i / 8)
+						iY = yResolution - 234 + 50 * (i / 8)
 					screen.setImageButton(self.CITY_FREE_SPECIALIST_ID + str(i), gc.getSpecialistInfo(iSpecialist).getTexture(), iX, iY, 24, 24, WidgetTypes.WIDGET_FREE_CITIZEN, iSpecialist, 1 )
 					# "+20" controls the x axis of numbers
 					screen.setText(self.CITY_FREE_SPECIALIST_COUNT_ID + str(i), "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, iX + 20 , iY, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
@@ -6001,6 +6002,8 @@ class CvMainInterface:
 					#sTableHeight -= (self.iFreeSpecialistRow + self.iMaxPerColumn) * 26 + 6
 					sTableHeight -= (8) * 26 + 6
 					sTableHeight -= 25 + 25   # MOD - RI - UI scaling: 25px shorter at every font size (top fixed, bottom edge rises)
+					if self.SCREEN_W <= 1440:
+						sTableHeight += self.CITY_RIGHT_LOW_RES_DROP   # MOD - RI - the specialist column sits this much lower on narrow screens (see calculateLayout), so the table can reach down to it
 					#screen.addTableControlGFC( "BonusTable", nColumn * 3, xResolution - 252, 85, 250, min(sTableHeight, nRow * 26), False, True, 0, 0, TableStyles.TABLE_STYLE_STANDARD )
 					iBonusXL = getattr(self, "iRightGrow", 0)   # MOD - RI - UI scaling: XL - table 20px wider (starts 20px left), the extra split between the two health-value columns (2 & 4)
 					screen.addTableControlGFC( "BonusTable", 6, xResolution - 252 - iBonusXL, 90 + iDevotionRow, 259 + iBonusXL, sTableHeight, False, True, 0, 0, TableStyles.TABLE_STYLE_CITY ) # MOD - RI - Religion Rework: one Devotion line lower
@@ -6613,6 +6616,8 @@ class CvMainInterface:
 					szBuffer = localText.getText("TXT_KEY_EPIDEMIC_PROBABILITY_IMMUNE", ())
 				else:
 					szBuffer = "0%"
+				if self.SCREEN_W == 1024:
+					szBuffer = u"%d" % (iEpidemicProbability)   # MOD - RI - the left panel is 100px narrower at 1024: only the number fits beside the icon
 					
 				szNewBuffer = "<font=4>"
 				szNewBuffer = szNewBuffer + szBuffer

@@ -1893,7 +1893,23 @@ int CvMap::calculatePathDistance(CvPlot *pSource, CvPlot *pDest)
 
 void CvMap::insertFort(XYCoords xy)
 {
-	m_forts.insertAtEnd(xy);
+	// MOD - START - RI - Fort Index Order
+	// Keep map order, as rebuildFortIndex gives after a load: AI ties between forts go to the first in the list
+	//m_forts.insertAtEnd(xy);
+	CLLNode<XYCoords>* pNode = m_forts.tail();
+	while (pNode != NULL && xy < pNode->m_data)
+	{
+		pNode = m_forts.prev(pNode);
+	}
+	if (pNode != NULL)
+	{
+		m_forts.insertAfter(xy, pNode);
+	}
+	else
+	{
+		m_forts.insertAtBeginning(xy);
+	}
+	// MOD - END - RI - Fort Index Order
 }
 
 void CvMap::deleteFort(XYCoords xy)

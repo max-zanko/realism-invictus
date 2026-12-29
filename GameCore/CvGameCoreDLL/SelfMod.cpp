@@ -5700,7 +5700,6 @@ static float g_fWallGateMaxOutset = 0.0f;	// layout cells
 static float g_fWallGateRiverClearance = 0.0f;	// world units
 static float g_fWallGateMaxSkew = 0.0f;	// degrees
 static float g_fWallGateOffsetComp = 0.0f;	// world units, = WALL_OFFSET_AMOUNT
-static int g_iWallGateUnmatchedLogs = 0;
 /*	The wall layout node's rotation. The dispatcher draws the outline rotated by the wall's
 	LSystem node (FUN_004377e0), and the layout may rotate that node per city, so the traced
 	outline is in that node's frame, not world: outline -> world is R about the city plot
@@ -5708,7 +5707,6 @@ static int g_iWallGateUnmatchedLogs = 0;
 static void* g_pWallNode = NULL;
 static float g_afWallRot[4] = { 1.0f, 0.0f, 0.0f, 1.0f };	// m00 m01 m10 m11
 static WallPt g_kWallRotCentre;
-static int g_iWallSmoothLogs = 0;
 
 // Twice the signed area of a->b->c; > 0 = counter-clockwise turn at b.
 static float wallCross(WallPt const& a, WallPt const& b, WallPt const& c)
@@ -7494,9 +7492,6 @@ static void __fastcall wallBuildRecordsHook(void* pPolyline, void* edxDummy, voi
 	byte* const pEdgesEnd = *reinterpret_cast<byte* const*>(pHelp + 0x4C);
 	int const nPts = (pPts != NULL) ? (int)(pPtsEnd - pPts) / 3 : 0;
 	int const nEdges = (pEdges != NULL) ? (int)((pEdgesEnd - pEdges) / 0x2C) : 0;
-	int iMatched = 0;
-	float fFirstBestDist = -1.0f;	// diagnostics for the first gate, logged if it fails
-	float fFirstBestLen = -1.0f;
 	if (nPts >= 2 && nEdges >= 1)
 	{
 		/*	The outline here is city-relative and otherwise in the frame of the one the trace hook
@@ -7530,15 +7525,9 @@ static void __fastcall wallBuildRecordsHook(void* pPolyline, void* edxDummy, voi
 			float fDist, fNear, fNearLen;
 			int const iEdge = wallNearestGateEdge(pPts, nPts, nEdges, kGate, fMinLen, fMaxLen,
 				fMaxDist, fDist, fNear, fNearLen);
-			if (g == 0)
-			{
-				fFirstBestDist = fNear;
-				fFirstBestLen = fNearLen;
-			}
 			if (iEdge >= 0)
 			{
 				*reinterpret_cast<int*>(pEdges + 0x2C * iEdge + 4) = iModel;
-				iMatched++;
 				{
 					// MOD - RI - Gate Wonder: this gate's edge as drawn (the records are after the
 					// EXE's offset), city-relative.
@@ -7594,14 +7583,6 @@ static void __fastcall wallBuildRecordsHook(void* pPolyline, void* edxDummy, voi
 				}
 			}
 		}
-	}
-	if (iMatched < (int)g_aWallGates.size() && g_iWallGateUnmatchedLogs < 50)
-	{
-		g_iWallGateUnmatchedLogs++;
-		smcLog("WallGates: %d of %d gates matched no edge (%d points, %d edges); first gate:"
-			" nearest edge midpoint %.1f away, that edge %.1f long, gate width %.1f",
-			(int)g_aWallGates.size() - iMatched, (int)g_aWallGates.size(), nPts, nEdges,
-			fFirstBestDist, fFirstBestLen, g_fWallGateWidth * g_fWallCellWorld);
 	}
 	g_aWallGates.clear();
 	g_abWallGateInline.clear();
@@ -7680,24 +7661,6 @@ static void __fastcall wallTraceHook(void* pBuilder, void* edxDummy, WallPolylin
 		pOut->pBegin[i] = ring[i];
 	pOut->pBegin[ring.size()] = ring[0];
 	pOut->pEnd = pOut->pBegin + ring.size() + 1;
-	if (g_iWallSmoothLogs < 50)
-	{
-		g_iWallSmoothLogs++;
-		int const nOut = (int)ring.size();
-		float fSharpest = 180.0f;
-		for (int i = 0; i < nOut; i++)
-			fSharpest = std::min(fSharpest,
-				wallCornerDeg(ring[(i + nOut - 1) % nOut], ring[i], ring[(i + 1) % nOut]));
-		smcLog("WallOutlineSmoothing: %d -> %d corners (trace step %.3f);"
-			" refused %d water / %d dip / %d sharp, deepest dip %.2f, sharpest corner %.1f,"
-			" %d large leaves, largest stamp %dx%d; %d gates (%d gatehouses, %d in-line) / %d road"
-			" crossings, %d grazes, %d skipped, %d plots without a route object",
-			iCount - 1, nOut, fStep, g_iWallRefusedWater, g_iWallRefusedDip,
-			g_iWallRefusedSharp, g_fWallDeepestDip, fSharpest, g_iWallLeavesWidened,
-			g_iWallLargestStampCols, g_iWallLargestStampRows, (int)g_aWallGates.size(),
-			g_iWallGateHouses, g_iWallGateInline, g_iWallGateRoadSpans, g_iWallGateGrazes,
-			g_iWallGateSkipped, g_iWallGateNoSymbol);
-	}
 }
 
 /*	Large leaves: the tracer stamps each layout node's footprint with FUN_004cc4d0, so it
@@ -8911,6 +8874,8 @@ static bool anyModifierDown()
 		|| ((GetKeyState(VK_SHIFT)   & 0x8000) != 0);
 }
 
+static bool isChatLogVisible();	// defined with the Turn Log Placement code
+
 static bool uiWantsKeys()   // true => leave WASD alone (text entry / popup)
 {
 	if (smc::g_bInSaveLoad)
@@ -8920,7 +8885,7 @@ static bool uiWantsKeys()   // true => leave WASD alone (text entry / popup)
 	CvDLLInterfaceIFaceBase* pUI = gDLL->getInterfaceIFace();
 	if (pUI == NULL)
 		return true;
-	return pUI->isFocused() || pUI->isPopupUp();
+	return pUI->isFocused() || pUI->isPopupUp() || isChatLogVisible();
 }
 
 static LRESULT CALLBACK WASDWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
@@ -9383,19 +9348,6 @@ namespace
 					bMarked = (memcmp((const BYTE*)lr.pBits + iColorOfs, kMarker, 8) == 0);
 					reinterpret_cast<HRESULT (__stdcall*)(void*, UINT)>(pVt[20])(pTex, nLevels - 1);	// UnlockRect
 				}
-				else
-				{
-					static bool bLogged = false;
-					if (!bLogged)
-					{
-						bLogged = true;
-						smcLog("TerrainDetail: LockRect on last mip failed; texture treated as unmarked");
-					}
-				}
-			}
-			if (bMarked)
-			{
-				smcLog("TerrainDetail: marked texture 0x%p (%ux%u, %u levels)", pTex, d.Width, d.Height, nLevels);
 			}
 		}
 		g_terrainDetailCache[pTex] = bMarked;
@@ -10552,3 +10504,28 @@ void smc::updateTurnLogPlacement()
 	}
 }
 // MOD - END - RI - Turn Log Placement
+
+// MOD - START - RI - WASD Scroll
+/*	True while the multiplayer chat window is shown (uiWantsKeys gate). Same virtual call
+	that toggleTurnLog makes on the main log: this = ctrl+0x24, vtable slot +0xA8. Reads the
+	live state, so any way of closing the window lets WASD scrolling resume. */
+static bool isChatLogVisible()
+{
+	if (getTurnLogSetRect() == NULL)
+		return false;	// EXE layout not confirmed
+	byte* pCtrl = getTurnLogCtrl(kChatLogOffsetInInterface);
+	if (pCtrl == NULL)
+		return false;
+	typedef bool (__fastcall *SmcIsVisibleFn)(void* pThis, void* edxDummy);
+	__try
+	{
+		byte* pThis = pCtrl + 0x24;
+		byte* pVTable = *reinterpret_cast<byte**>(pThis);
+		return (*reinterpret_cast<SmcIsVisibleFn*>(pVTable + 0xA8))(pThis, NULL);
+	}
+	__except (EXCEPTION_EXECUTE_HANDLER)
+	{
+		return false;
+	}
+}
+// MOD - END - RI - WASD Scroll

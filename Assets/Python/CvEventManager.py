@@ -1508,6 +1508,11 @@ class CvEventManager:
 	def onCityRazed(self, argsList):
 		'City Razed'
 		city, iPlayer = argsList
+		## Dynamic City Naming ##
+		# RI - Barbarian City Renaming: razed on capture, before any naming choice
+		if city.isRenameableBarbarianCity():
+			DynamicCityNaming.releaseCityNameGroup(city, city.getName())
+		## Dynamic City Naming ##
 		iOwner = city.findHighestCulture()
 #### messages - wonder destroyed start ####
 		pCity = city		

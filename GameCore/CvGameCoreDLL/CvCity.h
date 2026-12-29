@@ -789,6 +789,7 @@ public:
 	// MOD - START - RI - Barbarian City Renaming
 	bool isRenameableBarbarianCity() const;										// Exposed to Python
 	void nameAcquiredBarbarianCity(bool bOwnName);
+	void eraseFormerOwnerNames();												// Exposed to Python
 	// MOD - END - RI - Barbarian City Renaming
 
 	CultureLevelTypes getCultureLevel() const;									// Exposed to Python

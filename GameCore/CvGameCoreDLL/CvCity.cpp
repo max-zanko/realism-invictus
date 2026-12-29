@@ -10793,6 +10793,18 @@ void CvCity::nameAcquiredBarbarianCity(bool bOwnName)
 	gDLL->getPythonIFace()->callFunction(PYGameModule, "nameAcquiredBarbarianCity", argsList.makeFunctionArgs());
 	delete pyCity;	// python fxn must not hold on to this pointer
 }
+
+// City Name Preservation: former civ owners forget their name for this plot; the barbarians keep theirs
+void CvCity::eraseFormerOwnerNames()
+{
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		if (iI != getOwnerINLINE())
+		{
+			GET_PLAYER((PlayerTypes)iI).erasePlotCityName(plot());
+		}
+	}
+}
 // MOD - END - RI - Barbarian City Renaming
 
 

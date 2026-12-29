@@ -4197,11 +4197,6 @@ void CvTeamAI::AI_witnessHumanAggression(TeamTypes eAggressor, TeamTypes eVictim
 		int iOld = kObserver.m_aiHumanReputation[eAggressor];
 		int iNew = std::max(-iWaryCap, (bResetTrust ? std::min(iOld, 0) : iOld) - iPenalty);
 		kObserver.m_aiHumanReputation[eAggressor] = iNew;
-
-		char szMsg[256];
-		sprintf(szMsg, "AI_witnessHumanAggression: team %d sees team %d %s (victim team %d): reputation %d -> %d",
-			iI, (int)eAggressor, szCause, (int)eVictim, iOld, iNew);
-		gDLL->logMsg("HumanReputation.log", szMsg);
 	}
 }
 // MOD - END - RI - Human Reputation

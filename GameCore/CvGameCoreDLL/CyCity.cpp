@@ -1552,6 +1552,12 @@ bool CyCity::isRenameableBarbarianCity()
 {
 	return m_pCity ? m_pCity->isRenameableBarbarianCity() : false;
 }
+
+void CyCity::eraseFormerOwnerNames()
+{
+	if (m_pCity)
+		m_pCity->eraseFormerOwnerNames();
+}
 // MOD - END - RI - Barbarian City Renaming
 
 int /*CultureLevelTypes*/ CyCity::getCultureLevel()

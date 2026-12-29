@@ -342,6 +342,7 @@ public:
 	int /*PlayerTypes*/getOriginalOwner();
 	// MOD - START - RI - Barbarian City Renaming
 	bool isRenameableBarbarianCity();
+	void eraseFormerOwnerNames();
 	// MOD - END - RI - Barbarian City Renaming
 	int /*CultureLevelTypes*/ getCultureLevel();
 	int getCultureThreshold();

@@ -3534,7 +3534,8 @@ def renameVarietyCity(pCity, iNewOwner):
 	addCityToUsedList(oldname)
 
 	# if there is an actual variety name for the leader/civ, add that one
-	if newname != "" and oldname != newname:
+	# RI - Barbarian City Renaming: no second copy of a place that was released and founded elsewhere
+	if newname != "" and oldname != newname and not isVarietyGroupOnMap(sGroup, pCity):
 		# RI - City Variety Record: the new name stays in the same group for later captures
 		if sGroup != "":
 			sd.setCityNameVariety(newname, sGroup)
@@ -3647,9 +3648,57 @@ def nameAcquiredBarbarianCity(pCity, bOwnName):
 	'bOwnName: take a name from the owner list; otherwise keep the traditional name, swapped for a variety name if there is one'
 	iOwner = pCity.getOwner()
 	if bOwnName:
+		sOldName = pCity.getName()
 		pCity.setName(gc.getPlayer(iOwner).getNewCityName(), True)
+		# the new name is picked first, so the city cannot draw its own old group
+		if pCity.getName() != sOldName:
+			releaseCityNameGroup(pCity, sOldName)
 	else:
+		# the city goes on as the same place, so its group stays used
 		renameVarietyCity(pCity, iOwner)
+
+
+def isVarietyGroupOnMap(sGroup, pExceptCity):
+	'RI - Barbarian City Renaming: does any other city hold a name of this variety group'
+	if sGroup not in dVarietyNames.keys():
+		return False
+	lNames = []
+	for tVarietyName in dVarietyNames[sGroup]:
+		lNames.append(unicode(tVarietyName[0], 'utf-8'))
+	for iPlayer in range(gc.getMAX_PLAYERS()):
+		if gc.getPlayer(iPlayer).isAlive():
+			for pLoopCity in PyPlayer(iPlayer).getCityList():
+				pCity = pLoopCity.GetCy()
+				if pCity.getX() == pExceptCity.getX() and pCity.getY() == pExceptCity.getY():
+					continue
+				sName = pCity.getName()
+				# the same name can sit in two groups, so a recorded group decides
+				if sName in lNames and sd.getCityNameVariety(sName) in (None, sGroup):
+					return True
+	return False
+
+
+def releaseCityNameGroup(pCity, sOldName):
+	'RI - Barbarian City Renaming: frees the place of a renamed or razed barbarian city for the players'
+	sGroup = sd.getCityNameVariety(sOldName)
+	if sGroup not in dVarietyNames.keys() or isVarietyGroupOnMap(sGroup, pCity):
+		return
+	lRelease = []
+	for tVarietyName in dVarietyNames[sGroup]:
+		lRelease.append(unicode(tVarietyName[0], 'utf-8'))
+	# barbarian list names stay used, or the same city could spawn again elsewhere
+	lBarbarian = []
+	for sLeader in dLeaderCities.keys():
+		if sLeader.startswith('LEADER_BARBARIAN'):
+			for tCity in dLeaderCities[sLeader]:
+				lBarbarian.append(unicode(tCity[0], 'utf-8'))
+	lUsed = []
+	for sName in sd.getUsedCityNames():
+		if sName not in lRelease or sName in lBarbarian:
+			lUsed.append(sName)
+	sd.setUsedCityNames(lUsed)
+	# former civ owners must not bring the old name back on recapture
+	pCity.eraseFormerOwnerNames()
 
 
 def addCityToUsedList(sBannedName):

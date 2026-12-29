@@ -92,10 +92,12 @@ public:
 	void setTechHelp(CvWStringBuffer &szBuffer, TechTypes eTech, CivilizationTypes eCivilization = NO_CIVILIZATION, PlayerTypes ePlayer = NO_PLAYER, bool bCivilopediaText = false, bool bStrategyText = false, bool bTreeInfo = false, TechTypes eFromTech = NO_TECH);
 	// MOD - END - Improved Help Context
 	void setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool bCivilopediaText = false);
+	void setBasicUnitHelpCiv(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool bCivilopediaText, CivilizationTypes eCivilization); // MOD - RI - Pedia Unit Civilization Context
 	// MOD - START - RI - advc.004a - Discover path help
 	void setDiscoverPathHelp(CvWStringBuffer& szBuffer, UnitTypes eUnit);
 	// MOD - END - RI - advc.004a - Discover path help
 	void setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool bCivilopediaText = false, bool bStrategyText = false, bool bTechChooserText = false, CvCity* pCity = NULL);
+	void setUnitHelpCiv(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool bCivilopediaText, bool bStrategyText, bool bTechChooserText, CvCity* pCity, CivilizationTypes eContextCiv); // MOD - RI - Pedia Unit Civilization Context
 	void setBuildingHelp(CvWStringBuffer &szBuffer, BuildingTypes eBuilding, bool bCivilopediaText = false, bool bStrategyText = false, bool bTechChooserText = false, CvCity* pCity = NULL);
 // BUG - Building Additional Happiness - start
 	void setBuildingNetEffectsHelp(CvWStringBuffer &szBuffer, BuildingTypes eBuilding, CvCity* pCity);

@@ -18356,19 +18356,6 @@ static int maxBuildingClassInstances(BuildingClassTypes eBuildingClass)
 }
 // MOD - END - RI - Religion Rework
 
-// MOD - START - RI - TEMP Civic Value Log
-// Set while AI_doCivics runs, so only real civic decisions are logged (not tech, building or hover valuations)
-static bool g_bRICivicValueLog = false;
-struct RICivicValueLogScope
-{
-	RICivicValueLogScope() { g_bRICivicValueLog = true; }
-	~RICivicValueLogScope() { g_bRICivicValueLog = false; }
-};
-static bool isRICivicValueLogged(const CvCivicInfo& kCivic)
-{
-	return g_bRICivicValueLog && kCivic.getCivicOptionType() == GC.getInfoTypeForString("CIVICOPTION_RELIGION");
-}
-// MOD - END - RI - TEMP Civic Value Log
 
 int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bConstCache) const
 {
@@ -18397,7 +18384,6 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 
 	const CvCivicInfo& kCivic = GC.getCivicInfo(eCivic);
 	const CvTeamAI& kTeam = GET_TEAM(getTeam()); // K-Mod
-	const bool bCivLog = isRICivicValueLogged(kCivic); // MOD - RI - TEMP Civic Value Log
 
 	// MOD - START - RI - Chain-aware civic building happiness/health valuation
 	// Buildings in a replacement chain can't be active simultaneously, so a per-building civic
@@ -18611,7 +18597,6 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 			int iFaithCities = 0;
 			int iFaithlessCities = 0;
 			// MOD - END - RI - Religion Rework
-			int iCivLogNum = 0; // MOD - RI - TEMP Civic Value Log
 
 			// MOD - START - Advanced Yield and Commerce Effects
 			for (size_t i = 0; i < relevant_cities.size(); i++)
@@ -18631,7 +18616,6 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 				}
 				// MOD - END - RI - Religion Rework
 				int iNumExisting = relevant_cities[i]->calculateNumActiveBuilding(eLoopBuilding, false, false, true);
-				iCivLogNum += iNumExisting; // MOD - RI - TEMP Civic Value Log
 				if (iNumExisting > 0)
 				{
 					iExistingBuildingValue += iNumExisting * relevant_cities[i]->AI_buildingValue(eLoopBuilding, 0, 0, bConstCache, true, eCivic);
@@ -18659,7 +18643,6 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 				}
 			}
 			// MOD - END - Advanced Yield and Commerce Effects
-			int iExistRaw = iExistingBuildingValue, iPotRaw = iPotentialBuildingValue; // MOD - RI - TEMP Civic Value Log
 			// MOD - START - RI - Religion Rework
 			if (bSpreadable && !bLimitedBuilding && iFaithCities > 0 && iFaithlessCities > 0)
 			{
@@ -18789,14 +18772,6 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 					iTotalBuildingValue += iPotentialBuildingValue;
 				}
 			}
-			// MOD - START - RI - TEMP Civic Value Log
-			if (bCivLog)
-			{
-				gDLL->logMsg("CivicValue.log", CvString::format("  bld %S civic=%S %S n=%d relevant=%d existRaw=%d existFinal=%d potRaw=%d potFinal=%d missingCivics=%d limited=%d",
-					getCivilizationDescription(0), kCivic.getDescription(), kLoopBuilding.getDescription(), iCivLogNum, (int)relevant_cities.size(),
-					iExistRaw, iExistingBuildingValue, iPotRaw, iPotentialBuildingValue, iNumPrereqCivicsMissing, bLimitedBuilding ? 1 : 0).c_str());
-			}
-			// MOD - END - RI - TEMP Civic Value Log
 		}
 	}
 	
@@ -18804,13 +18779,6 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 	//return iTotalHappinessValue + (iTotalBuildingValue * iChange); // Note: iTotalHappinessValue already has iChange factored in
 
 
-	// MOD - START - RI - TEMP Civic Value Log
-	if (bCivLog)
-	{
-		gDLL->logMsg("CivicValue.log", CvString::format("  bldTotal %S civic=%S happy=%d health=%d buildings=%d bestNW=%d (buildings and NW halved in the return)",
-			getCivilizationDescription(0), kCivic.getDescription(), iTotalHappinessValue, iTotalHealthValue, iTotalBuildingValue, iBestNationalWonder).c_str());
-	}
-	// MOD - END - RI - TEMP Civic Value Log
 	// MOD - START - RI - Chain-aware civic building happiness/health valuation
 	//return iTotalHappinessValue + (iTotalBuildingValue / 2) + (iBestNationalWonder / 2);
 	return iTotalHappinessValue + iTotalHealthValue + (iTotalBuildingValue / 2) + (iBestNationalWonder / 2);
@@ -19101,14 +19069,6 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 	//iValue += -(getSingleCivicUpkeep(eCivic, true)*80)/100;
 	iValue -= getSingleCivicUpkeep(eCivic, true) * iMaintenanceFactor / 100; // K-Mod. (note. upkeep modifiers are included in getSingleCivicUpkeep.)
 
-	// MOD - START - RI - TEMP Civic Value Log
-	const bool bCivLog = isRICivicValueLogged(kCivic);
-	CvString szCivLog;
-	int iCivLogLast = 0;
-	int iCivLogImprRaw = 0;
-#define RI_CIVLOG_PART(szPart) if (bCivLog) { szCivLog += CvString::format(" %s=%d", szPart, iValue - iCivLogLast); iCivLogLast = iValue; }
-	RI_CIVLOG_PART("base");
-	// MOD - END - RI - TEMP Civic Value Log
 
 	CvCity* pCapital = getCapitalCity();
 	iValue += ((kCivic.getGreatPeopleRateModifier() * iCities) / 10);
@@ -19763,10 +19723,8 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 		iValue += kCivic.getCivicPercentAnger() * (iCities * iCities - iCities) / (5*kGame.getNumCities()); // the 5* on the end is because "percent" is really per mil.
 	}
 
-	RI_CIVLOG_PART("misc"); // MOD - RI - TEMP Civic Value Log
 	if (kCivic.getExtraHealth() != 0)
 		iValue += (iCities * 6 * iS * AI_getHealthWeight(iS*kCivic.getExtraHealth(), 1)) / 100;
-	RI_CIVLOG_PART("health"); // MOD - RI - TEMP Civic Value Log
 
 	if (kCivic.getExtraHappiness() != 0) // New K-Mod effect
 		iValue += (iCities * 12 * iS * AI_getHappinessWeight(iS*kCivic.getExtraHappiness(), 0)) / 100; // (zero extra citizens... as a kind of kludge to get the value closer to where I want it)
@@ -19912,7 +19870,6 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 		iValue += (iModifier > 0) ? iSaved : -iSaved;
 	}
 	// MOD - END - RI - Religion Rework
-	RI_CIVLOG_PART("other"); // MOD - RI - TEMP Civic Value Log
 	if (kCivic.isStateReligion())
 	{
 		if (iBestReligionCities > 0)
@@ -19995,7 +19952,6 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 		// TODO: Consider the effect of losing a holy city?
 	}
 	// MOD - END - Holy City Migration
-	RI_CIVLOG_PART("srBlock"); // MOD - RI - TEMP Civic Value Log
 
 	// MOD - START - RI - Civic Evaluation Fixes
 	// State-religion happiness and great-people modifiers, for every civic carrying them. They were evaluated inside the
@@ -20040,7 +19996,6 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 			iValue += 2 * kCivic.getStateReligionGreatPeopleRateModifier() * iTempValue / 100;
 		}
 	}
-	RI_CIVLOG_PART("srHappyGP"); // MOD - RI - TEMP Civic Value Log
 
 
 	// MOD - START - RI - Religion Rework
@@ -20071,7 +20026,6 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 		}
 	}
 	// MOD - END - RI - Religion Rework
-	RI_CIVLOG_PART("founding"); // MOD - RI - TEMP Civic Value Log
 	// A civic that allows no state religion, in a category where another civic does, switches off every building of our
 	// state religion (temples, monasteries, cathedrals, great temple, holy place) - unless a civic we keep in another
 	// category still allows one. Charged whether or not we run the civic, against the religion we hold or would adopt.
@@ -20105,7 +20059,6 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 		{
 			ReligionTypes eLostReligion = (getStateReligion() != NO_RELIGION) ? getStateReligion() : AI_bestReligion();
 			iValue -= AI_stateReligionBuildingValue(eLostReligion, bAsync);
-			RI_CIVLOG_PART("lostSR"); // MOD - RI - TEMP Civic Value Log
 
 			// A religious leader holding a holy city wants that faith as State religion: a civic ruling one out (Animism) passes it
 			// up. Per city and point of religion flavour, the less the more Secularization has taken from religion's Zeal. Not for
@@ -20117,7 +20070,6 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 		}
 	}
 	// MOD - END - RI - Civic Evaluation Fixes
-	RI_CIVLOG_PART("relFlavor"); // MOD - RI - TEMP Civic Value Log
 
 	// MOD - START - Advanced Yield and Commerce Effects
 	// Note: This code was moved here from above the commerce section and changes were made throughout
@@ -20236,10 +20188,6 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 					int iYieldChange = kCivic.getImprovementYieldChangeValue(iJ);
 					int iYieldMultiplier = AI_averageYieldMultiplier(eLoopYield) + kCivic.getYieldModifier(eLoopYield);
 					int iNumImprovements = getImprovementCount(eLoopImprovement);
-					int iCivLogBuilt = iNumImprovements; // MOD - RI - TEMP Civic Value Log
-					int iCivLogPotential = -1; // MOD - RI - TEMP Civic Value Log
-					int iCivLogWeight = -1; // MOD - RI - TEMP Civic Value Log
-					int iCivLogImprBefore = iCivLogImprRaw; // MOD - RI - TEMP Civic Value Log
 					if (canProduceImprovement(eLoopImprovement))
 					{
 						// Only value improvements that are the best in their class
@@ -20265,41 +20213,13 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 						}
 						iNumImprovements += std::min(iCities / 2, iPotentialPlots / 2);
 						// MOD - END - RI - Civic Evaluation Fixes
-						iCivLogPotential = iPotentialPlots; // MOD - RI - TEMP Civic Value Log
-						iCivLogWeight = iWeight; // MOD - RI - TEMP Civic Value Log
 
 						iTempValue += (iYieldMultiplier * iWeight * iYieldChange * iNumImprovements) / 10000;
-						iCivLogImprRaw += (iYieldMultiplier * iWeight * iYieldChange * iNumImprovements) / 10000; // MOD - RI - TEMP Civic Value Log
 					}
 					else
 					{
 						iTempValue += (iYieldMultiplier * iYieldChange * iNumImprovements) / 100;
-						iCivLogImprRaw += (iYieldMultiplier * iYieldChange * iNumImprovements) / 100; // MOD - RI - TEMP Civic Value Log
 					}
-					// MOD - START - RI - TEMP Civic Value Log
-					// built = owned plots with it (getImprovementCount); worked = of those, worked by a citizen;
-					// potential = city plots that could take it (counting stops at iCities); counted = built + min(cities/2, potential/2)
-					if (bCivLog)
-					{
-						int iWorked = 0;
-						int iOwned = 0;
-						for (int iPlotIndex = 0; iPlotIndex < GC.getMapINLINE().numPlotsINLINE(); iPlotIndex++)
-						{
-							const CvPlot* pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iPlotIndex);
-							if (pLoopPlot->getOwnerINLINE() == getID() && pLoopPlot->getImprovementType() == eLoopImprovement)
-							{
-								iOwned++;
-								if (pLoopPlot->isBeingWorked())
-								{
-									iWorked++;
-								}
-							}
-						}
-						gDLL->logMsg("CivicValue.log", CvString::format("  impr %S civic=%S %S yield=%d change=%d built=%d owned=%d worked=%d potential=%d counted=%d mult=%d weight=%d raw=%d",
-							getCivilizationDescription(0), kCivic.getDescription(), GC.getImprovementInfo(eLoopImprovement).getDescription(), (int)eLoopYield, iYieldChange,
-							iCivLogBuilt, iOwned, iWorked, iCivLogPotential, iNumImprovements, iYieldMultiplier, iCivLogWeight, iCivLogImprRaw - iCivLogImprBefore).c_str());
-					}
-					// MOD - END - RI - TEMP Civic Value Log
 				}
 			}
 		}
@@ -20439,10 +20359,8 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 	// MOD - START - RI - Async Civic Value
 	// (was a hard-coded bool bAsync = false; the caller's flag is now passed in, so UI calls don't update caches)
 	// MOD - END - RI - Async Civic Value
-	RI_CIVLOG_PART("yields"); // MOD - RI - TEMP Civic Value Log
 	int iBuildingValue = AI_civicBuildingValue(eCivic, iS, bAsync);
 	iValue += iBuildingValue;
-	RI_CIVLOG_PART("civicBld"); // MOD - RI - TEMP Civic Value Log
 	// MOD - END - Advanced Building Prerequisites (Civic)
 
 	// MOD - START - Relation Caching
@@ -20574,7 +20492,6 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 	}
 	// K-Mod end
 
-	RI_CIVLOG_PART("hurrySpec"); // MOD - RI - TEMP Civic Value Log
 	if (GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteCivic() == eCivic)
 	{
 		if (!kCivic.isStateReligion() || iBestReligionCities > 0)
@@ -20599,7 +20516,6 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 	}
 /*** GRAVE'S FLAVORED CIVICS, 4 October 2007 by Grave END ***/
 	// MOD - END - Flavored Civics
-	RI_CIVLOG_PART("favFlavor"); // MOD - RI - TEMP Civic Value Log
 	
 // If a civic is affected by aspects, and an aspect is already set, its value should be baked into that civic's value
 	
@@ -20806,13 +20722,11 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 	// A civ holding a holy city passes up that faith under a civic ruling out a State religion (Animism) - the less, the more
 	// Secularization has taken from religion's Zeal. Not for civics whose own Flavors already price religion (Free Religion,
 	// Political Religion).
-	RI_CIVLOG_PART("preCut"); // MOD - RI - TEMP Civic Value Log
 	if (bRulesOutStateReligion && kCivic.getFlavorValue(FLAVOR_RELIGION) == 0 && countHolyCities() > 0 && iValue > 0)
 	{
 		int iCut = (100 - GC.getCachedINT(GD_RELIGION_AI_HOLY_CITY_NO_STATE_RELIGION_PERCENT)) * kGame.getSecularizationZealPercent() / 100;
 		iValue = iValue * (100 - iCut) / 100;
 	}
-	RI_CIVLOG_PART("hcCut"); // MOD - RI - TEMP Civic Value Log
 	// MOD - END - RI - Civic Evaluation Fixes
 
 	// MOD - END - RI - Religion Rework
@@ -20833,21 +20747,6 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
 	// MOD - END - RI - Religion Rework
 	// MOD - END - RI - Civic Evaluation Fixes
 
-	// MOD - START - RI - TEMP Civic Value Log
-	RI_CIVLOG_PART("rest");
-	if (bCivLog)
-	{
-		CvString szLine = CvString::format("T%d %S civic=%S iS=%d cities=%d pop=%d holyCities=%d secZeal=%d relFlavor=%d state=%S best=%S bestCities=%d imprRaw=%d TOTAL=%d |",
-			GC.getGameINLINE().getGameTurn(), getCivilizationDescription(0), kCivic.getDescription(), iS, iCities, getTotalPopulation(),
-			countHolyCities(), kGame.getSecularizationZealPercent(), AI_getFlavorValue(FLAVOR_RELIGION),
-			getStateReligion() == NO_RELIGION ? L"none" : GC.getReligionInfo(getStateReligion()).getDescription(),
-			eBestReligion == NO_RELIGION ? L"none" : GC.getReligionInfo(eBestReligion).getDescription(),
-			iBestReligionCities, iCivLogImprRaw, iValue);
-		szLine += szCivLog;
-		gDLL->logMsg("CivicValue.log", szLine.c_str());
-	}
-#undef RI_CIVLOG_PART
-	// MOD - END - RI - TEMP Civic Value Log
 
 	return iValue;
 }
@@ -22853,7 +22752,6 @@ void CvPlayerAI::AI_doCivics()
 	}
 
 	// FAssertMsg(AI_getCivicTimer() == 0, "AI Civic timer is expected to be 0"); // Disabled by K-Mod
-	RICivicValueLogScope kCivicLogScope; // MOD - RI - TEMP Civic Value Log
 
 	std::vector<CivicTypes> aeBestCivic(GC.getNumCivicOptionInfos());
 	std::vector<int> aiCurrentValue(GC.getNumCivicOptionInfos());
@@ -22889,15 +22787,6 @@ void CvPlayerAI::AI_doCivics()
 			// using ~30 percent as a rough estimate of revolution cost, and low threshold regardless of anarchy just for a bit of inertia.
 			// reduced threshold if we are already going to have a revolution.
 			int iThreshold = (iTestAnarchy > iAnarchyLength ? (!bFirstPass | bWantSwitch ? 20 : 30) : 5);
-			// MOD - START - RI - TEMP Civic Value Log
-			if (isRICivicValueLogged(GC.getCivicInfo(eNewCivic)))
-			{
-				gDLL->logMsg("CivicValue.log", CvString::format("T%d %S DECIDE current=%S %d best=%S %d threshold=%d -> %s",
-					GC.getGameINLINE().getGameTurn(), getCivilizationDescription(0), GC.getCivicInfo(eOtherCivic).getDescription(), aiCurrentValue[iI],
-					GC.getCivicInfo(eNewCivic).getDescription(), iBestValue, iThreshold,
-					(100*iBestValue > (100+iThreshold)*aiCurrentValue[iI]) ? "SWITCH" : "stay").c_str());
-			}
-			// MOD - END - RI - TEMP Civic Value Log
 
 			if (100*iBestValue > (100+iThreshold)*aiCurrentValue[iI])
 			{

@@ -21,6 +21,7 @@ class CvPediaUnit(CvPediaPage.CvPediaPage):
 
 		self.eUnit = -1
 		self.eCivilization = -1
+		self.eMode = CivilopediaModeTypes.CIVILOPEDIA_MODE_ALL	# MOD - RI - Pedia Unit Civilization Context
 
 		self.REQUIRES_PANEL_ID = self.szWidget + "RequiresPanel"
 		self.UPGRADES_TO_PANEL_ID = self.szWidget + "UpgradesToPanel"
@@ -53,15 +54,48 @@ class CvPediaUnit(CvPediaPage.CvPediaPage):
 		self.eCivilization = eCivilization
 
 		# MOD - START - RI - Pedia model selection
-		# The art style decides which era tags resolve, so the selection and the
-		# displayed model both have to be rebuilt.
+		# The art style decides which era tags resolve, so the selection has to be rebuilt.
 		self.resetModelSelection()
-
-		if (not self.isEmpty() and self.getScreen().isActive()):
-			screen = self.getScreen()
-			self.syncModelSelect(screen)
-			self.syncAnimation(screen)
 		# MOD - END - RI - Pedia model selection
+
+		# The ability lists and upgrades depend on the civilization too, so redraw the whole page.
+		self.redraw()	# MOD - RI - Pedia Unit Civilization Context
+
+	# MOD - START - RI - Pedia Unit Civilization Context
+	def setMode(self, eMode):
+		if (gc.getGame().getActivePlayer() == -1 and eMode == CivilopediaModeTypes.CIVILOPEDIA_MODE_ACTIVE_PLAYER):
+			eMode = CivilopediaModeTypes.CIVILOPEDIA_MODE_ALL
+
+		if (self.eMode == eMode):
+			return
+
+		self.eMode = eMode
+		self.redraw()
+
+	def updatePlayerContext(self):
+		if (gc.getGame().getActivePlayer() != -1):
+			self.setMode(CivilopediaModeTypes.CIVILOPEDIA_MODE_ACTIVE_PLAYER)
+		else:
+			self.setMode(CivilopediaModeTypes.CIVILOPEDIA_MODE_ALL)
+
+	def redraw(self):
+		if (not self.isEmpty()):
+			self.clear()
+			self.calculateLayout()
+			if (self.getScreen().isActive()):
+				self.draw()
+
+	def getEffectiveCivilization(self):
+		"Civilization whose units and buildings the ability lists show; -1 lists the class defaults"
+		if (self.eMode == CivilopediaModeTypes.CIVILOPEDIA_MODE_CIVILIZATION):
+			# The view's dropdown starts on civilization 0 without notifying the pages
+			return max(0, self.eCivilization)
+		elif (self.eMode == CivilopediaModeTypes.CIVILOPEDIA_MODE_ACTIVE_PLAYER):
+			ePlayer = gc.getGame().getActivePlayer()
+			if (ePlayer != -1):
+				return gc.getPlayer(ePlayer).getCivilizationType()
+		return -1
+	# MOD - END - RI - Pedia Unit Civilization Context
 
 	def getInfo(self):
 		return gc.getUnitInfo(self.eUnit)
@@ -281,7 +315,7 @@ class CvPediaUnit(CvPediaPage.CvPediaPage):
 		self.drawAnimation(screen)
 		self.drawRequires(screen, info, ePlayer)
 		self.drawUpgradesTo(screen, info, ePlayer)
-		self.drawSpecial(screen, CyGameTextMgr().getUnitHelp(self.eUnit, True, False, False, None)[1:])
+		self.drawSpecial(screen, CyGameTextMgr().getUnitHelpCiv(self.eUnit, True, False, False, None, self.getEffectiveCivilization())[1:])	# MOD - RI - Pedia Unit Civilization Context
 		self.drawCivilopedia(screen, info, "TXT_KEY_CIVILOPEDIA_HISTORY")
 		self.drawPromotions(screen)
 	

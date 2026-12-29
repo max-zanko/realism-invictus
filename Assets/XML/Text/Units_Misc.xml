@@ -8,18 +8,18 @@
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
 		<Tag>TXT_KEY_SPECIALUNIT_INFANTRY</Tag>
-		<English>All modern infantry units</English>
+		<English>Infantry</English>
 		<German>
-			<Text>Infanterist</Text>
+			<Text>Infanterie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SPECIALUNIT_TANK</Tag>
-		<English>Tanks, Artillery</English>
+		<English>Heavy Cargo</English>
 		<German>
-			<Text>Panzer</Text>
+			<Text>Schwerlast</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -959,13 +959,38 @@
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_SPECIALUNIT_PEOPLE</Tag>
-		<English>Explorers and their upgrades, Missionaries, Spies, Great People</English>
+		<English>Passengers</English>
 		<German>
-			<Text>Kundschafter und ihre Verbesserungen, Missionare, Spione, gro&#223;e Pers&#246;nlichkeiten</Text>
+			<Text>Passagiere</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CARGO_TYPE</Tag>
+		<English>[ICON_BULLET]Cargo type: %s1_Name</English>
+		<German>[ICON_BULLET]Frachttyp: %s1_Name</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CARGO_LIST</Tag>
+		<English>[ICON_BULLET]Can carry: %s1_List</English>
+		<German>[ICON_BULLET]Kann bef&#246;rdern: %s1_List</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GROUP_MISSIONARIES</Tag>
+		<English>Missionaries</English>
+		<German>Missionare</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GROUP_REPRESENTATIVES</Tag>
+		<English>Representatives</English>
+		<German>Prediger</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GROUP_INQUISITORS</Tag>
+		<English>Inquisitors</English>
+		<German>Inquisitoren</German>
+	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ATTACK_MOD_VS_COMBAT</Tag>
 		<!-- %s2_Type = TXT_KEY_UNITCOMBAT_ -->

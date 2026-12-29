@@ -5,6 +5,7 @@ import CvUtil
 import ScreenInput
 import CvScreenEnums
 import PyHelpers	
+import DynamicCityNaming
 from math import sqrt	
 
 # globals
@@ -254,8 +255,13 @@ class BarbCiv:
 		pTeam = gc.getTeam(iTeam)
 
 		for giftCity in cityList:
+			pGiftCity = giftCity.GetCy()
+			sOldName = pGiftCity.getName()
 			name = pPlayer.getNewCityName()
-			giftCity.GetCy().setName(name,true)
+			pGiftCity.setName(name,true)
+			# RI - Barbarian City Renaming: free the old place, for randomly spawned barbarian cities only
+			if pGiftCity.getOriginalOwner() == iBarbPlayer and pGiftCity.getGameTurnFounded() > 0 and pGiftCity.getName() != sOldName:
+				DynamicCityNaming.releaseCityNameGroup(pGiftCity, sOldName)
 			pCityPlot = giftCity.GetCy().plot()
 			pPlayer.acquireCity( giftCity.GetCy(), False, True )
 			pCity1 = pCityPlot.getPlotCity()

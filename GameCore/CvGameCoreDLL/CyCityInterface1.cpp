@@ -329,6 +329,7 @@ void CyCityPythonInterface1(python::class_<CyCity>& x)
 		.def("getOriginalOwner", &CyCity::getOriginalOwner, "int /*PlayerTypes*/ ()")
 		// MOD - START - RI - Barbarian City Renaming
 		.def("isRenameableBarbarianCity", &CyCity::isRenameableBarbarianCity, "bool () - spawned barbarian city just taken from the barbarians, awaiting its naming choice")
+		.def("eraseFormerOwnerNames", &CyCity::eraseFormerOwnerNames, "void () - clears other civs' preserved names for this city's plot")
 		// MOD - END - RI - Barbarian City Renaming
 		.def("getCultureLevel", &CyCity::getCultureLevel, "int /*CultureLevelTypes*/ ()")
 		.def("getCultureThreshold", &CyCity::getCultureThreshold)

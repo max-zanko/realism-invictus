@@ -11244,8 +11244,16 @@ void CvGameTextMgr::setDiscoverPathHelp(CvWStringBuffer& szBuffer, UnitTypes eUn
 }
 // MOD - END - RI - advc.004a - Discover path help
 
+// MOD - START - RI - Pedia Unit Civilization Context
 void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool bCivilopediaText)
 {
+	setBasicUnitHelpCiv(szBuffer, eUnit, bCivilopediaText, GC.getGameINLINE().getActiveCivilizationType());
+}
+
+// eCivilization picks whose units and buildings are listed; NO_CIVILIZATION lists the class defaults
+void CvGameTextMgr::setBasicUnitHelpCiv(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool bCivilopediaText, CivilizationTypes eCivilization)
+{
+	// MOD - END - RI - Pedia Unit Civilization Context
 	PROFILE_FUNC();
 
 	CvWString szTempBuffer;
@@ -11256,10 +11264,6 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 	{
 		return;
 	}
-
-	// MOD - START - Relation Caching
-	PlayerTypes ePlayer = GC.getGameINLINE().getActivePlayer(); // TODO: Receive this as an argument to the function?
-	// MOD - END - Relation Caching
 
 	const CvUnitInfo& kUnit = GC.getUnitInfo(eUnit);
 	const CvUnitClassInfo& kUnitClass = GC.getUnitClassInfo((UnitClassTypes)kUnit.getUnitClassType());
@@ -11472,9 +11476,9 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 		BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes)kUnit.getRelatedBuildingClasses(iRel);
 		BuildingTypes eLoopBuilding;
 
-		if (ePlayer != NO_PLAYER)
+		if (eCivilization != NO_CIVILIZATION) // RI - Pedia Unit Civilization Context
 		{
-			eLoopBuilding = ((BuildingTypes)(GC.getCivilizationInfo(GET_PLAYER(ePlayer).getCivilizationType()).getCivilizationBuildings(eLoopBuildingClass)));
+			eLoopBuilding = ((BuildingTypes)(GC.getCivilizationInfo(eCivilization).getCivilizationBuildings(eLoopBuildingClass)));
 		}
 		else
 		{
@@ -11589,8 +11593,127 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 		if (kUnit.getSpecialCargo() != NO_SPECIALUNIT)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_UNIT_CARRIES", GC.getSpecialUnitInfo((SpecialUnitTypes) kUnit.getSpecialCargo()).getTextKeyWide()));
+
+			// MOD - START - RI - Cargo type display
+			// Full list of eligible units: eCivilization's own, or the class defaults without one
+			if (bCivilopediaText)
+			{
+				szTempBuffer.clear();
+				bFirst = true;
+				bool bMissionaries = false;
+				bool bRepresentatives = false;
+				bool bInquisitors = false;
+				bool bGreatPeople = false;
+				for (int iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
+				{
+					UnitTypes eLoopUnit;
+					if (eCivilization != NO_CIVILIZATION)
+					{
+						eLoopUnit = (UnitTypes)GC.getCivilizationInfo(eCivilization).getCivilizationUnits(iI);
+					}
+					else
+					{
+						eLoopUnit = (UnitTypes)GC.getUnitClassInfo((UnitClassTypes)iI).getDefaultUnitIndex();
+					}
+
+					if (eLoopUnit == NO_UNIT)
+					{
+						continue;
+					}
+
+					const CvUnitInfo& kLoopUnit = GC.getUnitInfo(eLoopUnit);
+					if (kLoopUnit.getSpecialUnitType() != kUnit.getSpecialCargo())
+					{
+						continue;
+					}
+					if (kUnit.getDomainCargo() != NO_DOMAIN && kLoopUnit.getDomainType() != kUnit.getDomainCargo())
+					{
+						continue;
+					}
+
+					// Condense per-religion units and great people into one entry each
+					bool* pbGroupListed = NULL;
+					const char* szGroupKey = NULL;
+					bool bSpreadsReligion = false;
+					for (int iJ = 0; iJ < GC.getNumReligionInfos(); iJ++)
+					{
+						if (kLoopUnit.getReligionSpreads(iJ) > 0)
+						{
+							bSpreadsReligion = true;
+							break;
+						}
+					}
+
+					if (bSpreadsReligion)
+					{
+						if (kLoopUnit.getPrereqReligion() != NO_RELIGION)
+						{
+							pbGroupListed = &bMissionaries;
+							szGroupKey = "TXT_KEY_UNIT_GROUP_MISSIONARIES";
+						}
+						else
+						{
+							pbGroupListed = &bRepresentatives;
+							szGroupKey = "TXT_KEY_UNIT_GROUP_REPRESENTATIVES";
+						}
+					}
+					else if (kLoopUnit.isRemoveNonStateReligion() && kLoopUnit.getPrereqReligion() != NO_RELIGION)
+					{
+						pbGroupListed = &bInquisitors;
+						szGroupKey = "TXT_KEY_UNIT_GROUP_INQUISITORS";
+					}
+					else
+					{
+						for (int iJ = 0; iJ < GC.getNumSpecialistInfos(); iJ++)
+						{
+							if (kLoopUnit.getGreatPeoples(iJ))
+							{
+								pbGroupListed = &bGreatPeople;
+								szGroupKey = "TXT_KEY_CONCEPT_GREAT_PEOPLE";
+								break;
+							}
+						}
+					}
+
+					if (pbGroupListed != NULL && *pbGroupListed)
+					{
+						continue;
+					}
+
+					if (!bFirst)
+					{
+						szTempBuffer += L", ";
+					}
+					bFirst = false;
+
+					if (pbGroupListed != NULL)
+					{
+						*pbGroupListed = true;
+						szTempBuffer += gDLL->getText(szGroupKey);
+					}
+					else
+					{
+						szTempBuffer += CvWString::format(L"<link=literal>%s</link>", kLoopUnit.getDescription());
+					}
+				}
+
+				if (!bFirst)
+				{
+					szBuffer.append(NEWLINE);
+					szBuffer.append(gDLL->getText("TXT_KEY_UNIT_CARGO_LIST", szTempBuffer.GetCString()));
+				}
+			}
+			// MOD - END - RI - Cargo type display
 		}
 	}
+
+	// MOD - START - RI - Cargo type display
+	if (kUnit.getSpecialUnitType() != NO_SPECIALUNIT)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_CARGO_TYPE", GC.getSpecialUnitInfo((SpecialUnitTypes) kUnit.getSpecialUnitType()).getTextKeyWide()));
+	}
+	// MOD - END - RI - Cargo type display
 
 	szTempBuffer.Format(L"%s%s ", NEWLINE, gDLL->getText("TXT_KEY_UNIT_CANNOT_ENTER").GetCString());
 
@@ -12333,8 +12456,16 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 }
 
 
+// MOD - START - RI - Pedia Unit Civilization Context
 void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool bCivilopediaText, bool bStrategyText, bool bTechChooserText, CvCity* pCity)
 {
+	setUnitHelpCiv(szBuffer, eUnit, bCivilopediaText, bStrategyText, bTechChooserText, pCity, GC.getGameINLINE().getActiveCivilizationType());
+}
+
+// eContextCiv only picks whose units and buildings the ability lists show; NO_CIVILIZATION lists the class defaults
+void CvGameTextMgr::setUnitHelpCiv(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool bCivilopediaText, bool bStrategyText, bool bTechChooserText, CvCity* pCity, CivilizationTypes eContextCiv)
+{
+	// MOD - END - RI - Pedia Unit Civilization Context
 	PROFILE_FUNC();
 
 	CvWString szTempBuffer;
@@ -12565,7 +12696,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool
 	}
 	// MOD - END - Optional Unit Cost Scaling
 
-	setBasicUnitHelp(szBuffer, eUnit, bCivilopediaText);
+	setBasicUnitHelpCiv(szBuffer, eUnit, bCivilopediaText, eContextCiv); // RI - Pedia Unit Civilization Context
 
 	if ((pCity == NULL) || !(pCity->canTrain(eUnit)))
 	{

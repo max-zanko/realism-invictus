@@ -105,6 +105,15 @@ std::wstring CyGameTextMgr::getUnitHelp(int iUnit, bool bCivilopediaText, bool b
 	return szBuffer.getCString();
 }
 
+// MOD - START - RI - Pedia Unit Civilization Context
+std::wstring CyGameTextMgr::getUnitHelpCiv(int iUnit, bool bCivilopediaText, bool bStrategyText, bool bTechChooserText, CyCity* pCity, int iCivilization)
+{
+	CvWStringBuffer szBuffer;
+	GAMETEXT.setUnitHelpCiv(szBuffer, (UnitTypes)iUnit, bCivilopediaText, bStrategyText, bTechChooserText, ((pCity != NULL) ? pCity->getCity() : NULL), (CivilizationTypes)iCivilization);
+	return szBuffer.getCString();
+}
+// MOD - END - RI - Pedia Unit Civilization Context
+
 std::wstring CyGameTextMgr::getSpecificUnitHelp(CyUnit* pUnit, bool bOneLine, bool bShort)
 {
 	CvWStringBuffer szBuffer;

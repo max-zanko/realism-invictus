@@ -3233,6 +3233,15 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 		}
 	}
 
+	// MOD - START - RI - Acquired City Name
+	// CvCity::init draws a new name, using up its whole variety group, unless we already have one for this plot.
+	// If we own another city of this name, let it draw: the old name would be refused and leave the city nameless.
+	if (getPlotCityName(pCityPlot).empty() && isCityNameValid(szName, false))
+	{
+		setPlotCityName(pCityPlot, szName);
+	}
+	// MOD - END - RI - Acquired City Name
+
 	// MOD - START - Captured City Highest Culture Art (DPII 2008-07-28)
 	/*
 	pNewCity = initCity(pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), !bConquest, false);
@@ -22712,6 +22721,17 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	{
 		pStream->Read((int*)&m_paeCivics[iI]);
 	}
+	// MOD - START - RI - Holy City Commerce Load
+	// Not in the save: rebuilt from the civics, its only source
+	m_iStateReligionHolyCityCommerceModifier = 0;
+	for (iI=0;iI<GC.getNumCivicOptionInfos();iI++)
+	{
+		if (m_paeCivics[iI] != NO_CIVIC)
+		{
+			m_iStateReligionHolyCityCommerceModifier += GC.getCivicInfo(m_paeCivics[iI]).getStateReligionHolyCityCommerceModifier();
+		}
+	}
+	// MOD - END - RI - Holy City Commerce Load
 
 	for (iI=0;iI<GC.getNumSpecialistInfos();iI++)
 	{
