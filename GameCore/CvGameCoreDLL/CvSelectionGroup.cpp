@@ -714,6 +714,13 @@ CvPlot* CvSelectionGroup::lastMissionPlot()
 
 // MOD - START - Advanced Automations
 //bool CvSelectionGroup::canStartMission(int iMission, int iData1, int iData2, CvPlot* pPlot, bool bTestVisible, bool bUseCache)
+#ifdef OPENCIV4
+// OpenCiv4 calls the SDK signature when checking which actions the engine can show.
+bool CvSelectionGroup::canStartMission(int iMission, int iData1, int iData2, CvPlot* pPlot, bool bTestVisible, bool bUseCache)
+{
+	return canStartMission(iMission, iData1, iData2, 0, pPlot, bTestVisible, bUseCache);
+}
+#endif
 bool CvSelectionGroup::canStartMission(int iMission, int iData1, int iData2, int iFlags, CvPlot* pPlot, bool bTestVisible, bool bUseCache)
 {
 	if (bUseCache)

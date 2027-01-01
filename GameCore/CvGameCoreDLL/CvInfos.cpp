@@ -6457,7 +6457,7 @@ const TCHAR* CvUnitInfo::getEarlyArtDefineTag(int i, UnitArtStyleTypes eStyle) c
 		}
 	}
 
-	return (m_paszEarlyArtDefineTags) ? m_paszEarlyArtDefineTags[i] : NULL;
+	return (m_paszEarlyArtDefineTags) ? m_paszEarlyArtDefineTags[i].c_str() : NULL; // openciv4: not a pointer into a temporary CvString
 }
 
 void CvUnitInfo::setEarlyArtDefineTag(int i, const TCHAR* szVal)
@@ -6486,7 +6486,7 @@ const TCHAR* CvUnitInfo::getClassicalArtDefineTag(int i, UnitArtStyleTypes eStyl
 
 	}
 
-	return (m_paszClassicalArtDefineTags) ? m_paszClassicalArtDefineTags[i] : NULL;
+	return (m_paszClassicalArtDefineTags) ? m_paszClassicalArtDefineTags[i].c_str() : NULL;
 }
 
 void CvUnitInfo::setClassicalArtDefineTag(int i, const TCHAR* szVal)
@@ -6515,7 +6515,7 @@ const TCHAR* CvUnitInfo::getMiddleArtDefineTag(int i, UnitArtStyleTypes eStyle) 
 
 	}
 
-	return (m_paszMiddleArtDefineTags) ? m_paszMiddleArtDefineTags[i] : NULL;
+	return (m_paszMiddleArtDefineTags) ? m_paszMiddleArtDefineTags[i].c_str() : NULL; // openciv4: not a pointer into a temporary CvString
 }
 
 void CvUnitInfo::setMiddleArtDefineTag(int i, const TCHAR* szVal)
@@ -6544,7 +6544,7 @@ const TCHAR* CvUnitInfo::getRennArtDefineTag(int i, UnitArtStyleTypes eStyle) co
 
 	}
 
-	return (m_paszRennArtDefineTags) ? m_paszRennArtDefineTags[i] : NULL;
+	return (m_paszRennArtDefineTags) ? m_paszRennArtDefineTags[i].c_str() : NULL;
 }
 
 void CvUnitInfo::setRennArtDefineTag(int i, const TCHAR* szVal)
@@ -6573,7 +6573,7 @@ const TCHAR* CvUnitInfo::getIndustrialArtDefineTag(int i, UnitArtStyleTypes eSty
 
 	}
 
-	return (m_paszIndustrialArtDefineTags) ? m_paszIndustrialArtDefineTags[i] : NULL;
+	return (m_paszIndustrialArtDefineTags) ? m_paszIndustrialArtDefineTags[i].c_str() : NULL;
 }
 
 void CvUnitInfo::setIndustrialArtDefineTag(int i, const TCHAR* szVal)
@@ -6602,7 +6602,7 @@ const TCHAR* CvUnitInfo::getLateArtDefineTag(int i, UnitArtStyleTypes eStyle) co
 
 	}
 
-	return (m_paszLateArtDefineTags) ? m_paszLateArtDefineTags[i] : NULL;
+	return (m_paszLateArtDefineTags) ? m_paszLateArtDefineTags[i].c_str() : NULL; // openciv4: not a pointer into a temporary CvString
 }
 
 void CvUnitInfo::setLateArtDefineTag(int i, const TCHAR* szVal)
@@ -6631,7 +6631,7 @@ const TCHAR* CvUnitInfo::getFutureArtDefineTag(int i, UnitArtStyleTypes eStyle) 
 
 	}
 
-	return (m_paszFutureArtDefineTags) ? m_paszFutureArtDefineTags[i] : NULL;
+	return (m_paszFutureArtDefineTags) ? m_paszFutureArtDefineTags[i].c_str() : NULL;
 }
 
 void CvUnitInfo::setFutureArtDefineTag(int i, const TCHAR* szVal)
@@ -6645,7 +6645,7 @@ const TCHAR* CvUnitInfo::getUnitNames(int i) const
 {
 	FAssertMsg(i < getNumUnitNames(), "Index out of bounds");
 	FAssertMsg(i > -1, "Index out of bounds");
-	return (m_paszUnitNames) ? m_paszUnitNames[i] : NULL;
+	return (m_paszUnitNames) ? m_paszUnitNames[i].c_str() : NULL; // openciv4: not a pointer into a temporary CvString
 }
 
 const TCHAR* CvUnitInfo::getFormationType() const
@@ -10801,7 +10801,7 @@ bool CvUnitClassInfo::readPass3()
 		m_iDefaultUnitIndex = NO_UNIT;
 
 		TCHAR	szMessage[1024];
-		snprintf( szMessage, 1024, "%s was specified as the default unit for %s, but the unit is not a member of that unit class.\n\nCurrent XML file is: %s", m_aszExtraXMLforPass3[0], getType(), GC.getCurrentXMLFile());
+		snprintf( szMessage, 1024, "%s was specified as the default unit for %s, but the unit is not a member of that unit class.\n\nCurrent XML file is: %s", m_aszExtraXMLforPass3[0].GetCString(), getType(), GC.getCurrentXMLFile().GetCString());
 		gDLL->MessageBox(szMessage, "XML Load Error");
 	}
 	m_aszExtraXMLforPass3.clear();
@@ -16384,7 +16384,7 @@ bool CvBuildingClassInfo::readPass3()
 		m_iDefaultBuildingIndex = NO_BUILDING;
 
 		TCHAR	szMessage[1024];
-		snprintf( szMessage, 1024, "%s was specified as the default building for %s, but the building is not a member of that building class.\n\nCurrent XML file is: %s", m_aszExtraXMLforPass3[0], getType(), GC.getCurrentXMLFile());
+		snprintf( szMessage, 1024, "%s was specified as the default building for %s, but the building is not a member of that building class.\n\nCurrent XML file is: %s", m_aszExtraXMLforPass3[0].GetCString(), getType(), GC.getCurrentXMLFile().GetCString());
 		gDLL->MessageBox(szMessage, "XML Load Error");
 	}
 	m_aszExtraXMLforPass3.clear();

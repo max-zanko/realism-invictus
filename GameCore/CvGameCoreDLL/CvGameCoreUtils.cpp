@@ -3959,7 +3959,7 @@ void getActivityTypeString(CvWString& szString, ActivityTypes eActivityType)
 	case ACTIVITY_INTERCEPT: szString = L"ACTIVITY_INTERCEPT"; break;
 	case ACTIVITY_MISSION: szString = L"ACTIVITY_MISSION"; break;
 // K-Mod. There were some missing activity strings...
-#define case_string(x) case x: szString = L#x; break;
+#define case_string(x) case x: szString = L ## #x; break;
 	case_string(ACTIVITY_PATROL)
 	case_string(ACTIVITY_PLUNDER)
 #undef case_string
@@ -4066,7 +4066,7 @@ void getMissionAIString(CvWString& szString, MissionAITypes eMissionAI)
 	case MISSIONAI_REMOVE_RELIGION: szString = L"MISSIONAI_REMOVE_RELIGION"; break;
 	// MOD - END - Inquisition
 // K-Mod
-#define mission_string(x) case x: szString = L#x; break;
+#define mission_string(x) case x: szString = L ## #x; break;
 	mission_string(MISSIONAI_GUARD_COAST)
 	mission_string(MISSIONAI_REINFORCE)
 	mission_string(MISSIONAI_SPREAD_CORPORATION)

@@ -44,6 +44,9 @@ public:
 
 	// MOD - START - Advanced Automations
 	//DllExport bool canStartMission(int iMission, int iData1, int iData2, CvPlot* pPlot = NULL, bool bTestVisible = false, bool bUseCache = false);		// Exposed to Python
+#ifdef OPENCIV4
+	DllExport bool canStartMission(int iMission, int iData1, int iData2, CvPlot* pPlot, bool bTestVisible, bool bUseCache);
+#endif
 	bool canStartMission(int iMission, int iData1, int iData2, int iFlags, CvPlot* pPlot = NULL, bool bTestVisible = false, bool bUseCache = false);		// Exposed to Python
 	// MOD - END - Advanced Automations
 	void startMission();

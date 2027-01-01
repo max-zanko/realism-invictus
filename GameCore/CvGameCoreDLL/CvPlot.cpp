@@ -1364,7 +1364,10 @@ void CvPlot::nukeExplosion(int iRange, CvUnit* pNukeUnit, bool bBomb)
 					}
 				}
 
-				int iNukedPopulation = ((pLoopCity->getPopulation() * (GC.getCachedINT(GD_NUKE_POPULATION_DEATH_BASE) + GC.getGameINLINE().getSorenRandNum(GC.getCachedINT(GD_NUKE_POPULATION_DEATH_RAND_1), "Population Nuked 1") + GC.getGameINLINE().getSorenRandNum(GC.getCachedINT(GD_NUKE_POPULATION_DEATH_RAND_2), "Population Nuked 2"))) / 100);
+				// openciv4: the order the Win32 build draws in (C++ leaves it to the compiler)
+				const int iNuked2 = GC.getGameINLINE().getSorenRandNum(GC.getCachedINT(GD_NUKE_POPULATION_DEATH_RAND_2), "Population Nuked 2");
+				const int iNuked1 = GC.getGameINLINE().getSorenRandNum(GC.getCachedINT(GD_NUKE_POPULATION_DEATH_RAND_1), "Population Nuked 1");
+				int iNukedPopulation = (pLoopCity->getPopulation() * (GC.getCachedINT(GD_NUKE_POPULATION_DEATH_BASE) + iNuked1 + iNuked2)) / 100;
 
 				iNukedPopulation *= std::max(0, (pLoopCity->getNukeModifier() + 100));
 				iNukedPopulation /= 100;
@@ -2251,7 +2254,8 @@ int CvPlot::seeFromLevel(TeamTypes eTeam) const
 
 	FAssertMsg(getTerrainType() != NO_TERRAIN, "TerrainType is not assigned a valid value");
 
-	iLevel = GC.getTerrainInfo(getTerrainType()).getSeeFromLevel();
+	// openciv4: map generation updates sight before plots have terrain
+	iLevel = (getTerrainType() == NO_TERRAIN) ? 0 : GC.getTerrainInfo(getTerrainType()).getSeeFromLevel();
 
 	if (isPeak())
 	{
@@ -2283,7 +2287,8 @@ int CvPlot::seeThroughLevel() const
 
 	FAssertMsg(getTerrainType() != NO_TERRAIN, "TerrainType is not assigned a valid value");
 
-	iLevel = GC.getTerrainInfo(getTerrainType()).getSeeThroughLevel();
+	// openciv4: map generation updates sight before plots have terrain
+	iLevel = (getTerrainType() == NO_TERRAIN) ? 0 : GC.getTerrainInfo(getTerrainType()).getSeeThroughLevel();
 
 	if (getFeatureType() != NO_FEATURE)
 	{
@@ -6526,7 +6531,7 @@ CvString CvPlot::pickFeatureDummyTag(int mouseX, int mouseY)
 		return gDLL->getFeatureIFace()->pickDummyTag(m_pFeatureSymbol, mouseX, mouseY);
 	}
 
-	return NULL;
+	return CvString();
 }
 
 void CvPlot::resetFeatureModel()

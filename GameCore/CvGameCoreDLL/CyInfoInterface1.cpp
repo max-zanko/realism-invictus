@@ -56,7 +56,7 @@ void CyInfoPythonInterface1()
 		.def("getExperience", &CvSpecialistInfo::getExperience, "int ()")
 		.def("getFlavorValue", &CvSpecialistInfo::getFlavorValue, "int (int i)")
 		// MOD - START - Relation Caching
-		.def("getRelatedBuildingClasses", &CvTechInfo::getRelatedBuildingClasses, "int (int i)")
+		.def("getRelatedBuildingClasses", &CvSpecialistInfo::getRelatedBuildingClasses, "int (int i)")
 		// MOD - END - Relation Caching
 
 		.def("getTexture", &CvSpecialistInfo::getTexture, "string ()")
