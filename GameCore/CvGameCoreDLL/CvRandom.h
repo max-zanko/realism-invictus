@@ -29,7 +29,11 @@ public:
 
 protected:
 
+#ifdef _WIN32
 	unsigned long m_ulRandomSeed;
+#else
+	unsigned int m_ulRandomSeed;	// openciv4: 32 bits as on Windows (it enters the sync checksum and saves)
+#endif
 };
 
 #endif

@@ -49,6 +49,10 @@ genericUpgradeUnits = dict()
 olderUnits = dict()
 newerUnits = dict()
 
+unitClasses = dict()
+directOlderUnitsByClass = dict()
+directNewerUnits = dict()
+
 def init():
 	"""
 	Segregates units into two sets: those that require resources and those that don't.
@@ -67,12 +71,18 @@ def init():
 	# calls below run as debug() ARGUMENTS even when the line is never written - ~15k
 	# calls that stall a live Python reload (which re-runs this init) for seconds.
 	bDbg = (BugUtil.minimumLogLevel <= BugUtil.DEBUG)
+	unitClasses.clear()
+	unitsByClass = dict()
 	for eUnit in range(NUM_UNITS):
 		unitInfo = gc.getUnitInfo(eUnit)
 		if bDbg: BugUtil.debug("==== %s ====", unitInfo.getDescription())
 		
 		# generic unit
-		classInfo = gc.getUnitClassInfo(unitInfo.getUnitClassType())
+		eClass = unitInfo.getUnitClassType()
+		unitClasses[eUnit] = eClass
+		if 0 <= eClass < NUM_CLASSES:
+			unitsByClass.setdefault(eClass, []).append(eUnit)
+		classInfo = gc.getUnitClassInfo(eClass)
 		eGenericUnit = classInfo.getDefaultUnitIndex()
 		# MOD - START - Realism
 		if eGenericUnit > -1:
@@ -138,7 +148,24 @@ def init():
 			for eTech in techs:
 				BugUtil.debug("  requires %s", gc.getTechInfo(eTech).getDescription())
 		
-	# upgrade maps
+	# Check each possible target class once per unit instead of scanning all
+	# unit variants. Visit neighboring units by ID as in the original cache.
+	directOlderUnitsByClass.clear()
+	directNewerUnits.clear()
+	for eUnit in range(NUM_UNITS):
+		unitInfo = gc.getUnitInfo(eUnit)
+		neighbors = []
+		for eClass, variants in unitsByClass.iteritems():
+			if unitInfo.getUpgradeUnitClass(eClass):
+				directOlderUnitsByClass.setdefault(eClass, []).append(eUnit)
+				neighbors.extend(variants)
+		neighbors.sort()
+		directNewerUnits[eUnit] = neighbors
+
+	olderUnits.clear()
+	newerUnits.clear()
+	upgradeUnits.clear()
+	genericUpgradeUnits.clear()
 	for eUnit in range(NUM_UNITS):
 		getOlderUnits(eUnit)
 		getNewerUnits(eUnit)
@@ -194,38 +221,30 @@ def getOlderUnits(eUnit):
 	"""Returns the set of all units from which eUnit can upgrade."""
 	if eUnit in olderUnits:
 		return olderUnits[eUnit]
-	unitInfo = gc.getUnitInfo(eUnit)
-	eClass = unitInfo.getUnitClassType()
 	units = set()
 	olderUnits[eUnit] = units
-	for eOldUnit in range(NUM_UNITS):
-		oldUnitInfo = gc.getUnitInfo(eOldUnit)
-		if oldUnitInfo.getUpgradeUnitClass(eClass):
-			#BugUtil.debug("%s -> %s", oldUnitInfo.getDescription(), unitInfo.getDescription())
-			units.add(eOldUnit)
-			units |= getOlderUnits(eOldUnit)
+	eClass = unitClasses.get(eUnit)
+	for eOldUnit in directOlderUnitsByClass.get(eClass, ()):
+		units.add(eOldUnit)
+		units |= getOlderUnits(eOldUnit)
 	return units
 
 def getNewerUnits(eUnit):
 	"""Returns the set of all units to which eUnit can upgrade."""
 	if eUnit in newerUnits:
 		return newerUnits[eUnit]
-	unitInfo = gc.getUnitInfo(eUnit)
 	upgrades = set()
 	upgradeUnits[eUnit] = upgrades
 	genericUpgrades = set()
 	genericUpgradeUnits[eUnit] = genericUpgrades
 	newer = set()
 	newerUnits[eUnit] = newer
-	for eNewUnit in range(NUM_UNITS):
-		newUnitInfo = gc.getUnitInfo(eNewUnit)
-		if unitInfo.getUpgradeUnitClass(newUnitInfo.getUnitClassType()):
-			#BugUtil.debug("%s -> %s", unitInfo.getDescription(), newUnitInfo.getDescription())
-			upgrades.add(eNewUnit)
-			if isGeneric(eNewUnit):
-				genericUpgrades.add(eNewUnit)
-			newer.add(eNewUnit)
-			newer |= getNewerUnits(eNewUnit)
+	for eNewUnit in directNewerUnits.get(eUnit, ()):
+		upgrades.add(eNewUnit)
+		if isGeneric(eNewUnit):
+			genericUpgrades.add(eNewUnit)
+		newer.add(eNewUnit)
+		newer |= getNewerUnits(eNewUnit)
 	return newer
 
 def isUnitOrUpgradeInSet(eUnit, units):

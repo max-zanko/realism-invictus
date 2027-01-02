@@ -48,6 +48,16 @@ public:
 template <typename T>
 PyObject* CvDLLPythonIFaceBase::makePythonObject(T* pObj)
 {
+#ifdef OPENCIV4
+	if (!pObj)
+	{
+		Py_INCREF(Py_None);	// openciv4: callers treat the result as a new reference
+		return Py_None;
+	}
+
+	// openciv4: like boost::python::object(T*), the Python object owns a copy of *pObj
+	return pybind11::cast(*pObj, pybind11::return_value_policy::copy).release().ptr();
+#else
 	if (!pObj)
 		return Py_None;
 
@@ -56,6 +66,7 @@ PyObject* CvDLLPythonIFaceBase::makePythonObject(T* pObj)
 	Py_INCREF(pyobj);
 	assert(pyobj->ob_refcnt==2);
 	return pyobj;	// decrefs pyobj when bpo goes out of scope
+#endif
 }
 
 //

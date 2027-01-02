@@ -1,6 +1,64 @@
 // smcpoc: New implementation file; see comment in header.
 #include "CvGameCoreDLL.h"
 #include "SelfMod.h"
+
+
+// OpenCiv4's headless host has no original Win32 executable, window, or D3D9
+// renderer. Keep RI's original-game hooks available only in the Win32 build.
+#ifdef OPENCIV4
+
+Civ4BeyondSwordMods::Civ4BeyondSwordMods()
+	: m_bPlotIndicatorSizePatched(false), m_iPlotHelpMaxIndividualUnits(15)
+{
+}
+
+void Civ4BeyondSwordMods::patchPlotIndicatorSize() {}
+void Civ4BeyondSwordMods::patchAirMissionFigureOpacity() {}
+void Civ4BeyondSwordMods::patchBuildingRenderLayer() {}
+void Civ4BeyondSwordMods::refreshPlotHelp() {}
+void Civ4BeyondSwordMods::patchCityBucket() {}
+void Civ4BeyondSwordMods::patchFlagArtKey() {}
+void Civ4BeyondSwordMods::patchBridgeRouteType() {}
+void Civ4BeyondSwordMods::patchWASDScroll() {}
+void Civ4BeyondSwordMods::patchTableRowHeight() {}
+void Civ4BeyondSwordMods::patchCityBillboardWidth() {}
+void Civ4BeyondSwordMods::applyGameFontSizePaths() {}
+void Civ4BeyondSwordMods::patchSetupScreenSize() {}
+void Civ4BeyondSwordMods::patchWorldPickerSize() {}
+void Civ4BeyondSwordMods::patchMessageBullet() {}
+void Civ4BeyondSwordMods::patchDiploScreenSize() {}
+void Civ4BeyondSwordMods::patchCameraMaxDistance() {}
+void Civ4BeyondSwordMods::patchPediaAmphibModelOrder() {}
+void Civ4BeyondSwordMods::patchWallOutline() {}
+void Civ4BeyondSwordMods::patchAqueductSource() {}
+void Civ4BeyondSwordMods::patchLSystemPlotJitter() {}
+void Civ4BeyondSwordMods::patchLSystemCropAreaOffset() {}
+void Civ4BeyondSwordMods::patchFlagLeaderBadge() {}
+
+void Civ4BeyondSwordMods::setWarFlagKey(bool) {}
+void Civ4BeyondSwordMods::setUIFlagKey(bool) {}
+void Civ4BeyondSwordMods::setPlotIndicatorBounds(int, int, int, int, int, int) {}
+
+int readActiveThemeFontIndex() { return 1; }
+// Retail BUG settings are unavailable in this port, so use the default mode.
+int readColourVisionMode() { return 0; }
+
+namespace smc
+{
+	Civ4BeyondSwordMods BtS_EXE;
+	bool g_bInSaveLoad = false;
+
+	int getExeVersion() { return 0; }
+	int getDLLLinkTime() { return 0; }
+	void updateTurnLogPlacement() {}
+	void wallNoteBuildingArt(CvCity const*, int) {}
+	void wallUpdateGateWonders() {}
+	void clearTextureCaches() {}
+	void beginLoadPacing() {}
+	void endLoadPacing() {}
+}
+
+#else
 #include "CvArtFileMgr.h" // MOD - RI - Per-font-size GameFont
 #include "CvInfos.h"
 #include "CvDLLInterfaceIFaceBase.h"
@@ -10577,3 +10635,5 @@ static bool isChatLogVisible()
 	}
 }
 // MOD - END - RI - WASD Scroll
+
+#endif // OPENCIV4

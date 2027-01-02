@@ -790,7 +790,7 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 /************************************************************************************************/
 	case BUTTONPOPUP_SELECT_SHADOW_UNIT:
 		{
-			IDInfo* pShadowUnits = (IDInfo*)info.getData2();
+			IDInfo* pShadowUnits = (IDInfo*)(uintptr_t)(((qword)(uint)info.getData3() << 32) | (uint)info.getData2());
 
 			int iUnit = pPopupReturn->getButtonClicked();
 			if (iUnit >= 0)
@@ -799,7 +799,7 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 				GC.getGameINLINE().selectionListGameNetMessage(GAMEMESSAGE_PUSH_MISSION, MISSION_SHADOW, kUnit.eOwner, kUnit.iID, MISSIONTARGET_UNIT);
 			}
 
-			SAFE_DELETE(pShadowUnits);
+			SAFE_DELETE_ARRAY(pShadowUnits);
 		}
 		break;
 	case BUTTONPOPUP_SELECT_DISCOVERY_TECH:
@@ -2960,8 +2960,9 @@ bool CvDLLButtonPopup::launchSelectShadowUnitPopup(CvPopup* pPopup, CvPopupInfo 
 	{
 		pShadowUnits[iUnit] = aShadowUnits[iUnit];
 	}
-	info.setData2((int)pShadowUnits);
-	info.setData3(0);
+	// openciv4: a 64-bit pointer takes both fields; the upper half is 0 on Win32
+	info.setData2((int)(qword)(uintptr_t)pShadowUnits);
+	info.setData3((int)((qword)(uintptr_t)pShadowUnits >> 32));
 
 	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_NEVER_MIND"), NULL, -1, WIDGET_GENERAL);
 

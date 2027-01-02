@@ -33,7 +33,11 @@
 #include <algorithm>
 // K-Mod end
 
+#ifdef _WIN32
 #define DllExport   __declspec( dllexport ) 
+#else
+#define DllExport   __attribute__((visibility("default")))
+#endif
 
 //
 // GameBryo
@@ -125,7 +129,11 @@ namespace NiAnimationKey
 typedef unsigned char    byte;
 typedef unsigned short   word;
 typedef unsigned int     uint;
+#ifdef _WIN32
 typedef unsigned long    dword;
+#else
+typedef unsigned int     dword;	// openciv4: 32 bits as on Windows
+#endif
 typedef unsigned __int64 qword;
 typedef wchar_t          wchar;
 
@@ -260,7 +268,7 @@ namespace python = boost::python;
 #include "CvDLLPythonIFaceBase.h"
 #include "CvRandom.h"
 #include "CvArea.h"
-#include "CvDllEntity.h"
+#include "CvDLLEntity.h"
 #include "CvDeal.h"
 #include "CvDLLEntityIFaceBase.h"
 #include "CvGame.h"

@@ -6306,7 +6306,8 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bFreeTech, bool bAsyn
 					{
 						techs_in_path.insert(techs[j].second);
 						// Note: since this tech isn't a prereqs, it can go anywhere in our path. Try to research highest values first.
-						for (int k = 0; k < (int)tech_paths.back().second.size(); ++k)
+						int k = 0;
+						for (; k < (int)tech_paths.back().second.size(); ++k)
 						{
 							if (techs[j].first < techs[tech_paths.back().second[k]].first)
 							{
@@ -26755,8 +26756,10 @@ void CvPlayerAI::AI_initStrategyRand()
 	// getSorenRandNum() caps its argument at MAX_UNSIGNED_SHORT (65535), so the original single draw of
 	// (1<<(iBits+1))-1 == 2^25-1 truncated to 65535, giving the seed only 16 bits of entropy instead of 25.
 	// Build the full range from two draws that each stay under the cap (15 low bits | 10 high bits).
-	m_iStrategyRand = GC.getGameINLINE().getSorenRandNum(1 << 15, "AI Strategy Rand 1")
-		| (GC.getGameINLINE().getSorenRandNum(1 << (iBits + 1 - 15), "AI Strategy Rand 2") << 15);
+	// openciv4: the order the Win32 build draws in (C++ leaves it to the compiler)
+	const int iStrategyRand2 = GC.getGameINLINE().getSorenRandNum(1 << (iBits + 1 - 15), "AI Strategy Rand 2");
+	const int iStrategyRand1 = GC.getGameINLINE().getSorenRandNum(1 << 15, "AI Strategy Rand 1");
+	m_iStrategyRand = iStrategyRand1 | (iStrategyRand2 << 15);
 	// MOD - END - RI - compose the seed from sub-16-bit draws
 }
 

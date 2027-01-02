@@ -66,7 +66,7 @@ void CvMap::init(CvMapInitData* pInitInfo/*=NULL*/)
 	int iX, iY;
 
 	PROFILE("CvMap::init");
-	gDLL->logMemState( CvString::format("CvMap::init begin - world size=%s, climate=%s, sealevel=%s, num custom options=%6", 
+	gDLL->logMemState( CvString::format("CvMap::init begin - world size=%s, climate=%s, sealevel=%s, num custom options=%d", 
 		GC.getWorldInfo(GC.getInitCore().getWorldSize()).getDescription(), 
 		GC.getClimateInfo(GC.getInitCore().getClimate()).getDescription(), 
 		GC.getSeaLevelInfo(GC.getInitCore().getSeaLevel()).getDescription(),
@@ -655,7 +655,10 @@ CvPlot* CvMap::syncRandPlot(int iFlags, int iArea, int iMinUnitDistance, int iTi
 
 	while (iCount < iTimeout)
 	{
-		pTestPlot = plotSorenINLINE(GC.getGameINLINE().getSorenRandNum(getGridWidthINLINE(), "Rand Plot Width"), GC.getGameINLINE().getSorenRandNum(getGridHeightINLINE(), "Rand Plot Height"));
+		// openciv4: the order the Win32 build draws in (C++ leaves it to the compiler)
+		const int iRandY = GC.getGameINLINE().getSorenRandNum(getGridHeightINLINE(), "Rand Plot Height");
+		const int iRandX = GC.getGameINLINE().getSorenRandNum(getGridWidthINLINE(), "Rand Plot Width");
+		pTestPlot = plotSorenINLINE(iRandX, iRandY);
 
 		FAssertMsg(pTestPlot != NULL, "TestPlot is not assigned a valid value");
 

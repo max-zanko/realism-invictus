@@ -41,7 +41,12 @@ public:
 			if (iLen)
 			{
 				wchar *w = new wchar[iLen+1];
+#ifdef _WIN32
 				swprintf(w, L"%S", s);	// convert
+#else
+				for (int i = 0; i <= iLen; ++i)	// openciv4: byte for byte, as the C locale does on Windows
+					w[i] = (unsigned char)s[i];
+#endif
 				assign(w);
 				delete [] w;
 			}
@@ -217,7 +222,12 @@ public:
 			if (iLen)
 			{
 				char *s = new char[iLen+1];
+#ifdef _WIN32
 				sprintf(s, "%S", w);	// convert
+#else
+				for (int i = 0; i <= iLen; ++i)	// openciv4: byte for byte, as the C locale does on Windows
+					s[i] = (char)w[i];
+#endif
 				assign(s);
 				delete [] s;
 			}
@@ -313,9 +323,17 @@ inline bool CvString::formatv(std::string & out, const char * fmt, va_list args)
 	do
 	{
 		int maxlen = 2047+2048*attempts;
+#ifdef _WIN32
 		len = _vsnprintf(pbuf,maxlen,fmt,args);
+#else
+		// A Linux va_list advances after a formatting attempt.
+		va_list argsCopy;
+		va_copy(argsCopy, args);
+		len = _vsnprintf(pbuf, maxlen, fmt, argsCopy);
+		va_end(argsCopy);
+#endif
 		attempts++;
-		success = (len>=0 && len<=maxlen);
+		success = (len>=0 && len<maxlen);
 		if (!success)
 		{
 			if (pbuf!=buf)
@@ -356,9 +374,17 @@ inline bool CvWString::formatv(std::wstring & out, const wchar * fmt, va_list ar
 	do
 	{
 		int maxlen = 2047+2048*attempts;
+#ifdef _WIN32
 		len = _vsnwprintf(pbuf,maxlen,fmt,args);
+#else
+		// A Linux va_list advances after a formatting attempt.
+		va_list argsCopy;
+		va_copy(argsCopy, args);
+		len = _vsnwprintf(pbuf, maxlen, fmt, argsCopy);
+		va_end(argsCopy);
+#endif
 		attempts++;
-		success = (len>=0 && len<=maxlen);
+		success = (len>=0 && len<maxlen);
 		if (!success)
 		{
 			if (pbuf!=buf)
